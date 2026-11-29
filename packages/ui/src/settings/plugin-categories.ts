@@ -9,6 +9,7 @@ const CATEGORY_IDS = ["playback", "audio", "interface", "lyrics", "integrations"
 export type PluginCategoryId = (typeof CATEGORY_IDS)[number];
 
 const CATEGORY_BY_PLUGIN: Record<string, PluginCategoryId> = {
+  "timestamp-loop": "playback",
   "playback-speed": "playback",
   "playback-recovery": "playback",
   "crossfade": "playback",
