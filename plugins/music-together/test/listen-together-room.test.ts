@@ -18,7 +18,8 @@ const roomState = (code = "ABCDEFGH"): RoomState => ({
 
 class FakeSocket implements WebSocketLike {
   readyState = 0;
-  binaryType = "arraybuffer";
+  // Browsers start at "blob"; the room must ask for ArrayBuffer frames.
+  binaryType = "blob";
   readonly sent: Uint8Array[] = [];
   #listeners = new Map<string, ((event: never) => void)[]>();
 
@@ -109,6 +110,7 @@ describe("ListenTogetherRoom", () => {
   test("negotiates the protocol before anything else", async () => {
     const { room, seen, socket } = await connected();
     expect(room.state).toBe("connected");
+    expect(socket.binaryType).toBe("arraybuffer");
     expect(seen.states).toEqual(["connecting", "connected"]);
     expect(socket.last()).toMatchObject({
       type: MESSAGE.CLIENT_CAPABILITIES,

@@ -265,10 +265,16 @@ export class ListenTogetherRoom {
   // ---- internals -----------------------------------------------------------
 
   #openSocket(): WebSocketLike {
-    if (this.#options.createSocket) return this.#options.createSocket(this.#options.serverUrl);
-    const Ctor = (globalThis as { WebSocket?: new (url: string) => WebSocketLike }).WebSocket;
-    if (!Ctor) throw new Error("WebSocket is not available");
-    return new Ctor(this.#options.serverUrl);
+    const socket = this.#options.createSocket
+      ? this.#options.createSocket(this.#options.serverUrl)
+      : (() => {
+          const Ctor = (globalThis as { WebSocket?: new (url: string) => WebSocketLike }).WebSocket;
+          if (!Ctor) throw new Error("WebSocket is not available");
+          return new Ctor(this.#options.serverUrl);
+        })();
+    // Browsers default to Blob frames; the codec reads binary messages as ArrayBuffer.
+    socket.binaryType = "arraybuffer";
+    return socket;
   }
 
   #receive(event: never) {
