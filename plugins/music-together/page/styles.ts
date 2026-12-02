@@ -101,13 +101,28 @@ export const panelStyles = css`
     border: 1px solid var(--border);
     border-radius: 16px;
     box-shadow: 0 18px 60px rgb(0 0 0 / 0.55);
-    animation: pop 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    /* The settings dialog's entry, mirrored vertically: slide down into place. */
+    animation: panel-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
     scrollbar-width: thin;
   }
-  @keyframes pop {
+  /* Exit, matching the entry timing; the overlay keeps the panel mounted for it. */
+  .panel--closing {
+    animation: panel-out 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes panel-in {
     from {
       opacity: 0;
-      transform: translateY(-6px) scale(0.98);
+      transform: translateY(-8px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes panel-out {
+    to {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
     }
   }
   .close {

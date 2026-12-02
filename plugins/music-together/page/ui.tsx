@@ -44,16 +44,18 @@ export interface PanelProps {
   /** A YTM toast, for session and diagnostics feedback. */
   toast(message: string): void;
   iceServerEntries: readonly string[];
+  /** Set while the exit animation plays; the overlay unmounts afterwards. */
+  closing?: boolean;
   onClose(): void;
 }
 
 /** The Music Together menus: host or join; then the host id, permission, users, and stop. */
 export function Panel(props: PanelProps) {
-  const { together, t, onClose } = props;
+  const { together, t, closing, onClose } = props;
   useTogether(together);
   const mode = together.mode;
   return (
-    <div class="panel" role="dialog" aria-label="Music Together">
+    <div class={closing ? "panel panel--closing" : "panel"} role="dialog" aria-label="Music Together">
       {together.connecting ? (
         <div class="busy" role="status">
           <span class="spinner" aria-hidden="true" />

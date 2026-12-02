@@ -23,6 +23,8 @@ export type Ctx = PageContextOf<typeof schema, TogetherCommands>;
 
 /** The panel's offset from the button and from the window's edge, in px. */
 const PANEL_GAP = 8;
+/** The exit animation's duration, mirroring the panel's in styles.ts. */
+const CLOSE_ANIMATION_MS = 220;
 
 export function mountTogether(ctx: Ctx) {
   const t = ctx.t;
@@ -51,6 +53,8 @@ export function mountTogether(ctx: Ctx) {
   document.body.append(overlay.host);
 
   let open = false;
+  let closing = false;
+  let closeTimer: ReturnType<typeof setTimeout> | undefined;
   let stopped = false;
   const copy = (text: string, message?: string) => {
     void ctx.host.invoke("copy", text).then(
@@ -67,7 +71,7 @@ export function mountTogether(ctx: Ctx) {
 
   const draw = () => {
     if (stopped) return;
-    render(<LauncherButton together={together} open={open} onClick={() => setOpen(!open)} />, launcher.root);
+    render(<LauncherButton together={together} open={open && !closing} onClick={togglePanel} />, launcher.root);
     const anchor = launcher.host.getBoundingClientRect();
     render(
       open ? (
@@ -85,17 +89,44 @@ export function mountTogether(ctx: Ctx) {
             copyDiagnostics={copyDiagnostics}
             toast={(message) => ctx.toast(message)}
             iceServerEntries={ctx.config.iceServers}
-            onClose={() => setOpen(false)}
+            closing={closing}
+            onClose={closePanel}
           />
         </div>
       ) : null,
       overlay.root,
     );
   };
-  const setOpen = (next: boolean) => {
-    open = next;
+
+  /** Opens; a click while closing cancels the exit and plays the entry again. */
+  const openPanel = () => {
+    if (closeTimer !== undefined) {
+      clearTimeout(closeTimer);
+      closeTimer = undefined;
+      closing = false;
+      open = true;
+      draw();
+      return;
+    }
+    if (open) return;
+    open = true;
     draw();
   };
+
+  /** Plays the exit animation, then unmounts the panel. */
+  const closePanel = () => {
+    if (!open || closing) return;
+    closing = true;
+    draw();
+    closeTimer = setTimeout(() => {
+      closeTimer = undefined;
+      closing = false;
+      open = false;
+      draw();
+    }, CLOSE_ANIMATION_MS);
+  };
+
+  const togglePanel = () => (open && !closing ? closePanel() : openPanel());
   ctx.onCleanup(together.subscribe(draw));
   // Name, permission and servers may have changed in the settings.
   ctx.onConfigChange(() => draw());
@@ -103,11 +134,11 @@ export function mountTogether(ctx: Ctx) {
   // Keep YTM's shortcuts (space, j/k, …) away from our inputs; Escape closes.
   isolateKeys(overlay.host, ctx.signal);
   ctx.listen(overlay.host, "keydown", (event: KeyboardEvent) => {
-    if (event.key === "Escape") setOpen(false);
+    if (event.key === "Escape") closePanel();
   });
   ctx.listen(document, "pointerdown", (event: PointerEvent) => {
     const path = event.composedPath();
-    if (open && !path.includes(overlay.host) && !path.includes(launcher.host)) setOpen(false);
+    if (open && !path.includes(overlay.host) && !path.includes(launcher.host)) closePanel();
   });
   ctx.listen(window, "resize", () => open && draw());
 
@@ -155,6 +186,7 @@ export function mountTogether(ctx: Ctx) {
 
   ctx.onCleanup(() => {
     stopped = true;
+    if (closeTimer !== undefined) clearTimeout(closeTimer);
     together.stop();
     render(null, launcher.root);
     render(null, overlay.root);
