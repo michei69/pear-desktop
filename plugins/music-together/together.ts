@@ -71,6 +71,8 @@ export interface TogetherEnvironment {
   /** The user's name for others (empty: "Guest 1234"). */
   name(): string;
   defaultPermission(): Permission;
+  /** Whether a room guest follows the host's volume level. */
+  syncHostVolume(): boolean;
   log: Pick<Logger, "warn" | "error">;
 }
 
@@ -159,6 +161,7 @@ export class Together {
   #lastRoomTrackKey = "";
   #lastRoomQueueKey = "";
   #lastRoomPositionBucket = -1;
+  #lastRoomVolume: number | undefined;
   #env: TogetherEnvironment;
   #me: Omit<Profile, "id"> | undefined;
   /** Held while a remote edit is applied, so the player's echo is not sent back. */
@@ -612,6 +615,7 @@ export class Together {
       // The first guest must see the current track and queue, not an empty room.
       this.#publishRoomTrack(true);
       this.#publishRoomQueue(true);
+      this.#publishRoomVolume(undefined, true);
       this.#emit();
     } catch (error) {
       this.#env.log.warn("couldn't host the Listen Together room", error);
@@ -643,6 +647,7 @@ export class Together {
         if (room && this.room === room && room.isHost) {
           this.#publishRoomTrack(true);
           this.#publishRoomQueue(true);
+          this.#publishRoomVolume(undefined, true);
         }
         this.#emit();
       },
@@ -718,6 +723,7 @@ export class Together {
     this.room?.approveJoin(userId);
     this.#publishRoomTrack(true);
     this.#publishRoomQueue(true);
+    this.#publishRoomVolume(undefined, true);
     this.#emit();
   }
 
@@ -744,6 +750,7 @@ export class Together {
     this.#lastRoomTrackKey = "";
     this.#lastRoomQueueKey = "";
     this.#lastRoomPositionBucket = -1;
+    this.#lastRoomVolume = undefined;
     room?.leaveRoom();
     this.#emit();
   }
@@ -819,6 +826,17 @@ export class Together {
         : Math.round((this.#env.player()?.getCurrentTime() ?? 0) * 1000);
     if (state === PLAYING) this.#lastRoomPositionBucket = Math.floor(position / ROOM_POSITION_BUCKET_MS);
     room.hostPublish({ action: state === PAUSED ? "pause" : "play", trackId: track.id, position });
+  }
+
+  /** Host -> room: the host's volume (0..1), for guests that sync it. */
+  #publishRoomVolume(volume?: number, force = false) {
+    const room = this.room;
+    if (!room?.isHost) return;
+    const raw = volume ?? this.#env.player()?.getVolume() ?? 0;
+    const level = Math.max(0, Math.min(1, raw / 100));
+    if (!force && this.#lastRoomVolume !== undefined && Math.abs(level - this.#lastRoomVolume) < 0.01) return;
+    this.#lastRoomVolume = level;
+    room.hostPublish({ action: "set_volume", volume: level });
   }
 
   /** Host -> room: a seek to the position a guest asked for. */
@@ -905,7 +923,7 @@ export class Together {
         return;
       }
       case "set_volume":
-        if (typeof action.volume === "number") this.#env.player()?.setVolume(action.volume * 100);
+        this.#applyRoomVolume(action.volume);
         return;
       default:
         return;
@@ -913,6 +931,7 @@ export class Together {
   }
 
   #applyRoomSnapshot(state: RoomState | SyncStatePayload) {
+    this.#applyRoomVolume(state.volume);
     const tracks = [...(state.currentTrack ? [state.currentTrack] : []), ...(state.queue ?? [])];
     this.#roomTracks = tracks;
     if (state.currentTrack) this.#rememberRoomPlayback(state.currentTrack.id, state.position, state.isPlaying);
@@ -967,6 +986,20 @@ export class Together {
       this.#gate.release();
       this.#allowPlayer -= 1;
     }
+  }
+
+  /**
+   * Guest: follow the host's volume when the setting is on. A local mute/zero
+   * volume wins, as Metrolist's applyHostVolume does.
+   */
+  #applyRoomVolume(volume: number | undefined) {
+    if (!this.#env.syncHostVolume() || this.room?.isHost) return;
+    if (typeof volume !== "number" || !Number.isFinite(volume)) return;
+    const player = this.#env.player();
+    if (!player || player.getVolume() <= 1) return;
+    const level = Math.max(0, Math.min(100, volume * 100));
+    if (Math.abs(player.getVolume() - level) < 1) return;
+    player.setVolume(level);
   }
 
   /** An empty room pauses the guest without discarding the loaded track. */
@@ -1290,13 +1323,21 @@ export class Together {
       }
       this.#shareFollowUp = name === "dataloaded";
     };
+    // The host's volume is part of the room; guests may choose to follow it.
+    const onVolume = (value: { volume?: number } | number) => {
+      if (!this.room?.isHost) return;
+      const volume = typeof value === "number" ? value : value?.volume;
+      if (typeof volume === "number") this.#publishRoomVolume(volume);
+    };
     player.addEventListener("onStateChange", onState);
     player.addEventListener("onVideoProgress", onProgress);
     player.addEventListener("videodatachange", onVideoData);
+    player.addEventListener("onVolumeChange", onVolume);
     this.#rollback.push(() => {
       player.removeEventListener("onStateChange", onState);
       player.removeEventListener("onVideoProgress", onProgress);
       player.removeEventListener("videodatachange", onVideoData);
+      player.removeEventListener("onVolumeChange", onVolume);
     });
   }
 

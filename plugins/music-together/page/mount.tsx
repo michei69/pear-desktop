@@ -44,6 +44,7 @@ export function mountTogether(ctx: Ctx) {
     toast: (message) => ctx.toast(message),
     t,
     account: () => account,
+    syncHostVolume: () => ctx.config.syncHostVolume,
     name: () => ctx.config.displayName,
     defaultPermission: () => ctx.config.defaultPermission,
     log: ctx.log,

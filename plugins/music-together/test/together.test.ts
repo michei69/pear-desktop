@@ -284,7 +284,7 @@ function environment(
   id: string,
   queue: ReturnType<typeof fakeQueue>,
   toasts: string[],
-  options: { player?: FakePlayer; permission?: Permission; room?: FakeRoom } = {},
+  options: { player?: FakePlayer; permission?: Permission; room?: FakeRoom; syncHostVolume?: boolean } = {},
 ): TogetherEnvironment {
   return {
     createConnection: () => new FakeConnection(id, network),
@@ -303,6 +303,7 @@ function environment(
     account: () => null,
     name: () => id,
     defaultPermission: () => options.permission ?? "playlist",
+    syncHostVolume: () => options.syncHostVolume ?? true,
     log: { warn() {}, error() {} },
   };
 }
@@ -660,6 +661,12 @@ describe("Listen Together rooms", () => {
       queue: [{ id: "b" }],
     });
     expect(room.published.some((action) => action.action === "sync_queue")).toBe(true);
+    expect(room.published.find((action) => action.action === "set_volume")).toMatchObject({ volume: 0.5 });
+
+    player.volume = 80;
+    player.emit("onVolumeChange", { volume: 80, muted: false });
+    await settle();
+    expect(room.published.at(-1)).toMatchObject({ action: "set_volume", volume: 0.8 });
 
     host.stop();
     expect(room.left).toBe(true);
@@ -836,6 +843,50 @@ describe("Listen Together rooms", () => {
     expect(player.state).toBe(1);
   });
 
+  test("a room guest follows the host volume when enabled, unless locally muted", async () => {
+    const player = new FakePlayer();
+    player.volume = 50;
+    const room = new FakeRoom();
+    room.joinState = {
+      roomCode: "ROOM1234",
+      hostId: "room-host",
+      users: [],
+      currentTrack: { id: "a", title: "A", artist: "X", duration: 200000 },
+      isPlaying: false,
+      position: 0,
+      lastUpdate: 0,
+      volume: 0.4,
+      queue: [],
+      revision: 1,
+    };
+    const guest = new Together(environment(new Network(), "guest-id", fakeQueue(), [], { player, room }));
+    await guest.join("ROOM1234");
+    await settle();
+    expect(player.volume).toBe(40);
+
+    room.emit("playback", { action: "set_volume", volume: 0.2 }, "host");
+    expect(player.volume).toBe(20);
+
+    // A local mute/zero volume wins until the guest unmutes.
+    player.volume = 0;
+    room.emit("playback", { action: "set_volume", volume: 0.9 }, "host");
+    expect(player.volume).toBe(0);
+    guest.stop();
+
+    // With the setting off, the guest keeps its own level.
+    const quietPlayer = new FakePlayer();
+    quietPlayer.volume = 50;
+    const quietRoom = new FakeRoom();
+    quietRoom.joinState = { ...room.joinState, volume: 0.2 };
+    const quiet = new Together(
+      environment(new Network(), "guest-id", fakeQueue(), [], { player: quietPlayer, room: quietRoom, syncHostVolume: false }),
+    );
+    await quiet.join("ROOM1234");
+    await settle();
+    expect(quietPlayer.volume).toBe(50);
+    quiet.stop();
+  });
+
   test("the trusted player API YTM's own UI uses is locked too", async () => {
     const ui = { state: 0, time: 0, loaded: [] as string[] };
     const api = {
@@ -910,7 +961,7 @@ describe("Listen Together rooms", () => {
       isPlaying: true,
       position: 42000,
       lastUpdate: 0,
-      volume: 1,
+      volume: 0.4,
       queue: [{ id: "b", title: "B", artist: "Y", duration: 100000 }],
       revision: 1,
     };
@@ -923,6 +974,7 @@ describe("Listen Together rooms", () => {
     expect(guestQueue.selected()).toBe(0);
     expect(player.time).toBe(42);
     expect(player.state).toBe(1);
+    expect(player.volume).toBe(40);
 
     guest.stop();
     expect(room.left).toBe(true);

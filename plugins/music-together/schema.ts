@@ -18,6 +18,10 @@ export const schema = {
     ],
     { label: "What guests can do", description: "Default for new sessions; change it any time while hosting." },
   ),
+  syncHostVolume: config.bool(true, {
+    label: "Sync host volume",
+    description: "Guests follow the host's volume level. Local mute still wins.",
+  }),
   listenTogetherServer: config.string(DEFAULT_SERVER_URL, {
     label: "Listen Together server",
     description: "The metroserver that hosts Listen Together rooms for Metrolist and other Music Together clients.",
