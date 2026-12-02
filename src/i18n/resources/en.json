@@ -1206,7 +1206,8 @@
     "music-together": {
       "description": "Share a playlist with others. When the host plays a song, everyone else will hear the same song",
       "dialog": {
-        "enter-host": "Enter Host ID"
+        "enter-host": "Enter Host ID",
+        "enter-host-or-code": "Enter Host ID or room code"
       },
       "internal": {
         "save": "Save",
@@ -1268,7 +1269,12 @@
             "no-signaling": "Can't reach the Music Together server. Check your firewall or internet connection.",
             "relay": "Direct connections may fail here; a relay will be used (works, but adds latency)."
           }
-        }
+        },
+        "listen-together-code": "Listen Together room code",
+        "copy-room-code": "Copy code",
+        "copy-invite-link": "Copy invite link",
+        "join-requests": "Waiting to join Listen Together",
+        "room-members": "Listen Together room"
       },
       "name": "Music Together [Beta]",
       "toast": {
@@ -1284,7 +1290,15 @@
         "user-disconnected": "{{name}} left Music Together",
         "diagnostics-copied": "Diagnostics summary copied to clipboard",
         "diagnostics-copy-failed": "Failed to copy diagnostics summary",
-        "diagnostics-running": "Wait for the connection test to finish"
+        "diagnostics-running": "Wait for the connection test to finish",
+        "room-code-copied": "Room code copied to clipboard",
+        "invite-link-copied": "Invite link copied to clipboard",
+        "listen-together-host-failed": "Couldn't open the Listen Together room; Music Together still works",
+        "join-request": "{{name}} wants to join Listen Together",
+        "listen-together-kicked": "Removed from the Listen Together room: {{reason}}",
+        "listen-together-kicked-default": "kicked by the host",
+        "listen-together-host-changed": "{{name}} is now the Listen Together host",
+        "listen-together-restarting": "The Listen Together server is restarting in {{seconds}} s"
       },
       "settings": {
         "displayName": {
@@ -1304,12 +1318,20 @@
         "iceServers": {
           "label": "STUN and TURN servers",
           "description": "One per line: `stun:host:port`, or `turn:host:port|username|credential` for a relay. Used for new sessions and the connection test."
+        },
+        "listenTogetherServer": {
+          "label": "Listen Together server",
+          "description": "The metroserver that hosts Listen Together rooms for Metrolist and other Music Together clients."
         }
       },
       "ui": {
         "close": "Close",
         "join": "Join",
-        "cancel": "Cancel"
+        "cancel": "Cancel",
+        "approve": "Approve",
+        "reject": "Reject",
+        "offline": "offline",
+        "kick": "Remove"
       }
     },
     "navigation": {
