@@ -658,6 +658,7 @@ function encodePayload(type: MessageType, payload: unknown): Uint8Array {
     case MESSAGE.JOIN_REJECTED:
       writer.string(1, (value as PayloadMap["join_rejected"]).reason);
       break;
+    case MESSAGE.JOIN_REQUEST:
     case MESSAGE.USER_JOINED:
     case MESSAGE.USER_LEFT:
     case MESSAGE.USER_RECONNECTED:
@@ -747,7 +748,7 @@ function encodePayload(type: MessageType, payload: unknown): Uint8Array {
     case MESSAGE.ACK:
       break;
     default:
-      throw new Error(`unsupported Listen Together message type: ${type}`);
+      throw new Error(`unsupported Listen Together message type: ${String(type)}`);
   }
   return writer.finish();
 }
@@ -829,6 +830,7 @@ function decodePayload(type: MessageType, payload: Uint8Array): unknown {
     }
     case MESSAGE.JOIN_REJECTED:
       return { reason: fields.string(1) };
+    case MESSAGE.JOIN_REQUEST:
     case MESSAGE.USER_JOINED:
     case MESSAGE.USER_LEFT:
     case MESSAGE.USER_RECONNECTED:
