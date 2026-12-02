@@ -1333,7 +1333,8 @@
         "approve": "Approve",
         "reject": "Reject",
         "offline": "offline",
-        "kick": "Remove"
+        "kick": "Remove",
+        "pending-approval": "Waiting for the host of {{code}} to approve you…"
       }
     },
     "navigation": {
