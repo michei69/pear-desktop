@@ -36,9 +36,9 @@ export function appIcon(useYtmIcons: boolean) {
 }
 
 /** What every app window runs with: the preload bridge in an isolated, sandboxed renderer. */
-export function secureWebPreferences(): WebPreferences {
+export function secureWebPreferences(preload = "../preload/index.cjs"): WebPreferences {
   return {
-    preload: join(import.meta.dirname, "../preload/index.cjs"),
+    preload: join(import.meta.dirname, preload),
     contextIsolation: true,
     sandbox: true,
     // The session-wide spellchecker is off; the window-level flag matches it.

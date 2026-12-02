@@ -39,8 +39,13 @@ test("reloads once after the preload bundle is rewritten", () => {
   vi.advanceTimersByTime(150);
   expect(reload).toHaveBeenCalledTimes(1);
 
-  // Other files in the folder are not the bundle.
+  // The settings window's bridge is a second bundle in the same folder.
+  onChange!("change", "settings.cjs");
+  vi.advanceTimersByTime(150);
+  expect(reload).toHaveBeenCalledTimes(2);
+
+  // Other files in the folder are not bundles.
   onChange!("change", "index.cjs.map");
   vi.advanceTimersByTime(150);
-  expect(reload).toHaveBeenCalledTimes(1);
+  expect(reload).toHaveBeenCalledTimes(2);
 });

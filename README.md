@@ -112,7 +112,7 @@ nub install --frozen-lockfile
 nub run dev
 ```
 
-Dev mode watches the sources: main-process changes restart the app, and page-side changes (the settings UI, plugins' page parts and the page runtime) rebuild the preload bundle and reload YTM.
+Dev mode watches the sources: main-process changes restart the app, and page-side changes (the settings UI, plugins' page parts and the page runtime) rebuild the preload bundles and reload the windows.
 
 Run `nub run check` before pushing: it runs lint, format check, typecheck and the packaging check.
 

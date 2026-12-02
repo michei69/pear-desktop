@@ -100,7 +100,7 @@ export function openSettingsWindow(useYtmIcons: boolean) {
     icon: appIcon(useYtmIcons),
     autoHideMenuBar: true,
     show: false,
-    webPreferences: secureWebPreferences(),
+    webPreferences: secureWebPreferences("../preload/settings.cjs"),
   });
   settingsWindow = window;
   // The window paints its own background; show it once the page has painted or

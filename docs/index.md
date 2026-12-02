@@ -46,7 +46,7 @@ The code is the source of truth. Every claim here should be checkable against th
 | Path | What lives there |
 | --- | --- |
 | `apps/desktop/src/main/` | Main process: boot, window, menus, config, migrations, themes, updater, restart sessions, API server (v1, v2, WebSocket, MCP), plugin host, language sync, links and permissions |
-| `apps/desktop/src/preload/` | Preload bridge and page-runtime injection |
+| `apps/desktop/src/preload/` | Preload bridges: the YTM bridge with page-runtime injection, and the bridge-only settings window |
 | `apps/desktop/e2e/` | Playwright tests that drive the built app |
 | `apps/desktop/test/` | Vitest tests for the desktop app |
 | `apps/desktop/scripts/` | The i18n generator and the electron-builder wrapper |

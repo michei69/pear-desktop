@@ -1,17 +1,18 @@
 # Architecture
 
-The repository is a Nub workspace. The app in `apps/desktop` builds the Electron main process and the preload script and ships two page bundles: the YTM runtime and the standalone settings app. Shared code lives in `packages/`, one workspace package per plugin lives in `plugins/`, and translations live in `src/i18n/resources`.
+The repository is a Nub workspace. The app in `apps/desktop` builds the Electron main process and two preload scripts, and ships two page bundles: the YTM runtime and the standalone settings app. Shared code lives in `packages/`, one workspace package per plugin lives in `plugins/`, and translations live in `src/i18n/resources`.
 
 ## Process model
 
 | Surface | Entry point | Role |
 | --- | --- | --- |
 | Main process | `apps/desktop/src/main/index.ts` | Wires the window, menu, protocol, config, themes, API server and host plugin parts together |
-| Preload | `apps/desktop/src/preload/index.ts` | Exposes `window.__pear` on YTM and the settings window, and runs the page runtime in YTM's main world |
+| YTM preload | `apps/desktop/src/preload/index.ts` | Exposes `window.__pear` on YTM and runs the page runtime in YTM's main world |
+| Settings preload | `apps/desktop/src/preload/settings.ts` | Exposes the same bridge, and nothing else, on `pear://settings` |
 | Page runtime | `packages/page/src/index.ts` | Boots the player facade, page plugin runner, appearance tweaks and theme application inside YTM |
 | Standalone settings | `packages/ui/src/standalone.tsx` served at `pear://settings` | The same settings UI as the in-page overlay, without YTM |
 
-The renderer is a single sandboxed, context-isolated window per surface. `secureWebPreferences()` in `apps/desktop/src/main/windows.ts` sets `preload`, `contextIsolation: true` and `sandbox: true`. There is no Node access in the page; everything privileged goes through the preload bridge.
+The renderer is a single sandboxed, context-isolated window per surface. `secureWebPreferences()` in `apps/desktop/src/main/windows.ts` sets `preload`, `contextIsolation: true` and `sandbox: true`; it defaults to the YTM preload and takes the settings preload for that window. There is no Node access in the page; everything privileged goes through the preload bridge.
 
 ## Boot sequence
 
@@ -25,10 +26,15 @@ Main process (`apps/desktop/src/main/index.ts`):
 6. After attach: register the `youtubemusic://` protocol handler, apply the window and appearance options (the Windows shortcut icons follow `appearance.useYtmIcons`), apply the API server config, open the settings window when `--settings` is on the command line, and schedule the delayed cache clear and update check.
 7. `before-quit` stops SMTC, the update manager, the theme poller, the API server and all host plugin instances, then flushes the config file.
 
-Preload (`apps/desktop/src/preload/index.ts`):
+Preload (`apps/desktop/src/preload/index.ts`), loaded in YTM:
 
-1. On YTM and on `pear://settings` it requests a bootstrap synchronously with `ipcRenderer.sendSync(CHANNEL.bootstrap)` and exposes `window.__pear` with the bootstrap, `invoke(name, ...args)` and `onEvent(listener)`.
-2. On YTM it also exposes `window.pearPerf` (`clearCache`), which the main window uses to hand renderer caches back after a long hide, and executes the page runtime string in the main world with `contextBridge.executeInMainWorld`. Other origins, including Google sign-in, are left untouched.
+1. It requests a bootstrap synchronously with `ipcRenderer.sendSync(CHANNEL.bootstrap)` and exposes `window.__pear` with the bootstrap, `invoke(name, ...args)` and `onEvent(listener)`.
+2. It also exposes `window.pearPerf` (`clearCache`), which the main window uses to hand renderer caches back after a long hide, and executes the page runtime string in the main world with `contextBridge.executeInMainWorld`. Other origins, including Google sign-in, are left untouched.
+
+Settings preload (`apps/desktop/src/preload/settings.ts`), loaded in the standalone window:
+
+1. On `pear://settings` it requests the same bootstrap and exposes the same `window.__pear` bridge, and nothing else: that window has no page runtime to inject and no `pearPerf` consumer.
+2. The channel names and origin are repeated as literals instead of imported from `@pear/sdk/protocol`, because a sandboxed preload must be a single file (the types are erased at build time).
 
 Page runtime (`packages/page/src/index.ts`) runs before YTM's own scripts:
 
@@ -42,13 +48,13 @@ Standalone settings (`pear://settings`):
 
 - `registerSettingsScheme()` must run before `app.whenReady()`; `serveSettings()` serves a fixed HTML document and the bundled `app.js`.
 - `packages/ui/src/standalone.tsx` renders the dialog over the bridge with `bridgeModel`, so plugins and core settings stay reachable when YTM does not load.
-- The preload exposes the bridge on `SETTINGS_ORIGIN`; no page runtime is injected there.
+- The settings preload exposes the bridge on `SETTINGS_ORIGIN`; no page runtime is injected there.
 - A failed load shows pear-desktop's error page with a **Retry** (`load-failure.ts`) instead of a blank window; the main window falls back to the home page when the error is the network being offline.
 - `--settings` opens it, also from a second instance. `openSettings()` from the menu, `Ctrl/Cmd+,` or the sidebar entry prefers the in-page overlay and falls back to this window when the runtime is not up.
 
 ## Build
 
-`apps/desktop/electron.vite.config.ts` uses `electron-vite` and the `@pear/vite-plugin` plugin. It produces `out/main/index.js`, `out/preload/index.cjs` (CommonJS because sandboxed preloads require it) and the page bundles embedded as strings. `json.namedExports: false` keeps translation dynamic imports working, and `@michei69/node-smtc` stays external because it is a Windows-only optional native module. Packaged builds minify the main and preload bundles and emit no source maps; dev builds keep inline maps (the dev scripts also set `NODE_OPTIONS=--enable-source-maps`).
+`apps/desktop/electron.vite.config.ts` uses `electron-vite` and the `@pear/vite-plugin` plugin. It produces `out/main/index.js`, two preload bundles in CommonJS (sandboxed preloads require it) — `out/preload/index.cjs` (the YTM bridge plus the page runtime it injects) and `out/preload/settings.cjs` (the bridge-only settings window preload) — and the page bundles embedded as strings. `json.namedExports: false` keeps translation dynamic imports working, and `@michei69/node-smtc` stays external because it is a Windows-only optional native module. Packaged builds minify the main and preload bundles and emit no source maps; dev builds keep inline maps (the dev scripts also set `NODE_OPTIONS=--enable-source-maps`).
 
 The Vite plugin (`packages/vite-plugin-pear/src/index.ts`) generates four virtual modules:
 

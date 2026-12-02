@@ -80,6 +80,12 @@ export default defineConfig(({ mode }) => {
         minify: !isDev,
         sourcemap: isDev ? "inline" : false,
         rollupOptions: {
+          // The settings window gets a bridge-only preload: it does not need the
+          // page runtime's large embedded string.
+          input: {
+            index: resolve(import.meta.dirname, "src/preload/index.ts"),
+            settings: resolve(import.meta.dirname, "src/preload/settings.ts"),
+          },
           // Sandboxed preloads must be CommonJS.
           output: { format: "cjs", entryFileNames: "[name].cjs" },
         },
