@@ -58,6 +58,22 @@ describe("buildDebugInfo", () => {
     expect(report).toContain('payload: {"a":1,"list":[1,2]} (overridden)');
   });
 
+  test("prints the page's client versions when the page is there, and drops them without it", () => {
+    const without = buildDebugInfo(META, [], {}, {});
+    expect(without).not.toContain("Client version");
+    expect(without).not.toContain("Innertube client version");
+
+    const pageWindow = globalThis.window as { __pearFeatureFlags?: unknown };
+    pageWindow.__pearFeatureFlags = { playerClientVersion: () => "1.2.3", clientVersion: () => "4.5.6" };
+    try {
+      const report = buildDebugInfo(META, [], {}, {});
+      expect(report).toContain("Client version: 1.2.3");
+      expect(report).toContain("Innertube client version: 4.5.6");
+    } finally {
+      delete pageWindow.__pearFeatureFlags;
+    }
+  });
+
   test("carries the app, machine and plugin lines", () => {
     const report = buildDebugInfo(META, ["Tray", "Crossfade"], {}, {});
     expect(report).toContain("Pear Desktop v4.0.0 (beta 1a2b3c4)");

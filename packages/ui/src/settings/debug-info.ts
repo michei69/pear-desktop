@@ -5,7 +5,7 @@ import { flagOverrides, type Flags } from "@pear/sdk/core-config";
 import type { AppDebugInfo } from "@pear/sdk/protocol";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { SettingsModel, SiteFlags } from "../model.ts";
-import { clientVersion } from "./live-flags.ts";
+import { clientVersion, liveFeatureFlags, playerClientVersion } from "./live-flags.ts";
 
 export const storedFlagList = (model: SettingsModel): string[] => {
   const list = model.core("site")?.config.siteFlags;
@@ -57,7 +57,8 @@ export function buildDebugInfo(meta: AppDebugInfo, plugins: string[], served: Fl
     `${meta.name} v${meta.version} (${meta.build})`,
     `Platform: ${meta.platform} (${meta.arch}), ${meta.osVersion}`,
     `Electron: ${meta.versions.electron} · Chromium: ${meta.versions.chrome} · Node: ${meta.versions.node}`,
-    `Innertube client version: ${clientVersion()}`,
+    // The page config only exists in YTM; without it the client versions are unknown.
+    ...(liveFeatureFlags() ? [`Client version: ${playerClientVersion()}`, `Innertube client version: ${clientVersion()}`] : []),
     `CPU: ${meta.cpu.model} (${meta.cpu.threads} threads)`,
     `GPU: ${meta.gpu.renderer ?? meta.gpu.vendor ?? "unknown"}${driver}`,
     `Memory: ${mb(total)} total (main ${mb(memory.main)}, renderers ${mb(memory.renderers)}, gpu ${mb(memory.gpu)})`,
