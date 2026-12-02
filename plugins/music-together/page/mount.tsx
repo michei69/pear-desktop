@@ -71,8 +71,16 @@ export function mountTogether(ctx: Ctx) {
     );
   };
 
+  // Other plugins that fade/skip read this and stand down during a session.
+  const syncRoomMode = () => {
+    const mode = together.mode;
+    if (mode === "disconnected") delete document.documentElement.dataset.pearMusicTogether;
+    else document.documentElement.dataset.pearMusicTogether = mode;
+  };
+
   const draw = () => {
     if (stopped) return;
+    syncRoomMode();
     render(<LauncherButton together={together} open={open && !closing} onClick={togglePanel} />, launcher.root);
     const anchor = launcher.host.getBoundingClientRect();
     render(
@@ -189,6 +197,7 @@ export function mountTogether(ctx: Ctx) {
   ctx.onCleanup(() => {
     stopped = true;
     if (closeTimer !== undefined) clearTimeout(closeTimer);
+    delete document.documentElement.dataset.pearMusicTogether;
     together.stop();
     render(null, launcher.root);
     render(null, overlay.root);

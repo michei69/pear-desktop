@@ -74,6 +74,10 @@ export async function startCrossfade(ctx: Ctx) {
   };
 
   const startFadeIn = () => {
+    if (roomActive()) {
+      fader.hold(1);
+      return;
+    }
     pendingFadeIn = false;
     const duration = ctx.config.fadeInDuration / 1000 / video.playbackRate;
     if (duration <= 0) {
@@ -125,6 +129,19 @@ export async function startCrossfade(ctx: Ctx) {
     }
   };
 
+  /** A Music Together session (host or guest) owns the timeline: no fades or skips. */
+  const roomActive = () => typeof document !== "undefined" && document.documentElement?.hasAttribute?.("data-pear-music-together") === true;
+  const suspendForRoom = () => {
+    clearAutoTransition();
+    stream.cancelTransition();
+    fader.hold(1);
+    pendingFadeIn = false;
+    fadingIn = null;
+    handoverUntil = 0;
+    skipped = false;
+    handoverTried = false;
+  };
+
   /**
    * The armed transition never navigated (last item of a queue, no next
    * button): give the still-playing track its audio back. `skipped` stays set,
@@ -142,6 +159,7 @@ export async function startCrossfade(ctx: Ctx) {
   };
 
   const skip = () => {
+    if (roomActive()) return;
     if (!handoverTried) {
       ctx.log.info(
         `handover point of ${ctx.player.state.track?.videoId}: ${video.currentTime.toFixed(1)}s of ${video.duration.toFixed(1)}s`,
@@ -177,6 +195,10 @@ export async function startCrossfade(ctx: Ctx) {
   };
 
   const onTime = () => {
+    if (roomActive()) {
+      suspendForRoom();
+      return;
+    }
     const fade = fadeWindow();
     if (!fade || video.paused) return;
     // A URL source's tail is only worth streaming once the track is near its end.
@@ -191,6 +213,10 @@ export async function startCrossfade(ctx: Ctx) {
   };
 
   const resync = () => {
+    if (roomActive()) {
+      suspendForRoom();
+      return;
+    }
     if (ctx.player.state.ad || pendingFadeIn) return;
     stream.preload();
     pruneFadeIn();
@@ -212,6 +238,10 @@ export async function startCrossfade(ctx: Ctx) {
   };
 
   ctx.player.on("trackLoading", (videoId) => {
+    if (roomActive()) {
+      suspendForRoom();
+      return;
+    }
     // A manual skip, a previous, or a navigation interrupts an outgoing fade; the
     // automatic transition is the one that leaves its outgoing track playing. Its
     // splice has already taken the video down, so it must not be cut short here.
@@ -230,6 +260,10 @@ export async function startCrossfade(ctx: Ctx) {
   });
 
   ctx.player.on("trackChange", (track) => {
+    if (roomActive()) {
+      suspendForRoom();
+      return;
+    }
     // A navigation that arrives without `trackLoading` consumes the latch too;
     // otherwise its timeout would restore over the incoming track's fade-in.
     clearAutoTransition();
@@ -239,6 +273,10 @@ export async function startCrossfade(ctx: Ctx) {
   if (initialTrack) stream.prepare(initialTrack.videoId);
 
   const onVideoPlaying = () => {
+    if (roomActive()) {
+      suspendForRoom();
+      return;
+    }
     if (pendingFadeIn && !ctx.player.state.ad) startFadeIn();
     else resync();
   };
@@ -261,6 +299,10 @@ export async function startCrossfade(ctx: Ctx) {
   ctx.onCleanup(() => unbindVideo?.());
 
   ctx.player.on("adChange", (ad) => {
+    if (roomActive()) {
+      suspendForRoom();
+      return;
+    }
     if (ad) {
       // Ads play at full volume and are not the track: the outgoing tail and the
       // silent copy stop, and the crossfade starts again after the ad.

@@ -32,7 +32,11 @@ export function skipAds(ctx: Ctx) {
     if (videoId) content = { videoId, seconds };
   });
 
+  /** A room guest only follows the host's timeline; leave ads alone. */
+  const roomGuest = () => document.documentElement?.dataset?.pearMusicTogether === "guest";
+
   const tick = () => {
+    if (roomGuest()) return;
     const video = ctx.player.video();
     const api = ctx.player.api;
     if (!adBreak || !video || !api) return;
@@ -47,6 +51,7 @@ export function skipAds(ctx: Ctx) {
   };
 
   const begin = () => {
+    if (roomGuest()) return;
     const video = ctx.player.video();
     const api = ctx.player.api;
     if (adBreak || !video || !api) return;
@@ -89,6 +94,8 @@ function rewind(ctx: Ctx, api: YTPlayerApi, ended: AdBreak) {
   if (ctx.signal.aborted || ctx.player.state.ad || api.getVideoData().video_id !== ended.videoId) return;
   const target = rewindTarget(ended.anchor, api.getCurrentTime());
   if (target === undefined) return;
+  // A room guest only follows the host's timeline.
+  if (document.documentElement?.dataset?.pearMusicTogether === "guest") return;
   ctx.log.info(`rewinding ${(api.getCurrentTime() - target).toFixed(1)}s of track played at ad speed`);
   api.seekTo(target, true);
 }

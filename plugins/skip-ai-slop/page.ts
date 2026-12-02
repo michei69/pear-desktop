@@ -354,6 +354,8 @@ export function startSkipAiSlop(ctx: Ctx) {
   }
 
   function trySkip(videoId: string, reason: string) {
+    // A room guest only follows the host's queue.
+    if (document.documentElement?.dataset?.pearMusicTogether === "guest") return;
     // sfw-music may be about to skip the same track: one advance per track.
     if (!claimSkip(videoId, "skip-ai-slop")) return;
     // A rate-limited attempt is not recorded, so the queue scans retry it once

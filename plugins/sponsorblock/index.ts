@@ -333,6 +333,8 @@ export default definePlugin({
 
     /** Jumps past the segment the player is inside, if any. */
     const applySegments = () => {
+      // A room guest only follows the host's timeline.
+      if (document.documentElement?.dataset?.pearMusicTogether === "guest") return;
       refresh();
       if (segments.length === 0 || ctx.player.state.ad || api.getVideoData().video_id !== videoId) return;
       // A seek in flight reports positions on the way to its target.

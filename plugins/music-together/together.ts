@@ -21,6 +21,7 @@ import {
   type Account,
   type Profile,
   type VideoData,
+  avatarUrl,
 } from "./types.ts";
 
 /** What the session needs from the page, so tests can fake it. */
@@ -39,6 +40,7 @@ export interface RoomLike {
   kickUser(userId: string, reason?: string): void;
   hostPublish(action: PlaybackActionPayload): void;
   guestAction(action: PlaybackActionPayload): void;
+  requestSync(): void;
   leaveRoom(): void;
   close(): void;
 }
@@ -243,7 +245,7 @@ export class Together {
       people.push({
         id: member.userId,
         name: member.username,
-        thumbnail: `https://ui-avatars.com/api/?name=${encodeURIComponent(member.username)}&background=random`,
+        thumbnail: avatarUrl(member.username),
         host: member.isHost,
         connected: member.isConnected,
         roomUserId: member.userId,
@@ -308,7 +310,7 @@ export class Together {
       id,
       handleId: `#listen-together:${member.userId}`,
       name: member.username,
-      thumbnail: `https://ui-avatars.com/api/?name=${encodeURIComponent(member.username)}&background=random`,
+      thumbnail: avatarUrl(member.username),
     };
   }
 
@@ -1059,7 +1061,25 @@ export class Together {
     this.#guardPlayerApi(player, generation);
     const onVideoData = () => this.#applyRoomWanted();
     player.addEventListener("videodatachange", onVideoData);
-    this.#roomWatch = () => player.removeEventListener("videodatachange", onVideoData);
+    // At the end of a track the guest must not replay it locally while the host
+    // moves on. Ask for the room state once, then let the host's change_track load.
+    let ended = false;
+    const onState = () => {
+      if (this.room?.isHost) return;
+      if (player.getPlayerState() === 0) {
+        if (!ended) {
+          ended = true;
+          this.room?.requestSync();
+        }
+      } else {
+        ended = false;
+      }
+    };
+    player.addEventListener("onStateChange", onState);
+    this.#roomWatch = () => {
+      player.removeEventListener("videodatachange", onVideoData);
+      player.removeEventListener("onStateChange", onState);
+    };
     // The slider's own update path sets the value and the audio; block it too.
     const bar = document.querySelector<HTMLElement & { updateVolume: (volume: number) => void }>("ytmusic-player-bar");
     if (bar?.updateVolume) {
@@ -1067,14 +1087,9 @@ export class Together {
         this.#controlLock.push(
           patchMethod(bar, "updateVolume", (original) => (volume: number) => {
             if (!this.#env.syncHostVolume() || this.#allowPlayer > 0) return original.call(bar, volume);
-            // Put the slider back where the host left it.
-            const current = this.#env.player()?.getVolume() ?? 0;
-            this.#allowPlayer += 1;
-            try {
-              original.call(bar, current);
-            } finally {
-              this.#allowPlayer -= 1;
-            }
+            // Refuse the local change. Do not write the slider back from inside
+            // this event: YTM's slider fires another immediate change, which
+            // recursed until the stack overflowed.
             return undefined;
           }),
         );
@@ -1131,14 +1146,8 @@ export class Together {
             if (name === "setVolume" || name === "syncVolume") {
               if (!this.#env.syncHostVolume()) return original.apply(api, args);
               if (this.#allowPlayer > 0) return original.apply(api, args);
-              // A local attempt was refused; restore the slider to the host level.
-              const current = this.#env.player()?.getVolume() ?? 0;
-              this.#allowPlayer += 1;
-              try {
-                this.#env.setVolume(current);
-              } finally {
-                this.#allowPlayer -= 1;
-              }
+              // Refuse the local change; writing it back here re-entered the
+              // slider's immediate-change handler until the stack overflowed.
               return undefined;
             }
             if (this.#allowPlayer > 0) return original.apply(api, args);
@@ -1150,7 +1159,8 @@ export class Together {
             // for the state already in force; letting it through keeps YTM's UI
             // and its buffering recovery honest without allowing a desync.
             const sameState = (name === "playVideo" && wanted?.playing) || (name === "pauseVideo" && wanted && !wanted.playing);
-            if (sameState && this.#env.player()?.getVideoData()?.video_id === wanted.trackId) {
+            const player = this.#env.player();
+            if (sameState && player?.getVideoData()?.video_id === wanted.trackId && player.getPlayerState() !== 0) {
               return original.apply(api, args);
             }
             return undefined;

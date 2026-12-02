@@ -20,11 +20,26 @@ export type Permission = "host-only" | "playlist" | "all";
 
 export const PERMISSIONS: readonly Permission[] = ["host-only", "playlist", "all"];
 
+/** The letters a generated avatar shows: one for a single word, first and last otherwise. */
+export function initials(name: string): string {
+  const words = name.trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return "?";
+  const first = words[0]!.charAt(0);
+  const last = words.length > 1 ? words[words.length - 1]!.charAt(0) : "";
+  return (first + last).toUpperCase();
+}
+
+/** A generated avatar from the name's initials (mike -> M, Mike Doe -> MD). */
+export function avatarUrl(name: string): string {
+  const value = initials(name);
+  return `https://ui-avatars.com/api/?name=${encodeURIComponent(value)}&length=${value.length}&background=random`;
+}
+
 export const getDefaultProfile = (connectionID: string, id: string = Date.now().toString(), name = `Guest ${id.slice(0, 4)}`): Profile => ({
   id: connectionID,
   handleId: `#music-together:${id}`,
   name,
-  thumbnail: `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=random`,
+  thumbnail: avatarUrl(name),
 });
 
 export type ConnectionEventMap = {

@@ -173,6 +173,7 @@ class FakeRoom implements RoomLike {
   approved: string[] = [];
   rejected: string[] = [];
   kicked: string[] = [];
+  requests = 0;
   left = false;
   joinState: RoomState | undefined;
 
@@ -231,6 +232,10 @@ class FakeRoom implements RoomLike {
 
   guestAction(action: PlaybackActionPayload) {
     this.actions.push(action);
+  }
+
+  requestSync() {
+    this.requests += 1;
   }
 
   leaveRoom() {
@@ -844,6 +849,45 @@ describe("Listen Together rooms", () => {
     const applied = guestQueue.applied.slice(before).map((event) => event.type);
     expect(applied).toContain("MOVE_ITEM");
     expect(applied).not.toContain("UPDATE_ITEMS");
+    guest.stop();
+  });
+
+  test("a room guest asks for a sync at track end and cannot replay on its own", async () => {
+    const player = new FakePlayer();
+    player.state = 1;
+    const room = new FakeRoom();
+    room.joinState = {
+      roomCode: "ROOM1234",
+      hostId: "room-host",
+      users: [],
+      currentTrack: { id: "a", title: "A", artist: "X", duration: 200000 },
+      isPlaying: true,
+      position: 0,
+      lastUpdate: 0,
+      volume: 1,
+      queue: [],
+      revision: 1,
+    };
+    const guest = new Together(environment(new Network(), "guest-id", fakeQueue(), [], { player, room }));
+    await guest.join("ROOM1234");
+    await settle();
+
+    player.state = 0;
+    player.emit("onStateChange");
+    expect(room.requests).toBe(1);
+    // YTM's ended-state play attempt is blocked; the host's change decides.
+    player.playVideo();
+    expect(player.state).toBe(0);
+
+    player.state = 1;
+    player.emit("onStateChange");
+    player.state = 0;
+    player.emit("onStateChange");
+    expect(room.requests).toBe(2);
+
+    // A host repeat/change still plays through the plugin's own path.
+    room.emit("playback", { action: "play", trackId: "a", position: 0 }, "host");
+    expect(player.state).toBe(1);
     guest.stop();
   });
 
