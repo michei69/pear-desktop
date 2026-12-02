@@ -3043,7 +3043,8 @@
       "link-issue": "Report an issue",
       "link-releases": "Releases",
       "link-license": "License",
-      "check-updates": "Check for updates"
+      "check-updates": "Check for updates",
+      "version-client": "Client"
     },
     "settings": {
       "show-button": "Show the settings entry in the sidebar",
