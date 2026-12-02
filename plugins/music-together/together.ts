@@ -160,22 +160,23 @@ export class Together {
    */
   get participants(): Participant[] {
     const people: Participant[] = [];
-    const names = new Set<string>();
+    // When this window hosts, the PeerJS profile below already is the room host.
+    const localHostId = this.connection?.mode === "host" ? this.connection.id : undefined;
+    // A pear guest sees the host as both a PeerJS profile and a room member.
+    const peerNames = new Set(Object.values(this.profiles).map((profile) => profile.name.trim().toLowerCase()));
     for (const profile of Object.values(this.profiles)) {
-      const name = profile.name.trim();
-      if (name) names.add(name.toLowerCase());
       people.push({
         id: profile.id,
         name: profile.name,
         thumbnail: profile.thumbnail,
-        host: profile.id === this.connection?.id,
+        host: profile.id === localHostId,
         connected: true,
       });
     }
     for (const member of this.roomMembers) {
-      const name = member.username.trim();
-      if (name && names.has(name.toLowerCase())) continue;
-      if (name) names.add(name.toLowerCase());
+      // Only the host can be the same person on both transports. Guests with the
+      // same display name (the same account on two devices) are separate people.
+      if (member.isHost && (localHostId || peerNames.has(member.username.trim().toLowerCase()))) continue;
       people.push({
         id: member.userId,
         name: member.username,

@@ -641,6 +641,13 @@ describe("Listen Together rooms", () => {
     expect(host.participants.map((person) => person.name)).toEqual(["host-id", "Metrolist Guest"]);
     expect(host.participants[1]).toMatchObject({ roomUserId: "metrolist-guest", host: false, connected: true });
 
+    // The same account on a Metrolist device has the same name as the host; it
+    // is still a separate person and must be listed.
+    room.users = [...room.users, { userId: "same-name", username: "host-id", isHost: false, isConnected: true }];
+    room.emit("members", room.users);
+    expect(host.participants.map((person) => person.name)).toEqual(["host-id", "Metrolist Guest", "host-id"]);
+    expect(host.participants[2]).toMatchObject({ roomUserId: "same-name", host: false });
+
     room.users = room.users.map((member) => (member.userId === "metrolist-guest" ? { ...member, isConnected: false } : member));
     room.emit("members", room.users);
     expect(host.participants[1]).toMatchObject({ connected: false });
