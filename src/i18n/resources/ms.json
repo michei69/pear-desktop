@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "Pelaksaan plugin gagal {{pluginName}}::{{contextName}}",
-        "executed-at-ms": "Plugin {{pluginName}}::{{contextName}} dilaksanakan pada {{ms}}ms",
-        "initialize-failed": "Gagal untuk memulakan plugin \"{{pluginName}}\"",
-        "load-all": "Memuatkan semua plugin",
-        "load-failed": "Gagal untuk memuatkan \"{{pluginName}}\"",
-        "loaded": "Plugin \"{{pluginName}}\" dimuatkan",
-        "unload-failed": "Gagal untuk memunggah plugin \"{{pluginName}}\"",
-        "unloaded": "Plugin \"{{pluginName}}\" dipunggahkan"
-      }
-    }
-  },
   "language": {
     "code": "ms",
     "local-name": "Bahasa Malaysia",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "Selesai memuat. DevTools dibuka"
-      },
-      "i18n": {
-        "loaded": "i18n dimuatkan"
-      },
-      "second-instance": {
-        "receive-command": "Menerima arahan atas protokol: \"{{command}}\""
-      },
-      "theme": {
-        "css-file-not-found": "Fail CSS \"{{cssFile}}\" tidak wujud, mengabaikan"
-      },
       "unresponsive": {
         "details": "Ralat Tidak Bertindak Balas!\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "Membersihkan cache aplikasi"
-      },
-      "window": {
-        "tried-to-render-offscreen": "Tetingkap cuba dirender di luar skrin, windowSize={{windowSize}}, displaySize={{displaySize}}, position={{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "Nanti",
           "restart-now": "Restart Sekarang"
-        },
-        "detail": "\"{{pluginName}}\" plugin memerlukan mula semula untuk ambil keberkesanan",
-        "message": "\"{{pluginName}}\" perlu dimulakan semula",
-        "title": "Mulakan Semula Diperlukan"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "Kami memohon maaf atas kesulitan! sila pilih apa yang perlu dilakukan:",
         "message": "Aplikasi Tidak Responsif",
-        "title": "Window Tidak Responsif",
-        "details": "Sebab: {{error}}"
+        "title": "Window Tidak Responsif"
       },
       "update-available": {
         "buttons": {
           "disable": "Lumpuhkan Kemas Kini",
-          "download": "Muat Turun",
-          "ok": "OK"
+          "ok": "OK",
+          "install": "Muat Turun dan Pasang",
+          "release": "Lihat Versi"
         },
         "detail": "Versi baharu kini tersedia dan boleh dimuat turun di {{downloadLink}}",
         "message": "Versi baharu kini tersedia",
@@ -98,6 +63,24 @@
         "detail": "Menukar kembali boleh menetapkan semula sesetengah tetapan: beralih daripada versi yang lebih baharu kepada yang lebih lama tidak menjalankan migrasi dan boleh menyebabkan tetapan baharu tidak dapat dibaca.",
         "confirm": "Tukar kepada stabil",
         "cancel": "Batal"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "Mulakan Semula Sekarang",
+          "later": "Nanti"
+        },
+        "title": "Kemas Kini Dimuat Turun",
+        "message": "Versi {{version}} telah dimuat turun.",
+        "detail": "Mulakan semula aplikasi untuk memasang kemas kini."
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "OK",
+          "release": "Lihat Versi"
+        },
+        "title": "Muat Turun Kemas Kini Gagal",
+        "message": "Kemas kini tidak dapat dimuat turun.",
+        "detail": "Anda boleh memuat turun kemas kini secara manual dari halaman keluaran GitHub."
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "Belakang",
           "go-forward": "Depan",
           "quit": "Keluar",
-          "restart": "Mula Semula Aplikasi",
-          "open-settings": "Buka Tetapan"
+          "restart": "Mula Semula Aplikasi"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "Tetapkan proksi",
                 "prompt": {
-                  "label": "Masukkan Alamat Proksi: (biarkan kosong untuk menyahdayakan)",
-                  "placeholder": "Contoh: SOCKS5://127.0.0.1:9999",
-                  "title": "Set proksi"
+                  "placeholder": "Contoh: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "Togol DevTools",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "Sentiasa di atas",
-          "auto-update": "Kemas Kini Automatik",
           "hide-menu": {
-            "dialog": {
-              "message": "Menu akan disembunyikan pada pelancaran seterusnya, gunakan [Alt] untuk menunjukkannya (atau backtick [`] jika menggunakan dalam aplikasi-menu)",
-              "title": "Sembunyikan Menu Diaktifkan"
-            },
             "label": "Sembunyikan Menu"
           },
           "language": {
-            "dialog": {
-              "message": "Bahasa akan ditukar selepas dimulakan semula",
-              "title": "Bahasa diubah"
-            },
-            "label": "Bahasa",
-            "submenu": {
-              "to-help-translate": "Ingin membantu menterjemah? Klik di sini",
-              "sync": {
-                "label": "Segerakkan bahasa",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Daripada \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Ke \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "Bahasa Tidak Ditukar",
-                    "message": "Bahasa atau lokasi belum wujud dalam aplikasi."
-                  }
-                }
-              }
-            }
+            "label": "Bahasa"
           },
           "resume-on-start": "Mulakan semula lagu terakhir apabila aplikasi dimulakan",
           "single-instance-lock": "Kunci Kejadian Tunggal",
@@ -175,24 +130,11 @@
             "label": "Halaman Permulaan",
             "unset": "Nyahset"
           },
-          "tray": {
-            "label": "Dulang",
-            "submenu": {
-              "disabled": "Dilumpuhkan",
-              "enabled-and-hide-app": "Didayakan dan sembunyikan aplikasi",
-              "enabled-and-show-app": "Didayakan dan paparkan aplikasi",
-              "play-pause-on-click": "Main / Hentikan pada klik",
-              "move-to-current-desktop": "Alih ke desktop maya semasa apabila dipaparkan",
-              "force-white-icons": "Paksa penggunaan ikon putih"
-            }
-          },
           "visual-tweaks": {
-            "label": "Pembaikan Visual",
             "submenu": {
               "custom-window-title": {
                 "label": "Tajuk tetingkap tersuai",
                 "prompt": {
-                  "label": "Masukkan tajuk tetingkap tersuai: (biarkan kosong untuk matikan)",
                   "placeholder": "Contoh: {{applicationName}}"
                 }
               },
@@ -205,14 +147,6 @@
               },
               "remove-upgrade-button": "Buang butang naik taraf",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Batalkan",
-                    "remove": "Padam"
-                  },
-                  "remove-theme": "Adakah anda pasti mahu mengalih keluar tema tersuai?",
-                  "remove-theme-message": "Ini akan membuang tema tersuai"
-                },
                 "label": "Tema",
                 "submenu": {
                   "import-css-file": "Import fail CSS tersuai",
@@ -221,7 +155,6 @@
                     "label": "Warna"
                   },
                   "presets": {
-                    "label": "Pratetap",
                     "default": "Lalai",
                     "custom": "Tersuai"
                   },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "Kemas Kini",
-            "check": "Semak kemas kini",
             "auto-update": "Semak kemas kini secara automatik",
             "channel": {
               "label": "Saluran kemas kini",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "Pautan dikongsi",
             "submenu": {
               "strip-music": "Buang 'music.'",
               "strip-si": "Buang '&si='"
             }
-          }
+          },
+          "keep-shuffle": "Kekalkan acak",
+          "settings": "Tetapan"
         }
       },
       "plugins": {
-        "enabled": "Didayakan",
-        "label": "Pemalam",
-        "new": "BARU"
+        "label": "Pemalam"
       },
       "view": {
         "label": "Pandangan",
@@ -282,7 +212,8 @@
       "like": "Suka",
       "dislike": "Tidak suka",
       "unlike": "tidak seperti",
-      "undislike": "Nyah suka"
+      "undislike": "Nyah suka",
+      "hide": "Sembunyikan tetingkap"
     },
     "themes": {
       "consent": {
@@ -292,28 +223,26 @@
         "allow": "Jalankan tema ini",
         "cancel": "Batal"
       }
+    },
+    "error-page": {
+      "message": "Tidak dapat memuatkan {{applicationName}}… Internet terputus?",
+      "retry": "Cuba Lagi"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Jika iklan dimainkan, ia meredamkan audio dan menetapkan kelajuan main semula kepada 16x",
-      "name": "Kelajuan Iklan"
-    },
     "album-actions": {
       "description": "Menambah butang Suka dan Tidak Suka pada semua lagu dalam senarai main atau album",
-      "name": "Tindakan Album"
+      "name": "Tindakan Album",
+      "like": "Suka semua",
+      "unlike": "Buang semua suka",
+      "dislike": "Tidak suka semua",
+      "undislike": "Buang semua tidak suka",
+      "progress": "{{action}} ({{pending}} daripada {{total}})",
+      "loading": "Memuatkan senarai penuh… ({{loaded}} trek)",
+      "too-long": "Senarai ini terlalu panjang untuk dimuatkan sepenuhnya. Tatal ke hujung dan cuba lagi."
     },
     "album-color-theme": {
       "description": "Menggunakan tema dinamik dan kesan visual berdasarkan palet warna album",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "Nisbah campuran warna",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "Benarkan penyesuaian tema bar carian"
-      },
       "name": "Tema Warna Album",
       "settings": {
         "ratio": {
@@ -322,62 +251,124 @@
         "enableSeekbar": {
           "label": "Benarkan penyesuaian tema bar carian"
         }
+      },
+      "menu": {
+        "open": "Tema warna album…"
       }
     },
     "ambient-mode": {
       "description": "Menggunakan kesan pencahayaan dengan menghantar warna lembut daripada video, ke latar belakang skrin anda",
+      "name": "Mod Sekitaran",
       "menu": {
-        "blur-amount": {
-          "label": "Jumlah Kekaburan",
-          "submenu": {
-            "pixels": "{{blurAmount}}piksel"
-          }
-        },
-        "buffer": {
-          "label": "Buffer",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "Kelegapan",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "Tetapan mod ambien"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "Kelancaran peralihan",
+          "description": "Berapa lama masa yang diambil oleh cahaya untuk mengikuti video."
         },
         "quality": {
-          "label": "Kualiti",
-          "submenu": {
-            "pixels": "{{kualiti}} piksel"
-          }
+          "label": "Kualiti"
         },
         "size": {
-          "label": "Saiz",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "Saiz"
+        },
+        "buffer": {
+          "label": "Kadar bingkai"
+        },
+        "opacity": {
+          "label": "Ketelusan"
+        },
+        "blur": {
+          "label": "Kabur"
+        },
+        "fullscreen": {
+          "label": "Isi tetingkap",
+          "description": "Biarkan cahaya video meliputi keseluruhan halaman pemain."
+        },
+        "extendSidebar": {
+          "label": "Lanjutkan melepasi bar sisi",
+          "description": "Biarkan cahaya melintasi di bawah bar sisi dan bukannya di sebelahnya, dengan membuang latar belakang bar sisi."
+        },
+        "style": {
+          "label": "Gaya",
+          "description": "Pilih cara cahaya ambien dilukis.",
+          "options": {
+            "standard": "Standard",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "Kelancaran transisi",
-          "submenu": {
-            "during": "Semasa {{masaInterpolasi}}s"
+        "barDetection": {
+          "label": "Abaikan bar hitam",
+          "description": "Melangkau bar kotak surat hitam dan kotak tiang semasa melukis ambilight."
+        },
+        "brightness": {
+          "label": "Kecerahan"
+        },
+        "contrast": {
+          "label": "Kontras"
+        },
+        "saturation": {
+          "label": "Ketepuan"
+        },
+        "theme": {
+          "label": "Tema",
+          "description": "Nada yang dicampur pada ambilight untuk memastikan halaman tetap boleh dibaca.",
+          "options": {
+            "auto": "Auto",
+            "light": "Cahaya",
+            "dark": "Gelap"
           }
         },
-        "use-fullscreen": {
-          "label": "Menggunakan skrin penuh"
+        "dimming": {
+          "label": "Penggelapan",
+          "description": "Tahap kekuatan tona tema menindih ambilight."
+        },
+        "fadeStart": {
+          "label": "Permulaan pudar keluar",
+          "description": "Di mana ambilight mula pudar ke arah pinggir halaman (100%: tiada pudar)."
+        },
+        "fadeCurve": {
+          "label": "Lengkung pudar keluar",
+          "description": "Bentuk pudar ke arah pinggir halaman."
+        },
+        "fadeIn": {
+          "label": "Tempoh pudar masuk"
+        },
+        "sync": {
+          "label": "Penyegerakan",
+          "description": "Dinyahkod: satu pemasa. Paparan: penyegaran skrin. Video: panggilan balik bingkai video itu sendiri.",
+          "options": {
+            "decoded": "Dinyahkod",
+            "display": "Paparan",
+            "video": "Video"
+          }
+        },
+        "energySaver": {
+          "label": "Jimat tenaga untuk video statik",
+          "description": "Melangkau lukisan semula semasa bingkai video tidak berubah."
         }
-      },
-      "name": "Mod Sekitaran"
+      }
     },
     "amuse": {
       "description": "Menambahkan sokongan {{applicationName}} untuk widget sedang dimain Amuse oleh 6K Labs",
       "name": "Terhibur",
       "response": {
         "query": "API server Amuse telah berjalan. GET /query untuk mendapatkan maklumat lagu."
+      },
+      "settings": {
+        "port": {
+          "label": "Port",
+          "description": "Amuse menjangkakan 9863."
+        },
+        "hostname": {
+          "label": "Alamat untuk didengar",
+          "description": "127.0.0.1 mengehadkannya kepada komputer ini. Kosong atau 0.0.0.0 mendengar pada setiap alamat, seperti yang dilakukan oleh pear-desktop.",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "api-server": {
-      "description": "Perlukan server API untuk mengawal pemain",
       "dialog": {
         "request": {
           "buttons": {
@@ -385,7 +376,8 @@
             "deny": "Nafi"
           },
           "message": "Benarkan {{ID}} {{origin}} untuk akses API?",
-          "title": "Permintaan pemberian kuasa kepada API"
+          "title": "Permintaan pemberian kuasa kepada API",
+          "detail": "Anda boleh membatalkan akses dalam tetapan pelayan API."
         }
       },
       "menu": {
@@ -404,17 +396,14 @@
           "label": "Nama perumah"
         },
         "https": {
-          "label": "HTTPS & Sijil",
           "submenu": {
             "cert": {
-              "dialogTitle": "Pilih fail sijil HTTPS",
               "label": "Fail sijil (.crt/.pem)"
             },
             "enable-https": {
               "label": "Dayakan HTTPS"
             },
             "key": {
-              "dialogTitle": "Pilih fail kunci peribadi HTTPS",
               "label": "Fail kunci peribadi (.key/.pem)"
             }
           }
@@ -426,76 +415,88 @@
           "label": "Pelayan MCP",
           "description": "Hidangkan API v2 sebagai alat MCP di /mcp. Menggunakan kebenaran yang sama seperti API yang lain."
         }
-      },
-      "name": "Server API [Beta]",
-      "prompt": {
-        "hostname": {
-          "label": "Masukkan nama perumah (seperti 0.0.0.0) untuk server API:",
-          "title": "Nama perumah"
-        },
-        "port": {
-          "label": "Masukkan port untuk API server:",
-          "title": "Port"
-        }
-      },
-      "settings": {
-        "choose-file": "Pilih fail…"
       }
     },
     "audio-compressor": {
       "description": "Laksanakan pemampatan untuk audio (mengurangkan kelantangan bagi bahagian signal yang kuat dan menaikkan kelantangan untuk bahagian yang lembut)",
       "name": "Pemampat Audio",
       "menu": {
-        "auto-track-gain": "Gain trek automatik (kuatkan trek senyap)",
-        "maximum-gain": {
-          "label": "Gain maksimum"
+        "auto-track-gain": "Gain trek automatik (kuatkan trek senyap)"
+      },
+      "settings": {
+        "threshold": {
+          "label": "Ambang"
+        },
+        "ratio": {
+          "label": "Nisbah"
+        },
+        "knee": {
+          "label": "Lutut"
+        },
+        "attack": {
+          "label": "Serangan"
+        },
+        "release": {
+          "label": "Pelepasan"
+        },
+        "autoTrackGain": {
+          "label": "Menyamaratakan kelantangan trek",
+          "description": "Meningkatkan lagu yang senyap mengikut kelantangan yang dilaporkan oleh YTM untuknya, selepas pemampatan."
+        },
+        "maxTrackGainDb": {
+          "label": "Peningkatan maksimum",
+          "description": "Jangan sekali-kali meningkatkan lagu melebihi had ini."
         }
       }
     },
     "auth-proxy-adapter": {
       "description": "Sokongan untuk penggunaan perkhidmatan proksi pengesahan",
-      "menu": {
-        "disable": "Matikan adapter proksi",
-        "enable": "Nyalakan adapter proksi",
-        "hostname": {
-          "label": "Nama perumah"
-        },
-        "port": {
-          "label": "Port"
-        }
-      },
       "name": "Adapter Auth Proksi",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "Alamat proksi",
+          "description": "http://, https://, socks4:// atau socks5://. Kredensial juga boleh menjadi sebahagian daripada alamat.",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "Nama Pengguna"
+        },
+        "password": {
+          "label": "Kata Laluan"
+        },
+        "bypass": {
+          "label": "Senarai pintasan",
+          "description": "Hos yang dipisahkan dengan koma dan akan bersambung secara langsung. <local> bermaksud nama hos biasa seperti localhost.",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "label": "Nyatakan nama hos untuk server proksi tempatan (memerlukan mulakan semula):",
-          "title": "Nama hos proksi"
+          "label": "Alamat penyesuai",
+          "description": "Chromium tidak boleh log masuk ke proksi SOCKS, jadi Pear Desktop menjalankan penyesuai tempatan untuk melakukannya. Di sinilah ia mendengar."
         },
         "port": {
-          "label": "Masukkan port untuk server proksi tempatan (memerlukan restart):",
-          "title": "Port Proksi"
+          "label": "Pelabuhan penyesuai",
+          "description": "0 akan memilih pelabuhan yang kosong."
         }
       }
     },
     "blur-nav-bar": {
       "description": "Menjadikan bar navigasi telus dan kabur",
-      "name": "Kaburkan Bar navigasi"
-    },
-    "bypass-age-restrictions": {
-      "description": "Pintas verifikasi umur Music Player",
-      "name": "Pintas Sekatan Umur"
+      "name": "Kaburkan Bar navigasi",
+      "settings": {
+        "blur": {
+          "label": "Jejari kabur"
+        },
+        "opacity": {
+          "label": "Ketelusan latar belakang"
+        }
+      }
     },
     "captions-selector": {
       "description": "Pemilih kapsyen untuk trek audio {{applicationName}}",
-      "menu": {
-        "autoload": "Pilih kapsyen terakhir diguna secara automatik",
-        "disable-captions": "Tiada kapsyen secara lalai"
-      },
       "name": "Pemilih kapsyen",
       "prompt": {
         "selector": {
-          "label": "Bahasa kapsyen sekarang: {{bahasa}}",
-          "none": "Tiada",
-          "title": "Pilih bahasa kapsyen"
+          "none": "Tiada"
         }
       },
       "templates": {
@@ -508,69 +509,71 @@
       },
       "settings": {
         "autoload": {
-          "label": "Pilih kapsyen terakhir diguna secara automatik"
+          "label": "Pilih kapsyen terakhir diguna secara automatik",
+          "description": "Mengaktifkan bahasa pilihan untuk setiap trek yang menyertainya."
         },
         "disableCaptions": {
           "label": "Tiada kapsyen secara lalai"
+        },
+        "lastCaptionsCode": {
+          "label": "Bahasa pilihan",
+          "description": "Kod bahasa, akan diingati apabila anda memilih sari kata.",
+          "placeholder": "en"
         }
-      }
+      },
+      "menu": {
+        "settings": "Tetapan sari kata"
+      },
+      "heading": "Sari kata"
     },
     "clock": {
       "description": "Tambah jam pada bar navigasi",
-      "menu": {
-        "format": {
-          "24-hour-format": "Format 24 jam",
-          "display-seconds": "Paparkan saat",
-          "label": "Format"
-        }
-      },
       "name": "Jam",
       "settings": {
-        "hour-12": "Guna format 12 jam",
         "displaySeconds": {
           "label": "Paparkan saat"
         },
         "hour12": {
           "label": "Guna format 12 jam"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "Suis saat",
+        "toggle-24-hour-format": "Tukar format 24 jam"
       }
-    },
-    "compact-sidebar": {
-      "description": "Sentiasa tetapkan bar sisi dalam mod padat",
-      "name": "Bar Sisi Padat"
     },
     "crossfade": {
       "description": "Pudar silang antara lagu",
-      "menu": {
-        "advanced": "Maju"
-      },
       "name": "Pudar Selang [Beta]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "Pudar dalam tempoh (ms)",
-            "fade-out-duration": "Tempoh pudar (ms)",
-            "fade-scaling": {
-              "label": "Penskalaan pudar",
-              "linear": "Linear",
-              "logarithmic": "Logaritma",
-              "equal-power": "Kuasa Sama"
-            },
-            "seconds-before-end": "Pudar silang N saat sebelum tamat"
-          },
-          "title": "Opsi pudar silang"
-        }
+      "menu": {
+        "options": "Pilihan silang pudar"
       },
       "settings": {
-        "fade-in": "Pudar masuk",
-        "fade-out": "Pudar keluar",
-        "seconds-before-end": "Mula sebelum tamat",
-        "fade-scaling": "Penskalaan pudar",
-        "scaling": {
-          "linear": "Linear",
-          "logarithmic": "Logaritma"
+        "fadeInDuration": {
+          "label": "Pudar masuk"
         },
-        "seconds-before-end-description": "Saat sebelum tamat trek apabila pudar silang ke trek seterusnya bermula"
+        "fadeOutDuration": {
+          "label": "Pudar keluar"
+        },
+        "secondsBeforeEnd": {
+          "label": "Langkau ke trek seterusnya",
+          "description": "Saat sebelum tamat; pertukaran ke trek seterusnya berlaku di situ."
+        },
+        "fadeScaling": {
+          "label": "Lengkung pudar",
+          "options": {
+            "linear": "Linear",
+            "logarithmic": "Logaritma (bunyi lebih sekata)",
+            "equalPower": "Kuasa sama (tiada penurunan antara trek)"
+          }
+        },
+        "dynamicRange": {
+          "label": "Julat logaritma"
+        },
+        "streamUrlOnly": {
+          "label": "Sentiasa gunakan URL strim",
+          "description": "Jangan sekali-kali muat turun trek penuh ke dalam memori. Pelayar akan menstrimnya sebagai ganti. Terpakai pada trek yang baru dimuatkan."
+        }
       }
     },
     "custom-output-device": {
@@ -581,8 +584,25 @@
       "name": "Peranti Output Tersuai",
       "prompt": {
         "device-selector": {
-          "label": "Pilih peranti media output yang akan digunakan",
           "title": "Pilih Peranti Output"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "Pemilih peranti dalam bar pemain"
+        },
+        "output": {
+          "label": "Peranti output",
+          "description": "Nama peranti; pilih satu daripada butang pembesar suara dalam bar pemain. Jika kosong, tetapan lalai sistem akan digunakan.",
+          "placeholder": "Tetapan lalai sistem"
+        }
+      },
+      "system-default": "Tetapan lalai sistem",
+      "unnamed-output": "Output {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "Pilih peranti output…",
+          "description": "Buka senarai peranti daripada bar pemain."
         }
       }
     },
@@ -594,27 +614,20 @@
       "name": "Matikan automain",
       "settings": {
         "applyOnce": {
-          "label": "Terpakai hanya pada permulaan"
+          "label": "Terpakai hanya pada permulaan",
+          "description": "Jeda hanya trek pertama selepas aplikasi dimulakan, kemudian main seperti biasa."
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "Cuba untuk menyambung dengan sambungan aktif",
         "connected": "Disambungkan ke Discord",
         "disconnected": "Diputuskan sambungan daripada Discord"
       },
       "description": "Tunjukkan kepada rakan anda perkara yang anda dengar dengan Rich Presence",
       "menu": {
-        "auto-reconnect": "Auto sambung semula",
         "clear-activity": "Padamkan aktiviti",
-        "clear-activity-after-timeout": "Kosongkan aktiviti selepas tamat masa",
-        "connected": "Tersambung",
-        "disconnected": "Tidak disambungkan",
-        "hide-duration-left": "Sembunyikan tempoh yang tinggal",
-        "hide-github-button": "Sembunyikan Butang pautan GitHub",
         "play-on-application": "Main di {{applicationName}}",
-        "set-inactivity-timeout": "Tetapkan tamat masa tidak aktif",
         "set-status-display-type": {
           "label": "Teks status",
           "submenu": {
@@ -625,12 +638,6 @@
         }
       },
       "name": "Discord Rich Presence",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "Masukkan tamat masa tidak aktif dalam beberapa saat:",
-          "title": "Tetapkan tamat masa tidak aktif"
-        }
-      },
       "settings": {
         "auto-reconnect": "Sambung semula automatik",
         "activity-timeout-enabled": "Kosongkan kehadiran apabila dijeda",
@@ -638,10 +645,12 @@
         "hide-github-button": "Sembunyikan butang “Lihat di GitHub”",
         "hide-duration-left": "Sembunyikan masa berbaki",
         "autoReconnect": {
-          "label": "Sambung semula automatik"
+          "label": "Sambung semula automatik",
+          "description": "Sambung semula secara automatik apabila Discord dimulakan atau dimulakan semula."
         },
         "activityTimeoutEnabled": {
-          "label": "Kosongkan kehadiran apabila dijeda"
+          "label": "Kosongkan kehadiran apabila dijeda",
+          "description": "Buang aktiviti apabila main balik kekal dijeda."
         },
         "activityTimeoutSeconds": {
           "label": "Kosongkan selepas"
@@ -661,25 +670,35 @@
             "name": "Mendengar {{applicationName}}",
             "state": "Sedang mendengar {artist}",
             "details": "Sedang mendengar {tajuk lagu}"
+          },
+          "description": "Apa yang ditunjukkan oleh status senarai ahli anda selepas jenis aktiviti."
+        },
+        "activityType": {
+          "label": "Jenis aktiviti",
+          "options": {
+            "listening": "Sedang mendengar",
+            "playing": "Sedang memainkan",
+            "watching": "Sedang menonton"
           }
+        },
+        "hideWhenPaused": {
+          "label": "Sembunyikan semasa dijeda"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "Padamkan aktiviti"
+          "label": "Padamkan aktiviti",
+          "description": "Buang aktiviti sehingga trek seterusnya atau sehingga main balik disambung semula."
+        },
+        "connect": {
+          "label": "Sambung",
+          "description": "Sambung ke Discord sekarang dan bukannya menunggu percubaan semula seterusnya."
         }
       }
     },
     "do-not-track": {
       "description": "Sekat semua penjejakan secara lalai",
-      "menu": {
-        "blocker": "Penyekat"
-      },
       "name": "Jangan Jejak",
-      "settings": {
-        "cache": "Simpan cache senarai sekatan",
-        "disable-default-lists": "Lumpuhkan senarai sekatan lalai"
-      },
       "dialog": {
         "reload": {
           "title": "Muat semula halaman",
@@ -687,97 +706,475 @@
           "detail": "Peraturan rangkaian dikemas kini tanpa memulakan semula aplikasi. Muat semula halaman untuk menggunakan sepenuhnya perubahan pada penapis halaman. Main balik mungkin terganggu. Anda boleh memuat semula kemudian.",
           "reload-now": "Muat semula halaman sekarang"
         }
+      },
+      "menu": {
+        "title": "Jangan Jejaki…",
+        "custom-enabled": "Gunakan senarai dan peraturan tersuai",
+        "no-files": "Belum ada fail dalam folder senarai sekatan",
+        "open-folder": "Buka folder senarai sekatan"
+      },
+      "settings": {
+        "blocker": {
+          "label": "Profil",
+          "description": "Lite membuang iklan dan penempatan penjejakan daripada data pemain. Balanced menambah senarai privasi yang disertakan; strict juga menyekat main balik dan telemetri tingkah laku.",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "Seimbang",
+            "Strict": "Ketat"
+          }
+        },
+        "cache": {
+          "label": "Simpan senarai sekatan dalam cache",
+          "description": "Mula menyekat serta-merta semasa pelancaran; senarai dikemas kini di latar belakang."
+        },
+        "additionalBlockLists": {
+          "label": "Senarai sekatan tambahan",
+          "description": "URL senarai tambahan dalam sintaks Adblock Plus / uBlock.",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "Nyahaktifkan senarai sekatan lalai",
+          "description": "Hanya gunakan senarai yang disertakan dengan profil dan senarai anda sendiri."
+        },
+        "skipAds": {
+          "label": "Langkau iklan yang masih dimainkan",
+          "description": "Melaluinya dalam sekelip mata, dalam mod senyap, tanpa mengganggu trek."
+        },
+        "cosmeticFilters": {
+          "label": "Penapis kosmetik",
+          "description": "Pensembunyian elemen dalam senarai; skrip kecil mungkin memotong permulaan trek.",
+          "options": {
+            "off": "Mati",
+            "styles": "Sembunyikan elemen",
+            "all": "Sembunyikan elemen dan jalankan skrip kecil"
+          }
+        },
+        "customEnabled": {
+          "label": "Senarai dan peraturan tersuai",
+          "description": "Gunakan senarai jarak jauh, peraturan dalam talian dan senarai tempatan anda sendiri di atas profil."
+        },
+        "additionalBlockListRules": {
+          "label": "Peraturan dalam talian",
+          "description": "Peraturan Adblock Plus / uBlock tunggal, satu bagi setiap entri.",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "Senarai sekatan tempatan yang dinyahaktifkan",
+          "description": "Nama fail dalam folder senarai sekatan yang tidak dimuatkan.",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "Senarai sekatan tempatan…",
+          "description": "Pilih fail mana dalam folder senarai sekatan yang akan dimuatkan."
+        }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "message": "Argh! Maaf, muat turun gagal…",
-            "title": "Ralat dalam muat turun!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "detail": "({{playlistSize}} lagu)",
-            "message": "Memuat turun senarai main {{playlistTitle}}",
-            "title": "Memuat turn bermula"
-          }
-        },
         "feedback": {
-          "conversion-progress": "Penukaran: {{percent}}%",
-          "converting": "Menukarkan…",
-          "done": "Selesai: {{filePath}}",
-          "download-info": "Memuat turun {{artist}} - {{title}} [{{videoId}}",
-          "download-progress": "Muat turun: {{percent}}%",
-          "downloading": "Memuat turun…",
-          "downloading-counter": "Memuat turun {{current}}/{{total}}…",
-          "downloading-playlist": "Memuat turun senarai main \"{{playlistTitle}}\" - {{playlistSize}} lagu ({{playlistId}})",
-          "error-while-downloading": "Gagal memuat turun \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Folder {{playlistFolder}} sudah ada",
-          "getting-playlist-info": "Mendapatkan maklumat senarai main…",
-          "loading": "Memuat…",
-          "playlist-has-only-one-song": "Senarai main hanya mempunyai satu item, memuat turunnya terus",
-          "playlist-id-not-found": "ID senarai main tidak dijumpai",
           "playlist-is-empty": "Senarai main kosong",
-          "playlist-is-mix-or-private": "Ralat dalam mendapatkan senarai info main: pastikan ia tidak peribadi atau di dalam senarai main \"Campuran untuk anda\"\n\n{{error}}",
-          "preparing-file": "Menyediakan fail…",
-          "saving": "Menyimpan…",
-          "trying-to-get-playlist-id": "Mencuba untuk mendapatkan ID senarai main: {{playlistId}}",
-          "video-id-not-found": "Video tidak dijumpai",
-          "writing-id3": "Sedang menulis tag ID3…",
           "ffmpeg-missing": "FFmpeg tidak ditemui. Pasang FFmpeg dan pastikan `ffmpeg` berada pada PATH anda untuk memuat turun dalam format ini."
         }
       },
       "description": "Memuat turun audio MP3 / sumber terus dari antara muka",
       "menu": {
-        "choose-download-folder": "Pilih folder muat turun",
-        "download-finish-settings": {
-          "label": "Muat turun selesai",
-          "prompt": {
-            "last-percent": "Selepas peratus x",
-            "last-seconds": "Saat x terakhir",
-            "title": "Konfigurasikan masa untuk memuat turun"
-          },
-          "submenu": {
-            "advanced": "Lanjutan",
-            "enabled": "Dinyalakan",
-            "mode": "Mod masa",
-            "percent": "Peratus",
-            "seconds": "Saat"
-          }
-        },
         "download-playlist": "Muat turun senarai main",
-        "presets": "Pratetap",
-        "skip-existing": "Langkau fail sedia ada"
+        "download-album": "Muat turun album"
       },
       "name": "Pemuat turun",
-      "renderer": {
-        "can-not-update-progress": "Tidak boleh memuat turun perkembangan"
-      },
       "templates": {
         "button": "Memuat turun"
       },
       "settings": {
-        "finish-folder": "Folder untuk muat turun selesai",
-        "finish-folder-description": "Biarkan tidak ditetapkan untuk menggunakan folder muat turun di atas."
+        "format": {
+          "label": "Format",
+          "options": {
+            "mp3": "MP3 (paling serasi)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (kualiti terbaik untuk saiz)",
+            "source": "Seperti strim (tiada penukaran)",
+            "custom": "Kustom"
+          }
+        },
+        "template": {
+          "label": "Nama fail",
+          "description": "Templat output yt-dlp, cth. %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "Letakkan album dan senarai main dalam folder tersendiri"
+        },
+        "skipExisting": {
+          "label": "Langkau lagu yang sudah dimuat turun"
+        },
+        "squareCover": {
+          "label": "Potong seni kulit kepada bentuk segi empat sama"
+        },
+        "autoDownload": {
+          "label": "Muat turun semua yang saya dengar",
+          "description": "Menyimpan setiap lagu sejurus sebelum ia tamat."
+        },
+        "autoDownloadSeconds": {
+          "label": "…selama ini sebelum tamat"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "Laluan ke program yt-dlp.",
+          "placeholder": "Ditemui secara automatik"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "Laluan ke ffmpeg atau foldernya; yt-dlp memerlukannya untuk menukar audio.",
+          "placeholder": "Ditemui secara automatik"
+        },
+        "downloadFolder": {
+          "label": "Folder muat turun",
+          "description": "Biarkan kosong untuk folder Muat Turun anda, seperti pear-desktop.",
+          "placeholder": "Muat Turun"
+        },
+        "playlistMaxItems": {
+          "label": "Lagu maksimum setiap senarai main",
+          "description": "0 bermaksud tiada had."
+        },
+        "autoDownloadMode": {
+          "label": "Apabila",
+          "options": {
+            "seconds": "Menjelang akhir",
+            "percent": "Selepas dimainkan sebahagiannya"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…selepas bahagian ini dimainkan"
+        },
+        "autoDownloadFolder": {
+          "label": "Folder untuk ini",
+          "description": "Biarkan kosong untuk menggunakan folder muat turun.",
+          "placeholder": "Folder muat turun"
+        },
+        "customArgs": {
+          "label": "Hujah ffmpeg",
+          "description": "Dihantar kepada ffmpeg semasa penukaran, cth. -b:a 320k.",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "Sambungan",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis atau wav; kosong akan mengekalkan format penstriman.",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "Muat turun dengan akaun saya",
+          "description": "Membolehkan muat turun mengakses senarai main peribadi, lagu yang disukai dan lagu yang dihadkan mengikut umur, seperti yang dilakukan oleh pear-desktop."
+        },
+        "engine": {
+          "label": "Muat turun dengan",
+          "description": "Penurun terbina dalam tidak memerlukan program lain; yt-dlp akan mengambil alih untuk lagu yang tidak dapat diperolehinya. Format Tersuai sentiasa menggunakan yt-dlp.",
+          "options": {
+            "auto": "Terbina dalam, kemudian yt-dlp",
+            "yt-dlp": "Hanya yt-dlp"
+          }
+        },
+        "lyrics": {
+          "label": "Tambah lirik pada fail",
+          "description": "Menggunakan urutan penyedia synced-lyrics apabila tersedia, kemudian LRCLib. Hanya penurun terbina dalam yang akan menambahnya."
+        },
+        "lyricsFile": {
+          "label": "Simpan juga lirik yang disegerakkan sebagai fail .lrc di sebelah lagu"
+        },
+        "archive": {
+          "label": "…walaupun failnya telah dinamakan semula",
+          "description": "Mengingati apa yang telah dimuat turun ke folder mengikut lagu, dalam senarai di sana (arkib muat turun yt-dlp)."
+        },
+        "replayGain": {
+          "label": "Tambah tag ReplayGain",
+          "description": "Mengukur kelantangan setiap lagu supaya pemain dapat menyamakannya; audio kekal seperti sedia ada. MP3 dan Opus, dengan penurun terbina dalam."
+        },
+        "notifyWhenHidden": {
+          "label": "Beritahu saya apabila muat turun selesai semasa tetingkap tersembunyi"
+        },
+        "offline": {
+          "label": "Main lagu yang dimuat turun secara luar talian",
+          "description": "Halaman Muat Turun dalam Perpustakaan anda memainkan lagu yang dimuat turun tanpa internet (lagu yang disimpan oleh penurun terbina dalam). Muat turun Premium laman web itu sendiri akan berhenti berfungsi semasa ciri ini diaktifkan."
+        },
+        "exportFiles": {
+          "label": "Simpan lagu ke folder muat turun",
+          "description": "Apabila dimatikan, lagu yang dimuat turun akan kekal dalam aplikasi, di mana halaman Muat Turun akan memutarkannya secara luar talian, sehingga anda mengeksportnya daripada senarai Muat Turun. Lagu yang hanya boleh diperoleh oleh yt-dlp akan sentiasa disimpan ke dalam folder tersebut."
+        },
+        "showButton": {
+          "label": "Tunjukkan entri Muat Turun di bar sisi",
+          "description": "Matikan ini untuk memastikan bar sisi kemas; Ctrl/Cmd+J dan menu aplikasi masih boleh membuka Muat Turun."
+        },
+        "showPlayerButton": {
+          "label": "Tunjukkan butang muat turun di bar pemain",
+          "description": "Matikan ini untuk menyembunyikan butang di sebelah kawalan pemain; muat turun masih berfungsi melalui menu aplikasi."
+        }
+      },
+      "errors": {
+        "starting": "pemuat turun masih sedang bermula",
+        "nothing-playing": "tiada apa-apa yang sedang dimainkan",
+        "yt-dlp-not-found": "yt-dlp tidak ditemui di “{{path}}”. Betulkan laluannya dalam tetapan, atau kosongkannya untuk membolehkan yt-dlp dimuat turun secara automatik.",
+        "ffmpeg-broken": "yt-dlp tidak dapat menggunakan ffmpeg yang telah dimuat turun.",
+        "unsupported": "{{tool}} tidak dapat dimuat turun secara automatik pada komputer ini. Pasangnya sendiri dan tetapkan laluannya dalam tetapan pemuat turun.",
+        "install-failed": "Tidak dapat memuat turun {{tool}} ({{error}}).",
+        "offline": "Periksa sambungan internet anda dan cuba lagi.",
+        "manual": "Cuba lagi kemudian, atau pasang {{tool}} sendiri dan tetapkan laluannya dalam tetapan pemuat turun.",
+        "ffmpeg-not-usable": "yt-dlp tidak dapat menggunakan ffmpeg di “{{path}}”. Betulkan laluannya dalam tetapan, atau kosongkannya.",
+        "update-missing": "yt-dlp belum dimuat turun lagi; ini berlaku pada kali pertama ia diperlukan.",
+        "update-external": "yt-dlp ini ialah {{source}}; kemas kininya mengikut cara ia dipasang."
+      },
+      "setup": {
+        "extracting": "Menyahbungkus {{tool}}…",
+        "verifying": "Memeriksa {{tool}}…",
+        "downloading": "Memuat turun {{tool}}… {{percent}}%",
+        "toast": "Memuat turun {{tool}}, yang diperlukan untuk menyimpan lagu. Ini hanya berlaku sekali sahaja.",
+        "both-missing": "yt-dlp dan ffmpeg tidak dipasang; ia akan dimuat turun pada kali pertama anda memuat turun lagu.",
+        "missing": "{{tool}} tidak dipasang; ia akan dimuat turun pada kali pertama anda memuat turun lagu.",
+        "source-configured": "ditetapkan dalam tetapan",
+        "source-system": "dipasang pada komputer ini",
+        "source-managed": "dimuat turun secara automatik",
+        "ready": "Menggunakan yt-dlp {{version}} ({{ytDlpSource}}) dan ffmpeg ({{ffmpegSource}}).",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "ffmpeg terbina dalam",
+        "fallback-ready": "yt-dlp ({{source}}) akan mengambil alih jika itu gagal",
+        "fallback-missing": "yt-dlp akan dimuat turun jika itu gagal",
+        "ready-built-in": "Memuat turun dengan muat turun terbina dalam, menukar dengan {{converter}}; {{fallback}}."
+      },
+      "progress": {
+        "converting": "Menukar “{{title}}” – {{percent}}%",
+        "starting": "Memulakan “{{title}}”",
+        "downloading": "Memuat turun “{{title}}” – {{percent}}%",
+        "queued": "{{count}} lagi dalam giliran"
+      },
+      "toast": {
+        "queued": "“{{title}}” telah dimasukkan ke dalam giliran",
+        "cannot-download": "Tidak dapat memuat turun: {{error}}",
+        "nothing-playing": "Mainkan sesuatu untuk memuat turunnya",
+        "cancelled": "Muat turun dibatalkan",
+        "failed": "Muat turun gagal: {{error}}",
+        "saved-many": "{{count}} lagu telah disimpan daripada “{{title}}”",
+        "saved": "“{{title}}” telah disimpan",
+        "show": "Tunjuk",
+        "downloads": "Muat turun",
+        "cannot-export": "Tidak dapat menyimpannya ke folder: {{error}}"
+      },
+      "labels": {
+        "album": "album",
+        "playlist": "senarai main"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "Buka folder muat turun"
+        },
+        "updateYtDlp": {
+          "label": "Kemas kini yt-dlp",
+          "description": "Memeriksa versi yt-dlp yang lebih baharu sekarang (apabila pemuat turun memuat turunnya)."
+        },
+        "cancel": {
+          "label": "Batalkan semua muat turun"
+        },
+        "openDownloads": {
+          "label": "Tunjuk muat turun"
+        },
+        "chooseFolder": {
+          "label": "Pilih folder muat turun",
+          "description": "Meminta folder daripada menaip laluannya."
+        },
+        "chooseFinishFolder": {
+          "label": "Pilih folder untuk muat turun automatik",
+          "description": "Meminta folder tempat muat turun automatik disimpan daripada menaip laluannya."
+        }
+      },
+      "downloads": "Muat turun",
+      "popover": {
+        "show": "Tunjuk dalam folder",
+        "time": {
+          "seconds": "{{count}} s",
+          "minutes": "{{count}} min",
+          "hours": "{{hours}} j {{minutes}} m"
+        },
+        "exporting": "Menyimpan ke folder muat turun…",
+        "export": "Simpan ke folder muat turun"
+      },
+      "page": {
+        "queue": "Gilir muat turun"
+      },
+      "queue": {
+        "count": "{{done}} daripada {{total}}",
+        "waiting": "Menunggu",
+        "downloading": "Memuat turun",
+        "paused": "Dijeda",
+        "cancelled": "Muat turun dibatalkan",
+        "failed": "Muat turun gagal",
+        "all-done": "Semua muat turun selesai",
+        "empty": "Belum ada apa-apa yang dimuat turun",
+        "failed-count": "{{count}} gagal",
+        "waiting-count": "{{count}} lagi dalam giliran",
+        "view-all": "Lihat semua",
+        "resume-all": "Sambung semua",
+        "pause-all": "Jeda semua",
+        "resume": "Sambung",
+        "pause": "Jeda",
+        "dismiss": "Tutup",
+        "collapse": "Sembunyikan muat turun",
+        "expand": "Tunjukkan muat turun",
+        "open-folder": "Buka folder",
+        "legend": {
+          "download": "Muat turun",
+          "convert": "Pascapemprosesan"
+        },
+        "retry-failed": "Cuba semula jika gagal",
+        "resume-hint": "Sambung untuk teruskan",
+        "saved-one": "1 lagu disimpan",
+        "saved-many": "{{count}} lagu disimpan",
+        "starting": "Memulakan",
+        "converting": "Menukar",
+        "left": "{{time}} lagi",
+        "cancelled-short": "Dibatalkan",
+        "failed-short": "Gagal",
+        "retry": "Cuba semula",
+        "remove": "Buang",
+        "cancel": "Batalkan",
+        "album": "Album",
+        "playlist": "Senarai main",
+        "finished": "{{count}} selesai",
+        "hide": "Sembunyikan",
+        "show-finished": "Tunjukkan",
+        "clear": "Kosongkan",
+        "in-app": "Dalam aplikasi",
+        "cancel-list": "Batalkan “{{title}}”",
+        "downloading-title": "Memuat turun {{title}}"
       }
     },
     "equalizer": {
       "description": "Menambahkan penyamaan kepada pemain",
       "menu": {
         "presets": {
-          "label": "Pratetap",
           "list": {
             "bass-booster": "Penggalak bass"
           }
-        }
+        },
+        "bypass": "Langkau penyama"
       },
-      "name": "Penyama Bunyi"
+      "name": "Penyama Bunyi",
+      "settings": {
+        "preset": {
+          "label": "Praset"
+        },
+        "preamp": {
+          "label": "Praamp (warisan)"
+        },
+        "band32": {
+          "label": "32 Hz (warisan)"
+        },
+        "band64": {
+          "label": "64 Hz (warisan)"
+        },
+        "band125": {
+          "label": "125 Hz (warisan)"
+        },
+        "band250": {
+          "label": "250 Hz (warisan)"
+        },
+        "band500": {
+          "label": "500 Hz (warisan)"
+        },
+        "band1000": {
+          "label": "1 kHz (warisan)"
+        },
+        "band2000": {
+          "label": "2 kHz (warisan)"
+        },
+        "band4000": {
+          "label": "4 kHz (warisan)"
+        },
+        "band8000": {
+          "label": "8 kHz (warisan)"
+        },
+        "band16000": {
+          "label": "16 kHz (warisan)"
+        },
+        "filters": {
+          "label": "Penapis tambahan (lanjutan)",
+          "description": "Senarai JSON penapis biquad yang ditambah secara selari pada jalur, seperti yang dilakukan oleh pear-desktop, cth. [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "Diguna pakai",
+        "band-reset": "Set semula jalur:",
+        "confirm-delete": "Padam pratetap ini?",
+        "confirm-replace": "Pratetap dengan nama ini sudah wujud. Gantikannya?",
+        "curve-help": "Seret: frekuensi / gandaan · Seret sambil tekan Shift: Q · Klik dua kali: set semula jalur",
+        "curve-label": "Pratonton lengkung penyamaan",
+        "custom": "Kustom",
+        "delete": "Padam pratetap",
+        "deleted": "Pratetap yang dipadam:",
+        "export": "Eksport",
+        "exported": "Pratetap telah dieksport.",
+        "flat": "Rata",
+        "frequency": "Frekuensi",
+        "gain": "Gandaan",
+        "gain-number": "Nilai gandaan",
+        "gains-reset": "Semua gandaan jalur telah diset semula.",
+        "high-shelf": "Rak tinggi",
+        "import": "Import",
+        "import-empty": "Fail ini tidak mengandungi sebarang pratetap yang sah.",
+        "import-error": "Tidak dapat membaca fail pratetap itu.",
+        "imported": "Pratetap yang diimport:",
+        "low-shelf": "Rak rendah",
+        "name-exists": "Pratetap dengan nama itu sudah wujud.",
+        "name-required": "Masukkan nama pratetap.",
+        "output-gain": "Kekuatan output",
+        "peaking": "Puncak",
+        "preset-name": "Nama pratetap",
+        "preset-name-placeholder": "cth. Fon kepala saya",
+        "q": "Q / lebar jalur",
+        "recent": "Baru-baru ini",
+        "rename": "Tukar nama",
+        "renamed": "Pratetap dinamakan semula:",
+        "reset-band": "Tetapkan semula jalur",
+        "reset-done": "Penyamaan ditetapkan semula ke Rata.",
+        "reset-eq": "Tetapkan semula EQ",
+        "reset-gains": "Tetapkan semula kekuatan",
+        "reserved-name": "Nama itu dikhaskan untuk pratetap terbina dalam.",
+        "save-current": "Simpan semasa",
+        "saved": "Pratetap disimpan:",
+        "select-user-preset": "Pilih salah satu pratetap yang anda simpan terlebih dahulu.",
+        "bypass": {
+          "label": "Langkau",
+          "description": "Hantar audio tanpa perubahan sambil mengekalkan tetapan anda."
+        },
+        "outputGainDb": {
+          "label": "Kekuatan output",
+          "description": "Kurangkan selepas penapis, dalam dB. Rendahkan untuk mengelakkan pemotongan apabila menguatkan jalur."
+        },
+        "bands": {
+          "label": "Jalur"
+        },
+        "recentPresets": {
+          "label": "Pratetap terkini"
+        },
+        "userPresets": {
+          "label": "Pratetap pengguna"
+        },
+        "output-gain-number": "Kekuatan output dalam desibel",
+        "close": "Tutup penyama",
+        "presets-full": "Anda boleh menyimpan sehingga {{max}} pratetap.",
+        "export-empty": "Tiada pratetap untuk dieksport lagi.",
+        "import-full": "Tiada ruang untuk lebih banyak pratetap.",
+        "low-pass": "Laluan rendah",
+        "high-pass": "Laluan tinggi",
+        "band-pass": "Laluan jalur",
+        "notch": "Takuk",
+        "all-pass": "Laluan semua",
+        "type": "Jenis"
+      },
+      "actions": {
+        "open": {
+          "label": "Buka penyama",
+          "description": "Sunting lengkung dan jalur, serta urus pratetap."
+        }
+      }
     },
     "exponential-volume": {
       "description": "Menjadikan gelangsar kelantangan eksponen supaya lebih mudah memilih kelantangan yang lebih rendah.",
@@ -785,24 +1182,26 @@
     },
     "in-app-menu": {
       "description": "Memberi bar menu rupa yang mewah, gelap atau warna album",
+      "name": "Menu Dalam Apl",
       "menu": {
-        "hide-dom-window-controls": "Sembunyikan kawalan tetingkap DOM"
+        "application-menu": "Menu aplikasi"
       },
-      "name": "Menu Dalam Apl"
+      "settings": {
+        "windowControls": {
+          "label": "Tunjukkan butang tetingkap",
+          "description": "Minimumkan, maksimumkan dan tutup pada Linux. Matikan jika pengurus tetingkap anda menyediakan butang tersendiri."
+        }
+      },
+      "window": {
+        "maximize": "Maksimumkan",
+        "minimize": "Minimumkan",
+        "close": "Tutup",
+        "restore": "Pulihkan"
+      }
     },
     "lumiastream": {
       "description": "Menambah sokongan Lumia Stream",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Menambahkan sokongan lirik untuk kebanyakan lagu",
-      "menu": {
-        "romanized-lyrics": "Lirik Romanized"
-      },
-      "name": "Lirik Genius",
-      "renderer": {
-        "fetched-lyrics": "Lirik yang diambil untuk Genius"
-      }
     },
     "music-together": {
       "description": "Kongsi senarai main dengan orang lain. Apabila hos memainkan lagu, semua orang akan mendengar lagu yang sama",
@@ -829,7 +1228,6 @@
         },
         "set-permission": "Tukar Kebenaran Kawalan",
         "status": {
-          "disconnected": "Terputus",
           "guest": "Disambungkan sebagai Tetamu",
           "host": "Disambungkan sebagai Hos"
         },
@@ -874,7 +1272,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Gagal menambah lagu",
         "closed": "Music Together ditutup",
         "disconnected": "Music Together terputus",
         "host-failed": "Gagal untuk menjadi hos Music Together",
@@ -883,12 +1280,36 @@
         "join-failed": "Gagal menyertai Muzik Bersama",
         "joined": "Menyertai Muzik Bersama",
         "permission-changed": "Kebenaran Muzik Bersama ditukar kepada \"{{permission}}\"",
-        "remove-song-failed": "Gagal mengalih keluar lagu",
         "user-connected": "{{name}} menyertai Muzik Bersama",
         "user-disconnected": "{{name}} meninggalkan Muzik Bersama",
         "diagnostics-copied": "Ringkasan diagnostik disalin ke papan keratan",
         "diagnostics-copy-failed": "Gagal menyalin ringkasan diagnostik",
         "diagnostics-running": "Tunggu ujian sambungan selesai"
+      },
+      "settings": {
+        "displayName": {
+          "label": "Nama anda",
+          "description": "Dipaparkan kepada orang lain dalam sesi apabila anda tidak log masuk; apabila log masuk, ia ialah nama akaun anda.",
+          "placeholder": "Tetamu 1234"
+        },
+        "defaultPermission": {
+          "label": "Apa yang tetamu boleh lakukan",
+          "description": "Tetapan lalai untuk sesi baharu; tukarkannya pada bila-bila masa semasa menjadi hos.",
+          "options": {
+            "host-only": "Dengar sahaja",
+            "playlist": "Tukar giliran",
+            "all": "Kawalan penuh"
+          }
+        },
+        "iceServers": {
+          "label": "Pelayan STUN dan TURN",
+          "description": "Satu setiap baris: `stun:host:port`, atau `turn:host:port|username|credential` untuk geganti. Digunakan untuk sesi baharu dan ujian sambungan."
+        }
+      },
+      "ui": {
+        "close": "Tutup",
+        "join": "Sertai",
+        "cancel": "Batalkan"
       }
     },
     "navigation": {
@@ -900,6 +1321,16 @@
         },
         "forward": {
           "title": "Pergi ke halaman seterusnya"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "Penempatan",
+          "description": "Di mana butang kembali dan ke hadapan diletakkan. pear-desktop meletakkannya di sebelah kanan bar atas.",
+          "options": {
+            "left": "Bar atas, kiri",
+            "right": "Bar atas, kanan"
+          }
         }
       }
     },
@@ -919,65 +1350,147 @@
         },
         "priority": "Keutamaan Pemberitahuan",
         "toast-style": "Gaya toast",
-        "unpause-notification": "Tunjuk pemberitahuan semasa nyahjeda"
+        "unpause-notification": "Tunjuk pemberitahuan semasa nyahjeda",
+        "title": "Notifikasi…"
+      },
+      "settings": {
+        "unpauseNotification": {
+          "label": "Beritahu juga apabila menyambung semula"
+        },
+        "urgency": {
+          "label": "Keutamaan",
+          "description": "Linux sahaja: tahap ketonjolan paparan desktop.",
+          "options": {
+            "low": "Rendah",
+            "normal": "Biasa",
+            "critical": "Tinggi"
+          }
+        },
+        "interactive": {
+          "label": "Butang main balik",
+          "description": "Windows dan macOS: butang sebelumnya, main/jeda dan seterusnya dalam notifikasi."
+        },
+        "refreshOnPlayPause": {
+          "label": "Kemas kini selepas main/jeda daripada notifikasi",
+          "description": "Tunjuk semula dengan butang yang bertentangan selepas menggunakan butang main/jedanya."
+        },
+        "toastStyle": {
+          "label": "Gaya Toast",
+          "description": "Rupa notifikasi yang mempunyai butang.",
+          "options": {
+            "logo": "Logo",
+            "banner_centered_top": "Sepanduk di tengah atas",
+            "hero": "Hero",
+            "banner_top_custom": "Banner atas tersuai",
+            "banner_centered_bottom": "Banner tengah bawah",
+            "banner_bottom": "Banner bawah",
+            "legacy": "Legasi"
+          }
+        },
+        "trayControls": {
+          "label": "Buka dan tutupnya dari dulang",
+          "description": "Mengklik ikon dulang akan memaparkan atau menyembunyikan pemberitahuan; dwiklik akan memaparkan atau menyembunyikan tetingkap."
+        },
+        "hoverControls": {
+          "label": "Pemain mini semasa meletakkan kursor pada dulang",
+          "description": "Letakkan kursor pada ikon dulang untuk melihat seni dan kawalan sebelumnya, main/jeda dan seterusnya."
+        },
+        "hideButtonText": {
+          "label": "Sembunyikan teks butang",
+          "description": "Windows: paparkan ikon sahaja pada butang pemberitahuan."
+        }
+      },
+      "playing": "Sedang dimainkan",
+      "buttons": {
+        "previous": "Sebelumnya",
+        "play": "Main",
+        "pause": "Jeda",
+        "next": "Seterusnya"
       }
     },
     "scrobbler": {
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "title": "Atuntikasi Gagal",
-            "message": "Gagal mengesahkan dengan Last.fm\nSembunyikan pop timbul sehingga mula semula seterusnya."
-          }
-        },
-        "invalid-regex": {
-          "title": "Ungkapan nalar tidak sah",
-          "message": "Ungkapan nalar pada baris {{line}} tidak sah: {{error}}"
-        }
-      },
-      "prompt": {
-        "lastfm": {
-          "api-key": "kunci API Last.fm",
-          "api-secret": "rahasia API Last.fm"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "Masukkan token pengguna ListenBrainz anda:",
-            "title": "Token ListenBrainz"
+            "title": "Atuntikasi Gagal"
           },
-          "api-root": {
-            "label": "Masukkan URL asas API:",
-            "title": "URL API ListenBrainz"
+          "not-authorized": {
+            "message": "Pear Desktop tidak diberi kebenaran pada Last.fm",
+            "detail": "Penyebutan ke Last.fm akan kekal dimatikan sehingga anda memberi kebenaran. Matikan dan hidupkan semula pilihan Last.fm untuk mencuba lagi."
           }
-        },
-        "regex-filter-multi": {
-          "label": "Masukkan satu ungkapan nalar setiap baris:"
-        },
-        "musicbrainz-email": {
-          "title": "E-mel Hubungan MusicBrainz",
-          "label": "Masukkan e-mel untuk API MusicBrainz:"
         }
       },
       "description": "Tambah sokongan scrobbling (cth. last.fm, Listenbrainz)",
       "menu": {
-        "lastfm": {
-          "api-settings": "Tetapan API Last.fm"
-        },
-        "listenbrainz": {
-          "token": "Masukkan token pengguna ListenBrainz",
-          "api-root": "URL API ListenBrainz"
-        },
         "scrobble-alternative-artist": "Guna artis alternatif",
         "scrobble-alternative-title": "Guna tajuk alternatif",
         "scrobble-other-media": "Scrobble media lain",
         "regex-filters": "Penapis ungkapan nalar",
         "use-musicbrainz": "Gunakan MusicBrainz untuk membetulkan metadata",
-        "musicbrainz-email": "E-mel hubungan MusicBrainz"
+        "musicbrainz-email": "E-mel hubungan MusicBrainz",
+        "toggle-lastfm": "Tukar Last.fm",
+        "toggle-listenbrainz": "Tukar ListenBrainz",
+        "open-settings": "Tetapan penyebut"
       },
       "name": "Scrobbler",
       "settings": {
         "lastfm-api-root": "URL API Last.fm",
-        "musicbrainz-email-description": "Digunakan sebagai maklumat hubungan untuk API MusicBrainz; diperlukan untuk pembetulan metadata MusicBrainz"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "Mengaktifkan akan membuka tetingkap Last.fm untuk memberi kebenaran kepada Pear Desktop."
+        },
+        "lastfmSessionKey": {
+          "label": "Sesi Last.fm",
+          "description": "Diisi selepas memberi kebenaran. Kosongkan untuk memberi kebenaran semula (contohnya, akaun lain)."
+        },
+        "lastfmApiKey": {
+          "label": "Kunci API Last.fm"
+        },
+        "lastfmSecret": {
+          "label": "Rahsia API Last.fm"
+        },
+        "lastfmApiRoot": {
+          "label": "Akar API Last.fm"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "Token pengguna ListenBrainz",
+          "description": "Dari listenbrainz.org/settings."
+        },
+        "listenbrainzApiRoot": {
+          "label": "Akar API ListenBrainz",
+          "description": "Tukarkannya kepada hos sendiri yang serasi."
+        },
+        "scrobbleOtherMedia": {
+          "label": "Skrob video lain",
+          "description": "Skrob juga podcast dan muat naik pengguna, bukan hanya lagu dan video muzik rasmi."
+        },
+        "alternativeTitles": {
+          "label": "Gunakan tajuk alternatif",
+          "description": "Utamakan tajuk alternatif \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 jika ada (cth. tajuk skrip asal)."
+        },
+        "alternativeArtist": {
+          "label": "Gunakan artis kanonikal",
+          "description": "Utamakan tag pertama trek sebagai artis (cth. “DECO*27” dan bukannya “DECO*27 & marasy”)."
+        },
+        "customRegexFilters": {
+          "label": "Penapis tajuk dan artis",
+          "description": "Ekspresi nalar dialih keluar daripada tajuk dan artis sebelum penskroban. Ekspresi yang tidak boleh dikompil akan dilangkau."
+        },
+        "useMusicBrainz": {
+          "label": "Sahkan dengan MusicBrainz",
+          "description": "Cari lagu dalam MusicBrainz dan skrob tajuk serta artisnya. Keputusan disimpan dalam cache; pelayan yang perlahan tidak akan menahan penskroban untuk masa yang lama."
+        },
+        "musicBrainzEmail": {
+          "label": "E-mel hubungan MusicBrainz",
+          "description": "MusicBrainz meminta pengguna API untuk mengenal pasti diri mereka dengan alamat hubungan.",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "Benarkan Pear Desktop pada Last.fm"
       }
     },
     "synced-lyrics": {
@@ -986,217 +1499,6 @@
         "fetch": "⚠️\tRalat berlaku semasa mengambil lirik.\n\tSila cuba lagi kemudian."
       },
       "menu": {
-        "show-lyrics-even-if-inexact": {
-          "label": "Tunjukkan lirik walaupun tidak tepat",
-          "tooltip": "Jika lagu tidak ditemui, plugin cuba lagi dengan pertanyaan carian yang berbeza. \nHasil dari percubaan kedua mungkin tidak tepat."
-        },
-        "show-time-codes": {
-          "tooltip": "Tunjukkan kod masa di sebelah lirik",
-          "label": "Tunjuk kod masa"
-        },
-        "convert-chinese-character": {
-          "label": "Tukar aksara Cina",
-          "submenu": {
-            "disabled": {
-              "label": "Dilumpuhkan",
-              "tooltip": "Lumpuhkan penukaran aksara Cina"
-            },
-            "simplified-to-traditional": {
-              "label": "Ringkas ke Tradisional",
-              "tooltip": "Tukar Cina Ringkas ke Cina Tradisional"
-            },
-            "traditional-to-simplified": {
-              "label": "Tradisional ke Ringkas",
-              "tooltip": "Tukar Cina Tradisional ke Cina Ringkas"
-            }
-          },
-          "tooltip": "Tukar aksara Cina kepada Tradisional atau Ringkas"
-        },
-        "default-text-string": {
-          "label": "Aksara lalai antara lirik",
-          "tooltip": "Pilih aksara lalai untuk digunakan bagi jurang antara lirik"
-        },
-        "line-effect": {
-          "label": "Kesan baris",
-          "submenu": {
-            "fancy": {
-              "label": "Mewah",
-              "tooltip": "Guna kesan besar seperti aplikasi pada baris semasa"
-            },
-            "focus": {
-              "label": "Fokus",
-              "tooltip": "Jadikan hanya baris semasa putih"
-            },
-            "offset": {
-              "label": "Ofset",
-              "tooltip": "Ofsetkan baris semasa ke kanan"
-            },
-            "scale": {
-              "label": "Skala",
-              "tooltip": "Skalakan baris semasa"
-            }
-          },
-          "tooltip": "Pilih kesan untuk digunakan pada baris semasa"
-        },
-        "lyrics-font-size": {
-          "label": "Saiz fon lirik",
-          "submenu": {
-            "large": {
-              "label": "Besar",
-              "tooltip": "Guna saiz lirik lebih besar yang asal"
-            },
-            "medium": {
-              "label": "Sederhana",
-              "tooltip": "Guna saiz lirik yang seimbang"
-            },
-            "small": {
-              "label": "Kecil",
-              "tooltip": "Guna saiz lirik yang lebih padat"
-            }
-          },
-          "tooltip": "Pilih seberapa besar teks lirik sepatutnya"
-        },
-        "precise-timing": {
-          "label": "Jadikan lirik diselaraskan dengan sempurna",
-          "tooltip": "Kira paparan baris seterusnya hingga milisaat (boleh memberi kesan kecil pada prestasi)"
-        },
-        "preferred-provider": {
-          "label": "Pembekal Pilihan",
-          "none": {
-            "label": "Tiada",
-            "tooltip": "Tiada pembekal pilihan"
-          },
-          "tooltip": "Pilih pembekal lalai untuk digunakan"
-        },
-        "romanization": {
-          "label": "Romanisasikan lirik",
-          "tooltip": "Jika lirik dalam bahasa yang berbeza, cuba paparkan versi latin."
-        },
-        "translation": {
-          "clear-cache": {
-            "label": "Kosongkan cache terjemahan",
-            "tooltip": "Padam semua terjemahan cache yang disimpan pada cakera."
-          },
-          "configure": {
-            "label": "Konfigurasikan kunci API & model…",
-            "tooltip": "Tetapkan pilihan terjemahan khusus pembekal."
-          },
-          "enabled": {
-            "label": "Dayakan terjemahan",
-            "tooltip": "Tunjuk baris terjemahan di bawah setiap baris lirik asal."
-          },
-          "label": "Terjemahan lirik",
-          "provider": {
-            "label": "Pembekal",
-            "tooltip": "Perkhidmatan mana yang hendak digunakan untuk terjemahan."
-          },
-          "providers": {
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-label": "Menggunakan API Mesej Anthropic asli.",
-              "prompt-title": "Tetapan Anthropic"
-            },
-            "gemini": {
-              "name": "Google Gemini",
-              "prompt-label": "Menggunakan API Bahasa Generatif Google (generateContent).",
-              "prompt-title": "Tetapan Gemini"
-            },
-            "google-translate": {
-              "host": "Tuan rumah",
-              "name": "Terjemahan Google",
-              "prompt-label": "Menggunakan titik akhir terjemahan Google percuma tidak rasmi. Tiada kunci API diperlukan, tetapi Google mungkin mengehadkan kadarnya.",
-              "prompt-title": "Tetapan Terjemahan Google"
-            },
-            "local-cli": {
-              "command": "Perintah",
-              "engine": "CLI setempat",
-              "engine-claude": "Claude Code",
-              "engine-codex": "Kodis",
-              "engine-gemini": "Gemini CLI",
-              "name": "CLI setempat",
-              "prompt-label": "Gunakan Claude Code, Codex, atau Gemini CLI yang telah log masuk secara setempat. Perintah dan model adalah automatik; CLI menggunakan lalai log masuknya sendiri.",
-              "prompt-title": "Tetapan CLI setempat",
-              "timeout": "Masa tamat (15-600)"
-            },
-            "openai-compatible": {
-              "api-mode": "Mod API (responses / auto / chat-completions)",
-              "base-url": "URL Asas",
-              "name": "Serasi OpenAI",
-              "prompt-label": "Gunakan pelayan yang serasi dengan OpenAI, termasuk Ollama (URL asas http://127.0.0.1:11434/v1, mod API auto atau chat-completions).",
-              "prompt-title": "Tetapan serasi OpenAI"
-            },
-            "shared": {
-              "api-key": "Kunci API",
-              "model": "Model"
-            }
-          },
-          "target-language": {
-            "label": "Bahasa sasaran",
-            "options": {
-              "ar": "العربية",
-              "auto": "Ikut bahasa aplikasi",
-              "bg": "Български",
-              "bn": "বাংলা",
-              "cs": "Čeština",
-              "da": "Dansk",
-              "de": "Deutsch",
-              "el": "Ελληνικά",
-              "en": "English",
-              "es": "Español",
-              "fa": "فارسی",
-              "fi": "Suomi",
-              "fil": "Filipino",
-              "fr": "Français",
-              "he": "עברית",
-              "hi": "हिन्दी",
-              "hr": "Hrvatski",
-              "hu": "Magyar",
-              "id": "Bahasa Indonesia",
-              "it": "Italiano",
-              "ja": "日本語",
-              "ko": "한국어",
-              "lt": "Lietuvių",
-              "mr": "मराठी",
-              "ms": "Bahasa Melayu",
-              "nl": "Nederlands",
-              "no": "Norsk",
-              "pl": "Polski",
-              "pt-BR": "Português (Brasil)",
-              "pt-PT": "Português (Portugal)",
-              "ro": "Română",
-              "ru": "Русский",
-              "sk": "Slovenčina",
-              "sr": "Српски",
-              "sv": "Svenska",
-              "sw": "Kiswahili",
-              "ta": "தமிழ்",
-              "te": "తెలుగు",
-              "th": "ไทย",
-              "tr": "Türkçe",
-              "uk": "Українська",
-              "ur": "اردو",
-              "vi": "Tiếng Việt",
-              "zh-CN": "简体中文",
-              "zh-TW": "繁體中文"
-            },
-            "tooltip": "Bahasa untuk menterjemahkan lirik."
-          },
-          "tooltip": "Terjemah lirik dan paparkan hasil terjemahan baris demi baris."
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "Gunakan lirik YTM tanpa proksi",
-          "tooltip": "Langkau proksi semakan YTM dan panggil \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 secara terus menggunakan sesi terautentikasi aplikasi. Berguna jika anda percaya rangkaian/wilayah anda membenarkan panggilan semakan terus."
-        },
-        "show-custom-search-button": {
-          "label": "Tunjukkan butang carian tersuai",
-          "tooltip": "Tunjukkan butang carian dalam pemilih lirik yang membolehkan anda mengatasi pertanyaan carian dan artis untuk lagu semasa."
-        },
-        "provider-priority": {
-          "tooltip": "Penyedia dicuba mengikut susunan ini: yang pertama mempunyai lirik untuk lagu semasa menang. Gunakan anak panah untuk menyusun semula."
-        },
-        "prefer-synced": {
-          "tooltip": "Pilih penyedia pertama dalam senarai yang mempunyai lirik disegerakkan masa, bukan yang pertama mempunyai sebarang lirik."
-        },
         "previous-provider": {
           "tooltip": "Penyedia sebelumnya"
         },
@@ -1211,9 +1513,6 @@
         },
         "unstar-provider": {
           "tooltip": "Berhenti menyematkan penyedia ini pada lagu ini."
-        },
-        "use-priority-list": {
-          "tooltip": "Cuba penyedia mengikut susunan di bawah. Matikan ini untuk membiarkan lirik menentukan sebaliknya: penyedia yang mempunyai lirik terbaik untuk lagu itu menang."
         }
       },
       "description": "Menyediakan lirik yang diselaraskan untuk lagu, menggunakan pembekal seperti LRClib.",
@@ -1222,55 +1521,391 @@
         "fetching": "Mendapatkan...",
         "normal": "Dapatkan semula lirik"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Lirik mungkin tidak selari kerana ketidakpadanan tempoh.",
-        "inexact": "⚠️ - Lirik untuk lagu ini mungkin tidak tepat",
-        "instrumental": "⚠️ - Ini adalah lagu instrumental"
-      },
       "settings": {
-        "precise-timing": "Masa tepat",
-        "show-inexact": "Tunjukkan lirik tidak tepat",
-        "show-time-codes": "Tunjukkan kod masa",
-        "romanization": "Romanisasi lirik",
-        "line-effect": "Kesan baris",
-        "effect": {
-          "fancy": "Bergaya",
-          "scale": "Skala",
-          "offset": "Anjakan",
-          "focus": "Fokus"
+        "preferredProvider": {
+          "label": "Penyedia pilihan",
+          "description": "Memutuskan seri antara penyedia dengan lirik yang sama kaya; urutan jenis masih diutamakan.",
+          "options": {
+            "auto": "Terbaik yang tersedia",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "Utamakan lirik disegerakkan",
-        "provider-priority": "Keutamaan Penyedia",
-        "use-priority-list": "Gunakan senarai keutamaan"
-      }
+        "lineEffect": {
+          "label": "Kesan baris semasa",
+          "options": {
+            "fancy": "Gah (bercahaya)",
+            "scale": "Skala",
+            "offset": "Ofset",
+            "focus": "Fokus (kaburkan yang lain)"
+          }
+        },
+        "gapText": {
+          "label": "Jeda instrumental",
+          "options": {
+            "dots": "Titik beranimasi",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "Kustom"
+          }
+        },
+        "showTimeCodes": {
+          "label": "Tunjukkan kod masa"
+        },
+        "offsetMs": {
+          "label": "Ofset pemasaan",
+          "description": "Nilai positif menunjukkan baris lebih awal."
+        },
+        "romanization": {
+          "label": "Romanisasi lirik"
+        },
+        "convertChinese": {
+          "label": "Perakara Cina",
+          "options": {
+            "off": "Kekalkan seperti sedia ada",
+            "s2t": "Ringkas → Tradisional",
+            "t2s": "Tradisional → Ringkas"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "Tunjukkan lirik walaupun tidak tepat",
+          "description": "Cuba juga carian yang lebih longgar; kadangkala mungkin sepadan dengan versi lagu yang berbeza."
+        },
+        "usePriorityList": {
+          "label": "Ikuti urutan penyedia",
+          "description": "Gunakan senarai di bawah dan bukannya hasil yang paling kaya: penyedia pertama dalam urutan yang mempunyai lirik akan dipilih. Pilihan ini menyusun penyedia mengikut kualiti hasil (disegerakkan dengan perkataan, disegerakkan dengan masa, terjemahan rasmi) dan penyedia pilihan akan memecah seri."
+        },
+        "providerPriority": {
+          "label": "Urutan penyedia",
+          "description": "Dicuba dari atas ke bawah apabila urutan diikuti, dan digunakan untuk memecah seri jika sebaliknya. Penyedia yang tiada dalam senarai akan dicuba terakhir.",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "Pemasaan baris yang tepat",
+          "description": "Tamatkan baris pada masa tamat baris itu sendiri. Pilihan ini akan mengekalkan sorotan sehingga baris seterusnya bermula, yang melancarkan pengalaman dengan penyedia yang mempunyai pemasaan terpotong."
+        },
+        "lyricsFontSize": {
+          "label": "Saiz lirik",
+          "options": {
+            "small": "Kecil",
+            "medium": "Sederhana",
+            "large": "Besar"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "Tunjukkan carian tersuai",
+          "description": "Butang dalam pemilih lirik untuk mencari dengan tajuk dan artis anda sendiri bagi lagu semasa, yang akan diingati mengikut lagu."
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "Lirik \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 tanpa proksi",
+          "description": "Ambil lirik \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 secara terus dan bukannya melalui proksi pelayaran awam. Pilihan ini akan bertanya kepada proksi terlebih dahulu dan beralih kepada permintaan terus jika gagal."
+        },
+        "translationEnabled": {
+          "label": "Terjemah lirik",
+          "description": "Terjemah lirik yang dipaparkan dalam tab Lirik, dan biarkan API aplikasi menerjemahkannya atas permintaan."
+        },
+        "translationProvider": {
+          "label": "Penyedia terjemahan",
+          "options": {
+            "openai-compatible": "Serasi dengan OpenAI",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "CLI Tempatan",
+            "google-translate": "Terjemah Google"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "Terjemah ke dalam",
+          "description": "Bahasa aplikasi secara lalai. Menterjemah lirik yang sudah dalam bahasa tersebut tidak akan mengubahnya.",
+          "options": {
+            "auto": "Bahasa aplikasi",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "URL asas serasi OpenAI",
+          "description": "Sebarang pelayan serasi OpenAI; /responses dan /chat/completions disokong."
+        },
+        "openaiApiKey": {
+          "label": "Kunci API"
+        },
+        "openaiModel": {
+          "label": "Model"
+        },
+        "openaiApiMode": {
+          "label": "Mod API",
+          "options": {
+            "auto": "Auto",
+            "responses": "API Respons",
+            "chat-completions": "Pelengkapan Sembang"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "Kunci API Anthropic"
+        },
+        "anthropicModel": {
+          "label": "Model Anthropic"
+        },
+        "geminiApiKey": {
+          "label": "Kunci API Gemini"
+        },
+        "geminiModel": {
+          "label": "Model Gemini"
+        },
+        "localCliEngine": {
+          "label": "CLI Tempatan",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "Perintah",
+          "description": "Fail boleh laksana untuk dijalankan (lalai: perintah enjin)."
+        },
+        "localCliModel": {
+          "label": "Model",
+          "description": "Model pilihan yang dihantar ke CLI."
+        },
+        "localCliTimeoutSeconds": {
+          "label": "Had Masa"
+        },
+        "googleTranslateHost": {
+          "label": "Hos Terjemahan Google",
+          "description": "Hos serantau seperti translate.google.co.jp, atau cermin Terjemahan Google anda sendiri."
+        },
+        "lyricsTypePriority": {
+          "label": "Urutan jenis lirik",
+          "description": "Lirik dipilih mengikut jenis dalam urutan ini: keputusan perkataan demi perkataan diutamakan berbanding yang disegerakkan masa, dan kedua-duanya diutamakan berbanding blok teks biasa. Pembekal dengan jenis lirik yang sama dipilih mengikut urutan pembekal.",
+          "options": {
+            "word": "Perkataan demi perkataan",
+            "synced": "Disegerakkan masa",
+            "plain": "Biasa"
+          }
+        },
+        "lyricsStyle": {
+          "label": "Gaya lirik",
+          "description": "Apple Music memaparkan lirik menggunakan perendera karaoke perkataan demi perkataan aplikasi itu sendiri. Kesan baris dan saiz lirik hanya terpakai pada gaya standard.",
+          "options": {
+            "standard": "Standard",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "Teks pemisah tersuai",
+          "description": "Dipaparkan sebagai ganti pilihan di atas apabila sesuatu baris tiada lirik; biarkan kosong untuk mengekalkan pilihan.",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "Jepun"
+        },
+        "romanizeKorean": {
+          "label": "Korea"
+        },
+        "romanizeChinese": {
+          "label": "Cina"
+        },
+        "romanizeThai": {
+          "label": "Thai"
+        },
+        "romanizeBengali": {
+          "label": "Bengali"
+        },
+        "romanizeHindi": {
+          "label": "Hindi"
+        },
+        "romanizeArabic": {
+          "label": "Arab"
+        },
+        "romanizeHebrew": {
+          "label": "Ibrani"
+        },
+        "romanizeCyrillic": {
+          "label": "Sivilik"
+        },
+        "romanizationMigrated": {
+          "label": "Tetapan romanisasi telah dipindahkan"
+        },
+        "romanizeTamil": {
+          "label": "Tamil"
+        },
+        "romanizeTelugu": {
+          "label": "Telugu"
+        },
+        "romanizeKannada": {
+          "label": "Kannada"
+        },
+        "romanizeMalayalam": {
+          "label": "Malayalam"
+        },
+        "romanizeGujarati": {
+          "label": "Gujarati"
+        },
+        "romanizePunjabi": {
+          "label": "Punjabi"
+        },
+        "romanizeOdia": {
+          "label": "Odia"
+        },
+        "romanizePersian": {
+          "label": "Persia"
+        },
+        "romanizeUrdu": {
+          "label": "Urdu"
+        },
+        "romanizeGreek": {
+          "label": "Yunani"
+        },
+        "romanizeArmenian": {
+          "label": "Armenia"
+        },
+        "romanizeGeorgian": {
+          "label": "Georgia"
+        },
+        "romanizationScripts": {
+          "label": "Bahasa",
+          "description": "Lirik yang ditulis dalam skrip ini akan mempunyai baris romanisasi di bawah teks asal.",
+          "options": {
+            "ja": "Jepun",
+            "ko": "Korea",
+            "zh": "Cina",
+            "th": "Thai",
+            "bn": "Bengali",
+            "hi": "Hindi",
+            "ta": "Tamil",
+            "te": "Telugu",
+            "kn": "Kannada",
+            "ml": "Malayalam",
+            "gu": "Gujarati",
+            "pa": "Punjabi",
+            "or": "Odia",
+            "ar": "Arab",
+            "fa": "Persia",
+            "ur": "Urdu",
+            "he": "Ibrani",
+            "el": "Yunani",
+            "hy": "Armenia",
+            "ka": "Georgia",
+            "ru": "Siriil"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "Bahasa romanisasi telah dipindahkan"
+        },
+        "convertJapanese": {
+          "label": "Perakara Jepun",
+          "description": "Kuroshiro menggantikan kanji dengan bacaan kamus. Nama dan perkataan yang kabur mungkin dibaca secara salah; kamus Jepun (kira-kira 17 MB) akan dimuat turun pada penggunaan pertama.",
+          "options": {
+            "off": "Biarkan seperti sedia ada",
+            "hiragana": "Kanji → Hiragana",
+            "katakana": "Kanji → Katakana"
+          }
+        }
+      },
+      "nothing-playing": "Tiada yang sedang dimainkan",
+      "found": {
+        "words": "Lirik disegerakkan dengan perkataan",
+        "synced": "Lirik disegerakkan",
+        "plain": "Lirik, tidak disegerakkan masa"
+      },
+      "picker": "Pembekal lirik",
+      "star": "Sentiasa gunakan {{provider}} untuk lagu ini",
+      "custom-search": {
+        "open": "Cari dengan tajuk dan artis anda sendiri",
+        "title": "Tajuk",
+        "artist": "Artis",
+        "clear": "Kosongkan",
+        "cancel": "Batal",
+        "submit": "Cari"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "Kosongkan cache terjemahan",
+          "description": "Padam semua terjemahan yang disimpan dalam cache pada cakera.",
+          "done": "{{count}} terjemahan dalam cache telah dipadam"
+        }
+      },
+      "resume": "Kembali ke baris semasa",
+      "instrumental": "Instrumental"
     },
     "taskbar-mediacontrol": {
       "description": "Kawalan main balik dari bar tugas Windows anda",
-      "name": "Kawalan Media Bar Tugas"
+      "name": "Kawalan Media Bar Tugas",
+      "pause": "Jeda",
+      "play": "Main",
+      "dislike": "Tidak Suka",
+      "like": "Suka"
     },
     "video-toggle": {
-      "menu": {
-        "align": {
-          "submenu": {
-            "left": "Kiri",
-            "middle": "Tengah",
-            "right": "Kanan"
-          },
-          "label": "Penjajaran"
-        },
-        "force-hide": "Alih Keluar Tab Video",
-        "mode": {
-          "submenu": {
-            "disabled": "Tidak Aktif",
-            "custom": "Togol tersuai",
-            "native": "Togol asli"
-          },
-          "label": "Mod"
-        }
-      },
       "templates": {
         "button-song": "Lagu",
-        "button-video": "Video"
+        "button-video": "Video",
+        "group": "Tunjukkan"
       },
       "description": "Menambah butang untuk menukar antara mod Video/Lagu. boleh juga mengalih keluar keseluruhan tab video",
       "name": "Togol Video",
@@ -1292,8 +1927,16 @@
           }
         },
         "forceHide": {
-          "label": "Alih Keluar Tab Video"
+          "label": "Alih Keluar Tab Video",
+          "description": "Gilir dan lirik mengambil keseluruhan halaman pemain."
+        },
+        "hideVideo": {
+          "label": "Tunjukkan seni kulit ganti video",
+          "description": "Diingati apabila anda menggunakan suis."
         }
+      },
+      "menu": {
+        "open": "Tetapan suis video…"
       }
     },
     "no-google-login": {
@@ -1309,25 +1952,11 @@
       "menu": {
         "always-on-top": "Sentiasa di atas",
         "hotkey": {
-          "label": "Kekunci Pantas",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "Kekunci Pantas"
-            },
-            "label": "Pilih kekunci pantas untuk menogol gambar-dalam-gambar",
-            "title": "Kekunci Pantas Gambar-dalam-gambar"
-          }
+          "label": "Kekunci Pantas"
         },
         "save-window-position": "Simpan kedudukan tetingkap",
         "save-window-size": "Simpan saiz tetingkap",
-        "use-native-pip": "Guna PiP asli pelayar",
-        "prompt": {
-          "title": "Gambar-dalam-Gambar",
-          "label": "Konfigurasikan kekunci panas Gambar-dalam-Gambar",
-          "keybind-options": {
-            "hotkey": "Kekunci panas untuk togol Gambar-dalam-Gambar"
-          }
-        }
+        "use-native-pip": "Guna PiP asli pelayar"
       },
       "name": "Gambar-dalam-gambar",
       "templates": {
@@ -1335,10 +1964,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "Kekunci Pantas"
+          "label": "Kekunci Pantas",
+          "description": "Berfungsi semasa tetingkap sedang difokuskan."
         },
         "useNativePiP": {
-          "label": "Guna PiP asli pelayar"
+          "label": "Guna PiP asli pelayar",
+          "description": "Hanya video yang akan muncul. Matikan untuk mengecilkan keseluruhan tetingkap, termasuk kawalan."
         },
         "alwaysOnTop": {
           "label": "Sentiasa di atas"
@@ -1354,42 +1985,31 @@
     "playback-speed": {
       "description": "Dengar laju, dengar perlahan! Menambah peluncur yang mengawal kelajuan lagu",
       "name": "Kelajuan Main Balik",
-      "templates": {
-        "button": "Kelajuan"
-      },
       "menu": {
         "no-preserves-pitch": "Lumpuhkan pengekalan pic"
-      }
+      },
+      "settings": {
+        "speed": {
+          "label": "Kelajuan"
+        },
+        "preservePitch": {
+          "label": "Kekalkan pic",
+          "description": "Mati: bunyi lebih laju lebih tinggi, seperti rekod."
+        }
+      },
+      "title": "Kelajuan main balik"
     },
     "precise-volume": {
       "description": "Kawal kelantangan dengan tepat menggunakan roda tetikus/kekunci pantas, dengan HUD tersuai dan langkah kelantangan boleh disesuaikan",
       "menu": {
         "arrows-shortcuts": "Kawalan Kekunci Anak Panah Setempat",
-        "custom-volume-steps": "Tetapkan Langkah Kelantangan Tersuai",
-        "global-shortcuts": "Kekunci Pantas Global"
+        "open": "Tetapan kelantangan…"
       },
       "name": "Kelantangan Tepat",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "Kurangkan Kelantangan",
-            "increase": "Tingkatkan Kelantangan"
-          },
-          "label": "Pilih Ikatan Kunci Kelantangan Global:",
-          "title": "Ikatan Kunci Kelantangan Global"
-        },
-        "volume-steps": {
-          "label": "Pilih Langkah Peningkatan/Pengurangan Kelantangan",
-          "title": "Langkah Kelantangan"
-        }
-      },
       "settings": {
         "steps": {
           "label": "Langkah volum"
         },
-        "arrows-shortcut": "Pintasan kekunci anak panah",
-        "shortcut-up": "Pintasan global: naikkan volum",
-        "shortcut-down": "Pintasan global: turunkan volum",
         "arrowsShortcut": {
           "label": "Pintasan kekunci anak panah"
         },
@@ -1398,48 +2018,39 @@
         },
         "volumeDown": {
           "label": "Pintasan global: turunkan volum"
+        },
+        "wheel": {
+          "label": "Tatal di atas pemain untuk menukar kelantangan"
+        },
+        "showHud": {
+          "label": "Tunjukkan kelantangan semasa menukarnya"
+        },
+        "savedVolume": {
+          "label": "Kelantangan yang disimpan"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "Kualiti Semasa: {{quality}}",
-            "message": "Pilih Kualiti Video:",
-            "title": "Pilih Kualiti Video"
-          }
-        }
-      },
       "description": "Membolehkan menukar kualiti video dengan butang pada tindanan video",
       "name": "Penukar Kualiti Video",
       "renderer": {
         "quality-settings-button": {
           "label": "Buka penukar kualiti pemain"
         }
+      },
+      "popover": {
+        "heading": "Kualiti",
+        "auto": "Auto",
+        "unavailable": "Tidak tersedia untuk trek ini"
       }
     },
     "shortcuts": {
       "description": "Membolehkan menetapkan kekunci pantas global untuk main balik (main/jeda/seterusnya/sebelumnya) dan mematikan OSD media dengan mengatasi kekunci media, menghidupkan Ctrl/CMD + F untuk mencari, menghidupkan sokongan MPRIS Linux, dan kekunci pantas tersuai untuk pengguna lanjutan",
       "menu": {
-        "override-media-keys": "Mengatasi Kekunci Media",
         "set-keybinds": "Tetapkan Kawalan Lagu Global"
       },
       "name": "Pintasan (& MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "Seterusnya",
-            "play-pause": "Main / Jeda",
-            "previous": "Sebelumnya"
-          },
-          "label": "Pilih Ikatan Kunci Global untuk Kawalan Lagu:",
-          "title": "Ikatan Kunci Global"
-        }
-      },
       "settings": {
-        "global-keybinds": "Ikatan kekunci global (berfungsi seluruh aplikasi)",
-        "local-keybinds": "Ikatan kekunci setempat (hanya semasa tetingkap difokus)",
         "playPause": {
           "label": "Main / Jeda"
         },
@@ -1459,15 +2070,39 @@
           "label": "Sebelumnya"
         },
         "overrideMediaKeys": {
-          "label": "Mengatasi Kekunci Media"
+          "label": "Mengatasi Kekunci Media",
+          "description": "Main/jeda; kekunci seterusnya dan sebelumnya mengawal aplikasi ini walaupun pemain lain sepatutnya menerimanya."
+        },
+        "volumeUp": {
+          "label": "Naikkan kelantangan"
+        },
+        "volumeDown": {
+          "label": "Turunkan kelantangan"
+        },
+        "like": {
+          "label": "Suka trek semasa"
+        },
+        "showWindow": {
+          "label": "Tunjukkan tetingkap"
+        },
+        "dislike": {
+          "label": "Tidak suka trek semasa"
+        },
+        "localLike": {
+          "label": "Suka trek semasa"
+        },
+        "localDislike": {
+          "label": "Tidak suka trek semasa"
         }
+      },
+      "status": {
+        "not-registered": "Tidak dapat mendaftarkan {{keys}} (tidak sah atau digunakan oleh aplikasi lain)"
       }
     },
     "skip-silences": {
       "description": "Langkau bahagian senyap dalam lagu secara automatik",
       "name": "Langkau Senyap",
       "settings": {
-        "only-skip-beginning": "Hanya langkau senyap pada permulaan trek",
         "onlySkipBeginning": {
           "label": "Hanya langkau senyap pada permulaan trek"
         }
@@ -1477,7 +2112,6 @@
       "description": "Melangkau bahagian bukan muzik seperti intro/outro atau bahagian video muzik di mana lagu tidak dimainkan secara automatik",
       "name": "SponsorBlock",
       "settings": {
-        "categories": "Segmen untuk dilangkau",
         "category": {
           "sponsor": "Penaja",
           "intro": "Pengenalan",
@@ -1486,27 +2120,45 @@
           "selfpromo": "Promosi kendiri",
           "music_offtopic": "Bahagian bukan muzik"
         },
-        "api-url": "URL API",
         "sponsor": {
-          "label": "Penaja"
+          "label": "Penaja",
+          "description": "Promosi berbayar."
         },
         "intro": {
-          "label": "Pengenalan"
+          "label": "Pengenalan",
+          "description": "Selingan dan animasi intro."
         },
         "outro": {
-          "label": "Penutup"
+          "label": "Penutup",
+          "description": "Kad akhir dan kredit."
         },
         "interaction": {
-          "label": "Peringatan interaksi"
+          "label": "Peringatan interaksi",
+          "description": "“Suka dan langgan”."
         },
         "selfpromo": {
-          "label": "Promosi kendiri"
+          "label": "Promosi kendiri",
+          "description": "Barangan, sumbangan dan sebutan."
         },
         "music_offtopic": {
-          "label": "Bahagian bukan muzik"
+          "label": "Bahagian bukan muzik",
+          "description": "Perbualan, sketsa dan intro dalam video muzik."
         },
         "apiURL": {
-          "label": "URL API"
+          "label": "URL API",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "Pratonton dan imbas kembali",
+          "description": "Pratonton kandungan akan datang."
+        },
+        "filler": {
+          "label": "Laluan sampingan yang tidak relevan",
+          "description": "Jenaka dan laluan sampingan di luar topik."
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "Tunjukkan segmen pada bar kemajuan",
+          "description": "Melukis segmen yang diperoleh pada bar carian, diwarnakan mengikut kategori."
         }
       }
     },
@@ -1516,33 +2168,11 @@
     },
     "transparent-player": {
       "description": "Menjadikan tetingkap aplikasi telus",
-      "menu": {
-        "opacity": {
-          "label": "Kelegapan",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
-        },
-        "type": {
-          "label": "Jenis",
-          "submenu": {
-            "acrylic": "Akrilik",
-            "mica": "Mika",
-            "none": "Tiada",
-            "tabbed": "Bertab",
-            "content": "Kandungan",
-            "fullscreen-ui": "UI Skrin Penuh",
-            "under-page": "Di Bawah Halaman",
-            "under-window": "Di Bawah Tetingkap",
-            "window": "Tetingkap"
-          }
-        }
-      },
       "name": "Pemain Lutsinar",
       "settings": {
-        "type-description": "Bahan latar belakang yang digunakan untuk ketelusan tetingkap",
         "opacity": {
-          "label": "Kelegapan"
+          "label": "Kelegapan",
+          "description": "Berapa banyak desktop yang kelihatan melalui tetingkap"
         },
         "type": {
           "label": "Jenis",
@@ -1559,11 +2189,20 @@
             "none": "Tiada"
           }
         }
+      },
+      "menu": {
+        "settings": "Tetapan pemain lutsinar…"
       }
     },
     "tuna-obs": {
       "description": "Integrasi dengan pemalam Tuna OBS",
-      "name": "Tuna OBS"
+      "name": "Tuna OBS",
+      "settings": {
+        "port": {
+          "label": "Pelabuhan Tuna",
+          "description": "Pelabuhan sumber pelayan web Tuna dalam OBS."
+        }
+      }
     },
     "unobtrusive-player": {
       "description": "Menghalang pemain daripada muncul apabila memainkan lagu",
@@ -1571,30 +2210,140 @@
     },
     "visualizer": {
       "description": "Menambah visualizer pada pemain",
-      "menu": {
-        "visualizer-type": "Jenis Visualizer"
-      },
       "name": "Visualizer",
       "settings": {
         "preset": {
-          "label": "Pratetap"
+          "label": "Pratetap",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "Masa gabungan",
-        "effect": "Kesan",
-        "accuracy": "Ketepatan",
-        "max-height": "Tinggi maksimum",
-        "max-size": "Saiz maksimum",
-        "line-width": "Lebar garisan",
-        "color": "Warna",
-        "shadow-blur": "Kabur bayang",
-        "shadow-color": "Warna bayang",
-        "fade-side": "Sisi pudar",
-        "prettify": "Cantikkan",
-        "prettify-description": "Meniruskan bar ke arah tepi",
-        "dottify": "Titikkan",
-        "dottify-description": "Lukis titik dan bukan garisan berterusan",
-        "horizontal-align": "Penjajaran mendatar",
-        "vertical-align": "Penjajaran menegak",
         "blendTimeInSeconds": {
           "label": "Masa gabungan"
         },
@@ -1608,13 +2357,15 @@
           "label": "Lebar garisan"
         },
         "vudioColor": {
-          "label": "Warna"
+          "label": "Warna",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "Kabur bayang"
         },
         "vudioShadowColor": {
-          "label": "Warna bayang"
+          "label": "Warna bayang",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "Sisi pudar"
@@ -1628,11 +2379,112 @@
           "description": "Lukis titik dan bukan garisan berterusan"
         },
         "vudioHorizontalAlign": {
-          "label": "Penjajaran mendatar"
+          "label": "Penjajaran mendatar",
+          "options": {
+            "left": "Kiri",
+            "center": "Tengah",
+            "right": "Kanan"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "Penjajaran menegak"
+          "label": "Penjajaran menegak",
+          "options": {
+            "top": "Atas",
+            "middle": "Pertengahan",
+            "bottom": "Bawah"
+          }
+        },
+        "type": {
+          "label": "Visualizer",
+          "options": {
+            "butterchurn": "Milkdrop (butterchurn)",
+            "bars": "Bar",
+            "wave": "Gelombang",
+            "vudio": "Vudio",
+            "wavy": "Bergelombang",
+            "circles": "Bulatan",
+            "experimental": "Eksperimen",
+            "spider-verse": "Spider-Verse",
+            "disco-ball": "Bola disko",
+            "snowfall": "Salji turun",
+            "retro-bars": "Bar retro"
+          }
+        },
+        "songTitle": {
+          "label": "Tunjukkan tajuk trek apabila bertukar"
+        },
+        "vudioEffect": {
+          "label": "Kesan",
+          "options": {
+            "lighting": "Pencahayaan",
+            "waveform": "Bentuk gelombang",
+            "circlewave": "Gelombang bulatan",
+            "circlebar": "Bar bulatan"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "Ketepatan",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "Animasi",
+          "description": "Senarai JSON animasi Gelombang ({ type, config }), seperti dalam pear-desktop: Kiub, Bulatan, Garis, Glob, Lengkung, Bunga, Segi Empat, Piring Putar, Gelombang, Kilauan."
+        },
+        "wavyLineWidth": {
+          "label": "Lebar garisan"
+        },
+        "barsVariant": {
+          "label": "Varian",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Aksen",
+            "palette": "Palet",
+            "dancing-palette": "Palet menari"
+          }
+        },
+        "barsBarWidth": {
+          "label": "Lebar bar"
+        },
+        "barsGap": {
+          "label": "Jurang bar"
+        },
+        "circlesVariant": {
+          "label": "Variant",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Aksen",
+            "palette": "Palet",
+            "party": "Parti",
+            "bubbles": "Gelembung",
+            "twice": "Dua Kali",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "Variant",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "Kepekaan"
         }
+      },
+      "menu": {
+        "settings": "Tetapan visualizer"
       }
     },
     "audio-only": {
@@ -1646,10 +2498,17 @@
       },
       "name": "Pemulihan Main Balik",
       "settings": {
-        "stall-timeout": "Tamat masa tersekat",
-        "stall-timeout-description": "Berapa lama main balik dibenarkan tanpa kemajuan sebelum cubaan pemulihan",
-        "max-retries": "Cubaan semula maksimum",
-        "max-retries-description": "Bilangan percubaan pemulihan sebelum melangkau ke trek seterusnya"
+        "stallTimeoutMs": {
+          "label": "Had masa terhenti",
+          "description": "Berapa lama main balik mungkin tidak maju sebelum ia dimulakan semula."
+        },
+        "maxRetries": {
+          "label": "Cubaan semula sebelum langkau",
+          "description": "Selepas percubaan pemulihan sebanyak ini, trek akan dilangkau; satu saat main balik yang bersih akan menetapkan semula kiraan."
+        },
+        "logToConsole": {
+          "label": "Log ke konsol"
+        }
       }
     },
     "playlist-search": {
@@ -1680,10 +2539,6 @@
       "description": "Taip / dalam kotak carian untuk menjalankan arahan, dengan autolengkap untuk argumennya",
       "name": "Arahan Carian",
       "settings": {
-        "open-keybind": "Pintasan buka",
-        "open-keybind-description": "Pemecut gaya Electron, cth. CmdOrCtrl+/ atau Alt+Space",
-        "open-shortcut": "Buka kotak carian dari mana-mana",
-        "open-shortcut-description": "Memanggil kotak carian yang sudah dalam mod arahan, seperti Spotlight. Menekannya sekali lagi akan menutupnya.",
         "openShortcut": {
           "label": "Buka kotak carian dari mana-mana",
           "description": "Memanggil kotak carian yang sudah dalam mod arahan, seperti Spotlight. Menekannya sekali lagi akan menutupnya."
@@ -1708,38 +2563,183 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "Sertakan sebutan",
         "includePronunciation": {
-          "label": "Sertakan sebutan"
+          "label": "Sertakan sebutan",
+          "description": "Gunakan baris romanisasi apabila lirik ada."
+        },
+        "maxLength": {
+          "label": "Panjang maksimum",
+          "description": "Aksara yang dipaparkan dalam bar menu; 0 menyembunyikan tajuk."
         }
+      },
+      "name": "Lirik bar status",
+      "description": "Memaparkan baris lirik yang disegerakkan semasa dalam bar menu macOS. Memerlukan lirik yang disegerakkan.",
+      "menu": {
+        "max-length": "Panjang maksimum"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "Tutup Popup Berbilang Peranti",
       "description": "Menutup popup \"Dengar pada peranti ini\" secara automatik yang muncul apabila main balik bermula pada peranti lain."
     },
-    "memory-saver": {
-      "description": "Mengosongkan cache sumber pemapar semasa tetingkap tersembunyi setelah ia melebihi ambang",
-      "name": "Penjimat Memori",
+    "media-controls": {
+      "name": "Kawalan media",
+      "description": "Kawal main balik daripada widget dan kekunci media pada desktop anda (MPRIS)."
+    },
+    "tray": {
+      "name": "Ikon dulang",
+      "description": "Kawalan main balik dan trek semasa dalam dulang sistem.",
       "settings": {
-        "threshold": "Ambang cache",
-        "threshold-description": "Kosongkan cache apabila memori langsungnya melebihi nilai ini semasa tetingkap tersembunyi",
-        "thresholdMB": {
-          "label": "Ambang cache",
-          "description": "Kosongkan cache apabila memori langsungnya melebihi nilai ini semasa tetingkap tersembunyi"
+        "closeToTray": {
+          "label": "Rapat ke dulang",
+          "description": "Menutup tetingkap mengekalkan muzik dimainkan di latar belakang."
+        },
+        "clickToToggle": {
+          "label": "Klik untuk menukar keadaan tetingkap"
+        },
+        "clickPlayPause": {
+          "label": "Klik untuk main dan jeda"
+        },
+        "moveToCurrentDesktop": {
+          "label": "Tunjukkan tetingkap pada desktop semasa"
+        },
+        "forceWhiteIcons": {
+          "label": "Paksa ikon dulang putih"
+        },
+        "clickAction": {
+          "label": "Tindakan klik",
+          "description": "Apa yang berlaku apabila ikon dulang diklik.",
+          "options": {
+            "toggle": "Tukar keadaan tetingkap",
+            "play-pause": "Main atau jeda"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "Tindakan klik telah dipindahkan"
+        },
+        "showAtStartup": {
+          "label": "Tunjukkan tetingkap semasa permulaan",
+          "description": "Mati: mula tersembunyi dalam dulang (memerlukan pemalam ikon Dulang; jika tidak, tetingkap akan dipaparkan seperti biasa)."
+        },
+        "startupMigrated": {
+          "label": "Tetapan permulaan telah dipindahkan"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "Langkau sisa AI",
+      "description": "Melangkau dan menyembunyikan trek yang dijana oleh AI, menggunakan kata kunci, senarai anda sendiri dan senarai komuniti.",
+      "settings": {
+        "hideInPages": {
+          "label": "Sembunyikan dalam halaman",
+          "description": "Menyembunyikan trek yang ditanda dalam carian, halaman utama, teroka, pustaka dan senarai main."
+        },
+        "reportFeedback": {
+          "label": "Hantar \"Tidak berminat\" untuk cadangan",
+          "description": "Menghantar maklum balas kekal untuk kad halaman utama dan teroka yang ditanda. Perlahan, terhad, dan dimatikan secara lalai."
+        },
+        "communityList": {
+          "label": "Gunakan senarai komuniti",
+          "description": "Memadankan senarai saluran dan trek yang ditanda yang telah dimuat turun."
+        },
+        "keywords": {
+          "label": "Kata kunci yang disekat",
+          "description": "Melangkau trek yang tajuk atau nama salurannya mengandungi salah satu daripada ini sebagai perkataan penuh (contohnya, “AI cover”).",
+          "placeholder": "AI cover"
+        },
+        "userBlock": {
+          "label": "Saluran yang disekat",
+          "description": "ID saluran (UC…), ID trek atau nama saluran tepat yang sentiasa ditapis.",
+          "placeholder": "UC…, ID trek atau nama saluran"
+        },
+        "userAllow": {
+          "label": "Saluran yang dibenarkan",
+          "description": "ID saluran (UC…), ID trek atau nama saluran tepat yang tidak akan ditapis. Ini akan sentiasa mengatasi senarai dan kata kunci.",
+          "placeholder": "UC…, ID trek atau nama saluran"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "Muat turun senarai sekarang",
+          "description": "Mengambil semula senarai komuniti."
+        },
+        "clearCache": {
+          "label": "Kosongkan data yang disimpan",
+          "description": "Menghapuskan senarai yang disimpan, padanan terkini dan sejarah maklum balas."
+        },
+        "showRecent": {
+          "label": "Tunjukkan yang ditapis baru-baru ini",
+          "description": "Memaparkan padanan terkini, berserta IDnya, pada bar status plugin ini."
+        },
+        "allowRecent": {
+          "label": "Benarkan padanan terkini yang terbaru",
+          "description": "Menambah entri terbaru daripada “Tunjukkan yang ditapis baru-baru ini” ke Saluran yang dibenarkan dan melupakannya."
+        },
+        "removeRecent": {
+          "label": "Lupakan padanan terkini yang terbaru",
+          "description": "Menghapuskan entri terbaru daripada “Tunjukkan yang ditapis baru-baru ini” tanpa membenarkannya."
+        }
+      },
+      "status": {
+        "downloading": "Sedang memuat turun…",
+        "none": "Tiada senarai dimuatkan buat masa ini.",
+        "summary": "Dimuatkan: {{channels}} saluran, {{tracks}} trek (senarai bertarikh {{date}}).",
+        "recent-none": "Tiada apa-apa yang telah ditapis lagi.",
+        "recent": "Yang ditapis baru-baru ini ({{count}}): {{entries}}",
+        "recent-unknown": "“{{id}}” tiada dalam senarai yang ditapis baru-baru ini.",
+        "recent-allowed": "{{name}} yang dibenarkan ({{id}}); ia tidak akan ditapis lagi.",
+        "recent-removed": "Lupakan {{name}} ({{id}}) daripada senarai yang ditapis baru-baru ini.",
+        "downloaded": "Telah dimuat turun. {{summary}}",
+        "download-failed": "Muat turun gagal, senarai lama dikekalkan (butiran dalam konsol).",
+        "cache-cleared": "Cache telah dibersihkan. Senarai komuniti dimatikan sehingga anda menekan \"Muat turun senarai sekarang\" (atau mulakan semula aplikasi)."
+      }
+    },
+    "audio-track": {
+      "name": "Jejak audio",
+      "description": "Memilih jejak audio video mana yang dimainkan, dan yang mana satu menjadi pilihan lalai.",
+      "settings": {
+        "preferOriginal": {
+          "label": "Utamakan audio asal",
+          "description": "Apabila tiada jejak dipilih, gunakan jejak yang bukan alih suara automatik."
+        },
+        "audioTrack": {
+          "label": "Jejak audio"
+        }
+      },
+      "menu": {
+        "label": "Jejak audio…",
+        "automatic": "Automatik",
+        "message": "Jejak audio mana yang patut dimainkan?",
+        "prefer-original": "Utamakan audio asal"
+      },
+      "toast": {
+        "no-tracks": "Video ini hanya mempunyai satu jejak audio."
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "Pilih jejak audio…",
+          "description": "Pilih jejak untuk video semasa, atau Automatik."
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "Sambung kocok",
+      "description": "Mengocok barisan semula apabila lagu terakhir disambung semasa permulaan.",
+      "settings": {
+        "shuffled": {
+          "label": "Barisan telah dikocok"
+        }
+      }
+    },
+    "needs": {
+      "status": "Memerlukan {{plugins}}"
     }
   },
   "settings-ui": {
-    "name": "UI Tetapan",
-    "description": "Menambah panel tetapan dalam aplikasi, dibuka dari bar sisi",
     "title": "Tetapan",
     "settings": {
       "show-button": "Paparkan entri tetapan dalam bar sisi",
-      "show-button-description": "Matikan ini untuk memastikan bar sisi bersih; Tetapan masih tersedia di Navigasi → Buka Tetapan.",
-      "separate-window": "Sentiasa buka Tetapan dalam tetingkap berasingan",
-      "separate-window-description": "Membuka tetingkap tetapan kendiri, seperti yang dilakukan oleh entri dulang, bukannya panel dalam aplikasi."
+      "separate-window": "Sentiasa buka Tetapan dalam tetingkap berasingan"
     },
     "search-placeholder": "Cari tetapan",
     "search-results": "Hasil carian",
@@ -1752,7 +2752,6 @@
     "later": "Kemudian",
     "restart-pill": "mula semula",
     "restart-pill-hint": "Perlu mula semula",
-    "refresh-options": "Muat semula pilihan",
     "move-up": "Alih ke atas",
     "move-down": "Alih ke bawah",
     "about": {
@@ -1796,23 +2795,62 @@
       },
       "about": {
         "label": "Perihal"
+      },
+      "performance": {
+        "label": "Prestasi"
       }
     },
     "groups": {
-      "updates-session": "Kemas kini & sesi",
-      "startup-language": "Permulaan & bahasa",
       "interface": "Antara muka",
       "context-menu": "Menu konteks",
-      "window-title": "Tetingkap",
       "window": "Tetingkap",
       "system": "Sistem",
       "network": "Rangkaian",
       "performance": "Prestasi",
       "configuration": "Konfigurasi",
-      "updates": "Kemas kini"
+      "updates": "Kemas kini",
+      "startup": "Permulaan",
+      "language": "Bahasa",
+      "access": "Akses",
+      "https": "HTTPS",
+      "blocklists": "Senarai Sekatan",
+      "automatic-downloads": "Muat turun automatik",
+      "programs": "Program",
+      "in-the-window": "Dalam tetingkap",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "Format tersuai",
+      "lyrics": "Lirik",
+      "site-features": "Ciri tapak",
+      "equalizer": "Penyama",
+      "advanced": "Lanjutan",
+      "filters": "Penapis",
+      "translation": "Terjemahan",
+      "openai-compatible": "Serasi OpenAI",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "CLI Tempatan",
+      "google-translate": "Terjemahan Google",
+      "wavy": "Bergelombang",
+      "bars": "Bar",
+      "circles": "Bulatan",
+      "experimental": "Eksperimen",
+      "disco-ball": "Bola disko",
+      "shared-links": "Pautan dikongsi",
+      "mcp": "MCP",
+      "rendering": "Pemaparan",
+      "theme": "Tema & warna",
+      "general": "Umum",
+      "ambilight": "Ambilight",
+      "romanization": "Romanisasi",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "Scrobbling",
+      "background": "Latar Belakang",
+      "memory": "Memori"
     },
-    "stepper-decrement": "Kurangkan",
-    "stepper-increment": "Tambah",
     "flags": {
       "warning": "Bendera ciri ialah suis dalaman \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 sendiri. Menukarnya boleh merosakkan main balik, susun atur atau ciri akaun, dan ia tidak diliputi oleh sokongan. Penggantian disimpan hanya untuk bendera yang anda ubah, dan boleh dibuang dengan Buat asal.",
       "search-placeholder": "Cari bendera",
@@ -1859,11 +2897,229 @@
       "theme-preset": "Pratetap",
       "theme-variable-name": "Pemboleh ubah",
       "theme-variable-value": "Nilai",
-      "theme-variable-add": "Tambah pemboleh ubah",
-      "performance-mode": "Mod prestasi",
-      "performance-mode-desc": "Mengorbankan sedikit kesetiaan visual demi pemaparan yang lebih ringan.",
-      "in-process-gpu": "Gabungkan proses GPU ke dalam proses aplikasi",
-      "in-process-gpu-desc": "Eksperimen: menjimatkan satu proses, tetapi memindahkan memori GPU ke proses utama dan boleh beralih kepada pemaparan perisian."
+      "theme-variable-add": "Tambah pemboleh ubah"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "Membuka lagu yang terakhir anda mainkan apabila aplikasi dimulakan."
+      },
+      "startingPage": {
+        "description": "Halaman yang dipaparkan apabila aplikasi dimulakan, juga dengan lagu terakhir yang disambung semula.",
+        "options": {
+          "Home": "Laman Utama",
+          "Explore": "Terokai",
+          "New Releases": "Keluaran Baharu",
+          "Charts": "Carta",
+          "Moods & Genres": "Suasana & Genre",
+          "Library": "Perpustakaan",
+          "Playlists": "Senarai Main",
+          "Songs": "Lagu",
+          "Albums": "Album",
+          "Artists": "Artis",
+          "Subscribed Artists": "Artis Dilanggan",
+          "Uploads": "Muat Naik",
+          "Uploaded Playlists": "Senarai Main yang Dimuat Naik",
+          "Uploaded Songs": "Lagu yang Dimuat Naik",
+          "Uploaded Albums": "Album yang Dimuat Naik",
+          "Uploaded Artists": "Artis yang Dimuat Naik",
+          "Mixed for you": "Dicampur untuk anda"
+        }
+      },
+      "autoUpdates": {
+        "description": "Memaklumkan anda apabila versi baharu tersedia."
+      },
+      "hideMenu": {
+        "description": "Tekan Alt untuk menampilkannya."
+      },
+      "appVisible": {
+        "label": "Tunjukkan tetingkap semasa permulaan",
+        "description": "Mati: mula tersembunyi di dulang (memerlukan pemalam ikon Dulang; jika tidak, tetingkap akan dipaparkan seperti biasa)."
+      },
+      "disableHardwareAcceleration": {
+        "description": "Cuba ini jika video atau animasi berkelip atau tetingkap kekal hitam."
+      },
+      "proxy": {
+        "description": "Untuk proksi yang memerlukan nama pengguna dan kata laluan, gunakan pemalam Proksi."
+      },
+      "enabled": {
+        "label": "Aktifkan pelayan API",
+        "description": "Membenarkan aplikasi lain mengawal main balik dan membaca lagu semasa melalui HTTP dan WebSocket."
+      },
+      "hostname": {
+        "description": "127.0.0.1 hanya menerima sambungan daripada komputer ini; 0.0.0.0 juga daripada rangkaian anda."
+      },
+      "authorizedClients": {
+        "label": "Klien yang dibenarkan",
+        "description": "ID klien yang boleh menggunakan API. Buang satu untuk membatalkan kebenarannya."
+      },
+      "secret": {
+        "label": "Rahsia token",
+        "description": "Menandatangani token akses; menukarnya akan log keluar semua klien. Dijana apabila kosong."
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "Bar pemain",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 sedang menguji bar pemain baharu pada sesetengah pengguna. Bar yang tidak dipilih untuk anda masih berfungsi, tetapi tanpa butang suka: ia hanya menghantarnya untuk pilihan yang dipilihnya.",
+        "options": {
+          "": "Pilihan laman",
+          "classic": "Klasik",
+          "new": "Baharu"
+        }
+      },
+      "siteFlags": {
+        "label": "Penggantian bendera ciri",
+        "description": "Satu bendera bagi setiap entri, dalam format nama=nilai. Nilai mengekalkan jenisnya: true atau false, nombor, teks, atau JSON untuk objek dan senarai. Nama yang tidak dikenali tidak akan melakukan apa-apa.",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "Beta menerima binaan berterusan daripada master; versi stabil menerima keluaran yang bernombor versi."
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "Mengubah pautan music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com kembali kepada pautan biasa."
+      },
+      "stripSIFromSharedLinks": {
+        "description": "Mengeluarkan parameter penjejakan YTM daripada pautan yang disalin oleh dialog kongsi."
+      },
+      "forceSmtc": {
+        "description": "Menggantikan sesi media Chromium dengan Kawalan Pengangkutan Media Sistem asli."
+      },
+      "useYtmIcons": {
+        "description": "Tetingkap, dulang dan seni About menggunakan logo YTM dan bukannya logo Pear Desktop."
+      },
+      "hideDislikeButton": {
+        "description": "Hanya bar pemain lama yang mempunyai butang untuk disembunyikan."
+      },
+      "hideVideoCaptions": {
+        "description": "Menyembunyikan butang kapsyen pemain; kapsyen yang sedia ada akan terus dipaparkan."
+      },
+      "overrideUserAgent": {
+        "description": "Beritahu \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 bahawa ini ialah Chrome dan bukannya aplikasi Electron. Log masuk Google sentiasa melihat aplikasi seperti sedia ada."
+      },
+      "flags": {
+        "label": "Antara muka \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 yang lebih ringan",
+        "description": "Mematikan ciri seni, pergerakan dan paparan senarai \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 yang lebih berat. Bendera gantian anda masih akan mengatasi tetapan ini."
+      },
+      "css": {
+        "label": "Nyahaktifkan animasi dan kabur latar belakang",
+        "description": "Menyuntik helaian gaya yang memendekkan animasi dan peralihan serta mematikan kabur latar belakang di seluruh antara muka."
+      },
+      "animations": {
+        "label": "Kurangkan kerja animasi pada bebenang utama",
+        "description": "Menghentikan animasi susun atur yang dijalankan oleh \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 pada bebenang utama sebaik sahaja ia bermula."
+      },
+      "plugins": {
+        "label": "Langkau plugin visual yang berat",
+        "description": "Tidak memulakan bahagian pemapar Mod Ambien, Bar Navigasi Kabur dan Visualizer. Tetapan mereka akan dikekalkan."
+      },
+      "showButton": {
+        "description": "Matikan ini untuk mengekalkan bar sisi yang kemas; Tetapan masih berada di bawah Pilihan › Tetapan dan pada Ctrl/Cmd+,."
+      },
+      "separateWindow": {
+        "description": "Membuka tetingkap tetapan berdiri sendiri dan bukannya panel dalam aplikasi."
+      },
+      "removeBackdropBlur": {
+        "label": "Buarkan kabur latar tetapan",
+        "description": "Mematikan kesan kabur di belakang panel tetapan dalam aplikasi semasa ia dibuka. Kesan kabur lain dalam aplikasi akan terus berfungsi."
+      },
+      "restartOnConfigChanges": {
+        "description": "Melaksanakan setiap perubahan tetapan sekaligus dengan memulakan semula aplikasi dan bukannya menunggu anda melakukannya."
+      },
+      "visualQuality": {
+        "label": "Hadkan kesan visual",
+        "description": "Menghadkan cahaya ambien kepada 15 fps dengan sampel yang lebih kecil, dan visualizer kepada 30 fps. Visual tetap ada, tetapi dengan kurang perincian."
+      },
+      "lightAdblock": {
+        "label": "Pengehadan iklan ringan",
+        "description": "Mengekalkan sekatan rangkaian Do Not Track tetapi melangkau penyembunyian elemen kosmetiknya, yang memantau DOM halaman."
+      },
+      "disableHeavyObservers": {
+        "label": "Langkau pemantau DOM latar belakang",
+        "description": "Mematikan pemantau sentiasa aktif yang digunakan oleh pembersihan pautan dalam dialog kongsi, pengekalan aktif gesaan tidak aktif, entri menu konteks tersembunyi, penutupan automatik toast dan penutupan tetingkap timbul pelbagai peranti; ciri-ciri ini berhenti berfungsi semasa pilihan ini diaktifkan. Main balik latar belakang tetap dilindungi dalam kedua-dua keadaan."
+      },
+      "backgroundThrottle": {
+        "label": "Perlahankan apabila tersembunyi",
+        "description": "Memperlahankan pemasa dan bingkai animasi halaman semasa tetingkap tersembunyi atau diminimumkan. Integrasi latar belakang dikemas kini dengan lebih jarang."
+      },
+      "ecoPolling": {
+        "label": "Penjelajahan longgar",
+        "description": "Memeriksa kesenyapan, sisihan silang-pudar, status main balik dan giliran halaman dengan lebih jarang. Perubahan mungkin mengambil masa sedikit lebih lama untuk bertindak balas."
+      },
+      "noLiveThemeWatch": {
+        "label": "Muatkan tema semasa permulaan sahaja",
+        "description": "Berhenti memantau folder tema untuk sebarang pengubahsuaian; perubahan tema akan dilaksanakan pada permulaan seterusnya atau selepas memilih tema."
+      },
+      "aggressiveMemoryRelease": {
+        "label": "Bebaskan memori apabila diminimumkan",
+        "description": "Mengosongkan cache imej dan fon yang telah dinyahkod halaman apabila tetingkap diminimumkan, bukan hanya apabila disembunyikan ke dulang sistem."
+      },
+      "lowMemory": {
+        "label": "Silang-pudar memori rendah",
+        "description": "Tidak menyimpan trek seterusnya dalam memori; sebaliknya, silang-pudar akan menstrim bahagian hujungnya. Mungkin terdapat gangguan semasa peralihan."
+      }
+    },
+    "sections-label": "Bahagian tetapan",
+    "show-config": "Tunjukkan config.json",
+    "restart-plugin-hint": "Pengaktifan atau penyahaktifan akan berkuat kuasa selepas mula semula",
+    "error-pill": "ralat",
+    "configure": "Konfigurasi {{name}}",
+    "enable": "Aktifkan {{name}}",
+    "add": "Tambah",
+    "remove": "Buang {{item}}",
+    "entry": "entri {{number}}",
+    "decrease": "Kurangkan {{label}}",
+    "increase": "Tingkatkan {{label}}",
+    "shortcut-recording": "Tekan kekunci…",
+    "shortcut-unset": "Tidak ditetapkan",
+    "shortcut-hint": "Klik, kemudian tekan gabungan kekunci. Backspace akan memadam, Escape akan membatalkan.",
+    "open": "Tetapan Pear Desktop",
+    "open-hint": "Tetapan Pear Desktop (Ctrl+,)",
+    "api-server-status": "Mendengar pada {{address}} · Dokumen API di {{address}}/swagger",
+    "blocks": {
+      "tray": "Tray",
+      "title-bar": "Bar tajuk",
+      "api-server": "Pelayan API",
+      "updates": "Kemas Kini",
+      "configuration": "Konfigurasi",
+      "settings-menu": "Menu tetapan"
+    },
+    "toggle-devtools": "Tukar alat pembangun",
+    "language-sync": {
+      "label": "Selaraskan bahasa",
+      "from": "Dari \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
+      "to": "Ke \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
+    },
+    "themes": {
+      "description": "Tema ialah folder dalam direktori tema, setiap satu dengan manifes theme.json. Pilih satu di sini atau di bawah Pilihan › Tema.",
+      "empty": "Belum ada folder tema. Cipta satu dalam folder tema, atau import fail CSS.",
+      "js-blocked": "Skrip tema ini disekat sehingga anda membenarkannya. Skrip tema berjalan dengan akses penuh ke aplikasi.",
+      "allow": "Benarkan skrip",
+      "declined": "Skrip tema tidak dibenarkan.",
+      "author": "oleh {{author}}",
+      "no-variables": "Palet tema ini tiada pemboleh ubah untuk disunting."
+    },
+    "plugin-categories": {
+      "playback": "Main balik",
+      "audio": "Audio",
+      "interface": "Antaramuka",
+      "lyrics": "Lirik",
+      "integrations": "Integrasi",
+      "system": "Sistem",
+      "other": "Lain"
+    },
+    "boot-failed": {
+      "title": "Tetapan gagal dimuatkan",
+      "message": "Tetingkap tetapan tidak dapat dimulakan: {{error}}",
+      "reload": "Muat semula"
+    },
+    "audio-device": {
+      "system-default": "Lalai sistem",
+      "unnamed": "Output {{number}}",
+      "refresh": "Segarkan peranti"
     }
   }
 }

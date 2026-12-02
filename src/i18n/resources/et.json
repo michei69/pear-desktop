@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "{{pluginName}}::{{contextName}} lisamooduli käivitamine ei õnnestunud",
-        "executed-at-ms": "{{pluginName}}::{{contextName}} lisamoodul käivitus {{ms}} millisekundiga",
-        "initialize-failed": "„{{pluginName}}“ lisamooduli töö alustamine ei õnnestunud",
-        "load-all": "Laadime kõiki lisamooduleid",
-        "load-failed": "„{{pluginName}}“ lisamooduli laadimine ei õnnestunud",
-        "loaded": "„{{pluginName}}“ lisamoodul on laaditud",
-        "unload-failed": "„{{pluginName}}“ lisamooduli mälust eemaldamine ei õnnestunud",
-        "unloaded": "„{{pluginName}}“ lisamoodul on mälust eemaldatud"
-      }
-    }
-  },
   "language": {
     "code": "et",
     "local-name": "Eesti",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "Laadimine lõppes, arendaja tarvikud on avatud"
-      },
-      "i18n": {
-        "loaded": "i18n on laaditud"
-      },
-      "second-instance": {
-        "receive-command": "„{{command}}“ käsk on vastu võetud"
-      },
-      "theme": {
-        "css-file-not-found": "CSS faili „{{cssFile}}“ pole olemas, seega eirame eelistust"
-      },
       "unresponsive": {
         "details": "Tõrge ei vasta!\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "Programmi vahemälu kustutamine"
-      },
-      "window": {
-        "tried-to-render-offscreen": "Akent prooviti renderdada väljaspool ekraani, windowSize={{windowSize}}, displaySize={{displaySize}}, position={{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "Hiljem",
           "restart-now": "Taaskäivita kohe"
-        },
-        "detail": "„{{pluginName}}“ lisamooduli sisselülitamine eeldab rakenduse taaskäivitamist",
-        "message": "„{{pluginName}}“ lisamoodul eeldab rakenduse taaskäivitamist",
-        "title": "Palun käivita rakendus uuesti"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "Vabandame ebamugavuste pärast! Palun vali kuidas jätkata:",
         "message": "Rakendus ei vasta ega reageeri",
-        "title": "Aken ei vasta ega reageeri",
-        "details": "Põhjus: {{error}}"
+        "title": "Aken ei vasta ega reageeri"
       },
       "update-available": {
         "buttons": {
           "disable": "Lülita uuendused välja",
-          "download": "Laadi alla",
-          "ok": "Sobib"
+          "ok": "Sobib",
+          "install": "Laadi alla ja installi",
+          "release": "Vaata väljaannet"
         },
         "detail": "Saadaval on uus versioon, ning seda saad alla laadida siit {{downloadLink}}",
         "message": "Uus versioon on saadaval",
@@ -98,6 +63,24 @@
         "detail": "Tagasi lülitumine võib mõned seaded lähtestada: uuemalt versioonilt vanemale liikudes migratsioone ei käivitata ja uuemad seaded võivad jääda loetamatuks.",
         "confirm": "Lülitu stabiilsele",
         "cancel": "Tühista"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "Taaskäivita kohe",
+          "later": "Hiljem"
+        },
+        "title": "Uuendus alla laaditud",
+        "message": "Versioon {{version}} on alla laaditud.",
+        "detail": "Taaskäivita rakendus, et uuendus installida."
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "OK",
+          "release": "Vaata väljaannet"
+        },
+        "title": "Uuenduse allalaadimine ebaõnnestus",
+        "message": "Uuendust ei saanud alla laadida.",
+        "detail": "Saad uuenduse käsitsi alla laadida GitHubi väljaande lehelt."
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "Mine tagasi",
           "go-forward": "Mine edasi",
           "quit": "Välju",
-          "restart": "Käivita rakendus uuesti",
-          "open-settings": "Ava seaded"
+          "restart": "Käivita rakendus uuesti"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "Määra proxy",
                 "prompt": {
-                  "label": "Sisesta proxy aadress: (jäta täitmata, et välja lülitada)",
-                  "placeholder": "Näide: SOCKS5://127.0.0.1:9999",
-                  "title": "Määra proxy"
+                  "placeholder": "Näide: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "Lülita sisse arendaja tööriistad",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "Alati esiplaanil",
-          "auto-update": "Automaatsed uuendused",
           "hide-menu": {
-            "dialog": {
-              "message": "Järgmisel käivitamisel jääb menüü peidetuks, kasutage [Alt] klahvi, et näidata (või [`], kui kasutate rakendusesisest menüüd)",
-              "title": "Menüü peitmine on sisse lülitatud"
-            },
             "label": "Peida menüü"
           },
           "language": {
-            "dialog": {
-              "message": "Keele muutmine jõustub peale uuesti käivitamist",
-              "title": "Keel on muutunud"
-            },
-            "label": "Keel",
-            "submenu": {
-              "to-help-translate": "Soovid aidata tõlkimisel? Kliki siia",
-              "sync": {
-                "label": "Sünkrooni keel",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065'ist",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065'i"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "Keelt ei muudetud",
-                    "message": "Keel või lokaal ei ole rakenduses veel olemas."
-                  }
-                }
-              }
-            }
+            "label": "Keel"
           },
           "resume-on-start": "Rakenduse käivitamisel jätka viimatiesitatud loo esitamist",
           "single-instance-lock": "Ühe instantsi lukk",
@@ -175,24 +130,11 @@
             "label": "Avaleht",
             "unset": "Määramata"
           },
-          "tray": {
-            "label": "Tasku",
-            "submenu": {
-              "disabled": "Välja lülitatud",
-              "enabled-and-hide-app": "Sisse lülitatud ja rakendus peidetud",
-              "enabled-and-show-app": "Sisse lülitatud ja rakendus nähtav",
-              "play-pause-on-click": "Mängi/Peata klõpsates",
-              "move-to-current-desktop": "Liiguta kuvamisel praegusele virtuaalsele töölauale",
-              "force-white-icons": "Sundvalge valgete ikoonide kasutamine"
-            }
-          },
           "visual-tweaks": {
-            "label": "Visuaalsed muudatused",
             "submenu": {
               "custom-window-title": {
                 "label": "Kohandatud akna tiitel",
                 "prompt": {
-                  "label": "Sisesta kohandatud akna tiitel: (jäta täitmata, et välja lülitada)",
                   "placeholder": "Näide: {{applicationName}}"
                 }
               },
@@ -205,14 +147,6 @@
               },
               "remove-upgrade-button": "Eemalda upgrade nupp",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Katkesta",
-                    "remove": "Eemalda"
-                  },
-                  "remove-theme": "Kas oled kindel, et soovid enda loodud kujunduse eemaldada?",
-                  "remove-theme-message": "Sellega saab sinu loodud kujundus eemdladatud"
-                },
                 "label": "Kujundus",
                 "submenu": {
                   "import-css-file": "Impordi kohandatud CSS fail",
@@ -221,7 +155,6 @@
                     "label": "Värvid"
                   },
                   "presets": {
-                    "label": "Eelseaded",
                     "default": "Vaikimisi",
                     "custom": "Kohandatud"
                   },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "Värskendused",
-            "check": "Kontrolli värskendusi",
             "auto-update": "Kontrolli värskendusi automaatselt",
             "channel": {
               "label": "Värskenduskanal",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "Jagatud lingid",
             "submenu": {
               "strip-music": "Eemalda 'music.'",
               "strip-si": "Eemalda '&si='"
             }
-          }
+          },
+          "keep-shuffle": "Hoida segamine sisse",
+          "settings": "Seaded"
         }
       },
       "plugins": {
-        "enabled": "Kasutusel",
-        "label": "Lisamoodulid",
-        "new": "UUS"
+        "label": "Lisamoodulid"
       },
       "view": {
         "label": "Vaata",
@@ -282,7 +212,8 @@
       "like": "Meeldib",
       "dislike": "Ei meeldi",
       "unlike": "Erinevalt",
-      "undislike": "Eemalda mittemeeldimine"
+      "undislike": "Eemalda mittemeeldimine",
+      "hide": "Peida aken"
     },
     "themes": {
       "consent": {
@@ -292,28 +223,26 @@
         "allow": "Käivita see teema",
         "cancel": "Tühista"
       }
+    },
+    "error-page": {
+      "message": "Ei saa laadida {{applicationName}}… Kas internet on katken?",
+      "retry": "Proovi uuesti"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Reklaami esitamisel summutatakse heli ja keritakse edasi 16-kordse kiirusega",
-      "name": "Reklaamikiirendaja"
-    },
     "album-actions": {
       "description": "Lisab Tühista mittemeeldimine, Ebameeldiv, Meeldib ja Ei meeldi nupud selle rakendamiseks kõikidele loenditele või albumitele",
-      "name": "Albumi toimingud"
+      "name": "Albumi toimingud",
+      "like": "Meeldib kõigile",
+      "unlike": "Eemalda kõik meeldimised",
+      "dislike": "Ei meeldi ühelegi",
+      "undislike": "Eemalda kõik eelistamata märgistused",
+      "progress": "{{action}} ({{pending}} objekti {{total}}-st)",
+      "loading": "Täieliku nimekirja laadimine… ({{loaded}} lood)",
+      "too-long": "Nimekiri on liiga pikk, et seda täielikult laadida. Kerige lõppu ja proovige uuesti."
     },
     "album-color-theme": {
       "description": "Rakendab dünaamilist teemat ja visuaalseid efekte, mis põhinevad albumi värvipalettil",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "Värvide segamissuhe",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "Luba kerimisriba kujundamine"
-      },
       "name": "Albumi värviteema",
       "settings": {
         "ratio": {
@@ -322,59 +251,122 @@
         "enableSeekbar": {
           "label": "Luba kerimisriba kujundamine"
         }
+      },
+      "menu": {
+        "open": "Albumi värviteema…"
       }
     },
     "ambient-mode": {
       "description": "Rakendab valgusefekti, projitseerides videost õrnad värvid ekraani taustale",
+      "name": "Ümbritsev režiim",
       "menu": {
-        "blur-amount": {
-          "label": "Hägusus",
-          "submenu": {
-            "pixels": "{{blurAmount}} pikslit"
-          }
-        },
-        "buffer": {
-          "label": "Puhver",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "Läbipaistmatus",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "Ambient-režiimi seaded"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "Ülemineku sujuvus",
+          "description": "Kui kaua kuma vajab, et videole järgneda."
         },
         "quality": {
-          "label": "Kvaliteet",
-          "submenu": {
-            "pixels": "{{quality}} pikslit"
-          }
+          "label": "Kvaliteet"
         },
         "size": {
-          "label": "Suurus",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "Suurus"
+        },
+        "buffer": {
+          "label": "Kaadriskiirus"
+        },
+        "opacity": {
+          "label": "Läbipaistmatus"
+        },
+        "blur": {
+          "label": "Hägusus"
+        },
+        "fullscreen": {
+          "label": "Täida aken",
+          "description": "Laske video kumal katta kogu esitaja leht."
+        },
+        "extendSidebar": {
+          "label": "Laienda külgeriba taha",
+          "description": "Laske kumal kulgeda külgeriba all selle kõrval asumise asemel, mis vähendab külgeriba tausta."
+        },
+        "style": {
+          "label": "Stiil",
+          "description": "Valige, kuidas ambientvalgust joonistada.",
+          "options": {
+            "standard": "Standardne",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "Sujuv üleminek",
-          "submenu": {
-            "during": "Kestel {{interpolationTime}} s"
+        "barDetection": {
+          "label": "Eira musti ribasid",
+          "description": "Jätab mustad kirjakasti- ja sambakasti ribad joonistamisel vahele."
+        },
+        "brightness": {
+          "label": "Heledus"
+        },
+        "contrast": {
+          "label": "Kontrast"
+        },
+        "saturation": {
+          "label": "Küllastus"
+        },
+        "theme": {
+          "label": "Teema",
+          "description": "Ambilighti peale segatud toon, et lehekülg jääks loetavaks.",
+          "options": {
+            "auto": "Automaatne",
+            "light": "Hele",
+            "dark": "Tume"
           }
         },
-        "use-fullscreen": {
-          "label": "Kasutamas täisekraani"
+        "dimming": {
+          "label": "Hämarus",
+          "description": "Kui tugevalt teema toon ambilighti katab."
+        },
+        "fadeStart": {
+          "label": "Häbumise algus",
+          "description": "Kust ambilight hakkab lehekülje servade poole hääbuma (100%: ei hääbu)."
+        },
+        "fadeCurve": {
+          "label": "Häbumiskõver",
+          "description": "Häbumise kuju lehekülje servade poole."
+        },
+        "fadeIn": {
+          "label": "Sisenemise kestus"
+        },
+        "sync": {
+          "label": "Sünkroniseerimine",
+          "description": "Dekodeeritud: üks ajastur. Kuva: ekraani värskendamine. Video: video enda kaadrile reageerivad tagasisidefunktsioonid.",
+          "options": {
+            "decoded": "Dekodeeritud",
+            "display": "Kuva",
+            "video": "Video"
+          }
+        },
+        "energySaver": {
+          "label": "Säästa energiat staatiliste videote puhul",
+          "description": "Jätab uuesti joonistamise vahele, kui videokaader ei muutu."
         }
-      },
-      "name": "Ümbritsev režiim"
+      }
     },
     "amuse": {
       "name": "Amuse",
       "response": {
         "query": "Amuse API server töötab. GET /query et saada loo infot."
       },
-      "description": "Lisab {{applicationName}} toe Amuse'i praegu mängiva vidinale (6K Labs)"
+      "description": "Lisab {{applicationName}} toe Amuse'i praegu mängiva vidinale (6K Labs)",
+      "settings": {
+        "port": {
+          "label": "Port",
+          "description": "Amuse ootab 9863."
+        },
+        "hostname": {
+          "label": "Kuulamise aadress",
+          "description": "127.0.0.1 piirab selle selle arvutiga. Tühjalt või 0.0.0.0 kuulates kõigil aadressidel, nagu tegi ka pear-desktop.",
+          "placeholder": "127.0.0.1"
+        }
+      }
     },
     "api-server": {
       "dialog": {
@@ -384,7 +376,8 @@
             "deny": "Keela"
           },
           "message": "Kas anda {{ID}} ({{origin}}) ligipääs API-le?",
-          "title": "API autoriseerimise päring"
+          "title": "API autoriseerimise päring",
+          "detail": "Juurdepääsu saate tühistada API-serveri seadetest."
         }
       },
       "menu": {
@@ -403,17 +396,14 @@
           "label": "Hostinimi"
         },
         "https": {
-          "label": "HTTPS ja sertifikaadid",
           "submenu": {
             "cert": {
-              "dialogTitle": "Vali HTTPS sertifikaadi fail",
               "label": "Sertifikaadi fail (.crt/.pem)"
             },
             "enable-https": {
               "label": "Lülita HTTPS-i kasutamine sisse"
             },
             "key": {
-              "dialogTitle": "Vali HTTPS-i privaatse võtme fail",
               "label": "Privaatse võtme fail (.key/.pem)"
             }
           }
@@ -425,76 +415,87 @@
           "label": "MCP-server",
           "description": "Pakub v2 API-t MCP-tööriistadena aadressil /mcp. Kasutab sama autoriseerimist nagu ülejäänud API."
         }
-      },
-      "name": "API server [beeta]",
-      "prompt": {
-        "hostname": {
-          "label": "Sisesta SPI serveri hostinimi (nt. 0.0.0.0):",
-          "title": "Hostinimi"
-        },
-        "port": {
-          "label": "Sisesta API serveri port:",
-          "title": "Port"
-        }
-      },
-      "description": "Lisab API serveri mängija juhtimiseks",
-      "settings": {
-        "choose-file": "Vali fail…"
       }
     },
     "audio-compressor": {
       "name": "Heli kompressor",
       "description": "Rakenda helile tihendamine (alandab signaali kõige valjemate osade helitugevust ja tõstab vaiksemate osade helitugevust)",
       "menu": {
-        "auto-track-gain": "Automaatne loo võimendus (võimendab vaikseid lugusid)",
-        "maximum-gain": {
-          "label": "Maksimaalne võimendus"
+        "auto-track-gain": "Automaatne loo võimendus (võimendab vaikseid lugusid)"
+      },
+      "settings": {
+        "threshold": {
+          "label": "Lävi"
+        },
+        "ratio": {
+          "label": "Suhe"
+        },
+        "knee": {
+          "label": "Põlv"
+        },
+        "attack": {
+          "label": "Rünnak"
+        },
+        "release": {
+          "label": "Vabastus"
+        },
+        "autoTrackGain": {
+          "label": "Tasakaalusta loo helitugevus",
+          "description": "Suurenda vaiksete lugude helitugevust vastavalt helitugevusele, mida YTM nende kohta pärast kompressiooni teatab."
+        },
+        "maxTrackGainDb": {
+          "label": "Maksimaalne suurendus",
+          "description": "Ära kunagi suurenda loo helitugevust rohkem kui selle väärtuse võrra."
         }
       }
     },
     "auth-proxy-adapter": {
-      "menu": {
-        "disable": "Lülita proksi adapter välja",
-        "enable": "Lülita proksi adapter sisse",
-        "hostname": {
-          "label": "Hostinimi"
-        },
-        "port": {
-          "label": "Port"
-        }
-      },
       "name": "Auth proksi adapter",
-      "prompt": {
+      "description": "Tugi autentimise proxy-teenuste kasutamiseks",
+      "settings": {
+        "url": {
+          "label": "Proksi aadress",
+          "description": "http://, https://, socks4:// või socks5://. Ka autentimisandmed võivad olla osa aadressist.",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "Kasutajanimi"
+        },
+        "password": {
+          "label": "Parool"
+        },
+        "bypass": {
+          "label": "Üleläbimisteenindusloend",
+          "description": "Koomaga eraldatud hostid, mis ühenduvad otse. <local> tähendab tavalisi hostinimesid, näiteks localhost.",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "label": "Sisesta kohaliku serveri proksinimi (vajab taaskävitamist):",
-          "title": "Proksi hostinimi"
+          "label": "Adressaatori aadress",
+          "description": "Chromium ei suuda SOCKS-proksidesse sisse logida, seetõttu käivitab Pear Desktop kohaliku adressaatori, mis seda teeb. Siin see kuuldavale jääb."
         },
         "port": {
-          "title": "Proksi port",
-          "label": "Sisesta kohaliku proxy serveri port (nõuab taaskäivitust):"
+          "label": "Adressaatori port",
+          "description": "0 valib vaba porti."
         }
-      },
-      "description": "Tugi autentimise proxy-teenuste kasutamiseks"
+      }
     },
     "blur-nav-bar": {
       "description": "Muudab navigatsiooniriba läbipaistavaks ja hägusaks",
-      "name": "Hägus navigatsiooniriba"
-    },
-    "bypass-age-restrictions": {
-      "description": "Eira pleieri vanusepiiranguid",
-      "name": "Eira vanusepiiranguid"
+      "name": "Hägus navigatsiooniriba",
+      "settings": {
+        "blur": {
+          "label": "Hägususraadius"
+        },
+        "opacity": {
+          "label": "Tausta läbipaistvus"
+        }
+      }
     },
     "captions-selector": {
-      "menu": {
-        "autoload": "Vali automaatselt viimati kasutatud subtiitrid",
-        "disable-captions": "Vaikimisi subtiitreid pole"
-      },
       "name": "Subtiitrite valija",
       "prompt": {
         "selector": {
-          "label": "Praegune subtiitrite keel: {{language}}",
-          "none": "Pole",
-          "title": "Vali subtiitrite keel"
+          "none": "Pole"
         }
       },
       "templates": {
@@ -508,69 +509,71 @@
       "description": "Pealdiste valija {{applicationName}} heliradade jaoks",
       "settings": {
         "autoload": {
-          "label": "Vali automaatselt viimati kasutatud subtiitrid"
+          "label": "Vali automaatselt viimati kasutatud subtiitrid",
+          "description": "Lülitab sisse eelistatud keele kõigile järgudele, millel see on olemas."
         },
         "disableCaptions": {
           "label": "Vaikimisi subtiitreid pole"
+        },
+        "lastCaptionsCode": {
+          "label": "Eelistatud keel",
+          "description": "Keelekood, mis jääb meelde subtiitrite valimisel.",
+          "placeholder": "en"
         }
-      }
+      },
+      "menu": {
+        "settings": "Subtiitrite seaded"
+      },
+      "heading": "Subtiitrid"
     },
     "clock": {
       "description": "Lisa navigeerimissibale kell",
-      "menu": {
-        "format": {
-          "24-hour-format": "24-tunnine vorming",
-          "display-seconds": "Näita sekundeid",
-          "label": "Vorming"
-        }
-      },
       "name": "Kell",
       "settings": {
-        "hour-12": "Kasuta 12-tunnist vormingut",
         "displaySeconds": {
           "label": "Näita sekundeid"
         },
         "hour12": {
           "label": "Kasuta 12-tunnist vormingut"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "Sekundite lülitus",
+        "toggle-24-hour-format": "Lülita 24-tunnine formaat sisse/välja"
       }
-    },
-    "compact-sidebar": {
-      "description": "Külgriba on alati kompaktne",
-      "name": "Kompaktne külgriba"
     },
     "crossfade": {
       "description": "Sujuv üleminek lugude vahel",
-      "menu": {
-        "advanced": "Edasijõudnutele"
-      },
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "Ülemineku kestus (ms)",
-            "fade-out-duration": "Vaibumise kestus (ms)",
-            "fade-scaling": {
-              "linear": "Lineaarne",
-              "logarithmic": "Logaritmiline",
-              "equal-power": "Võrdne võimsus",
-              "label": "Häibumise skaleerimine"
-            },
-            "seconds-before-end": "Crossfade N sekundit enne lõppu"
-          },
-          "title": "Crossfade'i valikud"
-        }
-      },
       "name": "Crossfade [Beeta]",
+      "menu": {
+        "options": "Ristkumamissuvid"
+      },
       "settings": {
-        "fade-in": "Sissehäibumine",
-        "fade-out": "Väljahäibumine",
-        "seconds-before-end": "Alusta enne lõppu",
-        "fade-scaling": "Häibumise skaleerimine",
-        "scaling": {
-          "linear": "Lineaarne",
-          "logarithmic": "Logaritmiline"
+        "fadeInDuration": {
+          "label": "Sisekumamine"
         },
-        "seconds-before-end-description": "Sekundid enne loo lõppu, mil algab risthäibumine järgmisele loole"
+        "fadeOutDuration": {
+          "label": "Väliskumamine"
+        },
+        "secondsBeforeEnd": {
+          "label": "Järgmise loo juurde hüppamine",
+          "description": "Sekundid enne lõppu; seal toimub üleminek järgmisele loole."
+        },
+        "fadeScaling": {
+          "label": "Kumamiskõver",
+          "options": {
+            "linear": "Lineaarne",
+            "logarithmic": "Logaritmiline (kõlab ühtlaselt)",
+            "equalPower": "Ühtlane võimsus (loode vahel ei ole langust)"
+          }
+        },
+        "dynamicRange": {
+          "label": "Logaritmiline vahemik"
+        },
+        "streamUrlOnly": {
+          "label": "Kasuta alati voogedastuse URL-i",
+          "description": "Ära kunagi laadi kogu lood mälu. Selle asemel voogedastab selle brauser. Kehtib äsja laaditud lugude kohta."
+        }
       }
     },
     "custom-output-device": {
@@ -580,11 +583,28 @@
       "name": "Kohandatud väljundseade",
       "prompt": {
         "device-selector": {
-          "title": "Vali väljundseade",
-          "label": "Vali kasutatav heliväljundseade"
+          "title": "Vali väljundseade"
         }
       },
-      "description": "Seadista lugude jaoks kohandatud väljundmeediaseade"
+      "description": "Seadista lugude jaoks kohandatud väljundmeediaseade",
+      "settings": {
+        "showPicker": {
+          "label": "Seadmevalik esitajariibal"
+        },
+        "output": {
+          "label": "Väljundseade",
+          "description": "Seadme nimi; vali see esitajariiba kõlarinupust. Tühjuse korral kasutatakse süsteemi vaikeseadet.",
+          "placeholder": "Süsteemi vaikeseade"
+        }
+      },
+      "system-default": "Süsteemi vaikeseade",
+      "unnamed-output": "Väljund {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "Vali väljundseade…",
+          "description": "Avab seadmete loendi esitajariidalt."
+        }
+      }
     },
     "disable-autoplay": {
       "menu": {
@@ -594,24 +614,18 @@
       "description": "Paneb loo algama \"pausil\" režiimis",
       "settings": {
         "applyOnce": {
-          "label": "Rakendatakse ainult käivitamisel"
+          "label": "Rakendatakse ainult käivitamisel",
+          "description": "Pausita pärast rakenduse käivitamist ainult esimene lugu, seejärel esita tavapäraselt."
         }
       }
     },
     "discord": {
       "backend": {
         "connected": "Ühendatud Discordiga",
-        "disconnected": "Pole ühendatud Discordiga",
-        "already-connected": "Üritati ühenduda aktiivse ühenduse ajal"
+        "disconnected": "Pole ühendatud Discordiga"
       },
       "menu": {
-        "auto-reconnect": "Automaatne uuesti ühendamine",
         "clear-activity": "Tühjenda tegevused",
-        "clear-activity-after-timeout": "Tühjenda tegevused pärast aegumist",
-        "connected": "Ühendatud",
-        "disconnected": "Lahti ühendatud",
-        "hide-duration-left": "Peida järgi olev kestus",
-        "hide-github-button": "Peida GitHubi nupp",
         "play-on-application": "Esita rakenduses {{applicationName}}",
         "set-status-display-type": {
           "label": "Staatuse tekst",
@@ -620,17 +634,10 @@
             "artist": "Kuulan artisti {artist}",
             "title": "Kuulan lugu {song title}"
           }
-        },
-        "set-inactivity-timeout": "Määra tegevusetuse ajalõpp"
+        }
       },
       "description": "Näita oma sõpradele, mida kuulad Rich Presence'i abil",
       "name": "Discordi rikas kohalolek",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "Sisesta tegevusetuse ajalõpp sekundites:",
-          "title": "Määra tegevusetuse ajalõpp"
-        }
-      },
       "settings": {
         "auto-reconnect": "Automaatne taasühendamine",
         "activity-timeout-enabled": "Tühjenda kohalolu pausil",
@@ -638,10 +645,12 @@
         "hide-github-button": "Peida nupp „Vaata GitHubis“",
         "hide-duration-left": "Peida järelejäänud aeg",
         "autoReconnect": {
-          "label": "Automaatne taasühendamine"
+          "label": "Automaatne taasühendamine",
+          "description": "Ühenda uuesti automaatselt, kui Discord käivitub või taaskäivitub."
         },
         "activityTimeoutEnabled": {
-          "label": "Tühjenda kohalolu pausil"
+          "label": "Tühjenda kohalolu pausil",
+          "description": "Eemalda tegevus, kui esitus jääb pausile."
         },
         "activityTimeoutSeconds": {
           "label": "Tühjenda pärast"
@@ -661,25 +670,35 @@
             "name": "Kuulan rakendust {{applicationName}}",
             "state": "Kuulan artisti {artist}",
             "details": "Kuulan lugu {song title}"
+          },
+          "description": "Mis sinu liikmeloomuse olek pärast tegevuse tüüpi näitab."
+        },
+        "activityType": {
+          "label": "Tegevuse tüüp",
+          "options": {
+            "listening": "Kuulad",
+            "playing": "Esitad",
+            "watching": "Vaata"
           }
+        },
+        "hideWhenPaused": {
+          "label": "Varja pausitamise ajal"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "Tühjenda tegevused"
+          "label": "Tühjenda tegevused",
+          "description": "Eemalda tegevus kuni järgmise looni või kuni esitus jätkub."
+        },
+        "connect": {
+          "label": "Ühenda",
+          "description": "Ühenda nüüd Discordiga selle asemel, et oodata järgmist uuesti katsetamist."
         }
       }
     },
     "do-not-track": {
-      "menu": {
-        "blocker": "Blokeerija"
-      },
       "name": "Ära jälgi",
       "description": "Blokeerib kogu jälgimise kohe algusest",
-      "settings": {
-        "cache": "Blokeerimisnimekirjade vahemällu salvestamine",
-        "disable-default-lists": "Keela vaikimisi blokeerimisnimekirjad"
-      },
       "dialog": {
         "reload": {
           "title": "Laadi leht uuesti",
@@ -687,113 +706,493 @@
           "detail": "Võrgureeglid uuenevad ilma rakendust uuesti käivitamata. Lehefiltrite muudatuste täielikuks rakendamiseks laadi leht uuesti. Taasesitus võib katkeda. Võid hiljem uuesti laadida.",
           "reload-now": "Laadi leht kohe uuesti"
         }
+      },
+      "menu": {
+        "title": "Ära jälgi…",
+        "custom-enabled": "Kasuta kohandatud loendeid ja reegleid",
+        "no-files": "Blokeerimisloendite kaustas pole veel faile",
+        "open-folder": "Avage blokeerimisloendite kaust"
+      },
+      "settings": {
+        "blocker": {
+          "label": "Profiil",
+          "description": "Lite eemaldab reklaami- ja jälgimiskohad esitaja andmetest. Balanced lisab komplektis olevad privaatsusloendid; strict blokeerib ka esituse ja käitumispõhise telemetriaga.",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "Tasakaalustatud",
+            "Strict": "Range"
+          }
+        },
+        "cache": {
+          "label": "Salvesta blokeerimisnimekirjad vahemällu",
+          "description": "Alustab blokeerimist kohe käivitamisel; nimekirjad värskenduvad taustal."
+        },
+        "additionalBlockLists": {
+          "label": "Lisablokeerimisnimekirjad",
+          "description": "Lisandusnimekirjade URL-id Adblock Plusi / uBlocki süntaksis.",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "Keela vaikimisi blokeerimisnimekirjad",
+          "description": "Kasuta ainult profiiliga kaasas olevaid nimekirju ja oma nimekirju."
+        },
+        "skipAds": {
+          "label": "Jäta välja reklaamid, mis ikka veel mängivad",
+          "description": "Sobib neist hetkega mööda, vaikelt ja ilma loo katkestamata."
+        },
+        "cosmeticFilters": {
+          "label": "Kosmeetilised filtrid",
+          "description": "Nimekirjade elementide peitmine; scriptletid võivad katkestada lugude alguse.",
+          "options": {
+            "off": "Välja",
+            "styles": "Peida elemendid",
+            "all": "Peida elemendid ja käivita scriptletid"
+          }
+        },
+        "customEnabled": {
+          "label": "Kohandatud nimekirjad ja reeglid",
+          "description": "Kasuta profiili lisaks oma kaugnimekirju, reaalajas reegleid ja kohalikke nimekirju."
+        },
+        "additionalBlockListRules": {
+          "label": "Reaalajas reeglid",
+          "description": "Üksikud Adblock Plusi / uBlocki reeglid, üks kirje kohta.",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "Keelatud kohalikud blokeerimisnimekirjad",
+          "description": "Failide nimed plokkide loendite kaustas, mida pole laaditud.",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "Kohalikud plokkide loendid…",
+          "description": "Valige, millised failid plokkide loendite kaustas laaditakse."
+        }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "message": "Oih! Vabandut, allalaadimine ebaõnnestus…",
-            "title": "Viga allalaadimisel!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "detail": "({{playlistSize}} lugu)",
-            "message": "Esitusloendi allalaadimine {{playlistTitle}}",
-            "title": "Alustati allalaadimist"
-          }
-        },
         "feedback": {
-          "conversion-progress": "Konvertimine: {{percent}}%",
-          "converting": "Konvertimine…",
-          "done": "Valmis: {{filePath}}",
-          "download-info": "Allalaadimine {{artist}} - {{title}} [{{videoId}}",
-          "download-progress": "Allalaadimine: {{percent}}%",
-          "downloading": "Allalaadimine…",
-          "downloading-counter": "Allalaadimine {{current}}/{{total}}…",
-          "getting-playlist-info": "Esitusloendi info hankimine…",
-          "loading": "Laadimine…",
-          "playlist-id-not-found": "Esitusloendi ID-d ei leitud",
           "playlist-is-empty": "Esitusloend on tühi",
-          "preparing-file": "Faili ettevalmistamine…",
-          "saving": "Salvestamine…",
-          "video-id-not-found": "Videot ei leitud",
-          "writing-id3": "ID3 siltide kirjutamine…",
-          "downloading-playlist": "Esitusloendi \"{{playlistTitle}}\" allalaadimine - {{playlistSize}} lugu ({{playlistId}})",
-          "error-while-downloading": "Viga allalaadimisel \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Kaust {{playlistFolder}} on juba olemas",
-          "playlist-has-only-one-song": "Esitusloendis on ainult üks kirje, laadin selle otse alla",
-          "playlist-is-mix-or-private": "Viga esitusloendi info hankimisel: veendu, et see pole privaatne või \"Sulle kokku miksitud\" esitusloend\n\n{{error}}",
-          "trying-to-get-playlist-id": "Esitusloendi ID hankimise katse: {{playlistId}}",
           "ffmpeg-missing": "FFmpeg'i ei leitud. Selles vormingus allalaadimiseks paigalda FFmpeg ja veendu, et `ffmpeg` on sinu PATH-is."
         }
       },
       "menu": {
-        "choose-download-folder": "Vali allalaadimiste kaust",
-        "download-finish-settings": {
-          "label": "Laadi lõpetamisel alla",
-          "prompt": {
-            "last-percent": "Pärast x protsenti",
-            "last-seconds": "Viimased x sekundit",
-            "title": "Seadista, millal alla laadida"
-          },
-          "submenu": {
-            "advanced": "Edasijõudnutele",
-            "enabled": "Sisse lülitatud",
-            "percent": "Protsent",
-            "seconds": "Sekundit",
-            "mode": "Ajarežiim"
-          }
-        },
         "download-playlist": "Laadi esitusloend alla",
-        "presets": "Eelseaded",
-        "skip-existing": "Jäta olemasolevad failid vahele"
+        "download-album": "Laadi album alla"
       },
       "name": "Allalaadija",
-      "renderer": {
-        "can-not-update-progress": "Edenemise uuendamine ebaõnnestus"
-      },
       "templates": {
         "button": "Laadi alla"
       },
       "description": "Laadi MP3 / lähteheli alla otse liidesest",
       "settings": {
-        "finish-folder": "Valmis allalaadimiste kaust",
-        "finish-folder-description": "Jätke määramata, et kasutada ülalpool olevat allalaadimiskausta."
+        "format": {
+          "label": "Formaat",
+          "options": {
+            "mp3": "MP3 (kõige paremini ühilduv)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (parim kvaliteet suhtes suurus)",
+            "source": "Nagu voogedastuses (pole teisendust)",
+            "custom": "Kohandatud"
+          }
+        },
+        "template": {
+          "label": "Faili nimi",
+          "description": "yt-dlp-i väljundmall, nt %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "Paiguta albumid ja esitusloendid oma kausta"
+        },
+        "skipExisting": {
+          "label": "Jäta vahele lood, mis on juba alla laaditud"
+        },
+        "squareCover": {
+          "label": "Kärbi kaanepilt ruuduks"
+        },
+        "autoDownload": {
+          "label": "Laadi alla kõik, mida kuulan",
+          "description": "Salvestab iga loo veidi enne selle lõppu."
+        },
+        "autoDownloadSeconds": {
+          "label": "…selle aja võrra enne lõppu"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "yt-dlp programmi asukoht.",
+          "placeholder": "Leitud automaatselt"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "ffmpeg-i või selle kausta asukoht; yt-dlp vajab seda heli teisendamiseks.",
+          "placeholder": "Leitud automaatselt"
+        },
+        "downloadFolder": {
+          "label": "Laadimiskaust",
+          "description": "Jäta tühjaks, et kasutada oma allalaadimiskausta, näiteks pear-desktop.",
+          "placeholder": "Allalaadimised"
+        },
+        "playlistMaxItems": {
+          "label": "Laulude arv esitusloendis",
+          "description": "0 tähendab piirangut puudumist."
+        },
+        "autoDownloadMode": {
+          "label": "Kui",
+          "options": {
+            "seconds": "Lõpu lähedal",
+            "percent": "Pärast osalist esitamist"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…kui nii palju on esitatud"
+        },
+        "autoDownloadFolder": {
+          "label": "Kaust sellele",
+          "description": "Jäta tühjaks, et kasutada allalaadimiskausta.",
+          "placeholder": "Allalaadimiskaust"
+        },
+        "customArgs": {
+          "label": "ffmpeg-i argumendid",
+          "description": "Edastatakse ffmpeg-ile teisendamisel, näiteks -b:a 320k.",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "Laiendus",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis või wav; tühjaks jätmine säilitab voogedastusformaadi.",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "Laadi alla minu kontoga",
+          "description": "Lase allalaaditud lugudel jõuda privaatsetesse esitusloenditesse, meeldinud lugudesse ja vanusepiiranguga lugudesse, nagu pear-desktop tegi."
+        },
+        "engine": {
+          "label": "Laadi alla kasutades",
+          "description": "Sisseehitatud allalaadija ei vaja muid programme; yt-dlp võtab üle lugude allalaadimise, mida see ei suuda hankida. Kohandatud formaat kasutab alati yt-dlp-d.",
+          "options": {
+            "auto": "Sisseehitatud, seejärel yt-dlp",
+            "yt-dlp": "Ainult yt-dlp"
+          }
+        },
+        "lyrics": {
+          "label": "Lisa failidele laulutekstid",
+          "description": "Kasutab saadaval olles synced-lyrics'i pakkujate järjekorda ja seejärel LRCLib-i. Ainult sisseehitatud allalaadija lisab need."
+        },
+        "lyricsFile": {
+          "label": "Salvesta ka sünkroonitud laulutekstid .lrc-failina loo kõrvale"
+        },
+        "archive": {
+          "label": "…isegi kui nende failid on ümber nimetatud",
+          "description": "Mäletab, mis on kausta alla laaditud loo kaupa, seal olevas nimekirjas (yt-dlp allalaadimisarhiivis)."
+        },
+        "replayGain": {
+          "label": "Lisa ReplayGain-tagid",
+          "description": "Mõõdab iga loo helitugevust, et esitusprogrammid saaksid selle ühtlustada; heli jääb samaks. MP3 ja Opus sisseehitatud allalaadijaga."
+        },
+        "notifyWhenHidden": {
+          "label": "Teavita mind, kui allalaadimine lõpeb, kui aken on varjatud"
+        },
+        "offline": {
+          "label": "Esita allalaaditud lugusid võrguta",
+          "description": "Teie raamatukogu Allalaadimiste leht esitab allalaaditud lugusid ilma internetita (lugusid, mida sisseehitatud allalaadija salvestab). Saidi enda Premium-allalaadimised lõpetavad selle sisselülitamisel töötamise."
+        },
+        "exportFiles": {
+          "label": "Salvesta lood allalaadimiskausta",
+          "description": "Kui see on välja lülitatud, jäävad alla laaditud laulud rakendusse, kus Alllaadimiste leht esitab neid võrguta, kuni te need Alllaadimiste nimekirjast eksportite. Laulud, mida saab hankida ainult yt-dlp, salvestatakse alati kausta."
+        },
+        "showButton": {
+          "label": "Näita Alllaadimiste kirjet külgmenüüs",
+          "description": "Lülita see välja, et hoida külgmenüü puhas; Ctrl/Cmd+J ja rakenduse menüü avavad endiselt Alllaadimiste lehe."
+        },
+        "showPlayerButton": {
+          "label": "Näita allalaadimise nuppu esitusriba peal",
+          "description": "Lülita see välja, et peita nupp esitusjuhtimise kõrval; allalaadimine toimib endiselt rakenduse menüü kaudu."
+        }
+      },
+      "errors": {
+        "starting": "allalaadija käivitub endiselt",
+        "nothing-playing": "midagi ei esitata",
+        "yt-dlp-not-found": "yt-dlp-i ei leitud asukohast “{{path}}”. Parandage selle asukohta seadetes või kustutage see, et yt-dlp laaditaks automaatselt alla.",
+        "ffmpeg-broken": "yt-dlp ei saa kasutada alla laaditud ffmpeg-i.",
+        "unsupported": "{{tool}}-i ei saa sellel arvutil automaatselt alla laadida. Installige see ise ja määrake selle asukoht allalaadija seadetes.",
+        "install-failed": "Ei saanud alla laadida {{tool}}-i ({{error}}).",
+        "offline": "Kontrollige oma internetiühendust ja proovige uuesti.",
+        "manual": "Proovige hiljem uuesti või installige {{tool}} ise ja määrake selle asukoht allalaadija seadetes.",
+        "ffmpeg-not-usable": "yt-dlp ei saa kasutada ffmpeg-i asukohas “{{path}}”. Parandage selle asukohta seadetes või kustutage see.",
+        "update-missing": "yt-dlp pole veel alla laaditud; see juhtub esimest korda, kui seda vaja läheb.",
+        "update-external": "See yt-dlp on {{source}}; uuendage seda samal viisil, nagu see installiti."
+      },
+      "setup": {
+        "extracting": "{{tool}}-i pakendatakse lahti…",
+        "verifying": "Kontrollitakse {{tool}}-i…",
+        "downloading": "Laaditakse alla {{tool}}… {{percent}}%",
+        "toast": "Laaditakse alla {{tool}}, mis on laulude salvestamiseks vajalik. See juhtub ainult üks kord.",
+        "both-missing": "yt-dlp ja ffmpeg pole installitud; need laaditakse alla esimest korda, kui laadite loo alla.",
+        "missing": "{{tool}} pole installitud; see laaditakse alla esimest korda, kui laadite loo alla.",
+        "source-configured": "seadistustes määratud",
+        "source-system": "installitud sellele arvutile",
+        "source-managed": "laaditud automaatselt",
+        "ready": "Kasutatakse yt-dlp-i {{version}} ({{ytDlpSource}}) ja ffmpeg-i ({{ffmpegSource}}).",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "sisehõlmatud ffmpeg",
+        "fallback-ready": "yt-dlp ({{source}}) võtab üle, kui see ebaõnnestub",
+        "fallback-missing": "yt-dlp laaditakse alla, kui see ebaõnnestub",
+        "ready-built-in": "Laadimine sisehõlmatud allalaadija abil, teisendamine tööriista {{converter}} abil; {{fallback}}."
+      },
+      "progress": {
+        "converting": "Teisendatakse „{{title}}“ – {{percent}}%",
+        "starting": "Alustatakse „{{title}}“",
+        "downloading": "Laaditakse „{{title}}“ – {{percent}}%",
+        "queued": "{{count}} rohkem järjekorras"
+      },
+      "toast": {
+        "queued": "„{{title}}“ lisatud järjekorda",
+        "cannot-download": "Ei saa alla laadida: {{error}}",
+        "nothing-playing": "Esitage midagi, et see alla laadida",
+        "cancelled": "Allalaadimine tühistatud",
+        "failed": "Allalaadimine ebaõnnestus: {{error}}",
+        "saved-many": "Salvestatud {{count}} laulu albumilt “{{title}}”",
+        "saved": "Salvestatud “{{title}}”",
+        "show": "Näita",
+        "downloads": "Laadimised",
+        "cannot-export": "Seda ei saa salvestada kausta: {{error}}"
+      },
+      "labels": {
+        "album": "album",
+        "playlist": "mängulista"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "Avage allalaadimiskaust"
+        },
+        "updateYtDlp": {
+          "label": "Uuenda yt-dlp",
+          "description": "Kontrollib nüüd uuema yt-dlp versiooni olemasolu (kui allalaadija on selle alla laadinud)."
+        },
+        "cancel": {
+          "label": "Tühista kõik allalaadimised"
+        },
+        "openDownloads": {
+          "label": "Näita allalaadimisi"
+        },
+        "chooseFolder": {
+          "label": "Valige allalaadimiskaust",
+          "description": "Palub määrata kaust selle tee sisestamise asemel."
+        },
+        "chooseFinishFolder": {
+          "label": "Valige automaatsete allalaadimiste kaust",
+          "description": "Palub määrata kaust, kuhu automaatsed allalaadimised salvestatakse, selle tee sisestamise asemel."
+        }
+      },
+      "downloads": "Allalaadimised",
+      "popover": {
+        "show": "Näita kaustas",
+        "time": {
+          "seconds": "{{count}} s",
+          "minutes": "{{count}} min",
+          "hours": "{{hours}} h {{minutes}} min"
+        },
+        "exporting": "Salvestatakse allalaadimiskataloogi…",
+        "export": "Salvesta allalaadimiskataloogi"
+      },
+      "page": {
+        "queue": "Allalaadimise järjekord"
+      },
+      "queue": {
+        "count": "{{done}} objekti {{total}}",
+        "waiting": "Ootamas",
+        "downloading": "Laaditakse alla",
+        "paused": "Pausitud",
+        "cancelled": "Allalaadimine tühistatud",
+        "failed": "Allalaadimine ebaõnnestus",
+        "all-done": "Kõik allalaadimised lõpetatud",
+        "empty": "Pole veel midagi alla laaditud",
+        "failed-count": "{{count}} ebaõnnestus",
+        "waiting-count": "{{count}} objekti veel järjekorras",
+        "view-all": "Vaata kõiki",
+        "resume-all": "Jätkake kõiki",
+        "pause-all": "Pane kõik pausile",
+        "resume": "Jätkake",
+        "pause": "Pane pausile",
+        "dismiss": "Sulge",
+        "collapse": "Varja allalaadimised",
+        "expand": "Näita allalaadimisi",
+        "open-folder": "Avage kaust",
+        "legend": {
+          "download": "Laadi alla",
+          "convert": "Järeltöötlus"
+        },
+        "retry-failed": "Proovi uuesti",
+        "resume-hint": "Võta jätkamiseks uuesti käivitusele",
+        "saved-one": "1 laul salvestatud",
+        "saved-many": "{{count}} laulu salvestatud",
+        "starting": "Alustamine",
+        "converting": "Konverteerimine",
+        "left": "{{time}} jäänud",
+        "cancelled-short": "Tühjastatud",
+        "failed-short": "Ebaõnnestunud",
+        "retry": "Proovi uuesti",
+        "remove": "Eemalda",
+        "cancel": "Tühista",
+        "album": "Album",
+        "playlist": "Esitusloend",
+        "finished": "{{count}} lõpetatud",
+        "hide": "Varja",
+        "show-finished": "Näita",
+        "clear": "Tühista",
+        "in-app": "Rakenduses",
+        "cancel-list": "Tühista “{{title}}”",
+        "downloading-title": "Laaditakse {{title}}"
       }
     },
     "equalizer": {
       "menu": {
         "presets": {
-          "label": "Eelseaded",
           "list": {
             "bass-booster": "Bassi võimendaja"
           }
-        }
+        },
+        "bypass": "Ühtlustaja möödumine"
       },
       "name": "Ekvalaiser",
-      "description": "Lisab mängijale ekvalaiseri"
+      "description": "Lisab mängijale ekvalaiseri",
+      "settings": {
+        "preset": {
+          "label": "Eelseadistus"
+        },
+        "preamp": {
+          "label": "Eelvõimend (vananenud)"
+        },
+        "band32": {
+          "label": "32 Hz (vananenud)"
+        },
+        "band64": {
+          "label": "64 Hz (vananenud)"
+        },
+        "band125": {
+          "label": "125 Hz (vananenud)"
+        },
+        "band250": {
+          "label": "250 Hz (vananenud)"
+        },
+        "band500": {
+          "label": "500 Hz (vananenud)"
+        },
+        "band1000": {
+          "label": "1 kHz (vananenud)"
+        },
+        "band2000": {
+          "label": "2 kHz (vananenud)"
+        },
+        "band4000": {
+          "label": "4 kHz (vananenud)"
+        },
+        "band8000": {
+          "label": "8 kHz (vananenud)"
+        },
+        "band16000": {
+          "label": "16 kHz (vananenud)"
+        },
+        "filters": {
+          "label": "Lisafiltrid (täiustatud)",
+          "description": "Biquad-filterite JSON-nimekiri, mis on lisatud bändidele paralleelselt, nagu pear-desktop tegi, nt [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "Rakendatud",
+        "band-reset": "Bändi lähtestamine:",
+        "confirm-delete": "Kas kustutada see eelseadistus?",
+        "confirm-replace": "Selle nimega eelseadistus on olemas. Kas asendada see?",
+        "curve-help": "Veeretage: sagedus / võimendus · Veeretage Shift-klavišiga: Q · Topeltklõps: bändi lähtestamine",
+        "curve-label": "Ekvalisaatori kõvera eelvaade",
+        "custom": "Kohandatud",
+        "delete": "Kustuta eelseadistus",
+        "deleted": "Kustutatud eelseadistus:",
+        "export": "Eksport",
+        "exported": "Eelseadistused eksportitud.",
+        "flat": "Lame",
+        "frequency": "Sagedus",
+        "gain": "Võimendus",
+        "gain-number": "Võimenduse väärtus",
+        "gains-reset": "Kõigi bändide võimendus on lähtestatud.",
+        "high-shelf": "Kõrge riiul",
+        "import": "Impordi",
+        "import-empty": "Fail ei sisaldanud ühtegi kehtivat eelseadistust.",
+        "import-error": "Seda eelvaliku faili ei saanud lugeda.",
+        "imported": "Imporditud eelvalikud:",
+        "low-shelf": "Madal riiul",
+        "name-exists": "Sellise nimega eelvalik juba eksisteerib.",
+        "name-required": "Sisesta eelvaliku nimi.",
+        "output-gain": "Väljundvõimendus",
+        "peaking": "Tippimine",
+        "preset-name": "Eelvaliku nimi",
+        "preset-name-placeholder": "nt Minu kõrvaklapid",
+        "q": "Q / ribalaius",
+        "recent": "Hiljutised",
+        "rename": "Ümbernimeta",
+        "renamed": "Ümbernimetatud eelvalik:",
+        "reset-band": "Taasta riba",
+        "reset-done": "Ekvalisaator taastati tasaseks.",
+        "reset-eq": "Taasta EQ",
+        "reset-gains": "Taasta võimendused",
+        "reserved-name": "See nimi on reserveeritud sisseehitatud eelvalikule.",
+        "save-current": "Salvesta praegune",
+        "saved": "Salvestatud eelvalik:",
+        "select-user-preset": "Valige kõigepealt üks oma salvestatud eelseadetest.",
+        "bypass": {
+          "label": "Mõju väljalülitamine",
+          "description": "Lase heli muutmata läbi, säilitades samal ajal teie seaded."
+        },
+        "outputGainDb": {
+          "label": "Väljundvõimendus",
+          "description": "Kohandage pärast filtreid dB-des. Vähendage seda, et vältida kärpimist ribade võimendamisel."
+        },
+        "bands": {
+          "label": "Ribad"
+        },
+        "recentPresets": {
+          "label": "Hiljutised eelseaded"
+        },
+        "userPresets": {
+          "label": "Kasutaja eelseaded"
+        },
+        "output-gain-number": "Väljundvõimendus decibellides",
+        "close": "Sulge ekvalaiser",
+        "presets-full": "Võite säilitada kuni {{max}} eelseadet.",
+        "export-empty": "Eksporditavaid eelseadeteid pole veel.",
+        "import-full": "Rohkemate eelseadete jaoks pole ruumi.",
+        "low-pass": "Madalpassfilter",
+        "high-pass": "Kõrgpassfilter",
+        "band-pass": "Ribapassfilter",
+        "notch": "Lõikefilter",
+        "all-pass": "Kõikpassfilter",
+        "type": "Tüüp"
+      },
+      "actions": {
+        "open": {
+          "label": "Avage ekvalaiser",
+          "description": "Muuda kõverat ja ribasid ning haldu eelseadistusi."
+        }
+      }
     },
     "in-app-menu": {
       "name": "Rakendusesisene menüü",
       "description": "Annab menüüribadele uhke, tumeda või albumivärviga välimuse",
       "menu": {
-        "hide-dom-window-controls": "Peida DOM akna juhtelemendid"
-      }
-    },
-    "lyrics-genius": {
-      "description": "Lisa enamustele lugudele laulusõnad",
-      "menu": {
-        "romanized-lyrics": "Latiniseeritud laulusõnad"
+        "application-menu": "Rakenduse menüü"
       },
-      "name": "Lyrics Genius",
-      "renderer": {
-        "fetched-lyrics": "Leidsime Geeniuse jaoks ühed laulusõnad"
+      "settings": {
+        "windowControls": {
+          "label": "Näita akna nuppe",
+          "description": "Väiksemaks, suuremaks ja sulgemine Linuxis. Lülita välja, kui su aknahaldur pakub neid ise."
+        }
+      },
+      "window": {
+        "maximize": "Suuremaks",
+        "minimize": "Väiksemaks",
+        "close": "Sule",
+        "restore": "Taasta"
       }
     },
     "music-together": {
@@ -811,7 +1210,6 @@
         "connected-users": "Ühendatud kasutajad",
         "empty-user": "Ühendatud kasutajaid pole",
         "status": {
-          "disconnected": "Lahti ühendatud",
           "guest": "Ühendatud külalisena",
           "host": "Ühendatud hostina"
         },
@@ -865,10 +1263,8 @@
       },
       "name": "Muusika üheskoos [beeta]",
       "toast": {
-        "add-song-failed": "Loo lisamine ebaõnnestus",
         "closed": "Muusika üheskoos on suletud",
         "disconnected": "Muusika üheskoos on lahti ühendatud",
-        "remove-song-failed": "Loo eemaldamine ebaõnnestus",
         "host-failed": "Music Together host'imine ebaõnnestus",
         "id-copied": "Host'i ID kopeeriti lõikelauale",
         "id-copy-failed": "Host'i ID kopeerimine lõikelauale ebaõnnestus",
@@ -881,7 +1277,32 @@
         "diagnostics-copy-failed": "Diagnostika kokkuvõtte kopeerimine ebaõnnestus",
         "diagnostics-running": "Oodake ühenduse testimise lõppemist"
       },
-      "description": "Jaga esitusloendit teistega. Kui host mängib lugu, kuulevad kõik teised sama lugu"
+      "description": "Jaga esitusloendit teistega. Kui host mängib lugu, kuulevad kõik teised sama lugu",
+      "settings": {
+        "displayName": {
+          "label": "Sinu nimi",
+          "description": "Näidatakse teistele istungis, kui sa pole sisselogitud; pärast sisselogimist näidatakse sinu konto nime.",
+          "placeholder": "Külaline 1234"
+        },
+        "defaultPermission": {
+          "label": "Mida külalised teha saavad",
+          "description": "Uute istungite vaikeseading; muuda seda mis iganes ajal külalisena võõrustamise ajal.",
+          "options": {
+            "host-only": "Ainult kuulamine",
+            "playlist": "Muuda järjekorda",
+            "all": "Täielik juhtimine"
+          }
+        },
+        "iceServers": {
+          "label": "STUN- ja TURN-serverid",
+          "description": "Üks server rida kohta: `stun:host:port` või relee puhul `turn:host:port|username|credential`. Kasutatakse uute istungite ja ühenduse testi jaoks."
+        }
+      },
+      "ui": {
+        "close": "Sule",
+        "join": "Liitu",
+        "cancel": "Tühista"
+      }
     },
     "navigation": {
       "name": "Liikumine",
@@ -893,7 +1314,17 @@
           "title": "Mine järgmisele lehele"
         }
       },
-      "description": "Edasi/Tagasi navigeerimisnooled otse liidesesse integreeritult, nagu sinu lemmikbrauseris"
+      "description": "Edasi/Tagasi navigeerimisnooled otse liidesesse integreeritult, nagu sinu lemmikbrauseris",
+      "settings": {
+        "placement": {
+          "label": "Asetus",
+          "description": "Kus asuvad tagasi- ja edasi-nupud. pear-desktop paigutab need ülemise riba paremale poole.",
+          "options": {
+            "left": "Ülemine riba, vasakul",
+            "right": "Ülemine riba, paremal"
+          }
+        }
+      }
     },
     "no-google-login": {
       "description": "Eemalda kasutajaliidesest Google'i sisselogimisnupud",
@@ -913,34 +1344,75 @@
         "priority": "Teavituse tähtsus",
         "unpause-notification": "Näita teavitust pausi lõpus",
         "interactive": "Interaktiivsed Teavitused",
-        "toast-style": "Hüpikteavituse stiil"
+        "toast-style": "Hüpikteavituse stiil",
+        "title": "Teated…"
       },
       "name": "Teavitused",
-      "description": "Kuva teavitus kui lugu hakkab mängima (interaktiivsed teavitused on Windowsis saadaval)"
+      "description": "Kuva teavitus kui lugu hakkab mängima (interaktiivsed teavitused on Windowsis saadaval)",
+      "settings": {
+        "unpauseNotification": {
+          "label": "Saada teade ka taaskäivitamisel"
+        },
+        "urgency": {
+          "label": "Eelisjärjekord",
+          "description": "Ainult Linux: kui silmatorkavalt töölaua see näitab.",
+          "options": {
+            "low": "Madal",
+            "normal": "Tavaline",
+            "critical": "Kõrge"
+          }
+        },
+        "interactive": {
+          "label": "Taasesitusnupud",
+          "description": "Windows ja macOS: eelmine, esita/pausi ja järgmine nupp teates."
+        },
+        "refreshOnPlayPause": {
+          "label": "Uuenda pärast teatest esitamist/pausimist",
+          "description": "Näita seda pärast esita/pausi nupu kasutamist uuesti vastupidise nupuga."
+        },
+        "toastStyle": {
+          "label": "Toast-stiil",
+          "description": "Kuidas nuppudega teade välja näeb.",
+          "options": {
+            "logo": "Logo",
+            "banner_centered_top": "Bänner keskel ülaservas",
+            "hero": "Kangelane",
+            "banner_top_custom": "Kohandatud ülemine bänner",
+            "banner_centered_bottom": "Keskel asuv alumine bänner",
+            "banner_bottom": "Alumine bänner",
+            "legacy": "Klassika"
+          }
+        },
+        "trayControls": {
+          "label": "Avage ja sulgege see süsteemitreist",
+          "description": "Süsteemitreisi ikoonile klõpsamine näitab või peidab teate; topeltklõps näitab või peidab akent."
+        },
+        "hoverControls": {
+          "label": "Minipleier süsteemitreisi kohal hoidmisel",
+          "description": "Hoidke süsteemitreisi ikooni kohal, et näha kaanepilti ning eelmise, esitamise/pausi ja järgmise juhtelemente."
+        },
+        "hideButtonText": {
+          "label": "Peida nuppude tekst",
+          "description": "Windows: näita teate nuppudel ainult ikone."
+        }
+      },
+      "playing": "Esitab",
+      "buttons": {
+        "previous": "Eelmine",
+        "play": "Esita",
+        "pause": "Paus",
+        "next": "Järgmine"
+      }
     },
     "picture-in-picture": {
       "menu": {
         "always-on-top": "Alati kõige peal",
         "hotkey": {
-          "label": "Kiirklahv",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "Kiirklahv"
-            },
-            "label": "Vali kiirklahv pilt-pildis režiimi lülitamiseks",
-            "title": "Pilt-pildis režiimi kiirklahv"
-          }
+          "label": "Kiirklahv"
         },
         "save-window-position": "Salvesta akna asukoht",
         "save-window-size": "Salvesta akna suurus",
-        "use-native-pip": "Kasuta veebisirvija pilt pildis",
-        "prompt": {
-          "title": "Pilt-pildis",
-          "label": "Pilt-pildis kiirklahvi seadistamine",
-          "keybind-options": {
-            "hotkey": "Kiirklahv pilt-pildis režiimi lülitamiseks"
-          }
-        }
+        "use-native-pip": "Kasuta veebisirvija pilt pildis"
       },
       "name": "Pilt pildis",
       "templates": {
@@ -949,10 +1421,12 @@
       "description": "Võimaldab lülitada rakendust pilt-pildis režiimi",
       "settings": {
         "hotkey": {
-          "label": "Kiirklahv"
+          "label": "Kiirklahv",
+          "description": "Töötab ka siis, kui aken on teravustatud."
         },
         "useNativePiP": {
-          "label": "Kasuta veebisirvija pilt pildis"
+          "label": "Kasuta veebisirvija pilt pildis",
+          "description": "Näitab välja ainult video. Lülitage see välja, et vähendada kogu akna suurust, kaasa arvatud juhtelemendid."
         },
         "alwaysOnTop": {
           "label": "Alati kõige peal"
@@ -967,43 +1441,32 @@
     },
     "playback-speed": {
       "name": "Esitamise kiirus",
-      "templates": {
-        "button": "Kiirus"
-      },
       "description": "Kuula kiiresti, kuula aeglaselt! Lisab liuguri, mis kontrollib loo kiirust",
       "menu": {
         "no-preserves-pitch": "Keela helikõrguse säilitamine"
-      }
+      },
+      "settings": {
+        "speed": {
+          "label": "Kiirus"
+        },
+        "preservePitch": {
+          "label": "Säilita kõla kõrgus",
+          "description": "Aus: kiiremad helid kõlavad kõrgemalt, nagu plaadilt."
+        }
+      },
+      "title": "Taasesituse kiirus"
     },
     "precise-volume": {
       "menu": {
-        "custom-volume-steps": "Määra kohandatud helitugevuse muutmise sammud",
-        "global-shortcuts": "Üldised kiirklahvid",
-        "arrows-shortcuts": "Kohalikud nooleklahvide juhtelemendid"
+        "arrows-shortcuts": "Kohalikud nooleklahvide juhtelemendid",
+        "open": "Helitugevuse seaded…"
       },
       "name": "Täpne helitugevus",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "Vähenda helitugevust",
-            "increase": "Kasvata helitugevust"
-          },
-          "title": "Üldised helitugevuse kiirklahvid",
-          "label": "Vali üleüldised helitugevuse klahvikombinatsioonid:"
-        },
-        "volume-steps": {
-          "title": "Helitugevuse sammud",
-          "label": "Vali Helitugevuse Suurendamise/Vähendamise Sammud"
-        }
-      },
       "description": "Juhi helitugevust täpselt hiireratta/kiirklahvidega, kohandatud HUD-i ja seadistatavate helitugevuse sammudega",
       "settings": {
         "steps": {
           "label": "Helitugevuse samm"
         },
-        "arrows-shortcut": "Noolklahvide otseteed",
-        "shortcut-up": "Globaalne otsetee: helitugevus üles",
-        "shortcut-down": "Globaalne otsetee: helitugevus alla",
         "arrowsShortcut": {
           "label": "Noolklahvide otseteed"
         },
@@ -1012,25 +1475,30 @@
         },
         "volumeDown": {
           "label": "Globaalne otsetee: helitugevus alla"
+        },
+        "wheel": {
+          "label": "Liigutage helitugevuse muutmiseks hiirt esitaaja kohal"
+        },
+        "showHud": {
+          "label": "Näita helitugevust selle muutmise ajal"
+        },
+        "savedVolume": {
+          "label": "Salvestatud helitugevus"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "Praegune kvaliteet: {{quality}}",
-            "message": "Vali video kvaliteet:",
-            "title": "Videokvaliteedi valik"
-          }
-        }
-      },
       "description": "Võimaldab muuta video kvaliteeti nupust, mis asub video ülekattes",
       "name": "Videokvaliteedi muutja",
       "renderer": {
         "quality-settings-button": {
           "label": "Ava mängija kvaliteedimuutja"
         }
+      },
+      "popover": {
+        "heading": "Kvaliteet",
+        "auto": "Automaatne",
+        "unavailable": "Selle loo puhul pole saadaval"
       }
     },
     "scrobbler": {
@@ -1038,80 +1506,93 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "Last.fm'i autentimine ei õnnestunud\nPeida hüpikaken järgmise taaskäivituseni.",
             "title": "Autentimine ei õnnestunud"
+          },
+          "not-authorized": {
+            "message": "Pear Desktop ei ole Last.fm-is autoriseeritud",
+            "detail": "Scrobbling Last.fm-i jääb välja, kuni te selle autoriseerite. Lülitage Last.fm-i valik välja ja seejärel uuesti sisse, et proovida veel kord."
           }
-        },
-        "invalid-regex": {
-          "title": "Vigane regulaaravaldis",
-          "message": "Real {{line}} olev regulaaravaldis on vigane: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "Last.fm API seadistused"
-        },
-        "listenbrainz": {
-          "token": "Sisesta ListenBrainz'i kasutaja tunnusluba",
-          "api-root": "ListenBrainz API URL"
-        },
         "scrobble-alternative-artist": "Kasuta alternatiivseid esitajaid",
         "scrobble-alternative-title": "Kasuta alternatiivseid pealkirju",
         "scrobble-other-media": "Kraasi muud meediat",
         "regex-filters": "Regulaaravaldiste filtrid",
         "use-musicbrainz": "Kasuta metateabe parandamiseks MusicBrainzi",
-        "musicbrainz-email": "MusicBrainzi kontakt-e-post"
+        "musicbrainz-email": "MusicBrainzi kontakt-e-post",
+        "toggle-lastfm": "Lülita Last.fm sisse/välja",
+        "toggle-listenbrainz": "Lülita ListenBrainz sisse/välja",
+        "open-settings": "Scrobbleri seaded"
       },
       "name": "Kraasija",
-      "prompt": {
-        "lastfm": {
-          "api-key": "Last.fm API võti",
-          "api-secret": "Last.fm API saladus"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "Sisesta oma ListenBrainz'i tunnusluba:",
-            "title": "ListenBrainz'i tunnusluba"
-          },
-          "api-root": {
-            "label": "Sisestage API baas-URL:",
-            "title": "ListenBrainz API URL"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "Sisestage üks regulaaravaldis rea kohta:"
-        },
-        "musicbrainz-email": {
-          "title": "MusicBrainzi kontakt-e-post",
-          "label": "Sisestage MusicBrainzi API jaoks e-posti aadress:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "Last.fm API URL",
-        "musicbrainz-email-description": "Kasutatakse MusicBrainzi API kontaktteabena; nõutav MusicBrainzi metateabe parandamiseks"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "Sisselülitamine avab Last.fm-i akna, et autoriseerida Pear Desktop."
+        },
+        "lastfmSessionKey": {
+          "label": "Last.fm-i sessioon",
+          "description": "Täidetakse pärast autoriseerimist. Tühjendage see, et autoriseerida uuesti (nt teise konto abil)."
+        },
+        "lastfmApiKey": {
+          "label": "Last.fm-i API-avain"
+        },
+        "lastfmSecret": {
+          "label": "Last.fm-i API-isalane"
+        },
+        "lastfmApiRoot": {
+          "label": "Last.fm API juur"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "ListenBrainzi kasutajatoken",
+          "description": "Aadressilt listenbrainz.org/settings."
+        },
+        "listenbrainzApiRoot": {
+          "label": "ListenBrainzi API juur",
+          "description": "Asenda see sobiva iseseisvalt hostitud serveriga."
+        },
+        "scrobbleOtherMedia": {
+          "label": "Skroobla ka teisi videoid",
+          "description": "Skroobla ka podcaste ja kasutajate üleslaaditud sisu, mitte ainult laule ja ametlikke muusikavideoid."
+        },
+        "alternativeTitles": {
+          "label": "Kasuta alternatiivseid pealkirju",
+          "description": "Eelista \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063u alternatiivset pealkirja, kui see on olemas (nt originaalskripti pealkirjad)."
+        },
+        "alternativeArtist": {
+          "label": "Kasuta kanonilist esitajat",
+          "description": "Eelista loo esimeset silti esitajana (nt „DECO*27” asemel „DECO*27 & marasy”)."
+        },
+        "customRegexFilters": {
+          "label": "Pealkirja- ja esitajafilterid",
+          "description": "Enne skrooblimist eemaldatakse nii pealkirjast kui ka esitajast regulaarsed avaldised. Avaldus, mis ei kompileeru, jäetakse vahele."
+        },
+        "useMusicBrainz": {
+          "label": "Kontrolli MusicBrainzi abil",
+          "description": "Otsi laul MusicBrainzist ja skroobla selle pealkiri ja esitaja. Tulemused vahemälu; aeglane server ei viivita skrooblimist kunagi kaua."
+        },
+        "musicBrainzEmail": {
+          "label": "MusicBrainzi kontakt-e-post",
+          "description": "MusicBrainz palub API kasutajatel end kontaktiaadressiga tuvastada.",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "Autoriseeri Pear Desktopi Last.fm-is"
       }
     },
     "shortcuts": {
       "name": "Kiirklahvid (& MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "Järgmine",
-            "play-pause": "Esita / Peata",
-            "previous": "Eelmine"
-          },
-          "title": "Üldised kiirklahvid",
-          "label": "Vali üleüldised klahvikombinatsioonid lugude juhtimiseks:"
-        }
-      },
       "description": "Võimaldab seadistada üleüldisi kiirklahve esituse jaoks (esita/paus/järgmine/eelmine) ja lülitada välja meedia OSD meediaklahvide ülekirjutamisega, sisse lülitada Ctrl/CMD + F otsimiseks, sisse lülitada Linux MPRIS toe meediaklahvidele ja kohandatud kiirklahvid edasijõudnutele",
       "menu": {
-        "override-media-keys": "Kirjuta Meediaklahvid Üle",
         "set-keybinds": "Määra Üleüldised Loo Juhtelemendid"
       },
       "settings": {
-        "global-keybinds": "Globaalsed kiirklahvid (toimivad kogu rakenduses)",
-        "local-keybinds": "Kohalikud kiirklahvid (ainult akna fookuses olles)",
         "playPause": {
           "label": "Esita / Peata"
         },
@@ -1131,19 +1612,39 @@
           "label": "Eelmine"
         },
         "overrideMediaKeys": {
-          "label": "Kirjuta Meediaklahvid Üle"
+          "label": "Kirjuta Meediaklahvid Üle",
+          "description": "Esita/pausi; järgmise ja eelmise loo klahvid juhivad seda rakendust isegi siis, kui need läheksid teisele esitajale."
+        },
+        "volumeUp": {
+          "label": "Helitugevus üles"
+        },
+        "volumeDown": {
+          "label": "Helitugevus alla"
+        },
+        "like": {
+          "label": "Meeldib praegusele loole"
+        },
+        "showWindow": {
+          "label": "Näita akent"
+        },
+        "dislike": {
+          "label": "Ei meeldi praegusele loole"
+        },
+        "localLike": {
+          "label": "Meeldib praegusele loole"
+        },
+        "localDislike": {
+          "label": "Ei meeldi praegusele loole"
         }
+      },
+      "status": {
+        "not-registered": "Ei õnnestunud registreerida {{keys}} (kehtetu või kasutatakse teises rakenduses)"
       }
-    },
-    "skip-disliked-songs": {
-      "description": "Jätab mitte meeldinud lood vahele",
-      "name": "Jäta mittemeeldinud lood vahele"
     },
     "skip-silences": {
       "description": "Jätab lugudes automaatselt tühjad kohad vahele",
       "name": "Jäta vaikus vahele",
       "settings": {
-        "only-skip-beginning": "Jäta vahele ainult loo alguses olev vaikus",
         "onlySkipBeginning": {
           "label": "Jäta vahele ainult loo alguses olev vaikus"
         }
@@ -1153,7 +1654,6 @@
       "name": "Sponsorite blokeerimine",
       "description": "Jätab automaatselt vahele mittemuusikalised osad nagu intro/outro või muusikavideote osad, kus lugu ei mängi",
       "settings": {
-        "categories": "Vahelejätetavad segmendid",
         "category": {
           "sponsor": "Sponsor",
           "intro": "Sissejuhatus",
@@ -1162,27 +1662,45 @@
           "selfpromo": "Enesereklaam",
           "music_offtopic": "Mittemuusikaline osa"
         },
-        "api-url": "API URL",
         "sponsor": {
-          "label": "Sponsor"
+          "label": "Sponsor",
+          "description": "Tasulised reklaamid."
         },
         "intro": {
-          "label": "Sissejuhatus"
+          "label": "Sissejuhatus",
+          "description": "Vaheajad ja sissejuhatavad animatsioonid."
         },
         "outro": {
-          "label": "Lõpp"
+          "label": "Lõpp",
+          "description": "Lõpukaardid ja tiitrid."
         },
         "interaction": {
-          "label": "Interaktsiooni meeldetuletus"
+          "label": "Interaktsiooni meeldetuletus",
+          "description": "„Meeldib ja telli“."
         },
         "selfpromo": {
-          "label": "Enesereklaam"
+          "label": "Enesereklaam",
+          "description": "Kaubad, annetused ja mainimised."
         },
         "music_offtopic": {
-          "label": "Mittemuusikaline osa"
+          "label": "Mittemuusikaline osa",
+          "description": "Rääkimine, skeevid ja sissejuhatused muusikavideotes."
         },
         "apiURL": {
-          "label": "API URL"
+          "label": "API URL",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "Ettevaated ja kokkuvõtted",
+          "description": "Ettevaated selle kohta, mis järgmisena tuleb."
+        },
+        "filler": {
+          "label": "Täiteks kasutatavad kõrvalehoided",
+          "description": "Teemast kõrvalekalduvad naljad ja kõrvalehoided."
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "Näita segmente edusammude ribal",
+          "description": "Värvab laaditud segmendid otsinguribal, iga kategooria oma värviga."
         }
       }
     },
@@ -1192,217 +1710,6 @@
         "fetch": "⚠️\tLaulusõnade toomisel tekkis viga.\n\tPalun proovi hiljem uuesti."
       },
       "menu": {
-        "convert-chinese-character": {
-          "submenu": {
-            "disabled": {
-              "label": "Välja lülitatud",
-              "tooltip": "Keela hiina tähemärkide teisendamine"
-            },
-            "simplified-to-traditional": {
-              "label": "Lihtsustatust traditsioonilisse",
-              "tooltip": "Teisenda lihtsustatud hiina keel traditsiooniliseks hiina keeleks"
-            },
-            "traditional-to-simplified": {
-              "label": "Traditsioonilisest lihtsustatusse",
-              "tooltip": "Teisenda traditsiooniline hiina keel lihtsustatud hiina keeleks"
-            }
-          },
-          "label": "Teisenda hiina tähemärk",
-          "tooltip": "Teisenda hiina tähemärk traditsiooniliseks või lihtsustatuks"
-        },
-        "line-effect": {
-          "label": "Joone effekt",
-          "submenu": {
-            "fancy": {
-              "label": "Uhke",
-              "tooltip": "Kasuta praegusel real suuri rakendusesarnaseid efekte"
-            },
-            "focus": {
-              "label": "Fookus",
-              "tooltip": "Teeb ainult praeguse joone valgeks"
-            },
-            "offset": {
-              "label": "Nihe",
-              "tooltip": "Nihuta praegust rida paremale"
-            },
-            "scale": {
-              "label": "Skaleeri",
-              "tooltip": "Skaleeri praegust rida"
-            }
-          },
-          "tooltip": "Vali efekt, mida praegusele reale rakendada"
-        },
-        "preferred-provider": {
-          "label": "Eelistatud teenusepakkuja",
-          "none": {
-            "label": "Pole",
-            "tooltip": "Eelistatud teenusepakkujat pole"
-          },
-          "tooltip": "Vali vaikimisi teenusepakkuja, keda kasutada"
-        },
-        "show-lyrics-even-if-inexact": {
-          "tooltip": "Kui lugu ei leidu, siis lisamoodul üritab uut otsingut teistsuguse päringuga.\nTeise katse puhul tulemused ei pruugi olla väga täpsed.",
-          "label": "Kuva laulusõnad isegi kui need pole täpsed"
-        },
-        "show-time-codes": {
-          "label": "Näita ajakoode",
-          "tooltip": "Kuva ajakoodid laulusõnade kõrval"
-        },
-        "default-text-string": {
-          "label": "Vaikemärk laulusõnade vahel",
-          "tooltip": "Vali vaikemärk, mida kasutada laulusõnade vahelise tühiku jaoks"
-        },
-        "lyrics-font-size": {
-          "label": "Laulusõnade fondi suurus",
-          "submenu": {
-            "large": {
-              "label": "Suur",
-              "tooltip": "Kasuta originaalset suuremat laulusõnade suurust"
-            },
-            "medium": {
-              "label": "Keskmine",
-              "tooltip": "Kasuta tasakaalustatud laulusõnade suurust"
-            },
-            "small": {
-              "label": "Väike",
-              "tooltip": "Kasuta kompaktsemat laulusõnade suurust"
-            }
-          },
-          "tooltip": "Vali kui suur peaks laulusõnade tekst olema"
-        },
-        "precise-timing": {
-          "label": "Tee laulusõnad täiuslikult sünkroniseerituks",
-          "tooltip": "Arvuta järgmise rea kuvamine millisekundi täpsusega (võib vähesel määral jõudlust mõjutada)"
-        },
-        "romanization": {
-          "label": "Latiniseeri laulusõnad",
-          "tooltip": "Kui laulusõnad on teises keeles, proovi kuvada ladina versioon."
-        },
-        "translation": {
-          "clear-cache": {
-            "label": "Tühjenda tõlke vahemälu",
-            "tooltip": "Kustuta kõik kettale salvestatud vahemällu talletatud tõlked."
-          },
-          "configure": {
-            "label": "Seadista API võti ja mudel…",
-            "tooltip": "Määra teenusepakkuja spetsiifilised tõlkevalikud."
-          },
-          "enabled": {
-            "label": "Luba tõlkimine",
-            "tooltip": "Kuva tõlgitud rida iga originaalse laulusõna rea all."
-          },
-          "label": "Laulusõnade tõlge",
-          "provider": {
-            "label": "Teenusepakkuja",
-            "tooltip": "Millist teenust tõlkimiseks kasutada."
-          },
-          "providers": {
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-label": "Kasutab Anthropic'i omamaist Sõnumite API-t.",
-              "prompt-title": "Anthropic'i seaded"
-            },
-            "gemini": {
-              "name": "Google Gemini",
-              "prompt-label": "Kasutab Google'i Generatiivse Keele API-t (generateContent).",
-              "prompt-title": "Gemini seaded"
-            },
-            "google-translate": {
-              "host": "Võõrustaja",
-              "name": "Google'i tõlge",
-              "prompt-label": "Kasutab mitteametlikku tasuta Google Translate'i lõpp-punkti. API võtit pole vaja, kuid Google võib määra piirata.",
-              "prompt-title": "Google Translate'i seaded"
-            },
-            "local-cli": {
-              "command": "Käsk",
-              "engine": "Kohalik CLI",
-              "engine-claude": "Claude Code",
-              "engine-codex": "Codex",
-              "engine-gemini": "Gemini CLI",
-              "name": "Kohalik CLI",
-              "prompt-label": "Kasuta kohalikult sisse logitud Claude Code, Codex või Gemini CLI-d. Käsk ja mudel on automaatsed; CLI kasutab oma sisselogitud vaikeseadet.",
-              "prompt-title": "Kohaliku CLI seaded",
-              "timeout": "Ajalõpp sekundites (15-600)"
-            },
-            "openai-compatible": {
-              "api-mode": "API režiim (responses / auto / chat-completions)",
-              "base-url": "Baas-URL",
-              "name": "OpenAI-ga ühilduv",
-              "prompt-label": "Kasuta OpenAI-ga ühilduvaid servereid, sealhulgas Ollama (baas-URL http://127.0.0.1:11434/v1, API režiim auto või chat-completions).",
-              "prompt-title": "OpenAI-ga ühilduvad seaded"
-            },
-            "shared": {
-              "api-key": "API võti",
-              "model": "Mudel"
-            }
-          },
-          "target-language": {
-            "label": "Sihtkeel",
-            "options": {
-              "ar": "العربية",
-              "auto": "Järgi rakenduse keelt",
-              "bg": "Български",
-              "bn": "বাংলা",
-              "cs": "Čeština",
-              "da": "Dansk",
-              "de": "Deutsch",
-              "el": "Ελληνικά",
-              "en": "English",
-              "es": "Español",
-              "fa": "فارسی",
-              "fi": "Suomi",
-              "fil": "Filipino",
-              "fr": "Français",
-              "he": "עברית",
-              "hi": "हिन्दी",
-              "hr": "Hrvatski",
-              "hu": "Magyar",
-              "id": "Bahasa Indonesia",
-              "it": "Italiano",
-              "ja": "日本語",
-              "ko": "한국어",
-              "lt": "Lietuvių",
-              "mr": "मराठी",
-              "ms": "Bahasa Melayu",
-              "nl": "Nederlands",
-              "no": "Norsk",
-              "pl": "Polski",
-              "pt-BR": "Português (Brasil)",
-              "pt-PT": "Português (Portugal)",
-              "ro": "Română",
-              "ru": "Русский",
-              "sk": "Slovenčina",
-              "sr": "Српски",
-              "sv": "Svenska",
-              "sw": "Kiswahili",
-              "ta": "தமிழ்",
-              "te": "తెలుగు",
-              "th": "ไทย",
-              "tr": "Türkçe",
-              "uk": "Українська",
-              "ur": "اردو",
-              "vi": "Tiếng Việt",
-              "zh-CN": "简体中文",
-              "zh-TW": "繁體中文"
-            },
-            "tooltip": "Keel, millesse laulusõnu tõlkida."
-          },
-          "tooltip": "Tõlgi laulusõnad ja kuva tõlgitud tulemus rea kaupa."
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "Kasuta YTM laulusõnu ilma puhverserverita",
-          "tooltip": "Jäta YTM sirvimisproksi vahele ja helista \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063ule otse, kasutades rakenduse autenditud seanssi. Kasulik, kui usaldad oma võrku/piirkonda, et lubada otseseid sirvimiskõnesid."
-        },
-        "show-custom-search-button": {
-          "label": "Näita kohandatud otsingunuppu",
-          "tooltip": "Kuva otsingunupp laulutekstide valijas, mis võimaldab praeguse laulu otsingupäringut ja artisti üle kirjutada."
-        },
-        "provider-priority": {
-          "tooltip": "Pakkujaid proovitakse selles järjekorras: võidab esimene, kellel on praegusele laulule sõnad. Ümberjärjestamiseks kasutage nooli."
-        },
-        "prefer-synced": {
-          "tooltip": "Vali loendist esimene pakkuja, kellel on ajastatud sõnad, mitte esimene, kellel on ükskõik millised sõnad."
-        },
         "previous-provider": {
           "tooltip": "Eelmine pakkuja"
         },
@@ -1417,9 +1724,6 @@
         },
         "unstar-provider": {
           "tooltip": "Lõpeta selle pakkuja sidumine selle lauluga."
-        },
-        "use-priority-list": {
-          "tooltip": "Proovi pakkujaid allpool näidatud järjekorras. Lülitage see välja, et lasta sõnadel otsustada: võidab pakkuja, kellel on laulule parimad sõnad."
         }
       },
       "name": "Sünkroonitud laulusõnad",
@@ -1428,57 +1732,385 @@
         "normal": "Sõmba laulusõnad uuesti"
       },
       "description": "Pakub sünkroniseeritud laulusõnu, kasutades teenuseid nagu LRClib.",
-      "warnings": {
-        "duration-mismatch": "⚠️ - Laulusõnad võivad olla sünkroonist väljas kestuse mittevastavuse tõttu.",
-        "inexact": "⚠️ - Selle loo laulusõnad ei pruugi olla täpsed",
-        "instrumental": "⚠️ - See on instrumentaalne lugu"
-      },
       "settings": {
-        "precise-timing": "Täpne ajastus",
-        "show-inexact": "Näita ebatäpseid sõnu",
-        "show-time-codes": "Näita ajakoode",
-        "romanization": "Romaniseeri sõnad",
-        "line-effect": "Rea efekt",
-        "effect": {
-          "fancy": "Efektne",
-          "scale": "Skaala",
-          "offset": "Nihe",
-          "focus": "Fookus"
-        },
-        "prefer-synced": "Eelista sünkroonitud sõnu",
-        "provider-priority": "Pakkujate prioriteet",
-        "use-priority-list": "Kasuta prioriteediloendit"
-      }
-    },
-    "transparent-player": {
-      "description": "Teeb rakenduse akna läbipaistvaks",
-      "menu": {
-        "opacity": {
-          "label": "Läbipaistmatus",
-          "submenu": {
-            "percent": "{{opacity}}%"
+        "preferredProvider": {
+          "label": "Eelistatud pakkuja",
+          "description": "Lahendab viigid pakkujate vahel, kellel on võrdselt rikkalikud laulutekstid; tüübi järjekord on siiski määrav.",
+          "options": {
+            "auto": "Parim saadaolev",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
           }
         },
-        "type": {
-          "label": "Liik",
-          "submenu": {
-            "acrylic": "Akrüül",
-            "content": "Sisu",
-            "fullscreen-ui": "Täisekraani kasutajaliides",
-            "mica": "Mica",
-            "none": "Pole",
-            "tabbed": "Vahekaartidega",
-            "under-page": "Lehe all",
-            "under-window": "Akna all",
-            "window": "Aken"
+        "lineEffect": {
+          "label": "Praeguse rea efekt",
+          "options": {
+            "fancy": "Efektiline (hõõgumine)",
+            "scale": "Mastaap",
+            "offset": "Nihetus",
+            "focus": "Teravus (muud hägustab)"
+          }
+        },
+        "gapText": {
+          "label": "Instrumentaalsed pausid",
+          "options": {
+            "dots": "Animeeritud punktid",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "Kohandatud"
+          }
+        },
+        "showTimeCodes": {
+          "label": "Näita ajakoode"
+        },
+        "offsetMs": {
+          "label": "Aja nihetus",
+          "description": "Positiivsed väärtused näitavad reasid varem."
+        },
+        "romanization": {
+          "label": "Romaniseeri laulutekstid"
+        },
+        "convertChinese": {
+          "label": "Hiina kirjamärgid",
+          "options": {
+            "off": "Jäta muutmata",
+            "s2t": "Lihtsustatud → traditsiooniline",
+            "t2s": "Traditsiooniline → lihtsustatud"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "Näita sõnu isegi juhul, kui need ei ole täpsed",
+          "description": "Proovi ka vabamaid otsinguid; vahel võivad need sobida laulu teise versiooniga."
+        },
+        "usePriorityList": {
+          "label": "Jälgi pakkujate järjekorda",
+          "description": "Kasuta rikkalikuima tulemuse asemel allolevat nimekirja: võidab esimene järjekorras olev pakkuja, kellel on laulusõnad. Pakkujad järjestatakse tulemuse kvaliteedi järgi (sõnadega sünkroonitud, ajaga sünkroonitud, ametlikud tõlked) ning eelistatud pakkuja lahendab võrdseid tulemusi."
+        },
+        "providerPriority": {
+          "label": "Pakkujate järjekord",
+          "description": "Kui järjekorda järgitakse, proovitakse pakkujaid ülalt alla; vastasel juhul kasutatakse seda võrdsete tulemuste lahendamiseks. Nimekirjast puuduvad pakkujad proovitakse viimaseks.",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "Täpne rea ajastus",
+          "description": "Lõpeta rida selle enda lõpuajal. Välja lülitatuna jääb see esile tõstetuna, kuni järgmine rida algab, mis silub pakkujate kärbitud ajastusega tulemusi."
+        },
+        "lyricsFontSize": {
+          "label": "Laulusõnade suurus",
+          "options": {
+            "small": "Väike",
+            "medium": "Keskmine",
+            "large": "Suur"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "Näita kohandatud otsingut",
+          "description": "Nupp laulusõnade valijas, millega saab otsida praeguse laulu enda määratud pealkirja ja esitaja järgi; valik mälu jääb laulu kohta."
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 laulusõnad ilma proksita",
+          "description": "Laadi \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063’i enda laulusõnad otse, mitte avaliku sirvimisproksi kaudu. Välja lülitatuna küsitakse esmalt proksilt ja seejärel kasutatakse otsest päringut."
+        },
+        "translationEnabled": {
+          "label": "Tõlki laulusõnad",
+          "description": "Tõlgi Laulusõnade vahekaardil kuvatavad laulusõnad ja lase rakenduse API-l neid päringu korral tõlkida."
+        },
+        "translationProvider": {
+          "label": "Tõlkepakkuja",
+          "options": {
+            "openai-compatible": "OpenAI-ühilduv",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "Lokaalne CLI",
+            "google-translate": "Google Translate"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "Tõlgi keelde",
+          "description": "Rakenduse vaikimisi keel. Juba selles keeles olevate laulusõnade tõlkimine ei muuda neid.",
+          "options": {
+            "auto": "Rakenduse keel",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "OpenAI-ühilduv baas-URL",
+          "description": "Suvaline OpenAI-ühilduv server; toetatakse /responses ja /chat/completions."
+        },
+        "openaiApiKey": {
+          "label": "API-avi"
+        },
+        "openaiModel": {
+          "label": "Mudel"
+        },
+        "openaiApiMode": {
+          "label": "API-režiim",
+          "options": {
+            "auto": "Automaatne",
+            "responses": "Responses API",
+            "chat-completions": "Chat completions"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "Anthropici API-avi"
+        },
+        "anthropicModel": {
+          "label": "Anthropici mudel"
+        },
+        "geminiApiKey": {
+          "label": "Gemini API-avi"
+        },
+        "geminiModel": {
+          "label": "Gemini mudel"
+        },
+        "localCliEngine": {
+          "label": "Lokaalne CLI",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "Käsk",
+          "description": "Käivitav rakendus (vaikimisi: mootori käsk)."
+        },
+        "localCliModel": {
+          "label": "Mudel",
+          "description": "Valikuline CLI-le edastatav mudel."
+        },
+        "localCliTimeoutSeconds": {
+          "label": "Aja piirang"
+        },
+        "googleTranslateHost": {
+          "label": "Google Translate'i host",
+          "description": "Piirkondlik host, näiteks translate.google.co.jp, või oma Google Translate'i peegel."
+        },
+        "lyricsTypePriority": {
+          "label": "Laulusõnade tüübi järjekord",
+          "description": "Laulusõnad valitakse tüübi järgi selles järjekorras: sõna-sõnalt tulemus eelistatakse ajasünkroniseeritud tulemusele, mis omakorda eelistatakse tavalisele tekstiblokile. Sama tüüpi laulusõnade pakkujad valitakse pakkujate järjekorra järgi.",
+          "options": {
+            "word": "Sõna-sõnalt",
+            "synced": "Ajasünkroniseeritud",
+            "plain": "Tavaline"
+          }
+        },
+        "lyricsStyle": {
+          "label": "Laulusõnade stiil",
+          "description": "Apple Music kujundab laulusõnad rakenduse enda sõna-sõnalise karaoke-esitusmootoriga. Ridaefektid ja laulusõnade suurus kehtivad ainult standardstiili puhul.",
+          "options": {
+            "standard": "Standard",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "Kohandatud vahe tekst",
+          "description": "Näidatakse selle asemel, et ülaltoodud valik, kui real pole laulusõnu; jätke tühi, et valik säilitada.",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "Jaapani"
+        },
+        "romanizeKorean": {
+          "label": "Korea"
+        },
+        "romanizeChinese": {
+          "label": "Hiina"
+        },
+        "romanizeThai": {
+          "label": "Tai"
+        },
+        "romanizeBengali": {
+          "label": "Bengali"
+        },
+        "romanizeHindi": {
+          "label": "Hindi"
+        },
+        "romanizeArabic": {
+          "label": "Araabia"
+        },
+        "romanizeHebrew": {
+          "label": "Ivriit"
+        },
+        "romanizeCyrillic": {
+          "label": "Küriill"
+        },
+        "romanizationMigrated": {
+          "label": "Romaniseerimise seaded migreeritud"
+        },
+        "romanizeTamil": {
+          "label": "Tamiili"
+        },
+        "romanizeTelugu": {
+          "label": "Telugu"
+        },
+        "romanizeKannada": {
+          "label": "Kannada"
+        },
+        "romanizeMalayalam": {
+          "label": "Malajalam"
+        },
+        "romanizeGujarati": {
+          "label": "Gujarati"
+        },
+        "romanizePunjabi": {
+          "label": "Punjaabi"
+        },
+        "romanizeOdia": {
+          "label": "Odia"
+        },
+        "romanizePersian": {
+          "label": "Persia"
+        },
+        "romanizeUrdu": {
+          "label": "Urdu"
+        },
+        "romanizeGreek": {
+          "label": "Kreeka"
+        },
+        "romanizeArmenian": {
+          "label": "Armeenia"
+        },
+        "romanizeGeorgian": {
+          "label": "Gruusia"
+        },
+        "romanizationScripts": {
+          "label": "Keeled",
+          "description": "Nendes kirjamärkides kirjutatud laulusõnadele lisatakse originaali alla romaniseeritud rida.",
+          "options": {
+            "ja": "Jaapani",
+            "ko": "Korea",
+            "zh": "Hiina",
+            "th": "Tai",
+            "bn": "Bengali",
+            "hi": "Hindi",
+            "ta": "Tamiili",
+            "te": "Telugu",
+            "kn": "Kannada",
+            "ml": "Malajalam",
+            "gu": "Gujarati",
+            "pa": "Punjaabi",
+            "or": "Odia",
+            "ar": "Araabia",
+            "fa": "Persia",
+            "ur": "Urdu",
+            "he": "Heebrea",
+            "el": "Kreeka",
+            "hy": "Armeenia",
+            "ka": "Gruusia",
+            "ru": "Kirillits"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "Romaniseerimiskeeled on üle viidud"
+        },
+        "convertJapanese": {
+          "label": "Jaapani tähemärgid",
+          "description": "Kuroshiro asendab kanji sõnaraamatu lugemistega. Nimed ja mitmetähenduslikud sõnad võivad olla valesti loetud; Jaapani sõnaraamat (umbes 17 MB) laaditakse alla esimesel kasutamisel.",
+          "options": {
+            "off": "Jäta muutmata",
+            "hiragana": "Kanji → Hiragana",
+            "katakana": "Kanji → Katakana"
           }
         }
       },
+      "nothing-playing": "Midagi ei mängi",
+      "found": {
+        "words": "Sõnadega sünkroonitud laulusõnad",
+        "synced": "Sünkroonitud laulusõnad",
+        "plain": "Laulusõnad, mis pole ajaga sünkroonitud"
+      },
+      "picker": "Laulusõnade pakkuja",
+      "star": "Kasuta selle laulu jaoks alati {{provider}}",
+      "custom-search": {
+        "open": "Otsi oma pealkirja ja esitaja järgi",
+        "title": "Pealkiri",
+        "artist": "Artist",
+        "clear": "Tühista",
+        "cancel": "Tühista",
+        "submit": "Otsi"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "Tühista tõlkevahemälu",
+          "description": "Kustuta kõik kettale salvestatud vahemällus olevad tõlked.",
+          "done": "Kustutatud {{count}} vahemällus olevat tõlket"
+        }
+      },
+      "resume": "Tagasi praegusele reale",
+      "instrumental": "Instrumentaal"
+    },
+    "transparent-player": {
+      "description": "Teeb rakenduse akna läbipaistvaks",
       "name": "Läbipaistev pleier",
       "settings": {
-        "type-description": "Akna läbipaistvuse jaoks kasutatav taustamaterjal",
         "opacity": {
-          "label": "Läbipaistmatus"
+          "label": "Läbipaistmatus",
+          "description": "Kui suur osa töölauast on akna kaudu nähtav"
         },
         "type": {
           "label": "Liik",
@@ -1495,36 +2127,27 @@
             "none": "Pole"
           }
         }
+      },
+      "menu": {
+        "settings": "Läbipaistvad esitaja seaded…"
       }
     },
     "tuna-obs": {
       "description": "Lõimimine OBSi Tuna lisamooduliga",
-      "name": "Tuna OBS"
+      "name": "Tuna OBS",
+      "settings": {
+        "port": {
+          "label": "Tuna port",
+          "description": "Tuna veebiserveri allika port OBS-is."
+        }
+      }
     },
     "video-toggle": {
-      "menu": {
-        "align": {
-          "label": "Joondus",
-          "submenu": {
-            "left": "Vasakule",
-            "middle": "Keskele",
-            "right": "Paremale"
-          }
-        },
-        "mode": {
-          "label": "Režiim",
-          "submenu": {
-            "custom": "Kohandatud lüliti",
-            "disabled": "Välja lülitatud",
-            "native": "Omamaine lüliti"
-          }
-        },
-        "force-hide": "Sunni video vahekaardi eemaldamine"
-      },
       "name": "Video lüliti",
       "templates": {
         "button-song": "Lugu",
-        "button-video": "Video"
+        "button-video": "Video",
+        "group": "Näita"
       },
       "description": "Lisab nupu Video/Loo režiimi vahel vahetamiseks. Võib valikuliselt eemaldada ka terve video vahekaardi",
       "settings": {
@@ -1545,36 +2168,154 @@
           }
         },
         "forceHide": {
-          "label": "Sunni video vahekaardi eemaldamine"
+          "label": "Sunni video vahekaardi eemaldamine",
+          "description": "Järjekord ja laulusõnad hõlmavad kogu esitaja lehte."
+        },
+        "hideVideo": {
+          "label": "Näita kaanekujutist video asemel",
+          "description": "Mäletab lülituse kasutamist."
         }
+      },
+      "menu": {
+        "open": "Video lülitamise seaded…"
       }
     },
     "visualizer": {
       "description": "Lisab pleierile visualiseerija",
-      "menu": {
-        "visualizer-type": "Visualiseerija liik"
-      },
       "name": "Visualiseerija",
       "settings": {
         "preset": {
-          "label": "Eelseade"
+          "label": "Eelseade",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "Sulandumisaeg",
-        "effect": "Efekt",
-        "accuracy": "Täpsus",
-        "max-height": "Maksimaalne kõrgus",
-        "max-size": "Maksimaalne suurus",
-        "line-width": "Joone laius",
-        "color": "Värv",
-        "shadow-blur": "Varju hägusus",
-        "shadow-color": "Varju värv",
-        "fade-side": "Külgede hajutamine",
-        "prettify": "Ilusta",
-        "prettify-description": "Ahenda tulbad servade suunas",
-        "dottify": "Täpista",
-        "dottify-description": "Joonista pideva joone asemel täpid",
-        "horizontal-align": "Horisontaalne joondus",
-        "vertical-align": "Vertikaalne joondus",
         "blendTimeInSeconds": {
           "label": "Sulandumisaeg"
         },
@@ -1588,13 +2329,15 @@
           "label": "Joone laius"
         },
         "vudioColor": {
-          "label": "Värv"
+          "label": "Värv",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "Varju hägusus"
         },
         "vudioShadowColor": {
-          "label": "Varju värv"
+          "label": "Varju värv",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "Külgede hajutamine"
@@ -1608,11 +2351,112 @@
           "description": "Joonista pideva joone asemel täpid"
         },
         "vudioHorizontalAlign": {
-          "label": "Horisontaalne joondus"
+          "label": "Horisontaalne joondus",
+          "options": {
+            "left": "Vasak",
+            "center": "Kesk",
+            "right": "Parempoolne"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "Vertikaalne joondus"
+          "label": "Vertikaalne joondus",
+          "options": {
+            "top": "Ülemine",
+            "middle": "Keskmine",
+            "bottom": "Alumine"
+          }
+        },
+        "type": {
+          "label": "Visualiseerija",
+          "options": {
+            "butterchurn": "Milkdrop (võidukoor)",
+            "bars": "Ribad",
+            "wave": "Laine",
+            "vudio": "Vudio",
+            "wavy": "Lainejas",
+            "circles": "Ringid",
+            "experimental": "Eksperimentaalne",
+            "spider-verse": "Ämblikuniversum",
+            "disco-ball": "Diskopall",
+            "snowfall": "Lumehange",
+            "retro-bars": "Retroribad"
+          }
+        },
+        "songTitle": {
+          "label": "Näita loo pealkirja muutumisel"
+        },
+        "vudioEffect": {
+          "label": "Efekt",
+          "options": {
+            "lighting": "Valgustus",
+            "waveform": "Lainevorm",
+            "circlewave": "Ringlaine",
+            "circlebar": "Ringkujulised ribad"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "Täpsus",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "Animatsioonid",
+          "description": "Wave'i animatsioonide JSON-nimekiri ({ type, config }), nagu pear-desktopis: kuubid, ringid, jooned, Glob, kaared, lill, ruut, pöörlev plaat, Wave, Shine."
+        },
+        "wavyLineWidth": {
+          "label": "Joone paksus"
+        },
+        "barsVariant": {
+          "label": "Variand",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Aktsent",
+            "palette": "Palett",
+            "dancing-palette": "Tantsiv palett"
+          }
+        },
+        "barsBarWidth": {
+          "label": "Riba paksus"
+        },
+        "barsGap": {
+          "label": "Ribade vahekaugus"
+        },
+        "circlesVariant": {
+          "label": "Variant",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Aktsent",
+            "palette": "Palett",
+            "party": "Pidu",
+            "bubbles": "Mullid",
+            "twice": "Kaks korda",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "Variant",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "Tundlikkus"
         }
+      },
+      "menu": {
+        "settings": "Visualiseeri seaded"
       }
     },
     "audio-only": {
@@ -1638,15 +2482,26 @@
       },
       "name": "Esituse Taaste",
       "settings": {
-        "stall-timeout": "Seiskumise ajalõpp",
-        "stall-timeout-description": "Kui kaua võib taasesitus edenemata jääda enne taastamiskatset",
-        "max-retries": "Maksimaalne korduskatsete arv",
-        "max-retries-description": "Taastamiskatsete arv enne järgmisele loole liikumist"
+        "stallTimeoutMs": {
+          "label": "Seisakuaeg",
+          "description": "Kui kaua taasesitus ei tohi edasi liikuda, enne kui see taaskäivitatakse."
+        },
+        "maxRetries": {
+          "label": "Uuesti katsetamisi enne ületamist",
+          "description": "Pärast seda arvu taastuskatseid jäetakse lugu vahele; puhas sekund taasesitust nullib loenduse uuesti."
+        },
+        "logToConsole": {
+          "label": "Logi konsooli"
+        }
       }
     },
     "taskbar-mediacontrol": {
       "description": "Juhi esitust oma Windowsi tegumiribalt",
-      "name": "Tegumiriba Meediakontroll"
+      "name": "Tegumiriba Meediakontroll",
+      "pause": "Paus",
+      "play": "Esita",
+      "dislike": "Ei meeldi",
+      "like": "Meeldib"
     },
     "touchbar": {
       "description": "Lisab TouchBar vidina macOS kasutajatele",
@@ -1684,10 +2539,6 @@
       "description": "Käskude käivitamiseks tippige otsingukasti /; argumentidele pakutakse automaattäitmist",
       "name": "Otsingukäsud",
       "settings": {
-        "open-keybind": "Avamise otsetee",
-        "open-keybind-description": "Electroni stiilis kiirendi, nt CmdOrCtrl+/ või Alt+Space",
-        "open-shortcut": "Ava otsingukast kõikjalt",
-        "open-shortcut-description": "Avab otsingukasti juba käsurežiimis, nagu Spotlight. Uuesti vajutamine sulgeb selle.",
         "openShortcut": {
           "label": "Ava otsingukast kõikjalt",
           "description": "Avab otsingukasti juba käsurežiimis, nagu Spotlight. Uuesti vajutamine sulgeb selle."
@@ -1712,38 +2563,183 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "Kaasa hääldus",
         "includePronunciation": {
-          "label": "Kaasa hääldus"
+          "label": "Kaasa hääldus",
+          "description": "Kasuta romaniseeritud rida, kui laulusõnad seda sisaldavad."
+        },
+        "maxLength": {
+          "label": "Maksimaalne pikkus",
+          "description": "Menüüribas kuvatavad tähemärgid; 0 peidab pealkirja."
         }
+      },
+      "name": "Statusriba laulusõnad",
+      "description": "Kuvab praeguse sünkroniseeritud laulusõnarida macOS-i menüüribas. Nõuab sünkroniseeritud laulusõnu.",
+      "menu": {
+        "max-length": "Maksimaalne pikkus"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "Mitme seadme hüpikakna sulgemine",
       "description": "Sulgeb automaatselt hüpikakna \"Kuula selles seadmes\", mis ilmub, kui taasesitus algab teises seadmes."
     },
-    "memory-saver": {
-      "description": "Tühjendab renderdaja ressursivahemälud, kui aken on peidetud ja need kasvavad üle lävendi",
-      "name": "Mälusäästja",
+    "media-controls": {
+      "name": "Meediajuhtimine",
+      "description": "Juhi esitus oma töölaua meediavidžettide ja klahvidega (MPRIS)."
+    },
+    "tray": {
+      "name": "Süsteemipaneeli ikoon",
+      "description": "Taasesituse juhtelemendid ja praegune lugu süsteemipannal.",
       "settings": {
-        "threshold": "Vahemälu lävend",
-        "threshold-description": "Tühjenda vahemälud, kui nende aktiivne mälu ületab selle väärtuse, kui aken on peidetud",
-        "thresholdMB": {
-          "label": "Vahemälu lävend",
-          "description": "Tühjenda vahemälud, kui nende aktiivne mälu ületab selle väärtuse, kui aken on peidetud"
+        "closeToTray": {
+          "label": "Sulge pannale",
+          "description": "Aknat sulgedes jätkub muusika taustal mängimine."
+        },
+        "clickToToggle": {
+          "label": "Klõpsamine lülitab akna sisse ja välja"
+        },
+        "clickPlayPause": {
+          "label": "Klõpsamine käivitab taasesituse või paneb selle pausile"
+        },
+        "moveToCurrentDesktop": {
+          "label": "Näita aknat praegusel töölaual"
+        },
+        "forceWhiteIcons": {
+          "label": "Sunni kasutama valgeid pannailikone"
+        },
+        "clickAction": {
+          "label": "Klõpsu tegevus",
+          "description": "Mis juhtub, kui klõpsata pannailikoni.",
+          "options": {
+            "toggle": "Lülita akna sisse ja välja",
+            "play-pause": "Taasesita või pane pausile"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "Klõpsu tegevus on üle viidud"
+        },
+        "showAtStartup": {
+          "label": "Näita aknat käivitamisel",
+          "description": "Välja: alusta peidetult pannal (vajab pannailikoni lisamoodulit; vastasel juhul kuvatakse akna nagu tavaliselt)."
+        },
+        "startupMigrated": {
+          "label": "Käivitamise seade on üle viidud"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "Jäta AI-pruuk vahele",
+      "description": "Jätab ja peidab AI-ga loodud lugusid, kasutades märksõnu, sinu enda nimekirju ja kogukonna nimekirja.",
+      "settings": {
+        "hideInPages": {
+          "label": "Peida lehtedel",
+          "description": "Peidab märgistatud lugusid otsingus, avalehel, avastamisel, raamatukogus ja esitusloendites."
+        },
+        "reportFeedback": {
+          "label": "Saada soovituste puhul „Ei ole huvitatud“",
+          "description": "Saadab püsiva tagasiside märgistatud avalehe- ja avastamiskaartide kohta. Aeglane, piiratud ja vaikimisi välja lülitatud."
+        },
+        "communityList": {
+          "label": "Kasuta kogukonna nimekirja",
+          "description": "Vastab alla laaditud märgistatud kanalite ja lugude nimekirjale."
+        },
+        "keywords": {
+          "label": "Blokeeritud märksõnad",
+          "description": "Jätab vahele lugusid, mille pealkiri või kanali nimi sisaldab üht neist täielikuna sõnana (näiteks „AI cover“).",
+          "placeholder": "AI cover"
+        },
+        "userBlock": {
+          "label": "Blokeeritud kanalid",
+          "description": "Kanali ID-d (UC…), loo ID-d või täpsed kanalinimed, mis filtreeritakse alati välja.",
+          "placeholder": "UC…, loo ID või kanali nimi"
+        },
+        "userAllow": {
+          "label": "Lubatud kanalid",
+          "description": "Kanali ID-d (UC…), loo ID või täpsed kanalid nimed, mida ei filtreerita kunagi. Need lähevad alati nimekirjade ja märksõnade ees.",
+          "placeholder": "UC…, loo ID või kanali nimi"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "Laadi nimekiri kohe alla",
+          "description": "Võtab kogukonna nimekirja uuesti vastu."
+        },
+        "clearCache": {
+          "label": "Tühjasta salvestatud andmed",
+          "description": "Eemaldab salvestatud nimekirja, hiljutised vasted ja tagasiside ajaloo."
+        },
+        "showRecent": {
+          "label": "Näita hiljuti filtreeritud",
+          "description": "Lisab uusimad vasted koos nende ID-dega selle lisandi olekuribale."
+        },
+        "allowRecent": {
+          "label": "Luba uusim hiljutine vaste",
+          "description": "Lisab „Näita hiljuti filtreeritud“ uusima kirje lubatud kanalite hulka ja unustab selle."
+        },
+        "removeRecent": {
+          "label": "Unusta uusim hiljutine vaste",
+          "description": "Eemaldab „Näita hiljuti filtreeritud“ uusima kirje, ilma et see lubataks."
+        }
+      },
+      "status": {
+        "downloading": "Laaditakse…",
+        "none": "Praegu pole ühtegi nimekirja laaditud.",
+        "summary": "Laaditud: {{channels}} kanalit, {{tracks}} lugu (nimekiri kuupäevaga {{date}}).",
+        "recent-none": "Pole veel midagi filtreeritud.",
+        "recent": "Hiljuti filtreeritud ({{count}}): {{entries}}",
+        "recent-unknown": "„{{id}}“ ei ole hiljuti filtreeritud nimekirjas.",
+        "recent-allowed": "Lubatud {{name}} ({{id}}); seda enam ei filtreerita.",
+        "recent-removed": "Unustas hiljuti filtreeritud nimekirjast {{name}} ({{id}}).",
+        "downloaded": "Laaditud. {{summary}}",
+        "download-failed": "Laadimine ebaõnnestus, vana nimekiri jäeti alles (üksikasjad konsoolis).",
+        "cache-cleared": "Vahemälu tühjendatud. Kogukonna nimekiri on välja lülitatud, kuni vajutad „Laadi nimekiri kohe alla“ (või taaskäivitad rakenduse)."
+      }
+    },
+    "audio-track": {
+      "name": "Heliriba",
+      "description": "Valib, millist video heliriba esitada ja milline on vaikimisi eelistatud.",
+      "settings": {
+        "preferOriginal": {
+          "label": "Eelista originaalhelid",
+          "description": "Kui ühtegi heliriba pole valitud, kasuta seda, mis ei ole automaatselt dubleeritud."
+        },
+        "audioTrack": {
+          "label": "Heliriba"
+        }
+      },
+      "menu": {
+        "label": "Heliriba…",
+        "automatic": "Automaatne",
+        "message": "Milline heliriba peaks esitama?",
+        "prefer-original": "Eelista originaalhelid"
+      },
+      "toast": {
+        "no-tracks": "Selles videos on ainult üks heliriba."
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "Vali heliriba…",
+          "description": "Vali praeguse video heliriba või vali Automaatne."
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "Jätkake segamist",
+      "description": "Segab järjekorra uuesti, kui viimane lugu käivitamisel jätkatakse.",
+      "settings": {
+        "shuffled": {
+          "label": "Järjekord segati"
+        }
+      }
+    },
+    "needs": {
+      "status": "Vajab {{plugins}}"
     }
   },
   "settings-ui": {
-    "name": "Seadete kasutajaliides",
-    "description": "Lisab rakendusesisese seadetepaneeli, mille saab avada külgribalt",
     "title": "Seaded",
     "settings": {
       "show-button": "Näita külgribal seadete kirjet",
-      "show-button-description": "Lülita see välja, et hoida külgriba puhtana; Seaded on endiselt jaotises Navigatsioon → Ava seaded.",
-      "separate-window": "Ava seaded alati eraldi aknas",
-      "separate-window-description": "Avab eraldiseisva seadete akna, nagu seda teeb süsteemisalve kirje, mitte rakendusesisese paneeli."
+      "separate-window": "Ava seaded alati eraldi aknas"
     },
     "search-placeholder": "Otsi seadeid",
     "search-results": "Otsingutulemused",
@@ -1756,7 +2752,6 @@
     "later": "Hiljem",
     "restart-pill": "taaskäivitus",
     "restart-pill-hint": "Nõuab taaskäivitamist",
-    "refresh-options": "Värskenda valikud",
     "move-up": "Liiguta üles",
     "move-down": "Liiguta alla",
     "about": {
@@ -1800,23 +2795,62 @@
       },
       "about": {
         "label": "Teave"
+      },
+      "performance": {
+        "label": "Töökindlus"
       }
     },
     "groups": {
-      "updates-session": "Uuendused ja seanss",
-      "startup-language": "Käivitamine ja keel",
       "interface": "Kasutajaliides",
       "context-menu": "Kontekstimenüü",
-      "window-title": "Aken",
       "window": "Aken",
       "system": "Süsteem",
       "network": "Võrk",
       "performance": "Jõudlus",
       "configuration": "Konfiguratsioon",
-      "updates": "Uuendused"
+      "updates": "Uuendused",
+      "startup": "Käivitamine",
+      "language": "Keel",
+      "access": "Juurdepääs",
+      "https": "HTTPS",
+      "blocklists": "Blokkimisnimekirjad",
+      "automatic-downloads": "Automaatsed alllaadimised",
+      "programs": "Programmid",
+      "in-the-window": "Aknas",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "Kohandatud formaat",
+      "lyrics": "Laulusõnad",
+      "site-features": "Saidi funktsioonid",
+      "equalizer": "Ekvalaiser",
+      "advanced": "Täiustatud",
+      "filters": "Filtrid",
+      "translation": "Tõlge",
+      "openai-compatible": "OpenAI-ühilduv",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "Lokaalne CLI",
+      "google-translate": "Google Translate",
+      "wavy": "Wavy",
+      "bars": "Ribad",
+      "circles": "Ringid",
+      "experimental": "Eksperimentaalne",
+      "disco-ball": "Diskopall",
+      "shared-links": "Jagatud lingid",
+      "mcp": "MCP",
+      "rendering": "Rendimine",
+      "theme": "Teema ja värvid",
+      "general": "Üldine",
+      "ambilight": "Ambilight",
+      "romanization": "Romaniseerimine",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "Scrobbling",
+      "background": "Taust",
+      "memory": "Mälu"
     },
-    "stepper-decrement": "Vähenda",
-    "stepper-increment": "Suurenda",
     "flags": {
       "warning": "Funktsioonilipud on \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063u enda sisemised lülitid. Nende muutmine võib rikkuda taasesitust, paigutust või konto funktsioone ning need ei ole toe poolt kaetud. Ülekirjutused säilitatakse ainult muudetud lippude jaoks ja need saab eemaldada valikuga Võta tagasi.",
       "search-placeholder": "Otsi lippe",
@@ -1863,11 +2897,229 @@
       "theme-preset": "Eelseadistus",
       "theme-variable-name": "Muutuja",
       "theme-variable-value": "Väärtus",
-      "theme-variable-add": "Lisa muutuja",
-      "performance-mode": "Jõudlusrežiim",
-      "performance-mode-desc": "Vaheta veidi visuaalset täpsust odavama renderdamise vastu.",
-      "in-process-gpu": "Ühenda GPU protsess rakenduse protsessiga",
-      "in-process-gpu-desc": "Eksperimentaalne: säästab ühe protsessi, kuid viib GPU mälu põhiprotsessi ja võib langeda tagasi tarkvaralisele renderdamisele."
+      "theme-variable-add": "Lisa muutuja"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "Avab viimati esitatud loo rakenduse käivitamisel."
+      },
+      "startingPage": {
+        "description": "Leht, mis kuvatakse rakenduse käivitamisel, koos viimase jätkatud looga.",
+        "options": {
+          "Home": "Avaleht",
+          "Explore": "Avasta",
+          "New Releases": "Uued väljaanded",
+          "Charts": "Edetabelid",
+          "Moods & Genres": "Meeleolud ja žanrid",
+          "Library": "Raamatukogu",
+          "Playlists": "Esitusloendid",
+          "Songs": "Lood",
+          "Albums": "Albumid",
+          "Artists": "Artistid",
+          "Subscribed Artists": "Tellijate seas olevad artistid",
+          "Uploads": "Üleslaadimised",
+          "Uploaded Playlists": "Üleslaaditud esitusloendid",
+          "Uploaded Songs": "Üleslaaditud lood",
+          "Uploaded Albums": "Üleslaaditud albumid",
+          "Uploaded Artists": "Üleslaaditud artistid",
+          "Mixed for you": "Sulle koostatud segu"
+        }
+      },
+      "autoUpdates": {
+        "description": "Teavitab sind uue versiooni ilmumisest."
+      },
+      "hideMenu": {
+        "description": "Vajuta Alt, et see kuvada."
+      },
+      "appVisible": {
+        "label": "Kuva aken käivitamisel",
+        "description": "Välja: käivita varjatult süsteemitray'is (vajab Tray'i ikooni lisatarkvara; vastasel juhul kuvatakse aken tavaliselt)."
+      },
+      "disableHardwareAcceleration": {
+        "description": "Proovi seda, kui video või animatsioonid võbelevad või aken jääb mustaks."
+      },
+      "proxy": {
+        "description": "Kasuta kasutajanime ja parooli vajavate prokside jaoks Proxy lisatarkvara."
+      },
+      "enabled": {
+        "label": "Luba API-server",
+        "description": "Laseb teistel rakendustel juhtida esitamist ja lugeda praegust laulu HTTP-i ja WebSocket'i kaudu."
+      },
+      "hostname": {
+        "description": "127.0.0.1 võtab ühendusi vastu ainult sellelt arvutilt; 0.0.0.0 ka sinu võrgust."
+      },
+      "authorizedClients": {
+        "label": "Auvõetud kliendid",
+        "description": "Kliendi ID-d, mis võivad API-d kasutada. Eemalda üks, et sellel kasutajal juurdepääsu tühistada."
+      },
+      "secret": {
+        "label": "Tokeni saladus",
+        "description": "Allkirjastab juurdepääsutokeneid; selle muutmine logib kõik kliendid välja. Tühjalt olekult genereeritakse."
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "Esitusriba",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 testib mõne kasutaja puhul uut esitusriba. See, mida see sulle ei valinud, töötab, kuid sel puuduvad meeldimise nupud: see saadab neid ainult oma valiku puhul.",
+        "options": {
+          "": "Saidi valik",
+          "classic": "Klassikaline",
+          "new": "Uus"
+        }
+      },
+      "siteFlags": {
+        "label": "Funktsioonilippude ürikirjutus",
+        "description": "Üks lipp sissekande kohta, kujul nimi=väärtus. Väärtused säilitavad oma tüübi: true või false, arv, tekst või JSON objektide ja nimekirjade jaoks. Tundmatud nimed ei tee midagi.",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "Beeta saab master-haarast rulluva koostise; stabiilne versioon saab versioonitud väljaandeid."
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "Muudab music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com lingid tagasi tavalisteks linkideks."
+      },
+      "stripSIFromSharedLinks": {
+        "description": "Eemaldab jagamise dialoogiboksis kopeeritud linkidest YTM-i jälgimisparameetri."
+      },
+      "forceSmtc": {
+        "description": "Asendab Chromiumi meediaseansi süsteemi põhiliste meediaseansi juhtelementidega."
+      },
+      "useYtmIcons": {
+        "description": "Aknas, süsteemitrayis ja „Uudis“ ekraanil kasutatakse Pear Desktopi asemel YTM-i logot."
+      },
+      "hideDislikeButton": {
+        "description": "Varjamiseks on ainult vana esitajariidal üks selline."
+      },
+      "hideVideoCaptions": {
+        "description": "Varjab esitaja subtiitrite nupu; juba nähtavad subtiitrid jäävad nähtavaks."
+      },
+      "overrideUserAgent": {
+        "description": "Teatab \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063ile, et see on Chrome, mitte Electroni rakendus. Google'i sisselogimisel näeb rakendus alati selline välja, nagu see tegelikult on."
+      },
+      "flags": {
+        "label": "Kergem \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063'i kasutajaliides",
+        "description": "Lülitab välja \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063'i mahukamad kujunduselemendid, liikumise ja nimekirjade renderimise funktsioonid. Teie enda lipu ürikirjutus jääb siiski kehtima."
+      },
+      "css": {
+        "label": "Lülita animatsioonid ja taustahägusus välja",
+        "description": "Sisestab stiililehe, mis vähendab animatsioone ja üleminekuid ning lülitab kogu kasutajaliideses välja taustahägususe."
+      },
+      "animations": {
+        "label": "Vähenda peaharu animatsioonitööd",
+        "description": "Lõpetab \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063'i peaharul käivitatavad paigutuseanimatsioonid kohe, kui need algavad."
+      },
+      "plugins": {
+        "label": "Jäta mahukad visuaalsed lisavidinad vahele",
+        "description": "Ei käivita Ambient-režiimi renderdaja osa, hägustatud navigeerimisriba ega visualisaatorit. Nende seaded säilitatakse."
+      },
+      "showButton": {
+        "description": "Lülita see välja, et hoida külgriba puhas; seaded asuvad endiselt jaotises Valikud › Seaded ja klahvikombinatsiooni Ctrl/Cmd+, abil."
+      },
+      "separateWindow": {
+        "description": "Avab eraldiseisva sätete akna rakenduse sisepaneeli asemel."
+      },
+      "removeBackdropBlur": {
+        "label": "Eemalda seadete taustalõõtsus",
+        "description": "Lülitab välja rakenduse sisetekkete paneeli taga oleva lõõtsuse selle avamise ajal. Teised rakenduse lõõtsused töötavad edasi."
+      },
+      "restartOnConfigChanges": {
+        "description": "Rakendab kõiki seadete muudatusi korraga, alustades rakendust uuesti selle asemel, et oodata, kuni te seda ise teete."
+      },
+      "visualQuality": {
+        "label": "Piira visuaalseid efekte",
+        "description": "Piirab ümbritseva helenduse 15 fps-ni väiksema valimiga ja visualisaatori 30 fps-ni. Visuaalsed elemendid jäävad alles, kuid vähem detailidega."
+      },
+      "lightAdblock": {
+        "label": "Kerge reklaamiblokeerimine",
+        "description": "Säilitab Do Not Track'i võrgublokeerimise, kuid jätab vahele selle kosmeetiliste elementide peitmise, mis jälgib lehe DOM-i."
+      },
+      "disableHeavyObservers": {
+        "label": "Jäta tausta DOM-i jälgijad vahele",
+        "description": "Lülitab välja alati aktiivsed jälgijad, mida kasutavad jagamisdiaksooni lingi puhastamine, tegevusetuse hoiatusi elus hoidmine, varjatud kontekstimenüü kirjed, toastide automaatne sulgemine ja mitme seadme hüpikakna sulgemine; need funktsioonid lõpetavad selle sisselülitamisel töö. Taustal esitamine säilitab kaitse igal juhul."
+      },
+      "backgroundThrottle": {
+        "label": "Piirata kiirust varjatud olekus",
+        "description": "Aeglustab lehe ajastikke ja animatsioonikaadreid, kui aken on varjatud või minimeeritud. Taustaintegratsioonid uuenevad harvemini."
+      },
+      "ecoPolling": {
+        "label": "Leebem küsitlus",
+        "description": "Kontrollib vaikust, ülemineku nihkumist, esitamise seisundit ja lehe järjekordi harvemini. Muudustele võib reageerida veidi kauem aega kuluda."
+      },
+      "noLiveThemeWatch": {
+        "label": "Laadi teemad ainult käivitamisel",
+        "description": "Lõpetab teemakataloogi muudatuste jälgimise; teemamuudatused rakenduvad järgmisel käivitamisel või pärast teema valimist."
+      },
+      "aggressiveMemoryRelease": {
+        "label": "Vabasta mälu minimeerimisel",
+        "description": "Vabastab lehe dekodeeritud piltide ja fonte käsitlevad vahemälu, kui aken on minimeeritud, mitte ainult siis, kui see on varjatud süsteemitray'i."
+      },
+      "lowMemory": {
+        "label": "Väikese mäluga üleminek",
+        "description": "Ei hoida järgmist loo osa mälu vahemällu; selle asemel voogedastatakse ülemineku lõpposa. Üleminekul võib esineda tõrkeid."
+      }
+    },
+    "sections-label": "Seadete jaotised",
+    "show-config": "Näita config.json",
+    "restart-plugin-hint": "Lülitamine sisse või välja kehtib pärast taaskäivitamist",
+    "error-pill": "viga",
+    "configure": "Konfigureeri {{name}}",
+    "enable": "Lülita {{name}} sisse",
+    "add": "Lisa",
+    "remove": "Eemalda {{item}}",
+    "entry": "kiri {{number}}",
+    "decrease": "Vähenda {{label}}",
+    "increase": "Suurenda {{label}}",
+    "shortcut-recording": "Vajuta klahve…",
+    "shortcut-unset": "Pole määratud",
+    "shortcut-hint": "Klõpsa ja seejärel vajuta klahvikombinatsiooni. Backspace tühistab sisu, Escape lõpetab.",
+    "open": "Pear Desktopi seaded",
+    "open-hint": "Pear Desktopi seaded (Ctrl+,)",
+    "api-server-status": "Kuulab aadressil {{address}} · API-dokumentatsioon aadressil {{address}}/swagger",
+    "blocks": {
+      "tray": "Süsteemitray",
+      "title-bar": "Pealkirjariiv",
+      "api-server": "API-server",
+      "updates": "Uuendused",
+      "configuration": "Konfiguratsioon",
+      "settings-menu": "Seadete menüü"
+    },
+    "toggle-devtools": "Lülita arendaja tööriistad sisse/välja",
+    "language-sync": {
+      "label": "Sünkrooni keel",
+      "from": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065'ist",
+      "to": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065'i"
+    },
+    "themes": {
+      "description": "Teemad on kaustad teemade kataloogis, millest igaühel on teema.json-manifest. Valige üks siit või jaotisest Valikud › Teema.",
+      "empty": "Teemakaustu pole veel. Looge üks teemade kausta või importige CSS-fail.",
+      "js-blocked": "Selle teema skript on blokeeritud, kuni te selle lubate. Teema skriptidele antakse täielik juurdepääs rakendusele.",
+      "allow": "Luba skript",
+      "declined": "Teema skripti ei lubatud.",
+      "author": "autorilt {{author}}",
+      "no-variables": "Selle teema palett ei sisalda muudetavaid muutujaid."
+    },
+    "plugin-categories": {
+      "playback": "Esitus",
+      "audio": "Heli",
+      "interface": "Kasutajaliides",
+      "lyrics": "Laulusõnad",
+      "integrations": "Integratsioonid",
+      "system": "Süsteem",
+      "other": "Muud"
+    },
+    "boot-failed": {
+      "title": "Seaded ei laadunud",
+      "message": "Seadete akent ei saanud käivitada: {{error}}",
+      "reload": "Laadi uuesti"
+    },
+    "audio-device": {
+      "system-default": "Süsteemi vaikeseaded",
+      "unnamed": "Väljund {{number}}",
+      "refresh": "Värskenda seadmeid"
     }
   }
 }

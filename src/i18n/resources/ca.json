@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "Error en l'execució de l'extensió {{pluginName}}::{{contextName}}",
-        "executed-at-ms": "L'extensió {{pluginName}}::{{contextName}} s'ha executat als {{ms}}ms",
-        "initialize-failed": "Ha fallat la inicialització de l'extensió \"{{pluginName}}\"",
-        "load-all": "Carregant totes les extensions",
-        "load-failed": "Error en carregar l'extensió «{{pluginName}}»",
-        "loaded": "L'extensió «{{pluginName}}» s'ha carregat",
-        "unload-failed": "Error en deshabilitar l'extensió «{{pluginName}}»",
-        "unloaded": "Extensió «{{pluginName}}» deshabilitada"
-      }
-    }
-  },
   "language": {
     "code": "ca",
     "local-name": "Català",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "Càrrega finalitzada. S'han obert les DevTools"
-      },
-      "i18n": {
-        "loaded": "i18n carregat"
-      },
-      "second-instance": {
-        "receive-command": "Comanda rebuda a través del protocol: «{{command}}»"
-      },
-      "theme": {
-        "css-file-not-found": "L'arxiu CSS «{{cssFile}}» no existeix, s'ha ignorat"
-      },
       "unresponsive": {
         "details": "Error sense resposta!\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "Netejant la memòria cau de l'aplicació"
-      },
-      "window": {
-        "tried-to-render-offscreen": "La finestra s'ha intentat mostrar fora de la pantalla, windowSize={{windowSize}}, displaySize={{displaySize}}, position={{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "Més tard",
           "restart-now": "Reinicia ara"
-        },
-        "detail": "L'extensió «{{pluginName}}» requereix reiniciar l'aplicació per fer tenir efecte",
-        "message": "\"{{pluginName}}\" necessita reiniciar-se",
-        "title": "Es requereix reiniciar"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "Ho sentim per les molèsties! si us plau, tria què fer:",
         "message": "L'aplicació ha deixat de respondre",
-        "title": "La finestra ha deixat de respondre",
-        "details": "Motiu: {{error}}"
+        "title": "La finestra ha deixat de respondre"
       },
       "update-available": {
         "buttons": {
           "disable": "Deshabilita les actualitzacions",
-          "download": "Descarrega",
-          "ok": "D'acord"
+          "ok": "D'acord",
+          "install": "Descarrega i instal·la",
+          "release": "Veure la versió"
         },
         "detail": "Hi ha una nova versió disponible i pot ser descarregada a {{downloadLink}}",
         "message": "Hi ha una nova versió disponible",
@@ -98,6 +63,24 @@
         "detail": "Tornar enrere pot restablir alguns paràmetres: passar d'una versió més nova a una d més antiga no executa migracions i pot deixar paràmetres més nous il·legibles.",
         "confirm": "Canvia a estable",
         "cancel": "Cancel·la"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "Reinicia ara",
+          "later": "Més endavant"
+        },
+        "title": "Actualització descarregada",
+        "message": "La versió {{version}} s'ha descarregat.",
+        "detail": "Reinicia l'aplicació per instal·lar l'actualització."
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "D'acord",
+          "release": "Veure la versió"
+        },
+        "title": "Descàrrega de l'actualització fallida",
+        "message": "No s'ha pogut descarregar l'actualització.",
+        "detail": "Pots descarregar manualment l'actualització des de la pàgina de versions de GitHub."
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "Ves enrere",
           "go-forward": "Ves endavant",
           "quit": "Surt",
-          "restart": "Reinicia l'aplicació",
-          "open-settings": "Obre la configuració"
+          "restart": "Reinicia l'aplicació"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "Definir servidor intermediari (proxy)",
                 "prompt": {
-                  "label": "Introduir l'adreça del servidor intermediari: (deixar en blanc per deshabilitar)",
-                  "placeholder": "Exemple: SOCKS5://127.0.0.1:9999",
-                  "title": "Definir servidor intermediari (proxy)"
+                  "placeholder": "Exemple: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "Commuta les DevTools",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "Mostra sempre per sobre",
-          "auto-update": "Actualitza automàticament",
           "hide-menu": {
-            "dialog": {
-              "message": "El menú s'amagarà la següent vegada que s'iniciï l'aplicació, prem «Alt» per mostrar-lo (o accent obert « ` » si utilitza el menú integrat In-App)",
-              "title": "Amagament del menú habilitat"
-            },
             "label": "Amaga el menú"
           },
           "language": {
-            "dialog": {
-              "message": "L'idioma es canviarà un cop es reiniciï",
-              "title": "Idioma canviat"
-            },
-            "label": "Idioma",
-            "submenu": {
-              "to-help-translate": "Vols ajudar a traduir? Clica aquí",
-              "sync": {
-                "label": "Sincronitza l'idioma",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Des de \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "A \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "L'idioma no s'ha canviat",
-                    "message": "L'idioma o la configuració regional encara no existeix a l'aplicació."
-                  }
-                }
-              }
-            }
+            "label": "Idioma"
           },
           "resume-on-start": "Reprèn l'última cançó quan s'inicia l'aplicació",
           "single-instance-lock": "Bloqueja en una única instància",
@@ -175,24 +130,11 @@
             "label": "Pàgina d'inici",
             "unset": "Sense establir"
           },
-          "tray": {
-            "label": "Safata d'icones",
-            "submenu": {
-              "disabled": "Deshabilitat",
-              "enabled-and-hide-app": "Mostra la icona i amaga l'aplicació",
-              "enabled-and-show-app": "Mostra la icona i mostra l'aplicació",
-              "play-pause-on-click": "Reprodueix / pausa en clicar",
-              "move-to-current-desktop": "Mou a l'escriptori virtual actual en mostrar",
-              "force-white-icons": "Força l'ús d'icones blanques"
-            }
-          },
           "visual-tweaks": {
-            "label": "Opcions visuals",
             "submenu": {
               "custom-window-title": {
                 "label": "Títol personalitzat de la finestra",
                 "prompt": {
-                  "label": "Introdueix un títol personalitzat per a la finestra (deixa-ho buit per deshabilitar-ho)",
                   "placeholder": "Exemple: {{applicationName}}"
                 }
               },
@@ -205,14 +147,6 @@
               },
               "remove-upgrade-button": "Elimina el botó «Actualitza a Music Premium»",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Cancel·la",
-                    "remove": "Elimina"
-                  },
-                  "remove-theme": "De debó vols eliminar el tema personalitzat?",
-                  "remove-theme-message": "Això eliminarà el tema personalitzat"
-                },
                 "label": "Tema",
                 "submenu": {
                   "import-css-file": "Importa un arxiu CSS personalitzat",
@@ -221,7 +155,6 @@
                     "label": "Colors"
                   },
                   "presets": {
-                    "label": "Predefinits",
                     "default": "Per defecte",
                     "custom": "Personalitzat"
                   },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "Actualitzacions",
-            "check": "Comprova si hi ha actualitzacions",
             "auto-update": "Comprova automàticament si hi ha actualitzacions",
             "channel": {
               "label": "Canal d'actualització",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "Enllaços compartits",
             "submenu": {
               "strip-music": "Elimina 'music.'",
               "strip-si": "Elimina '&si='"
             }
-          }
+          },
+          "keep-shuffle": "Mantenir l'aleatorització",
+          "settings": "Configuració"
         }
       },
       "plugins": {
-        "enabled": "Habilitat",
-        "label": "Extensions",
-        "new": "NOU"
+        "label": "Extensions"
       },
       "view": {
         "label": "Veure",
@@ -282,7 +212,8 @@
       "like": "M'agrada",
       "dislike": "No m'agrada",
       "unlike": "A diferència de",
-      "undislike": "No m'agrada"
+      "undislike": "No m'agrada",
+      "hide": "Amagar la finestra"
     },
     "themes": {
       "consent": {
@@ -292,28 +223,26 @@
         "allow": "Executa aquest tema",
         "cancel": "Cancel·la"
       }
+    },
+    "error-page": {
+      "message": "No es pot carregar {{applicationName}}… Estàs desconnectat d'Internet?",
+      "retry": "Torna a intentar-ho"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Si es reprodueix un anunci, silencia l'àudio i el reprodueix a la velocitat 16x",
-      "name": "Accelera els anuncis"
-    },
     "album-actions": {
       "description": "Afegeix botons de «no m'agrada / retirar el no m'agrada» i «m'agrada / retirar el m'agrada» per aplicar-ho a totes les cançons en una llista de reproducció o àlbum",
-      "name": "Accions a l'àlbum"
+      "name": "Accions a l'àlbum",
+      "like": "M'agrada tot",
+      "unlike": "Eliminar tots els «m'agrada»",
+      "dislike": "No m'agrada tot",
+      "undislike": "Elimina tots els no m'agraden",
+      "progress": "{{action}} ({{pending}} de {{total}})",
+      "loading": "Carregant la llista completa… ({{loaded}} pistes)",
+      "too-long": "La llista és massa llarga per carregar-se completament. Desplaça't fins al final i torna-ho a intentar."
     },
     "album-color-theme": {
       "description": "Aplica un tema dinàmic i efectes visuals basats en la paleta de colors de l'àlbum",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "Proporció de la barreja de colors",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "Activar el tema en la barra de progrés"
-      },
       "name": "Tema de color de l'àlbum",
       "settings": {
         "ratio": {
@@ -322,62 +251,124 @@
         "enableSeekbar": {
           "label": "Activar el tema en la barra de progrés"
         }
+      },
+      "menu": {
+        "open": "Tema de colors de l'àlbum…"
       }
     },
     "ambient-mode": {
       "description": "Aplica un efecte d'il·luminació que projecta colors difusos del vídeo al fons de la pantalla",
+      "name": "Mode ambient",
       "menu": {
-        "blur-amount": {
-          "label": "Quantitat de desenfocament",
-          "submenu": {
-            "pixels": "{{blurAmount}} píxels"
-          }
-        },
-        "buffer": {
-          "label": "Buffer",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "Opacitat",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "Configuració del mode ambient"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "Suavitat de la transició",
+          "description": "Quant de temps triga el resplendor a seguir el vídeo."
         },
         "quality": {
-          "label": "Qualitat",
-          "submenu": {
-            "pixels": "{{quality}} píxels"
-          }
+          "label": "Qualitat"
         },
         "size": {
-          "label": "Mida",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "Mida"
+        },
+        "buffer": {
+          "label": "Taxa de fotogrames"
+        },
+        "opacity": {
+          "label": "Opacitat"
+        },
+        "blur": {
+          "label": "Desenfocament"
+        },
+        "fullscreen": {
+          "label": "Omplir la finestra",
+          "description": "Permet que el resplendor del vídeo cobreixi tota la pàgina del reproductor."
+        },
+        "extendSidebar": {
+          "label": "Estendre més enllà de la barra lateral",
+          "description": "Permet que el resplendor s'estengui sota la barra lateral en lloc de costat d'ella, ocult-ne el fons."
+        },
+        "style": {
+          "label": "Estil",
+          "description": "Tria com es dibuixa la llum ambiental.",
+          "options": {
+            "standard": "Estàndard",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "Transició suau",
-          "submenu": {
-            "during": "Durant {{interpolationTime}} s"
+        "barDetection": {
+          "label": "Ignora les barres negres",
+          "description": "Omet les barres negres de letterbox i pillarbox en dibuixar l'ambilight."
+        },
+        "brightness": {
+          "label": "Brillantor"
+        },
+        "contrast": {
+          "label": "Contrast"
+        },
+        "saturation": {
+          "label": "Saturació"
+        },
+        "theme": {
+          "label": "Tema",
+          "description": "Tono mesclat sobre l'ambilight per mantenir la pàgina llegible.",
+          "options": {
+            "auto": "Automàtic",
+            "light": "Llum",
+            "dark": "Fosc"
           }
         },
-        "use-fullscreen": {
-          "label": "Utilitza en pantalla completa"
+        "dimming": {
+          "label": "Atenuació",
+          "description": "Quant d'intensitat cobreix el to del tema l'ambilight."
+        },
+        "fadeStart": {
+          "label": "Inici de l'atenuació",
+          "description": "On comença a atenuar-se l'ambilight cap als marges de la pàgina (100%: sense atenuació)."
+        },
+        "fadeCurve": {
+          "label": "Corba d'atenuació",
+          "description": "Forma de l'atenuació cap als marges de la pàgina."
+        },
+        "fadeIn": {
+          "label": "Durada de l'atenuació inicial"
+        },
+        "sync": {
+          "label": "Sincronització",
+          "description": "Decodificat: un temporitzador. Visualització: l'actualització de la pantalla. Vídeo: les funcions de retorn d'encastre del mateix vídeo.",
+          "options": {
+            "decoded": "Decodificat",
+            "display": "Visualització",
+            "video": "Vídeo"
+          }
+        },
+        "energySaver": {
+          "label": "Estalvia energia en vídeos estàtics",
+          "description": "Omet els redibuixos mentre el fotograma del vídeo no canviï."
         }
-      },
-      "name": "Mode ambient"
+      }
     },
     "amuse": {
       "description": "Afegeix suport a {{applicationName}} per el widget \"now playing\" d'Amuse per 6K Labs",
       "name": "Amuse",
       "response": {
         "query": "L'API del servidor de Amuse està funcionant. GET /query per tenir informació de la cançó."
+      },
+      "settings": {
+        "port": {
+          "label": "Port",
+          "description": "Amuse espera el 9863."
+        },
+        "hostname": {
+          "label": "Adreça per escoltar",
+          "description": "127.0.0.1 el limita a aquest ordinador. Si es deixa buit o s'indica 0.0.0.0, escolta en totes les adreces, tal com feia pear-desktop.",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "api-server": {
-      "description": "Afegeix un servidor API per controlar el reproductor",
       "dialog": {
         "request": {
           "buttons": {
@@ -385,7 +376,8 @@
             "deny": "Denegar"
           },
           "message": "Permetre que {{ID}} ({{origin}}) accedeixi a l'API?",
-          "title": "Petició d'autorització API"
+          "title": "Petició d'autorització API",
+          "detail": "Pots revocar l'accés a la configuració del servidor API."
         }
       },
       "menu": {
@@ -404,17 +396,14 @@
           "label": "Nom del host"
         },
         "https": {
-          "label": "HTTPS i Certificats",
           "submenu": {
             "cert": {
-              "dialogTitle": "Seleccionar arxiu de certificat HTTPS",
               "label": "Certificar fitxer (.crt/.pem)"
             },
             "enable-https": {
               "label": "Habilitar HTTPS"
             },
             "key": {
-              "dialogTitle": "Selecciona arxiu de clau HTTPS privada",
               "label": "Arxiu de clau privada (.key/.pem)"
             }
           }
@@ -426,76 +415,88 @@
           "label": "Servidor MCP",
           "description": "Serveix l'API v2 com a eines MCP a /mcp. Utilitza la mateixa autorització que la resta de l'API."
         }
-      },
-      "name": "Servidor API [Beta]",
-      "prompt": {
-        "hostname": {
-          "label": "Introdueix el nom del host (per exemple 0.0.0.0) pel servidor API:",
-          "title": "Nom del host"
-        },
-        "port": {
-          "label": "Introdueix el port pel servidor API:",
-          "title": "Port"
-        }
-      },
-      "settings": {
-        "choose-file": "Tria un fitxer…"
       }
     },
     "audio-compressor": {
       "description": "Aplica compressió a l'àudio (baixa el volum de les parts més sorolloses de la senyal d'àudio i puja el volum de les parts més fluixes)",
       "name": "Compressió d'àudio",
       "menu": {
-        "auto-track-gain": "Guany automàtic de pista (reforça les pistes silencioses)",
-        "maximum-gain": {
-          "label": "Guany màxim"
+        "auto-track-gain": "Guany automàtic de pista (reforça les pistes silencioses)"
+      },
+      "settings": {
+        "threshold": {
+          "label": "Lliminar"
+        },
+        "ratio": {
+          "label": "Ràtio"
+        },
+        "knee": {
+          "label": "Genoll"
+        },
+        "attack": {
+          "label": "Atac"
+        },
+        "release": {
+          "label": "Alliberament"
+        },
+        "autoTrackGain": {
+          "label": "Iguala el volum de les pistes",
+          "description": "Augmenta el volum de les cançons baixes fins al nivell que YTM hi reporta després de la compressió."
+        },
+        "maxTrackGainDb": {
+          "label": "Augment màxim",
+          "description": "Mai no eleva una cançó més enllà d'això."
         }
       }
     },
     "auth-proxy-adapter": {
       "description": "Suport per l'ús de servidors d'autenticació proxy",
-      "menu": {
-        "disable": "Desactivar adaptador Proxy",
-        "enable": "Activar adaptador Proxy",
-        "hostname": {
-          "label": "Hostname"
-        },
-        "port": {
-          "label": "Port"
-        }
-      },
       "name": "Adaptador de proxy d'autenticació",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "Adreça del proxy",
+          "description": "http://, https://, socks4:// o socks5://. Les credencials també poden formar part de l'adreça.",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "Nom d'usuari"
+        },
+        "password": {
+          "label": "Contrasenya"
+        },
+        "bypass": {
+          "label": "Llista d'excepcions",
+          "description": "Amfitrions separats per comes que es connecten directament. <local> fa referència a noms d'amfitrió simples com ara localhost.",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "label": "Posa hostname pel servidor del proxy local (requereix reiniciar):",
-          "title": "Hostname del proxy"
+          "label": "Adreça de l'adaptador",
+          "description": "Chromium no pot iniciar sessió en proxies SOCKS, de manera que Pear Desktop executa un adaptador local que ho fa. Aquí és on escolta les connexions."
         },
         "port": {
-          "label": "Entra un port pel servidor local del proxy (requereix reiniciar):",
-          "title": "Port proxy"
+          "label": "Port de l'adaptador",
+          "description": "0 selecciona un port lliure."
         }
       }
     },
     "blur-nav-bar": {
       "description": "Desenfoca i aplica transparència a la barra de navegació",
-      "name": "Desenfoca la barra de navegació"
-    },
-    "bypass-age-restrictions": {
-      "description": "Esquiva la verificació d'edat de Music Player",
-      "name": "Esquiva les restriccions d'edat"
+      "name": "Desenfoca la barra de navegació",
+      "settings": {
+        "blur": {
+          "label": "Radi de desenfocament"
+        },
+        "opacity": {
+          "label": "Opacitat del fons"
+        }
+      }
     },
     "captions-selector": {
       "description": "Selector de subtítols per les pistes d'àudio de {{applicationName}}",
-      "menu": {
-        "autoload": "Selecciona automàticament l'últim subtítol emprat",
-        "disable-captions": "Sense subtítols per defecte"
-      },
       "name": "Selector de subtítols",
       "prompt": {
         "selector": {
-          "label": "Idioma actual dels subtítols: {{language}}",
-          "none": "Cap",
-          "title": "Selecciona l'idioma dels subtítols"
+          "none": "Cap"
         }
       },
       "templates": {
@@ -508,69 +509,71 @@
       },
       "settings": {
         "autoload": {
-          "label": "Selecciona automàticament l'últim subtítol emprat"
+          "label": "Selecciona automàticament l'últim subtítol emprat",
+          "description": "Activa l'idioma preferit per a cada pista que en tingui."
         },
         "disableCaptions": {
           "label": "Sense subtítols per defecte"
+        },
+        "lastCaptionsCode": {
+          "label": "Idioma preferit",
+          "description": "Codi d'idioma, que es recorda quan seleccioneu els subtítols.",
+          "placeholder": "en"
         }
-      }
+      },
+      "menu": {
+        "settings": "Configuració dels subtítols"
+      },
+      "heading": "Subtítols"
     },
     "clock": {
       "description": "Afegeix un rellotge a la barra de navegació",
-      "menu": {
-        "format": {
-          "24-hour-format": "Format 24 Hores",
-          "display-seconds": "Mostra els segons",
-          "label": "Format"
-        }
-      },
       "name": "Rellotge",
       "settings": {
-        "hour-12": "Utilitza el format de 12 hores",
         "displaySeconds": {
           "label": "Mostra els segons"
         },
         "hour12": {
           "label": "Utilitza el format de 12 hores"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "Alternar segons",
+        "toggle-24-hour-format": "Activa el format de 24 hores"
       }
-    },
-    "compact-sidebar": {
-      "description": "Sempre mostrar la barra lateral en mode compacte",
-      "name": "Barra lateral compacta"
     },
     "crossfade": {
       "description": "Transició creuada (crossfade) entre cançons",
-      "menu": {
-        "advanced": "Avançat"
-      },
       "name": "Transició creuada [Beta]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "Durada de la transició d'entrada (ms)",
-            "fade-out-duration": "Durada de la transició de sortida (ms)",
-            "fade-scaling": {
-              "label": "Escala de la transició",
-              "linear": "Linear",
-              "logarithmic": "Logarítmica",
-              "equal-power": "Potència igual"
-            },
-            "seconds-before-end": "Transiciona N segons abans del final"
-          },
-          "title": "Opcions de transició creuada"
-        }
+      "menu": {
+        "options": "Opcions de dissolució creuada"
       },
       "settings": {
-        "fade-in": "Fosa d'entrada",
-        "fade-out": "Fosa de sortida",
-        "seconds-before-end": "Comença abans del final",
-        "fade-scaling": "Escalat de la fosa",
-        "scaling": {
-          "linear": "Lineal",
-          "logarithmic": "Logarítmic"
+        "fadeInDuration": {
+          "label": "Dissolució d'entrada"
         },
-        "seconds-before-end-description": "Segons abans del final d'una pista en què comença la fosa creuada cap a la següent"
+        "fadeOutDuration": {
+          "label": "Dissolució de sortida"
+        },
+        "secondsBeforeEnd": {
+          "label": "Salta a la pista següent",
+          "description": "Segons abans del final; la transició a la pista següent es produeix en aquest moment."
+        },
+        "fadeScaling": {
+          "label": "Corba de dissolució",
+          "options": {
+            "linear": "Lineal",
+            "logarithmic": "Logarítmica (sona més uniforme)",
+            "equalPower": "Potència igual (sense caiguda entre pistes)"
+          }
+        },
+        "dynamicRange": {
+          "label": "Rang logarítmic"
+        },
+        "streamUrlOnly": {
+          "label": "Utilitza sempre l'URL del flux",
+          "description": "No descarreguis mai una pista sencera a la memòria. En lloc d'això, el navegador la reproduirà en flux. S'aplica a les pistes carregades recentment."
+        }
       }
     },
     "custom-output-device": {
@@ -581,8 +584,25 @@
       "name": "Dispositiu de sortida personalitzat",
       "prompt": {
         "device-selector": {
-          "label": "Trieu el dispositiu de sortida que s'utilitzarà",
           "title": "Escull el dispositiu de sortida"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "Selector de dispositiu a la barra del reproductor"
+        },
+        "output": {
+          "label": "Dispositiu de sortida",
+          "description": "El nom del dispositiu; selecciona'n un des del botó d'altaveus de la barra del reproductor. Si queda buit, s'utilitzarà el predeterminat del sistema.",
+          "placeholder": "Predeterminat del sistema"
+        }
+      },
+      "system-default": "Predeterminat del sistema",
+      "unnamed-output": "Sortida {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "Tria el dispositiu de sortida…",
+          "description": "Obre la llista de dispositius des de la barra del reproductor."
         }
       }
     },
@@ -594,27 +614,20 @@
       "name": "Deshabilita la reproducció automàtica",
       "settings": {
         "applyOnce": {
-          "label": "Tan sols s'aplica a l'inici"
+          "label": "Tan sols s'aplica a l'inici",
+          "description": "Pausa només la primera pista després d'iniciar l'aplicació i, després, reprodueix com de costum."
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "S'ha intentat connectar amb una connexió activa",
         "connected": "Connectat a Discord",
         "disconnected": "Desconnectat de Discord"
       },
       "description": "Mostra als teus amics allò que escoltes a l'estat d'activitat",
       "menu": {
-        "auto-reconnect": "Reconnecta automàticament",
         "clear-activity": "Esborra l'activitat",
-        "clear-activity-after-timeout": "Esborra l'activitat al cap d'un temps",
-        "connected": "Connectat",
-        "disconnected": "Desconnectat",
-        "hide-duration-left": "Amaga la durada restant",
-        "hide-github-button": "Amaga el botó de l'enllaç a GitHub",
         "play-on-application": "Reprodueix a {{applicationName}}",
-        "set-inactivity-timeout": "Estableix temps d'espera d'inactivitat",
         "set-status-display-type": {
           "label": "Text d'estat",
           "submenu": {
@@ -625,12 +638,6 @@
         }
       },
       "name": "Estat d'activitat de Discord",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "Introdueix el temps d'espera d'inactivitat en segons:",
-          "title": "Estableix el temps d'espera d'inactivitat"
-        }
-      },
       "settings": {
         "auto-reconnect": "Reconnexió automàtica",
         "activity-timeout-enabled": "Esborra la presència en pausar",
@@ -638,10 +645,12 @@
         "hide-github-button": "Amaga el botó «Mostra a GitHub»",
         "hide-duration-left": "Amaga el temps restant",
         "autoReconnect": {
-          "label": "Reconnexió automàtica"
+          "label": "Reconnexió automàtica",
+          "description": "Torna a connectar automàticament quan Discord s'iniciï o es reiniciï."
         },
         "activityTimeoutEnabled": {
-          "label": "Esborra la presència en pausar"
+          "label": "Esborra la presència en pausar",
+          "description": "Elimina l'activitat quan la reproducció es mantingui en pausa."
         },
         "activityTimeoutSeconds": {
           "label": "Esborra després de"
@@ -661,25 +670,35 @@
             "name": "Escoltant {{applicationName}}",
             "state": "Escoltant {artist}",
             "details": "Escoltant {song title}"
+          },
+          "description": "El que mostra l'estat de la teva llista de membres després del tipus d'activitat."
+        },
+        "activityType": {
+          "label": "Tipus d'activitat",
+          "options": {
+            "listening": "Escoltant",
+            "playing": "Reproduint",
+            "watching": "Mirant"
           }
+        },
+        "hideWhenPaused": {
+          "label": "Amaga mentre estigui en pausa"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "Esborra l'activitat"
+          "label": "Esborra l'activitat",
+          "description": "Elimina l'activitat fins a la pista següent o fins que es reprengui la reproducció."
+        },
+        "connect": {
+          "label": "Connecta't",
+          "description": "Connecta't ara a Discord en lloc d'esperar el següent intent."
         }
       }
     },
     "do-not-track": {
       "description": "Bloqueja tot el seguiment de manera predeterminada",
-      "menu": {
-        "blocker": "Bloquejador"
-      },
       "name": "No fer seguiment",
-      "settings": {
-        "cache": "Emmagatzema les llistes de bloqueig",
-        "disable-default-lists": "Desactiva les llistes de bloqueig per defecte"
-      },
       "dialog": {
         "reload": {
           "title": "Recarrega la pàgina",
@@ -687,97 +706,475 @@
           "detail": "Les regles de xarxa s'actualitzen sense reiniciar l'aplicació. Recarrega la pàgina per aplicar completament els canvis als filtres de pàgina. La reproducció es pot interrompre. Pots recarregar més tard.",
           "reload-now": "Recarrega la pàgina ara"
         }
+      },
+      "menu": {
+        "title": "No rastrejar…",
+        "custom-enabled": "Utilitza llistes i regles personalitzades",
+        "no-files": "Encara no hi ha fitxers a la carpeta de llistes de blocatge",
+        "open-folder": "Obre la carpeta de llistes de blocatge"
+      },
+      "settings": {
+        "blocker": {
+          "label": "Perfil",
+          "description": "Lite elimina els anuncis i els elements de seguiment de les dades del reproductor. Balanced afegeix les llistes de privacitat incloses; strict també bloqueja la reproducció i la telemetria comportamental.",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "Equilibrat",
+            "Strict": "Estrict"
+          }
+        },
+        "cache": {
+          "label": "Emmagatzema en memòria cau les llistes de blocatge",
+          "description": "Comença a bloquejar immediatament en iniciar-se; les llistes s'actualitzen en segon pla."
+        },
+        "additionalBlockLists": {
+          "label": "Llistes de blocatge addicionals",
+          "description": "URL de llistes addicionals amb la sintaxi d'Adblock Plus / uBlock.",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "Desactiva les llistes de blocatge predeterminades",
+          "description": "Només utilitza les llistes incloses del perfil i les teves pròpies."
+        },
+        "skipAds": {
+          "label": "Omet els anuncis que encara es reprodueixen",
+          "description": "Els salta en un instant, en silenci i sense interrompre la pista."
+        },
+        "cosmeticFilters": {
+          "label": "Filtres cosmètics",
+          "description": "Amagament d'elements de les llistes; els scriptlets poden interrompre el començament de les pistes.",
+          "options": {
+            "off": "Desactivat",
+            "styles": "Amaga els elements",
+            "all": "Amaga els elements i executa els scriptlets"
+          }
+        },
+        "customEnabled": {
+          "label": "Llistes i regles personalitzades",
+          "description": "Utilitza les teves pròpies llistes remotes, regles integrades i llistes locals a sobre del perfil."
+        },
+        "additionalBlockListRules": {
+          "label": "Regles integrades",
+          "description": "Regles individuals d'Adblock Plus / uBlock, una per entrada.",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "Llistes de blocatge locals desactivades",
+          "description": "Noms dels fitxers del folder de llistes de blocatge que no s'han carregat.",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "Llistes de blocatge locals…",
+          "description": "Selecciona quins fitxers del folder de llistes de blocatge es carreguen."
+        }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "D'acord"
-            },
-            "message": "Caram! Ho sentim, ha fallat la descàrrega…",
-            "title": "Error a la descàrrega!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "D'acord"
-            },
-            "detail": "({{playlistSize}} cançons)",
-            "message": "Descarregant llista de reproducció {{playlistTitle}}",
-            "title": "Descàrrega començada"
-          }
-        },
         "feedback": {
-          "conversion-progress": "Conversió: {{percent}}%",
-          "converting": "Convertint…",
-          "done": "Fet: {{filePath}}",
-          "download-info": "Descarregant {{artist}} - {{title}} [{{videoId}}",
-          "download-progress": "Descàrrega: {{percent}}%",
-          "downloading": "Descarregant…",
-          "downloading-counter": "Descarregant {{current}}/{{total}}…",
-          "downloading-playlist": "Descarregant la llista de reproducció «{{playlistTitle}}» - {{playlistSize}} cançons ({{playlistId}})",
-          "error-while-downloading": "Error al descarregar «{{author}} - {{title}}»: {{error}}",
           "folder-already-exists": "La carpeta {{playlistFolder}} ja existeix",
-          "getting-playlist-info": "Obtenint la informació de la llista de reproducció…",
-          "loading": "Carregant…",
-          "playlist-has-only-one-song": "La llista de reproducció té un sol element, descarregant-lo directament",
-          "playlist-id-not-found": "No s'ha trobat cap ID de llista de reproducció",
           "playlist-is-empty": "La llista de reproducció és buida",
-          "playlist-is-mix-or-private": "Error obtenint la informació de la llista de reproducció: assegura't que no és una llista de reproducció privada o de «Mixos per a tu»\n\n{{error}}",
-          "preparing-file": "Preparant arxiu…",
-          "saving": "Desant…",
-          "trying-to-get-playlist-id": "Intentant obtenir l'ID de la llista de reproducció: {{playlistId}}",
-          "video-id-not-found": "Vídeo no trobat",
-          "writing-id3": "Escrivint les etiquetes ID3…",
           "ffmpeg-missing": "No s'ha trobat FFmpeg. Instal·la FFmpeg i assegura't que `ffmpeg` estigui al PATH per descarregar en aquest format."
         }
       },
       "description": "Descarrega el MP3 / àudio d'origen directament des de la interfície",
       "menu": {
-        "choose-download-folder": "Tria la carpeta de descàrrega",
-        "download-finish-settings": {
-          "label": "Descarrega en finalitzar",
-          "prompt": {
-            "last-percent": "Desprès del x percent",
-            "last-seconds": "Últims x segons",
-            "title": "Configura quan descarregar"
-          },
-          "submenu": {
-            "advanced": "Avançat",
-            "enabled": "Habilitat",
-            "mode": "Mode de temps",
-            "percent": "Percentatge",
-            "seconds": "Segons"
-          }
-        },
         "download-playlist": "Descarrega la llista de reproducció",
-        "presets": "Configuracions predefinides",
-        "skip-existing": "Omet els arxius existents"
+        "download-album": "Descarrega l'àlbum"
       },
       "name": "Descàrregues",
-      "renderer": {
-        "can-not-update-progress": "No es pot actualitzar el progrés"
-      },
       "templates": {
         "button": "Descarrega"
       },
       "settings": {
-        "finish-folder": "Carpeta per a les descàrregues acabades",
-        "finish-folder-description": "Deixa-ho sense definir per utilitzar la carpeta de descàrregues de dalt."
+        "format": {
+          "label": "Format",
+          "options": {
+            "mp3": "MP3 (més compatible)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (millor qualitat per a la mida)",
+            "source": "Tal com s'emet (sense conversió)",
+            "custom": "Personalitzat"
+          }
+        },
+        "template": {
+          "label": "Nom del fitxer",
+          "description": "Una plantilla de sortida de yt-dlp, per exemple, %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "Col·loca els àlbums i les llistes de reproducció en el seu propi folder"
+        },
+        "skipExisting": {
+          "label": "Omite les cançons que ja s'han descarregat"
+        },
+        "squareCover": {
+          "label": "Talla la portada fins a formar-ne un quadrat"
+        },
+        "autoDownload": {
+          "label": "Descarrega tot el que escolto",
+          "description": "Desa cada cançó poc abans que acabi."
+        },
+        "autoDownloadSeconds": {
+          "label": "…tant de temps abans del final"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "Camí al programa yt-dlp.",
+          "placeholder": "Trobat automàticament"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "Camí a ffmpeg o al seu directori; yt-dlp el necessita per convertir l'àudio.",
+          "placeholder": "Trobat automàticament"
+        },
+        "downloadFolder": {
+          "label": "Directori de descàrrega",
+          "description": "Deixa-ho buit per utilitzar el teu directori de Descàrregues, com pear-desktop.",
+          "placeholder": "Descàrregues"
+        },
+        "playlistMaxItems": {
+          "label": "Màxims de cançons per llista de reproducció",
+          "description": "0 significa que no hi ha límit."
+        },
+        "autoDownloadMode": {
+          "label": "Quan",
+          "options": {
+            "seconds": "Cap al final",
+            "percent": "Un cop reproduït parcialment"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…un cop s'hagi reproduït aquesta quantitat"
+        },
+        "autoDownloadFolder": {
+          "label": "Directori per a aquests",
+          "description": "Deixa-ho buit per utilitzar el directori de descàrrega.",
+          "placeholder": "El directori de descàrrega"
+        },
+        "customArgs": {
+          "label": "Arguments d'ffmpeg",
+          "description": "Es passen a ffmpeg durant la conversió, per exemple, -b:a 320k.",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "Extensió",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis o wav; deixar-ho buit manté el format de transmissió.",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "Descarregar amb el meu compte",
+          "description": "Permet que les descàrregues accedeixin a les llistes de reproducció privades, les cançons que t'agraden i les cançons amb restricció d'edat, tal com feia pear-desktop."
+        },
+        "engine": {
+          "label": "Descarregar amb",
+          "description": "El descargador integrat no necessita cap altre programa; yt-dlp s'encarrega de les cançons que no pot obtenir. El format personalitzat sempre utilitza yt-dlp.",
+          "options": {
+            "auto": "Primer el descargador integrat, després yt-dlp",
+            "yt-dlp": "Només yt-dlp"
+          }
+        },
+        "lyrics": {
+          "label": "Afegir lletres als fitxers",
+          "description": "Utilitza l'ordre de proveïdors de synced-lyrics quan estigui disponible i, després, LRCLib. Només el descargador integrat les afegeix."
+        },
+        "lyricsFile": {
+          "label": "Desa també les lletres sincronitzades com a fitxer .lrc al costat de la cançó"
+        },
+        "archive": {
+          "label": "…fins i tot si els seus fitxers han estat rebatejats",
+          "description": "Recorda què es va descarregar en cada carpeta per cançó, en una llista situada allà (l'arxiu de descàrregues de yt-dlp)."
+        },
+        "replayGain": {
+          "label": "Afegir etiquetes ReplayGain",
+          "description": "Mesura el volum de cada cançó perquè els reproductors el puguin igualar; l'àudio es manté tal com és. MP3 i Opus, amb el descargador integrat."
+        },
+        "notifyWhenHidden": {
+          "label": "Avisa'm quan s'acabi una descàrrega mentre la finestra estigui amagada"
+        },
+        "offline": {
+          "label": "Reproduir les cançons descarregades fora de línia",
+          "description": "La pàgina de Descàrregues de la teva Biblioteca reprodueix les cançons descarregades sense connexió a internet (les cançons que desa el descargador integrat). Les descàrregues Premium del mateix lloc deixen de funcionar mentre aquesta opció estigui activada."
+        },
+        "exportFiles": {
+          "label": "Desa les cançons a la carpeta de descàrregues",
+          "description": "Desactivat: les cançons descarregades es queden a l’aplicació, on la pàgina de Descàrregues les reprodueix sense connexió fins que les exporteu de la llista de Descàrregues. Les cançons que només pot obtenir yt-dlp sempre s’emmagatzemen a la carpeta."
+        },
+        "showButton": {
+          "label": "Mostra l’entrada de Descàrregues a la barra lateral",
+          "description": "Desactiveu-ho per mantenir la barra lateral neta; Ctrl/Cmd+J i el menú de l’aplicació continuen obrint Descàrregues."
+        },
+        "showPlayerButton": {
+          "label": "Mostra el botó de descàrrega a la barra del reproductor",
+          "description": "Desactiveu-ho per amagar el botó al costat dels controls del reproductor; les descàrregues continuen funcionant des del menú de l’aplicació."
+        }
+      },
+      "errors": {
+        "starting": "el descargador encara s’està iniciant",
+        "nothing-playing": "no es reprodueix res",
+        "yt-dlp-not-found": "yt-dlp no s’ha trobat a “{{path}}”. Corregiu-ne la ruta a la configuració o esborreu-la perquè yt-dlp es descargui automàticament.",
+        "ffmpeg-broken": "yt-dlp no pot utilitzar l’ffmpeg descarregat.",
+        "unsupported": "{{tool}} no es pot descarregar automàticament en aquest ordinador. Instal·leu-lo vosaltres mateixos i configureu-ne la ruta a la configuració del descargador.",
+        "install-failed": "No s’ha pogut descarregar {{tool}} ({{error}}).",
+        "offline": "Comproveu la connexió a internet i torneu-ho a intentar.",
+        "manual": "Torneu-ho a intentar més tard, o instal·leu {{tool}} vosaltres mateixos i configureu-ne la ruta a la configuració del descargador.",
+        "ffmpeg-not-usable": "yt-dlp no pot utilitzar l’ffmpeg de “{{path}}”. Corregiu-ne la ruta a la configuració o esborreu-la.",
+        "update-missing": "yt-dlp encara no s’ha descarregat; això passa la primera vegada que es necessita.",
+        "update-external": "Aquest yt-dlp és {{source}}; actualitzeu-lo de la mateixa manera que es va instal·lar."
+      },
+      "setup": {
+        "extracting": "Descomprimint {{tool}}…",
+        "verifying": "Comprovant {{tool}}…",
+        "downloading": "Descargant {{tool}}… {{percent}}%",
+        "toast": "Descargant {{tool}}, necessari per desar cançons. Això només passa una vegada.",
+        "both-missing": "yt-dlp i ffmpeg no estan instal·lats; es descarregaràn la primera vegada que descarreguis una cançó.",
+        "missing": "{{tool}} no està instal·lat; es descarregarà la primera vegada que descarreguis una cançó.",
+        "source-configured": "establert a la configuració",
+        "source-system": "instal·lat en aquest ordinador",
+        "source-managed": "descarregat automàticament",
+        "ready": "S'utilitzen yt-dlp {{version}} ({{ytDlpSource}}) i ffmpeg ({{ffmpegSource}}).",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "el ffmpeg integrat",
+        "fallback-ready": "yt-dlp ({{source}}) pren el relleu quan això falla",
+        "fallback-missing": "yt-dlp es descarrega quan això falla",
+        "ready-built-in": "Descàrrega amb el descargador integrat i conversió amb {{converter}}; {{fallback}}."
+      },
+      "progress": {
+        "converting": "Converteix “{{title}}” – {{percent}}%",
+        "starting": "Iniciant “{{title}}”",
+        "downloading": "Descargant “{{title}}” – {{percent}}%",
+        "queued": "{{count}} més a la cua"
+      },
+      "toast": {
+        "queued": "“{{title}}” a la cua",
+        "cannot-download": "No es pot descarregar: {{error}}",
+        "nothing-playing": "Reprodueix alguna cosa per descarregar-la",
+        "cancelled": "Descàrrega cancel·lada",
+        "failed": "Descàrrega fallida: {{error}}",
+        "saved-many": "Desat {{count}} cançons de “{{title}}”",
+        "saved": "Desat “{{title}}”",
+        "show": "Mostra",
+        "downloads": "Descàrregues",
+        "cannot-export": "No es pot desar a la carpeta: {{error}}"
+      },
+      "labels": {
+        "album": "àlbum",
+        "playlist": "llista de reproducció"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "Obre la carpeta de descàrregues"
+        },
+        "updateYtDlp": {
+          "label": "Actualitza yt-dlp",
+          "description": "Busca ara una versió més nova de yt-dlp (quan el descargador l'hagi descarregada)."
+        },
+        "cancel": {
+          "label": "Cancel·la totes les descàrregues"
+        },
+        "openDownloads": {
+          "label": "Mostra les descàrregues"
+        },
+        "chooseFolder": {
+          "label": "Tria la carpeta de descàrregues",
+          "description": "Demana una carpeta en lloc d'escriure'n la ruta."
+        },
+        "chooseFinishFolder": {
+          "label": "Tria la carpeta per a les descàrregues automàtiques",
+          "description": "Demana la carpeta on es desaran les descàrregues automàtiques en lloc d'escriure'n la ruta."
+        }
+      },
+      "downloads": "Descàrregues",
+      "popover": {
+        "show": "Mostra a la carpeta",
+        "time": {
+          "seconds": "{{count}} s",
+          "minutes": "{{count}} min",
+          "hours": "{{hours}} h {{minutes}} min"
+        },
+        "exporting": "Desant a la carpeta de descàrregues…",
+        "export": "Desa a la carpeta de descàrregues"
+      },
+      "page": {
+        "queue": "Cua de descàrregues"
+      },
+      "queue": {
+        "count": "{{done}} de {{total}}",
+        "waiting": "Esperant",
+        "downloading": "Descarregant",
+        "paused": "En pausa",
+        "cancelled": "Descàrrega cancel·lada",
+        "failed": "Descàrrega fallida",
+        "all-done": "Totes les descàrregues s'han completat",
+        "empty": "Encara no s'ha descarregat res",
+        "failed-count": "{{count}} han fallit",
+        "waiting-count": "{{count}} més a la cua",
+        "view-all": "Veure-ho tot",
+        "resume-all": "Reprenere-ho tot",
+        "pause-all": "Posar-ho tot en pausa",
+        "resume": "Reprenere",
+        "pause": "Pausar",
+        "dismiss": "Tancar",
+        "collapse": "Amagar les descàrregues",
+        "expand": "Mostrar les descàrregues",
+        "open-folder": "Obre la carpeta",
+        "legend": {
+          "download": "Descarregar",
+          "convert": "Postprocessament"
+        },
+        "retry-failed": "Torna a intentar-ho si ha fallit",
+        "resume-hint": "Repren per continuar",
+        "saved-one": "1 cançó desada",
+        "saved-many": "{{count}} cançons desades",
+        "starting": "Iniciant",
+        "converting": "Convertint",
+        "left": "{{time}} restants",
+        "cancelled-short": "Cancel·lat",
+        "failed-short": "Fallit",
+        "retry": "Torna a intentar-ho",
+        "remove": "Elimina",
+        "cancel": "Cancel·la",
+        "album": "Àlbum",
+        "playlist": "Llista de reproducció",
+        "finished": "{{count}} acabats",
+        "hide": "Amagar",
+        "show-finished": "Mostra",
+        "clear": "Esborra",
+        "in-app": "A l’aplicació",
+        "cancel-list": "Cancel·la “{{title}}”",
+        "downloading-title": "Descarregant {{title}}"
       }
     },
     "equalizer": {
       "description": "Afegeix un equalitzador al reproductor",
       "menu": {
         "presets": {
-          "label": "Predefinits",
           "list": {
             "bass-booster": "Augmentar baixos"
           }
-        }
+        },
+        "bypass": "Omplidor de bypass"
       },
-      "name": "Equalitzador"
+      "name": "Equalitzador",
+      "settings": {
+        "preset": {
+          "label": "Preestablert"
+        },
+        "preamp": {
+          "label": "Preamplificador (heretat)"
+        },
+        "band32": {
+          "label": "32 Hz (heretat)"
+        },
+        "band64": {
+          "label": "64 Hz (heretat)"
+        },
+        "band125": {
+          "label": "125 Hz (heretat)"
+        },
+        "band250": {
+          "label": "250 Hz (heretat)"
+        },
+        "band500": {
+          "label": "500 Hz (heretat)"
+        },
+        "band1000": {
+          "label": "1 kHz (heretat)"
+        },
+        "band2000": {
+          "label": "2 kHz (heretat)"
+        },
+        "band4000": {
+          "label": "4 kHz (heretat)"
+        },
+        "band8000": {
+          "label": "8 kHz (heretat)"
+        },
+        "band16000": {
+          "label": "16 kHz (heretat)"
+        },
+        "filters": {
+          "label": "Filtres addicionals (avançat)",
+          "description": "Una llista JSON de filtres biquads afegits en paral·lel a les bandes, com feia pear-desktop, per exemple: [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "Aplicat",
+        "band-reset": "Restabliment de banda:",
+        "confirm-delete": "Eliminar aquest preestablert?",
+        "confirm-replace": "Ja existeix un preestablert amb aquest nom. Vols substituir-lo?",
+        "curve-help": "Arrossegament: freqüència / guany · Arrossegament amb Shift: Q · Doble clic: restablir banda",
+        "curve-label": "Vista preliminar de la corba de l'equalitzador",
+        "custom": "Personalitzat",
+        "delete": "Eliminar preestablert",
+        "deleted": "Preestablert eliminat:",
+        "export": "Exportar",
+        "exported": "Preestablerts exportats.",
+        "flat": "Plan",
+        "frequency": "Freqüència",
+        "gain": "Guany",
+        "gain-number": "Valor de guany",
+        "gains-reset": "Tots els guanyos de les bandes s'han restablert.",
+        "high-shelf": "Prestatge alt",
+        "import": "Importar",
+        "import-empty": "El fitxer no contenia cap preestablert vàlid.",
+        "import-error": "No s'ha pogut llegir aquest fitxer de preestabliment.",
+        "imported": "Preestabliments importats:",
+        "low-shelf": "Prestatge baix",
+        "name-exists": "Ja existeix un preestabliment amb aquest nom.",
+        "name-required": "Introduïu un nom per al preestabliment.",
+        "output-gain": "Guany de sortida",
+        "peaking": "Punt de màxim",
+        "preset-name": "Nom del preestabliment",
+        "preset-name-placeholder": "p. ex., Els meus auriculars",
+        "q": "Q / amplada de banda",
+        "recent": "Recents",
+        "rename": "Renombar",
+        "renamed": "Preestabliment renombrat:",
+        "reset-band": "Restablir banda",
+        "reset-done": "L'equalitzador s'ha restablert a Pla.",
+        "reset-eq": "Restablir l'EQ",
+        "reset-gains": "Restablir guanyos",
+        "reserved-name": "Aquest nom està reservat per a un preestabliment integrat.",
+        "save-current": "Desa l'actual",
+        "saved": "Preestabliment desat:",
+        "select-user-preset": "Primer, selecciona un dels preestablerts que has desat.",
+        "bypass": {
+          "label": "Omissió",
+          "description": "Transmet l’àudio sense canvis, mantenint els teus ajustos."
+        },
+        "outputGainDb": {
+          "label": "Guany de sortida",
+          "description": "Ajusta el nivell després dels filtres, en dB. Redueix-lo per evitar la saturació quan augmentis les bandes."
+        },
+        "bands": {
+          "label": "Bandes"
+        },
+        "recentPresets": {
+          "label": "Preestablerts recents"
+        },
+        "userPresets": {
+          "label": "Preestablerts d’usuari"
+        },
+        "output-gain-number": "Guany de sortida en decibels",
+        "close": "Tanca l’equalitzador",
+        "presets-full": "Pots mantenir fins a {{max}} preestablerts.",
+        "export-empty": "Encara no hi ha cap preestablert per exportar.",
+        "import-full": "No hi ha espai per a més preestablerts.",
+        "low-pass": "Passa-baixes",
+        "high-pass": "Passa-altres",
+        "band-pass": "Passa-bandas",
+        "notch": "Notch",
+        "all-pass": "Passa-tot",
+        "type": "Tipus"
+      },
+      "actions": {
+        "open": {
+          "label": "Obre l’equalitzador",
+          "description": "Edita la corba i les bandes, i gestiona els preestablerts."
+        }
+      }
     },
     "exponential-volume": {
       "description": "Fa que el control lliscant del volum sigui exponencial per que sigui més fàcil seleccionar volums més baixos.",
@@ -785,24 +1182,26 @@
     },
     "in-app-menu": {
       "description": "Fa que la barra de menú superior tingui un elegant aspecte fosc o basat en el color de l'àlbum",
+      "name": "Menú integrat In-App",
       "menu": {
-        "hide-dom-window-controls": "Amaga els controls de la finestra del DOM"
+        "application-menu": "Menú de l'aplicació"
       },
-      "name": "Menú integrat In-App"
+      "settings": {
+        "windowControls": {
+          "label": "Mostra els botons de la finestra",
+          "description": "Minimitza, maximitza i tanca a Linux. Desactiva-ho si el teu gestor de finestres ja ofereix aquestes opcions."
+        }
+      },
+      "window": {
+        "maximize": "Maximitza",
+        "minimize": "Minimitza",
+        "close": "Tanca",
+        "restore": "Restaura"
+      }
     },
     "lumiastream": {
       "description": "Afegeix suport pel Lumia Stream",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Afegeix suport per la lletra de la majoria de cançons",
-      "menu": {
-        "romanized-lyrics": "Lletra romanitzada"
-      },
-      "name": "Lletres de Genius",
-      "renderer": {
-        "fetched-lyrics": "S'ha buscat la lletra a Genius"
-      }
     },
     "music-together": {
       "description": "Comparteix una llista de reproducció amb els demés. Quan l'amfitrió reprodueix una cançó, la resta també sentiran la mateixa",
@@ -829,7 +1228,6 @@
         },
         "set-permission": "Canvia els permisos de control",
         "status": {
-          "disconnected": "Desconnectat",
           "guest": "Connectat com a convidat",
           "host": "Connectat com amfitrió"
         },
@@ -874,7 +1272,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Error al afegir la cançó",
         "closed": "Music Together tancat",
         "disconnected": "Music Together desconnectat",
         "host-failed": "No s'ha pogut començar el Music Together",
@@ -883,12 +1280,36 @@
         "join-failed": "Error al unir-se al Music Together",
         "joined": "T'has unit al Music Together",
         "permission-changed": "Els permisos de Music Together han canviat a «{{permission}}»",
-        "remove-song-failed": "Error al eliminar la cançó",
         "user-connected": "{{name}} s'ha unit al Music Together",
         "user-disconnected": "{{name}} s'ha desconnectat del Music Together",
         "diagnostics-copied": "Resum de diagnòstic copiat al porta-retalls",
         "diagnostics-copy-failed": "No s'ha pogut copiar el resum de diagnòstic",
         "diagnostics-running": "Espereu que acabi la prova de connexió"
+      },
+      "settings": {
+        "displayName": {
+          "label": "El teu nom",
+          "description": "Es mostra als altres durant una sessió quan no estiguis iniciat; si estàs iniciat, es mostra el nom del teu compte.",
+          "placeholder": "Invitat 1234"
+        },
+        "defaultPermission": {
+          "label": "Què poden fer els convidats",
+          "description": "Opció predeterminada per a les sessions noves; canvia-la en qualsevol moment mentre acullis una sessió.",
+          "options": {
+            "host-only": "Només escoltar",
+            "playlist": "Canvia la cua",
+            "all": "Control complet"
+          }
+        },
+        "iceServers": {
+          "label": "Servidors STUN i TURN",
+          "description": "Un per línia: `stun:host:port`, o `turn:host:port|username|credential` per a un relé. S'utilitza per a les sessions noves i la prova de connexió."
+        }
+      },
+      "ui": {
+        "close": "Tanca",
+        "join": "Uneix-te",
+        "cancel": "Cancel·la"
       }
     },
     "navigation": {
@@ -900,6 +1321,16 @@
         },
         "forward": {
           "title": "Pàgina següent"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "Col·locació",
+          "description": "On es troben els botons d’anar enrere i endavant. pear-desktop els col·loca a la dreta de la barra superior.",
+          "options": {
+            "left": "Barra superior, esquerra",
+            "right": "Barra superior, dreta"
+          }
         }
       }
     },
@@ -922,9 +1353,64 @@
         },
         "priority": "Prioritat de les notificacions",
         "toast-style": "Estil dels missatges emergents",
-        "unpause-notification": "Mostra notificació en reprendre la reproducció"
+        "unpause-notification": "Mostra notificació en reprendre la reproducció",
+        "title": "Notificacions…"
       },
-      "name": "Notificacions"
+      "name": "Notificacions",
+      "settings": {
+        "unpauseNotification": {
+          "label": "Notifica també en reprendre"
+        },
+        "urgency": {
+          "label": "Prioritat",
+          "description": "Només a Linux: amb quina prominència l’escriptori ho mostra.",
+          "options": {
+            "low": "Baixa",
+            "normal": "Normal",
+            "critical": "Alta"
+          }
+        },
+        "interactive": {
+          "label": "Botons de reproducció",
+          "description": "Windows i macOS: botons anterior, reproduir/pausa i següent a la notificació."
+        },
+        "refreshOnPlayPause": {
+          "label": "Actualitza després de reproduir/pausar des de la notificació",
+          "description": "Torna a mostrar-la amb el botó oposat després d’utilitzar-ne el botó de reproduir/pausa."
+        },
+        "toastStyle": {
+          "label": "Estil de notificació efímera",
+          "description": "Aparència de la notificació amb botons.",
+          "options": {
+            "logo": "Logotip",
+            "banner_centered_top": "Banner centrat a la part superior",
+            "hero": "Hero",
+            "banner_top_custom": "Banner superior personalitzat",
+            "banner_centered_bottom": "Banner centrat inferior",
+            "banner_bottom": "Banner inferior",
+            "legacy": "Legacy"
+          }
+        },
+        "trayControls": {
+          "label": "Obre'l i tanca'l des de la safata",
+          "description": "Clicant a la icona de la safata es mostra o amaga la notificació; amb un doble clic es mostra o amaga la finestra."
+        },
+        "hoverControls": {
+          "label": "Reproductor miniaturitzat en passar el cursor per la safata",
+          "description": "Passa el cursor per sobre de la icona de la safata per veure la portada i els controls de prèvia, reproducció/pausa i següent."
+        },
+        "hideButtonText": {
+          "label": "Amaga el text dels botons",
+          "description": "Windows: mostra només les icones dels botons de la notificació."
+        }
+      },
+      "playing": "Reproduint",
+      "buttons": {
+        "previous": "Prèvia",
+        "play": "Reproduir",
+        "pause": "Pausa",
+        "next": "Següent"
+      }
     },
     "performance-improvement": {
       "description": "Millora el rendiment habilitant scripts experimentals",
@@ -935,25 +1421,11 @@
       "menu": {
         "always-on-top": "Mostra sempre a sobre",
         "hotkey": {
-          "label": "Drecera del teclat",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "Drecera del teclat"
-            },
-            "label": "Tria una drecera per commutar el mode d'imatge en imatge (PiP)",
-            "title": "Drecera del mode imatge en imatge (PiP)"
-          }
+          "label": "Drecera del teclat"
         },
         "save-window-position": "Desa la posició de la finestra",
         "save-window-size": "Desa la mida de la finestra",
-        "use-native-pip": "Utilitza l'imatge en imatge (PiP) nativa del navegador",
-        "prompt": {
-          "title": "Imatge dins d'imatge",
-          "label": "Configura la drecera de teclat d'imatge dins d'imatge",
-          "keybind-options": {
-            "hotkey": "Drecera de teclat per alternar imatge dins d'imatge"
-          }
-        }
+        "use-native-pip": "Utilitza l'imatge en imatge (PiP) nativa del navegador"
       },
       "name": "Imatge en imatge (PiP)",
       "templates": {
@@ -961,10 +1433,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "Drecera del teclat"
+          "label": "Drecera del teclat",
+          "description": "Funciona mentre la finestra estigui en focus."
         },
         "useNativePiP": {
-          "label": "Utilitza l'imatge en imatge (PiP) nativa del navegador"
+          "label": "Utilitza l'imatge en imatge (PiP) nativa del navegador",
+          "description": "Només mostra el vídeo. Desactiva-ho per reduir tota la finestra, inclosos els controls."
         },
         "alwaysOnTop": {
           "label": "Mostra sempre a sobre"
@@ -980,42 +1454,31 @@
     "playback-speed": {
       "description": "Escolta-ho ràpid, escolta-ho lent! Afegeix un control lliscant per canviar la velocitat de la cançó",
       "name": "Velocitat de la reproducció",
-      "templates": {
-        "button": "Velocitat"
-      },
       "menu": {
         "no-preserves-pitch": "Desactiva la preservació del to"
-      }
+      },
+      "settings": {
+        "speed": {
+          "label": "Velocitat"
+        },
+        "preservePitch": {
+          "label": "Conserva el to",
+          "description": "Desactivat: els sons més ràpids són més aguts, com un disc."
+        }
+      },
+      "title": "Velocitat de reproducció"
     },
     "precise-volume": {
       "description": "Controla el volum de manera precisa a través de la rodeta del ratolí / dreceres del teclat, amb una interfície personalitzada i passos de volum personalitzats",
       "menu": {
         "arrows-shortcuts": "Controls locals de tecles de fletxa",
-        "custom-volume-steps": "Estableix passos de volum personalitzats",
-        "global-shortcuts": "Dreceres de teclat globals"
+        "open": "Configuració del volum…"
       },
       "name": "Volum precís",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "Baixa el volum",
-            "increase": "Puja el volum"
-          },
-          "label": "Tria les dreceres globals de volum:",
-          "title": "Dreceres globals de volum"
-        },
-        "volume-steps": {
-          "label": "Tria els passos d'augment o disminució del volum",
-          "title": "Passos de volum"
-        }
-      },
       "settings": {
         "steps": {
           "label": "Pas de volum"
         },
-        "arrows-shortcut": "Dreceres de les tecles de fletxa",
-        "shortcut-up": "Drecera global: puja el volum",
-        "shortcut-down": "Drecera global: baixa el volum",
         "arrowsShortcut": {
           "label": "Dreceres de les tecles de fletxa"
         },
@@ -1024,25 +1487,30 @@
         },
         "volumeDown": {
           "label": "Drecera global: baixa el volum"
+        },
+        "wheel": {
+          "label": "Desllisau pel reproductor per canviar el volum"
+        },
+        "showHud": {
+          "label": "Mostra el volum mentre el canvies"
+        },
+        "savedVolume": {
+          "label": "Volum desat"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "Qualitat actual: {{quality}}",
-            "message": "Tria la qualitat del vídeo:",
-            "title": "Tria la qualitat del vídeo"
-          }
-        }
-      },
       "description": "Permet canviar la qualitat del vídeo amb un botó que s'hi mostra a sobre",
       "name": "Botó de qualitat del vídeo",
       "renderer": {
         "quality-settings-button": {
           "label": "Obre les opcions de qualitat del reproductor"
         }
+      },
+      "popover": {
+        "heading": "Qualitat",
+        "auto": "Automàtic",
+        "unavailable": "No disponible per a aquesta pista"
       }
     },
     "scrobbler": {
@@ -1050,80 +1518,93 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "Error al autenticar amb Last.fm\nAmaga la finestra emergent fins el següent reinici.",
             "title": "Error d'autenticació"
+          },
+          "not-authorized": {
+            "message": "Pear Desktop no estava autoritzat a Last.fm",
+            "detail": "El scrobbling a Last.fm romandrà desactivat fins que l’autoritzis. Desactiva i torna a activar l’opció de Last.fm per tornar-ho a intentar."
           }
-        },
-        "invalid-regex": {
-          "title": "Expressió regular no vàlida",
-          "message": "L'expressió regular de la línia {{line}} no és vàlida: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "Configuració de l'API de Last.fm"
-        },
-        "listenbrainz": {
-          "token": "Introduir token d'usuari de ListenBrainz",
-          "api-root": "URL de l'API de ListenBrainz"
-        },
         "scrobble-alternative-artist": "Utilitza artistes alternatius",
         "scrobble-alternative-title": "Useu títols alternatius",
         "scrobble-other-media": "Scrobble amb altres mitjans",
         "regex-filters": "Filtres d'expressions regulars",
         "use-musicbrainz": "Utilitza MusicBrainz per corregir les metadades",
-        "musicbrainz-email": "Correu electrònic de contacte de MusicBrainz"
+        "musicbrainz-email": "Correu electrònic de contacte de MusicBrainz",
+        "toggle-lastfm": "Activa/desactiva Last.fm",
+        "toggle-listenbrainz": "Activa/desactiva ListenBrainz",
+        "open-settings": "Configuració del scrobbler"
       },
       "name": "Scrobbler",
-      "prompt": {
-        "lastfm": {
-          "api-key": "Clau d'API de Last.fm",
-          "api-secret": "Clau secreta de l'API de Last.fm"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "Introdueix el teu token de ListenBrainz:",
-            "title": "Token de ListenBrainz"
-          },
-          "api-root": {
-            "label": "Introdueix l'URL base de l'API:",
-            "title": "URL de l'API de ListenBrainz"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "Introdueix una expressió regular per línia:"
-        },
-        "musicbrainz-email": {
-          "title": "Correu electrònic de contacte de MusicBrainz",
-          "label": "Introdueix un correu electrònic per a l'API de MusicBrainz:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "URL de l'API de Last.fm",
-        "musicbrainz-email-description": "S'utilitza com a informació de contacte per a l'API de MusicBrainz; cal per corregir les metadades amb MusicBrainz"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "Activar-ho obre una finestra de Last.fm per autoritzar Pear Desktop."
+        },
+        "lastfmSessionKey": {
+          "label": "Sessió de Last.fm",
+          "description": "S’omple després d’autoritzar-lo. Esborra-la per autoritzar-lo de nou (per exemple, amb un altre compte)."
+        },
+        "lastfmApiKey": {
+          "label": "Clau API de Last.fm"
+        },
+        "lastfmSecret": {
+          "label": "Secret API de Last.fm"
+        },
+        "lastfmApiRoot": {
+          "label": "Arrel de l'API de Last.fm"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "Token d'usuari de ListenBrainz",
+          "description": "Des de listenbrainz.org/settings."
+        },
+        "listenbrainzApiRoot": {
+          "label": "Arrel de l'API de ListenBrainz",
+          "description": "Canvia-ho per un servidor autoallotjat compatible."
+        },
+        "scrobbleOtherMedia": {
+          "label": "Scrobblea altres vídeos",
+          "description": "També scrobblea podcasts i continguts pujats pels usuaris, no només cançons i vídeos musicals oficials."
+        },
+        "alternativeTitles": {
+          "label": "Utilitza títols alternatius",
+          "description": "Prefereix el títol alternatiu de \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 quan en tingui un (per exemple, títols basats en el guió original)."
+        },
+        "alternativeArtist": {
+          "label": "Utilitza l'artista canònic",
+          "description": "Prefereix la primera etiqueta de la pista com a artista (per exemple, “DECO*27” en lloc de “DECO*27 & marasy”)."
+        },
+        "customRegexFilters": {
+          "label": "Filtres de títol i artista",
+          "description": "Les expressions regulars s'eliminen tant del títol com de l'artista abans de fer el scrobble. Si una expressió no es compila, s'omet."
+        },
+        "useMusicBrainz": {
+          "label": "Verifica-ho amb MusicBrainz",
+          "description": "Busca la cançó a MusicBrainz i scrobblea-ne el títol i l'artista. Els resultats s'emmagatzemen en memòria cau; un servidor lent mai no reté un scrobble durant gaire temps."
+        },
+        "musicBrainzEmail": {
+          "label": "Correu de contacte de MusicBrainz",
+          "description": "MusicBrainz demana als usuaris de l'API que s'identifiquin amb una adreça de contacte.",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "Autoritza Pear Desktop a Last.fm"
       }
     },
     "shortcuts": {
       "description": "Permet l'ús de dreceres globals del teclat per la reproducció (reproduir/pausar/següent/anterior) i desactivar l'OSD dels mitjans en sobreescriure les tecles de control multimèdia, habilita el Ctrl/CMD + F per buscar, habilita el suport MPRIS a Linux per tecles de control multimèdia, i dreceres de teclat personalitzades per usuaris avançats",
       "menu": {
-        "override-media-keys": "Sobreescriu les tecles de control multimèdia",
         "set-keybinds": "Estableix controls globals de les cançons"
       },
       "name": "Dreceres i MPRIS",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "Següent",
-            "play-pause": "Reproduir / Pausar",
-            "previous": "Anterior"
-          },
-          "label": "Tria combinacions de tecles per controlar les cançons:",
-          "title": "Dreceres globals"
-        }
-      },
       "settings": {
-        "global-keybinds": "Dreceres globals (funcionen a tota l'aplicació)",
-        "local-keybinds": "Dreceres locals (només mentre la finestra té el focus)",
         "playPause": {
           "label": "Reproduir / Pausar"
         },
@@ -1143,19 +1624,39 @@
           "label": "Anterior"
         },
         "overrideMediaKeys": {
-          "label": "Sobreescriu les tecles de control multimèdia"
+          "label": "Sobreescriu les tecles de control multimèdia",
+          "description": "Reproduir/pausar; les tecles de pista següent i anterior controlen aquesta aplicació fins i tot quan un altre reproductor les capturaria."
+        },
+        "volumeUp": {
+          "label": "Augmenta el volum"
+        },
+        "volumeDown": {
+          "label": "Redueix el volum"
+        },
+        "like": {
+          "label": "M'agrada la pista actual"
+        },
+        "showWindow": {
+          "label": "Mostra la finestra"
+        },
+        "dislike": {
+          "label": "No m'agrada la pista actual"
+        },
+        "localLike": {
+          "label": "M'agrada la pista actual"
+        },
+        "localDislike": {
+          "label": "No m'agrada la pista actual"
         }
+      },
+      "status": {
+        "not-registered": "No s'ha pogut registrar {{keys}} (no vàlides o en ús per una altra aplicació)"
       }
-    },
-    "skip-disliked-songs": {
-      "description": "Salta les cançons amb «no m'agrada»",
-      "name": "Salta les cançons que no t'agraden"
     },
     "skip-silences": {
       "description": "Omet automàticament les seccions amb silenci a les cançons",
       "name": "Omet els silencis",
       "settings": {
-        "only-skip-beginning": "Omet només el silenci al començament d'una pista",
         "onlySkipBeginning": {
           "label": "Omet només el silenci al començament d'una pista"
         }
@@ -1165,7 +1666,6 @@
       "description": "Omet automàticament els segments dels vídeos que no son música, com la intro o el final",
       "name": "SponsorBlock",
       "settings": {
-        "categories": "Segments a ometre",
         "category": {
           "sponsor": "Patrocinador",
           "intro": "Introducció",
@@ -1174,27 +1674,45 @@
           "selfpromo": "Autopromoció",
           "music_offtopic": "Secció no musical"
         },
-        "api-url": "URL de l'API",
         "sponsor": {
-          "label": "Patrocinador"
+          "label": "Patrocinador",
+          "description": "Promocions de pagament."
         },
         "intro": {
-          "label": "Introducció"
+          "label": "Introducció",
+          "description": "Interval·lis i animacions d'introducció."
         },
         "outro": {
-          "label": "Comiat"
+          "label": "Comiat",
+          "description": "Tarjetas de tancament i crèdits."
         },
         "interaction": {
-          "label": "Recordatori d'interacció"
+          "label": "Recordatori d'interacció",
+          "description": "“M'agrada i subscriu-te”."
         },
         "selfpromo": {
-          "label": "Autopromoció"
+          "label": "Autopromoció",
+          "description": "Merchandising, donacions i esmentos."
         },
         "music_offtopic": {
-          "label": "Secció no musical"
+          "label": "Secció no musical",
+          "description": "Converses, esquetxos i introduccions als vídeos musicals."
         },
         "apiURL": {
-          "label": "URL de l'API"
+          "label": "URL de l'API",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "Avançaments i resums",
+          "description": "Avançaments del que ve."
+        },
+        "filler": {
+          "label": "Divagacions de farciment",
+          "description": "Bromes fora de tema i divagacions."
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "Mostra segments a la barra de progrés",
+          "description": "Pinta els segments recuperats a la barra de cerca, amb colors segons la categoria."
         }
       }
     },
@@ -1205,217 +1723,6 @@
         "not-found": "⚠️ No s'ha trobat la lletra per aquesta cançó."
       },
       "menu": {
-        "convert-chinese-character": {
-          "label": "Converteix Caràcters Xinesos",
-          "submenu": {
-            "disabled": {
-              "label": "Deshabilitat",
-              "tooltip": "Deshabilitar la conversió de caràcters Xinesos"
-            },
-            "simplified-to-traditional": {
-              "label": "Simplificat al Tradicional",
-              "tooltip": "Converteix Xinés Simplificat a Xinés Tradicional"
-            },
-            "traditional-to-simplified": {
-              "label": "Tradicional a Simplificat",
-              "tooltip": "Converteix Xinès Tradicional a Xinès Simplificat"
-            }
-          },
-          "tooltip": "Converteix caràcter Xinès a Tradicional o Simplificat"
-        },
-        "default-text-string": {
-          "label": "Caràcter per defecte entre lletres",
-          "tooltip": "Tria el caràcter per defecte que es mostrarà a l'espai entre les lletres"
-        },
-        "line-effect": {
-          "label": "Efecte de la línia",
-          "submenu": {
-            "fancy": {
-              "label": "Caprici",
-              "tooltip": "Utilitza efectes grans \"app-like\" en la línia actual"
-            },
-            "focus": {
-              "label": "Centrar",
-              "tooltip": "Mostra tan sols la línia actual en blanc"
-            },
-            "offset": {
-              "label": "Desplaçament",
-              "tooltip": "Desplaçament a la dreta de la línia actual"
-            },
-            "scale": {
-              "label": "Escala",
-              "tooltip": "Redimensiona la línia actual"
-            }
-          },
-          "tooltip": "Tria l'efecte a aplicar a la línia actual"
-        },
-        "precise-timing": {
-          "label": "Fes que les lletres es sincronitzin a la perfecció",
-          "tooltip": "Calcula al mil·lisegon l'aparició de la següent línia (pot tenir un petit impacte en el rendiment)"
-        },
-        "preferred-provider": {
-          "label": "Proveïdor preferit",
-          "none": {
-            "label": "Cap",
-            "tooltip": "Cap proveïdor preferit"
-          },
-          "tooltip": "Trieu el proveïdor predeterminat que voleu utilitzar"
-        },
-        "romanization": {
-          "label": "Romanitza les lletres",
-          "tooltip": "Si les lletres són en un idioma diferent, intenta mostrar la versió amb alfabet llatí."
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "Mostra la lletra tot i que sigui inexacta",
-          "tooltip": "Si no es troba la cançó, el plugin torna a intentar obtenir la lletra amb una cerca diferent.\nEl resultat d'aquesta segona cerca podria no ser exacte."
-        },
-        "show-time-codes": {
-          "label": "Mostra els codis de temps",
-          "tooltip": "Mostra els codis de temps al costat de la lletra"
-        },
-        "lyrics-font-size": {
-          "label": "Mida de la lletra",
-          "submenu": {
-            "large": {
-              "label": "Gran",
-              "tooltip": "Utilitza la mida de lletra original més gran"
-            },
-            "medium": {
-              "label": "Mitjana",
-              "tooltip": "Utilitza una mida de lletra equilibrada"
-            },
-            "small": {
-              "label": "Petita",
-              "tooltip": "Utilitza una mida de lletra més compacta"
-            }
-          },
-          "tooltip": "Tria com de gran ha de ser el text de la lletra"
-        },
-        "translation": {
-          "clear-cache": {
-            "label": "Neteja la memòria cau de traducció",
-            "tooltip": "Elimina totes les traduccions emmagatzemades al disc."
-          },
-          "configure": {
-            "label": "Configura la clau API i el model…",
-            "tooltip": "Estableix les opcions de traducció específiques del proveïdor."
-          },
-          "enabled": {
-            "label": "Activa la traducció",
-            "tooltip": "Mostra una línia traduïda sota cada línia de lletra original."
-          },
-          "label": "Traducció de la lletra",
-          "provider": {
-            "label": "Proveïdor",
-            "tooltip": "Quin servei s'utilitzarà per a la traducció."
-          },
-          "providers": {
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-label": "Utilitza l'API nativa de missatges d'Anthropic.",
-              "prompt-title": "Configuració d'Anthropic"
-            },
-            "gemini": {
-              "name": "Google Gemini",
-              "prompt-label": "Utilitza l'API de llenguatge generatiu de Google (generateContent).",
-              "prompt-title": "Configuració de Gemini"
-            },
-            "google-translate": {
-              "host": "Servidor",
-              "name": "Google Traductor",
-              "prompt-label": "Utilitza l'extrem no oficial gratuït de Google Translate. No es requereix clau API, però Google pot limitar-ne la velocitat.",
-              "prompt-title": "Configuració de Google Translate"
-            },
-            "local-cli": {
-              "command": "Ordre",
-              "engine": "CLI local",
-              "engine-claude": "Claude Code",
-              "engine-codex": "Codex",
-              "engine-gemini": "Gemini CLI",
-              "name": "CLI local",
-              "prompt-label": "Utilitza un Claude Code, Codex o Gemini CLI iniciat sessió localment. L'ordre i el model són automàtics; el CLI utilitza el seu propi valor predeterminat.",
-              "prompt-title": "Configuració del CLI local",
-              "timeout": "Temps d'espera en segons (15-600)"
-            },
-            "openai-compatible": {
-              "api-mode": "Mode API (responses / auto / chat-completions)",
-              "base-url": "URL base",
-              "name": "Compatible amb OpenAI",
-              "prompt-label": "Utilitza servidors compatibles amb OpenAI, inclòs Ollama (URL base http://127.0.0.1:11434/v1, mode API auto o chat-completions).",
-              "prompt-title": "Configuració compatible amb OpenAI"
-            },
-            "shared": {
-              "api-key": "Clau API",
-              "model": "Model"
-            }
-          },
-          "target-language": {
-            "label": "Idioma de destinació",
-            "options": {
-              "ar": "العربية",
-              "auto": "Segueix l'idioma de l'aplicació",
-              "bg": "Български",
-              "bn": "বাংলা",
-              "cs": "Čeština",
-              "da": "Dansk",
-              "de": "Deutsch",
-              "el": "Ελληνικά",
-              "en": "English",
-              "es": "Español",
-              "fa": "فارسی",
-              "fi": "Suomi",
-              "fil": "Filipino",
-              "fr": "Français",
-              "he": "עברית",
-              "hi": "हिन्दी",
-              "hr": "Hrvatski",
-              "hu": "Magyar",
-              "id": "Bahasa Indonesia",
-              "it": "Italiano",
-              "ja": "日本語",
-              "ko": "한국어",
-              "lt": "Lietuvių",
-              "mr": "मराठी",
-              "ms": "Bahasa Melayu",
-              "nl": "Nederlands",
-              "no": "Norsk",
-              "pl": "Polski",
-              "pt-BR": "Português (Brasil)",
-              "pt-PT": "Português (Portugal)",
-              "ro": "Română",
-              "ru": "Русский",
-              "sk": "Slovenčina",
-              "sr": "Српски",
-              "sv": "Svenska",
-              "sw": "Kiswahili",
-              "ta": "தமிழ்",
-              "te": "తెలుగు",
-              "th": "ไทย",
-              "tr": "Türkçe",
-              "uk": "Українська",
-              "ur": "اردو",
-              "vi": "Tiếng Việt",
-              "zh-CN": "简体中文",
-              "zh-TW": "繁體中文"
-            },
-            "tooltip": "L'idioma al qual traduir les lletres."
-          },
-          "tooltip": "Tradueix les lletres i mostra el resultat traduït línia per línia per a la visualització."
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "Utilitza lletres de YTM sense proxy",
-          "tooltip": "Omet el proxy de navegació YTM i crida directament a \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 utilitzant la sessió autenticada de l'aplicació. Útil si confies en la teva xarxa/regió per permetre crides de navegació directes."
-        },
-        "show-custom-search-button": {
-          "label": "Mostra el botó de cerca personalitzada",
-          "tooltip": "Mostra un botó de cerca al selector de lletres que et permeta sobreescriure la consulta de cerca i l'artista de la cançó actual."
-        },
-        "provider-priority": {
-          "tooltip": "Els proveïdors es proven en aquest ordre: guanya el primer que tingui lletra per a la cançó actual. Utilitza les fletxes per reordenar."
-        },
-        "prefer-synced": {
-          "tooltip": "Tria el primer proveïdor de la llista amb lletra sincronitzada, en lloc del primer que tingui qualsevol lletra."
-        },
         "previous-provider": {
           "tooltip": "Proveïdor anterior"
         },
@@ -1430,9 +1737,6 @@
         },
         "unstar-provider": {
           "tooltip": "Deixa de fixar aquest proveïdor per a aquesta cançó."
-        },
-        "use-priority-list": {
-          "tooltip": "Prova els proveïdors en l'ordre següent. Desactiva-ho perquè decideixi la lletra: guanya el proveïdor que tingui la millor lletra per a la cançó."
         }
       },
       "name": "Lletres sincronitzades",
@@ -1440,31 +1744,385 @@
         "fetching": "Obtenint...",
         "normal": "Tornar a obtenir la lletra"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - La lletra podria no estar ben sincronitzada, la durada no és coincident.",
-        "inexact": "⚠️ - La lletra d'aquesta cançó podria no ser exacta",
-        "instrumental": "⚠️ - Aquesta cançó és instrumental"
-      },
       "settings": {
-        "precise-timing": "Sincronització precisa",
-        "show-inexact": "Mostra lletres inexactes",
-        "show-time-codes": "Mostra els codis de temps",
-        "romanization": "Romanitza la lletra",
-        "line-effect": "Efecte de línia",
-        "effect": {
-          "fancy": "Vistós",
-          "scale": "Escala",
-          "offset": "Desplaçament",
-          "focus": "Enfocament"
+        "preferredProvider": {
+          "label": "Proveïdor preferit",
+          "description": "Resol els empats entre proveïdors amb lletres igualment completes; l'ordre pel tipus continua tenint prioritat.",
+          "options": {
+            "auto": "El millor disponible",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "Prefereix lletra sincronitzada",
-        "provider-priority": "Prioritat de proveïdors",
-        "use-priority-list": "Utilitza la llista de prioritat"
-      }
+        "lineEffect": {
+          "label": "Efecte de la línia actual",
+          "options": {
+            "fancy": "Estilitzat (resplendor)",
+            "scale": "Escala",
+            "offset": "Desplaçament",
+            "focus": "Enfocament (desenfoca els altres)"
+          }
+        },
+        "gapText": {
+          "label": "Paus instrumentals",
+          "options": {
+            "dots": "Punts animats",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "Personalitzat"
+          }
+        },
+        "showTimeCodes": {
+          "label": "Mostra els codis de temps"
+        },
+        "offsetMs": {
+          "label": "Desplaçament temporal",
+          "description": "Els valors positius mostren les línies abans."
+        },
+        "romanization": {
+          "label": "Romanitza les lletres"
+        },
+        "convertChinese": {
+          "label": "Caràcters xinesos",
+          "options": {
+            "off": "Mantén tal com està",
+            "s2t": "Simplificat → Tradicional",
+            "t2s": "Tradicional → Simplificat"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "Mostra la lletra encara que no sigui exacta",
+          "description": "Prova també cerques menys estrictes; de vegades poden coincidir amb una versió diferent de la cançó."
+        },
+        "usePriorityList": {
+          "label": "Segueix l'ordre dels proveïdors",
+          "description": "Utilitza la llista següent en lloc del resultat amb més contingut: guanya el primer proveïdor de la llista que tingui lletra. Desactivat classifica els proveïdors segons la qualitat dels resultats (sincronització de paraules, sincronització temporal, traduccions oficials), i el proveïdor preferit resol els empats."
+        },
+        "providerPriority": {
+          "label": "Ordre dels proveïdors",
+          "description": "Es prova de dalt cap a baix quan se segueix l'ordre; en cas contrari, s'utilitza per resoldre els empats. Els proveïdors que no apareguin a la llista es proven per último.",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "Sincronització precisa de les línies",
+          "description": "Acaba una línia al seu propi temps de finalització. Desactivat la manté ressaltada fins que comenci la línia següent, cosa que suavitza els resultats dels proveïdors amb sincronitzacions truncades."
+        },
+        "lyricsFontSize": {
+          "label": "Mida de la lletra",
+          "options": {
+            "small": "Petita",
+            "medium": "Mitjana",
+            "large": "Gran"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "Mostra la cerca personalitzada",
+          "description": "Un botó al selector de lletra per buscar la lletra de la cançó actual amb el títol i l'artista que vulguis; la configuració es recorda per a cada cançó."
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "Lletra de \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 sense proxy",
+          "description": "Obté directament la lletra de \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 en lloc de passar pel proxy públic de navegació. Desactivat consulta primer el proxy i, si no funciona, recorre a la sol·licitud directa."
+        },
+        "translationEnabled": {
+          "label": "Tradueix la lletra",
+          "description": "Tradueix la lletra que es mostra a la pestanya Lletra i permet que l'API de l'aplicació la tradueixi a demanda."
+        },
+        "translationProvider": {
+          "label": "Proveïdor de traducció",
+          "options": {
+            "openai-compatible": "Compatible amb OpenAI",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "CLI local",
+            "google-translate": "Traducció de Google"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "Traduir a",
+          "description": "El idioma predeterminat de l’aplicació. Traduir lletres que ja estiguin en aquest idioma les retorna sense canvis.",
+          "options": {
+            "auto": "Idioma de l’aplicació",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "URL de base compatible amb OpenAI",
+          "description": "Qualsevol servidor compatible amb OpenAI; es permeten /responses i /chat/completions."
+        },
+        "openaiApiKey": {
+          "label": "Clau API"
+        },
+        "openaiModel": {
+          "label": "Model"
+        },
+        "openaiApiMode": {
+          "label": "Mode API",
+          "options": {
+            "auto": "Automàtic",
+            "responses": "API de respostes",
+            "chat-completions": "Completaments de xat"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "Clau API d’Anthropic"
+        },
+        "anthropicModel": {
+          "label": "Model d’Anthropic"
+        },
+        "geminiApiKey": {
+          "label": "Clau API de Gemini"
+        },
+        "geminiModel": {
+          "label": "Model de Gemini"
+        },
+        "localCliEngine": {
+          "label": "CLI local",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "Comanda",
+          "description": "L'executable que s'executarà (per defecte: la comanda del motor)."
+        },
+        "localCliModel": {
+          "label": "Model",
+          "description": "Model opcional que es transmet a la CLI."
+        },
+        "localCliTimeoutSeconds": {
+          "label": "Temps d'espera"
+        },
+        "googleTranslateHost": {
+          "label": "Amfitrió de Google Translate",
+          "description": "Un amfitrió regional com translate.google.co.jp, o el vostre propi mirall de Google Translate."
+        },
+        "lyricsTypePriority": {
+          "label": "Ordre dels tipus de lletres",
+          "description": "Les lletres es trien per tipus en aquest ordre: un resultat paraula per paraula té prioritat sobre un sincronitzat temporalment, que a vegades té prioritat sobre un bloc de text senzill. Els proveïdors que ofereixen el mateix tipus de lletres es trien segons el seu ordre.",
+          "options": {
+            "word": "Paraula per paraula",
+            "synced": "Sincronitzat temporalment",
+            "plain": "Senzill"
+          }
+        },
+        "lyricsStyle": {
+          "label": "Estil de les lletres",
+          "description": "Apple Music mostra les lletres amb el renderitzador de karaoke paraula per paraula de l'aplicació. Els efectes de les línies i la mida de les lletres només s'apliquen a l'estil estàndard.",
+          "options": {
+            "standard": "Estàndard",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "Text de pausa personalitzat",
+          "description": "Es mostra en lloc de l'opció anterior quan una línia no té lletres; deixeu-la buida per mantenir l'opció.",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "Japonès"
+        },
+        "romanizeKorean": {
+          "label": "Coreà"
+        },
+        "romanizeChinese": {
+          "label": "Xinès"
+        },
+        "romanizeThai": {
+          "label": "Tailandès"
+        },
+        "romanizeBengali": {
+          "label": "Bengalí"
+        },
+        "romanizeHindi": {
+          "label": "Hindi"
+        },
+        "romanizeArabic": {
+          "label": "Àrab"
+        },
+        "romanizeHebrew": {
+          "label": "Hebreu"
+        },
+        "romanizeCyrillic": {
+          "label": "Ciríl·lic"
+        },
+        "romanizationMigrated": {
+          "label": "Configuració de romanització migrada"
+        },
+        "romanizeTamil": {
+          "label": "Tàmil"
+        },
+        "romanizeTelugu": {
+          "label": "Telugu"
+        },
+        "romanizeKannada": {
+          "label": "Kannada"
+        },
+        "romanizeMalayalam": {
+          "label": "Malàyalam"
+        },
+        "romanizeGujarati": {
+          "label": "Gujarati"
+        },
+        "romanizePunjabi": {
+          "label": "Punjabi"
+        },
+        "romanizeOdia": {
+          "label": "Odia"
+        },
+        "romanizePersian": {
+          "label": "Persa"
+        },
+        "romanizeUrdu": {
+          "label": "Urdu"
+        },
+        "romanizeGreek": {
+          "label": "Grec"
+        },
+        "romanizeArmenian": {
+          "label": "Armeni"
+        },
+        "romanizeGeorgian": {
+          "label": "Georgià"
+        },
+        "romanizationScripts": {
+          "label": "Idiomes",
+          "description": "Les lletres escrites amb aquests alfabets tenen una línia romanitzada sota l'original.",
+          "options": {
+            "ja": "Japonès",
+            "ko": "Coreà",
+            "zh": "Xinès",
+            "th": "Tailandès",
+            "bn": "Bengalí",
+            "hi": "Hindi",
+            "ta": "Tàmil",
+            "te": "Telugu",
+            "kn": "Kannada",
+            "ml": "Malàialam",
+            "gu": "Gujarati",
+            "pa": "Punjabi",
+            "or": "Odia",
+            "ar": "Àrab",
+            "fa": "Persa",
+            "ur": "Urdu",
+            "he": "Hebreu",
+            "el": "Grec",
+            "hy": "Armeni",
+            "ka": "Georgià",
+            "ru": "Ciríl·lic"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "Llengües romanitzades migrades"
+        },
+        "convertJapanese": {
+          "label": "Caràcters japonesos",
+          "description": "Kuroshiro substitueix els kanji per les lectures del diccionari. Els noms i les paraules ambigües es poden llegir malament; el diccionari japonès (uns 17 MB) es descarrega la primera vegada que s’utilitza.",
+          "options": {
+            "off": "Mantenir tal com està",
+            "hiragana": "Kanji → Hiragana",
+            "katakana": "Kanji → Katakana"
+          }
+        }
+      },
+      "nothing-playing": "No es reprodueix res",
+      "found": {
+        "words": "Lletres sincronitzades amb les paraules",
+        "synced": "Lletres sincronitzades",
+        "plain": "Lletres no sincronitzades temporalment"
+      },
+      "picker": "Proveïdor de lletres",
+      "star": "Utilitza sempre {{provider}} per a aquesta cançó",
+      "custom-search": {
+        "open": "Cerca amb el teu propi títol i artista",
+        "title": "Títol",
+        "artist": "Artista",
+        "clear": "Esborra",
+        "cancel": "Cancel·la",
+        "submit": "Cerca"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "Esborra la memòria cau de traduccions",
+          "description": "Esborra totes les traduccions emmagatzemades en memòria cau al disc.",
+          "done": "S'han esborrat {{count}} traduccions de la memòria cau"
+        }
+      },
+      "resume": "Torna a la línia actual",
+      "instrumental": "Instrumental"
     },
     "taskbar-mediacontrol": {
       "description": "Controla la reproducció des de la barra de tasques del Windows",
-      "name": "Control multimèdia a la barra de tasques"
+      "name": "Control multimèdia a la barra de tasques",
+      "pause": "Pausa",
+      "play": "Reproduïu",
+      "dislike": "No m'agrada",
+      "like": "M'agrada"
     },
     "touchbar": {
       "description": "Afegeix un giny a la Touch Bar per usuaris de macOS",
@@ -1472,33 +2130,11 @@
     },
     "transparent-player": {
       "description": "Fa la finestra de l'aplicació transparent",
-      "menu": {
-        "opacity": {
-          "label": "Opacitat",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
-        },
-        "type": {
-          "label": "Tipus",
-          "submenu": {
-            "acrylic": "Acrílic",
-            "content": "Contingut",
-            "fullscreen-ui": "Interfície a pantalla completa",
-            "mica": "Mica",
-            "none": "Cap",
-            "tabbed": "En pestanyes",
-            "under-page": "Sota la pàgina",
-            "under-window": "Sota la finestra",
-            "window": "Finestra"
-          }
-        }
-      },
       "name": "Reproductor Transparent",
       "settings": {
-        "type-description": "Material de fons utilitzat per a la transparència de la finestra",
         "opacity": {
-          "label": "Opacitat"
+          "label": "Opacitat",
+          "description": "Quant de l'escriptori es veu a través de la finestra"
         },
         "type": {
           "label": "Tipus",
@@ -1515,11 +2151,20 @@
             "none": "Cap"
           }
         }
+      },
+      "menu": {
+        "settings": "Configuració del reproductor transparent…"
       }
     },
     "tuna-obs": {
       "description": "Integració amb l'extensió «Tuna» del OBS",
-      "name": "Tuna OBS"
+      "name": "Tuna OBS",
+      "settings": {
+        "port": {
+          "label": "Port de Tuna",
+          "description": "El port de la font del servidor web de Tuna a OBS."
+        }
+      }
     },
     "unobtrusive-player": {
       "description": "Impedeix que salti el reproductor mentre se sent una cançó",
@@ -1527,29 +2172,11 @@
     },
     "video-toggle": {
       "description": "Afegeix un botó per commutar entre el mode de vídeo o de cançó. Opcionalment, es pot eliminar la pestanya de vídeo per complet",
-      "menu": {
-        "align": {
-          "label": "Alineament",
-          "submenu": {
-            "left": "Esquerra",
-            "middle": "Mig",
-            "right": "Dreta"
-          }
-        },
-        "force-hide": "Força amagar la pestanya de vídeo",
-        "mode": {
-          "label": "Mode",
-          "submenu": {
-            "custom": "Commutador personalitzat",
-            "disabled": "Deshabilitat",
-            "native": "Commutador nadiu"
-          }
-        }
-      },
       "name": "Botó de vídeo",
       "templates": {
         "button-song": "Cançó",
-        "button-video": "Vídeo"
+        "button-video": "Vídeo",
+        "group": "Mostra"
       },
       "settings": {
         "mode": {
@@ -1569,36 +2196,154 @@
           }
         },
         "forceHide": {
-          "label": "Força amagar la pestanya de vídeo"
+          "label": "Força amagar la pestanya de vídeo",
+          "description": "La cua i la lletra ocupen tota la pàgina del reproductor."
+        },
+        "hideVideo": {
+          "label": "Mostra la portada en lloc del vídeo",
+          "description": "Es recorda quan utilitzeu l'interruptor."
         }
+      },
+      "menu": {
+        "open": "Configuració de commutació de vídeo…"
       }
     },
     "visualizer": {
       "description": "Afegeix un visualitzador al reproductor",
-      "menu": {
-        "visualizer-type": "Tipus de visualitzador"
-      },
       "name": "Visualitzador",
       "settings": {
         "preset": {
-          "label": "Predefinit"
+          "label": "Predefinit",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "Temps de barreja",
-        "effect": "Efecte",
-        "accuracy": "Precisió",
-        "max-height": "Alçada màxima",
-        "max-size": "Mida màxima",
-        "line-width": "Amplada de línia",
-        "color": "Color",
-        "shadow-blur": "Desenfocament de l'ombra",
-        "shadow-color": "Color de l'ombra",
-        "fade-side": "Costats de difuminat",
-        "prettify": "Millora l'aspecte",
-        "prettify-description": "Fa que les barres s'estrenyin cap a les vores",
-        "dottify": "Mostra punts",
-        "dottify-description": "Dibuixa punts en lloc d'una línia contínua",
-        "horizontal-align": "Alineació horitzontal",
-        "vertical-align": "Alineació vertical",
         "blendTimeInSeconds": {
           "label": "Temps de barreja"
         },
@@ -1612,13 +2357,15 @@
           "label": "Amplada de línia"
         },
         "vudioColor": {
-          "label": "Color"
+          "label": "Color",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "Desenfocament de l'ombra"
         },
         "vudioShadowColor": {
-          "label": "Color de l'ombra"
+          "label": "Color de l'ombra",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "Costats de difuminat"
@@ -1632,11 +2379,112 @@
           "description": "Dibuixa punts en lloc d'una línia contínua"
         },
         "vudioHorizontalAlign": {
-          "label": "Alineació horitzontal"
+          "label": "Alineació horitzontal",
+          "options": {
+            "left": "Esquerra",
+            "center": "Centre",
+            "right": "Dreta"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "Alineació vertical"
+          "label": "Alineació vertical",
+          "options": {
+            "top": "Dalt",
+            "middle": "Mitjà",
+            "bottom": "Baix"
+          }
+        },
+        "type": {
+          "label": "Visualitzador",
+          "options": {
+            "butterchurn": "Milkdrop (butterchurn)",
+            "bars": "Barres",
+            "wave": "Onda",
+            "vudio": "Vudio",
+            "wavy": "Ondulant",
+            "circles": "Cercles",
+            "experimental": "Experimental",
+            "spider-verse": "Spider-Verse",
+            "disco-ball": "Bola de discoteca",
+            "snowfall": "Nevasca",
+            "retro-bars": "Barres retro"
+          }
+        },
+        "songTitle": {
+          "label": "Mostra el títol de la pista quan canviï"
+        },
+        "vudioEffect": {
+          "label": "Efecte",
+          "options": {
+            "lighting": "Il·luminació",
+            "waveform": "Forma d'ona",
+            "circlewave": "Onda circular",
+            "circlebar": "Barres circulars"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "Precisió",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "Animacions",
+          "description": "Llista JSON d’animacions d’ona ({ type, config }), com a pear-desktop: Cúbics, Círculs, Línies, Globus, Arcs, Flor, Quadrat, Taula giratòria, Ona, Resplendor."
+        },
+        "wavyLineWidth": {
+          "label": "Amplada de la línia"
+        },
+        "barsVariant": {
+          "label": "Variació",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Accent",
+            "palette": "Paleta",
+            "dancing-palette": "Paleta dansant"
+          }
+        },
+        "barsBarWidth": {
+          "label": "Amplada de la barra"
+        },
+        "barsGap": {
+          "label": "Espai entre barres"
+        },
+        "circlesVariant": {
+          "label": "Variant",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Accent",
+            "palette": "Palette",
+            "party": "Party",
+            "bubbles": "Bubbles",
+            "twice": "Twice",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "Variant",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "Sensibilitat"
         }
+      },
+      "menu": {
+        "settings": "Configuració del visualitzador"
       }
     },
     "audio-only": {
@@ -1650,10 +2498,17 @@
       },
       "name": "Recuperació de la reproducció",
       "settings": {
-        "stall-timeout": "Temps d'espera d'aturada",
-        "stall-timeout-description": "Quant de temps pot estar la reproducció sense avançar abans d'intentar una recuperació",
-        "max-retries": "Reintents màxims",
-        "max-retries-description": "Nombre d'intents de recuperació abans de saltar a la pista següent"
+        "stallTimeoutMs": {
+          "label": "Temps d'espera per aturada",
+          "description": "Quant de temps pot passar sense que la reproducció avanci abans de reiniciar-se."
+        },
+        "maxRetries": {
+          "label": "Intents abans de saltar",
+          "description": "Després d'aquests intents de recuperació, la pista es salta; un segon de reproducció sense errors reinicia el recompte."
+        },
+        "logToConsole": {
+          "label": "Registra-ho a la consola"
+        }
       }
     },
     "playlist-search": {
@@ -1684,10 +2539,6 @@
       "description": "Escriu / al quadre de cerca per executar ordres, amb autocompletat per als seus arguments",
       "name": "Ordres de cerca",
       "settings": {
-        "open-keybind": "Drecera d'obertura",
-        "open-keybind-description": "Accelerador a l'estil d'Electron, p. ex. CmdOrCtrl+/ o Alt+Espai",
-        "open-shortcut": "Obre el quadre de cerca des de qualsevol lloc",
-        "open-shortcut-description": "Invoca el quadre de cerca ja en mode d'ordres, com Spotlight. Si el tornes a prémer, es tanca.",
         "openShortcut": {
           "label": "Obre el quadre de cerca des de qualsevol lloc",
           "description": "Invoca el quadre de cerca ja en mode d'ordres, com Spotlight. Si el tornes a prémer, es tanca."
@@ -1712,38 +2563,183 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "Inclou la pronunciació",
         "includePronunciation": {
-          "label": "Inclou la pronunciació"
+          "label": "Inclou la pronunciació",
+          "description": "Utilitza la línia romanitzada quan la lletra en tingui una."
+        },
+        "maxLength": {
+          "label": "Longitud màxima",
+          "description": "Caràcters que es mostren a la barra de menú; 0 amaga el títol."
         }
+      },
+      "name": "Lletra a la barra d’estat",
+      "description": "Mostra la línia actual de la lletra sincronitzada a la barra de menú de macOS. Requereix lletra sincronitzada.",
+      "menu": {
+        "max-length": "Longitud màxima"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "Descarta la finestra emergent multidispositiu",
       "description": "Tanca automàticament la finestra emergent \"Escolta en aquest dispositiu\" que apareix quan la reproducció comença en un altre dispositiu."
     },
-    "memory-saver": {
-      "description": "Neteja les memòries cau de recursos del renderitzador mentre la finestra està oculta quan superen un llindar",
-      "name": "Estalvi de memòria",
+    "media-controls": {
+      "name": "Controls de multimèdia",
+      "description": "Controla la reproducció des dels widgets de multimèdia i les tecles del teu escriptori (MPRIS)."
+    },
+    "tray": {
+      "name": "Icona de la safata",
+      "description": "Controls de reproducció i la pista actual a la safata del sistema.",
       "settings": {
-        "threshold": "Llindar de la memòria cau",
-        "threshold-description": "Neteja les memòries cau quan la seva memòria en ús superi aquest valor mentre la finestra està oculta",
-        "thresholdMB": {
-          "label": "Llindar de la memòria cau",
-          "description": "Neteja les memòries cau quan la seva memòria en ús superi aquest valor mentre la finestra està oculta"
+        "closeToTray": {
+          "label": "Prop de la safata",
+          "description": "Tancar la finestra fa que la música continuï sonant en segon pla."
+        },
+        "clickToToggle": {
+          "label": "Fes clic per alternar la finestra"
+        },
+        "clickPlayPause": {
+          "label": "Fes clic per reproduir i posar en pausa"
+        },
+        "moveToCurrentDesktop": {
+          "label": "Mostra la finestra al escriptori actual"
+        },
+        "forceWhiteIcons": {
+          "label": "Força els icones blancs de la safata"
+        },
+        "clickAction": {
+          "label": "Acció en fer clic",
+          "description": "Què fa en fer clic a l'icona de la safata.",
+          "options": {
+            "toggle": "Alternar la finestra",
+            "play-pause": "Reproduir o posar en pausa"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "Acció de clic migrada"
+        },
+        "showAtStartup": {
+          "label": "Mostra la finestra en iniciar",
+          "description": "Desactivat: inicia oculta a la safata (requereix el complement de l'icona de la safata; en cas contrari, la finestra es mostra com de costum)."
+        },
+        "startupMigrated": {
+          "label": "Configuració d'inici migrada"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "Omet el contingut redundant de la IA",
+      "description": "Omet i amaga les pistes generades per la IA mitjançant paraules clau, les teves pròpies llistes i una llista comunitària.",
+      "settings": {
+        "hideInPages": {
+          "label": "Amaga a les pàgines",
+          "description": "Amaga les pistes marcades a la cerca, a la pàgina d’inici, a Explora, a la biblioteca i a les llistes de reproducció."
+        },
+        "reportFeedback": {
+          "label": "Envia «No m’interessa» per a les recomanacions",
+          "description": "Envia comentaris permanents per a les targetes marcades de la pàgina d’inici i d’Explora. És lent, limitat i desactivat per defecte."
+        },
+        "communityList": {
+          "label": "Utilitza la llista comunitària",
+          "description": "Coincideix amb la llista descàrgada de canals i pistes marcats."
+        },
+        "keywords": {
+          "label": "Paraules clau bloquejades",
+          "description": "Omet les pistes el títol o el nom del canal de les quals conté una d’aquestes paraules com a paraula completa (per exemple, «versió de la IA»).",
+          "placeholder": "Versió de la IA"
+        },
+        "userBlock": {
+          "label": "Canals bloquejats",
+          "description": "Identificadors de canals (UC…), identificadors de pistes o noms exactes de canals que sempre es filtren.",
+          "placeholder": "UC…, identificador de pista o nom de canal"
+        },
+        "userAllow": {
+          "label": "Canals permesos",
+          "description": "IDs de canals (UC…), un ID de pista o noms exactes de canals que mai no es filtren. Això sempre té prioritat sobre les llistes i les paraules clau.",
+          "placeholder": "UC…, ID de pista o nom de canal"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "Descarrega ara la llista",
+          "description": "Recarrega la llista de la comunitat."
+        },
+        "clearCache": {
+          "label": "Esborra les dades desades",
+          "description": "Elimina la llista desada, les coincidències recents i l’historial de comentaris."
+        },
+        "showRecent": {
+          "label": "Mostra les coincidències filtrades recentment",
+          "description": "Afegeix les coincidències més recents, amb els seus IDs, a la línia d’estat d’aquest complement."
+        },
+        "allowRecent": {
+          "label": "Permet la coincidència recent més nova",
+          "description": "Afegeix la entrada més nova de «Mostra les coincidències filtrades recentment» als canals permesos i l’oblida."
+        },
+        "removeRecent": {
+          "label": "Oblida la coincidència recent més nova",
+          "description": "Elimina la entrada més nova de «Mostra les coincidències filtrades recentment» sense permetre-la."
+        }
+      },
+      "status": {
+        "downloading": "Descarregant…",
+        "none": "Ara mateix no hi ha cap llista carregada.",
+        "summary": "Carregat: {{channels}} canals, {{tracks}} pistes (llista de data {{date}}).",
+        "recent-none": "Encara no s’ha filtrat res.",
+        "recent": "Filtrat recentment ({{count}}): {{entries}}",
+        "recent-unknown": "«{{id}}» no figura a la llista de filtrat recent.",
+        "recent-allowed": "{{name}} permès ({{id}}); no es tornarà a filtrar.",
+        "recent-removed": "Oblida {{name}} ({{id}}) de la llista filtrada recentment.",
+        "downloaded": "Descarregat. {{summary}}",
+        "download-failed": "El descàrrega ha fallat; s'ha conservat la llista antiga (més detalls a la consola).",
+        "cache-cleared": "Memòria cau esborrada. La llista de la comunitat estarà desactivada fins que premeu \"Descarrega la llista ara\" (o reinicieu l'aplicació)."
+      }
+    },
+    "audio-track": {
+      "name": "Pista d'àudio",
+      "description": "Permet triar quina pista d'àudio d'un vídeo s'ha de reproduir i quina s'ha de preferir per defecte.",
+      "settings": {
+        "preferOriginal": {
+          "label": "Prefereix l'àudio original",
+          "description": "Quan no es triï cap pista, utilitza la que no sigui una doblatge automàtic."
+        },
+        "audioTrack": {
+          "label": "Pista d'àudio"
+        }
+      },
+      "menu": {
+        "label": "Pista d'àudio…",
+        "automatic": "Automàtic",
+        "message": "Quina pista d'àudio s'ha de reproduir?",
+        "prefer-original": "Prefereix l'àudio original"
+      },
+      "toast": {
+        "no-tracks": "Aquest vídeo només té una pista d'àudio."
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "Tria la pista d'àudio…",
+          "description": "Tria la pista per al vídeo actual o selecciona Automàtic."
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "Repren la baralla",
+      "description": "Torna a barrejar la cua quan es reprengui l'última cançó en iniciar l'aplicació.",
+      "settings": {
+        "shuffled": {
+          "label": "La cua s'ha barrejat"
+        }
+      }
+    },
+    "needs": {
+      "status": "Cal {{plugins}}"
     }
   },
   "settings-ui": {
-    "name": "Interfície de configuració",
-    "description": "Afegeix un panell de configuració dins de l'aplicació, que s'obre des de la barra lateral",
     "title": "Configuració",
     "settings": {
       "show-button": "Mostra l'entrada de configuració a la barra lateral",
-      "show-button-description": "Desactiva-ho per mantenir neta la barra lateral; la configuració encara és a Navegació → Obre la configuració.",
-      "separate-window": "Obre sempre la configuració en una finestra separada",
-      "separate-window-description": "Obre la finestra de configuració independent, igual que l'entrada de la safata, en lloc del panell dins de l'aplicació."
+      "separate-window": "Obre sempre la configuració en una finestra separada"
     },
     "search-placeholder": "Cerca a la configuració",
     "search-results": "Resultats de la cerca",
@@ -1756,7 +2752,6 @@
     "later": "Més tard",
     "restart-pill": "reinicia",
     "restart-pill-hint": "Requereix reiniciar",
-    "refresh-options": "Actualitza les opcions",
     "move-up": "Mou amunt",
     "move-down": "Mou avall",
     "about": {
@@ -1800,23 +2795,62 @@
       },
       "about": {
         "label": "Quant a"
+      },
+      "performance": {
+        "label": "Rendiment"
       }
     },
     "groups": {
-      "updates-session": "Actualitzacions i sessió",
-      "startup-language": "Inici i idioma",
       "interface": "Interfície",
       "context-menu": "Menú contextual",
-      "window-title": "Finestra",
       "window": "Finestra",
       "system": "Sistema",
       "network": "Xarxa",
       "performance": "Rendiment",
       "configuration": "Configuració",
-      "updates": "Actualitzacions"
+      "updates": "Actualitzacions",
+      "startup": "Inici",
+      "language": "Idioma",
+      "access": "Accés",
+      "https": "HTTPS",
+      "blocklists": "Llistes de blocatge",
+      "automatic-downloads": "Descàrregues automàtiques",
+      "programs": "Programes",
+      "in-the-window": "A la finestra",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "Format personalitzat",
+      "lyrics": "Llirics",
+      "site-features": "Funcions del lloc",
+      "equalizer": "Ecualitzador",
+      "advanced": "Avançat",
+      "filters": "Filtres",
+      "translation": "Traducció",
+      "openai-compatible": "Compatible amb OpenAI",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "CLI local",
+      "google-translate": "Google Translate",
+      "wavy": "Wavy",
+      "bars": "Barres",
+      "circles": "Cercles",
+      "experimental": "Experimental",
+      "disco-ball": "Bola de discoteca",
+      "shared-links": "Enllaços compartits",
+      "mcp": "MCP",
+      "rendering": "Renderització",
+      "theme": "Tema i colors",
+      "general": "General",
+      "ambilight": "Ambilight",
+      "romanization": "Romanització",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "Scrobbling",
+      "background": "Fons",
+      "memory": "Memòria"
     },
-    "stepper-decrement": "Disminueix",
-    "stepper-increment": "Augmenta",
     "flags": {
       "warning": "Els flags de funcions són interruptors interns propis de \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063. Canviar-los pot trencar la reproducció, el disseny o les funcions del compte, i no estan coberts pel suport. Els canvis només es conserven per als flags que modifiques i es poden eliminar amb Desfés.",
       "search-placeholder": "Cerca flags",
@@ -1863,11 +2897,229 @@
       "theme-preset": "Predefinit",
       "theme-variable-name": "Variable",
       "theme-variable-value": "Valor",
-      "theme-variable-add": "Afegeix una variable",
-      "performance-mode": "Mode de rendiment",
-      "performance-mode-desc": "Sacrifica una mica de fidelitat visual a canvi d'un renderitzat més lleuger.",
-      "in-process-gpu": "Fusiona el procés de la GPU amb el procés de l'aplicació",
-      "in-process-gpu-desc": "Experimental: estalvia un procés, però mou la memòria de la GPU al procés principal i pot recórrer al renderitzat per programari."
+      "theme-variable-add": "Afegeix una variable"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "Obre la cançó que vas reproduir l’última vegada quan s’inicia l’aplicació."
+      },
+      "startingPage": {
+        "description": "La pàgina que es mostra quan s’inicia l’aplicació, amb la darrera cançó reproduïda.",
+        "options": {
+          "Home": "Inici",
+          "Explore": "Explora",
+          "New Releases": "Novetats",
+          "Charts": "Classificacions",
+          "Moods & Genres": "Estats d’ànim i gèneres",
+          "Library": "Biblioteca",
+          "Playlists": "Llistes de reproducció",
+          "Songs": "Cançons",
+          "Albums": "Àlbums",
+          "Artists": "Artistes",
+          "Subscribed Artists": "Artistes subscrits",
+          "Uploads": "Pujades",
+          "Uploaded Playlists": "Llistes de reproducció pujades",
+          "Uploaded Songs": "Cançons pujades",
+          "Uploaded Albums": "Àlbums pujats",
+          "Uploaded Artists": "Artistes pujats",
+          "Mixed for you": "Mesclat per a tu"
+        }
+      },
+      "autoUpdates": {
+        "description": "T’avisarà quan hi hagi una versió nova."
+      },
+      "hideMenu": {
+        "description": "Prem Alt per mostrar-lo."
+      },
+      "appVisible": {
+        "label": "Mostra la finestra en iniciar",
+        "description": "Desactivat: inicia ocult a la safata (requereix el complement de l'icona de la safata; en cas contrari, la finestra es mostra com de costum)."
+      },
+      "disableHardwareAcceleration": {
+        "description": "Prova això si el vídeo o les animacions parpellegen o si la finestra es queda negra."
+      },
+      "proxy": {
+        "description": "Per als proxies que requereixen un nom d'usuari i una contrasenya, utilitza el complement Proxy."
+      },
+      "enabled": {
+        "label": "Activa el servidor API",
+        "description": "Permet que altres aplicacions controlin la reproducció i llegeixin la cançó actual mitjançant HTTP i WebSocket."
+      },
+      "hostname": {
+        "description": "127.0.0.1 només accepta connexions des d'aquest ordinador; 0.0.0.0 també n'accepta des de la teva xarxa."
+      },
+      "authorizedClients": {
+        "label": "Clients autoritzats",
+        "description": "Identificadors de client que poden utilitzar l'API. Elimina'n un per revocar-ne l'autorització."
+      },
+      "secret": {
+        "label": "Secret del token",
+        "description": "Signa els tokens d'accés; canviar-lo desconnecta tots els clients. Es genera quan està buit."
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "Barra de reproductor",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 està provant una barra de reproductor nova amb alguns usuaris. La que no va triar per a tu funciona, però no té botons de «m'agrada»: només els envia per a la seva elecció.",
+        "options": {
+          "": "Elecció del lloc",
+          "classic": "Clàssica",
+          "new": "Nova"
+        }
+      },
+      "siteFlags": {
+        "label": "Sobrescripcions de la bandera de funcionalitat",
+        "description": "Una bandera per entrada, en format nom=valors. Els valors conserven el seu tipus: true o false, un nombre, text o JSON per a objectes i llistes. Els noms desconeguts no fan res.",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "La versió beta rep la compilació contínua de master; la versió estable rep les publicacions versionades."
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "Converteix els enllaços de music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com en enllaços normals."
+      },
+      "stripSIFromSharedLinks": {
+        "description": "Elimina el paràmetre de seguiment de YTM dels enllaços copiats mitjançant el diàleg de compartició."
+      },
+      "forceSmtc": {
+        "description": "Substitueix la sessió multimèdia de Chromium pels controls natius de reproducció del sistema."
+      },
+      "useYtmIcons": {
+        "description": "La finestra, la icona de la safata i els gràfics de Sobre utilitzen el logotip de YTM en lloc del de Pear Desktop."
+      },
+      "hideDislikeButton": {
+        "description": "Només la barra antiga del reproductor en té una per amagar."
+      },
+      "hideVideoCaptions": {
+        "description": "Amaga el botó de subtítols del reproductor; els subtítols que ja estiguin actius continuen mostrant-se."
+      },
+      "overrideUserAgent": {
+        "description": "Indica a \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 que això és Chrome i no pas una aplicació Electron. El inici de sessió de Google sempre veurà l'aplicació tal com és."
+      },
+      "flags": {
+        "label": "Interfície més lleugera de \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+        "description": "Desactiva els elements més pesats de \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063, com ara les portades, els moviments i la representació de llistes. Les banderes personalitzades continuen tenint prioritat."
+      },
+      "css": {
+        "label": "Desactiva les animacions i el desenfocament del fons",
+        "description": "Inyecta una fulla d'estils que redueix les animacions i les transicions i desactiva el desenfocament del fons a tota la interfície."
+      },
+      "animations": {
+        "label": "Redueix la càrrega d'animacions del fil principal",
+        "description": "Atura les animacions de disposició que \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 executa al fil principal tan bon com comencen."
+      },
+      "plugins": {
+        "label": "Omet els complements visuals pesats",
+        "description": "No inicia la part del renderitzador del mode Ambient, la barra de navegació desenfocada ni el visualitzador. Les seves configuracions es conserven."
+      },
+      "showButton": {
+        "description": "Desactiva-ho per mantenir la barra lateral neta; la configuració continua sent accessible des d'Opcions › Configuració i amb Ctrl/Cmd+,."
+      },
+      "separateWindow": {
+        "description": "Obre la finestra de configuració independent en lloc del panell de l'aplicació."
+      },
+      "removeBackdropBlur": {
+        "label": "Elimina el desenfocament de fons dels paràmetres",
+        "description": "Desactiva el desenfocament que hi ha darrere del panell de paràmetres de l'aplicació mentre estigui obert. Els altres efectes de desenfocament de l'aplicació continuen funcionant."
+      },
+      "restartOnConfigChanges": {
+        "description": "Aplica tots els canvis dels paràmetres d'un sol cop reiniciant l'aplicació, en lloc d'esperar que ho facis tu."
+      },
+      "visualQuality": {
+        "label": "Limita els efectes visuals",
+        "description": "Limita el resplendor ambiental a 15 fps amb una mostra més petita, i el visualitzador a 30 fps. Els elements visuals es mantenen, però amb menys detall."
+      },
+      "lightAdblock": {
+        "label": "Bloqueig lleuger d'anuncis",
+        "description": "Manté el bloqueig de xarxa de «No em segueixis», però ometre l'amagament dels elements estètics, que supervisa el DOM de la pàgina."
+      },
+      "disableHeavyObservers": {
+        "label": "Omet els observadors del DOM en segon pla",
+        "description": "Desactiva els observadors sempre actius que utilitzen la neteja d'enllaços del diàleg de compartició, el manteniment actiu de l'avís d'inactivitat, les entrades ocultes del menú contextual, el tancament automàtic dels missatges efímers i el tancament de les finestres emergents entre dispositius; aquestes funcions deixen de funcionar mentre estigui activat. La reproducció en segon pla manté la seva protecció en qualsevol cas."
+      },
+      "backgroundThrottle": {
+        "label": "Redueix la velocitat quan estigui ocult",
+        "description": "Ralentitza els temporitzadors i els fotogrames d'animació de la pàgina mentre la finestra estigui oculta o minimitzada. Les integracions en segon pla s'actualitzen amb menys freqüència."
+      },
+      "ecoPolling": {
+        "label": "Sondatge relaxat",
+        "description": "Comprova menys sovint el silenci, la desviació del creuament, l'estat de la reproducció i les cues de la pàgina. Els canvis poden trigar una mica més a fer efecte."
+      },
+      "noLiveThemeWatch": {
+        "label": "Carrega els temes només en iniciar-se",
+        "description": "Deixa de supervisar la carpeta de temes en busca de modificacions; els canvis de tema s'apliquen en l'inici següent o després de seleccionar-ne un."
+      },
+      "aggressiveMemoryRelease": {
+        "label": "Allibera memòria quan estigui minimitzada",
+        "description": "Elimina els caches d'imatges i de fonts desxifrades de la pàgina quan la finestra estigui minimitzada, no només quan estigui oculta a la zona de notificacions."
+      },
+      "lowMemory": {
+        "label": "Creuament amb poca memòria",
+        "description": "No emmagatzema en memòria la pista següent; en canvi, el creuament transmet la part final de la pista actual. Pot produir-se una interrupció durant el canvi."
+      }
+    },
+    "sections-label": "Seccions de configuració",
+    "show-config": "Mostra config.json",
+    "restart-plugin-hint": "L'activació o desactivació s'aplicarà després d'un reinici",
+    "error-pill": "error",
+    "configure": "Configura {{name}}",
+    "enable": "Activa {{name}}",
+    "add": "Afegeix",
+    "remove": "Elimina {{item}}",
+    "entry": "entrada {{number}}",
+    "decrease": "Redueix {{label}}",
+    "increase": "Augmenta {{label}}",
+    "shortcut-recording": "Prem tecles…",
+    "shortcut-unset": "No s'ha configurat",
+    "shortcut-hint": "Fes clic i, a continuació, prem una combinació de tecles. Backspace ho esborra i Escape ho cancel·la.",
+    "open": "Configuració de Pear Desktop",
+    "open-hint": "Configuració de Pear Desktop (Ctrl+,)",
+    "api-server-status": "Escoltant a {{address}} · Documentació de l'API a {{address}}/swagger",
+    "blocks": {
+      "tray": "Bandeja",
+      "title-bar": "Barra de títol",
+      "api-server": "Servidor API",
+      "updates": "Actualitzacions",
+      "configuration": "Configuració",
+      "settings-menu": "Menú de configuració"
+    },
+    "toggle-devtools": "Activar/desactivar les eines de desenvolupador",
+    "language-sync": {
+      "label": "Sincronitza l'idioma",
+      "from": "Des de \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
+      "to": "A \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
+    },
+    "themes": {
+      "description": "Els temes són carpetes del directori de temes, cadascuna amb un manifest theme.json. Selecciona'n un aquí o a Opcions › Tema.",
+      "empty": "Encara no hi ha cap carpeta de tema. Crea'n una a la carpeta de temes o importa un fitxer CSS.",
+      "js-blocked": "El script d'aquest tema està bloquejat fins que no l'autoritze. Els scripts dels temes s'executen amb accés complet a l'aplicació.",
+      "allow": "Permetre el script",
+      "declined": "El script del tema no s'ha autoritzat.",
+      "author": "de {{author}}",
+      "no-variables": "La paleta d'aquest tema no té cap variable per editar."
+    },
+    "plugin-categories": {
+      "playback": "Reproducció",
+      "audio": "Àudio",
+      "interface": "Interfície",
+      "lyrics": "Llirics",
+      "integrations": "Integracions",
+      "system": "Sistema",
+      "other": "Altres"
+    },
+    "boot-failed": {
+      "title": "No s'ha pogut carregar la configuració",
+      "message": "No s'ha pogut iniciar la finestra de configuració: {{error}}",
+      "reload": "Recarrega"
+    },
+    "audio-device": {
+      "system-default": "Predeterminat del sistema",
+      "unnamed": "Sortida {{number}}",
+      "refresh": "Actualitza els dispositius"
     }
   }
 }

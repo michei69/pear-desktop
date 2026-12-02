@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "ප්ලගිනය ක්‍රියාත්මක කිරීමට අසමත් විය {{pluginName}}::{{contextName}}",
-        "executed-at-ms": "ප්ලගිනය {{pluginName}}::{{contextName}} {{ms}}ms හිදී ක්‍රියාත්මක කරන ලදී",
-        "initialize-failed": "\"{{pluginName}}\" ප්ලගිනය ආරම්භ කිරීමට අසමත් විය",
-        "load-all": "සියලුම ප්ලගින පූරණය කරමින්",
-        "load-failed": "\"{{pluginName}}\" ප්ලගිනය පූරණය කිරීමට අසමත් විය",
-        "loaded": "\"{{pluginName}}\" ප්ලගිනය පූරණය විය",
-        "unload-failed": "\"{{pluginName}}\" ප්ලගිනය යළි ඉවත් කිරීමට අසාර්ථක විය",
-        "unloaded": "\"{{pluginName}}\" ප්ලගිනය යළි ඉවත් කරන ලදී"
-      }
-    }
-  },
   "language": {
     "code": "si",
     "local-name": "සිංහල",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "පූරණය අවසන්. DevTools විවෘත වී ඇත"
-      },
-      "i18n": {
-        "loaded": "i18n පූරණය කරන ලදී"
-      },
-      "second-instance": {
-        "receive-command": "ප්‍රෝටෝකාල් හරහා විධානය ලැබුණි: \"{{command}}\""
-      },
-      "theme": {
-        "css-file-not-found": "css ගොනුව \"{{cssFile}}\" නොපවතී, නොසලකා හරී"
-      },
       "unresponsive": {
         "details": "ප්‍රතිචාර නොදක්වයි, දෝෂයක්\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "යෙදුමේ දත්ත සංචිතය හිස් කරමින්"
-      },
-      "window": {
-        "tried-to-render-offscreen": "වින්ඩෝව තිරයෙන් පිටත පෙන්වීමට උත්සාහ කළේය, වින්ඩෝවේ ප්‍රමාණය={{windowSize}}, තිරයෙ ප්‍රමාණය={{displaySize}}, පිහිටීම={{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "පසුව",
           "restart-now": "නැවත ආරම්භ කරන්න"
-        },
-        "detail": "\"{{pluginName}}\" ප්ලගිනය ක්‍රියාත්මක වීමට නැවත ආරම්භ කිරීමක් අවශ්‍යයි",
-        "message": "\"{{pluginName}}\" නැවත ආරම්භ කළ යුතුය",
-        "title": "නැවත ආරම්භ කිරීම අවශ්‍යයි"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "සිදු වූ දේ සම්බන්ධව අපගේ කණගාටුව! කළ යුතු දේ තෝරන්න:",
         "message": "යෙදුම ප්‍රතිචාර නොදක්වයි",
-        "title": "වින්ඩෝව ප්‍රතිචාර නොදක්වයි",
-        "details": "හේතුව: {{error}}"
+        "title": "වින්ඩෝව ප්‍රතිචාර නොදක්වයි"
       },
       "update-available": {
         "buttons": {
           "disable": "යාවත්කාලීන කිරීම් අක්‍රිය කරන්න",
-          "download": "බාගත කරන්න",
-          "ok": "හරි"
+          "ok": "හරි",
+          "install": "බාගත කර ස්ථාපිත කරන්න",
+          "release": "නිකුතුව දෙස බලන්න"
         },
         "detail": "නව අනුවාදයක් ඇති අතර එය මෙයින් බාගන්න {{downloadLink}}",
         "message": "නව අනුවාදයක් ඇත",
@@ -98,6 +63,24 @@
         "detail": "නැවත මාරු වීමෙන් සමහර සැකසුම් යළි පිහිටුවිය හැක: නවීන අනුවාදයක සිට පැරණි එකකට යාමේදී migrations ක්‍රියාත්මක නොවන අතර නවීන සැකසුම් කියවිය නොහැකි තත්ත්වයක් ඇති විය හැක.",
         "confirm": "stable වෙත මාරු වන්න",
         "cancel": "අවලංගු කරන්න"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "දැන් යළි ආරම්භ කරන්න",
+          "later": "පසුව"
+        },
+        "title": "වැඩිදියුණු කිරීම බාගත කර ඇත",
+        "message": "{{version}} අනුවාදය බාගත කර ඇත.",
+        "detail": "වැඩිදියුණු කිරීම ස්ථාපිත කිරීමට යෙදුම යළි ආරම්භ කරන්න."
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "හොඳයි",
+          "release": "නිකුතුව දෙස බලන්න"
+        },
+        "title": "වැඩිදියුණු කිරීම බාගත කිරීම අසාර්ථක විය",
+        "message": "වැඩිදියුණු කිරීම බාගත කළ නොහැකි විය.",
+        "detail": "GitHub නිකුතු පිටුවෙන් වැඩිදියුණු කිරීම අතින් බාගත කළ හැකිය."
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "පිටුපසට",
           "go-forward": "ඉදිරියට",
           "quit": "පිටවන්න",
-          "restart": "යෙදුම යලි අරඹන්න",
-          "open-settings": "සැකසුම් විවෘත කරන්න"
+          "restart": "යෙදුම යලි අරඹන්න"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "Proxy එක set කරන්න",
                 "prompt": {
-                  "label": "Proxy ලිපිනය ඇතුළත් කරන්න: (නවතන්න නම් හිස්ව තබන්න)",
-                  "placeholder": "උදාහරණය: SOCKS5://127.0.0.1:9999",
-                  "title": "Proxy එක set කරන්න"
+                  "placeholder": "උදාහරණය: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "DevTools On/Off කරන්න",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "Always on top කරන්න",
-          "auto-update": "Auto Update කරන්න",
           "hide-menu": {
-            "dialog": {
-              "message": "Menu එක ඊළඟ වතාවට ආරම්භක වෙලාවේ හෝ hide වෙයි. දැක්වීමට [Alt] හෝ in-app menu එකේ නම් [`] key එක ඔබන්න",
-              "title": "Menu hide කිරීම enable කරලා"
-            },
             "label": "Menu hide කරන්න"
           },
           "language": {
-            "dialog": {
-              "message": "Restart කිරීමෙන් පසු භාෂාව වෙනස් වේ",
-              "title": "Language change වුනා"
-            },
-            "label": "භාෂාව",
-            "submenu": {
-              "to-help-translate": "පරිවර්තනය කිරීමට උදව් කරන්න ඕනේද? මෙතන ක්ලික් කරන්න",
-              "sync": {
-                "label": "භාෂාව සමමුහුර්ත කරන්න",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065 වෙතින්",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065 වෙත"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "භාෂාව වෙනස් නොවිණි",
-                    "message": "භාෂාව හෝ locale එක තවම යෙදුමේ නොමැත."
-                  }
-                }
-              }
-            }
+            "label": "භාෂාව"
           },
           "resume-on-start": "App එක start වෙද්දි අවසන් ගීතය නැවත ඇරඹෙන්න",
           "single-instance-lock": "Single Instance Lock සක්‍රීය කරන්න",
@@ -175,19 +130,7 @@
             "label": "ආරම්භක පිටුව",
             "unset": "අවලංගු කරන්න"
           },
-          "tray": {
-            "label": "ට්‍රේ එක",
-            "submenu": {
-              "disabled": "Disable කරන ලදී",
-              "enabled-and-hide-app": "ට්‍රේ එක enable කරලා, app window එක hide කරන්න",
-              "enabled-and-show-app": "Enable කරලා app එක පෙන්වන්න",
-              "play-pause-on-click": "Click කළ විට play/ pause වෙනවා",
-              "move-to-current-desktop": "පෙන්වන විට වත්මන් අතථ්‍ය ඩෙස්ක්ටොප් වෙත ගෙනයන්න",
-              "force-white-icons": "සුදු අයිකන භාවිතයට බල කරන්න"
-            }
-          },
           "visual-tweaks": {
-            "label": "Visual tweaks කරන්න",
             "submenu": {
               "like-buttons": {
                 "default": "මූලික",
@@ -198,14 +141,6 @@
               },
               "remove-upgrade-button": "Upgrade බොත්තම ඉවත් කරන්න",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "අවලංගු කරන්න",
-                    "remove": "ඉවත් කරන්න"
-                  },
-                  "remove-theme": "ඔබට විශ්වාසද ඔබගේ custom theme එක ඉවත් කිරීමට අවශ්‍ය බව?",
-                  "remove-theme-message": "මෙය custom theme එක ඉවත් කරයි"
-                },
                 "label": "Theme",
                 "submenu": {
                   "import-css-file": "Custom CSS ගොනුව import කරන්න",
@@ -214,7 +149,6 @@
                     "label": "වර්ණ"
                   },
                   "presets": {
-                    "label": "පෙරසැකසුම්",
                     "default": "සාමාන්‍ය",
                     "custom": "අභිරුචි"
                   },
@@ -225,7 +159,6 @@
               "custom-window-title": {
                 "label": "අභිරුචි කවුළු මාතෘකාව",
                 "prompt": {
-                  "label": "අභිරුචි කවුළු මාතෘකාව ඇතුළත් කරන්න: (අක්‍රීය කිරීමට හිස්ව තබන්න)",
                   "placeholder": "උදාහරණය: {{applicationName}}"
                 }
               },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "යාවත්කාලීන",
-            "check": "යාවත්කාලීන සඳහා පරීක්ෂා කරන්න",
             "auto-update": "යාවත්කාලීන ස්වයංක්‍රීයව පරීක්ෂා කරන්න",
             "channel": {
               "label": "යාවත්කාලීන නාලිකාව",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "බෙදාගත් සබැඳි",
             "submenu": {
               "strip-music": "'music.' ඉවත් කරන්න",
               "strip-si": "'&si=' ඉවත් කරන්න"
             }
-          }
+          },
+          "keep-shuffle": "ශෆල් පවත්වාගෙන යන්න",
+          "settings": "සැකසුම්"
         }
       },
       "plugins": {
-        "enabled": "සක්රිය කරන්න",
-        "label": "ප්ලගීන",
-        "new": "නව"
+        "label": "ප්ලගීන"
       },
       "view": {
         "label": "බලන්න",
@@ -282,7 +212,8 @@
       "like": "කැමති වන්න",
       "dislike": "අකමැති වන්න",
       "unlike": "කැමති ඉවත් කරන්න",
-      "undislike": "අකමැති ඉවත් කරන්න"
+      "undislike": "අකමැති ඉවත් කරන්න",
+      "hide": "පින්නාව සඟවන්න"
     },
     "themes": {
       "consent": {
@@ -292,28 +223,26 @@
         "allow": "මෙම තේමාව ධාවනය කරන්න",
         "cancel": "අවලංගු කරන්න"
       }
+    },
+    "error-page": {
+      "message": "{{applicationName}} චාර්ජ් කළ නොහැකිය… අන්තර්ජාලය කැඩී ඇතිද?",
+      "retry": "යළි උත්සාහ කරන්න"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "දැන්වීමක් වාදනය වුවහොත් ශ්‍රව්‍ය නිශ්ශබ්ද කර වාදන වේගය 16x ලෙස සකසයි",
-      "name": "දැන්වීම් වේගවත් කිරීම"
-    },
     "album-actions": {
       "description": "playlist එකක හෝ album එකක සියලු ගීතවලට මෙය යෙදීමට Undislike, Dislike, Like, සහ Unlike බොත්තම් එකතු කරයි",
-      "name": "ඇල්බම ක්‍රියා"
+      "name": "ඇල්බම ක්‍රියා",
+      "like": "සියල්ලටම කැමැත්ත පළ කරන්න",
+      "unlike": "සියලුම කැමැත්ත ප්‍රකාශන ඉවත් කරන්න",
+      "dislike": "සියල්ලටම අකැමැත්ත පළ කරන්න",
+      "undislike": "අකමැත්ත සියල්ල ඉවත් කරන්න",
+      "progress": "{{action}} ({{total}} අතරින් {{pending}})",
+      "loading": "සම්පූර්ණ ලැයිස්තුව ලෝඩ් කරමින්… ({{loaded}} ගීත)",
+      "too-long": "ලැයිස්තුව සම්පූර්ණයෙන් ලෝඩ් කිරීමට ඉතා දිගුයි. අගට ස්ක්‍රෝල් කර නැවත උත්සාහ කරන්න."
     },
     "album-color-theme": {
       "description": "ඇල්බම වර්ණ පුවරුව මත පදනම්ව ගතික තේමාවක් සහ දෘශ්‍ය ප්‍රයෝග යොදයි",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "වර්ණ මිශ්‍රණ අනුපාතය",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "seekbar තේමාකරණය සක්‍රීය කරන්න"
-      },
       "name": "ඇල්බම වර්ණ තේමාව",
       "settings": {
         "ratio": {
@@ -322,6 +251,9 @@
         "enableSeekbar": {
           "label": "seekbar තේමාකරණය සක්‍රීය කරන්න"
         }
+      },
+      "menu": {
+        "open": "ඇල්බම් වර්ණ තේමාව…"
       }
     },
     "audio-only": {
@@ -334,58 +266,117 @@
     },
     "ambient-mode": {
       "description": "වීඩියෝවෙන් මෘදු වර්ණ ඔබේ තිරයේ පසුබිමට විහිදුවමින් ආලෝක ආචරණයක් යොදයි",
+      "name": "පරිසර ප්‍රකාරය",
       "menu": {
-        "blur-amount": {
-          "label": "බ්ලර් ප්‍රමාණය",
-          "submenu": {
-            "pixels": "{{blurAmount}} පික්සල"
-          }
-        },
-        "buffer": {
-          "label": "බෆරය",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "පාරදෘශ්‍යතාව",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "පරිසරික මාදිලියේ සැකසුම්"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "පරිවර්තනයේ සුමටතාව",
+          "description": "වීඩියෝවට අනුගමනය කිරීමට දීප්තියට ගත වන කාලය."
         },
         "quality": {
-          "label": "ගුණත්වය",
-          "submenu": {
-            "pixels": "{{quality}} පික්සල"
-          }
+          "label": "ගුණාත්මකභාවය"
         },
         "size": {
-          "label": "ප්‍රමාණය",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "ප්‍රමාණය"
+        },
+        "buffer": {
+          "label": "ෆ්‍රේම් අනුපාතය"
+        },
+        "opacity": {
+          "label": "පාරදෘශ්‍යතාව"
+        },
+        "blur": {
+          "label": "බ්ලර්"
+        },
+        "fullscreen": {
+          "label": "වින්ඩෝ පුරවන්න",
+          "description": "වීඩියෝවේ දීප්තියට සමස්ත ප්ලේයර් පිටුව ආවරණය කරන්න දෙන්න."
+        },
+        "extendSidebar": {
+          "label": "පැති තීරුවෙන් ඔබ්බට දිගු කරන්න",
+          "description": "දීප්තිය පැති තීරුවට අසලින් නොව එහි යටින් ගලා යන්න දෙන්න; එමඟින් පැති තීරුවේ පසුබිම සැඟවේ."
+        },
+        "style": {
+          "label": "ශෛලිය",
+          "description": "පරිසරික ආලෝකය ඇඳෙන ආකාරය තෝරන්න.",
+          "options": {
+            "standard": "සම්මත",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "සුමට මාරුවීම",
-          "submenu": {
-            "during": "{{interpolationTime}} s තුළ"
+        "barDetection": {
+          "label": "කළු තීරු නොසලකා හැරීම",
+          "description": "Ambilight ඇඳීමේදී කළු letterbox සහ pillarbox තීරු පැහැර යයි."
+        },
+        "brightness": {
+          "label": "පැහැදිලිකම"
+        },
+        "contrast": {
+          "label": "විරුද්ධතාව"
+        },
+        "saturation": {
+          "label": "රත්තරන්ගතතාව"
+        },
+        "theme": {
+          "label": "ธีมය",
+          "description": "පිටුව කියවිය හැකිව තබාගැනීම සඳහා Ambilight මත මිශ්‍ර කරන ලද ස්වරය.",
+          "options": {
+            "auto": "ස්වයංක්‍රීය",
+            "light": "පහළ",
+            "dark": "අඳුරු"
           }
         },
-        "use-fullscreen": {
-          "label": "පූර්ණ තිරය භාවිතය"
+        "dimming": {
+          "label": "අඳුරු කිරීම",
+          "description": "ธีมයේ ස්වරය Ambilight මත කෙතරම් තදින් ආවරණය කරයිද."
+        },
+        "fadeStart": {
+          "label": "පැහැය අඩු වීම ආරම්භය",
+          "description": "පිටුවේ දාර දෙසට Ambilight පැහැය අඩු වීම ආරම්භ වන ස්ථානය (100%: පැහැය අඩු නොවේ)."
+        },
+        "fadeCurve": {
+          "label": "පැහැය අඩු වීමේ වක්‍රය",
+          "description": "පිටුවේ දාර දෙසට පැහැය අඩු වීමේ හැඩය."
+        },
+        "fadeIn": {
+          "label": "පැහැය වැඩි වීමේ කාලය"
+        },
+        "sync": {
+          "label": "සමමුහුර්තකරණය",
+          "description": "විකේතනය කරන ලද්දේ: එක් ටයිමරයක්. ප්‍රදර්ශනය: තිරයේ යළිත් යාවත්කාලීන කිරීම. වීඩියෝ: වීඩියෝවේම frame callback හිඟවීම්.",
+          "options": {
+            "decoded": "ඩිකෝඩ් කළා",
+            "display": "ප්‍රදර්ශනය කරන්න",
+            "video": "වීඩියෝ"
+          }
+        },
+        "energySaver": {
+          "label": "ස්ථිතික වීඩියෝවල ශක්තිය ඉතිරි කරන්න",
+          "description": "වීඩියෝ රාමුව වෙනස් නොවන විට නැවත ඇඳීම් පැහැර යයි."
         }
-      },
-      "name": "පරිසර ප්‍රකාරය"
+      }
     },
     "amuse": {
       "description": "6K Labs විසින් Amuse now playing widget සඳහා {{applicationName}} ආධාරය එකතු කරයි",
       "name": "Amuse",
       "response": {
         "query": "Amuse API සේවාදායකය ක්‍රියාත්මකයි. ගීත තොරතුරු ලබා ගැනීමට GET /query."
+      },
+      "settings": {
+        "port": {
+          "label": "පෝට්",
+          "description": "Amuse අපේක්ෂා කරන්නේ 9863යි."
+        },
+        "hostname": {
+          "label": "සවන්න යන ලිපිනය",
+          "description": "127.0.0.1 මඟින් එය මේ පරිගණකයටම සීමා කරයි. හිස් හෝ 0.0.0.0 යැයි තැබූ විට සියලුම ලිපිනවල සවන් කරයි; pear-desktop කළේද මෙයයි.",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "api-server": {
-      "description": "වාදකය පාලනය කිරීමට API සේවාදායකයක් එකතු කරයි",
       "dialog": {
         "request": {
           "buttons": {
@@ -393,7 +384,8 @@
             "deny": "ප්‍රතික්ෂේප කරන්න"
           },
           "message": "{{ID}} ({{origin}}) ට API වෙත ප්‍රවේශ වීමට අවසර දෙන්නද?",
-          "title": "API අවසර ඉල්ලීම"
+          "title": "API අවසර ඉල්ලීම",
+          "detail": "API සේවාදායක සැකසුම්වලින් ප්‍රවේශය අවලංගු කළ හැකිය."
         }
       },
       "menu": {
@@ -419,91 +411,100 @@
           "description": "v2 API එක /mcp හි MCP මෙවලම් ලෙස සපයයි. API හි අනෙක් කොටස් හා සමාන අවසර භාවිතා කරයි."
         },
         "https": {
-          "label": "HTTPS සහ සහතික",
           "submenu": {
             "enable-https": {
               "label": "HTTPS සක්‍රීය කරන්න"
             },
             "cert": {
-              "label": "සහතික ගොනුව (.crt/.pem)",
-              "dialogTitle": "HTTPS සහතික ගොනුව තෝරන්න"
+              "label": "සහතික ගොනුව (.crt/.pem)"
             },
             "key": {
-              "label": "පුද්ගලික යතුරු ගොනුව (.key/.pem)",
-              "dialogTitle": "HTTPS පෞද්ගලික යතුරු ගොනුව තෝරන්න"
+              "label": "පුද්ගලික යතුරු ගොනුව (.key/.pem)"
             }
           }
         }
-      },
-      "name": "API සේවාදායකය [Beta]",
-      "prompt": {
-        "hostname": {
-          "label": "API සේවාදායකය සඳහා සත්කාරක නාමය ඇතුළත් කරන්න (0.0.0.0 වැනි):",
-          "title": "සත්කාරක නාමය"
-        },
-        "port": {
-          "label": "API සේවාදායකය සඳහා පෝට් ඇතුළත් කරන්න:",
-          "title": "පෝට්"
-        }
-      },
-      "settings": {
-        "choose-file": "ගොනුව තෝරන්න…"
       }
     },
     "audio-compressor": {
       "description": "ශ්‍රව්‍යයට සම්පීඩනය යොදන්න (සංඥාවේ හයියෙන්ම කොටස්වල ශබ්ද පරිමාව අඩු කර, මෘදුම කොටස්වල ශබ්ද පරිමාව වැඩි කරයි)",
       "menu": {
-        "auto-track-gain": "ස්වයංක්‍රීය ට්‍රැක් ගේන් (නිහඬ ට්‍රැක් වැඩි කරයි)",
-        "maximum-gain": {
-          "label": "උපරිම ගේන්"
-        }
+        "auto-track-gain": "ස්වයංක්‍රීය ට්‍රැක් ගේන් (නිහඬ ට්‍රැක් වැඩි කරයි)"
       },
-      "name": "ශ්‍රව්‍ය සම්පීඩකය"
+      "name": "ශ්‍රව්‍ය සම්පීඩකය",
+      "settings": {
+        "threshold": {
+          "label": "ප්‍රාග්ධන සීමාව"
+        },
+        "ratio": {
+          "label": "නිස්සංක්‍රාන්තිය"
+        },
+        "knee": {
+          "label": "කූඤ්ඤඤ"
+        },
+        "attack": {
+          "label": "ප්‍රහාරය"
+        },
+        "release": {
+          "label": "මුදාහැරීම"
+        },
+        "autoTrackGain": {
+          "label": "ට්‍රැක්වල ශබ්ද ප්‍රබලතාව සමතුලිත කරන්න",
+          "description": "සම්පීඩනයෙන් පසු, YTM විසින් වාර්තා කරන ශබ්ද ප්‍රබලතාව අනුව මෘදු ගීත ඉහළ නංවන්න."
+        },
+        "maxTrackGainDb": {
+          "label": "උපරිම ඉහළ නැංවීම",
+          "description": "ගීතයක් කිසිදා මීට වඩා ඉහළ නොනංවන්න."
+        }
+      }
     },
     "auth-proxy-adapter": {
       "description": "සත්‍යාපන ප්‍රොක්සි සේවා භාවිතයට සහාය",
-      "menu": {
-        "disable": "ප්‍රොක්සි අනුකාරකය අක්‍රීය කරන්න",
-        "enable": "ප්‍රොක්සි අනුකාරකය සක්‍රීය කරන්න",
-        "hostname": {
-          "label": "සත්කාරක නාමය"
-        },
-        "port": {
-          "label": "පෝට්"
-        }
-      },
       "name": "සත්‍යාපන ප්‍රොක්සි අනුකාරකය",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "ප්‍රොක්සි ලිපිනය",
+          "description": "http://, https://, socks4:// හෝ socks5://. හැඳුනුම්පත් ද ලිපිනයේ කොටසක් විය හැකිය.",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "පරිශීලක නම"
+        },
+        "password": {
+          "label": "රහස් වචනය"
+        },
+        "bypass": {
+          "label": "බයපාස් ලැයිස්තුව",
+          "description": "සෘජුවම සම්බන්ධ වන කොමා මඟින් වෙන් කළ හෝස්ට්. <local> යනු localhost වැනි සාමාන්‍ය හෝස්ට් නම්වලටයි.",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "title": "ප්‍රොක්සි සත්කාරක නාමය",
-          "label": "දේශීය ප්‍රොක්සි සේවාදායකය සඳහා සත්කාරක නාමය ඇතුළත් කරන්න (නැවත ආරම්භ කිරීම අවශ්‍යයි):"
+          "label": "ඇඩැප්ටර් ලිපිනය",
+          "description": "Chromium වෙත SOCKS ප්‍රොක්සිවලට ලොග් විය නොහැකි බැවින්, Pear Desktop එය සිදු කරන දේශීය ඇඩැප්ටරයක් ධාවනය කරයි. එය සවන් දෙන්නේ මෙහිදීය."
         },
         "port": {
-          "title": "ප්‍රොක්සි පෝට්",
-          "label": "දේශීය ප්‍රොක්සි සේවාදායකය සඳහා පෝට් ඇතුළත් කරන්න (නැවත ආරම්භ කිරීම අවශ්‍යයි):"
+          "label": "ඇඩැප්ටර් පෝට්",
+          "description": "0 තෝරාගැනීමෙන් නිදහස් පෝට් එකක් තෝරාගනී."
         }
       }
     },
     "blur-nav-bar": {
       "description": "සංචාලන තීරුව විනිවිද පෙනෙන සහ බොඳ ස්වරූපයක් කරයි",
-      "name": "බොඳ සංචාලන තීරුව"
-    },
-    "bypass-age-restrictions": {
-      "description": "Music Player හි වයස් සත්‍යාපනය මඟ හරින්න",
-      "name": "වයස් සීමා මඟ හරින්න"
+      "name": "බොඳ සංචාලන තීරුව",
+      "settings": {
+        "blur": {
+          "label": "බ්ලර් අරය"
+        },
+        "opacity": {
+          "label": "පසුබිමේ විනිවිදභාවය"
+        }
+      }
     },
     "captions-selector": {
       "description": "{{applicationName}} ශ්‍රව්‍ය ධාවන සඳහා උපසිරැසි තේරීම",
-      "menu": {
-        "autoload": "අවසන් වරට භාවිත කළ උපසිරැසිය ස්වයංක්‍රීයව තෝරන්න",
-        "disable-captions": "පෙරනිමියෙන් උපසිරැසි නැත"
-      },
       "name": "උපසිරැසි තේරීම",
       "prompt": {
         "selector": {
-          "label": "වර්තමාන උපසිරැසි භාෂාව: {{language}}",
-          "none": "කිසිවක් නැත",
-          "title": "උපසිරැසි භාෂාව තෝරන්න"
+          "none": "කිසිවක් නැත"
         }
       },
       "templates": {
@@ -516,69 +517,71 @@
       },
       "settings": {
         "autoload": {
-          "label": "අවසන් වරට භාවිත කළ උපසිරැසිය ස්වයංක්‍රීයව තෝරන්න"
+          "label": "අවසන් වරට භාවිත කළ උපසිරැසිය ස්වයංක්‍රීයව තෝරන්න",
+          "description": "එය ඇති සෑම ට්‍රැක් එකක් සඳහාම ප්‍රියත භාෂාව සක්‍රිය කරයි."
         },
         "disableCaptions": {
           "label": "පෙරනිමියෙන් උපසිරැසි නැත"
+        },
+        "lastCaptionsCode": {
+          "label": "ප්‍රියත භාෂාව",
+          "description": "භාෂා කේතය; අනුවාද තෝරාගන්නා විට මෙය මතක තබාගනී.",
+          "placeholder": "en"
         }
-      }
+      },
+      "menu": {
+        "settings": "අනුවාද සකසුම්"
+      },
+      "heading": "අනුවාද"
     },
     "clock": {
       "description": "සංචාලන තීරුවට ඔරලෝසුවක් එක් කරන්න",
       "name": "ඔරලෝසුව",
-      "menu": {
-        "format": {
-          "label": "ආකෘතිය",
-          "display-seconds": "තත්පර පෙන්වන්න",
-          "24-hour-format": "24-පැය ආකෘතිය"
-        }
-      },
       "settings": {
-        "hour-12": "12-පැය ආකෘතිය භාවිත කරන්න",
         "displaySeconds": {
           "label": "තත්පර පෙන්වන්න"
         },
         "hour12": {
           "label": "12-පැය ආකෘතිය භාවිත කරන්න"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "තත්පර සවි/අක්‍රිය කරන්න",
+        "toggle-24-hour-format": "පැය 24 ආකෘතිය සවි/අසවි කරන්න"
       }
-    },
-    "compact-sidebar": {
-      "description": "පැති තීරුව සැමවිටම සංක්ෂිප්ත මාදිලියේ තබන්න",
-      "name": "සංක්ෂිප්ත පැති තීරුව"
     },
     "crossfade": {
       "description": "ගීත අතර ක්‍රොස්ෆේඩ් කරන්න",
-      "menu": {
-        "advanced": "උසස්"
-      },
       "name": "ක්‍රොස්ෆේඩ් [Beta]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "ෆේඩ් ඉන් කාලය (ms)",
-            "fade-out-duration": "ෆේඩ් අවුට් කාලය (ms)",
-            "fade-scaling": {
-              "equal-power": "සම බලය",
-              "label": "ෆේඩ් පරිමාණය",
-              "linear": "රේඛීය",
-              "logarithmic": "ලඝුගණක"
-            },
-            "seconds-before-end": "අවසානයට තත්පර Nකට පෙර ක්‍රොස්ෆේඩ් කරන්න"
-          },
-          "title": "ක්‍රොස්ෆේඩ් විකල්ප"
-        }
+      "menu": {
+        "options": "ක්‍රොස්ෆේඩ් විකල්ප"
       },
       "settings": {
-        "fade-in": "ෆේඩ් ඉන්",
-        "fade-out": "ෆේඩ් අවුට්",
-        "seconds-before-end": "අවසානයට පෙර ආරම්භ කරන්න",
-        "fade-scaling": "ෆේඩ් පරිමාණය",
-        "scaling": {
-          "linear": "රේඛීය",
-          "logarithmic": "ලඝුගණක"
+        "fadeInDuration": {
+          "label": "ඇතුළට ෆේඩ් වීම"
         },
-        "seconds-before-end-description": "ඊළඟ ට්‍රැක් එකට ක්‍රොස්ෆේඩ් ආරම්භ වන, ට්‍රැක් එක අවසන් වීමට පෙර තත්පර ගණන"
+        "fadeOutDuration": {
+          "label": "පිටතට ෆේඩ් වීම"
+        },
+        "secondsBeforeEnd": {
+          "label": "ඊළඟ ගීතයට පැනීම",
+          "description": "අවසානයට තත්පර; ඊළඟ ගීතයට මාරු වීම එහිදී සිදු වේ."
+        },
+        "fadeScaling": {
+          "label": "ෆේඩ් වක්‍රය",
+          "options": {
+            "linear": "රේඛීය",
+            "logarithmic": "ලඝුගණකීය (හරිම සමාන ශබ්දයක්)",
+            "equalPower": "සමාන බලය (ගීත අතර පහත වැටීමක් නැත)"
+          }
+        },
+        "dynamicRange": {
+          "label": "ලඝුගණකීය පරාසය"
+        },
+        "streamUrlOnly": {
+          "label": "හැමවිටම ස්ට්‍රීම් URL භාවිත කරන්න",
+          "description": "කිසිදා සම්පූර්ණ ගීතයක් මතකයට බාගන්න එපා. ඒ වෙනුවට බ්‍රවුසරය එය ස්ට්‍රීම් කරයි. නවවා ලෝඩ් කරන ලද ගීත සඳහා අදාළ වේ."
+        }
       }
     },
     "custom-output-device": {
@@ -589,8 +592,25 @@
       "name": "අභිරුචි ප්‍රතිදාන උපාංගය",
       "prompt": {
         "device-selector": {
-          "label": "භාවිත කළ යුතු ප්‍රතිදාන මාධ්‍ය උපාංගය තෝරන්න",
           "title": "ප්‍රතිදාන උපාංගය තෝරන්න"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "ප්ලේයර් බාර්හි උපාංග තෝරාගැනීමේ ක්‍රමය"
+        },
+        "output": {
+          "label": "පිටපත් උපාංගය",
+          "description": "උපාංගයේ නම; ප්ලේයර් බාර්හි ස්පීකර් බොත්තමෙන් එකක් තෝරන්න. හිස් වුවහොත් පද්ධතියේ පෙරනිමි උපාංගය භාවිත වේ.",
+          "placeholder": "පද්ධතියේ පෙරනිමි"
+        }
+      },
+      "system-default": "පද්ධතියේ පෙරනිමි",
+      "unnamed-output": "පිටපත් {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "පිටපත් උපාංගය තෝරන්න…",
+          "description": "ප්ලේයර් බාරයෙන් උපාංග ලැයිස්තුව විවෘත කරයි."
         }
       }
     },
@@ -602,27 +622,20 @@
       "name": "ස්වයංක්‍රීය වාදනය අක්‍රීය කරන්න",
       "settings": {
         "applyOnce": {
-          "label": "ආරම්භයේදී පමණක් යෙදේ"
+          "label": "ආරම්භයේදී පමණක් යෙදේ",
+          "description": "යෙදුම පටන් ගත් පසු පළමු ගීතය පමණක් නවතා, ඉන්පසු සාමාන්‍යයෙන් ප්ලේ කරයි."
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "සක්‍රීය සම්බන්ධතාවයක් සහිතව සම්බන්ධ වීමට උත්සාහ කළා",
         "connected": "Discord වෙත සම්බන්ධ විය",
         "disconnected": "Discord වෙතින් විසන්ධි විය"
       },
       "description": "Rich Presence සමඟ ඔබ අසන දේ ඔබේ මිතුරන්ට පෙන්වන්න",
       "menu": {
-        "auto-reconnect": "ස්වයංක්‍රීය නැවත සම්බන්ධ වීම",
         "clear-activity": "ක්‍රියාකාරකම ඉවත් කරන්න",
-        "clear-activity-after-timeout": "කාල ඉකුත් වීමෙන් පසු ක්‍රියාකාරකම ඉවත් කරන්න",
-        "connected": "සම්බන්ධයි",
-        "disconnected": "විසන්ධියි",
-        "hide-duration-left": "ඉතිරි කාලය සඟවන්න",
-        "hide-github-button": "GitHub සබැඳි බොත්තම සඟවන්න",
         "play-on-application": "{{applicationName}} මත වාදනය කරන්න",
-        "set-inactivity-timeout": "අක්‍රියතා කාල සීමාව සකසන්න",
         "set-status-display-type": {
           "label": "තත්ත්ව පෙළ",
           "submenu": {
@@ -633,12 +646,6 @@
         }
       },
       "name": "Discord Rich Presence",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "අක්‍රියතා කාල සීමාව තත්පරවලින් ඇතුළත් කරන්න:",
-          "title": "අක්‍රියතා කාල සීමාව සකසන්න"
-        }
-      },
       "settings": {
         "auto-reconnect": "ස්වයංක්‍රීයව නැවත සම්බන්ධ වන්න",
         "activity-timeout-enabled": "විරාමිත විට පැවැත්ම ඉවත් කරන්න",
@@ -646,10 +653,12 @@
         "hide-github-button": "“GitHub හි බලන්න” බොත්තම සඟවන්න",
         "hide-duration-left": "ඉතිරි වන කාලය සඟවන්න",
         "autoReconnect": {
-          "label": "ස්වයංක්‍රීයව නැවත සම්බන්ධ වන්න"
+          "label": "ස්වයංක්‍රීයව නැවත සම්බන්ධ වන්න",
+          "description": "Discord පටන් ගන්නේ හෝ යළි පටන් ගන්නේ නම් ස්වයංක්‍රීයව යළි සම්බන්ධ වන්න."
         },
         "activityTimeoutEnabled": {
-          "label": "විරාමිත විට පැවැත්ම ඉවත් කරන්න"
+          "label": "විරාමිත විට පැවැත්ම ඉවත් කරන්න",
+          "description": "ප්ලේබැක් නවත්වා තබන විට ක්‍රියාකාරිත්වය ඉවත් කරන්න."
         },
         "activityTimeoutSeconds": {
           "label": "පසු ඉවත් කරන්න"
@@ -669,25 +678,35 @@
             "name": "{{applicationName}} සවන් දෙමින්",
             "state": "{artist} සවන් දෙමින්",
             "details": "{song title} සවන් දෙමින්"
+          },
+          "description": "ක්‍රියාකාරිත්ව වර්ගයෙන් පසු ඔබේ සාමාජික ලැයිස්තු තත්ත්වය පෙන්වන්නේ කුමක්ද."
+        },
+        "activityType": {
+          "label": "ක්‍රියාකාරිත්ව වර්ගය",
+          "options": {
+            "listening": "සවිඳමින් සිටින්නේ",
+            "playing": "ප්ලේ කරමින් සිටින්නේ",
+            "watching": "බලමින් සිටින්නේ"
           }
+        },
+        "hideWhenPaused": {
+          "label": "නවත්වා ඇති අතරතුර සඟවන්න"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "ක්‍රියාකාරකම ඉවත් කරන්න"
+          "label": "ක්‍රියාකාරකම ඉවත් කරන්න",
+          "description": "ඊළඟ ගීතය ඇසෙන තුරු හෝ ප්‍රක්ෂේපණය යළි ආරම්භ වන තුරු ක්‍රියාකාරිත්වය ඉවත් කරන්න."
+        },
+        "connect": {
+          "label": "සම්බන්ධ වන්න",
+          "description": "ඊළඟ නැවත උත්සාහය සඳහා බලා සිටීම වෙනුවට දැන් Discord සමඟ සම්බන්ධ වන්න."
         }
       }
     },
     "do-not-track": {
       "description": "ආරම්භයේ සිටම සියලු ලුහුබැඳීම් අවහිර කරන්න",
-      "menu": {
-        "blocker": "අවහිරකරු"
-      },
       "name": "ලුහුබැඳීම අවහිර කරන්න",
-      "settings": {
-        "cache": "අවහිර ලැයිස්තු හැඹිලිගත කරන්න",
-        "disable-default-lists": "පෙරනිමි අවහිර ලැයිස්තු අක්‍රීය කරන්න"
-      },
       "dialog": {
         "reload": {
           "title": "පිටුව නැවත පූරණය කරන්න",
@@ -695,97 +714,475 @@
           "detail": "යෙදුම නැවත ආරම්භ නොකර ජාල නීති යාවත්කාලීන වේ. පිටු පෙරහන් සඳහා වන වෙනස්කම් සම්පූර්ණයෙන් යෙදවීමට පිටුව නැවත පූරණය කරන්න. වාදනය බාධා විය හැක. ඔබට පසුව නැවත පූරණය කළ හැක.",
           "reload-now": "පිටුව දැන් නැවත පූරණය කරන්න"
         }
+      },
+      "menu": {
+        "title": "පසුපස නොගෙන යන්න…",
+        "custom-enabled": "පුද්ගලික ලැයිස්තු සහ නීති භාවිත කරන්න",
+        "no-files": "බ්ලොක් ලැයිස්තු ෆෝල්ඩරයේ තවමත් ගොනු නැත",
+        "open-folder": "බ්ලොක් ලැයිස්තු ෆෝල්ඩරය විවෘත කරන්න"
+      },
+      "settings": {
+        "blocker": {
+          "label": "පැරෆයිල්",
+          "description": "Lite මඟින් ප්‍රක්ෂේපකයේ දත්තවලින් දැන්වීම් සහ පසුපස ගැනීමේ ස්ථාන ඉවත් කරයි. Balanced මඟින් ඇතුළත් කළ පෞද්ගලිකත්ව ලැයිස්තු එක් කරයි; strict මඟින් ප්‍රක්ෂේපණය සහ හැසිරීම්මය දුරකථන මිනුම් ද බ්ලොක් කරයි.",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "සමතුලිත",
+            "Strict": "කටුක"
+          }
+        },
+        "cache": {
+          "label": "බ්ලොක් ලැයිස්තු කේෂ් කරන්න",
+          "description": "ආරම්භ කළ සැණින් බ්ලොක් කිරීම පටන් ගනී; ලැයිස්තු පසුබිමේදී යළි අලුත් කරයි."
+        },
+        "additionalBlockLists": {
+          "label": "අතිරේක බ්ලොක් ලැයිස්තු",
+          "description": "Adblock Plus / uBlock සින්ටැක්ස් අනුව අතිරේක ලැයිස්තුවල URL හි.",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "මුල් බ්ලොක් ලැයිස්තු අක්‍රිය කරන්න",
+          "description": "පැරෝෆයිල් සමඟ ඇතුළත් කර ඇති ලැයිස්තු සහ ඔබේම ලැයිස්තු පමණක් භාවිත කරන්න."
+        },
+        "skipAds": {
+          "label": "තවමත් ප්‍රේරණය වන දැන්වීම් මඟහරින්න",
+          "description": "ඒවා ඉක්මනින් පැහැර යයි—හඬ නිවා, ගීත පටයට බාධා නොකර."
+        },
+        "cosmeticFilters": {
+          "label": "සෞන්දර්යාත්මක පෙරහන්",
+          "description": "තොරතුරු ලැයිස්තුවේ අංග සඟවයි; ස්ක්‍රිප්ට්ලෙට් මඟින් ගීත පටන් කොටස් කපා දැමිය හැකිය.",
+          "options": {
+            "off": "නිවැරදි",
+            "styles": "අංග සඟවන්න",
+            "all": "අංග සඟවා ස්ක්‍රිප්ට්ලෙට් ධාවනය කරන්න"
+          }
+        },
+        "customEnabled": {
+          "label": "පුද්ගලික ලැයිස්තු සහ නීති",
+          "description": "පැරමිටරයට අමතරව ඔබේම දුරස්ථ ලැයිස්තු, අන්තර්ගත නීති සහ දේශීය ලැයිස්තු භාවිත කරන්න."
+        },
+        "additionalBlockListRules": {
+          "label": "අන්තර්ගත නීති",
+          "description": "Adblock Plus / uBlock සඳහා තනි නීති; සෑම ඇතුළත් කිරීමකටම එක් නීතියක්.",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "නිෂ්ක්‍රිය දේශීය බ්ලොක් ලැයිස්තු",
+          "description": "බ්ලොක් ලැයිස්තු ෆෝල්ඩරයේ ඇති, ආගමනය කර නොමැති ගොනුවල නම්.",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "ස්ථානික බ්ලොක් ලැයිස්තු…",
+          "description": "බ්ලොක් ලැයිස්තු ෆෝල්ඩරයේ ඇති මොන ගොනු ආගමනය කරන්නේද යන්න තෝරන්න."
+        }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "හරි"
-            },
-            "message": "අයියෝ! සමාවෙන්න, බාගැනීම අසාර්ථක විය…",
-            "title": "බාගැනීමේ දෝෂයක්!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "හරි"
-            },
-            "detail": "(ගීත {{playlistSize}}ක්)",
-            "message": "{{playlistTitle}} ධාවන ලැයිස්තුව බාගනිමින්",
-            "title": "බාගැනීම ආරම්භ විය"
-          }
-        },
         "feedback": {
-          "conversion-progress": "පරිවර්තනය: {{percent}}%",
-          "converting": "පරිවර්තනය වෙමින්…",
-          "done": "සම්පූර්ණයි: {{filePath}}",
-          "download-info": "{{artist}} - {{title}} [{{videoId}} බාගනිමින්",
-          "download-progress": "බාගැනීම: {{percent}}%",
-          "downloading": "බාගනිමින්…",
-          "downloading-counter": "{{current}}/{{total}} බාගනිමින්…",
-          "downloading-playlist": "\"{{playlistTitle}}\" ධාවන ලැයිස්තුව බාගනිමින් - ගීත {{playlistSize}}ක් ({{playlistId}})",
-          "error-while-downloading": "\"{{author}} - {{title}}\" බාගැනීමේ දෝෂයක්: {{error}}",
           "folder-already-exists": "{{playlistFolder}} ෆෝල්ඩරය දැනටමත් පවතී",
-          "getting-playlist-info": "ධාවන ලැයිස්තු තොරතුරු ලබාගනිමින්…",
-          "loading": "පූරණය වෙමින්…",
-          "playlist-has-only-one-song": "ධාවන ලැයිස්තුවේ ඇත්තේ එක් අයිතමයක් පමණි, එය සෘජුවම බාගනිමින්",
-          "playlist-id-not-found": "ධාවන ලැයිස්තු IDක් හමු නොවීය",
           "playlist-is-empty": "ධාවන ලැයිස්තුව හිස්ය",
-          "playlist-is-mix-or-private": "ධාවන ලැයිස්තු තොරතුරු ලබාගැනීමේ දෝෂයක්: එය පුද්ගලික හෝ \"ඔබට මිශ්‍ර කළ\" ධාවන ලැයිස්තුවක් නොවන බවට වග බලා ගන්න\n\n{{error}}",
-          "preparing-file": "ගොනුව සූදානම් කරමින්…",
-          "saving": "සුරකිමින්…",
-          "trying-to-get-playlist-id": "ධාවන ලැයිස්තු ID ලබාගැනීමට උත්සාහ කරමින්: {{playlistId}}",
-          "video-id-not-found": "වීඩියෝව හමු නොවීය",
-          "writing-id3": "ID3 ටැග් ලියමින්…",
           "ffmpeg-missing": "FFmpeg සොයාගත නොහැකි විය. මෙම ආකෘතියෙන් බාගැනීමට FFmpeg ස්ථාපනය කර `ffmpeg` ඔබේ PATH තුළ ඇති බවට වග බලා ගන්න."
         }
       },
       "description": "අතුරුමුහුණතින් සෘජුවම MP3 / මූලාශ්‍ර ශ්‍රව්‍ය බාගනී",
       "menu": {
-        "choose-download-folder": "බාගැනීමේ ෆෝල්ඩරය තෝරන්න",
-        "download-finish-settings": {
-          "label": "අවසන් වූ විට බාගන්න",
-          "prompt": {
-            "last-percent": "x ප්‍රතිශතයෙන් පසු",
-            "last-seconds": "අවසන් තත්පර x",
-            "title": "බාගත යුතු වේලාව වින්‍යාස කරන්න"
-          },
-          "submenu": {
-            "advanced": "උසස්",
-            "enabled": "සක්‍රීයයි",
-            "mode": "වේලා ප්‍රකාරය",
-            "percent": "ප්‍රතිශතය",
-            "seconds": "තත්පර"
-          }
-        },
         "download-playlist": "ධාවන ලැයිස්තුව බාගන්න",
-        "presets": "පෙර සැකසුම්",
-        "skip-existing": "දැනටමත් ඇති ගොනු මඟ හරින්න"
+        "download-album": "ඇල්බමය බාගන්න"
       },
       "name": "බාගත කරන්නා",
-      "renderer": {
-        "can-not-update-progress": "ප්‍රගතිය යාවත්කාලීන කළ නොහැක"
-      },
       "templates": {
         "button": "බාගන්න"
       },
       "settings": {
-        "finish-folder": "අවසන් බාගැනීම් සඳහා ෆෝල්ඩරය",
-        "finish-folder-description": "ඉහත බාගැනීමේ ෆෝල්ඩරය භාවිත කිරීමට හිස්ව තබන්න."
+        "format": {
+          "label": "ප්‍රකාරය",
+          "options": {
+            "mp3": "MP3 (වඩාත්ම අනුකූල)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (ප්‍රමාණයට සාපේක්ෂව හොඳම ගුණාත්මකභාවය)",
+            "source": "ස්ට්‍රීම් කරන පරිදිම (වෙනස් කිරීමක් නැතිව)",
+            "custom": "පුද්ගලික"
+          }
+        },
+        "template": {
+          "label": "ගොනු නම",
+          "description": "yt-dlp පිටත් කිරීමේ ටෙම්ප්ලේටයක්, උදා: %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "ඇල්බම සහ ප්ලේලිස්ට් තමන්ගේම වෙනම ෆෝල්ඩරයක තබන්න"
+        },
+        "skipExisting": {
+          "label": "දැනටමත් බාගෙන ඇති ගීත පැහැර හරින්න"
+        },
+        "squareCover": {
+          "label": "කවර කලාත්මක රූපය සමචතුරස්‍රයකට කපාගන්න"
+        },
+        "autoDownload": {
+          "label": "මම සවන් කරන සියල්ල බාගන්න",
+          "description": "සෑම ගීතයක්ම එය අවසන් වීමට මඳ වේලාවකට පෙර සුරක්ෂිත කරයි."
+        },
+        "autoDownloadSeconds": {
+          "label": "…අවසානයට මෙතරම් කලකට පෙර"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "yt-dlp වැඩසටහනේ මාර්ගය.",
+          "placeholder": "ස්වයංක්‍රීයව සොයාගත්තේ"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "ffmpeg හෝ එහි ෆෝල්ඩරයේ මාර්ගය; ශබ්දය පරිවර්තනය කිරීමට yt-dlp වෙත එය අවශ්‍යයි.",
+          "placeholder": "ස්වයංක්‍රීයව සොයාගත්තේ"
+        },
+        "downloadFolder": {
+          "label": "බාගැනීම් ෆෝල්ඩරය",
+          "description": "pear-desktop වැනි ඔබේ Downloads ෆෝල්ඩරයට හිස්ව තබන්න.",
+          "placeholder": "Downloads"
+        },
+        "playlistMaxItems": {
+          "label": "එක් ප්ලේලිස්ට් එකකට උපරිම ගීත සංඛ්‍යාව",
+          "description": "0 යනු සීමාවක් නැති බවයි."
+        },
+        "autoDownloadMode": {
+          "label": "කවදාද",
+          "options": {
+            "seconds": "අවසානයට ආසන්නව",
+            "percent": "ඉන් කොටසක් වාදනය වූ පසු"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…මෙතරම් වාදනය වූ පසු"
+        },
+        "autoDownloadFolder": {
+          "label": "මේවා සඳහා ෆෝල්ඩරය",
+          "description": "බාගැනීම් ෆෝල්ඩරය භාවිත කිරීමට හිස්ව තබන්න.",
+          "placeholder": "බාගැනීම් ෆෝල්ඩරය"
+        },
+        "customArgs": {
+          "label": "ffmpeg තර්ක",
+          "description": "පරිවර්තනය කරන විට ffmpeg වෙත යවනු ලබයි, උදා. -b:a 320k.",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "පුළුල්කරණය",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis හෝ wav; හිස් කරන්නේ නම් ස්ට්‍රීම් කළ ආකෘතියම පවතී.",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "මගේ ගිණුමෙන් බාගන්න",
+          "description": "pear-desktop කළ පරිදි, බාගත කිරීම්වලට පෞද්ගලික සංගීත ලැයිස්තු, කැමති ගීත සහ වයස සීමා කළ ගීතට ප්‍රවේශ වීමට ඉඩ දෙයි."
+        },
+        "engine": {
+          "label": "මෙම මඟින් බාගන්න",
+          "description": "ඇතුළත් බාගතකරුට වෙනත් ක්‍රමාන්විතයක් අවශ්‍ය නැහැ; එයට ලබාගත නොහැකි ගීත සඳහා yt-dlp විසින් වැඩ භාරගනී. අභිරුචි ආකෘතිය සෑම විටම yt-dlp භාවිත කරයි.",
+          "options": {
+            "auto": "මුලින් ඇතුළත්, ඉන්පසු yt-dlp",
+            "yt-dlp": "yt-dlp පමණක්"
+          }
+        },
+        "lyrics": {
+          "label": "ගීත පද ගොනුවලට එක් කරන්න",
+          "description": "පහසුවෙන් ලැබෙන විට synced-lyrics හි සපයන්නන්ගේ අනුපිළිවෙළ භාවිත කරයි; ඉන්පසු LRCLib භාවිත කරයි. ඒවා එක් කරන්නේ අභ්‍යන්තරව ඇති downloader මඟින් පමණි."
+        },
+        "lyricsFile": {
+          "label": "synced lyrics ද ගීතය අසල .lrc ගොනුවක් ලෙස සුරකින්න"
+        },
+        "archive": {
+          "label": "…ඒවායේ ගොනු නැවත නම් කර ඇති විටත්",
+          "description": "ගීතය අනුව ශාඛාවකට බාගත කර ඇති දේ එහි ලැයිස්තුවක් ලෙස මතක තබා ගනී (yt-dlp හි බාගත කිරීමේ සංචිතය)."
+        },
+        "replayGain": {
+          "label": "ReplayGain ටැග් එක් කරන්න",
+          "description": "ක්‍රීඩකයන්ට ස්වරය සමතුලිත කළ හැකි ලෙස සෑම ගීතයකම ශබ්ද ප්‍රබලතාව මනින්නේය; ශබ්දය මුල් තත්ත්වයෙන්ම පවතී. අභ්‍යන්තර downloader සමඟ MP3 සහ Opus සඳහා."
+        },
+        "notifyWhenHidden": {
+          "label": "වින්ඩෝ සැඟවී ඇති අතරතුර බාගත කිරීමක් අවසන් වූ විට මට දැනුම් දෙන්න"
+        },
+        "offline": {
+          "label": "බාගත කර ඇති ගීත අන්තර්ජාලය නොමැතිව ප්‍රසාරණය කරන්න",
+          "description": "ඔබේ Library හි Downloads පිටුව මඟින් බාගත කර ඇති ගීත අන්තර්ජාලය නොමැතිව ප්‍රසාරණය කරයි (අභ්‍යන්තර downloader මඟින් සුරකින ගීත). මෙය සක්‍රියව තිබියදී සයිට්වල Premium බාගත කිරීම් ක්‍රියා නොකරයි."
+        },
+        "exportFiles": {
+          "label": "ගීත බාගත කිරීමේ ශාඛාවට සුරකින්න",
+          "description": "Off, බාගත කළ ගීත යෙදුම තුළම පවතී; Downloads පිටුවෙන් ඒවා ඔෆ්ලයින්ව ප්‍රසාරණය කළ හැකි අතර, ඒවා Downloads ලැයිස්තුවෙන් අපනයනය කළ විට පමණක් එසේ නොවේ. yt-dlp මඟින් පමණක් ලබාගත හැකි ගීත සෑම විටම එම ෆෝල්ඩරයට සුරකිනු ලැබේ."
+        },
+        "showButton": {
+          "label": "පැති තීරුවේ Downloads ඇතුළත් කිරීම පෙන්වන්න",
+          "description": "පැති තීරුව පිරිසිදුව තබාගැනීමට මෙය නිවා දමන්න; Ctrl/Cmd+J සහ යෙදුම් මෙනුව මඟින් Downloads තවමත් විවෘත කළ හැකිය."
+        },
+        "showPlayerButton": {
+          "label": "ප්ලේයර් තීරුවේ බාගත කිරීමේ බොත්තම පෙන්වන්න",
+          "description": "ප්ලේයර් පාලකවල අසල ඇති බොත්තම සඟවා ගැනීමට මෙය නිවා දමන්න; යෙදුම් මෙනුවෙන් බාගත කිරීම් තවමත් ක්‍රියාත්මක වේ."
+        }
+      },
+      "errors": {
+        "starting": "බාගත කිරීමේ මෙවලම තවමත් ආරම්භ වෙමින් පවතී",
+        "nothing-playing": "කිසිවක් ප්‍රසාරණය නොවේ",
+        "yt-dlp-not-found": "yt-dlp “{{path}}” හි සොයාගත නොහැකි විය. සැකසුම්වල එහි මාර්ගය නිවැරදි කරන්න, නැතහොත් එය පිරිසිදු කර yt-dlp ස්වයංක්‍රීයව බාගත කිරීමට ඉඩ දෙන්න.",
+        "ffmpeg-broken": "yt-dlp විසින් බාගත කළ ffmpeg භාවිත කළ නොහැකිය.",
+        "unsupported": "{{tool}} මේ පරිගණකයේ ස්වයංක්‍රීයව බාගත කළ නොහැකිය. එය ඔබම ස්ථාපනය කර බාගත කිරීමේ මෙවලමේ සැකසුම්වල එහි මාර්ගය සකස් කරන්න.",
+        "install-failed": "{{tool}} බාගත කළ නොහැකි විය ({{error}}).",
+        "offline": "ඔබේ අන්තර්ජාල සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.",
+        "manual": "පසුව නැවත උත්සාහ කරන්න, නැතහොත් {{tool}} ඔබම ස්ථාපනය කර බාගතකරුගේ සැකසුම්වල එහි මාර්ගය සකස් කරන්න.",
+        "ffmpeg-not-usable": "yt-dlp වෙතින් “{{path}}” හි ඇති ffmpeg භාවිත කළ නොහැක. සැකසුම්වල එහි මාර්ගය නිවැරදි කරන්න, නැතහොත් එය හිස් කරන්න.",
+        "update-missing": "yt-dlp තවමත් බාගත කර නැත; එය අවශ්‍ය වන පළමු වතාවේ මෙය සිදු වේ.",
+        "update-external": "මෙම yt-dlp යනු {{source}} වේ; එය ස්ථාපනය කළ ආකාරයටම යාවත්කාලීන කරන්න."
+      },
+      "setup": {
+        "extracting": "{{tool}} අන්විත කරමින්…",
+        "verifying": "{{tool}} පරීක්ෂා කරමින්…",
+        "downloading": "{{tool}} බාගත කරමින්… {{percent}}%",
+        "toast": "ගීත සේව් කිරීමට අවශ්‍ය {{tool}} බාගත කරමින්. මෙය සිදු වන්නේ එක් වතාවක් පමණි.",
+        "both-missing": "yt-dlp සහ ffmpeg ස්ථාපිත කර නැත; ගීතයක් පළමු වරට බාගන්නා විට ඒවා බාගනු ලැබේ.",
+        "missing": "{{tool}} ස්ථාපිත කර නැත; ගීතයක් පළමු වරට බාගන්නා විට එය බාගනු ලැබේ.",
+        "source-configured": "සැකසුම්වල සකස් කර ඇත",
+        "source-system": "මේ පරිගණකයේ ස්ථාපිත කර ඇත",
+        "source-managed": "ස්වයංක්‍රීයව බාගෙන ඇත",
+        "ready": "yt-dlp {{version}} ({{ytDlpSource}}) සහ ffmpeg ({{ffmpegSource}}) භාවිත කරමින් සිටී.",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "ඇතුළත් ffmpeg",
+        "fallback-ready": "එය අසාර්ථක වූ විට yt-dlp ({{source}}) වගකීම භාර ගනී",
+        "fallback-missing": "එය අසාර්ථක වූ විට yt-dlp බාගනු ලැබේ",
+        "ready-built-in": "ඇතුළත් බාගැනීමේ මෙවලමෙන් බාගෙන, {{converter}} මඟින් පරිවර්තනය කරමින්; {{fallback}}."
+      },
+      "progress": {
+        "converting": "“{{title}}” පරිවර්තනය කරමින් – {{percent}}%",
+        "starting": "“{{title}}” ආරම්භ කරමින්",
+        "downloading": "“{{title}}” බාගනමින් – {{percent}}%",
+        "queued": "තවත් {{count}}ක් පෝලිමේ ඇත"
+      },
+      "toast": {
+        "queued": "“{{title}}” පෝලිමට එක් කර ඇත",
+        "cannot-download": "බාගත නොහැක: {{error}}",
+        "nothing-playing": "එය බාගැනීමට යමක් ප්‍රසංග කරන්න",
+        "cancelled": "බාගැනීම අවලංගු කර ඇත",
+        "failed": "බාගැනීම අසාර්ථක විය: {{error}}",
+        "saved-many": "“{{title}}” වෙතින් ගීත {{count}} ගබඩා කරන ලදී",
+        "saved": "“{{title}}” ගබඩා කරන ලදී",
+        "show": "පෙන්වන්න",
+        "downloads": "බාගැනීම්",
+        "cannot-export": "එය මෙම ෆෝල්ඩරයට ගබඩා කළ නොහැක: {{error}}"
+      },
+      "labels": {
+        "album": "ඇල්බමය",
+        "playlist": "ක්‍රමලේඛනය"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "බාගැනීම් ෆෝල්ඩරය විවෘත කරන්න"
+        },
+        "updateYtDlp": {
+          "label": "yt-dlp යාවත්කාලීන කරන්න",
+          "description": "දැන් වඩා අලුත් yt-dlp එකක් ඇත්දැයි පරීක්ෂා කරයි (බාගැනීමේ මෘදුකාංගය එය බාගත කළ විට)."
+        },
+        "cancel": {
+          "label": "සියලු බාගැනීම් අවලංගු කරන්න"
+        },
+        "openDownloads": {
+          "label": "බාගැනීම් පෙන්වන්න"
+        },
+        "chooseFolder": {
+          "label": "බාගැනීම් ෆෝල්ඩරය තෝරන්න",
+          "description": "එහි මාර්ගය අකුරු කර ඇතුළත් කිරීම වෙනුවට ෆෝල්ඩරයක් ඉල්ලා සිටී."
+        },
+        "chooseFinishFolder": {
+          "label": "ස්වයංක්‍රීය බාගැනීම් සඳහා ෆෝල්ඩරය තෝරන්න",
+          "description": "ස්වයංක්‍රීය බාගැනීම් ගබඩා කරන ෆෝල්ඩරය එහි මාර්ගය අකුරු කර ඇතුළත් කිරීම වෙනුවට ඉල්ලා සිටී."
+        }
+      },
+      "downloads": "බාගැනීම්",
+      "popover": {
+        "show": "ෆෝල්ඩරය තුළ පෙන්වන්න",
+        "time": {
+          "seconds": "{{count}} s",
+          "minutes": "{{count}} min",
+          "hours": "{{hours}} h {{minutes}} min"
+        },
+        "exporting": "බාගැනීමේ ෆෝල්ඩරයට සුරකිමින්…",
+        "export": "බාගැනීමේ ෆෝල්ඩරයට සුරකින්න"
+      },
+      "page": {
+        "queue": "බාගැනීම් පෝලිම"
+      },
+      "queue": {
+        "count": "{{total}} අතරින් {{done}}",
+        "waiting": "පොරොත්තු වෙමින්",
+        "downloading": "බාගනිමින්",
+        "paused": "තාවකාලිකව නවතා ඇත",
+        "cancelled": "බාගැනීම අවලංගු කර ඇත",
+        "failed": "බාගැනීම අසාර්ථක විය",
+        "all-done": "සියලු බාගැනීම් අවසන් විය",
+        "empty": "මේ දක්වා කිසිවක් බාගෙන නැත",
+        "failed-count": "{{count}} අසාර්ථක විය",
+        "waiting-count": "තවත් {{count}} පෝලිමේ ඇත",
+        "view-all": "සියල්ල දකින්න",
+        "resume-all": "සියල්ල යළි ආරම්භ කරන්න",
+        "pause-all": "සියල්ල තාවකාලිකව නවතන්න",
+        "resume": "යළි ආරම්භ කරන්න",
+        "pause": "තාවකාලිකව නවතන්න",
+        "dismiss": "අත්හරින්න",
+        "collapse": "බාගත කිරීම් සඟවන්න",
+        "expand": "බාගත කිරීම් පෙන්වන්න",
+        "open-folder": "ගොනු සංචිතය විවෘත කරන්න",
+        "legend": {
+          "download": "බාගත කරන්න",
+          "convert": "පශ්චාත් සැකසුම්"
+        },
+        "retry-failed": "විෂම වූයේ නම් යළි උත්සාහ කරන්න",
+        "resume-hint": "ඉදිරියට කරගෙන යාමට පුනරාරම්භ කරන්න",
+        "saved-one": "ගීතයක් සුරකින ලදී",
+        "saved-many": "{{count}} ගීත සුරකින ලදී",
+        "starting": "ආරම්භ කරමින්",
+        "converting": "රූපාන්තරණය කරමින්",
+        "left": "{{time}} ඉතිරිව ඇත",
+        "cancelled-short": "අවලංගු කරන ලදී",
+        "failed-short": "විෂම විය",
+        "retry": "යළි උත්සාහ කරන්න",
+        "remove": "හැර දමන්න",
+        "cancel": "අවලංගු කරන්න",
+        "album": "ඇල්බමය",
+        "playlist": "ගීත ලැයිස්තුව",
+        "finished": "{{count}} අවසන් විය",
+        "hide": "ඉතිරි කරන්න",
+        "show-finished": "පෙන්වන්න",
+        "clear": "පිරිසිදු කරන්න",
+        "in-app": "යෙදුම තුළ",
+        "cancel-list": "“{{title}}” අවලංගු කරන්න",
+        "downloading-title": "{{title}} බාගන්නවා"
       }
     },
     "equalizer": {
       "description": "වාදකයට ඊක්වලයිසරයක් එක් කරයි",
       "menu": {
         "presets": {
-          "label": "පෙර සැකසුම්",
           "list": {
             "bass-booster": "බේස් බූස්ටරය"
           }
-        }
+        },
+        "bypass": "ඊක්වලයිසරය මඟහරින්න"
       },
-      "name": "ඊක්වලයිසරය"
+      "name": "ඊක්වලයිසරය",
+      "settings": {
+        "preset": {
+          "label": "පූර්වසැකසුම"
+        },
+        "preamp": {
+          "label": "පූර්ව-ඇම්ප් (පැරණි සංස්කරණය)"
+        },
+        "band32": {
+          "label": "32 Hz (පැරණි සංස්කරණය)"
+        },
+        "band64": {
+          "label": "64 Hz (පැරණි සංස්කරණය)"
+        },
+        "band125": {
+          "label": "125 Hz (පැරණි සංස්කරණය)"
+        },
+        "band250": {
+          "label": "250 Hz (පැරණි සංස්කරණය)"
+        },
+        "band500": {
+          "label": "500 Hz (පැරණි සංස්කරණය)"
+        },
+        "band1000": {
+          "label": "1 kHz (පැරණි සංස්කරණය)"
+        },
+        "band2000": {
+          "label": "2 kHz (පැරණි සංස්කරණය)"
+        },
+        "band4000": {
+          "label": "4 kHz (පැරණි සංස්කරණය)"
+        },
+        "band8000": {
+          "label": "8 kHz (පැරණි සංස්කරණය)"
+        },
+        "band16000": {
+          "label": "16 kHz (පැරණි සංස්කරණය)"
+        },
+        "filters": {
+          "label": "අමතර පෙරහන් (උසස්)",
+          "description": "pear-desktop කළ පරිදි, බෑන්ඩ්වලට සමාන්තරව එක් කළ බයික්වෑඩ් ෆිල්ටර්වල JSON ලැයිස්තුවක්; උදා: [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "ප්‍රයෝගයට ගත්තේ",
+        "band-reset": "බෑන්ඩ් යළි සකස් කිරීම:",
+        "confirm-delete": "මෙම පූර්වසැකසුම මකන්නද?",
+        "confirm-replace": "මෙම නමින් පූර්වසැකසුමක් දැනටමත් ඇත. එය ප්‍රතිස්ථාපනය කරන්නද?",
+        "curve-help": "ද්‍රවිත කරන්න: සංඛ්‍යාතය / ගේන් · Shift සමඟ ද්‍රවිත කරන්න: Q · දෙවරක් ක්ලික් කරන්න: බෑන්ඩ් යළි සකස් කිරීම",
+        "curve-label": "ඊක්වලයිසර වක්‍ර පූර්වදර්ශනය",
+        "custom": "පෞද්ගලික",
+        "delete": "පූර්වසැකසුම මකන්න",
+        "deleted": "මකන ලද පූර්වසැකසුම:",
+        "export": "අපනයනය කරන්න",
+        "exported": "පූර්වසැකසුම් අපනයනය කරන ලදී.",
+        "flat": "සමතලා",
+        "frequency": "සංඛ්‍යාතය",
+        "gain": "ගේන්",
+        "gain-number": "ගේන් අගය",
+        "gains-reset": "සියලු බෑන්ඩ්වල ගේන් යළි සකස් කරන ලදී.",
+        "high-shelf": "ඉහළ ෂෙල්ෆ්",
+        "import": "ආනයනය කරන්න",
+        "import-empty": "මෙම ගොනුවේ වලංගු පූර්වසැකසුම් කිසිවක් අඩංගු නොවීය.",
+        "import-error": "ඒ පූර්වසැකසුම් ගොනුව කියවාගත නොහැකි විය.",
+        "imported": "ආනයනය කළ පූර්වසැකසුම්:",
+        "low-shelf": "අඩු ෂෙල්ෆ්",
+        "name-exists": "එම නම ඇති පූර්වසැකසුමක් දැනටමත් පවතී.",
+        "name-required": "පූර්වසැකසුමක නම ඇතුළත් කරන්න.",
+        "output-gain": "පිටත් කිරීමේ ගේන්",
+        "peaking": "පීකින්",
+        "preset-name": "පූර්වසැකසුමේ නම",
+        "preset-name-placeholder": "උදා. මගේ හෙඩ්ෆෝන්",
+        "q": "Q / බැන්ඩ්විත්ධය",
+        "recent": "මෑතකදී",
+        "rename": "නම වෙනස් කරන්න",
+        "renamed": "නම වෙනස් කළ පූර්වසැකසුම:",
+        "reset-band": "බැන්ඩ් යළි සකස් කරන්න",
+        "reset-done": "Equalizer යළි Flat තත්ත්වයට සකස් කරනු ලැබේ.",
+        "reset-eq": "EQ යළි සකස් කරන්න",
+        "reset-gains": "ගේන් යළි සකස් කරන්න",
+        "reserved-name": "එම නම අභ්‍යන්තරයේ ඇති පූර්වසැකසුමක් සඳහා වෙන් කර ඇත.",
+        "save-current": "වත්මන් එක සුරකින්න",
+        "saved": "සුරක්ෂිත කළ පූර්වසැකසුම:",
+        "select-user-preset": "මුලින්ම ඔබ සේවාදායක කළ පූර්වසැකසුම්වලින් එකක් තෝරන්න.",
+        "bypass": {
+          "label": "බයපාස් කරන්න",
+          "description": "ඔබේ සැකසුම් පවත්වාගෙන යමින් ශබ්දය වෙනස් නොවී ගෙවා යවන්න."
+        },
+        "outputGainDb": {
+          "label": "පිටත් කිරීමේ ගේන්",
+          "description": "ෆිල්ටර්වලින් පසු dB ඒකකවලින් කපාගන්න. බෑන්ඩ් ඉහළ නංවන විට ක්ලිපින් වීම වළක්වා එය අඩු කරන්න."
+        },
+        "bands": {
+          "label": "බෑන්ඩ්"
+        },
+        "recentPresets": {
+          "label": "මෑතකදී භාවිත කළ පූර්වසැකසුම්"
+        },
+        "userPresets": {
+          "label": "පරිශීලක පූර්වසැකසුම්"
+        },
+        "output-gain-number": "ඩෙසිබල්වල පිටත් කිරීමේ ගේන්",
+        "close": "ඊක්වලයිසර් වසන්න",
+        "presets-full": "ඔබට උපරිමයෙන් {{max}} පූර්වසැකසුම් තබාගත හැකිය.",
+        "export-empty": "තවමත් අපනයනය කළ හැකි පූර්වසැකසුම් නැත.",
+        "import-full": "තවත් පූර්වසැකසුම් සඳහා ඉඩක් නැත.",
+        "low-pass": "අඩු සංඛ්‍යාත පාස්",
+        "high-pass": "ඉහළ සංඛ්‍යාත පාස්",
+        "band-pass": "බෑන්ඩ් පාස්",
+        "notch": "නොච්",
+        "all-pass": "සියලුම පාස්",
+        "type": "වර්ගය"
+      },
+      "actions": {
+        "open": {
+          "label": "ඊක්වලයිසර් විවෘත කරන්න",
+          "description": "වක්‍රය සහ පටි සංස්කරණය කර, පූර්වසැකසුම් කළමනාකරණය කරන්න."
+        }
+      }
     },
     "exponential-volume": {
       "description": "අඩු හඬ ප්‍රමාණ තේරීම පහසු වන පරිදි හඬ ප්‍රමාණ ස්ලයිඩරය ඝාතීය කරයි.",
@@ -797,24 +1194,26 @@
     },
     "in-app-menu": {
       "description": "මෙනු-තීරුවලට ආකර්ෂණීය, අඳුරු හෝ ඇල්බම්-වර්ණ පෙනුමක් ලබා දෙයි",
+      "name": "යෙදුම තුළ මෙනුව",
       "menu": {
-        "hide-dom-window-controls": "DOM කවුළු පාලන සඟවන්න"
+        "application-menu": "යෙදුම් මෙනුව"
       },
-      "name": "යෙදුම තුළ මෙනුව"
+      "settings": {
+        "windowControls": {
+          "label": "වින්ඩෝ බොත්තම් පෙන්වන්න",
+          "description": "Linux හි අවම කිරීම, උපරිම කිරීම සහ වසා දැමීම. ඔබේ වින්ඩෝ කළමනාකරුට තමන්ගේම මෙම ක්‍රියාකාරකම් තිබේ නම් මෙය නිවැරදි කරන්න."
+        }
+      },
+      "window": {
+        "maximize": "උපරිම කරන්න",
+        "minimize": "අවම කරන්න",
+        "close": "වසන්න",
+        "restore": "ප්‍රතිස්ථාපනය කරන්න"
+      }
     },
     "lumiastream": {
       "description": "Lumia Stream ආධාරය එක් කරයි",
       "name": "Lumia Stream [බීටා]"
-    },
-    "lyrics-genius": {
-      "description": "බොහෝ ගීත සඳහා ගී පද ආධාරය එක් කරයි",
-      "menu": {
-        "romanized-lyrics": "රෝමානුකෘත ගී පද"
-      },
-      "name": "Lyrics Genius",
-      "renderer": {
-        "fetched-lyrics": "Genius සඳහා ගී පද ලබා ගන්නා ලදී"
-      }
     },
     "music-together": {
       "description": "ධාවන ලැයිස්තුවක් අන් අය සමඟ බෙදාගන්න. සත්කාරකයා ගීතයක් වාදනය කරන විට, අනෙක් සියලු දෙනාට එම ගීතයම ඇසෙනු ඇත",
@@ -879,14 +1278,12 @@
         },
         "set-permission": "පාලන අවසරය වෙනස් කරන්න",
         "status": {
-          "disconnected": "විසන්ධයි",
           "guest": "අමුත්තෙකු ලෙස සම්බන්ධයි",
           "host": "සත්කාරකයා ලෙස සම්බන්ධයි"
         }
       },
       "name": "Music Together [බීටා]",
       "toast": {
-        "add-song-failed": "ගීතය එක් කිරීමට අපොහොසත් විය",
         "closed": "Music Together වසා දමන ලදී",
         "diagnostics-copied": "රෝග විනිශ්චය සාරාංශය පසුරු පුවරුවට පිටපත් කරන ලදී",
         "diagnostics-copy-failed": "රෝග විනිශ්චය සාරාංශය පිටපත් කිරීමට අපොහොසත් විය",
@@ -898,9 +1295,33 @@
         "join-failed": "Music Together වෙත එක්වීමට අපොහොසත් විය",
         "joined": "Music Together වෙත එක් විය",
         "permission-changed": "Music Together අවසරය \"{{permission}}\" ලෙස වෙනස් විය",
-        "remove-song-failed": "ගීතය ඉවත් කිරීමට අපොහොසත් විය",
         "user-connected": "{{name}} Music Together වෙත එක් විය",
         "user-disconnected": "{{name}} Music Together වෙන් විය"
+      },
+      "settings": {
+        "displayName": {
+          "label": "ඔබේ නම",
+          "description": "ඔබ ලොග් වී නොමැති විට සැසියකදී අනෙක් අයට පෙන්වනු ලබන්නේ මෙයයි; ලොග් වී ඇති විට එය ඔබේ ගිණුමේ නමයි.",
+          "placeholder": "අමුත්තා 1234"
+        },
+        "defaultPermission": {
+          "label": "අමුත්තන්ට කළ හැකි දේ",
+          "description": "නව සැසි සඳහා මෙය පෙරනිමි වටිනාකමයි; සත්කාරකත්වය දරන අතරතුර ඕනෑම විට මෙය වෙනස් කළ හැකිය.",
+          "options": {
+            "host-only": "සවිඳීම පමණක්",
+            "playlist": "පෝලිය වෙනස් කරන්න",
+            "all": "පූර්ණ පාලනය"
+          }
+        },
+        "iceServers": {
+          "label": "STUN සහ TURN සේවාදායක",
+          "description": "එක් එක් පේළියක එකක්: `stun:host:port`, නැතහොත් රිලේ සඳහා `turn:host:port|username|credential`. නව සැසි සහ සම්බන්ධතා පරීක්ෂණය සඳහා භාවිත කෙරේ."
+        }
+      },
+      "ui": {
+        "close": "වසන්න",
+        "join": "එක් වන්න",
+        "cancel": "අවලංගු කරන්න"
       }
     },
     "navigation": {
@@ -912,6 +1333,16 @@
         },
         "forward": {
           "title": "ඊළඟ පිටුවට යන්න"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "ස්ථානගත කිරීම",
+          "description": "පසුපසට සහ ඉදිරියට යන බොත්තම් තැබෙන ස්ථානය. pear-desktop ඒවා ඉහළ තීරුවේ දකුණු පස තබයි.",
+          "options": {
+            "left": "ඉහළ තීරුව, වම් පස",
+            "right": "ඉහළ තීරුව, දකුණු පස"
+          }
         }
       }
     },
@@ -928,14 +1359,70 @@
           "submenu": {
             "hide-button-text": "බොත්තම් පෙළ සඟවන්න",
             "hover-controls": "ට්‍රේ මත රැඳී ඇති විට කුඩා වාදකය පෙන්වන්න",
-            "refresh-on-play-pause": "වාදනය/විරාමයේදී නැවුම් කරන්න"
+            "refresh-on-play-pause": "වාදනය/විරාමයේදී නැවුම් කරන්න",
+            "tray-controls": "ට්‍රේ මත ක්ලික් කළ විට විවෘත/සංවෘත කරන්න"
           }
         },
         "priority": "දැනුම්දීමේ ප්‍රමුඛතාව",
         "toast-style": "ටෝස්ට් විලාසය",
-        "unpause-notification": "විරාමය ඉවත් කළ විට දැනුම්දීම පෙන්වන්න"
+        "unpause-notification": "විරාමය ඉවත් කළ විට දැනුම්දීම පෙන්වන්න",
+        "title": "දැනුම්දීම්…"
       },
-      "name": "දැනුම්දීම්"
+      "name": "දැනුම්දීම්",
+      "settings": {
+        "unpauseNotification": {
+          "label": "ප්‍රතිආරම්භ කළ විටද දැනුම්දෙන්න"
+        },
+        "urgency": {
+          "label": "මුල්තැන",
+          "description": "Linux සඳහා පමණක්: ඩෙස්ක්ටොප් එකෙන් එය පෙන්වන ආකාරයේ ප්‍රමුඛතාව.",
+          "options": {
+            "low": "අඩු",
+            "normal": "සාමාන්‍ය",
+            "critical": "ඉහළ"
+          }
+        },
+        "interactive": {
+          "label": "ප්ලේබැක් බොත්තම්",
+          "description": "Windows සහ macOS: දැනුම්දීම තුළ පෙර, ප්ලේ/පෝස් සහ ඊළඟ බොත්තම්."
+        },
+        "refreshOnPlayPause": {
+          "label": "දැනුම්දීමෙන් ප්ලේ/පෝස් කළ පසු යාවත්කාලීන කරන්න",
+          "description": "එහි ප්ලේ/පෝස් බොත්තම භාවිත කළ පසු, එහි ප්‍රතිවිරුද්ධ බොත්තම සමඟ එය නැවත පෙන්වන්න."
+        },
+        "toastStyle": {
+          "label": "ටෝස්ට් ශෛලිය",
+          "description": "බොත්තම් සහිත දැනුම්දීම පෙනෙන ආකාරය.",
+          "options": {
+            "logo": "ලෝගෝ",
+            "banner_centered_top": "ඉහළ මධ්‍යයේ බැනරය",
+            "hero": "හීරෝ",
+            "banner_top_custom": "ඉහළ අභිරුචි බැනරය",
+            "banner_centered_bottom": "පහළ මධ්‍යයේ බැනරය",
+            "banner_bottom": "පහළ බැනරය",
+            "legacy": "පැරණි සැලසුම"
+          }
+        },
+        "trayControls": {
+          "label": "ට්‍රේ සිට එය විවෘත කර වසන්න",
+          "description": "ට්‍රේ සංකේතය ක්ලික් කිරීමෙන් දැනුම්දීම පෙන්වයි හෝ සඟවයි; දෙවරක් ක්ලික් කිරීමෙන් කවුළුව පෙන්වයි හෝ සඟවයි."
+        },
+        "hoverControls": {
+          "label": "ට්‍රේ මත කර්සරය තැබූ විට කුඩා ප්ලේයරය",
+          "description": "කලාකෘතිය සහ පෙර ගීතය, ප්ලේ/පෝස් සහ ඊළඟ ගීතය පාලක දැකීමට ට්‍රේ සංකේතය මත කර්සරය තබන්න."
+        },
+        "hideButtonText": {
+          "label": "පොත්ත පෙළ සඟවන්න",
+          "description": "Windows: දැනුම්දීමේ පොත්තවල සංකේත පමණක් පෙන්වන්න."
+        }
+      },
+      "playing": "ප්ලේ කරමින්",
+      "buttons": {
+        "previous": "පෙර ගීතය",
+        "play": "ප්ලේ කරන්න",
+        "pause": "පෝස් කරන්න",
+        "next": "ඊළඟ ගීතය"
+      }
     },
     "performance-improvement": {
       "description": "පර්යේෂණාත්මක ස්ක්‍රිප්ට් සක්‍රීය කිරීමෙන් කාර්ය සාධනය වැඩිදියුණු කරන්න",
@@ -948,10 +1435,17 @@
       },
       "name": "වාදන ප්‍රතිසාධනය",
       "settings": {
-        "stall-timeout": "නතර වීමේ කාල සීමාව",
-        "stall-timeout-description": "යථා තත්ත්ව උත්සාහයකට පෙර වාදනය ප්‍රගතියක් නොදක්වා කොපමණ කාලයක් තිබිය හැකිද",
-        "max-retries": "උපරිම නැවත උත්සාහ",
-        "max-retries-description": "ඊළඟ පථයට මාරු වීමට පෙර යථා තත්ත්ව උත්සාහ ගණන"
+        "stallTimeoutMs": {
+          "label": "ස්ටෝල් කාල සීමාව",
+          "description": "ප්‍රසාරණය යළි ආරම්භ කිරීමට පෙර එයට ප්‍රගතියක් නොලැබෙන්නට පුළුවන් කාලය."
+        },
+        "maxRetries": {
+          "label": "අතහැරීමට පෙර යළි උත්සාහ සංඛ්‍යාව",
+          "description": "මෙම ප්‍රමාණයක් යළි සුව කිරීමේ උත්සාහයන් පසු ගීතය අතහරිනු ලැබේ; ප්‍රසාරණයේ පිරිසිදු තත්පරයක් සිදු කිරීමෙන් ගණන යළි සෘජු කරයි."
+        },
+        "logToConsole": {
+          "label": "කොන්සෝලයට ලොග් කරන්න"
+        }
       }
     },
     "picture-in-picture": {
@@ -959,25 +1453,11 @@
       "menu": {
         "always-on-top": "සැමවිටම ඉහළින්",
         "hotkey": {
-          "label": "කෙටි යතුර",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "කෙටි යතුර"
-            },
-            "label": "picture-in-picture ටොගල් කිරීමට කෙටි යතුරක් තෝරන්න",
-            "title": "Picture-in-picture කෙටි යතුර"
-          }
+          "label": "කෙටි යතුර"
         },
         "save-window-position": "කවුළු පිහිටීම සුරකින්න",
         "save-window-size": "කවුළු ප්‍රමාණය සුරකින්න",
-        "use-native-pip": "බ්‍රව්සරයේ මුල් PiP භාවිත කරන්න",
-        "prompt": {
-          "title": "රූපය තුළ රූපය",
-          "label": "රූපය තුළ රූපය සඳහා කෙටි යතුර වින්‍යාස කරන්න",
-          "keybind-options": {
-            "hotkey": "රූපය තුළ රූපය ටොගල් කිරීමට කෙටි යතුර"
-          }
-        }
+        "use-native-pip": "බ්‍රව්සරයේ මුල් PiP භාවිත කරන්න"
       },
       "name": "රූපය තුළ රූපය",
       "templates": {
@@ -985,10 +1465,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "කෙටි යතුර"
+          "label": "කෙටි යතුර",
+          "description": "කවුළුවට අවධානය යොමු වී ඇති අතරතුර ක්‍රියා කරයි."
         },
         "useNativePiP": {
-          "label": "බ්‍රව්සරයේ මුල් PiP භාවිත කරන්න"
+          "label": "බ්‍රව්සරයේ මුල් PiP භාවිත කරන්න",
+          "description": "වීඩියෝව පමණක් පිටතට පෙන්වයි. මුළු කවුළුවම, පාලක ඇතුළුව, කුඩා කරන්නට මෙය නිවන්න."
         },
         "alwaysOnTop": {
           "label": "සැමවිටම ඉහළින්"
@@ -1007,9 +1489,16 @@
         "no-preserves-pitch": "තානය සුරැකීම අක්‍රීය කරන්න"
       },
       "name": "වාදන වේගය",
-      "templates": {
-        "button": "වේගය"
-      }
+      "settings": {
+        "speed": {
+          "label": "වේගය"
+        },
+        "preservePitch": {
+          "label": "ස්වර මට්ටම රැකගන්න",
+          "description": "නිවැරදි: වේගවත් හඬ ඉහළයි, රෙකෝඩ් එකක් වගේ."
+        }
+      },
+      "title": "ප්‍රතිනිවේදන වේගය"
     },
     "playlist-search": {
       "description": "පැති තීරුවේ සහ 'ධාවන ලැයිස්තුවට එක් කරන්න' සංවාදයේ ධාවන ලැයිස්තු පෙරහන් කිරීමට සෙවුම් ආදානයක් එක් කරයි",
@@ -1023,31 +1512,13 @@
       "description": "මවුස් රෝදය/කෙටි යතුරු භාවිතයෙන් ශබ්ද පරිමාව නිවැරදිව පාලනය කරන්න, අභිරුචි HUD එකක් සහ අභිරුචිකරණය කළ හැකි ශබ්ද පරිමා පියවර සමඟ",
       "menu": {
         "arrows-shortcuts": "දේශීය ඊතල යතුරු පාලන",
-        "custom-volume-steps": "අභිරුචි ශබ්ද පරිමා පියවර සකසන්න",
-        "global-shortcuts": "ගෝලීය කෙටි යතුරු"
+        "open": "හඬ පරිමාව සැකසුම්…"
       },
       "name": "නිවැරදි ශබ්ද පරිමාව",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "ශබ්ද පරිමාව අඩු කරන්න",
-            "increase": "ශබ්ද පරිමාව වැඩි කරන්න"
-          },
-          "label": "ගෝලීය ශබ්ද පරිමා යතුරු බැඳුම් තෝරන්න:",
-          "title": "ගෝලීය ශබ්ද පරිමා යතුරු බැඳුම්"
-        },
-        "volume-steps": {
-          "label": "ශබ්ද පරිමාව වැඩි/අඩු කිරීමේ පියවර තෝරන්න",
-          "title": "ශබ්ද පරිමා පියවර"
-        }
-      },
       "settings": {
         "steps": {
           "label": "ශබ්ද පරිමා පියවර"
         },
-        "arrows-shortcut": "ඊතල යතුරු කෙටිමං",
-        "shortcut-up": "ගෝලීය කෙටිමඟ: ශබ්ද පරිමාව වැඩි කිරීම",
-        "shortcut-down": "ගෝලීය කෙටිමඟ: ශබ්ද පරිමාව අඩු කිරීම",
         "arrowsShortcut": {
           "label": "ඊතල යතුරු කෙටිමං"
         },
@@ -1056,6 +1527,15 @@
         },
         "volumeDown": {
           "label": "ගෝලීය කෙටිමඟ: ශබ්ද පරිමාව අඩු කිරීම"
+        },
+        "wheel": {
+          "label": "හඬ පරිමාව වෙනස් කිරීමට ප්ලේයර් මත ස්ක්‍රෝල් කරන්න"
+        },
+        "showHud": {
+          "label": "හඬ පරිමාව වෙනස් කරන විට එය පෙන්වන්න"
+        },
+        "savedVolume": {
+          "label": "සුරක්ෂිත කළ හඬ පරිමාව"
         }
       }
     },
@@ -1064,21 +1544,17 @@
       "name": "ගීතයට මුල් තැන දෙන්න"
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "වත්මන් ගුණාත්මකභාවය: {{quality}}",
-            "message": "වීඩියෝ ගුණාත්මකභාවය තෝරන්න:",
-            "title": "වීඩියෝ ගුණාත්මකභාවය තෝරන්න"
-          }
-        }
-      },
       "description": "වීඩියෝ උඩුපිට ඇති බොත්තමකින් වීඩියෝ ගුණාත්මකභාවය වෙනස් කිරීමට ඉඩ දෙයි",
       "name": "වීඩියෝ ගුණාත්මකභාවය වෙනස්කරනය",
       "renderer": {
         "quality-settings-button": {
           "label": "වාදක ගුණාත්මක වෙනස්කරනය විවෘත කරන්න"
         }
+      },
+      "popover": {
+        "heading": "ගුණාත්මකභාවය",
+        "auto": "ස්වයංක්‍රීය",
+        "unavailable": "මෙම ගීතය සඳහා ලබාගත නොහැක"
       }
     },
     "scrobbler": {
@@ -1086,57 +1562,84 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "Last.fm සමඟ සත්‍යාපනය කිරීමට අපොහොසත් විය\nඊළඟ නැවත ආරම්භය වන තෙක් පොප්අප් සඟවන්න.",
             "title": "සත්‍යාපනය අසාර්ථක විය"
+          },
+          "not-authorized": {
+            "message": "Pear Desktop වෙත Last.fm හි අවසර ලබා නොදී ඇත",
+            "detail": "ඔබ අවසර ලබා නොදක්වා Last.fm වෙත ස්ක්‍රොබ්ලින්ග් නිවැරදි නොවේ. නැවත උත්සාහ කිරීමට Last.fm විකල්පය නිවා දමා නැවත සක්‍රිය කරන්න."
           }
-        },
-        "invalid-regex": {
-          "title": "වලංගු නොවන රෙගුලාර් ප්‍රකාශනය",
-          "message": "{{line}} වන පේළියේ රෙගුලාර් ප්‍රකාශනය වලංගු නොවේ: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "Last.fm API සැකසුම්"
-        },
-        "listenbrainz": {
-          "token": "ListenBrainz පරිශීලක ටෝකනය ඇතුළත් කරන්න",
-          "api-root": "ListenBrainz API URL"
-        },
         "scrobble-alternative-title": "විකල්ප මාතෘකා භාවිත කරන්න",
         "scrobble-alternative-artist": "විකල්ප කලාකරුවන් භාවිත කරන්න",
         "scrobble-other-media": "වෙනත් මාධ්‍ය scrobble කරන්න",
         "regex-filters": "රෙගුලාර් ප්‍රකාශන පෙරහන්",
         "use-musicbrainz": "metadata නිවැරදි කිරීමට MusicBrainz භාවිත කරන්න",
-        "musicbrainz-email": "MusicBrainz සම්බන්ධතා විද්‍යුත් තැපෑල"
+        "musicbrainz-email": "MusicBrainz සම්බන්ධතා විද්‍යුත් තැපෑල",
+        "toggle-lastfm": "Last.fm සක්‍රිය/නිවැරදි කරන්න",
+        "toggle-listenbrainz": "ListenBrainz සක්‍රිය/නිවැරදි කරන්න",
+        "open-settings": "ස්ක්‍රොබ්ලර් සැකසුම්"
       },
       "name": "Scrobbler",
-      "prompt": {
-        "lastfm": {
-          "api-key": "Last.fm API යතුර",
-          "api-secret": "Last.fm API රහස"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "ඔබේ ListenBrainz පරිශීලක ටෝකනය ඇතුළත් කරන්න:",
-            "title": "ListenBrainz ටෝකනය"
-          },
-          "api-root": {
-            "label": "මූලික API URL ඇතුළත් කරන්න:",
-            "title": "ListenBrainz API URL"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "එක් පේළියකට එක් regex බැගින් ඇතුළත් කරන්න:"
-        },
-        "musicbrainz-email": {
-          "title": "MusicBrainz සම්බන්ධතා විද්‍යුත් තැපෑල",
-          "label": "MusicBrainz API සඳහා විද්‍යුත් තැපැල් ලිපිනයක් ඇතුළත් කරන්න:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "Last.fm API URL",
-        "musicbrainz-email-description": "MusicBrainz API සඳහා සම්බන්ධතා තොරතුරු ලෙස භාවිතා වේ; MusicBrainz metadata නිවැරදි කිරීම සඳහා අවශ්‍යයි"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "මෙය සක්‍රිය කිරීමෙන් Pear Desktop වෙත අවසර ලබා දීම සඳහා Last.fm කවුළුවක් විවෘත වේ."
+        },
+        "lastfmSessionKey": {
+          "label": "Last.fm සැසිය",
+          "description": "අවසර ලබා දුන් පසු පුරවනු ලැබේ. නැවත අවසර ලබා දීමට එය පිරිසිදු කරන්න (උදා: වෙනත් ගිණුමක්)."
+        },
+        "lastfmApiKey": {
+          "label": "Last.fm API යතුර"
+        },
+        "lastfmSecret": {
+          "label": "Last.fm API රහස් කේතය"
+        },
+        "lastfmApiRoot": {
+          "label": "Last.fm API මූලික URL"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "ListenBrainz පරිශීලක ටෝකන්",
+          "description": "listenbrainz.org/settings වෙතින්."
+        },
+        "listenbrainzApiRoot": {
+          "label": "ListenBrainz API මූලික URL",
+          "description": "ඒක අනුකූල ස්වයං-හෝස්ට් කළ සේවාදායකයකට වෙනස් කරන්න."
+        },
+        "scrobbleOtherMedia": {
+          "label": "අනෙක් වීඩියෝ ස්ක්‍රොබල් කරන්න",
+          "description": "ගීත සහ නිල සංගීත වීඩියෝ පමණක් නොව, පොඩ්කාස්ට් සහ පරිශීලක උඩුගත කිරීම්ද ස්ක්‍රොබල් කරන්න."
+        },
+        "alternativeTitles": {
+          "label": "විකල්ප නාම භාවිත කරන්න",
+          "description": "විකල්ප නාමයක් තිබේ නම් \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 හි එම නාමයට ප්‍රමුඛත්වය දෙන්න (උදා: මුල් පිටපතේ නාම)."
+        },
+        "alternativeArtist": {
+          "label": "ප්‍රමිතිගත කලාකරු භාවිත කරන්න",
+          "description": "කලාකරු ලෙස ගීතයේ පළමු ටැග් එකට ප්‍රමුඛත්වය දෙන්න (උදා: “DECO*27 & marasy” වෙනුවට “DECO*27”)."
+        },
+        "customRegexFilters": {
+          "label": "නාම සහ කලාකරු පෙරහන්",
+          "description": "ස්ක්‍රොබල් කිරීමට පෙර නාමයෙන් සහ කලාකරුගෙන් සාමාන්‍ය ප්‍රකාශන ඉවත් කරනු ලැබේ. සම්පාදනය කළ නොහැකි ප්‍රකාශනයක් පැහැර හරිනු ලැබේ."
+        },
+        "useMusicBrainz": {
+          "label": "MusicBrainz සමඟ තහවුරු කරන්න",
+          "description": "ගීතය MusicBrainz හි සොයා, එහි නාමය සහ කලාකරු ස්ක්‍රොබල් කරන්න. ප්‍රතිඵල කැෂ් කරනු ලැබේ; සෙමින් ක්‍රියා කරන සේවාදායකයක් නිසා ස්ක්‍රොබල් එක කිසිදා දිගු වේලාවක් රඳවා නොගනී."
+        },
+        "musicBrainzEmail": {
+          "label": "MusicBrainz සම්බන්ධතා ඊමේල්",
+          "description": "MusicBrainz විසින් API පරිශීලකයන්ගෙන් සම්බන්ධතා ලිපිනයක් මඟින් තමන් හඳුනාගැනීමට ඉල්ලා සිටී.",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "Last.fm හි Pear Desktop අවසර දෙන්න"
       }
     },
     "search-commands": {
@@ -1147,10 +1650,6 @@
       "description": "විධාන ක්‍රියාත්මක කිරීමට සෙවුම් කොටුවේ / ලියන්න; ඒවායේ තර්ක සඳහා ස්වයංක්‍රීය සම්පූර්ණ කිරීම ඇත",
       "name": "සෙවුම් විධාන",
       "settings": {
-        "open-keybind": "විවෘත කිරීමේ කෙටිමඟ",
-        "open-keybind-description": "Electron-වර්ගයේ accelerator, උදා: CmdOrCtrl+/ හෝ Alt+Space",
-        "open-shortcut": "සෑම තැනකින්ම සෙවුම් කොටුව විවෘත කරන්න",
-        "open-shortcut-description": "Spotlight වැනිව දැනටමත් විධාන මාදිලියේ ඇති සෙවුම් කොටුව කැඳවයි. නැවත එබීමෙන් එය වැසේ.",
         "openShortcut": {
           "label": "සෑම තැනකින්ම සෙවුම් කොටුව විවෘත කරන්න",
           "description": "Spotlight වැනිව දැනටමත් විධාන මාදිලියේ ඇති සෙවුම් කොටුව කැඳවයි. නැවත එබීමෙන් එය වැසේ."
@@ -1172,24 +1671,10 @@
     "shortcuts": {
       "description": "වාදනය සඳහා ගෝලීය hotkeys (play/pause/next/previous) සැකසීමට සහ media keys override කිරීමෙන් media OSD අක්‍රීය කිරීමට, සෙවීම සඳහා Ctrl/CMD + F සක්‍රීය කිරීමට, media keys සඳහා Linux MPRIS ආධාරය සක්‍රීය කිරීමට, සහ උසස් පරිශීලකයින් සඳහා අභිරුචි hotkeys සැකසීමට ඉඩ දෙයි",
       "menu": {
-        "override-media-keys": "මාධ්‍ය යතුරු override කරන්න",
         "set-keybinds": "ගෝලීය ගීත පාලන සකසන්න"
       },
       "name": "කෙටිමං (& MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "ඊළඟ",
-            "play-pause": "වාදනය / විරාමය",
-            "previous": "පෙර"
-          },
-          "label": "ගීත පාලනය සඳහා ගෝලීය keybinds තෝරන්න:",
-          "title": "ගෝලීය keybinds"
-        }
-      },
       "settings": {
-        "global-keybinds": "ගෝලීය keybinds (යෙදුම පුරා ක්‍රියා කරයි)",
-        "local-keybinds": "දේශීය keybinds (කවුළුවට අවධානය යොමු වී ඇති විට පමණි)",
         "playPause": {
           "label": "වාදනය / විරාමය"
         },
@@ -1209,15 +1694,39 @@
           "label": "පෙර"
         },
         "overrideMediaKeys": {
-          "label": "මාධ්‍ය යතුරු override කරන්න"
+          "label": "මාධ්‍ය යතුරු override කරන්න",
+          "description": "වෙනත් ප්ලේයරයකට එම යතුරු ලැබෙන්නට ඇති වුවද, ප්ලේ/පෝස්, ඊළඟ සහ පෙර යතුරු මෙම යෙදුම පාලනය කරයි."
+        },
+        "volumeUp": {
+          "label": "හඬ ඉහළට"
+        },
+        "volumeDown": {
+          "label": "හඬ පහළට"
+        },
+        "like": {
+          "label": "වත්මන් ගීතයට කැමැත්ත පළ කරන්න"
+        },
+        "showWindow": {
+          "label": "වින්ඩෝ පෙන්වන්න"
+        },
+        "dislike": {
+          "label": "වත්මන් ගීතයට අකැමැත්ත පළ කරන්න"
+        },
+        "localLike": {
+          "label": "වත්මන් ගීතයට කැමැත්ත පළ කරන්න"
+        },
+        "localDislike": {
+          "label": "වත්මන් ගීතයට අකැමැත්ත පළ කරන්න"
         }
+      },
+      "status": {
+        "not-registered": "{{keys}} ලියාපදිංචි කළ නොහැකියි (අවලංගු හෝ වෙනත් යෙදුමකින් භාවිතයේ පවතී)"
       }
     },
     "skip-silences": {
       "description": "ගීතවල නිශ්ශබ්ද කොටස් ස්වයංක්‍රීයව මඟ හරියි",
       "name": "නිශ්ශබ්ද මඟ හරින්න",
       "settings": {
-        "only-skip-beginning": "පථයක ආරම්භයේ ඇති නිශ්ශබ්දතාව පමණක් මඟ හරින්න",
         "onlySkipBeginning": {
           "label": "පථයක ආරම්භයේ ඇති නිශ්ශබ්දතාව පමණක් මඟ හරින්න"
         }
@@ -1227,7 +1736,6 @@
       "description": "සංගීතය නොවන කොටස්, උදා: intro/outro හෝ ගීතය නොවැයෙන සංගීත වීඩියෝ කොටස් ස්වයංක්‍රීයව මඟ හරියි",
       "name": "SponsorBlock",
       "settings": {
-        "categories": "මඟ හරින කොටස්",
         "category": {
           "sponsor": "අනුග්‍රාහක",
           "intro": "ආරම්භය",
@@ -1236,27 +1744,45 @@
           "selfpromo": "ස්වයං ප්‍රවර්ධනය",
           "music_offtopic": "සංගීතය නොවන කොටස"
         },
-        "api-url": "API URL",
         "sponsor": {
-          "label": "අනුග්‍රාහක"
+          "label": "අනුග්‍රාහක",
+          "description": "ගෙවීම් සහිත ප්‍රවර්ධන."
         },
         "intro": {
-          "label": "ආරම්භය"
+          "label": "ආරම්භය",
+          "description": "මැද විවර සහ හැඳින්වීමේ ඇනිමේෂන්."
         },
         "outro": {
-          "label": "අවසානය"
+          "label": "අවසානය",
+          "description": "අවසාන කාඩ් සහ ක්‍රෙඩිට්."
         },
         "interaction": {
-          "label": "අන්තර්ක්‍රියා සිහිකැඳවීම"
+          "label": "අන්තර්ක්‍රියා සිහිකැඳවීම",
+          "description": "“කැමැත්ත පළ කර සබ්ස්ක්‍රයිබ් කරන්න”."
         },
         "selfpromo": {
-          "label": "ස්වයං ප්‍රවර්ධනය"
+          "label": "ස්වයං ප්‍රවර්ධනය",
+          "description": "වෙළඳ භාණ්ඩ, දාන සහ ස්තුති ප්‍රකාශන."
         },
         "music_offtopic": {
-          "label": "සංගීතය නොවන කොටස"
+          "label": "සංගීතය නොවන කොටස",
+          "description": "සංගීත වීඩියෝවල කතාබස්, ස්කිට් සහ හැඳින්වීම්."
         },
         "apiURL": {
-          "label": "API URL"
+          "label": "API URL",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "පෙරදසුන් සහ සාරාංශ",
+          "description": "ඉදිරියේදී පෙන්වන දේවල පෙරදසුන්."
+        },
+        "filler": {
+          "label": "අතුරු කතාබස්",
+          "description": "විෂයෙන් පිට විහිළු සහ අතුරු කතාබස්."
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "ප්‍රගති තීරුවේ කොටස් පෙන්වන්න",
+          "description": "ලබාගත් කොටස් සෙවුම් තීරුවේ පෙන්වයි; සෑම කාණ්ඩයකටම වෙනස් වර්ණයකින්."
         }
       }
     },
@@ -1267,162 +1793,6 @@
         "not-found": "⚠️ මෙම ගීතය සඳහා පද හමු නොවිණි."
       },
       "menu": {
-        "default-text-string": {
-          "label": "පද අතර පෙරනිමි අක්ෂරය",
-          "tooltip": "පද අතර පරතරය සඳහා භාවිත කරන පෙරනිමි අක්ෂරය තෝරන්න"
-        },
-        "line-effect": {
-          "label": "පේළි ආචරණය",
-          "submenu": {
-            "fancy": {
-              "label": "අලංකාර",
-              "tooltip": "වත්මන් පේළියට යෙදුමක් වැනි විශාල ආචරණ භාවිත කරන්න"
-            },
-            "focus": {
-              "label": "අවධානය",
-              "tooltip": "වත්මන් පේළිය පමණක් සුදු පැහැ කරන්න"
-            },
-            "offset": {
-              "label": "විස්ථාපනය",
-              "tooltip": "වත්මන් පේළිය දකුණට විස්ථාපනය කරන්න"
-            },
-            "scale": {
-              "label": "පරිමාණය",
-              "tooltip": "වත්මන් පේළිය පරිමාණය කරන්න"
-            }
-          },
-          "tooltip": "වත්මන් පේළියට යෙදිය යුතු ආචරණය තෝරන්න"
-        },
-        "lyrics-font-size": {
-          "label": "පද අකුරු ප්‍රමාණය",
-          "submenu": {
-            "small": {
-              "label": "කුඩා",
-              "tooltip": "වඩාත් සංයුක්ත පද ප්‍රමාණයක් භාවිත කරන්න"
-            },
-            "medium": {
-              "label": "මධ්‍යම",
-              "tooltip": "සමතුලිත පද ප්‍රමාණයක් භාවිත කරන්න"
-            },
-            "large": {
-              "label": "විශාල",
-              "tooltip": "මුල් විශාල පද ප්‍රමාණය භාවිත කරන්න"
-            }
-          },
-          "tooltip": "පද පෙළ කොපමණ විශාල විය යුතුද තෝරන්න"
-        },
-        "precise-timing": {
-          "label": "පද පරිපූර්ණව සමමුහුර්ත කරන්න",
-          "tooltip": "ඊළඟ පේළිය පෙන්වීම මිලිතත්පරය දක්වා ගණනය කරන්න (කාර්යසාධනයට කුඩා බලපෑමක් ඇති විය හැක)"
-        },
-        "romanization": {
-          "label": "පද රෝමානුකරණය කරන්න",
-          "tooltip": "පද වෙනත් භාෂාවකින් නම්, ලතින් අනුවාදයක් පෙන්වීමට උත්සාහ කරන්න."
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "හරියටම නොගැලපුණත් පද පෙන්වන්න",
-          "tooltip": "ගීතය හමු නොවුනහොත්, ප්ලගිනය වෙනත් සෙවුම් විමසුමක් සමඟ නැවත උත්සාහ කරයි.\nදෙවන උත්සාහයේ ප්‍රතිඵලය හරියටම නොගැලපිය හැක."
-        },
-        "show-time-codes": {
-          "label": "වේලා කේත පෙන්වන්න",
-          "tooltip": "පදවලට යාබදව වේලා කේත පෙන්වන්න"
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "proxy නොමැතිව YTM පද භාවිත කරන්න",
-          "tooltip": "YTM browse proxy මඟ හැර යෙදුමේ සත්‍යාපිත සැසිය භාවිතයෙන් \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 වෙත සෘජුව ඇමතුම් යවන්න. ඔබේ ජාලය/ප්‍රදේශය සෘජු browse ඇමතුම්වලට ඉඩ දෙන බව විශ්වාස කරන්නේ නම් ප්‍රයෝජනවත්."
-        },
-        "convert-chinese-character": {
-          "label": "චීන අක්ෂර පරිවර්තනය කරන්න",
-          "submenu": {
-            "disabled": {
-              "label": "අබල කර ඇත",
-              "tooltip": "චීන අක්ෂර පරිවර්තනය අබල කරන්න"
-            },
-            "simplified-to-traditional": {
-              "label": "සරල සිට සම්ප්‍රදායික දක්වා",
-              "tooltip": "සරල චීන අක්ෂර සම්ප්‍රදායික චීන අක්ෂරවලට පරිවර්තනය කරන්න"
-            },
-            "traditional-to-simplified": {
-              "label": "සම්ප්‍රදායික සිට සරල දක්වා",
-              "tooltip": "සම්ප්‍රදායික චීන අක්ෂර සරල චීන අක්ෂරවලට පරිවර්තනය කරන්න"
-            }
-          },
-          "tooltip": "චීන අක්ෂර සම්ප්‍රදායික හෝ සරල අක්ෂරවලට පරිවර්තනය කරන්න"
-        },
-        "translation": {
-          "label": "ගී පද පරිවර්තනය",
-          "tooltip": "ගී පද පරිවර්තනය කර, පරිවර්තිත ප්‍රතිඵලය පේළියෙන් පේළිය පෙන්වන්න.",
-          "enabled": {
-            "label": "පරිවර්තනය සක්‍රීය කරන්න",
-            "tooltip": "එක් එක් මුල් ගී පද පේළියට පහළින් පරිවර්තිත පේළියක් පෙන්වන්න."
-          },
-          "provider": {
-            "label": "සපයන්නා",
-            "tooltip": "පරිවර්තනය සඳහා භාවිත කළ යුතු සේවාව."
-          },
-          "target-language": {
-            "label": "ඉලක්ක භාෂාව",
-            "tooltip": "ගී පද පරිවර්තනය කළ යුතු භාෂාව."
-          },
-          "configure": {
-            "label": "API යතුර සහ ආකෘතිය වින්‍යාස කරන්න…",
-            "tooltip": "සපයන්නාට විශේෂිත පරිවර්තන විකල්ප සකසන්න."
-          },
-          "clear-cache": {
-            "label": "පරිවර්තන හැඹිලිය ඉවත් කරන්න",
-            "tooltip": "ඩිස්කයේ ගබඩා කර ඇති සියලුම හැඹිලි පරිවර්තන මකන්න."
-          },
-          "providers": {
-            "shared": {
-              "api-key": "API යතුර",
-              "model": "ආකෘතිය"
-            },
-            "openai-compatible": {
-              "name": "OpenAI අනුකූල",
-              "prompt-title": "OpenAI-අනුකූල සැකසුම්",
-              "prompt-label": "Ollama ඇතුළු OpenAI-අනුකූල සේවාදායක භාවිත කරන්න (පාදක URL http://127.0.0.1:11434/v1, API මාදිලිය auto හෝ chat-completions).",
-              "base-url": "පාදක URL",
-              "api-mode": "API මාදිලිය (responses / auto / chat-completions)"
-            },
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-title": "Anthropic සැකසුම්",
-              "prompt-label": "Anthropic හි මුල් Messages API භාවිත කරයි."
-            },
-            "gemini": {
-              "name": "Google Gemini",
-              "prompt-title": "Gemini සැකසුම්",
-              "prompt-label": "Google හි Generative Language API (generateContent) භාවිත කරයි."
-            },
-            "local-cli": {
-              "name": "දේශීය CLI",
-              "prompt-title": "දේශීය CLI සැකසුම්",
-              "prompt-label": "දේශීයව ලොග් වූ Claude Code, Codex, හෝ Gemini CLI භාවිත කරන්න. විධානය සහ ආකෘතිය ස්වයංක්‍රීයයි; CLI එහිම ලොග් වූ පෙරනිමිය භාවිත කරයි.",
-              "engine": "දේශීය CLI",
-              "engine-claude": "Claude Code",
-              "engine-codex": "Codex",
-              "engine-gemini": "Gemini CLI",
-              "command": "විධානය",
-              "timeout": "කාල සීමාව තත්පර (15-600)"
-            },
-            "google-translate": {
-              "name": "Google Translate",
-              "prompt-title": "Google Translate සැකසුම්",
-              "prompt-label": "නිල නොවන නොමිලේ Google Translate endpoint භාවිත කරයි. API යතුරක් අවශ්‍ය නැත, නමුත් Google එයට අනුපාත සීමා පැනවිය හැක.",
-              "host": "හොස්ට්"
-            }
-          }
-        },
-        "show-custom-search-button": {
-          "label": "අභිරුචි සෙවුම් බොත්තම පෙන්වන්න",
-          "tooltip": "වත්මන් ගීතය සඳහා සෙවුම් විමසුම සහ ගායකයා වෙනස් කිරීමට ඉඩ දෙන සෙවුම් බොත්තමක් ගී පද තෝරනයේ පෙන්වන්න."
-        },
-        "provider-priority": {
-          "tooltip": "සපයන්නන් මෙම අනුපිළිවෙලින් උත්සාහ කෙරේ: වත්මන් ගීතය සඳහා ගී පද ඇති පළමු සපයන්නා ජය ගනී. නැවත අනුපිළිවෙලට සැකසීමට ඊතල භාවිත කරන්න."
-        },
-        "prefer-synced": {
-          "tooltip": "ඕනෑම ගී පද ඇති පළමු සපයන්නා වෙනුවට, කාලයට සමමුහුර්ත වූ ගී පද ඇති ලැයිස්තුවේ පළමු සපයන්නා තෝරන්න."
-        },
         "previous-provider": {
           "tooltip": "පෙර සපයන්නා"
         },
@@ -1437,9 +1807,6 @@
         },
         "unstar-provider": {
           "tooltip": "මෙම සපයන්නා මෙම ගීතයට අමුණා තැබීම නවත්වන්න."
-        },
-        "use-priority-list": {
-          "tooltip": "පහත අනුපිළිවෙලින් සපයන්නන් උත්සාහ කරන්න. ඒ වෙනුවට ගී පදවලට තීරණය කිරීමට ඉඩ දීමට මෙය අක්‍රීය කරන්න: ගීතය සඳහා හොඳම ගී පද ඇති සපයන්නා ජය ගනී."
         }
       },
       "name": "සමමුහුර්ත ගී පද",
@@ -1447,31 +1814,385 @@
         "fetching": "ලබා ගනිමින්...",
         "normal": "ගී පද නැවත ලබා ගන්න"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - කාල සීමාව නොගැලපීම නිසා ගී පද සමමුහුර්ත නොවිය හැක.",
-        "inexact": "⚠️ - මෙම ගීතයේ ගී පද නිවැරදි නොවිය හැක",
-        "instrumental": "⚠️ - මෙය වාදන ගීතයකි"
-      },
       "settings": {
-        "precise-timing": "නිවැරදි වේලාව",
-        "show-inexact": "නිවැරදි නොවන ගී පද පෙන්වන්න",
-        "show-time-codes": "වේලා කේත පෙන්වන්න",
-        "romanization": "ගී පද රෝමානුකරණය කරන්න",
-        "line-effect": "පේළි ආචරණය",
-        "effect": {
-          "fancy": "අලංකාර",
-          "scale": "පරිමාණය",
-          "offset": "විස්ථාපනය",
-          "focus": "අවධානය"
+        "preferredProvider": {
+          "label": "මුල් තේරීමේ සපයන්නා",
+          "description": "සමාන ලෙස සම්පූර්ණ ගීත පද ඇති සපයන්නන් අතර සමානතාව බිඳ දමයි; වර්ග අනුපිළිවෙළ තවමත් ප්‍රමුඛ වේ.",
+          "options": {
+            "auto": "ලබාගත හැකි හොඳම",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "සමමුහුර්ත ගී පදවලට මුල් තැන දෙන්න",
-        "provider-priority": "සපයන්නා ප්‍රමුඛතාව",
-        "use-priority-list": "ප්‍රමුඛතා ලැයිස්තුව භාවිත කරන්න"
-      }
+        "lineEffect": {
+          "label": "වත්මන් පේළි ප්‍රයෝගය",
+          "options": {
+            "fancy": "සැරසිලි සහිත (දීප්තිය)",
+            "scale": "පරිමාණය",
+            "offset": "විස්ථාපනය",
+            "focus": "කේන්ද්‍රීකරණය (අනෙක් ඒවා අපැහැදිලි කරන්න)"
+          }
+        },
+        "gapText": {
+          "label": "වාද්‍යමය විරාම",
+          "options": {
+            "dots": "ජීවමාන ලකුණු",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "පුද්ගලික"
+          }
+        },
+        "showTimeCodes": {
+          "label": "කාල කේත පෙන්වන්න"
+        },
+        "offsetMs": {
+          "label": "කාල විස්ථාපනය",
+          "description": "ධන අගයන් පේළි කලින් පෙන්වයි."
+        },
+        "romanization": {
+          "label": "ගීත පද රෝමනකරණය කරන්න"
+        },
+        "convertChinese": {
+          "label": "චීන අක්ෂර",
+          "options": {
+            "off": "වන්නේ පරිදිම තබන්න",
+            "s2t": "සරලකරණය → සාම්ප්‍රදායික",
+            "t2s": "සාම්ප්‍රදායික → සරලකරණය කළ"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "නිවැරදි නොවුණත් ගීත පද පෙන්වන්න",
+          "description": "වඩා ලිහිල් සෙවීම්ද අත්හදා බලන්න; සමහර විට ගීතයේ වෙනස් අනුවාදයක්ද ගැළපෙන්නට පුළුවන."
+        },
+        "usePriorityList": {
+          "label": "ප්‍රදායකයන්ගේ අනුපිළිවෙළ අනුගමනය කරන්න",
+          "description": "වඩාත් සම්පූර්ණ ප්‍රතිඵලය වෙනුවට පහත ලැයිස්තුව භාවිත කරන්න: අනුපිළිවෙළේ ගීත පද සහිත පළමු ප්‍රදායකය ජයගනී. මෙය ප්‍රතිඵලයේ ගුණාත්මකභාවය අනුව (පද සමඟ සම්බන්ධීකරණය කළ, කාලය සමඟ සම්බන්ධීකරණය කළ, නිල පරිවර්තන) ප්‍රදායකයන් ශ්‍රේණිගත කරන අතර, ප්‍රියත ප්‍රදායකය සමාන තත්ත්වයන් තීරණය කරයි."
+        },
+        "providerPriority": {
+          "label": "ප්‍රදායක අනුපිළිවෙළ",
+          "description": "අනුපිළිවෙළ අනුගමනය කළ විට ඉහළ සිට පහළ දෙසට අත්හදා බලයි; එසේ නොමැති නම් සමානතා බිඳීමට භාවිත කරයි. ලැයිස්තුවේ නොමැති ප්‍රදායකයන් අවසානයේදී අත්හදා බලයි.",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "නිශ්චිත පේළි කාල නියමය",
+          "description": "පේළියක් එහිම අවසාන කාලයේදී අවසන් කරයි. නිවැරදි නොකළ විට, ඊළඟ පේළිය ආරම්භ වන තුරු එය පැහැදිලිව පෙන්වනු ලැබේ; මෙය කපා දමා ඇති කාල නියමයන් සහිත ප්‍රදායකයන් සුමට කරයි."
+        },
+        "lyricsFontSize": {
+          "label": "ගීත පද ප්‍රමාණය",
+          "options": {
+            "small": "පුංචි",
+            "medium": "මධ්‍යම",
+            "large": "විශාල"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "පුද්ගලික සෙවීම පෙන්වන්න",
+          "description": "වත්මන් ගීතය සඳහා ඔබේම මාතෘකාව සහ කලාකරු භාවිතයෙන් සෙවීමට ගීත පද තෝරාගැනීමේ කොටසේ ඇති බොත්තමක්; එක් එක් ගීතය සඳහා මෙය මතක තබාගනී."
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "ප්‍රොක්සි නොමැති \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 ගීත පද",
+          "description": "පොදු බ්‍රවුස් ප්‍රොක්සි හරහා නොව, \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 හිමි ගීත පද සෘජුවම ලබාගන්න. මෙය නිවැරදි නොකළහොත් පළමුව ප්‍රොක්සිවලින් ඉල්ලා, ඉන්පසු සෘජු ඉල්ලීමකට මාරු වේ."
+        },
+        "translationEnabled": {
+          "label": "ගීත පද පරිවර්තනය කරන්න",
+          "description": "ගීත පද ටැබ් එකේ පෙන්වනු ලබන ගීත පද පරිවර්තනය කර, ඉල්ලීමක් මත යෙදුමේ API මඟින් පරිවර්තනය කරන්න."
+        },
+        "translationProvider": {
+          "label": "පරිවර්තන සපයන්නා",
+          "options": {
+            "openai-compatible": "OpenAI-සමාන",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "ස්ථානීය CLI",
+            "google-translate": "Google Translate"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "පරිවර්තනය කරන්න",
+          "description": "මෙය පෙරනිමිව යෙදුමේ භාෂාවයි. දැනටමත් එම භාෂාවෙන් ඇති ගීත පද පරිවර්තනය කළද ඒවා වෙනස් නොවී ආපසු ලබා දෙයි.",
+          "options": {
+            "auto": "යෙදුමේ භාෂාව",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "OpenAI-සමාන මූලික URL",
+          "description": "OpenAI-සමාන ඕනෑම සේවාදායකයක්; /responses සහ /chat/completions සහාය ලැබේ."
+        },
+        "openaiApiKey": {
+          "label": "API යතුර"
+        },
+        "openaiModel": {
+          "label": "මාදෙල්"
+        },
+        "openaiApiMode": {
+          "label": "API මාදිලිය",
+          "options": {
+            "auto": "ස්වයංක්‍රීය",
+            "responses": "Responses API",
+            "chat-completions": "Chat completions"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "Anthropic API යතුර"
+        },
+        "anthropicModel": {
+          "label": "Anthropic මාදෙල්"
+        },
+        "geminiApiKey": {
+          "label": "Gemini API යතුර"
+        },
+        "geminiModel": {
+          "label": "Gemini මාදෙල්"
+        },
+        "localCliEngine": {
+          "label": "ස්ථානීය CLI",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "පරිද්ධිය",
+          "description": "දියත් කළ යුතු ක්‍රියාත්මක කළ හැකි ප්‍රොග්‍රාමය (මෙලෙස: එන්ජිමේ පරිද්ධිය)."
+        },
+        "localCliModel": {
+          "label": "මාදෙල්",
+          "description": "CLI වෙත යොමු කරන විකල්ප මාදෙල්."
+        },
+        "localCliTimeoutSeconds": {
+          "label": "කාලසීමාව"
+        },
+        "googleTranslateHost": {
+          "label": "Google Translate හෝස්ට්",
+          "description": "translate.google.co.jp වැනි කලාපීය හෝස්ට් එකක්, නැතහොත් ඔබේම Google Translate මිරර් එකක්."
+        },
+        "lyricsTypePriority": {
+          "label": "ගීත පද වර්ග අනුපිළිවෙළ",
+          "description": "ගීත පද මෙම අනුපිළිවෙළින් වර්ග අනුව තෝරාගනු ලැබේ: වචනයෙන් වචනයට ලැබෙන ප්‍රතිඵලයක් කාලයට සමගාමී ප්‍රතිඵලයකට වඩා ප්‍රමුඛ වන අතර, එය සාමාන්‍ය පෙළ කොටසකටත් වඩා ප්‍රමුඛ වේ. එකම වර්ගයේ ගීත පද සපයන සපයන්නන් තෝරාගනු ලබන්නේ සපයන්නන්ගේ අනුපිළිවෙළ අනුවය.",
+          "options": {
+            "word": "වචනයෙන් වචනයට",
+            "synced": "කාලයට සමගාමී",
+            "plain": "සාමාන්‍ය"
+          }
+        },
+        "lyricsStyle": {
+          "label": "ගීත පද ශෛලිය",
+          "description": "Apple Music විසින් ගීත පද ඇපයේම වචනයෙන් වචනයට කැරොකේ රෙන්ඩරරය භාවිතයෙන් ඇඳේ. පේළි ප්‍රතිඵල සහ ගීත පද ප්‍රමාණය අදාළ වන්නේ සම්මත ශෛලියට පමණි.",
+          "options": {
+            "standard": "සම්මත",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "පරිශීලක-නිර්මිත විරාම පෙළ",
+          "description": "පේළියක ගීත පද නොමැති විට ඉහත තේරීම වෙනුවට පෙන්වයි; තේරීම පවත්වාගෙන යාමට හිස්ව තබන්න.",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "ජපන්"
+        },
+        "romanizeKorean": {
+          "label": "කොරියානු"
+        },
+        "romanizeChinese": {
+          "label": "චීන"
+        },
+        "romanizeThai": {
+          "label": "තායි"
+        },
+        "romanizeBengali": {
+          "label": "බෙංගාලි"
+        },
+        "romanizeHindi": {
+          "label": "හින්දි"
+        },
+        "romanizeArabic": {
+          "label": "අරාබි"
+        },
+        "romanizeHebrew": {
+          "label": "හෙබ්‍රූ"
+        },
+        "romanizeCyrillic": {
+          "label": "සිරිලික්"
+        },
+        "romanizationMigrated": {
+          "label": "රෝමානුකරණ සැකසුම් මාරු කර ඇත"
+        },
+        "romanizeTamil": {
+          "label": "තාමිල්"
+        },
+        "romanizeTelugu": {
+          "label": "තෙලුගු"
+        },
+        "romanizeKannada": {
+          "label": "කන්නඩා"
+        },
+        "romanizeMalayalam": {
+          "label": "මලයාලම්"
+        },
+        "romanizeGujarati": {
+          "label": "ගුජරාති"
+        },
+        "romanizePunjabi": {
+          "label": "පංජාබි"
+        },
+        "romanizeOdia": {
+          "label": "ඕඩියා"
+        },
+        "romanizePersian": {
+          "label": "පර්සියානු"
+        },
+        "romanizeUrdu": {
+          "label": "උර්දූ"
+        },
+        "romanizeGreek": {
+          "label": "ග්‍රීක"
+        },
+        "romanizeArmenian": {
+          "label": "අර්මේනියානු"
+        },
+        "romanizeGeorgian": {
+          "label": "ජෝර්ජියානු"
+        },
+        "romanizationScripts": {
+          "label": "භාෂා",
+          "description": "මෙම ලිපි රටා මඟින් ලිවූ ගීත පදවලට මුල් පිටපත යට රෝමකරණය කළ පේළියක් ලැබේ.",
+          "options": {
+            "ja": "ජපන්",
+            "ko": "කොරියානු",
+            "zh": "චීන",
+            "th": "තායි",
+            "bn": "බෙංගාලි",
+            "hi": "හින්දි",
+            "ta": "තාමිල්",
+            "te": "තෙලුගු",
+            "kn": "කන්නඩා",
+            "ml": "මලයාලම්",
+            "gu": "ගුජරාති",
+            "pa": "පංජාබි",
+            "or": "ඕඩියා",
+            "ar": "අරාබි",
+            "fa": "පර්සියානු",
+            "ur": "උර්දූ",
+            "he": "හෙබ්‍රූ",
+            "el": "ග්‍රීක",
+            "hy": "අර්මේනියානු",
+            "ka": "ජෝර්ජියානු",
+            "ru": "සිරිලික්"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "රෝමානුකරණ භාෂා ස්ථානාන්තරණය කර ඇත"
+        },
+        "convertJapanese": {
+          "label": "ජපන් අක්ෂර",
+          "description": "කුරොෂිරෝ කැන්ජි අක්ෂර පදසම්භාවයේ පාඨන අනුව ප්‍රතිස්ථාපනය කරයි. නම් සහ අපැහැදිලි වචන වැරදිව කියවිය හැකිය; ජපන් පදසම්භාවය (මෙගාබයිට් 17ක් පමණ) පළමු වරට භාවිත කරන විට බාගනු ලැබේ.",
+          "options": {
+            "off": "විදිමත්ව තබන්න",
+            "hiragana": "කැන්ජි → හිරගානා",
+            "katakana": "කැන්ජි → කටාකානා"
+          }
+        }
+      },
+      "nothing-playing": "කිසිවක් ප්‍රසාරණය නොවේ",
+      "found": {
+        "words": "වචන සමඟ සම්බන්ධ කළ ගීත පද",
+        "synced": "සම්බන්ධ කළ ගීත පද",
+        "plain": "ගීත පද, කාලය සමඟ සම්බන්ධ නොකළ"
+      },
+      "picker": "ගීත පද සපයන්නා",
+      "star": "මේ ගීතයට සෑම විටම {{provider}} භාවිත කරන්න",
+      "custom-search": {
+        "open": "ඔබේම මාතෘකාව සහ කලාකරු සමඟ සෙවීම",
+        "title": "ශීර්ෂකය",
+        "artist": "කලාකරු",
+        "clear": "පිරිසිදු කරන්න",
+        "cancel": "අවලංගු කරන්න",
+        "submit": "සෙවීම"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "පරිවර්තන කැෂ් පිරිසිදු කරන්න",
+          "description": "ඩිස්ක් මත ගබඩා කර ඇති සියලුම කැෂ් කළ පරිවර්තන මකා දමන්න.",
+          "done": "{{count}} කැෂ් කළ පරිවර්තන මකා දමා ඇත"
+        }
+      },
+      "resume": "වත්මන් පේළියට ආපසු යන්න",
+      "instrumental": "වාද්‍ය පසුබිම"
     },
     "taskbar-mediacontrol": {
       "description": "ඔබේ Windows කාර්ය තීරුවෙන් ධාවනය පාලනය කරන්න",
-      "name": "කාර්ය තීරු මාධ්‍ය පාලනය"
+      "name": "කාර්ය තීරු මාධ්‍ය පාලනය",
+      "pause": "විරාමය",
+      "play": "වාදනය කරන්න",
+      "dislike": "නොකැමැත්ත",
+      "like": "කැමැත්ත"
     },
     "toast-autoclose": {
       "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 ටෝස්ට් තත්පර තුනකින් ස්වයංක්‍රීයව වසන්න",
@@ -1484,32 +2205,10 @@
     "transparent-player": {
       "description": "යෙදුම් කවුළුව විනිවිද පෙනෙන ලෙස සකසයි",
       "name": "විනිවිද පෙනෙන වාදකය",
-      "menu": {
+      "settings": {
         "opacity": {
           "label": "අපාරදර්ශීතාව",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
-        },
-        "type": {
-          "label": "වර්ගය",
-          "submenu": {
-            "acrylic": "ඇක්‍රිලික්",
-            "content": "අන්තර්ගතය",
-            "fullscreen-ui": "පූර්ණ තිර UI",
-            "mica": "මයිකා",
-            "tabbed": "ටැබ් සහිත",
-            "under-page": "පිටුව යටින්",
-            "under-window": "කවුළුව යටින්",
-            "window": "කවුළුව",
-            "none": "කිසිවක් නැත"
-          }
-        }
-      },
-      "settings": {
-        "type-description": "කවුළු විනිවිදභාවය සඳහා භාවිත කරන පසුබිම් ද්‍රව්‍යය",
-        "opacity": {
-          "label": "අපාරදර්ශීතාව"
+          "description": "වින්ඩෝ හරහා ඩෙස්ක්ටොප් කොපමණ පෙනෙන්නේද"
         },
         "type": {
           "label": "වර්ගය",
@@ -1526,11 +2225,20 @@
             "none": "කිසිවක් නැත"
           }
         }
+      },
+      "menu": {
+        "settings": "පාරදර්ශක ප්ලේයර් සැකසුම්…"
       }
     },
     "tuna-obs": {
       "description": "OBS හි Tuna ප්ලගිනය සමඟ ඒකාබද්ධතාව",
-      "name": "Tuna OBS"
+      "name": "Tuna OBS",
+      "settings": {
+        "port": {
+          "label": "Tuna පෝට්",
+          "description": "OBS තුළ Tuna වෙබ් සේවාදායක මූලාශ්‍රයේ පෝට්."
+        }
+      }
     },
     "unobtrusive-player": {
       "description": "ගීතයක් වාදනය කරන විට වාදකය මතු වීම වළක්වයි",
@@ -1538,29 +2246,11 @@
     },
     "video-toggle": {
       "description": "Video/Song මාදිලිය අතර මාරු වීමට බොත්තමක් එකතු කරයි. සම්පූර්ණ video ටැබය ඉවත් කිරීමට ද අවශ්‍ය නම් හැක",
-      "menu": {
-        "align": {
-          "label": "පෙළගැස්ම",
-          "submenu": {
-            "left": "වම",
-            "middle": "මැද",
-            "right": "දකුණ"
-          }
-        },
-        "force-hide": "video ටැබය බලෙන් ඉවත් කරන්න",
-        "mode": {
-          "label": "මාදිලිය",
-          "submenu": {
-            "custom": "අභිරුචි මාරුව",
-            "disabled": "අක්‍රීයයි",
-            "native": "ස්වදේශීය ටොගලය"
-          }
-        }
-      },
       "name": "වීඩියෝ ටොගලය",
       "templates": {
         "button-song": "ගීතය",
-        "button-video": "වීඩියෝව"
+        "button-video": "වීඩියෝව",
+        "group": "පෙන්වන්න"
       },
       "settings": {
         "mode": {
@@ -1580,36 +2270,154 @@
           }
         },
         "forceHide": {
-          "label": "video ටැබය බලෙන් ඉවත් කරන්න"
+          "label": "video ටැබය බලෙන් ඉවත් කරන්න",
+          "description": "පෝලිම සහ ගීත පද සම්පූර්ණ ප්ලේයර් පිටුව අත්කර ගනී."
+        },
+        "hideVideo": {
+          "label": "වීඩියෝව වෙනුවට කවර කලාකෘතිය පෙන්වන්න",
+          "description": "ස්විච් භාවිත කළ විට මෙය මතක තබා ගනී."
         }
+      },
+      "menu": {
+        "open": "වීඩියෝ ස්විච් සැකසුම්…"
       }
     },
     "visualizer": {
       "description": "ප්ලේයරයට දෘශ්‍යකරණයක් එකතු කරයි",
-      "menu": {
-        "visualizer-type": "දෘශ්‍යකරණ වර්ගය"
-      },
       "name": "දෘශ්‍යකරණය",
       "settings": {
         "preset": {
-          "label": "පෙර සැකසුම"
+          "label": "පෙර සැකසුම",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "මිශ්‍ර කාලය",
-        "effect": "බලපෑම",
-        "accuracy": "නිරවද්‍යතාව",
-        "max-height": "උපරිම උස",
-        "max-size": "උපරිම ප්‍රමාණය",
-        "line-width": "රේඛා පළල",
-        "color": "වර්ණය",
-        "shadow-blur": "සෙවනැලි බොඳවීම",
-        "shadow-color": "සෙවනැලි වර්ණය",
-        "fade-side": "පැති මැකීම",
-        "prettify": "අලංකාර කරන්න",
-        "prettify-description": "තීරු දාර දෙසට අඩු කරන්න",
-        "dottify": "තිත් කරන්න",
-        "dottify-description": "අඛණ්ඩ රේඛාවක් වෙනුවට තිත් අඳින්න",
-        "horizontal-align": "තිරස් පෙළගැස්ම",
-        "vertical-align": "සිරස් පෙළගැස්ම",
         "blendTimeInSeconds": {
           "label": "මිශ්‍ර කාලය"
         },
@@ -1623,13 +2431,15 @@
           "label": "රේඛා පළල"
         },
         "vudioColor": {
-          "label": "වර්ණය"
+          "label": "වර්ණය",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "සෙවනැලි බොඳවීම"
         },
         "vudioShadowColor": {
-          "label": "සෙවනැලි වර්ණය"
+          "label": "සෙවනැලි වර්ණය",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "පැති මැකීම"
@@ -1643,47 +2453,293 @@
           "description": "අඛණ්ඩ රේඛාවක් වෙනුවට තිත් අඳින්න"
         },
         "vudioHorizontalAlign": {
-          "label": "තිරස් පෙළගැස්ම"
+          "label": "තිරස් පෙළගැස්ම",
+          "options": {
+            "left": "වම",
+            "center": "මැද",
+            "right": "දකුණ"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "සිරස් පෙළගැස්ම"
+          "label": "සිරස් පෙළගැස්ම",
+          "options": {
+            "top": "ඉහළ",
+            "middle": "මැද",
+            "bottom": "පහළ"
+          }
+        },
+        "type": {
+          "label": "විෂුවලයිසර",
+          "options": {
+            "butterchurn": "Milkdrop (butterchurn)",
+            "bars": "බාර්",
+            "wave": "තරංගය",
+            "vudio": "Vudio",
+            "wavy": "Wavy",
+            "circles": "වටරැස්",
+            "experimental": "පරීක්ෂණාත්මක",
+            "spider-verse": "Spider-Verse",
+            "disco-ball": "ඩිස්කෝ බෝලය",
+            "snowfall": "හිම වැටීම",
+            "retro-bars": "රෙට්‍රෝ බාර්"
+          }
+        },
+        "songTitle": {
+          "label": "තීරු මාරු වූ විට එහි නාමය පෙන්වන්න"
+        },
+        "vudioEffect": {
+          "label": "ප්‍රතිඵලය",
+          "options": {
+            "lighting": "ආලෝකකරණය",
+            "waveform": "තරංග රූපය",
+            "circlewave": "වටකුරු රැල්ල",
+            "circlebar": "වටකුරු දණ්ඩ"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "දුරස්ථභාවය",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "ඇනිමේෂන්",
+          "description": "Wave ඇනිමේෂන්වල JSON ලැයිස්තුවක් ({ type, config }), pear-desktop හි ඇති පරිදි: Cubes, Circles, Lines, Glob, Arcs, Flower, Square, Turntable, Wave, Shine."
+        },
+        "wavyLineWidth": {
+          "label": "රේඛාවේ පළල"
+        },
+        "barsVariant": {
+          "label": "විකල්පය",
+          "options": {
+            "rgb": "RGB",
+            "accent": "අවධානය",
+            "palette": "පැලට්",
+            "dancing-palette": "නටන පැලට්"
+          }
+        },
+        "barsBarWidth": {
+          "label": "දණ්ඩේ පළල"
+        },
+        "barsGap": {
+          "label": "බාර් අතර හිඩැස"
+        },
+        "circlesVariant": {
+          "label": "විකල්පය",
+          "options": {
+            "rgb": "RGB",
+            "accent": "අක්සෙන්ට්",
+            "palette": "පැලට්",
+            "party": "පාටිය",
+            "bubbles": "බබල්ස්",
+            "twice": "දෙගුණයෙන්",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "විකල්පය",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "සංවේදීතාව"
         }
+      },
+      "menu": {
+        "settings": "විෂුවලයිසර සැකසුම්"
       }
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "උච්චාරණය ඇතුළත් කරන්න",
         "includePronunciation": {
-          "label": "උච්චාරණය ඇතුළත් කරන්න"
+          "label": "උච්චාරණය ඇතුළත් කරන්න",
+          "description": "ගීත පදවල රෝමනීකරණය කළ පේළියක් ඇති නම් එය භාවිත කරන්න."
+        },
+        "maxLength": {
+          "label": "උපරිම දිග",
+          "description": "මෙනු පටියේ පෙන්වන අක්ෂර; 0 කළහොත් මාතෘකාව සඟවයි."
         }
+      },
+      "name": "ස්ථිති පටියේ ගීත පද",
+      "description": "වර්තමාන සම්බන්ධීකරණය කළ ගීත පද පේළිය macOS මෙනු පටියේ පෙන්වයි. සම්බන්ධීකරණය කළ ගීත පද අවශ්‍ය වේ.",
+      "menu": {
+        "max-length": "උපරිම දිග"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "බහු-උපාංග පොප්අප් වසන්න",
       "description": "වෙනත් උපාංගයක ප්ලේබැක් ආරම්භ වන විට දිස්වන \"මෙම උපාංගයේ සවන් දෙන්න\" පොප්අප් ස්වයංක්‍රීයව වසයි."
     },
-    "memory-saver": {
-      "description": "කවුළුව සැඟවී ඇති විට, ඒවා සීමාවක් ඉක්මවා වැඩුණු පසු රෙන්ඩරර්ගේ සම්පත් හැඹිලි ඉවත් කරයි",
-      "name": "මතක සුරකිනය",
+    "media-controls": {
+      "name": "මාධ්‍ය පාලනාංග",
+      "description": "ඔබේ ඩෙස්ක්ටොප්හි මාධ්‍ය විජට් සහ යතුරු මඟින් ප්ලේබැක් පාලනය කරන්න (MPRIS)."
+    },
+    "tray": {
+      "name": "ට්‍රේ සංකේතය",
+      "description": "ප්‍රතිනිෂ්පාදන පාලක සහ පද්ධති ට්‍රේහි වත්මන් ගීතය.",
       "settings": {
-        "threshold": "හැඹිලි සීමාව",
-        "threshold-description": "කවුළුව සැඟවී ඇති විට ඒවායේ සජීවී මතකය මෙය ඉක්මවන විට හැඹිලි ඉවත් කරන්න",
-        "thresholdMB": {
-          "label": "හැඹිලි සීමාව",
-          "description": "කවුළුව සැඟවී ඇති විට ඒවායේ සජීවී මතකය මෙය ඉක්මවන විට හැඹිලි ඉවත් කරන්න"
+        "closeToTray": {
+          "label": "ට්‍රේට සමීප කරන්න",
+          "description": "වින්ඩෝ අවසන් කළද සංගීතය පසුබිමේ වාදනය වීම දිගටම පවතී."
+        },
+        "clickToToggle": {
+          "label": "බාගැසීමෙන් වින්ඩෝ පෙන්වීම හෝ සඟවීම සිදු වේ"
+        },
+        "clickPlayPause": {
+          "label": "බාගැසීමෙන් වාදනය හෝ නවත්වීම සිදු වේ"
+        },
+        "moveToCurrentDesktop": {
+          "label": "වත්මන් ඩෙස්ක්ටොප් එකේ වින්ඩෝ පෙන්වන්න"
+        },
+        "forceWhiteIcons": {
+          "label": "සුදු ට්‍රේ සංකේත අනිවාර්යයෙන් භාවිත කරන්න"
+        },
+        "clickAction": {
+          "label": "බාගැසීමේ ක්‍රියාව",
+          "description": "ට්‍රේ සංකේතය බාගැසීමෙන් සිදු වන්නේ කුමක්ද.",
+          "options": {
+            "toggle": "වින්ඩෝ සවි/අසවි කරන්න",
+            "play-pause": "ක්‍රීඩා කරන්න හෝ නවත්වා තබන්න"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "ක්ලික් ක්‍රියාව මාරු කර ඇත"
+        },
+        "showAtStartup": {
+          "label": "ආරම්භයේදී වින්ඩෝ පෙන්වන්න",
+          "description": "නිවැරදි: ට්‍රේ තුළ සැඟවී ආරම්භ කරන්න (ට්‍රේ අයිකන ප්ලග්-ইන් අවශ්‍යයි; එසේ නොමැති නම් වින්ඩෝ සාමාන්‍යයෙන් පෙන්වයි)."
+        },
+        "startupMigrated": {
+          "label": "ආරම්භක සැකසුම් මාරු කර ඇත"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "AI අනවශ්‍ය කොටස් පැහැර යන්න",
+      "description": "මූලපද, ඔබේම ලැයිස්තු සහ ප්‍රජා ලැයිස්තුවක් භාවිතයෙන් AI මඟින් නිර්මාණය කළ ගීත පැහැර යමින් සඟවයි.",
+      "settings": {
+        "hideInPages": {
+          "label": "පිටුවල සඟවන්න",
+          "description": "සෙවීම්, මුල් පිටුව, ගවේෂණය, පුස්තකාලය සහ සංගීත ලැයිස්තු තුළ සලකුණු කළ ගීත සඟවයි."
+        },
+        "reportFeedback": {
+          "label": "මැනවිම සඳහා \"අන්තරේස් නැහැ\" යන්න යවන්න",
+          "description": "සලකුණු කළ මුල් පිටුවේ සහ ගවේෂණ කාඩ් සඳහා ස්ථිර ප්‍රතිචාරයක් යවයි. මෙය සෙමින් ක්‍රියා කරයි, සීමිත වන අතර පෙරනිමිව අක්‍රියව පවතී."
+        },
+        "communityList": {
+          "label": "සමුදායේ ලැයිස්තුව භාවිත කරන්න",
+          "description": "සලකුණු කළ නාලිකා සහ ගීතවල බාගත කළ ලැයිස්තුව සමඟ ගැළපේ."
+        },
+        "keywords": {
+          "label": "වැළැක්වෂිත ප්‍රධාන වචන",
+          "description": "ශීර්ෂකයේ හෝ නාලිකා නමේ මේවායින් එකක් සම්පූර්ණ වචනයක් ලෙස අඩංගු ගීත පහර දෙයි (උදාහරණයක් ලෙස, “AI cover”).",
+          "placeholder": "AI cover"
+        },
+        "userBlock": {
+          "label": "වැළැක්වෂිත නාලිකා",
+          "description": "හැමදාම පෙරීමට ලක්වන නාලිකා හඳුනාගැනීම් (UC…), ගීත හඳුනාගැනීම් හෝ නිශ්චිත නාලිකා නම්.",
+          "placeholder": "UC…, ට්‍රැක් හඳුනාගැනීම හෝ නාලිකා නම"
+        },
+        "userAllow": {
+          "label": "අවසර ලැබූ නාලිකා",
+          "description": "නාලිකා හඳුනාගැනීම් (UC…), ට්‍රැක් හඳුනාගැනීමක් හෝ කිසිදා පෙරහන් නොකෙරෙන නිශ්චිත නාලිකා නම්. ලැයිස්තු සහ කීවර්ඩ්වලට වඩා මෙය සෑම විටම ප්‍රමුඛ වේ.",
+          "placeholder": "UC…, ට්‍රැක් හඳුනාගැනීම හෝ නාලිකා නම"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "දැන් බාගත ලැයිස්තුව ලබාගන්න",
+          "description": "සමුදායේ ලැයිස්තුව නැවත ලබාගනී."
+        },
+        "clearCache": {
+          "label": "සුරක්ෂිත කර ඇති දත්ත පිරිසිදු කරන්න",
+          "description": "සුරක්ෂිත කර ඇති ලැයිස්තුව, මෑතකාලීන ගැළපීම් සහ ප්‍රතිචාර ඉතිහාසය ඉවත් කරයි."
+        },
+        "showRecent": {
+          "label": "මෑතකදී පෙරහන් කළ දේ පෙන්වන්න",
+          "description": "නවතම ගැළපීම් ඒවායේ හඳුනාගැනීම් සමඟ මෙම ප්ලගිනයේ තත්ත්ව පේළියේ පෙන්වයි."
+        },
+        "allowRecent": {
+          "label": "නවතම මෑතකාලීන ගැළපුමට අවසර දෙන්න",
+          "description": "“මෑතකදී පෙරහන් කළ දේ පෙන්වන්න” යන්නේ නවතම ඇතුළත් කිරීම අවසර ලැබුණු නාලිකාවලට එක් කර එය අමතක කරයි."
+        },
+        "removeRecent": {
+          "label": "නවතම මෑතකාලීන ගැළපුම අමතක කරන්න",
+          "description": "“මෑතකදී පෙරහන් කළ දේ පෙන්වන්න” යන්නේ නවතම ඇතුළත් කිරීම අවසර නොදී ඉවත් කරයි."
+        }
+      },
+      "status": {
+        "downloading": "බාගහමින්…",
+        "none": "මේ මොහොතේ කිසිදු ලැයිස්තුවක් චාර්ජ් කර නැත.",
+        "summary": "චාර්ජ් කර ඇත: {{channels}} නාලිකා, {{tracks}} ගීත ({{date}} දිනේ ලැයිස්තුව).",
+        "recent-none": "මේ දක්වා කිසිවක් පෙරහන් කර නැත.",
+        "recent": "මෑතකදී පෙරහන් කළ දේ ({{count}}): {{entries}}",
+        "recent-unknown": "“{{id}}” මෑතකදී පෙරහන් කළ ලැයිස්තුවේ නොමැත.",
+        "recent-allowed": "{{name}} ({{id}}) අවසර දී ඇත; එය නැවත පෙරීමට ලක් නොවේ.",
+        "recent-removed": "මෑතකදී පෙරිමි ලැයිස්තුවෙන් {{name}} ({{id}}) අමතක කළේය.",
+        "downloaded": "බාගත කළේය. {{summary}}",
+        "download-failed": "බාගත කිරීම අසාර්ථක විය; පැරණි ලැයිස්තුව පවත්වාගෙන ගියේය (විස්තර කොන්සෝලයේ ඇත).",
+        "cache-cleared": "කැෂ් පිරිසිදු කළේය. \"දැන් ලැයිස්තුව බාගත කරන්න\" යන්න ඔබ ක්ලික් නොකළත් (හෝ යෙදුම නැවත ආරම්භ නොකළත්) ප්‍රජා ලැයිස්තුව නිවී පවතී."
+      }
+    },
+    "audio-track": {
+      "name": "ආහාර ට්‍රැක්",
+      "description": "වීඩියෝවක කුමන ආහාර ට්‍රැක් ප්‍රකාශයට පත් වන්නේද සහ පෙරනිමිව කුමන එක ප්‍රමුඛ වන්නේද යන්න තෝරයි.",
+      "settings": {
+        "preferOriginal": {
+          "label": "මුල් ආහාරය ප්‍රමුඛ කරන්න",
+          "description": "ට්‍රැක් කිසිවක් තෝරා නොගෙන ඇති විට, ස්වයංක්‍රීයව ඩබ් කළ එක නොවන ට්‍රැක් භාවිත කරන්න."
+        },
+        "audioTrack": {
+          "label": "ආහාර ට්‍රැක්"
+        }
+      },
+      "menu": {
+        "label": "ආවාජ පථය…",
+        "automatic": "ස්වයංක්‍රීය",
+        "message": "කුමන ආවාජ පථයක් වාදනය කළ යුතුද?",
+        "prefer-original": "මුල් ආවාජයට ප්‍රමුඛත්වය දෙන්න"
+      },
+      "toast": {
+        "no-tracks": "මෙම වීඩියෝවෙහි ඇත්තේ එක් ආවාජ පථයක් පමණි."
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "ආවාජ පථය තෝරන්න…",
+          "description": "වත්මන් වීඩියෝව සඳහා පථයක් තෝරන්න, නැතහොත් ස්වයංක්‍රීය තෝරන්න."
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "කලවම් කිරීම යළි ආරම්භ කරන්න",
+      "description": "පටිපාටියේ අවසාන ගීතය යළි ආරම්භ වන විට, ප්‍රභවයේදී පටිපාටිය නැවතත් කලවම් කරයි.",
+      "settings": {
+        "shuffled": {
+          "label": "පටිපාටිය කලවම් කරන ලදී"
+        }
+      }
+    },
+    "needs": {
+      "status": "{{plugins}} අවශ්‍යයි"
     }
   },
   "settings-ui": {
-    "name": "සැකසුම් UI",
-    "description": "පැති තීරුවෙන් විවෘත වන යෙදුම-තුළ සැකසුම් පැනලයක් එකතු කරයි",
     "title": "සැකසුම්",
     "settings": {
       "show-button": "පැති තීරුවේ සැකසුම් පිවිසුම පෙන්වන්න",
-      "show-button-description": "පැති තීරුව පිරිසිදුව තබා ගැනීමට මෙය අක්‍රිය කරන්න; සැකසුම් තවමත් Navigation → Open Settings යටතේ ඇත.",
-      "separate-window": "සැකසුම් සැමවිටම වෙනම කවුළුවක විවෘත කරන්න",
-      "separate-window-description": "යෙදුම-තුළ පැනලය වෙනුවට, ට්‍රේ පිවිසුම මෙන් ස්වාධීන සැකසුම් කවුළුව විවෘත කරයි."
+      "separate-window": "සැකසුම් සැමවිටම වෙනම කවුළුවක විවෘත කරන්න"
     },
     "search-placeholder": "සැකසුම් සොයන්න",
     "search-results": "සෙවුම් ප්‍රතිඵල",
@@ -1696,7 +2752,6 @@
     "later": "පසුව",
     "restart-pill": "නැවත ආරම්භය",
     "restart-pill-hint": "නැවත ආරම්භ කිරීම අවශ්‍යයි",
-    "refresh-options": "විකල්ප නැවුම් කරන්න",
     "move-up": "ඉහළට ගෙනයන්න",
     "move-down": "පහළට ගෙනයන්න",
     "about": {
@@ -1740,23 +2795,62 @@
       },
       "about": {
         "label": "පිළිබඳව"
+      },
+      "performance": {
+        "label": "කාර්යක්ෂමතාව"
       }
     },
     "groups": {
-      "updates-session": "යාවත්කාලීන සහ සැසිය",
-      "startup-language": "ආරම්භය සහ භාෂාව",
       "interface": "අතුරුමුහුණත",
       "context-menu": "සන්දර්භ මෙනුව",
-      "window-title": "කවුළුව",
       "window": "කවුළුව",
       "system": "පද්ධතිය",
       "network": "ජාලය",
       "performance": "කාර්ය සාධනය",
       "configuration": "වින්‍යාසය",
-      "updates": "යාවත්කාලීන"
+      "updates": "යාවත්කාලීන",
+      "startup": "ආරම්භය",
+      "language": "භාෂාව",
+      "access": "ප්‍රවේශය",
+      "https": "HTTPS",
+      "blocklists": "වැළැක්වීමේ ලැයිස්තු",
+      "automatic-downloads": "ස්වයංක්‍රීය බාගැනීම්",
+      "programs": "සූත්‍රාංශ",
+      "in-the-window": "පින්නේ ඇති",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "පුද්ගලික ආකෘතිය",
+      "lyrics": "ගීත පද",
+      "site-features": "වෙබ් අඩවි ලක්ෂණ",
+      "equalizer": "සමානකාරකය",
+      "advanced": "උසස්",
+      "filters": "සෙ척ක්",
+      "translation": "පරිවර්තනය",
+      "openai-compatible": "OpenAI-සම්මත",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "ස්ථානීය CLI",
+      "google-translate": "Google Translate",
+      "wavy": "Wavy",
+      "bars": "බාර්",
+      "circles": "වටරැස්",
+      "experimental": "පරීක්ෂණාත්මක",
+      "disco-ball": "ඩිස්කෝ බෝලය",
+      "shared-links": "සාමාන්‍ය කැඳවුම් සබැඳි",
+      "mcp": "MCP",
+      "rendering": "රෙන්ඩරින්",
+      "theme": "තේමාව සහ වර්ණ",
+      "general": "සාමාන්‍ය",
+      "ambilight": "Ambilight",
+      "romanization": "රෝමනීකරණය",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "Scrobbling",
+      "background": "පසුබිම",
+      "memory": "මතකය"
     },
-    "stepper-decrement": "අඩු කරන්න",
-    "stepper-increment": "වැඩි කරන්න",
     "flags": {
       "warning": "විශේෂාංග ෆ්ලැග් යනු \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 හි අභ්‍යන්තර ස්විච වේ. ඒවා වෙනස් කිරීම ප්ලේබැක්, පිරිසැලසුම හෝ ගිණුම් විශේෂාංග බිඳ දැමිය හැකි අතර, ඒවා සහාය යටතට නොවැටේ. ඔබ වෙනස් කරන ෆ්ලැග් සඳහා පමණක් අධික්‍රමණ තබා ගන්නා අතර, ඒවා අහෝසි කිරීම මගින් ඉවත් කළ හැක.",
       "search-placeholder": "ෆ්ලැග් සොයන්න",
@@ -1803,11 +2897,229 @@
       "theme-preset": "පෙරසිටුවම",
       "theme-variable-name": "විචල්‍යය",
       "theme-variable-value": "අගය",
-      "theme-variable-add": "විචල්‍යයක් එකතු කරන්න",
-      "performance-mode": "කාර්ය සාධන ප්‍රකාරය",
-      "performance-mode-desc": "වඩා අඩු වියදමකින් රෙන්ඩර් කිරීම සඳහා යම් දෘශ්‍ය ගුණත්වයක් අත්හරියි.",
-      "in-process-gpu": "GPU ක්‍රියාවලිය යෙදුම් ක්‍රියාවලියට ඒකාබද්ධ කරන්න",
-      "in-process-gpu-desc": "පරීක්ෂණාත්මක: එක් ක්‍රියාවලියක් ඉතිරි කරයි, නමුත් GPU මතකය ප්‍රධාන ක්‍රියාවලියට ගෙන යන අතර මෘදුකාංග රෙන්ඩරින් වෙත පසුබසින්නට හැක."
+      "theme-variable-add": "විචල්‍යයක් එකතු කරන්න"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "යෙදුම පටන් ගන්න විට ඔබ පසුගිය වතාවේ වාදනය කළ ගීතය විවෘත කරයි."
+      },
+      "startingPage": {
+        "description": "යෙදුම පටන් ගන්න විට පෙන්වන පිටුවයි; පසුගිය ගීතයද එහි යළි ආරම්භ වේ.",
+        "options": {
+          "Home": "ගෙදර",
+          "Explore": "විමසා බලන්න",
+          "New Releases": "නව නිකුතුවල",
+          "Charts": "සටහන්",
+          "Moods & Genres": "මනෝභාවයන් සහ ශෛලීන්",
+          "Library": "පුස්තකාලය",
+          "Playlists": "වාදන ලැයිස්තු",
+          "Songs": "ගීත",
+          "Albums": "ඇල්බම",
+          "Artists": "කලාකරුවන්",
+          "Subscribed Artists": "සාචිත කලාකරුවන්",
+          "Uploads": "උඩුගත කිරීම්",
+          "Uploaded Playlists": "උඩුගත කළ වාදන ලැයිස්තු",
+          "Uploaded Songs": "උඩුගත කළ ගීත",
+          "Uploaded Albums": "උඩුගත කළ ඇල්බම",
+          "Uploaded Artists": "උඩුගත කළ කලාකරුවන්",
+          "Mixed for you": "ඔබ වෙනුවෙන් මිශ්‍ර කර ඇත"
+        }
+      },
+      "autoUpdates": {
+        "description": "නව අනුවාදයක් නිකුත් වූ විට ඔබට දැනුම් දෙයි."
+      },
+      "hideMenu": {
+        "description": "එය පෙන්වීමට Alt පොත්ත ඔබන්න."
+      },
+      "appVisible": {
+        "label": "ආරම්භයේදී කවුළුව පෙන්වන්න",
+        "description": "නිවැරදි නොකිරීම: ට්‍රේ තුළ සැඟවී ආරම්භ කරන්න (ට්‍රේ ආයිකන ප්ලග්-ইන් අවශ්‍යයි; නැතිනම් කවුළුව සාමාන්‍යයෙන් පෙන්වයි)."
+      },
+      "disableHardwareAcceleration": {
+        "description": "වීඩියෝ හෝ ඇනිමේෂන් දිලිසෙන්නේ නම් හෝ කවුළුව කළු පැහැයෙන් පවතින්නේ නම් මෙය අත්හදා බලන්න."
+      },
+      "proxy": {
+        "description": "පරිශීලක නමක් සහ පාස්වර්ඩයක් අවශ්‍ය ප්‍රොක්සි සඳහා Proxy ප්ලග්-ইන් භාවිත කරන්න."
+      },
+      "enabled": {
+        "label": "API සර්වර් සක්‍රිය කරන්න",
+        "description": "HTTP සහ WebSocket හරහා වෙනත් යෙදුම්වලට ප්ලේබැක් පාලනය කිරීමටත් වත්මන් ගීතය කියවීමටත් ඉඩ දෙයි."
+      },
+      "hostname": {
+        "description": "127.0.0.1 පිළිගන්නේ මේ පරිගණකයෙන් පමණක් සම්බන්ධතා; 0.0.0.0 ඔබේ ජාලයෙන්ද සම්බන්ධතා පිළිගනී."
+      },
+      "authorizedClients": {
+        "label": "අවසර ලැබූ ක්ලයන්ට්",
+        "description": "API භාවිත කළ හැකි ක්ලයන්ට් හඳුනාගැනීම්. එය අවලංගු කිරීමට එකක් ඉවත් කරන්න."
+      },
+      "secret": {
+        "label": "ටෝකන් රහස් වචනය",
+        "description": "ප්‍රවේශ ටෝකන් අත්සන් කරයි; මෙය වෙනස් කිරීමෙන් සියලුම ක්ලයන්ට්ව පිට කරයි. හිස් විට ජනනය වේ."
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "ක්‍රීඩක තීරුව",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 යනු ඇතැම් පරිශීලකයන් සඳහා නව ක්‍රීඩක තීරුවක් අත්හදා බලයි. ඔබ වෙනුවෙන් එය තෝරා නොගත් තීරුව ක්‍රියාත්මක වුවද, එහි ලයික් බොත්තම් නොමැත: එය ඒවා යවන්නේ තමන් තෝරාගත් තීරුවට පමණි.",
+        "options": {
+          "": "වෙබ් අඩවියේ තේරීම",
+          "classic": "සාම්ප්‍රදායික",
+          "new": "නව"
+        }
+      },
+      "siteFlags": {
+        "label": "ෆීචර් ෆ්ලැග් ඕවර්‍රයිඩ් කිරීම්",
+        "description": "එක් එක් පටිපාටියක නම=වටිනාකම් ආකාරයෙන් එක් ෆ්ලැග් එකක් පමණි. වටිනාකම් ඒවායේ වර්ගය පවත්වාගනී: true හෝ false, සංඛ්‍යාවක්, පෙළක්, නැතහොත් වස්තු සහ ලැයිස්තු සඳහා JSON. නොදන්නා නම් කිසිදු ක්‍රියාවක් සිදු නොකරයි.",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "Beta වෙත master වෙතින් rolling build ලැබේ; stable වෙත versioned releases ලැබේ."
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com ලින්ක් නැවත සාමාන්‍ය ලින්ක් බවට පත් කරයි."
+      },
+      "stripSIFromSharedLinks": {
+        "description": "සෙแชรින් ඩයලොගයෙන් පිටපත් කරන ලින්ක්වලින් YTM හි tracking parameter ඉවත් කරයි."
+      },
+      "forceSmtc": {
+        "description": "Chromium හි media session වෙනුවට native System Media Transport Controls භාවිත කරයි."
+      },
+      "useYtmIcons": {
+        "description": "වින්ඩෝ, tray සහ About කලාකෘතිවලදී Pear Desktop හි ලෝගෝ වෙනුවට YTM හි ලෝගෝ භාවිත කරයි."
+      },
+      "hideDislikeButton": {
+        "description": "සැඟවිය හැක්කේ පැරණි player bar එකේ පමණක් එකක් ඇති බැවිනි."
+      },
+      "hideVideoCaptions": {
+        "description": "ප්ලේයරයේ captions බොත්තම සැඟවයි; දැනටමත් සක්‍රිය captions දිස්වීම දිගටම පවතී."
+      },
+      "overrideUserAgent": {
+        "description": "මෙය Electron යෙදුමක් නොව Chrome එකක් බව \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 වෙත දැනුම් දෙයි. Google sign-in හරහා යෙදුම සෑම විටම එහි සැබෑ පෙනුමෙන්ම පෙනේ."
+      },
+      "flags": {
+        "label": "හැඩින් සැහැල්ලු \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 අතුරුමුහුණතක්",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 හි බරැති කලාකෘති, චලනය සහ ලැයිස්තු-පෙන්වීමේ ලක්ෂණ නිවා දමයි. ඔබේම ෆ්ලැග් ඕවර්‍රයිඩ් කිරීම් තවමත් ප්‍රමුඛ වේ."
+      },
+      "css": {
+        "label": "ඇනිමේෂන් සහ backdrop blur නිෂ්ක්‍රිය කරන්න",
+        "description": "ඇනිමේෂන් සහ transitions සංක්ෂිප්ත කර, මුළු අතුරුමුහුණත පුරාම backdrop blur නිවා දමන stylesheet එකක් inject කරයි."
+      },
+      "animations": {
+        "label": "main-thread හි ඇනිමේෂන් කාර්යය අඩු කරන්න",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 විසින් main thread මත ධාවනය කරන layout animations ආරම්භ වූ සැණින් නවත්වයි."
+      },
+      "plugins": {
+        "label": "බරැති visual plugins මඟහරින්න",
+        "description": "Ambient mode, Blur navigation bar සහ Visualizer හි renderer කොටස ආරම්භ නොකරයි. ඒවායේ සැකසුම් පවත්වාගනී."
+      },
+      "showButton": {
+        "description": "sidebar පිරිසිදුව තබාගැනීමට මෙය නිවා දමන්න; Settings තවමත් Options › Settings යටතේත් Ctrl/Cmd+, මතත් ඇත."
+      },
+      "separateWindow": {
+        "description": "යෙදුම් ඇතුළත පැනලය වෙනුවට ස්වාධීන සැකසුම් කවුළුව විවෘත කරයි."
+      },
+      "removeBackdropBlur": {
+        "label": "සැකසුම් පසුබිම් බ්ලරය ඉවත් කරන්න",
+        "description": "යෙදුම් ඇතුළත සැකසුම් පැනලය විවෘතව ඇති අතරතුර එහි පිටුපස ඇති බ්ලරය නිව්වේය. යෙදුමේ ඇති අනෙකුත් බ්ලර සාමාන්‍යයෙන්ම ක්‍රියාත්මක වේ."
+      },
+      "restartOnConfigChanges": {
+        "description": "ඔබ බලා සිටීම වෙනුවට යෙදුම යළි ආරම්භ කිරීමෙන් සියලු සැකසුම් වෙනස්කම් එකවර ක්‍රියාත්මක කරයි."
+      },
+      "visualQuality": {
+        "label": "දෘශ්‍ය ප්‍රතිඵල සීමා කරන්න",
+        "description": "කුඩා නියැදියක් භාවිතයෙන් පරිසර දීප්තිය fps 15 දක්වා සීමා කරයි; දෘශ්‍යකාරකය fps 30 දක්වා සීමා කරයි. දෘශ්‍ය පවතී, නමුත් විස්තර අඩු වේ."
+      },
+      "lightAdblock": {
+        "label": "ආලෝක විද්‍යාත්මක දැන්වීම් අවහිර කිරීම",
+        "description": "Do Not Track හි ජාල අවහිර කිරීම පවත්වාගෙන යන නමුත්, පිටුවේ DOM නිරීක්ෂණය කරන එහි පෙනුම්මය අංග සඟවන ක්‍රියාවලිය මඟහරියි."
+      },
+      "disableHeavyObservers": {
+        "label": "පසුබිම DOM නිරීක්ෂකයන් මඟහරින්න",
+        "description": "සාझා කිරීමේ සංවාද දුරකථනයේ සබැඳි පිරිසිදු කිරීම, නිෂ්ක්‍රීයතා සිහිපත් කිරීමේ keep-alive, සඟවා ඇති සන්දර්භ-මෙනු ඇතුළත් කිරීම්, toast ස්වයං වසාගැනීම සහ බහු-උපාංග popup අවහිර කිරීම සඳහා භාවිත කරන සෑම විටම ක්‍රියාත්මක නිරීක්ෂකයන් නිවී දමයි; මෙය සක්‍රියව තිබියදී එම ලක්ෂණ ක්‍රියාත්මක නොවේ. කෙසේ වෙතත් පසුබිම් ප්‍රේක්ෂණයේ ආරක්ෂාව පවතී."
+      },
+      "backgroundThrottle": {
+        "label": "සැඟවී ඇති විට ත්‍රොටල්",
+        "description": "වින්ඩෝ සැඟවී හෝ අවම කර ඇති අතරතුර පිටුවේ ටයිමර් සහ ඇනිමේෂන් ෆ්‍රේම් මන්දගාමී කරයි. පසුබිම් ඒකාබද්ධ කිරීම් අඩුවෙන් යාවත්කාලීන වේ."
+      },
+      "ecoPolling": {
+        "label": "හැඩින් පෝලිං",
+        "description": "නිහඬභාවය, ක්‍රොස්ෆේඩ් ඩ්‍රිෆ්ට්, ප්ලේබැක් සෞඛ්‍යය සහ පිටු කියු මඩුල්ල අඩුවෙන් පරීක්ෂා කරයි. වෙනස්කම්වලට ප්‍රතිචාර දැක්වීමට තරමක් වැඩි කාලයක් ගත විය හැකිය."
+      },
+      "noLiveThemeWatch": {
+        "label": "ආරම්භයේදී පමණක් තේමා ලෝඩ් කරන්න",
+        "description": "තේමා ෆෝල්ඩරයේ සංශෝධන සඳහා නිරීක්ෂණය කිරීම නවත්වයි; තේමා වෙනස්කම් ඊළඟ වතාවේ දියත් කිරීමේදී හෝ තේමාවක් තෝරාගත් පසු ක්‍රියාත්මක වේ."
+      },
+      "aggressiveMemoryRelease": {
+        "label": "අවම කළ විට මතකය මුදාහරින්න",
+        "description": "වින්ඩෝ ට්‍රේට සැඟවූ විට පමණක් නොව, අවම කළ විටද පිටුවේ ඩිකෝඩ් කළ රූප සහ ෆොන්ට් කැෂ් අයින් කරයි."
+      },
+      "lowMemory": {
+        "label": "අඩු මතකය සහිත ක්‍රොස්ෆේඩ්",
+        "description": "ඊළඟ ට්‍රැක් මතකයේ බෆර් නොකරයි; ඒ වෙනුවට ක්‍රොස්ෆේඩ් එහි අග කොටස ස්ට්‍රීම් කරයි. හුවමාරුවේදී තැත්තුරු විය හැකිය."
+      }
+    },
+    "sections-label": "සැකසුම් කොටස්",
+    "show-config": "config.json පෙන්වන්න",
+    "restart-plugin-hint": "ක්‍රියාකාරී හෝ අක්‍රියාකාරී කිරීම යළි ආරම්භ කිරීමෙන් පසුව අදාළ වේ",
+    "error-pill": "දෝෂය",
+    "configure": "{{name}} සකස් කරන්න",
+    "enable": "{{name}} ක්‍රියාකාරී කරන්න",
+    "add": "එක් කරන්න",
+    "remove": "{{item}} ඉවත් කරන්න",
+    "entry": "පටිගතය {{number}}",
+    "decrease": "{{label}} අඩු කරන්න",
+    "increase": "{{label}} වැඩි කරන්න",
+    "shortcut-recording": "කුන්සු ඔබන්න…",
+    "shortcut-unset": "සැකසී නැත",
+    "shortcut-hint": "ක්ලික් කර, ඉන්පසු කුන්සු සංයෝජනයක් ඔබන්න. Backspace මඟින් පිරිසිදු කරයි, Escape මඟින් අවලංගු කරයි.",
+    "open": "Pear Desktop සැකසුම්",
+    "open-hint": "Pear Desktop සැකසුම් (Ctrl+,)",
+    "api-server-status": "{{address}} හි සවන් දෙමින් සිටිනවා · API ලේඛන {{address}}/swagger හි",
+    "blocks": {
+      "tray": "ට්‍රේ",
+      "title-bar": "ශීර්ෂක පටිය",
+      "api-server": "API සේවාදායකය",
+      "updates": "වැඩිදියුණු කිරීම්",
+      "configuration": "වින්‍යාසය",
+      "settings-menu": "සැකසුම් මෙනුව"
+    },
+    "toggle-devtools": "නිපුණකරුගේ මෙවලම් සක්‍රිය කිරීම",
+    "language-sync": {
+      "label": "භාෂාව සම්බන්ධීකරණය කිරීම",
+      "from": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065 වෙතින්",
+      "to": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065 වෙත"
+    },
+    "themes": {
+      "description": "තේමා යනු themes අධ්‍යයනයේ ඇති ෆෝල්ඩර් වන අතර, එක් එක් එකක theme.json මැනිෆෙස්ට් එකක් ඇත. මෙහිදී හෝ Options › Theme යටින් එකක් තෝරන්න.",
+      "empty": "තවමත් තේමා ෆෝල්ඩර් නැත. themes ෆෝල්ඩරය තුළ එකක් නිර්මාණය කරන්න, නැතහොත් CSS ගොනුවක් ආනයනය කරන්න.",
+      "js-blocked": "ඔබ අවසර නොදුන්නත් මෙම තේමාවේ ස්ක්‍රිප්ට් බ්ලොක් කර ඇත. තේමා ස්ක්‍රිප්ට්වලට යෙදුමට සම්පූර්ණ ප්‍රවේශය ඇත.",
+      "allow": "ස්ක්‍රිප්ට්වලට අවසර දෙන්න",
+      "declined": "තේමාවේ ස්ක්‍රිප්ට්වලට අවසර නොදී ඇත.",
+      "author": "{{author}} විසින්",
+      "no-variables": "මෙම තේමාවේ පැලටයේ සංස්කරණය කළ හැකි විචල්‍ය නැත."
+    },
+    "plugin-categories": {
+      "playback": "ප්‍රසාරණය",
+      "audio": "ආච්චි",
+      "interface": "අතුරුමුහුණත",
+      "lyrics": "ගීත පද",
+      "integrations": "සම්බන්ධකරණ",
+      "system": "පද්ධතිය",
+      "other": "අනෙක්"
+    },
+    "boot-failed": {
+      "title": "සැකසුම් ලෝඩ් කිරීම අසමත් විය",
+      "message": "සැකසුම් කවුළුව ආරම්භ කළ නොහැකි විය: {{error}}",
+      "reload": "නැවත ලෝඩ් කරන්න"
+    },
+    "audio-device": {
+      "system-default": "පද්ධතියේ පෙරනිමි",
+      "unnamed": "ප්‍රතිදානය {{number}}",
+      "refresh": "උපාංග නැවත සවිස්තරාත්මක කරන්න"
     }
   }
 }

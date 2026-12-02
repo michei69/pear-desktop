@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "Napaka pri inicilizaciji dodatka {{pluginName}}::{{contextName}}",
-        "executed-at-ms": "Dodatek {{pluginName}}::{{contextName}} izvršen pri {{ms}}ms",
-        "initialize-failed": "Napaka pri inicilizaciji dodatka \"{{pluginName}}\"",
-        "load-all": "Nalaganje dodatkov",
-        "load-failed": "Napaka pri nalaganju dodatka \"{{pluginName}}\"",
-        "loaded": "Dodatek \"{{pluginName}}\" naložen",
-        "unload-failed": "Napaka pri raztvorbi dodatka \"{{pluginName}}\"",
-        "unloaded": "Dodatek \"{{pluginName}}\" raztvorjen"
-      }
-    }
-  },
   "language": {
     "code": "sl",
     "local-name": "Slovenščina",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "Nalaganje končano. DevTools odprt"
-      },
-      "i18n": {
-        "loaded": "i18n naložen"
-      },
-      "second-instance": {
-        "receive-command": "Prejel ukaz preko protokola: \"{{command}}\""
-      },
-      "theme": {
-        "css-file-not-found": "CSS datoteka \"{{cssFile}}\" ne obstaja, ignoriram"
-      },
       "unresponsive": {
         "details": "Neodzivna napaka!\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "Čiščenje predpomnilnika"
-      },
-      "window": {
-        "tried-to-render-offscreen": "Okno se je poskusilo prikazati izven ekrana, windowSize={{windowSize}}, displaySize={{displaySize}}, position={{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "Kasneje",
           "restart-now": "Ponovno zaženi zdaj"
-        },
-        "detail": "\"{{pluginName}}\" dodatek potrebuje ponovni zagon",
-        "message": "\"{{pluginName}}\" je potrebno ponovno zagnati",
-        "title": "Potreben je ponovni zagon"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "Opravičujemo se za nevšečnost! Prosim odločite se kaj narediti:",
         "message": "Aplikacija se ne odziva",
-        "title": "Okno se ne odziva",
-        "details": "Razlog: {{error}}"
+        "title": "Okno se ne odziva"
       },
       "update-available": {
         "buttons": {
           "disable": "Izklopi posodobitve",
-          "download": "Prenesi",
-          "ok": "OK"
+          "ok": "OK",
+          "install": "Prenesi in namesti",
+          "release": "Prikaži izdajo"
         },
         "detail": "Nova verzija je na voljo, lahko jo naložiš na {{downloadLink}}",
         "message": "Nova verzija je na voljo",
@@ -98,6 +63,24 @@
         "detail": "Preklop nazaj lahko ponastavi nekatere nastavitve: prehod z novejše na starejšo različico ne izvede nobenih migracij in lahko povzroči, da novejše nastavitve ne bodo berljive.",
         "confirm": "Preklopi na stabilno različico",
         "cancel": "Prekliči"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "Znova zaženi zdaj",
+          "later": "Pozneje"
+        },
+        "title": "Posodobitev prenesena",
+        "message": "Versija {{version}} je bila prenesena.",
+        "detail": "Znova zaženi aplikacijo, da namestiš posodobitev."
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "V redu",
+          "release": "Prikaži izdajo"
+        },
+        "title": "Prenos posodobitve ni uspel",
+        "message": "Posodobitve ni bilo mogoče prenesti.",
+        "detail": "Posodobitev lahko ročno preneseš s strani z izdajami na GitHubu."
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "Nazaj",
           "go-forward": "Naprej",
           "quit": "Izhod",
-          "restart": "Ponovni zagon",
-          "open-settings": "Odpri nastavitve"
+          "restart": "Ponovni zagon"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "Nastavi proxy",
                 "prompt": {
-                  "label": "Napiši Proxy naslov: (pusti prazno, da izklopiš)",
-                  "placeholder": "Primer: SOCKS5://127.0.0.1:9999",
-                  "title": "Nastavi Proxy"
+                  "placeholder": "Primer: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "Vklopi DevTools",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "Vedno na vrhu",
-          "auto-update": "Avtomatsko posodobi",
           "hide-menu": {
-            "dialog": {
-              "message": "Meni se bo skrit pri naslednjem zagonu, uporabi [Alt] da se prikaže (ali [`] v meniju aplikacije)",
-              "title": "Skrij meni vklopljen"
-            },
             "label": "Skrij meni"
           },
           "language": {
-            "dialog": {
-              "message": "Jezik bo spremenjen po ponovnem zagonu",
-              "title": "Jezik je bil spremenjen"
-            },
-            "label": "Jezik",
-            "submenu": {
-              "to-help-translate": "Želiš pomagati pri prevajanju? Klikni tukaj",
-              "sync": {
-                "label": "Sinhroniziraj jezik",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Iz YouTuba",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Na \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "Jezik ni bil spremenjen",
-                    "message": "Jezik ali področje v aplikaciji še ne obstaja."
-                  }
-                }
-              }
-            }
+            "label": "Jezik"
           },
           "resume-on-start": "Predvajaj zadnjo pesem, ko se aplikacija zažene",
           "single-instance-lock": "Zaklep ene instance",
@@ -175,19 +130,7 @@
             "label": "Začetna stran",
             "unset": "Ni nastavljeno"
           },
-          "tray": {
-            "label": "Pladenj",
-            "submenu": {
-              "disabled": "Izklopljeno",
-              "enabled-and-hide-app": "Vklopljeno in skrij",
-              "enabled-and-show-app": "Vklopljeno in pokaži",
-              "play-pause-on-click": "Predvajaj/Pavza z klikom",
-              "move-to-current-desktop": "Premakni na trenutno navidezno namizje ob prikazu",
-              "force-white-icons": "Vsili uporabo belih ikon"
-            }
-          },
           "visual-tweaks": {
-            "label": "Vizualni popravki",
             "submenu": {
               "like-buttons": {
                 "default": "Privzeto",
@@ -198,14 +141,6 @@
               },
               "remove-upgrade-button": "Odstrani gumb za nadgradnjo",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Prekliči",
-                    "remove": "Odstrani"
-                  },
-                  "remove-theme": "Ali želite odstraniti temo po meri?",
-                  "remove-theme-message": "Tema po meri bo odstranjena"
-                },
                 "label": "Tema",
                 "submenu": {
                   "import-css-file": "Vstavi poljubni CSS",
@@ -214,7 +149,6 @@
                     "label": "Barve"
                   },
                   "presets": {
-                    "label": "Prednastavitve",
                     "default": "Privzeto",
                     "custom": "Po meri"
                   },
@@ -225,7 +159,6 @@
               "custom-window-title": {
                 "label": "Naslov okna po meri",
                 "prompt": {
-                  "label": "Vnesite naslov okna po meri: (pustite prazno za izklop)",
                   "placeholder": "Primer: {{applicationName}}"
                 }
               },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "Posodobitve",
-            "check": "Preveri posodobitve",
             "auto-update": "Samodejno preverjaj posodobitve",
             "channel": {
               "label": "Kanal posodobitev",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "Deljene povezave",
             "submenu": {
               "strip-music": "Odstrani 'music.'",
               "strip-si": "Odstrani '&si='"
             }
-          }
+          },
+          "keep-shuffle": "Ohrani mešanje",
+          "settings": "Nastavitve"
         }
       },
       "plugins": {
-        "enabled": "Vključeno",
-        "label": "Dodatki",
-        "new": "NOVO"
+        "label": "Dodatki"
       },
       "view": {
         "label": "Pogled",
@@ -282,7 +212,8 @@
       "like": "Všeč mi je",
       "dislike": "Ne maram",
       "unlike": "drugače kot",
-      "undislike": "Odstrani nevšečnost"
+      "undislike": "Odstrani nevšečnost",
+      "hide": "Skrij okno"
     },
     "themes": {
       "consent": {
@@ -292,28 +223,26 @@
         "allow": "Zaženi to temo",
         "cancel": "Prekliči"
       }
+    },
+    "error-page": {
+      "message": "Ni mogoče naložiti {{applicationName}}… Ali je internet prekinjen?",
+      "retry": "Poskusi znova"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Če se predvaja oglas se zvok utišja. Prav tako se hitrost predvajanja nastavi na 16 krat",
-      "name": "Pospeševanje oglasov"
-    },
     "album-actions": {
       "description": "Doda Undislike, Dislike, Like, in Unlike gumbe vsem glasbam v seznamu predvajanja ali albumu",
-      "name": "Nastavitve albuma"
+      "name": "Nastavitve albuma",
+      "like": "Všečkaj vse",
+      "unlike": "Odstrani vse všečke",
+      "dislike": "Ne všečkaj vseh",
+      "undislike": "Odstrani vse ne všeke",
+      "progress": "{{action}} ({{pending}} od {{total}})",
+      "loading": "Nalaganje celotnega seznama … ({{loaded}} skladb)",
+      "too-long": "Seznam je predolg, da bi se lahko v celoti naložil. Pomaknite se do konca in poskusite znova."
     },
     "album-color-theme": {
       "description": "Doda dinamično temo in vizualne efekte glede na barve albuma",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "Razmerje barv",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "Omogoči temo iskalne vrstice"
-      },
       "name": "Barvna tema Albuma",
       "settings": {
         "ratio": {
@@ -322,55 +251,106 @@
         "enableSeekbar": {
           "label": "Omogoči temo iskalne vrstice"
         }
+      },
+      "menu": {
+        "open": "Barvna tema albuma …"
       }
     },
     "ambient-mode": {
       "description": "Doda barvni učinek iz video posnetka na ozadje",
+      "name": "Ambienten način",
       "menu": {
-        "blur-amount": {
-          "label": "Stopnja zameglitve",
-          "submenu": {
-            "pixels": "{{blurAmount}} pikslov"
-          }
-        },
-        "buffer": {
-          "label": "Medpomnilnik",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "Prozornost",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "Nastavitve ambientalnega načina"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "Gladkost prehoda",
+          "description": "Kako dolgo traja, da se žarek prilagodi videu."
         },
         "quality": {
-          "label": "Kvaliteta",
-          "submenu": {
-            "pixels": "{{quality}} pikslov"
-          }
+          "label": "Kakovost"
         },
         "size": {
-          "label": "Velikost",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "Velikost"
+        },
+        "buffer": {
+          "label": "Hitrost sličic"
+        },
+        "opacity": {
+          "label": "Prosojnost"
+        },
+        "blur": {
+          "label": "Zamegljenost"
+        },
+        "fullscreen": {
+          "label": "Zapolni okno",
+          "description": "Naj žarek videa prekrije celotno stran predvajalnika."
+        },
+        "extendSidebar": {
+          "label": "Razširi onkraj stranske vrstice",
+          "description": "Naj žarek teče pod stransko vrstico namesto ob njej, s čimer se ozadje stranske vrstice izključi."
+        },
+        "style": {
+          "label": "Slog",
+          "description": "Izberite, kako se risa ambientalna svetloba.",
+          "options": {
+            "standard": "Standardno",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "Gladkost prehoda",
-          "submenu": {
-            "during": "Med {{interpolationTime}} s"
+        "barDetection": {
+          "label": "Preskoči črne trakove",
+          "description": "Pri risanju ambientalne osvetlitve preskoči črne trakove pismenega in stolpičastega okvirja."
+        },
+        "brightness": {
+          "label": "Svetlost"
+        },
+        "contrast": {
+          "label": "Kontrast"
+        },
+        "saturation": {
+          "label": "Nasitjenost"
+        },
+        "theme": {
+          "label": "Tema",
+          "description": "Ton, ki se meša z ambientalno osvetlitvijo, da ostane stran berljiva.",
+          "options": {
+            "auto": "Avtomatsko",
+            "light": "Svetla",
+            "dark": "Temna"
           }
         },
-        "use-fullscreen": {
-          "label": "Uporablja celoten zaslon"
+        "dimming": {
+          "label": "Zmanjšanje svetlosti",
+          "description": "Kako močno tema prekriva ambientalno osvetlitev."
+        },
+        "fadeStart": {
+          "label": "Začetek izgašanja",
+          "description": "Kje se ambientalna osvetlitev začne izgašati proti robov strani (100 %: brez izgašanja)."
+        },
+        "fadeCurve": {
+          "label": "Krivulja izgašanja",
+          "description": "Oblika izgašanja proti robov strani."
+        },
+        "fadeIn": {
+          "label": "Trajanje zasvetitve"
+        },
+        "sync": {
+          "label": "Sinhronizacija",
+          "description": "Dekodirano: en časovnik. Zaslon: osvežitev zaslona. Video: lastni povratni klic kadra videa.",
+          "options": {
+            "decoded": "Dekodirano",
+            "display": "Prikaz",
+            "video": "Video"
+          }
+        },
+        "energySaver": {
+          "label": "Prihrani energijo pri statičnih videoposnetkih",
+          "description": "Povprečuje ponovno risanje, dokler se slika videoposnetka ne spremeni."
         }
-      },
-      "name": "Ambienten način"
+      }
     },
     "api-server": {
-      "description": "Doda API strežnik za nadzor predvajalnika",
       "dialog": {
         "request": {
           "buttons": {
@@ -378,7 +358,8 @@
             "deny": "Zavrni"
           },
           "message": "Dovolite {{ID}} ({{origin}}) da dostopa do API-ja?",
-          "title": "Prošnja za avtomatizacijo API-ja"
+          "title": "Prošnja za avtomatizacijo API-ja",
+          "detail": "Dostop lahko prekličete v nastavitvah strežnika API."
         }
       },
       "menu": {
@@ -400,17 +381,14 @@
           "label": "Port"
         },
         "https": {
-          "label": "HTTPS in potrdila",
           "submenu": {
             "cert": {
-              "dialogTitle": "Izberi datoteko potrdila HTTPS",
               "label": "Datoteka potrdila (.crt/.pem)"
             },
             "enable-https": {
               "label": "Omogoči HTTPS"
             },
             "key": {
-              "dialogTitle": "Izberi datoteko zasebnega ključa HTTPS",
               "label": "Datoteka zasebnega ključa (.key/.pem)"
             }
           }
@@ -419,52 +397,58 @@
           "label": "MCP strežnik",
           "description": "Nudi API v2 kot MCP orodja na /mcp. Uporablja enako avtorizacijo kot preostali API."
         }
-      },
-      "name": "API strežnik [Beta]",
-      "prompt": {
-        "hostname": {
-          "label": "Vnesite hostname (npr. 0.0.0.0) za API strežnik:",
-          "title": "Hostname"
-        },
-        "port": {
-          "label": "Vnesite port za API strežnik:",
-          "title": "Port"
-        }
-      },
-      "settings": {
-        "choose-file": "Izberi datoteko…"
       }
     },
     "audio-compressor": {
       "description": "Doda kompresijo zvoka (izenači ravni zvoka, zniža glasnost najglasnejših delov in zviša najtišje)",
       "name": "Kompresija zvoka",
       "menu": {
-        "auto-track-gain": "Samodejno ojačanje skladb (ojača tihe skladbe)",
-        "maximum-gain": {
-          "label": "Največje ojačanje"
+        "auto-track-gain": "Samodejno ojačanje skladb (ojača tihe skladbe)"
+      },
+      "settings": {
+        "threshold": {
+          "label": "Prag"
+        },
+        "ratio": {
+          "label": "Razmerje"
+        },
+        "knee": {
+          "label": "Koleno"
+        },
+        "attack": {
+          "label": "Napad"
+        },
+        "release": {
+          "label": "Spuščanje"
+        },
+        "autoTrackGain": {
+          "label": "Izravnaj glasnost skladbe",
+          "description": "Po stiskanju povečaj tihe skladbe glede na glasnost, ki jo zanjo poroča YTM."
+        },
+        "maxTrackGainDb": {
+          "label": "Največje povečanje",
+          "description": "Skladbe nikoli ne povečaj več kot za toliko."
         }
       }
     },
     "blur-nav-bar": {
       "description": "Naredi navigacijsko vrstico prozorno in zamegljeno",
-      "name": "Zameglji navigacijsko vrstico"
-    },
-    "bypass-age-restrictions": {
-      "description": "Preskoči YouTubo-vo preverjanje starosti",
-      "name": "Preskoči starostno omejitev"
+      "name": "Zameglji navigacijsko vrstico",
+      "settings": {
+        "blur": {
+          "label": "Polmer zameglitve"
+        },
+        "opacity": {
+          "label": "Prosojnost ozadja"
+        }
+      }
     },
     "captions-selector": {
       "description": "Izberi podnapise za {{applicationName}} zvočne posnetke",
-      "menu": {
-        "autoload": "Avtomatsko uporabi zadnje izbrane podnapise",
-        "disable-captions": "Avtomatsko brez podnapisov"
-      },
       "name": "Izberi podnapise",
       "prompt": {
         "selector": {
-          "label": "Trenutni jezik podnapisov: {{language}}",
-          "none": "Brez",
-          "title": "Izberi jezik podnapisov"
+          "none": "Brez"
         }
       },
       "templates": {
@@ -477,49 +461,55 @@
       },
       "settings": {
         "autoload": {
-          "label": "Avtomatsko uporabi zadnje izbrane podnapise"
+          "label": "Avtomatsko uporabi zadnje izbrane podnapise",
+          "description": "Vklopi prednostni jezik za vsako sled, ki ga podpira."
         },
         "disableCaptions": {
           "label": "Avtomatsko brez podnapisov"
+        },
+        "lastCaptionsCode": {
+          "label": "Prednostni jezik",
+          "description": "Koda jezika, ki se shrani ob izbiri podnapisov.",
+          "placeholder": "en"
         }
-      }
-    },
-    "compact-sidebar": {
-      "description": "Vedno izberi kompakten način stranske vrstice",
-      "name": "Kompaktna stranska vrstica"
+      },
+      "menu": {
+        "settings": "Nastavitve podnapisov"
+      },
+      "heading": "Podnapisi"
     },
     "crossfade": {
       "description": "Bledenje med pesmimi",
-      "menu": {
-        "advanced": "Dodatno"
-      },
       "name": "Bledenje med pesmimi [Beta]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "Čas zbledenja (v pesem) (ms)",
-            "fade-out-duration": "Čas zbledenja (izven pesemi) (ms)",
-            "fade-scaling": {
-              "label": "Zbledi skaliranje",
-              "linear": "Linearno",
-              "logarithmic": "Logaritmično",
-              "equal-power": "Enaka moč"
-            },
-            "seconds-before-end": "Bledenje (crossfade) N sekund pred koncem"
-          },
-          "title": "Možnosti zbledenja"
-        }
+      "menu": {
+        "options": "Možnosti prehodnega zbleditve"
       },
       "settings": {
-        "fade-in": "Postopno naraščanje",
-        "fade-out": "Postopno pojemanje",
-        "seconds-before-end": "Začni pred koncem",
-        "fade-scaling": "Skaliranje prehoda",
-        "scaling": {
-          "linear": "Linearno",
-          "logarithmic": "Logaritemsko"
+        "fadeInDuration": {
+          "label": "Zbleditev navzgor"
         },
-        "seconds-before-end-description": "Število sekund pred koncem skladbe, ko se začne prehod v naslednjo."
+        "fadeOutDuration": {
+          "label": "Zbleditev navzdol"
+        },
+        "secondsBeforeEnd": {
+          "label": "Preskочи na naslednjo skladbo",
+          "description": "Sekunde do konca; tam se začne predvajanje naslednje skladbe."
+        },
+        "fadeScaling": {
+          "label": "Krivulja zbleditve",
+          "options": {
+            "linear": "Linearna",
+            "logarithmic": "Logaritmična (zveni enakomerno)",
+            "equalPower": "Enaka moč (brez pada med skladbami)"
+          }
+        },
+        "dynamicRange": {
+          "label": "Logaritmični razpon"
+        },
+        "streamUrlOnly": {
+          "label": "Vedno uporabljaj URL pretoka",
+          "description": "Nikoli ne prenašaj celotne skladbe v pomnilnik. Namesto tega jo brskalnik predvaja neposredno. Velja za novonaložene skladbe."
+        }
       }
     },
     "disable-autoplay": {
@@ -530,27 +520,20 @@
       "name": "Onemogoči samodejno predvajanje",
       "settings": {
         "applyOnce": {
-          "label": "Uporabi samo ob zagonu"
+          "label": "Uporabi samo ob zagonu",
+          "description": "Po zagonu aplikacije zaustavi samo prvo skladbo, nato pa predvajanje nadaljuj običajno."
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "Poizkus povezave z aktivno povezavo",
         "connected": "Povezan na Discord",
         "disconnected": "Povezava z Discord-om prekinjena"
       },
       "description": "Pokaži svojim prijateljem kaj poslušaš z bogato prisotnostjo (Rich Presence)",
       "menu": {
-        "auto-reconnect": "Samodejna unovična povezava",
         "clear-activity": "Počisti dejavnost",
-        "clear-activity-after-timeout": "Počisti dejavnost po časovni omejitvi",
-        "connected": "Povezan",
-        "disconnected": "Prekinjena povezava",
-        "hide-duration-left": "Skrij preostali čas",
-        "hide-github-button": "Skrij povezavo do GitHub-a",
         "play-on-application": "Predvajaj v {{applicationName}}",
-        "set-inactivity-timeout": "Nastavite časovno omejitev neaktivnosti",
         "set-status-display-type": {
           "label": "Besedilo stanja",
           "submenu": {
@@ -561,12 +544,6 @@
         }
       },
       "name": "Discord bogata prisotnost (Rich Presence)",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "Vnesite časovno omejitev neaktivnosti v sekundah:",
-          "title": "Nastavite časovno omejitev nedejavnosti"
-        }
-      },
       "settings": {
         "auto-reconnect": "Samodejno ponovno povezovanje",
         "activity-timeout-enabled": "Počisti prisotnost ob premoru",
@@ -574,10 +551,12 @@
         "hide-github-button": "Skrij gumb “Prikaži na GitHubu”",
         "hide-duration-left": "Skrij preostali čas",
         "autoReconnect": {
-          "label": "Samodejno ponovno povezovanje"
+          "label": "Samodejno ponovno povezovanje",
+          "description": "Samodejno se ponovno poveži, ko se Discord zažene ali ponovno zažene."
         },
         "activityTimeoutEnabled": {
-          "label": "Počisti prisotnost ob premoru"
+          "label": "Počisti prisotnost ob premoru",
+          "description": "Odstrani dejavnost, ko predvajanje ostane zaustavljeno."
         },
         "activityTimeoutSeconds": {
           "label": "Počisti po"
@@ -597,91 +576,306 @@
             "name": "Poslušanje {{applicationName}}",
             "state": "Poslušanje {artist}",
             "details": "Poslušanje {song title}"
+          },
+          "description": "Kaj prikazuje vaš status na seznamu članov po izbiri vrste dejavnosti."
+        },
+        "activityType": {
+          "label": "Vrsta dejavnosti",
+          "options": {
+            "listening": "Poslušam",
+            "playing": "Predvajam",
+            "watching": "Gledam"
           }
+        },
+        "hideWhenPaused": {
+          "label": "Skrij med zaustavitvijo"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "Počisti dejavnost"
+          "label": "Počisti dejavnost",
+          "description": "Odstrani dejavnost do naslednje skladbe ali do nadaljevanja predvajanja."
+        },
+        "connect": {
+          "label": "Poveži se",
+          "description": "Zdaj se poveži z Discordom, namesto da bi čakal na naslednji poskus."
         }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "message": "Uff! Se opravičujemo, prenos neuspešen…",
-            "title": "Napaka v prenosu!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "detail": "({{playlistSize}} pesmi)",
-            "message": "Prenašanje seznama {{playlistTitle}}",
-            "title": "Prenos se je začel"
-          }
-        },
         "feedback": {
-          "conversion-progress": "Konverzija: {{percent}}%",
-          "converting": "Pretvarjanje…",
-          "done": "Končano: {{filePath}}",
-          "download-info": "Prenašanje {{artist}} - {{title}} [{{videoId}}",
-          "download-progress": "Prenos: {{percent}}%",
-          "downloading": "Prenašanje…",
-          "downloading-counter": "Prenašanje {{current}}/{{total}}…",
-          "downloading-playlist": "Prenašanje seznama \"{{playlistTitle}}\" - {{playlistSize}} pesmi ({{playlistId}})",
-          "error-while-downloading": "Napaka pri prenosu \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Ta mapa {{playlistFolder}} že obstaja",
-          "getting-playlist-info": "Pridobivam informacije o seznamu…",
-          "loading": "Nalaganje…",
-          "playlist-has-only-one-song": "Ta seznam ima samo eno pesem, uporabljam direkten prenos",
-          "playlist-id-not-found": "ID seznama ni najden",
           "playlist-is-empty": "Seznam je prazen",
-          "playlist-is-mix-or-private": "Napaka v pridobivanju informacij o seznamu: poskrbite da seznam ni zaseben ali \"Mixed for you\" seznam\n\n{{error}}",
-          "preparing-file": "Pripravljanje datoteke…",
-          "saving": "Shranjujem…",
-          "trying-to-get-playlist-id": "Poizkušam pridobiti ID seznama: {{playlistId}}",
-          "video-id-not-found": "Videoposnetek ni najden",
-          "writing-id3": "Zapisujem ID3 oznake…",
           "ffmpeg-missing": "FFmpeg ni bil najden. Namestite FFmpeg in poskrbite, da bo `ffmpeg` v vaši poti PATH, da boste lahko prenesli v tej obliki."
         }
       },
       "description": "Prenese MP3 / izviren zvok direktno iz vmesnika",
       "menu": {
-        "choose-download-folder": "Izberite mapo s prenosi",
-        "download-finish-settings": {
-          "label": "Prenesi ob koncu",
-          "prompt": {
-            "last-percent": "Po x odstotkov",
-            "last-seconds": "Zadnjih x sekund",
-            "title": "Nastavite čas prenosa"
-          },
-          "submenu": {
-            "advanced": "Napredno",
-            "enabled": "Omogočen",
-            "mode": "Časovni način",
-            "percent": "Odstotek",
-            "seconds": "Sekunde"
-          }
-        },
         "download-playlist": "Prenesi seznam",
-        "presets": "Prednastavitve",
-        "skip-existing": "Preskoči obstoječe datoteke"
+        "download-album": "Prenesi album"
       },
       "name": "Prenaševalec",
-      "renderer": {
-        "can-not-update-progress": "Nemorem osvežiti napredka"
-      },
       "templates": {
         "button": "Prenos"
       },
       "settings": {
-        "finish-folder": "Mapa za dokončane prenose",
-        "finish-folder-description": "Pustite prazno za uporabo mape za prenose zgoraj."
+        "format": {
+          "label": "Format",
+          "options": {
+            "mp3": "MP3 (najbolj združljiv)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (najboljša kakovost glede na velikost)",
+            "source": "Kot se preteka (brez pretvorbe)",
+            "custom": "Prilagojeno"
+          }
+        },
+        "template": {
+          "label": "Ime datoteke",
+          "description": "Predloga za izhod yt-dlp, npr. %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "Album in seznam predvajanja daj v lastno mapo"
+        },
+        "skipExisting": {
+          "label": "Preskoči skladbe, ki so že prenesene"
+        },
+        "squareCover": {
+          "label": "Obreži naslovno sliko v kvadrat"
+        },
+        "autoDownload": {
+          "label": "Prenesi vse, česar poslušam",
+          "description": "Shranjuje vsako skladbo malo pred njenim koncem."
+        },
+        "autoDownloadSeconds": {
+          "label": "…toliko pred koncem"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "Pot do programa yt-dlp.",
+          "placeholder": "Avtomatsko najdeno"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "Pot do ffmpeg ali njegove mape; yt-dlp ga potrebuje za pretvorbo zvoka.",
+          "placeholder": "Avtomatsko najdeno"
+        },
+        "downloadFolder": {
+          "label": "Mapa za prenos",
+          "description": "Pustite prazno za mapo Prenosi, na primer pear-desktop.",
+          "placeholder": "Prenosi"
+        },
+        "playlistMaxItems": {
+          "label": "Največ skladb na seznamu predvajanja",
+          "description": "0 pomeni brez omejitev."
+        },
+        "autoDownloadMode": {
+          "label": "Ko",
+          "options": {
+            "seconds": "Blizu konca",
+            "percent": "Ko je delno predvajano"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…ko se predvaja toliko"
+        },
+        "autoDownloadFolder": {
+          "label": "Mapa za te",
+          "description": "Pustite prazno, da uporabite mapo za prenos.",
+          "placeholder": "Mapa za prenos"
+        },
+        "customArgs": {
+          "label": "Argumenti za ffmpeg",
+          "description": "Preneseni so v ffmpeg med pretvorbo, npr. -b:a 320k.",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "Razširitev",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis ali wav; prazna izbira ohrani pretokovni format.",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "Prenesi z mojo računom",
+          "description": "Omogoča dostop do zasebnih seznamov predvajanja, všečkanih skladb in skladb z omejitvijo starosti, tako kot pear-desktop."
+        },
+        "engine": {
+          "label": "Prenesi z",
+          "description": "Vgrajeni prenašalnik ne potrebuje nobenega drugega programa; yt-dlp prevzame skladbe, ki jih ne more pridobiti. Priročen format vedno uporablja yt-dlp.",
+          "options": {
+            "auto": "Najprej vgrajeni, nato yt-dlp",
+            "yt-dlp": "Samo yt-dlp"
+          }
+        },
+        "lyrics": {
+          "label": "Dodaj besedila skladb datotekam",
+          "description": "Če je na voljo, uporablja vrstni red ponudnikov iz synced-lyrics, nato pa LRCLib. Besedila dodaja samo vgrajeni prenašalnik."
+        },
+        "lyricsFile": {
+          "label": "Shrani tudi sinhronizirana besedila kot datoteko .lrc ob skladbi"
+        },
+        "archive": {
+          "label": "…tudi kadar so bile njihove datoteke preimenovane",
+          "description": "Zapomni si, kaj je bilo po posamezni skladbi shranjeno v mapo, in to v seznamu znotraj nje (yt-dlp-jev arhiv prenosov)."
+        },
+        "replayGain": {
+          "label": "Dodaj oznake ReplayGain",
+          "description": "Izmeri glasnost vsake skladbe, da jo lahko predvajalniki izravnajo; zvok ostane nespremenjen. Za MP3 in Opus z vgrajenim prenašalnikom."
+        },
+        "notifyWhenHidden": {
+          "label": "Obvesti me, ko se prenos konča, medtem ko je okno skrito"
+        },
+        "offline": {
+          "label": "Predvajaj prenesene skladbe brez povezave",
+          "description": "Stran Prenosi v tvoji Knjižnici predvaja prenesene skladbe brez interneta (skladbe, ki jih shrani vgrajeni prenašalnik). Prenosi Premium s tega spletnega mesta ne delujejo, ko je ta možnost vklopljena."
+        },
+        "exportFiles": {
+          "label": "Shrani skladbe v mapo za prenose",
+          "description": "Izklopljeno: prenesene skladbe ostanejo v aplikaciji, kjer jih stran Prenosi predvaja brez povezave, dokler jih ne izvozite iz seznama Prenosi. Skladbe, ki jih lahko pridobi samo yt-dlp, se vedno shranijo v mapo."
+        },
+        "showButton": {
+          "label": "Prikaži element Prenosi v stranski vrstici",
+          "description": "Izklopite to, da stranska vrstica ostane pregledna; Ctrl/Cmd+J in menü aplikacije še vedno odprejo Prenose."
+        },
+        "showPlayerButton": {
+          "label": "Prikaži gumb za prenos v vrstici predvajalnika",
+          "description": "Izklopite to, da skrijete gumb ob nadzornih elementih predvajalnika; prenosi še vedno delujejo prek menüja aplikacije."
+        }
+      },
+      "errors": {
+        "starting": "prenesovalnik se še vedno začenja",
+        "nothing-playing": "nič se ne predvaja",
+        "yt-dlp-not-found": "yt-dlp ni bil najden na poti “{{path}}”. Popravite njegovo pot v nastavitvah ali jo izbrišite, da se yt-dlp samodejno prenese.",
+        "ffmpeg-broken": "yt-dlp ne more uporabiti prenesenega ffmpeg-a.",
+        "unsupported": "{{tool}} ni mogoče samodejno prenesti na tem računalniku. Namestite ga sami in nastavite njegovo pot v nastavitvah prenesovalnika.",
+        "install-failed": "Ni bilo mogoče prenesti {{tool}} ({{error}}).",
+        "offline": "Preverite internetno povezavo in poskusite znova.",
+        "manual": "Poskusite pozneje ali pa {{tool}} namestite sami in nastavite njegovo pot v nastavitvah prenesovalnika.",
+        "ffmpeg-not-usable": "yt-dlp ne more uporabiti ffmpeg-a na poti “{{path}}”. Popravite njegovo pot v nastavitvah ali jo izbrišite.",
+        "update-missing": "yt-dlp še ni prenesen; to se zgodi prvič, ko ga potrebujete.",
+        "update-external": "Ta yt-dlp je iz {{source}}; posodobite ga na enak način, kot je bil nameščen."
+      },
+      "setup": {
+        "extracting": "Razpakiranje {{tool}}…",
+        "verifying": "Preverjanje {{tool}}…",
+        "downloading": "Prenos {{tool}}… {{percent}}%",
+        "toast": "Prenos {{tool}}, ki je potreben za shranjevanje skladb. To se zgodi samo enkrat.",
+        "both-missing": "yt-dlp in ffmpeg nista nameščena; prenesena bosta ob prvem prenosu skladbe.",
+        "missing": "{{tool}} ni nameščen; prenesen bo ob prvem prenosu skladbe.",
+        "source-configured": "nastavljeno v nastavitvah",
+        "source-system": "nameščeno na tem računalniku",
+        "source-managed": "samodejno preneseno",
+        "ready": "Uporaba yt-dlp {{version}} ({{ytDlpSource}}) in ffmpeg ({{ffmpegSource}}).",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "vgrajeni ffmpeg",
+        "fallback-ready": "yt-dlp ({{source}}) prevzame nadzor, če to ne uspe",
+        "fallback-missing": "yt-dlp se prenese, če to ne uspe",
+        "ready-built-in": "Prenos z vgrajenim prenosnikom, pretvorba z {{converter}}; {{fallback}}."
+      },
+      "progress": {
+        "converting": "Pretvorba »{{title}}« – {{percent}}%",
+        "starting": "Začetek predvajanja »{{title}}«",
+        "downloading": "Prenos »{{title}}« – {{percent}}%",
+        "queued": "{{count}} več v čakalni vrsti"
+      },
+      "toast": {
+        "queued": "»{{title}}« je v čakalni vrsti",
+        "cannot-download": "Prenos ni mogoč: {{error}}",
+        "nothing-playing": "Predvajaj nekaj, da ga preneseš",
+        "cancelled": "Prenos je preklican",
+        "failed": "Prenos ni uspel: {{error}}",
+        "saved-many": "Shranjenih {{count}} pesmi iz “{{title}}”",
+        "saved": "Shranjeno “{{title}}”",
+        "show": "Prikaži",
+        "downloads": "Prenosi",
+        "cannot-export": "Ni mogoče shraniti v mapo: {{error}}"
+      },
+      "labels": {
+        "album": "album",
+        "playlist": "seznam predvajanja"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "Odprite mapo za prenose"
+        },
+        "updateYtDlp": {
+          "label": "Posodobite yt-dlp",
+          "description": "Zdaj preverja, ali je na voljo novejša različica yt-dlp (ko ga je prenosnik že prenesel)."
+        },
+        "cancel": {
+          "label": "Prekinite vse prenose"
+        },
+        "openDownloads": {
+          "label": "Prikaži prenose"
+        },
+        "chooseFolder": {
+          "label": "Izberite mapo za prenose",
+          "description": "Namesto vnašanja poti zahteva izbiro mape."
+        },
+        "chooseFinishFolder": {
+          "label": "Izberite mapo za samodejne prenose",
+          "description": "Namesto vnašanja poti zahteva izbiro mape, v katero se shranjujejo samodejni prenosi."
+        }
+      },
+      "downloads": "Prenosi",
+      "popover": {
+        "show": "Prikaži v mapi",
+        "time": {
+          "seconds": "{{count}} s",
+          "minutes": "{{count}} min",
+          "hours": "{{hours}} h {{minutes}} min"
+        },
+        "exporting": "Shranjevanje v mapo za prenos …",
+        "export": "Shrani v mapo za prenos"
+      },
+      "page": {
+        "queue": "Čakalna vrsta za prenos"
+      },
+      "queue": {
+        "count": "{{done}} od {{total}}",
+        "waiting": "Čaka",
+        "downloading": "Prenos",
+        "paused": "Zaustavljeno",
+        "cancelled": "Prenos je bil preklican",
+        "failed": "Prenos ni uspel",
+        "all-done": "Vsi prenosi so končani",
+        "empty": "Za zdaj ni bilo preneseno nič",
+        "failed-count": "{{count}} ni uspelo",
+        "waiting-count": "{{count}} dodatnih v čakalni vrsti",
+        "view-all": "Prikaži vse",
+        "resume-all": "Znova zaženi vse",
+        "pause-all": "Zaustavi vse",
+        "resume": "Znova zaženi",
+        "pause": "Zaustavi",
+        "dismiss": "Zapri",
+        "collapse": "Skrij prenesene datoteke",
+        "expand": "Prikaži prenesene datoteke",
+        "open-folder": "Odpiraj mapo",
+        "legend": {
+          "download": "Prenesi",
+          "convert": "Dodelna obdelava"
+        },
+        "retry-failed": "Ponovi neuspešno",
+        "resume-hint": "Znova zaženi za nadaljevanje",
+        "saved-one": "1 skladba shranjena",
+        "saved-many": "{{count}} skladb shranjenih",
+        "starting": "Začetek",
+        "converting": "Konvertiranje",
+        "left": "{{time}} preostalo",
+        "cancelled-short": "Prekinjeno",
+        "failed-short": "Neuspešno",
+        "retry": "Ponovi",
+        "remove": "Odstrani",
+        "cancel": "Prekliči",
+        "album": "Album",
+        "playlist": "Seznam predvajanja",
+        "finished": "{{count}} končanih",
+        "hide": "Skrij",
+        "show-finished": "Prikaži",
+        "clear": "Izčisti",
+        "in-app": "V aplikaciji",
+        "cancel-list": "Prekliči “{{title}}”",
+        "downloading-title": "Prenos {{title}}"
       }
     },
     "exponential-volume": {
@@ -690,24 +884,26 @@
     },
     "in-app-menu": {
       "description": "Menijem doda eleganten videz v temnih barvah ali barvah albuma",
+      "name": "Meni v aplikaciji",
       "menu": {
-        "hide-dom-window-controls": "Skrije DOM gumbe za okno"
+        "application-menu": "Meni aplikacije"
       },
-      "name": "Meni v aplikaciji"
+      "settings": {
+        "windowControls": {
+          "label": "Prikaži gumbe okna",
+          "description": "Zmanjšaj, povečaj in zapri na Linuxu. Izklopite, če vaš upravljalnik oken ponuja lastne možnosti."
+        }
+      },
+      "window": {
+        "maximize": "Povečaj",
+        "minimize": "Zmanjšaj",
+        "close": "Zapri",
+        "restore": "Obnovi"
+      }
     },
     "lumiastream": {
       "description": "Doda podporo za Lumia pretočno predvajanje",
       "name": "Lumina pretočno predavanje [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Doda podporo besedil za večino pesmi",
-      "menu": {
-        "romanized-lyrics": "Romanizerana besedila"
-      },
-      "name": "Besedila Genius",
-      "renderer": {
-        "fetched-lyrics": "Prestregel besedila za Genius"
-      }
     },
     "music-together": {
       "description": "Delite seznam predvajanja z drugimi. Ko gostitelj predvaja skladbo, bodo vsi ostali slišali isto skladbo",
@@ -734,7 +930,6 @@
         },
         "set-permission": "Spremeni dovoljenje nadzora",
         "status": {
-          "disconnected": "Odklopljen",
           "guest": "Povezan kot Gost",
           "host": "Povezan kot Gostitelj"
         },
@@ -779,7 +974,6 @@
       },
       "name": "Gkasba Skupaj [Beta]",
       "toast": {
-        "add-song-failed": "Skladba ni bila dodana",
         "closed": "Glasba Skupaj zaprto",
         "disconnected": "Gkasba Skupaj odklopljena",
         "host-failed": "Gkasba Skupaj nisem mogel gostiti",
@@ -788,12 +982,36 @@
         "join-failed": "Pridružitev Glasbi Skupaj ni uspela",
         "joined": "Pridružen Glasbi Skupaj",
         "permission-changed": "Dovoljenje Glasbe Skupaj spremenjeno v \"{{permission}}\"",
-        "remove-song-failed": "Odstranitev skladbe ni uspela",
         "user-connected": "{{name}} se je pridružil Glasbi Skupaj",
         "user-disconnected": "{{name}} je zapustil Glasbo Skupaj",
         "diagnostics-copied": "Povzetek diagnostike je kopiran v odložišče",
         "diagnostics-copy-failed": "Kopiranje povzetka diagnostike ni uspelo",
         "diagnostics-running": "Počakajte, da se preizkus povezave zaključi"
+      },
+      "settings": {
+        "displayName": {
+          "label": "Vaše ime",
+          "description": "Prikazuje se drugim med sejo, kadar niste prijavljeni; ko ste prijavljeni, se prikaže ime vašega računa.",
+          "placeholder": "Gost 1234"
+        },
+        "defaultPermission": {
+          "label": "Kaj lahko storijo gostje",
+          "description": "Privzeto za nove seje; spremenite ga kadar koli med gostiteljstvom.",
+          "options": {
+            "host-only": "Samo poslušaj",
+            "playlist": "Spremeni vrsto",
+            "all": "Polna nadzor"
+          }
+        },
+        "iceServers": {
+          "label": "STUN in TURN strežniki",
+          "description": "Eden na vrstico: `stun:host:port` ali `turn:host:port|username|credential` za rele. Uporablja se za nove seje in preizkus povezave."
+        }
+      },
+      "ui": {
+        "close": "Zapri",
+        "join": "Pridruži se",
+        "cancel": "Prekliči"
       }
     },
     "amuse": {
@@ -801,50 +1019,63 @@
       "name": "Zabavaj",
       "response": {
         "query": "Strežnik API Amuse deluje. GET /query za informacije o skladbi."
+      },
+      "settings": {
+        "port": {
+          "label": "Vrata",
+          "description": "Amuse pričakuje 9863."
+        },
+        "hostname": {
+          "label": "Naslov, na katerem naj posluša",
+          "description": "127.0.0.1 omeji poslušanje na ta računalnik. Prazno ali 0.0.0.0 pomeni poslušanje na vseh naslovih, tako kot je deloval pear-desktop.",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "auth-proxy-adapter": {
       "description": "Podpora za uporabo avtentikacijskih proxy storitev",
-      "menu": {
-        "disable": "Onemogoči proxy adapter",
-        "enable": "Omogoči proxy adapter",
-        "hostname": {
-          "label": "Ime gostitelja"
-        },
-        "port": {
-          "label": "Vrata"
-        }
-      },
       "name": "Adapter proxy za avtentikacijo",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "Naslov posrednika",
+          "description": "http://, https://, socks4:// ali socks5://. Uporabniški podatki so lahko tudi del naslova.",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "Uporabniško ime"
+        },
+        "password": {
+          "label": "Geslo"
+        },
+        "bypass": {
+          "label": "Seznam izključitev",
+          "description": "Gostitelji, ločeni z vejicami, ki se povežejo neposredno. <local> pomeni navadne gostiteljska imena, kot je localhost.",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "label": "Vnesite ime gostitelja za lokalni proxy strežnik (potreben je ponovni zagon):",
-          "title": "Ime gostitelja proxyja"
+          "label": "Naslov adapterja",
+          "description": "Chromium se ne more prijaviti v proksi strežnike SOCKS, zato Pear Desktop zažene lokalni adapter, ki to opravi. Tukaj ta posluša."
         },
         "port": {
-          "label": "Vnesite vrata za lokalni proxy strežnik (potreben je ponovni zagon):",
-          "title": "Vrata proxyja"
+          "label": "Priključek adapterja",
+          "description": "0 izbere prost priključek."
         }
       }
     },
     "clock": {
       "description": "Doda uro v navigacijsko vrstico",
-      "menu": {
-        "format": {
-          "24-hour-format": "24-urni format",
-          "display-seconds": "Prikaži sekunde",
-          "label": "Oblika"
-        }
-      },
       "name": "Ura",
       "settings": {
-        "hour-12": "Uporabi 12-urni format",
         "displaySeconds": {
           "label": "Prikaži sekunde"
         },
         "hour12": {
           "label": "Uporabi 12-urni format"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "Preklapljanje sekund",
+        "toggle-24-hour-format": "Preklopi 24-urni format"
       }
     },
     "custom-output-device": {
@@ -855,8 +1086,25 @@
       "name": "Izhodna naprava po meri",
       "prompt": {
         "device-selector": {
-          "label": "Izberite izhodno medijsko napravo za uporabo",
           "title": "Izberi izhodno napravo"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "Izbira naprave v vrstici predvajalnika"
+        },
+        "output": {
+          "label": "Izhodna naprava",
+          "description": "Ime naprave; izberi jo prek gumba zvočnika v vrstici predvajalnika. Če je polje prazno, se uporabi privzeta sistemska naprava.",
+          "placeholder": "Privzeta sistemska naprava"
+        }
+      },
+      "system-default": "Privzeta sistemska naprava",
+      "unnamed-output": "Izhod {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "Izberi izhodno napravo …",
+          "description": "Odpre seznam naprav iz vrstice predvajalnika."
         }
       }
     },
@@ -864,13 +1112,130 @@
       "description": "Doda izenačevalnik v predvajalnik",
       "menu": {
         "presets": {
-          "label": "Prednastavitve",
           "list": {
             "bass-booster": "Ojačevalnik basov"
           }
-        }
+        },
+        "bypass": "Obiši ekvalizer"
       },
-      "name": "Izenačevalnik"
+      "name": "Izenačevalnik",
+      "settings": {
+        "preset": {
+          "label": "Prednastavitev"
+        },
+        "preamp": {
+          "label": "Predstabilizator (stari) "
+        },
+        "band32": {
+          "label": "32 Hz (stari) "
+        },
+        "band64": {
+          "label": "64 Hz (stari) "
+        },
+        "band125": {
+          "label": "125 Hz (stari) "
+        },
+        "band250": {
+          "label": "250 Hz (stari) "
+        },
+        "band500": {
+          "label": "500 Hz (stari) "
+        },
+        "band1000": {
+          "label": "1 kHz (stari) "
+        },
+        "band2000": {
+          "label": "2 kHz (stari) "
+        },
+        "band4000": {
+          "label": "4 kHz (stari) "
+        },
+        "band8000": {
+          "label": "8 kHz (stari) "
+        },
+        "band16000": {
+          "label": "16 kHz (stari) "
+        },
+        "filters": {
+          "label": "Dodatni filtri (napredno)",
+          "description": "JSON-seznam bikvadnih filtrov, dodanih vzporedno pasovom, tako kot v pear-desktopu, npr. [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "Uporabljeno",
+        "band-reset": "Ponastavitev pasu:",
+        "confirm-delete": "Ali želite izbrisati to prednastavitev?",
+        "confirm-replace": "Prednastavitev s tem imenom že obstaja. Ali jo želite nadomestiti?",
+        "curve-help": "Povlečite: frekvenca / ojačitev · Povlečite z Shiftom: Q · Dvoklik: ponastavitev pasu",
+        "curve-label": "Predogled krivulje ekvalizatorja",
+        "custom": "Prilagojeno",
+        "delete": "Izbriši prednastavitev",
+        "deleted": "Izbrisana prednastavitev:",
+        "export": "Izvozi",
+        "exported": "Prednastavitve so izvožene.",
+        "flat": "Ravno",
+        "frequency": "Frekvenca",
+        "gain": "Ojačitev",
+        "gain-number": "Vrednost ojačitve",
+        "gains-reset": "Ojačitve vseh pasov so ponastavljene.",
+        "high-shelf": "Visoka polica",
+        "import": "Uvozi",
+        "import-empty": "Datoteka ni vsebovala nobene veljavne prednastavitve.",
+        "import-error": "Tega prednastavljenega datoteke ni bilo mogoče prebrati.",
+        "imported": "Uvožene prednastavitve:",
+        "low-shelf": "Nizka polica",
+        "name-exists": "Prednastavitev s takšnim imenom že obstaja.",
+        "name-required": "Vnesite ime prednastavitve.",
+        "output-gain": "Izhodna jakost",
+        "peaking": "Vrhunec",
+        "preset-name": "Ime prednastavitve",
+        "preset-name-placeholder": "npr. Moje slušalke",
+        "q": "Q / pasovna širina",
+        "recent": "Nedavno",
+        "rename": "Preimenuj",
+        "renamed": "Preimenovana prednastavitev:",
+        "reset-band": "Ponastavi pas",
+        "reset-done": "Ekvalizer je ponastavljen na Ravno.",
+        "reset-eq": "Ponastavi EQ",
+        "reset-gains": "Ponastavi jakosti",
+        "reserved-name": "To ime je rezervirano za vgrajeno prednastavitev.",
+        "save-current": "Shrani trenutno",
+        "saved": "Shranjena prednastavitev:",
+        "select-user-preset": "Najprej izberite eno od shranjenih prednastavitve.",
+        "bypass": {
+          "label": "Obiši",
+          "description": "Zvok preusmeri nespremenjen, hkrati pa ohrani nastavitve."
+        },
+        "outputGainDb": {
+          "label": "Izhodna jakost",
+          "description": "Prereži po filtrih, v dB. Zmanjšajte jo, da preprečite obrezovanje pri povečevanju pasov."
+        },
+        "bands": {
+          "label": "Pasovi"
+        },
+        "recentPresets": {
+          "label": "Nedavne prednastavitve"
+        },
+        "userPresets": {
+          "label": "Uporabniške prednastavitve"
+        },
+        "output-gain-number": "Izhodna jakost v decibelih",
+        "close": "Zapri ekvalizer",
+        "presets-full": "Shranite lahko največ {{max}} prednastavitve.",
+        "export-empty": "Za izvoz še ni nobene prednastavitve.",
+        "import-full": "Ni prostora za več prednastavitve.",
+        "low-pass": "Nizko prepustni filter",
+        "high-pass": "Visoko prepustni filter",
+        "band-pass": "Pasovni filter",
+        "notch": "Reznik",
+        "all-pass": "Vse prepustni filter",
+        "type": "Tip"
+      },
+      "actions": {
+        "open": {
+          "label": "Odpre ekvalizer",
+          "description": "Uredite krivuljo in pasove ter upravljajte prednastavitve."
+        }
+      }
     },
     "navigation": {
       "description": "Puščice za navigacijo naprej/nazaj so neposredno vgrajene v vmesnik, kot v vašem najljubšem brskalniku",
@@ -881,6 +1246,16 @@
         },
         "forward": {
           "title": "Pojdi na naslednjo stran"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "Položaj",
+          "description": "Kje sta gumba nazaj in naprej. pear-desktop ju je postavil desno od zgornje vrstice.",
+          "options": {
+            "left": "Zgornja vrstica, levo",
+            "right": "Zgornja vrstica, desno"
+          }
         }
       }
     },
@@ -903,9 +1278,64 @@
         },
         "priority": "Prioriteta obvestil",
         "toast-style": "Slog obvestila",
-        "unpause-notification": "Pokaži obvestilo ob nadaljevanju predvajanja"
+        "unpause-notification": "Pokaži obvestilo ob nadaljevanju predvajanja",
+        "title": "Obvestila…"
       },
-      "name": "Obvestila"
+      "name": "Obvestila",
+      "settings": {
+        "unpauseNotification": {
+          "label": "Obvesti tudi ob nadaljevanju"
+        },
+        "urgency": {
+          "label": "Prednost",
+          "description": "Samo Linux: kako izrazito ga namizje prikaže.",
+          "options": {
+            "low": "Nizka",
+            "normal": "Običajna",
+            "critical": "Visoka"
+          }
+        },
+        "interactive": {
+          "label": "Gumbi za predvajanje",
+          "description": "Windows in macOS: gumbi za prejšnji, predvajanje/pavzo in naslednji v obvestilu."
+        },
+        "refreshOnPlayPause": {
+          "label": "Posodobi po predvajanju/pavzi prek obvestila",
+          "description": "Po uporabi gumba za predvajanje/pavzo ga znova prikaži z nasprotnim gumbom."
+        },
+        "toastStyle": {
+          "label": "Slog obvestila",
+          "description": "Kako izgleda obvestilo z gumbi.",
+          "options": {
+            "logo": "Logotip",
+            "banner_centered_top": "Oglaševalski pas osredinsko na vrhu",
+            "hero": "Junak",
+            "banner_top_custom": "Prilagojeni zgornji banner",
+            "banner_centered_bottom": "Osrednji spodnji banner",
+            "banner_bottom": "Spodnji banner",
+            "legacy": "Stari dizajn"
+          }
+        },
+        "trayControls": {
+          "label": "Odpiranje in zapiranje prek območja obvestil",
+          "description": "Klik na ikono območja obvestil prikaže ali skrije obvestilo; dvojni klik prikaže ali skrije okno."
+        },
+        "hoverControls": {
+          "label": "Mini predvajalnik ob postavitvi kurzorja nad ikono območja obvestil",
+          "description": "Postavite kurzor nad ikono območja obvestil, da vidite umetniško delo ter gumbi za prejšnji, predvajanje/pavzo in naslednji."
+        },
+        "hideButtonText": {
+          "label": "Skrij besedilo gumbov",
+          "description": "Windows: prikaži samo ikone na gumbih obvestila."
+        }
+      },
+      "playing": "Predvaja",
+      "buttons": {
+        "previous": "Prejšnji",
+        "play": "Predvajaj",
+        "pause": "Pavza",
+        "next": "Naslednji"
+      }
     },
     "performance-improvement": {
       "description": "Izboljšajte zmogljivost z omogočanjem eksperimentalnih skript",
@@ -916,25 +1346,11 @@
       "menu": {
         "always-on-top": "Vedno na vrhu",
         "hotkey": {
-          "label": "Bližnjica",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "Bližnjica"
-            },
-            "label": "Izberite bližnjico za preklop slike-v-sliki",
-            "title": "Bližnjica za sliko-v-sliki"
-          }
+          "label": "Bližnjica"
         },
         "save-window-position": "Shrani položaj okna",
         "save-window-size": "Shrani velikost okna",
-        "use-native-pip": "Uporabi izvorni PiP brskalnika",
-        "prompt": {
-          "title": "Slika v sliki",
-          "label": "Nastavite bližnjico za sliko v sliki",
-          "keybind-options": {
-            "hotkey": "Bližnjica za preklop slike v sliki"
-          }
-        }
+        "use-native-pip": "Uporabi izvorni PiP brskalnika"
       },
       "name": "Slika-v-sliki",
       "templates": {
@@ -942,10 +1358,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "Bližnjica"
+          "label": "Bližnjica",
+          "description": "Deluje, dokler je okno v ospredju."
         },
         "useNativePiP": {
-          "label": "Uporabi izvorni PiP brskalnika"
+          "label": "Uporabi izvorni PiP brskalnika",
+          "description": "Prikaže samo video. Izklopite, da se skrči celotno okno, vključno z nadzornimi elementi."
         },
         "alwaysOnTop": {
           "label": "Vedno na vrhu"
@@ -961,42 +1379,31 @@
     "playback-speed": {
       "description": "Poslušajte hitro, poslušajte počasi! Doda drsnik, ki nadzoruje hitrost skladbe",
       "name": "Hitrost predvajanja",
-      "templates": {
-        "button": "Hitrost"
-      },
       "menu": {
         "no-preserves-pitch": "Onemogoči ohranjanje višine tona"
-      }
+      },
+      "settings": {
+        "speed": {
+          "label": "Hitrost"
+        },
+        "preservePitch": {
+          "label": "Ohrani ton",
+          "description": "Izklopljeno: hitrejši zvoki so višji, kot pri gramofonski plošči."
+        }
+      },
+      "title": "Hitrost predvajanja"
     },
     "precise-volume": {
       "description": "Natančno nadzorujte glasnost s koleščkom miške/bližnjicami, s HUD po meri in prilagodljivimi koraki glasnosti",
       "menu": {
         "arrows-shortcuts": "Lokalni nadzor s smernimi tipkami",
-        "custom-volume-steps": "Nastavi korake glasnosti po meri",
-        "global-shortcuts": "Globalne bližnjice"
+        "open": "Nastavitve glasnosti …"
       },
       "name": "Natančna glasnost",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "Zmanjšaj glasnost",
-            "increase": "Povečaj glasnost"
-          },
-          "label": "Izberite globalne bližnjice za glasnost:",
-          "title": "Globalne bližnjice za glasnost"
-        },
-        "volume-steps": {
-          "label": "Izberite korake povečanja/zmanjšanja glasnosti",
-          "title": "Koraki glasnosti"
-        }
-      },
       "settings": {
         "steps": {
           "label": "Korak glasnosti"
         },
-        "arrows-shortcut": "Bližnjice s puščicami",
-        "shortcut-up": "Globalna bližnjica: povečaj glasnost",
-        "shortcut-down": "Globalna bližnjica: zmanjšaj glasnost",
         "arrowsShortcut": {
           "label": "Bližnjice s puščicami"
         },
@@ -1005,25 +1412,30 @@
         },
         "volumeDown": {
           "label": "Globalna bližnjica: zmanjšaj glasnost"
+        },
+        "wheel": {
+          "label": "Premikajte se čez predvajalnik, da spremenite glasnost"
+        },
+        "showHud": {
+          "label": "Prikaži glasnost med spreminjanjem"
+        },
+        "savedVolume": {
+          "label": "Shranjena glasnost"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "Trenutna kakovost: {{quality}}",
-            "message": "Izberite kakovost videa:",
-            "title": "Izberi kakovost videa"
-          }
-        }
-      },
       "description": "Omogoča spreminjanje kakovosti videa z gumbom na prekrivanju videa",
       "name": "Menjalnik kakovosti videa",
       "renderer": {
         "quality-settings-button": {
           "label": "Odpri menjalnik kakovosti predvajalnika"
         }
+      },
+      "popover": {
+        "heading": "Kakovost",
+        "auto": "Samodejno",
+        "unavailable": "Ni na voljo za to skladbo"
       }
     },
     "scrobbler": {
@@ -1031,80 +1443,93 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "Avtentikacija z Last.fm ni uspela\nSkrij pojavno okno do naslednjega ponovnega zagona.",
             "title": "Avtentikacija ni uspela"
+          },
+          "not-authorized": {
+            "message": "Pear Desktop ni bil pooblaščен na Last.fm",
+            "detail": "Scrobbling na Last.fm ostaja izklopljen, dokler ga ne pooblastite. Izklopite in znova vklopite možnost Last.fm, da poskusite znova."
           }
-        },
-        "invalid-regex": {
-          "title": "Neveljaven regularni izraz",
-          "message": "Regularni izraz v vrstici {{line}} ni veljaven: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "Nastavitve API-ja Last.fm"
-        },
-        "listenbrainz": {
-          "token": "Vnesite uporabniški žeton ListenBrainz",
-          "api-root": "URL API-ja ListenBrainz"
-        },
         "scrobble-alternative-artist": "Uporabi alternativne izvajalce",
         "scrobble-alternative-title": "Uporabi alternativne naslove",
         "scrobble-other-media": "Scrobblaj druge medije",
         "regex-filters": "Filtri z regularnimi izrazi",
         "use-musicbrainz": "Uporabi MusicBrainz za popravljanje metapodatkov",
-        "musicbrainz-email": "Kontaktni e-poštni naslov za MusicBrainz"
+        "musicbrainz-email": "Kontaktni e-poštni naslov za MusicBrainz",
+        "toggle-lastfm": "Preklopi Last.fm",
+        "toggle-listenbrainz": "Preklopi ListenBrainz",
+        "open-settings": "Nastavitve scroblerja"
       },
       "name": "Scrobbler",
-      "prompt": {
-        "lastfm": {
-          "api-key": "API ključ Last.fm",
-          "api-secret": "API skrivnost Last.fm"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "Vnesite svoj uporabniški žeton ListenBrainz:",
-            "title": "Žeton ListenBrainz"
-          },
-          "api-root": {
-            "label": "Vnesite osnovni URL API-ja:",
-            "title": "URL API-ja ListenBrainz"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "Vnesite en regularni izraz na vrstico:"
-        },
-        "musicbrainz-email": {
-          "title": "Kontaktni e-poštni naslov za MusicBrainz",
-          "label": "Vnesite e-poštni naslov za API MusicBrainz:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "URL API-ja Last.fm",
-        "musicbrainz-email-description": "Uporablja se kot kontaktni podatek za API MusicBrainz; potreben za popravljanje metapodatkov MusicBrainz"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "Vklop odpre okno Last.fm za pooblaščanje Pear Desktopa."
+        },
+        "lastfmSessionKey": {
+          "label": "Sesija Last.fm",
+          "description": "Izpolni se po pooblaščanju. Izpraznite jo, da se pooblastite znova (npr. z drugim računom)."
+        },
+        "lastfmApiKey": {
+          "label": "Ključ API-ja Last.fm"
+        },
+        "lastfmSecret": {
+          "label": "Skrivnostni ključ API-ja Last.fm"
+        },
+        "lastfmApiRoot": {
+          "label": "Koreninski URL Last.fm API-ja"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "Uporabniški žeton ListenBrainz",
+          "description": "Iz listenbrainz.org/settings."
+        },
+        "listenbrainzApiRoot": {
+          "label": "Koreninski URL ListenBrainz API-ja",
+          "description": "Zamenjajte ga s kompatibilnim samostojno gostovanim strežnikom."
+        },
+        "scrobbleOtherMedia": {
+          "label": "Zabeležite tudi druga videoposnetka",
+          "description": "Zabeležite tudi podkaste in uporabniške naložbe, ne le pesmi in uradne glasbene videoposnetke."
+        },
+        "alternativeTitles": {
+          "label": "Uporabite alternativne naslove",
+          "description": "Prednost dajte alternativnemu naslovu \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063, če ga ima (npr. naslovu iz izvirnega scenarija)."
+        },
+        "alternativeArtist": {
+          "label": "Uporabite kanoničnega izvajalca",
+          "description": "Prednost dajte prvi oznaki skladbe kot izvajalcu (npr. “DECO*27” namesto “DECO*27 & marasy”)."
+        },
+        "customRegexFilters": {
+          "label": "Filtri za naslov in izvajalca",
+          "description": "Pred zabeležitvijo se iz naslova in izvajalca odstranijo regularna izraza. Izraz, ki ga ni mogoče kompilirati, se preskoči."
+        },
+        "useMusicBrainz": {
+          "label": "Preverite z MusicBrainzom",
+          "description": "Poiščite pesem v MusicBrainzu in zabeležite njen naslov ter izvajalca. Rezultati se shranijo v predpomnilnik; počasen strežnik zabeležitve nikoli ne zadrži dlje časa."
+        },
+        "musicBrainzEmail": {
+          "label": "E-poštni naslov za stik z MusicBrainzom",
+          "description": "MusicBrainz od uporabnikov API-ja zahteva, da se prepoznajo z naslovom za stik.",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "Dovolite Pear Desktopu dostop do Last.fm"
       }
     },
     "shortcuts": {
       "description": "Omogoča nastavitev globalnih bližnjic za predvajanje (predvajaj/pavza/naprej/nazaj) in izklop medijskega OSD s prepisovanjem medijskih tipk, vklop Ctrl/CMD + F za iskanje, vklop podpore Linux MPRIS za medijske tipke in bližnjice po meri za napredne uporabnike",
       "menu": {
-        "override-media-keys": "Prepiši medijske tipke",
         "set-keybinds": "Nastavi globalni nadzor skladb"
       },
       "name": "Bližnjice (& MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "Naprej",
-            "play-pause": "Predvajaj / Pavza",
-            "previous": "Nazaj"
-          },
-          "label": "Izberite globalne bližnjice za nadzor skladb:",
-          "title": "Globalne bližnjice"
-        }
-      },
       "settings": {
-        "global-keybinds": "Globalne tipkovne bližnjice (delujejo v celotni aplikaciji)",
-        "local-keybinds": "Lokalne tipkovne bližnjice (samo ko je okno v fokusu)",
         "playPause": {
           "label": "Predvajaj / Pavza"
         },
@@ -1124,15 +1549,39 @@
           "label": "Nazaj"
         },
         "overrideMediaKeys": {
-          "label": "Prepiši medijske tipke"
+          "label": "Prepiši medijske tipke",
+          "description": "Predvajaj/pavziraj; tipki za naslednjo in prejšnjo skladbo upravljajo to aplikacijo tudi takrat, ko bi jih prevzel drug predvajalnik."
+        },
+        "volumeUp": {
+          "label": "Zvišanje glasnosti"
+        },
+        "volumeDown": {
+          "label": "Znižanje glasnosti"
+        },
+        "like": {
+          "label": "Všečkaj trenutno skladbo"
+        },
+        "showWindow": {
+          "label": "Prikaži okno"
+        },
+        "dislike": {
+          "label": "Ne všečkaj trenutne skladbe"
+        },
+        "localLike": {
+          "label": "Všečkaj trenutno skladbo"
+        },
+        "localDislike": {
+          "label": "Ne všečkaj trenutne skladbe"
         }
+      },
+      "status": {
+        "not-registered": "Ni bilo mogoče registrirati {{keys}} (neveljavno ali že uporablja ga druga aplikacija)"
       }
     },
     "skip-silences": {
       "description": "Samodejno preskakuj tihe dele v skladbah",
       "name": "Preskoči tišine",
       "settings": {
-        "only-skip-beginning": "Preskoči tišino samo na začetku skladbe",
         "onlySkipBeginning": {
           "label": "Preskoči tišino samo na začetku skladbe"
         }
@@ -1142,7 +1591,6 @@
       "description": "Samodejno preskakuje neglasbene dele, kot so uvod/zaključek ali deli videospotov, kjer skladba ne igra",
       "name": "SponsorBlock",
       "settings": {
-        "categories": "Odseki za preskok",
         "category": {
           "sponsor": "Sponzor",
           "intro": "Uvod",
@@ -1151,27 +1599,45 @@
           "selfpromo": "Samopromocija",
           "music_offtopic": "Del brez glasbe"
         },
-        "api-url": "URL API-ja",
         "sponsor": {
-          "label": "Sponzor"
+          "label": "Sponzor",
+          "description": "Plačane promocije."
         },
         "intro": {
-          "label": "Uvod"
+          "label": "Uvod",
+          "description": "Vmesni odmorji in uvodne animacije."
         },
         "outro": {
-          "label": "Zaključek"
+          "label": "Zaključek",
+          "description": "Zaključne kartice in zaslugi."
         },
         "interaction": {
-          "label": "Opomnik za interakcijo"
+          "label": "Opomnik za interakcijo",
+          "description": "“Všečkaj in se naroči”."
         },
         "selfpromo": {
-          "label": "Samopromocija"
+          "label": "Samopromocija",
+          "description": "Merch, donacije in omembe."
         },
         "music_offtopic": {
-          "label": "Del brez glasbe"
+          "label": "Del brez glasbe",
+          "description": "Govori, skeči in uvodi v glasbenih videoposnetkih."
         },
         "apiURL": {
-          "label": "URL API-ja"
+          "label": "URL API-ja",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "Napovedi in povzetki",
+          "description": "Napovedi prihajajočega vsebina."
+        },
+        "filler": {
+          "label": "Odplavljajoče se odstopanja",
+          "description": "Šale in odstopanja od teme."
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "Prikaži segmente na vrstici napredka",
+          "description": "Pobarva pridobljene segmente na drsniku za premikanje, vsak po svoji kategoriji."
         }
       }
     },
@@ -1182,217 +1648,6 @@
         "not-found": "⚠️ Za to skladbo ni bilo najdenih besedil."
       },
       "menu": {
-        "convert-chinese-character": {
-          "label": "Pretvori kitajske znake",
-          "submenu": {
-            "disabled": {
-              "label": "Onemogočeno",
-              "tooltip": "Onemogoči pretvorbo kitajskih znakov"
-            },
-            "simplified-to-traditional": {
-              "label": "Poenostavljeni v tradicionalne",
-              "tooltip": "Pretvori poenostavljeno kitajščino v tradicionalno kitajščino"
-            },
-            "traditional-to-simplified": {
-              "label": "Tradicionalni v poenostavljene",
-              "tooltip": "Pretvori tradicionalno kitajščino v poenostavljeno kitajščino"
-            }
-          },
-          "tooltip": "Pretvori kitajske znake v tradicionalne ali poenostavljene"
-        },
-        "default-text-string": {
-          "label": "Privzeti znak med besedili",
-          "tooltip": "Izberite privzeti znak, ki se uporablja za vrzel med besedili"
-        },
-        "line-effect": {
-          "label": "Učinek vrstice",
-          "submenu": {
-            "fancy": {
-              "label": "Eleganten",
-              "tooltip": "Uporabi velike, aplikacijam podobne učinke na trenutni vrstici"
-            },
-            "focus": {
-              "label": "Fokus",
-              "tooltip": "Naredi samo trenutno vrstico belo"
-            },
-            "offset": {
-              "label": "Odmik",
-              "tooltip": "Odmakni trenutno vrstico na desno"
-            },
-            "scale": {
-              "label": "Merilo",
-              "tooltip": "Povečaj trenutno vrstico"
-            }
-          },
-          "tooltip": "Izberite učinek, ki ga želite uporabiti na trenutni vrstici"
-        },
-        "lyrics-font-size": {
-          "label": "Velikost pisave besedil",
-          "submenu": {
-            "large": {
-              "label": "Veliko",
-              "tooltip": "Uporabi izvirno večjo velikost besedil"
-            },
-            "medium": {
-              "label": "Srednje",
-              "tooltip": "Uporabi uravnoteženo velikost besedil"
-            },
-            "small": {
-              "label": "Majhno",
-              "tooltip": "Uporabi bolj kompaktno velikost besedil"
-            }
-          },
-          "tooltip": "Izberite, kako veliko naj bo besedilo"
-        },
-        "precise-timing": {
-          "label": "Popolnoma sinhroniziraj besedila",
-          "tooltip": "Izračunaj prikaz naslednje vrstice na milisekundo natančno (lahko ima majhen vpliv na zmogljivost)"
-        },
-        "preferred-provider": {
-          "label": "Prednostni ponudnik",
-          "none": {
-            "label": "Brez",
-            "tooltip": "Ni prednostnega ponudnika"
-          },
-          "tooltip": "Izberite privzetega ponudnika za uporabo"
-        },
-        "romanization": {
-          "label": "Romaniziraj besedila",
-          "tooltip": "Če so besedila v drugem jeziku, poskusi prikazati latinično različico."
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "Prikaži besedila, tudi če niso natančna",
-          "tooltip": "Če skladba ni najdena, vtičnik poskusi znova z drugačno iskalno poizvedbo.\nRezultat drugega poskusa morda ni natančen."
-        },
-        "show-time-codes": {
-          "label": "Prikaži časovne kode",
-          "tooltip": "Prikaži časovne kode poleg besedil"
-        },
-        "translation": {
-          "clear-cache": {
-            "label": "Počisti predpomnilnik prevodov",
-            "tooltip": "Izbriši vse predpomnjene prevode, shranjene na disku."
-          },
-          "configure": {
-            "label": "Konfiguriraj API ključ in model...",
-            "tooltip": "Nastavi možnosti prevoda, specifične za ponudnika."
-          },
-          "enabled": {
-            "label": "Omogoči prevod",
-            "tooltip": "Prikaži prevedeno vrstico pod vsako izvirno vrstico besedila."
-          },
-          "label": "Prevod besedil",
-          "provider": {
-            "label": "Ponudnik",
-            "tooltip": "Katero storitev uporabiti za prevod."
-          },
-          "providers": {
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-label": "Uporablja izvorni API Anthropic Messages.",
-              "prompt-title": "Anthropic nastavitve"
-            },
-            "gemini": {
-              "name": "Google Gemini",
-              "prompt-label": "Uporablja Googlov API za generativni jezik (generateContent).",
-              "prompt-title": "Gemini nastavitve"
-            },
-            "google-translate": {
-              "host": "Gostitelj",
-              "name": "Google Prevajalnik",
-              "prompt-label": "Uporablja neuradno brezplačno končno točko Google Prevajalnika. API ključ ni potreben, vendar ga Google lahko omeji.",
-              "prompt-title": "Nastavitve Google Prevajalnika"
-            },
-            "local-cli": {
-              "command": "Ukaz",
-              "engine": "Lokalni CLI",
-              "engine-claude": "Claude Code",
-              "engine-codex": "Kodeks",
-              "engine-gemini": "Gemini CLI",
-              "name": "Lokalni CLI",
-              "prompt-label": "Uporabite lokalno prijavljen Claude Code, Codex ali Gemini CLI. Ukaz in model sta samodejna; CLI uporablja svoje prijavljene privzete vrednosti.",
-              "prompt-title": "Nastavitve lokalnega CLI",
-              "timeout": "Časovna omejitev v sekundah (15-600)"
-            },
-            "openai-compatible": {
-              "api-mode": "Način API (responses / auto / chat-completions)",
-              "base-url": "Osnovni URL",
-              "name": "OpenAI združljiv",
-              "prompt-label": "Uporabite OpenAI-združljive strežnike, vključno z Ollama (osnovni URL http://127.0.0.1:11434/v1, način API auto ali chat-completions).",
-              "prompt-title": "OpenAI-združljive nastavitve"
-            },
-            "shared": {
-              "api-key": "API ključ",
-              "model": "Model"
-            }
-          },
-          "target-language": {
-            "label": "Ciljni jezik",
-            "options": {
-              "ar": "العربية",
-              "auto": "Sledi jeziku aplikacije",
-              "bg": "Български",
-              "bn": "বাংলা",
-              "cs": "Čeština",
-              "da": "Dansk",
-              "de": "Deutsch",
-              "el": "Ελληνικά",
-              "en": "English",
-              "es": "Español",
-              "fa": "فارسی",
-              "fi": "Suomi",
-              "fil": "Filipino",
-              "fr": "Français",
-              "he": "עברית",
-              "hi": "हिन्दी",
-              "hr": "Hrvatski",
-              "hu": "Magyar",
-              "id": "Bahasa Indonesia",
-              "it": "Italiano",
-              "ja": "日本語",
-              "ko": "한국어",
-              "lt": "Lietuvių",
-              "mr": "मराठी",
-              "ms": "Bahasa Melayu",
-              "nl": "Nederlands",
-              "no": "Norsk",
-              "pl": "Polski",
-              "pt-BR": "Português (Brasil)",
-              "pt-PT": "Português (Portugal)",
-              "ro": "Română",
-              "ru": "Русский",
-              "sk": "Slovenčina",
-              "sr": "Српски",
-              "sv": "Svenska",
-              "sw": "Kiswahili",
-              "ta": "தமிழ்",
-              "te": "తెలుగు",
-              "th": "ไทย",
-              "tr": "Türkçe",
-              "uk": "Українська",
-              "ur": "اردو",
-              "vi": "Tiếng Việt",
-              "zh-CN": "简体中文",
-              "zh-TW": "繁體中文"
-            },
-            "tooltip": "Jezik, v katerega naj se prevedejo besedila."
-          },
-          "tooltip": "Prevedi besedila in prikaži preveden rezultat vrstico za vrstico."
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "Uporabi YTM besedila brez proxyja",
-          "tooltip": "Preskoči YTM brskalni proxy in pokliči \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 neposredno z uporabo overjene seje aplikacije. Uporabno, če zaupaš svojemu omrežju/regiji, da dovoljuje neposredne brskalne klice."
-        },
-        "show-custom-search-button": {
-          "label": "Prikaži gumb za iskanje po meri",
-          "tooltip": "V prikazovalniku besedil prikaži gumb za iskanje, ki omogoča preglasitev iskalne poizvedbe in izvajalca za trenutno skladbo."
-        },
-        "provider-priority": {
-          "tooltip": "Ponudniki se preizkušajo v tem vrstnem redu: zmaga prvi, ki ima besedilo za trenutno skladbo. Za preurejanje uporabite puščice."
-        },
-        "prefer-synced": {
-          "tooltip": "Izberi prvega ponudnika na seznamu s časovno usklajenim besedilom namesto prvega s kakršnim koli besedilom."
-        },
         "previous-provider": {
           "tooltip": "Prejšnji ponudnik"
         },
@@ -1407,9 +1662,6 @@
         },
         "unstar-provider": {
           "tooltip": "Prenehaj pripenjati tega ponudnika k tej skladbi."
-        },
-        "use-priority-list": {
-          "tooltip": "Preizkusi ponudnike v spodnjem vrstnem redu. Izklopite to, da odločijo besedila: zmaga ponudnik z najboljšim besedilom za skladbo."
         }
       },
       "name": "Sinhronizirana besedila",
@@ -1417,31 +1669,385 @@
         "fetching": "Pridobivanje...",
         "normal": "Ponovno pridobi besedila"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Besedila so lahko nesinhronizirana zaradi neujemanja trajanja.",
-        "inexact": "⚠️ - Besedila za to skladbo morda niso natančna",
-        "instrumental": "⚠️ - To je instrumentalna skladba"
-      },
       "settings": {
-        "precise-timing": "Natančno časovno usklajevanje",
-        "show-inexact": "Prikaži nenatančna besedila",
-        "show-time-codes": "Prikaži časovne kode",
-        "romanization": "Romaniziraj besedila",
-        "line-effect": "Učinek vrstice",
-        "effect": {
-          "fancy": "Elegantno",
-          "scale": "Povečava",
-          "offset": "Odmik",
-          "focus": "Fokus"
+        "preferredProvider": {
+          "label": "Prednostni ponudnik",
+          "description": "Rešuje izenačenosti med ponudniki z enako bogatimi besedili; vrstni red vrst še vedno prevlada.",
+          "options": {
+            "auto": "Najboljši razpoložljivi",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "Prednostno usklajena besedila",
-        "provider-priority": "Prednost ponudnikov",
-        "use-priority-list": "Uporabi prednostni seznam"
-      }
+        "lineEffect": {
+          "label": "Učinek trenutne vrstice",
+          "options": {
+            "fancy": "Razkošen (svetlik)",
+            "scale": "Skala",
+            "offset": "Pomik",
+            "focus": "Osredotočitev (razmaz drugih)"
+          }
+        },
+        "gapText": {
+          "label": "Instrumentalni premori",
+          "options": {
+            "dots": "Animirane pike",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "Po meri"
+          }
+        },
+        "showTimeCodes": {
+          "label": "Prikaži časovne kode"
+        },
+        "offsetMs": {
+          "label": "Časovni pomik",
+          "description": "Pozitivne vrednosti prikazujejo vrstice prej."
+        },
+        "romanization": {
+          "label": "Romaniziraj besedilo"
+        },
+        "convertChinese": {
+          "label": "Kitajski znaki",
+          "options": {
+            "off": "Ohrani takšno, kot je",
+            "s2t": "Preproščeni → Tradicionalni",
+            "t2s": "Tradicionalni → Preproščeni"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "Prikaži besedilo tudi, če ni popolnoma ujeto",
+          "description": "Poskusi tudi ohlajene iskanja; občasno se lahko ujame z drugo različico skladbe."
+        },
+        "usePriorityList": {
+          "label": "Sledite vrstnemu redu ponudnikov",
+          "description": "Namesto najbogatejšega rezultata uporabljajte spodnji seznam: zmaga prvi ponudnik v vrstnem redu, ki ima besedilo. Izklop razvršča ponudnike po kakovosti rezultatov (usklajeno z besedili, usklajeno s časom, uradni prevodi), pri izenačenosti pa se upošteva prednostni ponudnik."
+        },
+        "providerPriority": {
+          "label": "Vrstni red ponudnikov",
+          "description": "Ko je vrstni red upoštevan, se poskusijo od zgoraj navzdol; sicer se uporabijo za reševanje izenačenosti. Ponudniki, ki jih ni na seznamu, se poskusijo na koncu.",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "Natančen časovni usklajenost vrstic",
+          "description": "Končaj vrstico ob njenem lastnem končnem času. Izklop jo obdrži poudarjeno, dokler se ne začne naslednja vrstica, kar izgladi učinek pri ponudnikih z odrezanimi časovnimi oznakami."
+        },
+        "lyricsFontSize": {
+          "label": "Velikost besedila",
+          "options": {
+            "small": "Majhna",
+            "medium": "Srednja",
+            "large": "Velika"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "Prikaži prilagojeno iskanje",
+          "description": "Gumb v izbirniku besedila za iskanje po lastnem naslovu in izvajalcu trenutne skladbe; nastavitve se shranijo za posamezno skladbo."
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "Besedilo \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 brez posrednika",
+          "description": "Pridobi lastno besedilo \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 neposredno namesto prek javnega brskalnega posrednika. Izklop najprej poišče prek posrednika in se le ob neuspehu zateče k neposrednemu zahtevku."
+        },
+        "translationEnabled": {
+          "label": "Prevajanje besedila",
+          "description": "Prevajaj besedilo, prikazano na zavihku Besedilo, in omogoči API-ju aplikacije, da ga prevede ob zahtevku."
+        },
+        "translationProvider": {
+          "label": "Ponudnik prevajanja",
+          "options": {
+            "openai-compatible": "Združljiv z OpenAI",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "Lokalni CLI",
+            "google-translate": "Google Translate"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "Prevedi v",
+          "description": "Privzeti jezik aplikacije. Prevajanje besedil pesmi, ki so že v tem jeziku, jih vrne nespremenjene.",
+          "options": {
+            "auto": "Jezik aplikacije",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "Začetni URL, združljiv z OpenAI",
+          "description": "Kateri koli strežnik, združljiv z OpenAI; podprti so /responses in /chat/completions."
+        },
+        "openaiApiKey": {
+          "label": "API ključ"
+        },
+        "openaiModel": {
+          "label": "Model"
+        },
+        "openaiApiMode": {
+          "label": "API način",
+          "options": {
+            "auto": "Avtomatsko",
+            "responses": "Responses API",
+            "chat-completions": "Chat completions"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "Anthropic API ključ"
+        },
+        "anthropicModel": {
+          "label": "Anthropic model"
+        },
+        "geminiApiKey": {
+          "label": "Gemini API ključ"
+        },
+        "geminiModel": {
+          "label": "Gemini model"
+        },
+        "localCliEngine": {
+          "label": "Lokalni CLI",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "Povelje",
+          "description": "Izvedljiva datoteka za zagon (privzeto: povelje motorja)."
+        },
+        "localCliModel": {
+          "label": "Model",
+          "description": "Neobvezni model, ki se posreduje CLI-ju."
+        },
+        "localCliTimeoutSeconds": {
+          "label": "Časovna omejitev"
+        },
+        "googleTranslateHost": {
+          "label": "Gozdod Google Translate",
+          "description": "Regionalni gostitelj, kot je translate.google.co.jp, ali vaš lastni oglednik Google Translate."
+        },
+        "lyricsTypePriority": {
+          "label": "Red vrstnega reda besedil pesmi",
+          "description": "Besedila pesmi se izberejo po vrsti glede na vrsto: rezultat beseda za besedo ima prednost pred časovno sinhroniziranim rezultatom, ta pa pred blokom navadnega besedila. Ponudniki z isto vrsto besedil pesmi se izberejo glede na vrstni red ponudnikov.",
+          "options": {
+            "word": "Beseda za besedo",
+            "synced": "Časovno sinhronizirano",
+            "plain": "Navadno"
+          }
+        },
+        "lyricsStyle": {
+          "label": "Slog besedila pesmi",
+          "description": "Apple Music prikaže besedilo pesmi z lastnim karaoke prikazovalnikom beseda za besedo. Učinki vrstic in velikost besedila pesmi veljajo le za standardni slog.",
+          "options": {
+            "standard": "Standardno",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "Prilagojeno besedilo za odmik",
+          "description": "Prikaže se namesto zgornje izbire, ko vrstica nima besedila; pustite prazno, če želite obdržati izbiro.",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "Japonščina"
+        },
+        "romanizeKorean": {
+          "label": "Korejščina"
+        },
+        "romanizeChinese": {
+          "label": "Kitajščina"
+        },
+        "romanizeThai": {
+          "label": "Tajščina"
+        },
+        "romanizeBengali": {
+          "label": "Bengalščina"
+        },
+        "romanizeHindi": {
+          "label": "Hindščina"
+        },
+        "romanizeArabic": {
+          "label": "Arabščina"
+        },
+        "romanizeHebrew": {
+          "label": "Hebrejščina"
+        },
+        "romanizeCyrillic": {
+          "label": "Cirilica"
+        },
+        "romanizationMigrated": {
+          "label": "Nastavitve romanizacije so bile prenesene"
+        },
+        "romanizeTamil": {
+          "label": "Tamilščina"
+        },
+        "romanizeTelugu": {
+          "label": "Teluguščina"
+        },
+        "romanizeKannada": {
+          "label": "Kannadaščina"
+        },
+        "romanizeMalayalam": {
+          "label": "Malajalamščina"
+        },
+        "romanizeGujarati": {
+          "label": "Gudžaratiščina"
+        },
+        "romanizePunjabi": {
+          "label": "Pundžabska"
+        },
+        "romanizeOdia": {
+          "label": "Odiščina"
+        },
+        "romanizePersian": {
+          "label": "Perzijščina"
+        },
+        "romanizeUrdu": {
+          "label": "Urduščina"
+        },
+        "romanizeGreek": {
+          "label": "grščina"
+        },
+        "romanizeArmenian": {
+          "label": "armenščina"
+        },
+        "romanizeGeorgian": {
+          "label": "gruzijščina"
+        },
+        "romanizationScripts": {
+          "label": "jeziki",
+          "description": "Besedila, napisana s temi pisavami, imajo pod izvirnikom romanizirano vrstico.",
+          "options": {
+            "ja": "japonščina",
+            "ko": "korejščina",
+            "zh": "kitajščina",
+            "th": "tajščina",
+            "bn": "bengalščina",
+            "hi": "hindijščina",
+            "ta": "tamilščina",
+            "te": "telugščina",
+            "kn": "kannadščina",
+            "ml": "malajalamsčina",
+            "gu": "gudžarati",
+            "pa": "pandžabsčina",
+            "or": "odija",
+            "ar": "arabščina",
+            "fa": "perzijščina",
+            "ur": "Urduščina",
+            "he": "Hebrejščina",
+            "el": "Grščina",
+            "hy": "Armščina",
+            "ka": "Gruziščina",
+            "ru": "Cirilica"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "Jeziki romanizacije so bili preneseni"
+        },
+        "convertJapanese": {
+          "label": "Japonski znaki",
+          "description": "Kuroshiro nadomešča kanji z branji iz slovarja. Imena in dvoumne besede se lahko napačno preberejo; japonski slovar (približno 17 MB) se prenese ob prvi uporabi.",
+          "options": {
+            "off": "Ohrani tako, kot je",
+            "hiragana": "Kanji → Hiragana",
+            "katakana": "Kanji → Katakana"
+          }
+        }
+      },
+      "nothing-playing": "Nič ne predvaja",
+      "found": {
+        "words": "Besedilo skladbe, sinhronizirano z besedami",
+        "synced": "Sinhronizirano besedilo",
+        "plain": "Besedilo skladbe, ne sinhronizirano s časom"
+      },
+      "picker": "Ponudnik besedila",
+      "star": "Za to skladbo vedno uporabljaj {{provider}}",
+      "custom-search": {
+        "open": "Išči z lastnim naslovom in izvajalcem",
+        "title": "Naslov",
+        "artist": "Umetnik",
+        "clear": "Izčisti",
+        "cancel": "Prekliči",
+        "submit": "Išči"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "Izčisti predpomnilnik prevodov",
+          "description": "Izbriši vse shranjene predpomnjene prevode na disku.",
+          "done": "Izbrisanih je bilo {{count}} predpomnjenih prevodov"
+        }
+      },
+      "resume": "Nazaj na trenutno vrstico",
+      "instrumental": "Instrumental"
     },
     "taskbar-mediacontrol": {
       "description": "Nadzorujte predvajanje iz opravilne vrstice sistema Windows",
-      "name": "Nadzor predstavnosti v opravilni vrstici"
+      "name": "Nadzor predstavnosti v opravilni vrstici",
+      "pause": "Zaviri",
+      "play": "Predvajaj",
+      "dislike": "Ne všeč",
+      "like": "Všeč"
     },
     "touchbar": {
       "description": "Doda pripomoček TouchBar za uporabnike macOS",
@@ -1449,33 +2055,11 @@
     },
     "transparent-player": {
       "description": "Naredi okno aplikacije prozorno",
-      "menu": {
-        "opacity": {
-          "label": "Prosojnost",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
-        },
-        "type": {
-          "label": "Tip",
-          "submenu": {
-            "acrylic": "Akril",
-            "mica": "Mica",
-            "none": "Brez",
-            "tabbed": "Z zavihki",
-            "content": "Vsebina",
-            "fullscreen-ui": "Celozaslonski vmesnik",
-            "under-page": "Pod stranjo",
-            "under-window": "Pod oknom",
-            "window": "Okno"
-          }
-        }
-      },
       "name": "Prozoren predvajalnik",
       "settings": {
-        "type-description": "Material ozadja za prosojnost okna",
         "opacity": {
-          "label": "Prosojnost"
+          "label": "Prosojnost",
+          "description": "Kolikšen del namizja je videti skozi okno"
         },
         "type": {
           "label": "Tip",
@@ -1492,11 +2076,20 @@
             "none": "Brez"
           }
         }
+      },
+      "menu": {
+        "settings": "Prosojne nastavitve predvajalnika …"
       }
     },
     "tuna-obs": {
       "description": "Integracija z vtičnikom OBS Tuna",
-      "name": "Tuna OBS"
+      "name": "Tuna OBS",
+      "settings": {
+        "port": {
+          "label": "Tunina vrata",
+          "description": "Vrata izvorne kode Tuninega spletnega strežnika v OBS-u."
+        }
+      }
     },
     "unobtrusive-player": {
       "description": "Preprečuje, da bi predvajalnik skočil ven ob predvajanju skladbe",
@@ -1504,29 +2097,11 @@
     },
     "video-toggle": {
       "description": "Doda gumb za preklapljanje med načinom Video/Skladba. Lahko tudi po želji odstrani celoten video zavihek",
-      "menu": {
-        "align": {
-          "label": "Poravnava",
-          "submenu": {
-            "left": "Levo",
-            "middle": "Sredina",
-            "right": "Desno"
-          }
-        },
-        "force-hide": "Prisilno odstrani video zavihek",
-        "mode": {
-          "label": "Način",
-          "submenu": {
-            "custom": "Preklop po meri",
-            "disabled": "Onemogočeno",
-            "native": "Izvorni preklop"
-          }
-        }
-      },
       "name": "Preklop videa",
       "templates": {
         "button-song": "Skladba",
-        "button-video": "Video"
+        "button-video": "Video",
+        "group": "Prikaži"
       },
       "settings": {
         "mode": {
@@ -1546,36 +2121,154 @@
           }
         },
         "forceHide": {
-          "label": "Prisilno odstrani video zavihek"
+          "label": "Prisilno odstrani video zavihek",
+          "description": "Čakalna vrsta in besedilo pesmi zavzemata celotno stran predvajalnika."
+        },
+        "hideVideo": {
+          "label": "Prikaži naslovno sliko namesto videoposnetka",
+          "description": "Zapomni si, ko uporabiš preklopnik."
         }
+      },
+      "menu": {
+        "open": "Nastavitve preklopa videoposnetka …"
       }
     },
     "visualizer": {
       "description": "Doda vizualizator v predvajalnik",
-      "menu": {
-        "visualizer-type": "Tip vizualizatorja"
-      },
       "name": "Vizualizator",
       "settings": {
         "preset": {
-          "label": "Prednastavitev"
+          "label": "Prednastavitev",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "Čas mešanja",
-        "effect": "Učinek",
-        "accuracy": "Natančnost",
-        "max-height": "Največja višina",
-        "max-size": "Največja velikost",
-        "line-width": "Širina črte",
-        "color": "Barva",
-        "shadow-blur": "Zamegljenost sence",
-        "shadow-color": "Barva sence",
-        "fade-side": "Bledenje strani",
-        "prettify": "Polepšaj",
-        "prettify-description": "Stanjsaj stolpce proti robovom",
-        "dottify": "S pikami",
-        "dottify-description": "Nariši pike namesto neprekinjene črte",
-        "horizontal-align": "Vodoravna poravnava",
-        "vertical-align": "Navpična poravnava",
         "blendTimeInSeconds": {
           "label": "Čas mešanja"
         },
@@ -1589,13 +2282,15 @@
           "label": "Širina črte"
         },
         "vudioColor": {
-          "label": "Barva"
+          "label": "Barva",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "Zamegljenost sence"
         },
         "vudioShadowColor": {
-          "label": "Barva sence"
+          "label": "Barva sence",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "Bledenje strani"
@@ -1609,11 +2304,112 @@
           "description": "Nariši pike namesto neprekinjene črte"
         },
         "vudioHorizontalAlign": {
-          "label": "Vodoravna poravnava"
+          "label": "Vodoravna poravnava",
+          "options": {
+            "left": "Levo",
+            "center": "Sredina",
+            "right": "Desno"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "Navpična poravnava"
+          "label": "Navpična poravnava",
+          "options": {
+            "top": "Zgoraj",
+            "middle": "Sredina",
+            "bottom": "Dolje"
+          }
+        },
+        "type": {
+          "label": "Vizualizator",
+          "options": {
+            "butterchurn": "Milkdrop (masleni mešalnik)",
+            "bars": "Palice",
+            "wave": "Val",
+            "vudio": "Vudio",
+            "wavy": "Valovito",
+            "circles": "Krogi",
+            "experimental": "Eksperimentalno",
+            "spider-verse": "Spider-Verse",
+            "disco-ball": "Disko krogla",
+            "snowfall": "Padanje snega",
+            "retro-bars": "Retro palice"
+          }
+        },
+        "songTitle": {
+          "label": "Prikaži naslov skladbe ob zamenjavi"
+        },
+        "vudioEffect": {
+          "label": "Učinek",
+          "options": {
+            "lighting": "Osvetlitev",
+            "waveform": "Valovna oblika",
+            "circlewave": "Krožni val",
+            "circlebar": "Krožne palice"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "Natančnost",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "Animacije",
+          "description": "JSON-seznam valovnih animacij ({ type, config }), kot v pear-desktop: kubi, krogi, črte, glob, loki, roža, kvadrat, vrtljiva plošča, val, sijaj."
+        },
+        "wavyLineWidth": {
+          "label": "Širina črte"
+        },
+        "barsVariant": {
+          "label": "Različica",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Poudarek",
+            "palette": "Paleta",
+            "dancing-palette": "Plešeča paleta"
+          }
+        },
+        "barsBarWidth": {
+          "label": "Širina palice"
+        },
+        "barsGap": {
+          "label": "Razmak med palicami"
+        },
+        "circlesVariant": {
+          "label": "Variant",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Accent",
+            "palette": "Palette",
+            "party": "Party",
+            "bubbles": "Bubbles",
+            "twice": "Twice",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "Variant",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "Občutljivost"
         }
+      },
+      "menu": {
+        "settings": "Nastavitve vizualizatorja"
       }
     },
     "audio-only": {
@@ -1627,10 +2423,17 @@
       },
       "name": "Obnova predvajanja",
       "settings": {
-        "stall-timeout": "Časovna omejitev zastoja",
-        "stall-timeout-description": "Kako dolgo lahko predvajanje ne napreduje, preden se poskusi obnovitev",
-        "max-retries": "Največ ponovnih poskusov",
-        "max-retries-description": "Število poskusov obnovitve pred preskokom na naslednjo skladbo"
+        "stallTimeoutMs": {
+          "label": "Časovni prag za zastoj",
+          "description": "Kako dolgo predvajanje ne sme napredovati, preden se znova zažene."
+        },
+        "maxRetries": {
+          "label": "Poskusi pred preskokom",
+          "description": "Po tem številu poskusov obnovitve se skladba preskoči; ena sekunda neprekinjenega predvajanja ponastavi številko."
+        },
+        "logToConsole": {
+          "label": "Evidiraj v konzoli"
+        }
       }
     },
     "playlist-search": {
@@ -1647,20 +2450,76 @@
     },
     "do-not-track": {
       "description": "Privzeto blokira vse sledenje",
-      "menu": {
-        "blocker": "Blokator"
-      },
       "name": "Ne sledi",
-      "settings": {
-        "cache": "Predpomni sezname blokad",
-        "disable-default-lists": "Onemogoči privzete sezname blokad"
-      },
       "dialog": {
         "reload": {
           "title": "Znova naloži stran",
           "message": "Nastavitve »Ne sledi« so se spremenile.",
           "detail": "Omrežna pravila se posodobijo brez ponovnega zagona aplikacije. Znova naložite stran, da v celoti uveljavite spremembe filtrov strani. Predvajanje je lahko prekinjeno. Stran lahko znova naložite pozneje.",
           "reload-now": "Znova naloži stran zdaj"
+        }
+      },
+      "menu": {
+        "title": "Ne sledi …",
+        "custom-enabled": "Uporabi prilagojene sezname in pravila",
+        "no-files": "V mapi s seznama za blokiranje še ni datotek",
+        "open-folder": "Odpre mapo s seznama za blokiranje"
+      },
+      "settings": {
+        "blocker": {
+          "label": "Profil",
+          "description": "Lite odstrani oglase in sledenje iz podatkov predvajalnika. Balanced doda priložene sezname zasebnosti; strict pa blokira tudi predvajanje in vedenjsko telemetrijo.",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "Uravnoteženo",
+            "Strict": "Strogo"
+          }
+        },
+        "cache": {
+          "label": "Shranjujte seznam blokiranj v predpomnilniku",
+          "description": "Blokiranje se začne takoj ob zagonu; sezname osvežuje v ozadju."
+        },
+        "additionalBlockLists": {
+          "label": "Dodatni seznam blokiranj",
+          "description": "URL-ji dodatnih seznamov v sintaksi Adblock Plus / uBlock.",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "Onemogočite privzete sezname blokiranj",
+          "description": "Uporabljajte samo sezname, priložene profilu, in lastne sezname."
+        },
+        "skipAds": {
+          "label": "Preskočite oglase, ki se še vedno predvajajo",
+          "description": "V hipu jih preskoči, utišano in brez prekinitve skladbe."
+        },
+        "cosmeticFilters": {
+          "label": "Kozmetični filtri",
+          "description": "Skriti elementi na seznamih; skripleti lahko prekinejo začetek skladb.",
+          "options": {
+            "off": "Izklopljeno",
+            "styles": "Skrijte elemente",
+            "all": "Skrijte elemente in izvajajte skriplete"
+          }
+        },
+        "customEnabled": {
+          "label": "Lastni sezname in pravila",
+          "description": "Poleg profila uporabljajte lastne oddaljene sezname, pravila v vrstici in lokalne sezname."
+        },
+        "additionalBlockListRules": {
+          "label": "Pravila v vrstici",
+          "description": "Posamezna pravila Adblock Plus / uBlock, eno na vsak zapis.",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "Onemogočeni lokalni seznam blokiranj",
+          "description": "Imena datotek v mapi s seznamom blokiranja, ki niso naložene.",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "Lokalni sezname blokiranja …",
+          "description": "Izberite, katere datoteke v mapi s seznamom blokiranja so naložene."
         }
       }
     },
@@ -1680,10 +2539,6 @@
       "description": "V iskalno polje vnesite / za izvajanje ukazov, s samodejnim dokončanjem njihovih argumentov",
       "name": "Iskalni ukazi",
       "settings": {
-        "open-keybind": "Bližnjica za odpiranje",
-        "open-keybind-description": "Pospeševalnik v slogu Electrona, npr. CmdOrCtrl+/ ali Alt+Space",
-        "open-shortcut": "Odpri iskalno polje od koder koli",
-        "open-shortcut-description": "Prikaže iskalno polje že v načinu ukazov, kot Spotlight. Ponoven pritisk ga zapre.",
         "openShortcut": {
           "label": "Odpri iskalno polje od koder koli",
           "description": "Prikaže iskalno polje že v načinu ukazov, kot Spotlight. Ponoven pritisk ga zapre."
@@ -1708,38 +2563,183 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "Vključi izgovorjavo",
         "includePronunciation": {
-          "label": "Vključi izgovorjavo"
+          "label": "Vključi izgovorjavo",
+          "description": "Uporabite romanizirano vrstico, če jo besedilo pesmi vsebuje."
+        },
+        "maxLength": {
+          "label": "Največja dolžina",
+          "description": "Znakov, prikazanih v menijski vrstici; 0 skrije naslov."
         }
+      },
+      "name": "Besedilo pesmi v statusni vrstici",
+      "description": "Prikaže trenutno sinhronizirano vrstico besedila pesmi v menijski vrstici sistema macOS. Zahteva sinhronizirano besedilo pesmi.",
+      "menu": {
+        "max-length": "Največja dolžina"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "Zapri pojavno okno za več naprav",
       "description": "Samodejno zapre pojavno okno \"Poslušaj v tej napravi\", ki se prikaže, ko se predvajanje začne v drugi napravi."
     },
-    "memory-saver": {
-      "description": "Počisti medpomnilnike virov izrisovalnika, ko je okno skrito in ko presežejo prag",
-      "name": "Varčevalnik pomnilnika",
+    "media-controls": {
+      "name": "Medijske nadzorne elemente",
+      "description": "Nadzirajte predvajanje prek medijskih predmetov in tipk namizja (MPRIS)."
+    },
+    "tray": {
+      "name": "Ikona v območju obvestil",
+      "description": "Upravljanje predvajanja in trenutna skladba v sistemski predalici.",
       "settings": {
-        "threshold": "Prag medpomnilnika",
-        "threshold-description": "Počisti medpomnilnike, ko njihov dejanski pomnilnik preseže to vrednost, medtem ko je okno skrito",
-        "thresholdMB": {
-          "label": "Prag medpomnilnika",
-          "description": "Počisti medpomnilnike, ko njihov dejanski pomnilnik preseže to vrednost, medtem ko je okno skrito"
+        "closeToTray": {
+          "label": "Zapri predalico",
+          "description": "Zapiranje okna ne ustavi predvajanja glasbe v ozadju."
+        },
+        "clickToToggle": {
+          "label": "Klik preklopi prikaz okna"
+        },
+        "clickPlayPause": {
+          "label": "Klik začne ali zaustavi predvajanje"
+        },
+        "moveToCurrentDesktop": {
+          "label": "Prikaži okno na trenutni namizni površini"
+        },
+        "forceWhiteIcons": {
+          "label": "Nujno prikazuj bele ikone v predalici"
+        },
+        "clickAction": {
+          "label": "Dejanje ob kliku",
+          "description": "Kaj se zgodi ob kliku na ikono v predalici.",
+          "options": {
+            "toggle": "Preklopi prikaz okna",
+            "play-pause": "Predvajaj ali zaustavi"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "Dejanje klikanja preneseno"
+        },
+        "showAtStartup": {
+          "label": "Prikaži okno ob zagonu",
+          "description": "Izklopljeno: zaženi skrito v sistemskem pladnju (potrebuje vtičnik za ikono v pladnju; sicer se okno prikaže kot običajno)."
+        },
+        "startupMigrated": {
+          "label": "Nastavitev zagona prenesena"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "Preskoči nesmiselne AI-ustvarjene vsebine",
+      "description": "Preskoči in skrije skladbe, ustvarjene z AI, na podlagi ključnih besed, lastnih seznamov in skupnostnega seznama.",
+      "settings": {
+        "hideInPages": {
+          "label": "Skrij na straneh",
+          "description": "Skrije označene skladbe pri iskanju, na domači strani, v raziskovalnem razdelku, knjižnici in seznamih predvajanja."
+        },
+        "reportFeedback": {
+          "label": "Pošlji »Nisem zainteresiran« za priporočila",
+          "description": "Pošlje trajno povratno informacijo za označene kartice na domači strani in v raziskovalnem razdelku. Deluje počasno, je omejena in privzeto izklopljena."
+        },
+        "communityList": {
+          "label": "Uporabi skupnostni seznam",
+          "description": "Ujema se s prenesenim seznamom označenih kanalov in skladb."
+        },
+        "keywords": {
+          "label": "Blokirane ključne besede",
+          "description": "Preskoči skladbe, katerih naslov ali ime kanala vsebuje katero od teh besed kot celotno besedo (na primer »AI cover«).",
+          "placeholder": "AI cover"
+        },
+        "userBlock": {
+          "label": "Blokirani kanali",
+          "description": "ID-ji kanalov (UC…), ID-ji skladb ali natanko določena imena kanalov, ki se vedno filtrirajo.",
+          "placeholder": "UC…, ID skladbe ali ime kanala"
+        },
+        "userAllow": {
+          "label": "Dovoljeni kanali",
+          "description": "ID-ji kanalov (UC…), ID skladbe ali natanko določena imena kanalov, ki se nikoli ne filtrirajo. Ta nastavitva ima vedno prednost pred seznamom in ključnimi besedami.",
+          "placeholder": "UC…, ID skladbe ali ime kanala"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "Prenesi seznam zdaj",
+          "description": "Ponovno pridobi seznam skupnosti."
+        },
+        "clearCache": {
+          "label": "Izberi shranjene podatke",
+          "description": "Odstrani shranjeni seznam, nedavne ujemanja in zgodovino povratnih informacij."
+        },
+        "showRecent": {
+          "label": "Prikaži nedavno filtrirane",
+          "description": "Najnovejša ujemanja skupaj z njihovimi ID-ji prikaže na statusni vrstici tega vtičnika."
+        },
+        "allowRecent": {
+          "label": "Dovoli najnovejše nedavno ujemanje",
+          "description": "Najnovejši zapis iz razdelka »Prikaži nedavno filtrirane« doda med dovoljene kanale in ga pozabi."
+        },
+        "removeRecent": {
+          "label": "Pozabi najnovejše nedavno ujemanje",
+          "description": "Najnovejši zapis iz razdelka »Prikaži nedavno filtrirane« odstrani, ne da bi ga dovolil."
+        }
+      },
+      "status": {
+        "downloading": "Prenos…",
+        "none": "Trenutno ni naloženega seznama.",
+        "summary": "Naloženo: {{channels}} kanalov, {{tracks}} skladb (seznam z dne {{date}}).",
+        "recent-none": "Za zdaj ni bilo ničesar filtriranega.",
+        "recent": "Nedavno filtrirano ({{count}}): {{entries}}",
+        "recent-unknown": "»{{id}}« ni na seznamu nedavno filtriranih.",
+        "recent-allowed": "Dovoljeno {{name}} ({{id}}); ne bo več filtrirano.",
+        "recent-removed": "Pozabi {{name}} ({{id}}) s seznama, ki je bil pred kratkim filtriran.",
+        "downloaded": "Preneseno. {{summary}}",
+        "download-failed": "Prenos ni uspel, stari seznam je bil obdržan (podrobnosti v konzoli).",
+        "cache-cleared": "Predpomnilnik je bil izprazen. Skupnostni seznam je izklopljen, dokler ne pritisneš možnosti »Prenesi seznam zdaj« (ali ne ponovno zaženeš aplikacije)."
+      }
+    },
+    "audio-track": {
+      "name": "Zvočna sled",
+      "description": "Izbere, katera zvočna sled videoposnetka se predvaja in katera je privzeto prednostna.",
+      "settings": {
+        "preferOriginal": {
+          "label": "Prednost izvirnemu zvoku",
+          "description": "Če ni izbrana nobena sled, se uporabi tista, ki ni samodejni dubing."
+        },
+        "audioTrack": {
+          "label": "Zvočna sled"
+        }
+      },
+      "menu": {
+        "label": "Zvočna sled …",
+        "automatic": "Samodejno",
+        "message": "Katera zvočna sled naj se predvaja?",
+        "prefer-original": "Prednost izvirnemu zvoku"
+      },
+      "toast": {
+        "no-tracks": "Ta videoposnetek ima samo eno zvočno sled."
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "Izberi zvočno sled …",
+          "description": "Izberi sled za trenutni videoposnetek ali Samodejno."
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "Nadaljuj mešanje",
+      "description": "Ob ponovnem zagonu po nadaljevanju zadnje skladbe se vrsta znova zmeša.",
+      "settings": {
+        "shuffled": {
+          "label": "Vrsta je bila zmešana"
+        }
+      }
+    },
+    "needs": {
+      "status": "Potrebuje {{plugins}}"
     }
   },
   "settings-ui": {
-    "name": "Vmesnik nastavitev",
-    "description": "Doda ploščo nastavitev v aplikaciji, ki se odpre iz stranske vrstice.",
     "title": "Nastavitve",
     "settings": {
       "show-button": "Prikaži vnos nastavitev v stranski vrstici",
-      "show-button-description": "Izklopite to, da bo stranska vrstica čista; Nastavitve so še vedno pod Navigacija → Odpri nastavitve.",
-      "separate-window": "Vedno odpri Nastavitve v ločenem oknu",
-      "separate-window-description": "Odpre samostojno okno nastavitev, kot to stori vnos v sistemski pladnji, namesto plošče v aplikaciji."
+      "separate-window": "Vedno odpri Nastavitve v ločenem oknu"
     },
     "search-placeholder": "Iskanje nastavitev",
     "search-results": "Rezultati iskanja",
@@ -1752,7 +2752,6 @@
     "later": "Pozneje",
     "restart-pill": "znova zaženi",
     "restart-pill-hint": "Zahteva ponovni zagon",
-    "refresh-options": "Osveži možnosti",
     "move-up": "Premakni gor",
     "move-down": "Premakni dol",
     "about": {
@@ -1796,23 +2795,62 @@
       },
       "about": {
         "label": "O aplikaciji"
+      },
+      "performance": {
+        "label": "Zmogljivost"
       }
     },
     "groups": {
-      "updates-session": "Posodobitve in seja",
-      "startup-language": "Zagon in jezik",
       "interface": "Vmesnik",
       "context-menu": "Kontekstni meni",
-      "window-title": "Okno",
       "window": "Okno",
       "system": "Sistem",
       "network": "Omrežje",
       "performance": "Zmogljivost",
       "configuration": "Konfiguracija",
-      "updates": "Posodobitve"
+      "updates": "Posodobitve",
+      "startup": "Zagon",
+      "language": "Jezik",
+      "access": "Dostop",
+      "https": "HTTPS",
+      "blocklists": "Seznami blokiranja",
+      "automatic-downloads": "Avtomatsko prenašanje",
+      "programs": "Programi",
+      "in-the-window": "V oknu",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "Prilagojeni format",
+      "lyrics": "Besedilo",
+      "site-features": "Značilnosti strani",
+      "equalizer": "Ekvalizer",
+      "advanced": "Napredno",
+      "filters": "Filtri",
+      "translation": "Prevajanje",
+      "openai-compatible": "Združljivo z OpenAI",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "Lokalni CLI",
+      "google-translate": "Google Translate",
+      "wavy": "Wavy",
+      "bars": "Palice",
+      "circles": "Krogi",
+      "experimental": "Eksperimentalno",
+      "disco-ball": "Disko krogla",
+      "shared-links": "Deljene povezave",
+      "mcp": "MCP",
+      "rendering": "Rendiranje",
+      "theme": "Tema in barve",
+      "general": "Splošno",
+      "ambilight": "Ambilight",
+      "romanization": "Romanizacija",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "Scrobbling",
+      "background": "Ozadje",
+      "memory": "Spomin"
     },
-    "stepper-decrement": "Zmanjšaj",
-    "stepper-increment": "Povečaj",
     "flags": {
       "warning": "Funkcijske zastavice so interne stikalne možnosti \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063. Njihovo spreminjanje lahko pokvari predvajanje, postavitev ali funkcije računa in zanje ni zagotovljena podpora. Preglasitve se ohranijo samo za zastavice, ki jih spremenite, in jih lahko odstranite z Razveljavi.",
       "search-placeholder": "Iskanje zastavic",
@@ -1859,11 +2897,229 @@
       "theme-preset": "Prednastavitev",
       "theme-variable-name": "Spremenljivka",
       "theme-variable-value": "Vrednost",
-      "theme-variable-add": "Dodaj spremenljivko",
-      "performance-mode": "Način delovanja",
-      "performance-mode-desc": "Zamenjajte nekaj vizualne kakovosti za cenejše izrisovanje.",
-      "in-process-gpu": "Združi proces GPU s procesom aplikacije",
-      "in-process-gpu-desc": "Preizkusno: prihrani en proces, vendar premakne pomnilnik GPU v glavni proces in se lahko preklopi na programsko izrisovanje."
+      "theme-variable-add": "Dodaj spremenljivko"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "Odpre pesem, ki ste jo pred začetkom delovanja aplikacije predvajali nazadnje."
+      },
+      "startingPage": {
+        "description": "Stran, ki se prikaže ob začetku delovanja aplikacije, vključno z zadnjo nadaljevano pesmijo.",
+        "options": {
+          "Home": "Domov",
+          "Explore": "Razišči",
+          "New Releases": "Novi izidi",
+          "Charts": "Lestvice",
+          "Moods & Genres": "Razpoloženja in žanri",
+          "Library": "Knjižnica",
+          "Playlists": "Seznami predvajanja",
+          "Songs": "Pesmi",
+          "Albums": "Albumi",
+          "Artists": "Umetniki",
+          "Subscribed Artists": "Naročeni umetniki",
+          "Uploads": "Naložbe",
+          "Uploaded Playlists": "Naloženi seznami predvajanja",
+          "Uploaded Songs": "Naložene pesmi",
+          "Uploaded Albums": "Naloženi albumi",
+          "Uploaded Artists": "Naloženi umetniki",
+          "Mixed for you": "Zmešano zate"
+        }
+      },
+      "autoUpdates": {
+        "description": "Obvesti te, ko izide nova različica."
+      },
+      "hideMenu": {
+        "description": "Pritisnite Alt, da ga prikažete."
+      },
+      "appVisible": {
+        "label": "Prikaži okno ob zagonu",
+        "description": "Izklopljeno: zažene se skrito v sistemskem pladnju (potrebuje vtičnik za ikono v pladnju; sicer se okno prikaže kot običajno)."
+      },
+      "disableHardwareAcceleration": {
+        "description": "Poskusite to, če video ali animacije utripajo ali če okno ostane črno."
+      },
+      "proxy": {
+        "description": "Za posrednike, ki zahtevajo uporabniško ime in geslo, uporabite vtičnik Proxy."
+      },
+      "enabled": {
+        "label": "Omogočite strežnik API",
+        "description": "Omogoča drugim aplikacijam, da nadzorujejo predvajanje in prek HTTP ter WebSocket preberejo trenutno skladbo."
+      },
+      "hostname": {
+        "description": "127.0.0.1 sprejema povezave samo s tega računalnika; 0.0.0.0 pa tudi z vaše omrežje."
+      },
+      "authorizedClients": {
+        "label": "Odobreni stranki",
+        "description": "ID strank, ki lahko uporabljajo API. Odstranite enega, da prekličete dovoljenje."
+      },
+      "secret": {
+        "label": "Skrivnost žetona",
+        "description": "Podpisuje žetone dostopa; sprememba tega znova odjavi vse stranke. Ustvari se, ko je prazno."
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "Plošča predvajalnika",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 nekaterim uporabnikom preizkuša novo ploščo predvajalnika. Tista, ki je ni izbrala za vas, deluje, vendar brez gumbov všečka: te pošilja samo za izbiro sistema.",
+        "options": {
+          "": "Izbira spletnega mesta",
+          "classic": "Klasična",
+          "new": "Nova"
+        }
+      },
+      "siteFlags": {
+        "label": "Prekrite zastavice funkcij",
+        "description": "Ena zastavica na vsak zapis, v obliki ime=vrednost. Vrednosti obdržijo svoj tip: true ali false, številko, besedilo oziroma JSON za objekte in sezname. Neznana imena nimajo nobenega učinka.",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "Beta prejema tekočo zgradbo iz masterja; stabilna različica pa različice z različni številki."
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "Povezave z music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com spet spremeni v običajne povezave."
+      },
+      "stripSIFromSharedLinks": {
+        "description": "Iz povezav, kopiranih prek pogovornega okna za deljenje, odstrani YTM-jev parameter za sledenje."
+      },
+      "forceSmtc": {
+        "description": "Chromiumovo medijsko sejo nadomesti z domačimi sistemskimi nadzorniki predvajanja medije."
+      },
+      "useYtmIcons": {
+        "description": "Okno, ikona v območju obvestil in grafika v oknu O programu uporabljajo YTM-jev logotip namesto logotipa Pear Desktop."
+      },
+      "hideDislikeButton": {
+        "description": "Skriti je mogoče le tisti na starem vrstici predvajalnika."
+      },
+      "hideVideoCaptions": {
+        "description": "Skrije gumb za podnapise predvajalnika; podnapisi, ki so že prikazani, ostanejo prikazani."
+      },
+      "overrideUserAgent": {
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063u sporoči, da gre za Chrome in ne za aplikacijo Electron. Pri prijavi z Googleom aplikacija vedno ostane videti tako, kot je."
+      },
+      "flags": {
+        "label": "Lažji vmesnik \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+        "description": "Izklopi obsežnejše funkcije \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 za umetniško oblikovanje, gibanje in prikaz seznamov. Vaše lastne nastavitve z zastavico še vedno prevladajo."
+      },
+      "css": {
+        "label": "Izklopi animacije in zameglitev ozadja",
+        "description": "Vstavi slogovno datoteko, ki prekine animacije in prehode ter izklopi zameglitev ozadja po vsem vmesniku."
+      },
+      "animations": {
+        "label": "Zmanjša obseg dela animacij na glavnem nitu",
+        "description": "Takoj ko se začnejo, prekine animacije razporeditve, ki jih \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 izvaja na glavnem nitu."
+      },
+      "plugins": {
+        "label": "Preskoči zahtevne vizualne vtičnike",
+        "description": "Ne zažene rendererskega dela načina Ambient, zamegljene navigacijske vrstice in vizualizatorja. Njihove nastavitve ostanejo ohranjene."
+      },
+      "showButton": {
+        "description": "Izklopite to, da bo stranski pas ostal pregleden; Nastavitve so še vedno v meniju Options › Settings in dostopne prek Ctrl/Cmd+,."
+      },
+      "separateWindow": {
+        "description": "Odpre samostojno okno nastavitev namesto plošče znotraj aplikacije."
+      },
+      "removeBackdropBlur": {
+        "label": "Odstrani zamegljenje ozadja nastavitve",
+        "description": "Izklopi zamegljenje za ploščo z nastavitvami v aplikaciji, dokler je ta odprta. Druga zamegljenja v aplikaciji ostanejo vklopljena."
+      },
+      "restartOnConfigChanges": {
+        "description": "Vse spremembe nastavitve uporabi takoj z znova zagonom aplikacije, namesto da bi čakal, da jo sam znova zaženeš."
+      },
+      "visualQuality": {
+        "label": "Omejite vizualne učinke",
+        "description": "Omeji ambientalno svetlobo na 15 sličic na sekundo z manjšim vzorcem, vizualizator pa na 30 sličic na sekundo. Vizualni učinki ostanejo, vendar z manj podrobnostmi."
+      },
+      "lightAdblock": {
+        "label": "Blaženo blokiranje oglasov",
+        "description": "Ohrani mrežno blokiranje funkcije Ne sledi, vendar preskoči skritje kozmetičnih elementov, ki spremlja DOM strani."
+      },
+      "disableHeavyObservers": {
+        "label": "Preskoči spremljevalce DOM v ozadju",
+        "description": "Izklopi spremljevalce, ki so vedno vklopljeni in jih uporabljajo čiščenje povezav v pogovornem oknu za deljenje, ohranjanje povezave ob neaktivnosti, skrite vnose kontekstnega menija, samodejno zapiranje obvestil toast ter zapiranje pojavnega okna na več napravah; te funkcije ne delujejo, dokler je ta možnost vklopljena. Reprodukcijska zaščita v ozadju ostane ohranjena v vsakem primeru."
+      },
+      "backgroundThrottle": {
+        "label": "Zmanjšajte hitrost, ko je okno skrito",
+        "description": "Upočasni časovnike in animacijske kadre strani, dokler je okno skrito ali minimizirano. Integracije v ozadju se posodabljajo redkeje."
+      },
+      "ecoPolling": {
+        "label": "Redkejše preverjanje",
+        "description": "Redkeje preverja tišino, odstopanje prehodov, stanje predvajanja in vrste strani. Odzivanje na spremembe lahko traja nekoliko dlje."
+      },
+      "noLiveThemeWatch": {
+        "label": "Tematske predloge nalagajte le ob zagonu",
+        "description": "Preneha spremljati mapo s tematskimi predlogi na spremembe; spremembe tem se uporabijo ob naslednjem zagonu ali po izbiri teme."
+      },
+      "aggressiveMemoryRelease": {
+        "label": "Sprostite pomnilnik ob minimiziranju",
+        "description": "Ob minimiziranju okna sprosti predpomnilnike dekodiranih slik in pisav strani, ne le ob skritju v sistemsko ploščo."
+      },
+      "lowMemory": {
+        "label": "Prehod pri nizki količini pomnilnika",
+        "description": "Naslednje skladbe ne shranjuje v predpomnilniku; namesto tega med prehodom pretaka njen konec. Pri prehodu lahko pride do trzanja."
+      }
+    },
+    "sections-label": "Oddelki nastavitve",
+    "show-config": "Prikaži config.json",
+    "restart-plugin-hint": "Vklop ali izklop se uporabi po ponovnem zagonu",
+    "error-pill": "napaka",
+    "configure": "Nastavi {{name}}",
+    "enable": "Vklopi {{name}}",
+    "add": "Dodaj",
+    "remove": "Odstrani {{item}}",
+    "entry": "vnos {{number}}",
+    "decrease": "Zmanjšaj {{label}}",
+    "increase": "Povečaj {{label}}",
+    "shortcut-recording": "Pritisni tipke …",
+    "shortcut-unset": "Ni nastavljeno",
+    "shortcut-hint": "Klikni, nato pa pritisni kombinacijo tipk. Backspace izbriše, Escape prekine.",
+    "open": "Nastavitve Pear Desktop",
+    "open-hint": "Nastavitve Pear Desktop (Ctrl+,)",
+    "api-server-status": "Poslušanje na {{address}} · Dokumentacija API-ja na {{address}}/swagger",
+    "blocks": {
+      "tray": "Tray",
+      "title-bar": "Titrska vrstica",
+      "api-server": "Strežnik API-ja",
+      "updates": "Posodobitve",
+      "configuration": "Konfiguracija",
+      "settings-menu": "Meni nastavitve"
+    },
+    "toggle-devtools": "Vklop/izklop razvijalskih orodij",
+    "language-sync": {
+      "label": "Sinhroniziraj jezik",
+      "from": "Z \u0059\u006f\u0075\u0054\u0075\u0062\u0065a",
+      "to": "Na \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
+    },
+    "themes": {
+      "description": "Teme so mape v imeniku tem, vsaka z manifestom theme.json. Izberite eno tukaj ali pod Možnosti › Tema.",
+      "empty": "Za zdaj ni mape tem. Ustvarite jo v mapi tem ali uvozite datoteko CSS.",
+      "js-blocked": "Izvajanje skripte te teme je onemogočeno, dokler je ne dovolite. Skripte tem imajo popoln dostop do aplikacije.",
+      "allow": "Dovoli skripto",
+      "declined": "Skripti teme niso bili dovoljeni.",
+      "author": "avtorja {{author}}",
+      "no-variables": "Paleta te teme ne vsebuje spremenljivk za urejanje."
+    },
+    "plugin-categories": {
+      "playback": "Predvajanje",
+      "audio": "Zvok",
+      "interface": "Vmesnik",
+      "lyrics": "Besedilo",
+      "integrations": "Integracije",
+      "system": "Sistem",
+      "other": "Drugo"
+    },
+    "boot-failed": {
+      "title": "Nastavitve se niso uspele naložiti",
+      "message": "Okno z nastavitvami se ni moglo zagnati: {{error}}",
+      "reload": "Ponovno naloži"
+    },
+    "audio-device": {
+      "system-default": "Sistemski privzeti",
+      "unnamed": "Izhod {{number}}",
+      "refresh": "Osveži naprave"
     }
   }
 }

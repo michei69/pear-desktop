@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "שגיאה בהרצת התוסף {{pluginName}}::{{contextName}}",
-        "executed-at-ms": "התוסף {{pluginName}}:{{contextName}} בוצע ב {{ms}}ms",
-        "initialize-failed": "טעינת התוסף \"{{pluginName}}\" נכשלה",
-        "load-all": "טוען את כל התוספים",
-        "load-failed": "שגיאה בטעינת התוסף \"{{pluginName}}\"",
-        "loaded": "התוסף \"{{pluginName}}\" נטען",
-        "unload-failed": "הסרת התוסף \"{{pluginName}} נכשלה",
-        "unloaded": "תוסף {{pluginName}} הורד"
-      }
-    }
-  },
   "language": {
     "code": "he",
     "local-name": "עברית",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "הטעינה הסתיימה. הכלים לפמתחים נפתחו"
-      },
-      "i18n": {
-        "loaded": "i18n נטען"
-      },
-      "second-instance": {
-        "receive-command": "התקבלה פקודה מעבר פרוטוקל: {{command}}"
-      },
-      "theme": {
-        "css-file-not-found": "קובץ ה-CSS \"{{cssFile}}\" לא קיים. מדלג"
-      },
       "unresponsive": {
         "details": "שגיאה ללא תגובה\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "מוחק קבצי מתמון"
-      },
-      "window": {
-        "tried-to-render-offscreen": "ווינדוס ניסה להציג תוכן מחוץ למסך, גודל חלון={{windowSize}}, גודל מסך={{displaySize}}, מיקום={{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "אחר כך",
           "restart-now": "מתחיל את התוכנה מחדש עכשיו"
-        },
-        "detail": "\"{{pluginName}}\" מצריך אתחול",
-        "message": "\"{{pluginName}}\" דורש אתחול",
-        "title": "נדרשת הפעלה מחדש"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "אנו מצטערים על אי הנוחות! אנא בחר מה לעשות:",
         "message": "האפליקציה אינה מגיבה",
-        "title": "החלון אינו מגיב",
-        "details": "סיבה: {{error}}"
+        "title": "החלון אינו מגיב"
       },
       "update-available": {
         "buttons": {
           "disable": "בטל עדכונים",
-          "download": "הורדה",
-          "ok": "אוקיי"
+          "ok": "אוקיי",
+          "install": "הורדה והתקנה",
+          "release": "צפייה בגרסה"
         },
         "detail": "גרסה חדשה זמינה, ניתן להוריד אותה ב-{{downloadLink}}",
         "message": "גירסה חדשה זמינה כעת",
@@ -98,6 +63,24 @@
         "detail": "חזרה לאחור עלולה לאפס חלק מההגדרות: מעבר מגרסה חדשה לישנה לא מריץ מיגרציות ועלול להשאיר הגדרות חדשות בלתי קריאות.",
         "confirm": "עבור ליציבה",
         "cancel": "ביטול"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "הפעלה מחדש עכשיו",
+          "later": "אחר כך"
+        },
+        "title": "העדכון הורד",
+        "message": "הגרסה {{version}} הורדה.",
+        "detail": "הפעל מחדש את האפליקציה כדי להתקין את ההעדכון."
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "בסדר",
+          "release": "צפייה בגרסה"
+        },
+        "title": "הורדת ההעדכון נכשלה",
+        "message": "לא ניתן להוריד את ההעדכון.",
+        "detail": "אפשר להוריד את ההעדכון ידנית מעמוד ההפצה ב-GitHub."
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "חזור אחורה",
           "go-forward": "לך קדימה",
           "quit": "יציאה",
-          "restart": "הפעל מחדש את היישום",
-          "open-settings": "פתח הגדרות"
+          "restart": "הפעל מחדש את היישום"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "הגדר שרת proxy",
                 "prompt": {
-                  "label": "הזן כתובת פרוקסי: (להשאיר ריק כדי להשבית)",
-                  "placeholder": "דוגמה: SOCKS5://127.0.0.1:9999",
-                  "title": "הגדר שרת proxy"
+                  "placeholder": "דוגמה: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "שנה את מצב כלי המפתחים",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "השאר מקדימה",
-          "auto-update": "עדכון אוטומטי",
           "hide-menu": {
-            "dialog": {
-              "message": "התפריט יוסתר בהפעלה הבאה, השתמש ב-[Alt] כדי להציג אותו (או סמן את [`] אם אתה משתמש בתפריט בתוך האפליקציה)",
-              "title": "הסתר תפריט מופעל"
-            },
             "label": "הסתר את התפריט"
           },
           "language": {
-            "dialog": {
-              "message": "השפה תשתנה לאחר הפעלת היישום מחדש",
-              "title": "השפה שונתה"
-            },
-            "label": "שפה",
-            "submenu": {
-              "to-help-translate": "רוצים לעזור לתרגם? לחץ כאן",
-              "sync": {
-                "label": "סנכרן שפה",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "מ-\u0059\u006f\u0075\u0054\u0075\u0062\u0065",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "אל \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "השפה לא שונתה",
-                    "message": "השפה או האזור אינם קיימים עדיין באפליקציה."
-                  }
-                }
-              }
-            }
+            "label": "שפה"
           },
           "resume-on-start": "המשך את השיר האחרון עם הפעלת האפליקציה",
           "single-instance-lock": "נעילת מופע יחיד",
@@ -175,24 +130,11 @@
             "label": "דף פתיחה",
             "unset": "בטל"
           },
-          "tray": {
-            "label": "מגש",
-            "submenu": {
-              "disabled": "מושבת",
-              "enabled-and-hide-app": "מופעל והסתר אפליקציה",
-              "enabled-and-show-app": "מופעל והמציג את האפליקציה",
-              "play-pause-on-click": "הפעל/השהה בלחיצה",
-              "move-to-current-desktop": "העבר לשולחן עבודה וירטואלי נוכחי בעת הצגה",
-              "force-white-icons": "השתמש בכוח באייקונים לבנים"
-            }
-          },
           "visual-tweaks": {
-            "label": "תיקונים חזותיים",
             "submenu": {
               "custom-window-title": {
                 "label": "כותרת מותאמת אישית",
                 "prompt": {
-                  "label": "בחר כותרת מותאמת אישית: (השאר ריק כדי לכבות)",
                   "placeholder": "לדוגמה: {{applicationName}}"
                 }
               },
@@ -205,14 +147,6 @@
               },
               "remove-upgrade-button": "הסר לחצן שדרוג",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "ביטול",
-                    "remove": "הסר"
-                  },
-                  "remove-theme": "האם אתה בטוח שברצונך להסיר את העיצוב המותאם אישית?",
-                  "remove-theme-message": "פעולה זו תסיר את ערכת הנושא המותאמת אישית"
-                },
                 "label": "ערכת נושא",
                 "submenu": {
                   "import-css-file": "ייבא קובץ CSS מותאם אישית",
@@ -221,7 +155,6 @@
                     "label": "צבעים"
                   },
                   "presets": {
-                    "label": "ערכות מוגדרות מראש",
                     "default": "ברירת מחדל",
                     "custom": "מותאם אישית"
                   },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "עדכונים",
-            "check": "בדוק עדכונים",
             "auto-update": "בדוק עדכונים אוטומטית",
             "channel": {
               "label": "ערוץ עדכונים",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "קישורים משותפים",
             "submenu": {
               "strip-music": "הסר 'music.'",
               "strip-si": "הסר '&si='"
             }
-          }
+          },
+          "keep-shuffle": "שמור על ערבוב",
+          "settings": "הגדרות"
         }
       },
       "plugins": {
-        "enabled": "מופעל",
-        "label": "פלאגינים",
-        "new": "חדש"
+        "label": "פלאגינים"
       },
       "view": {
         "label": "צפה",
@@ -282,7 +212,8 @@
       "like": "אהבתי",
       "dislike": "לא אוהב",
       "unlike": "שלא",
-      "undislike": "בטל דיסלייק"
+      "undislike": "בטל דיסלייק",
+      "hide": "הסתרת החלון"
     },
     "themes": {
       "consent": {
@@ -292,28 +223,26 @@
         "allow": "הפעל ערכת נושא זו",
         "cancel": "ביטול"
       }
+    },
+    "error-page": {
+      "message": "אי אפשר לטעון את {{applicationName}}… החיבור לאינטרנט נקטע?",
+      "retry": "ניסיון נוסף"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "במקרה של פרסומת, הסאונד מושתק ומהירות הוידאו מוכפלת ב-16",
-      "name": "הגבר מהירות פרסומת"
-    },
     "album-actions": {
       "description": "מוסיף לחצני ביטול אהבתי, דיסלייק, 'אהבתי' ו'לא אהבתי' כדי להחיל זאת על כל השירים ברשימת השמעה או אלבום",
-      "name": "פעולות אלבום"
+      "name": "פעולות אלבום",
+      "like": "אהב את הכול",
+      "unlike": "הסר את כל האהבות",
+      "dislike": "אי-אהב את הכול",
+      "undislike": "הסר את כל אי־האהבות",
+      "progress": "{{action}} ({{pending}} מתוך {{total}})",
+      "loading": "מטעין את הרשימה המלאה… ({{loaded}} רצועות)",
+      "too-long": "הרשימה ארוכה מדי כדי להטעין אותה במלואה. גלול עד הסוף ונסה שוב."
     },
     "album-color-theme": {
       "description": "מחיל נושא דינמי ואפקטים חזותיים המבוססים על לוח הצבעים של האלבום",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "יחס ערבוב צבעים",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "הפעל עיצוב של פס ההתקדמות"
-      },
       "name": "ערכת נושא צבע אלבום",
       "settings": {
         "ratio": {
@@ -322,62 +251,124 @@
         "enableSeekbar": {
           "label": "הפעל עיצוב של פס ההתקדמות"
         }
+      },
+      "menu": {
+        "open": "ערכת צבעים לאלבום…"
       }
     },
     "ambient-mode": {
       "description": "מחיל אפקט תאורה על ידי הטלת צבעים עדינים מהסרטון, אל הרקע של המסך",
+      "name": "מצב אווירה",
       "menu": {
-        "blur-amount": {
-          "label": "כמות טשטוש",
-          "submenu": {
-            "pixels": "{{blurAmount}} פיקסלים"
-          }
-        },
-        "buffer": {
-          "label": "חוצץ",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "אֲטִימוּת",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "הגדרות מצב סביבתי"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "חלקות המעבר",
+          "description": "משך הזמן שבו האור הנוצץ נדרש כדי לעקוב אחרי הסרטון."
         },
         "quality": {
-          "label": "אֵיכוּת",
-          "submenu": {
-            "pixels": "{{quality}} פיקסלים"
-          }
+          "label": "איכות"
         },
         "size": {
-          "label": "גוֹדֶל",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "גודל"
+        },
+        "buffer": {
+          "label": "קצב פריימים"
+        },
+        "opacity": {
+          "label": "שקיפות"
+        },
+        "blur": {
+          "label": "טשטוש"
+        },
+        "fullscreen": {
+          "label": "מילוי החלון",
+          "description": "האפשר לאור הנוצץ של הסרטון לכסות את כל דף השחקן."
+        },
+        "extendSidebar": {
+          "label": "הרחבה מעבר לצד הצידי",
+          "description": "האפשר לאור הנוצץ לעבור מתחת לצד הצידי במקום לצדו, תוך הסרת הרקע שלו."
+        },
+        "style": {
+          "label": "סגנון",
+          "description": "בחר כיצד האור הסביבתי יוצג גרפית.",
+          "options": {
+            "standard": "סטנדרטי",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "מעבר חלק",
-          "submenu": {
-            "during": "במהלך {{interpolationTime}} שניות"
+        "barDetection": {
+          "label": "תעלם מרצועות שחורות",
+          "description": "דוחק את רצועות ה-letterbox וה-pillarbox השחורות בעת ציור ה-Ambilight."
+        },
+        "brightness": {
+          "label": "בהירות"
+        },
+        "contrast": {
+          "label": "ניגודיות"
+        },
+        "saturation": {
+          "label": "רוויה"
+        },
+        "theme": {
+          "label": "ערכת נושא",
+          "description": "גוון המעורבב מעל ה-Ambilight כדי לשמור על קריאות העמוד.",
+          "options": {
+            "auto": "אוטומטי",
+            "light": "בהיר",
+            "dark": "כהה"
           }
         },
-        "use-fullscreen": {
-          "label": "שימוש במסך מלא"
+        "dimming": {
+          "label": "העממה",
+          "description": "עד כמה גוון ערכת הנושא מכסה את ה-Ambilight."
+        },
+        "fadeStart": {
+          "label": "התחלת הדעיכה",
+          "description": "המקום שבו ה-Ambilight מתחיל לדעוך לעבר שולי העמוד (100%: ללא דעיכה)."
+        },
+        "fadeCurve": {
+          "label": "עקומת הדעיכה",
+          "description": "צורת הדעיכה לעבר שולי העמוד."
+        },
+        "fadeIn": {
+          "label": "משך הכניסה"
+        },
+        "sync": {
+          "label": "סנכרון",
+          "description": "מעודד: טיימר אחד. תצוגה: רענון המסך. וידאו: פונקציות החזרה של הפריימים עצמם בווידאו.",
+          "options": {
+            "decoded": "פעקוד",
+            "display": "הצגה",
+            "video": "ווידאו"
+          }
+        },
+        "energySaver": {
+          "label": "חיסכון באנרגיה בווידאו סטטי",
+          "description": "דוחק את שרטוט מחדש כשמסגרת הווידאו אינה משתנה."
         }
-      },
-      "name": "מצב אווירה"
+      }
     },
     "amuse": {
       "description": "מוסיף תמיכה ב-{{applicationName}} עבור הווידג'ט של Amuse המתנגן כעת על ידי 6K Labs",
       "name": "משעשע",
       "response": {
         "query": "שרת ה-API של Amuse פועל. קבל מידע על השיר באמצעות GET /query."
+      },
+      "settings": {
+        "port": {
+          "label": "פורט",
+          "description": "Amuse מצפה ב-9863."
+        },
+        "hostname": {
+          "label": "כתובת ההאזנה",
+          "description": "127.0.0.1 מגביל את ההאזנה למחשב הזה. ערך ריק או 0.0.0.0 מאזין בכל הכתובות, כפי שעשה pear-desktop.",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "api-server": {
-      "description": "הוסף כתובת שירות כדי לשלוט בנגן",
       "dialog": {
         "request": {
           "buttons": {
@@ -385,7 +376,8 @@
             "deny": "לדחות"
           },
           "message": "אפשר ל {{ID}}{{origin}} לגשת לשירות?",
-          "title": "בקשת לאימות השירות"
+          "title": "בקשת לאימות השירות",
+          "detail": "אפשר לבטל את הגישה בהגדרות שרת ה-API."
         }
       },
       "menu": {
@@ -404,17 +396,14 @@
           "label": "שם שרת אחסון"
         },
         "https": {
-          "label": "HTTPS ותעודות",
           "submenu": {
             "cert": {
-              "dialogTitle": "בחר קובץ תעודת HTTPS",
               "label": "קובץ תעודה (.crt/.pem)"
             },
             "enable-https": {
               "label": "הפעל HTTPS"
             },
             "key": {
-              "dialogTitle": "בחר קובץ מפתח אישי HTTPS",
               "label": "קובץ מפתח אישי (.key/.pem)"
             }
           }
@@ -426,76 +415,88 @@
           "label": "שרת MCP",
           "description": "מגיש את ה-API v2 ככלי MCP בכתובת /mcp. משתמש באותו אימות כמו שאר ה-API."
         }
-      },
-      "name": "כתובת שירות (בטא)",
-      "prompt": {
-        "hostname": {
-          "label": "הכנסת את כתובת IP של השרת (לדוגמה 0.0.0.0) לשירות:",
-          "title": "שם שרת אחסון"
-        },
-        "port": {
-          "label": "הכנסת מספר פורט של השירות:",
-          "title": "פורט"
-        }
-      },
-      "settings": {
-        "choose-file": "בחר קובץ…"
       }
     },
     "audio-compressor": {
       "description": "החל דחיסה על אודיו (מורידה את עוצמת הקול של החלקים הרועשים ביותר של האות ומעלה את עוצמת הקול של החלקים החלשים ביותר)",
       "name": "דוחס ומצפין קול",
       "menu": {
-        "auto-track-gain": "הגברת עוצמה אוטומטית לרצועה (הגברת רצועות שקטות)",
-        "maximum-gain": {
-          "label": "הגברה מרבית"
+        "auto-track-gain": "הגברת עוצמה אוטומטית לרצועה (הגברת רצועות שקטות)"
+      },
+      "settings": {
+        "threshold": {
+          "label": "סף"
+        },
+        "ratio": {
+          "label": "יחס"
+        },
+        "knee": {
+          "label": "ברך"
+        },
+        "attack": {
+          "label": "התקפה"
+        },
+        "release": {
+          "label": "שחרור"
+        },
+        "autoTrackGain": {
+          "label": "איזון עוצמת המוזיקה במסלול",
+          "description": "הגברת שירים חרישיים לפי עוצמת הקול ש-YTM מדווח עליה עבורם לאחר הדחיסה."
+        },
+        "maxTrackGainDb": {
+          "label": "הגברה מרבית",
+          "description": "לעולם לא להגביר שיר מעבר לערך הזה."
         }
       }
     },
     "auth-proxy-adapter": {
       "description": "תמיכה בשימוש בשירותי פרוקסי אימות",
-      "menu": {
-        "disable": "השבת מתאם פרוקסי",
-        "enable": "הפעל מתאם פרוקסי",
-        "hostname": {
-          "label": "שם שרת מאחסן"
-        },
-        "port": {
-          "label": "פורט"
-        }
-      },
       "name": "מתאם זיהוי פרוקסי",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "כתובת פרוקסי",
+          "description": "http://, https://, socks4:// או socks5://. פרטי ההתחברות עשויים להיכלל גם בכתובת.",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "שם משתמש"
+        },
+        "password": {
+          "label": "סיסמה"
+        },
+        "bypass": {
+          "label": "רשימת העקיפה",
+          "description": "מארחים המופרדים בפסיק ומתחברים ישירות. <local> מציין שמות מארח רגילים כגון localhost.",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "label": "הזן שם מארח עבור שרת הפרוקסי המקומי (דורש הפעלה מחדש):",
-          "title": "שם פרוקסי של שרת מאחסן"
+          "label": "כתובת המתאם",
+          "description": "Chromium אינו יכול להתחבר לפרוקסי SOCKS, ולכן Pear Desktop מפעיל מתאם מקומי שמבצע זאת. כאן הוא מקשיב."
         },
         "port": {
-          "label": "הזן פורט עבור שרת הפרוקסי המקומי (דורש הפעלה מחדש):",
-          "title": "יציאת פרוקסי"
+          "label": "נמל המתאם",
+          "description": "0 בוחר נמל פנוי."
         }
       }
     },
     "blur-nav-bar": {
       "description": "הפוך את סרגל הניווט לשקוף ומטושטש",
-      "name": "טשטש את סרגל הניווט"
-    },
-    "bypass-age-restrictions": {
-      "description": "עקוף את אימות גיל המשתמש של יוטיוב",
-      "name": "עקוף את ההחמרות של הגיל"
+      "name": "טשטש את סרגל הניווט",
+      "settings": {
+        "blur": {
+          "label": "רדיוס טשטוש"
+        },
+        "opacity": {
+          "label": "שקיפות הרקע"
+        }
+      }
     },
     "captions-selector": {
       "description": "בורר כתוביות עבור רצועות אודיו של {{applicationName}}",
-      "menu": {
-        "autoload": "בחר אוטומטי את הכתובית האחרונה שנבחרה",
-        "disable-captions": "ברירת מחד ללא כתוביות"
-      },
       "name": "בוחר כתוביות",
       "prompt": {
         "selector": {
-          "label": "שפת כתוביות נוכחית: {{language}}",
-          "none": "ללא",
-          "title": "בחר שפת כתוביות"
+          "none": "ללא"
         }
       },
       "templates": {
@@ -508,69 +509,71 @@
       },
       "settings": {
         "autoload": {
-          "label": "בחר אוטומטי את הכתובית האחרונה שנבחרה"
+          "label": "בחר אוטומטי את הכתובית האחרונה שנבחרה",
+          "description": "מפעיל את השפה המועדפת עבור כל מסלול שיש לו כתוביות."
         },
         "disableCaptions": {
           "label": "ברירת מחד ללא כתוביות"
+        },
+        "lastCaptionsCode": {
+          "label": "שפה מועדפת",
+          "description": "קוד השפה, שנשמר כשבוחרים כתוביות.",
+          "placeholder": "en"
         }
-      }
+      },
+      "menu": {
+        "settings": "הגדרות כתוביות"
+      },
+      "heading": "כתוביות"
     },
     "clock": {
       "description": "הוסף שעון לפס הניווט",
-      "menu": {
-        "format": {
-          "24-hour-format": "פורמט 24-שעות",
-          "display-seconds": "הצג שניות",
-          "label": "פורמט"
-        }
-      },
       "name": "שעון",
       "settings": {
-        "hour-12": "השתמש בפורמט 12 שעות",
         "displaySeconds": {
           "label": "הצג שניות"
         },
         "hour12": {
           "label": "השתמש בפורמט 12 שעות"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "הפעלת שניות",
+        "toggle-24-hour-format": "החלפת פורמט של 24 שעות"
       }
-    },
-    "compact-sidebar": {
-      "description": "הגדר תמיד את סרגל הצד למצב קומפקטי",
-      "name": "סרגל צד קומפקטי"
     },
     "crossfade": {
       "description": "עמעם בין השירים",
-      "menu": {
-        "advanced": "מתקדם"
-      },
       "name": "התפיידות צלב[בית]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "תתפייד בזמן[מילישניות]",
-            "fade-out-duration": "משך דיהוי סוף השיר (במילישניות)",
-            "fade-scaling": {
-              "label": "קנה מידת הדהייה",
-              "linear": "לינארי",
-              "logarithmic": "לוגריתמי",
-              "equal-power": "עוצמה שווה"
-            },
-            "seconds-before-end": "שילוב בין X שירים לפני הסוף"
-          },
-          "title": "הגדרות שילוב שירים"
-        }
+      "menu": {
+        "options": "אפשרויות מעבר חלק"
       },
       "settings": {
-        "fade-in": "הגברה הדרגתית",
-        "fade-out": "הנמכה הדרגתית",
-        "seconds-before-end": "התחל לפני הסוף",
-        "fade-scaling": "קנה מידה של מעבר הדרגתי",
-        "scaling": {
-          "linear": "ליניארי",
-          "logarithmic": "לוגריתמי"
+        "fadeInDuration": {
+          "label": "התחלת הדהייה"
         },
-        "seconds-before-end-description": "שניות לפני סוף הרצועה שבהן מתחיל המעבר ההדרגתי לרצועה הבאה"
+        "fadeOutDuration": {
+          "label": "סיום הדהייה"
+        },
+        "secondsBeforeEnd": {
+          "label": "דילוג לרצועה הבאה",
+          "description": "שניות לפני הסוף; המעבר לרצועה הבאה מתרחש בשלב זה."
+        },
+        "fadeScaling": {
+          "label": "עקומת הדהייה",
+          "options": {
+            "linear": "ליניארית",
+            "logarithmic": "לוגריתמית (צלילים אחידים יותר)",
+            "equalPower": "הספק שווה (ללא ירידה בין הרצועות)"
+          }
+        },
+        "dynamicRange": {
+          "label": "טווח לוגריתמי"
+        },
+        "streamUrlOnly": {
+          "label": "השתמש תמיד ב-URL של הזרמה",
+          "description": "אף פעם לא תוריד רצועה שלמה לזיכרון. במקום זאת, הדפדפן יזרים אותה. החלה על רצועות שהועלו לאחרונה."
+        }
       }
     },
     "custom-output-device": {
@@ -581,8 +584,25 @@
       "name": "התקן פלט מותאם אישי",
       "prompt": {
         "device-selector": {
-          "label": "בחר את התקן מדיה הפלט לשימוש",
           "title": "בחר התקן פלט"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "מבחר מכשירים בסרגל השחקן"
+        },
+        "output": {
+          "label": "מכשיר יציאה",
+          "description": "שם המכשיר; בחר אחד מכפתור הרמקולים בסרגל השחקן. בחירה ריקה תשתמש בהגדרת המערכת ברירת המחדל.",
+          "placeholder": "ברירת המחדל של המערכת"
+        }
+      },
+      "system-default": "ברירת המחדל של המערכת",
+      "unnamed-output": "יציאה {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "בחר מכשיר יציאה…",
+          "description": "פותח את רשימת המכשירים מסרגל השחקן."
         }
       }
     },
@@ -594,27 +614,20 @@
       "name": "השבתת הפעלה אוטומטית",
       "settings": {
         "applyOnce": {
-          "label": "חל רק בהפעלה"
+          "label": "חל רק בהפעלה",
+          "description": "מעצור רק את המסלול הראשון לאחר שהאפליקציה מתחילה, ולאחר מכן ממשיכה להשמע כרגיל."
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "נוסה להתחבר עם חיבור פעיל",
         "connected": "התחבר לדיסקורד",
         "disconnected": "התנתק לדיסקורד"
       },
       "description": "הצג לחברים שלך למה אתה מקשיב עם Rich Presence",
       "menu": {
-        "auto-reconnect": "חיבור מחדש אוטומטי",
         "clear-activity": "נקה פעילות",
-        "clear-activity-after-timeout": "נקה פעילות לאחר פסק זמן",
-        "connected": "מחובר",
-        "disconnected": "מנותק",
-        "hide-duration-left": "הסתר זמן נותר",
-        "hide-github-button": "הסתר את לחצן הקישור של GitHub",
         "play-on-application": "הפעל ביוטיוב מיוזיק",
-        "set-inactivity-timeout": "הגדר פסק זמן לחוסר פעילות",
         "set-status-display-type": {
           "label": "טקסט סטטוס",
           "submenu": {
@@ -622,12 +635,6 @@
             "artist": "מאזין ל{artist}",
             "title": "מאזין ל{song title}"
           }
-        }
-      },
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "הזן זמן תפוגה של חוסר פעילות בשניות:",
-          "title": "הגדר זמן קצוב לחוסר פעילות"
         }
       },
       "name": "נוכחות עשירה ב-Discord",
@@ -638,10 +645,12 @@
         "hide-github-button": "הסתר כפתור \"הצג ב-GitHub\"",
         "hide-duration-left": "הסתר זמן שנותר",
         "autoReconnect": {
-          "label": "התחברות מחדש אוטומטית"
+          "label": "התחברות מחדש אוטומטית",
+          "description": "חיבור מחדש אוטומטי כאשר Discord מתחיל או מתחיל מחדש."
         },
         "activityTimeoutEnabled": {
-          "label": "נקה נוכחות כשמושהה"
+          "label": "נקה נוכחות כשמושהה",
+          "description": "מסיר את הפעילות כשההשמעה נשארת מושהית."
         },
         "activityTimeoutSeconds": {
           "label": "נקה אחרי"
@@ -661,25 +670,35 @@
             "name": "מאזין ל{{applicationName}}",
             "state": "מאזין ל{artist}",
             "details": "מאזין ל{song title}"
+          },
+          "description": "מה שמצב רשימת החברים שלך מציג לאחר סוג הפעילות."
+        },
+        "activityType": {
+          "label": "סוג הפעילות",
+          "options": {
+            "listening": "מקשיב ל-",
+            "playing": "משחק",
+            "watching": "צופה ב-"
           }
+        },
+        "hideWhenPaused": {
+          "label": "הסתרה במהלך העצירה הזמנית"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "נקה פעילות"
+          "label": "נקה פעילות",
+          "description": "מסיר את הפעילות עד למסלול הבא או עד שההשמעה תתחדש."
+        },
+        "connect": {
+          "label": "חיבור",
+          "description": "התחבר עכשיו ל-Discord במקום לחכות לניסיון החזרה הבא."
         }
       }
     },
     "do-not-track": {
       "description": "חסום את כל המעקב כברירת מחדל",
-      "menu": {
-        "blocker": "חוסם"
-      },
       "name": "אל תעקוב",
-      "settings": {
-        "cache": "שמור רשימות חסימה במטמון",
-        "disable-default-lists": "השבת רשימות חסימה ברירת מחדל"
-      },
       "dialog": {
         "reload": {
           "title": "טען מחדש את הדף",
@@ -687,97 +706,475 @@
           "detail": "כללי הרשת מתעדכנים ללא הפעלה מחדש של האפליקציה. טען מחדש את הדף כדי להחיל באופן מלא את השינויים במסנני הדף. ייתכן שההפעלה תיקטע. ניתן לטעון מחדש מאוחר יותר.",
           "reload-now": "טען מחדש את הדף עכשיו"
         }
+      },
+      "menu": {
+        "title": "אל תעקוב…",
+        "custom-enabled": "השתמש ברשימות ובכללים מותאמים אישית",
+        "no-files": "עדיין אין קבצים בתיקיית רשימות החסימה",
+        "open-folder": "פתח את תיקיית רשימות החסימה"
+      },
+      "settings": {
+        "blocker": {
+          "label": "פרופיל",
+          "description": "Lite מסיר מיקומי פרסומות ומעקב מנתוני השחקן. Balanced מוסיף את רשימות הפרטיות המצורפות; strict חוסם גם השמעה ומדידת נתונים התנהגותית.",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "מאוזן",
+            "Strict": "קפדני"
+          }
+        },
+        "cache": {
+          "label": "אחסן את רשימות החסימה במזכיר",
+          "description": "מתחיל לחסום מיד עם ההפעלה; הרשימות מתעדכנות ברקע."
+        },
+        "additionalBlockLists": {
+          "label": "רשימות חסימה נוספות",
+          "description": "כתובות URL של רשימות נוספות בתחביר של Adblock Plus / uBlock.",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "השבת רשימות החסימה המוגדרות ברירת מחדל",
+          "description": "השתמש רק ברשימות המצורפות לפרופיל וברשימות שלך."
+        },
+        "skipAds": {
+          "label": "דלג על פרסומות שעדיין מתנגנות",
+          "description": "עובר אותן ברגע, בהשתקה, בלי לקטוע את המסלול."
+        },
+        "cosmeticFilters": {
+          "label": "מסננים קוסמטיים",
+          "description": "הסתרת איברים ברשימות; סקריפלטיות עלולות לקטוע את תחילת המסלולים.",
+          "options": {
+            "off": "כבויה",
+            "styles": "הסתרת איברים",
+            "all": "הסתרת איברים והרצת סקריפלטיות"
+          }
+        },
+        "customEnabled": {
+          "label": "רשימות וכללים מותאמים אישית",
+          "description": "השתמש ברשימות מרוחקות משלך, בכללים מובנים וברשימות מקומיות מעל לפרופיל."
+        },
+        "additionalBlockListRules": {
+          "label": "כללים מובנים",
+          "description": "כללי Adblock Plus / uBlock בודדים, כלל אחד לכל פריט.",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "רשימות חסימה מקומיות כבויים",
+          "description": "שמות הקבצים בתיקיית רשימות החסימה שלא טענו.",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "רשימות חסימה מקומיות…",
+          "description": "בחרו אילו קבצים בתיקיית רשימות החסימה יטענו."
+        }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "אוקיי"
-            },
-            "message": "אה ! מתנצלים, הורדה נכשלה",
-            "title": "שגיאה בהורדה!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "אוקיי"
-            },
-            "message": "מוריד רשימת השמעה {{playlistTitle}}",
-            "title": "הורדה התחילה",
-            "detail": "({{playlistSize}} שירים)"
-          }
-        },
         "feedback": {
-          "conversion-progress": "המרה: {{percent}}%",
-          "converting": "ממיר…",
-          "done": "סיום: {{filePath}}",
-          "download-info": "מוריד {{artist}} - {{title}} {{videoId}}",
-          "download-progress": "הורדה: {{percent}}%",
-          "downloading": "מוריד…",
-          "downloading-counter": "מוריד {{current}}/{{total}}…",
-          "downloading-playlist": "מוריד רשימת השמעה \"{{playlistTitle}}\" - {{playlistSize}} שירים {{playlistId}}",
-          "error-while-downloading": "שגיאה בהורדת \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "התיקייה {{playlistFolder}} כבר קיימת",
-          "getting-playlist-info": "מקבל מידע על רשימת ההשמעה…",
-          "loading": "בטְעִינָה…",
-          "playlist-has-only-one-song": "לפלייליסט יש רק פריט אחד, מוריד אותו ישירות",
-          "playlist-id-not-found": "לא נמצא מזהה ID פלייליסט",
           "playlist-is-empty": "הרשימת ההשמעה ריקה",
-          "playlist-is-mix-or-private": "שגיאה בקבלת מידע על רשימת ההשמעה: וודא כי היא אינה פרטית או רשימת השמעה \"Mixed for you\"\n\n{{error}}",
-          "preparing-file": "מכין קובץ…",
-          "saving": "שומר…",
-          "trying-to-get-playlist-id": "מנסה להשיג מזהה פלייליסט: {{playlistId}}",
-          "video-id-not-found": "הסרטון לא נמצא",
-          "writing-id3": "כותב תגיות ID3…",
           "ffmpeg-missing": "FFmpeg לא נמצא. התקן את FFmpeg וודא ש־`ffmpeg` נמצא ב-PATH כדי להוריד בפורמט זה."
         }
       },
       "description": "מוריד MP3 / אודיו מקור ישירות מהממשק",
       "menu": {
-        "choose-download-folder": "בחר תיקיית הורדה",
-        "download-finish-settings": {
-          "label": "הורדה בסיום",
-          "prompt": {
-            "last-percent": "אחרי x אחוזים",
-            "last-seconds": "נשארו x שניות",
-            "title": "הגדר מתי להוריד"
-          },
-          "submenu": {
-            "advanced": "מִתקַדֵם",
-            "enabled": "מופעל",
-            "mode": "מצב זמן",
-            "percent": "אָחוּז",
-            "seconds": "שניות"
-          }
-        },
         "download-playlist": "הורד רשימת ההשמעה",
-        "presets": "הגדרות קבועות מראש",
-        "skip-existing": "דלג על קבצים קיימים"
+        "download-album": "הורד אלבום"
       },
       "name": "מוריד",
-      "renderer": {
-        "can-not-update-progress": "לא ניתן לעדכן התקדמות"
-      },
       "templates": {
         "button": "הורד"
       },
       "settings": {
-        "finish-folder": "תיקייה להורדות שהסתיימו",
-        "finish-folder-description": "השאר ריק כדי להשתמש בתיקיית ההורדות שלמעלה."
+        "format": {
+          "label": "פורמט",
+          "options": {
+            "mp3": "MP3 (התואם ביותר)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (איכות מיטבית ביחס לגודל)",
+            "source": "כפי שמושמע (ללא המרה)",
+            "custom": "הגדרה מותאמת"
+          }
+        },
+        "template": {
+          "label": "שם הקובץ",
+          "description": "תבנית יציאה של yt-dlp, למשל %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "הכנס אלבומים ורשימות השמעה לתיקייה נפרדת"
+        },
+        "skipExisting": {
+          "label": "דלג על שירים שכבר הורדו"
+        },
+        "squareCover": {
+          "label": "חתוך את תמונת הכריכה לריבוע"
+        },
+        "autoDownload": {
+          "label": "הורד את כל מה שאני מקשיב לו",
+          "description": "שומר כל שיר קצת לפני סופו."
+        },
+        "autoDownloadSeconds": {
+          "label": "…כל כך הרבה זמן לפני הסוף"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "נתיב לתוכנית yt-dlp.",
+          "placeholder": "נמצא אוטומטית"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "נתיב ל-ffmpeg או לתיקייה שלו; yt-dlp זקוק לו כדי להמיר קול.",
+          "placeholder": "נמצא אוטומטית"
+        },
+        "downloadFolder": {
+          "label": "תיקיית הורדות",
+          "description": "השאירו ריקה כדי להשתמש בתיקיית ההורדות שלכם, כמו pear-desktop.",
+          "placeholder": "הורדות"
+        },
+        "playlistMaxItems": {
+          "label": "מספר השירים הגבוה ביותר ברשימת השמעה",
+          "description": "0 פירושו ללא הגבלה."
+        },
+        "autoDownloadMode": {
+          "label": "כאשר",
+          "options": {
+            "seconds": "לקראת הסוף",
+            "percent": "לאחר שהושמע חלק ממנו"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…לאחר שהושמע כמות כזאת"
+        },
+        "autoDownloadFolder": {
+          "label": "תיקייה עבור אלה",
+          "description": "השאירו ריקה כדי להשתמש בתיקיית ההורדות.",
+          "placeholder": "תיקיית ההורדות"
+        },
+        "customArgs": {
+          "label": "ארגומנטים ל-ffmpeg",
+          "description": "מועברים ל-ffmpeg בעת ההמרה, למשל -b:a 320k.",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "הרחבה",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis או wav; ערך ריק משמר את פורמט הזרמה.",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "הורד באמצעות החשבון שלי",
+          "description": "מאפשר להורדות להגיע לרשימות השמעה פרטיות, לשירים שאוהבים ולשירים עם הגבלת גיל, בדומה ל-pear-desktop."
+        },
+        "engine": {
+          "label": "הורד באמצעות",
+          "description": "המוריד המובנה אינו זקוק לתוכנה נוספת; yt-dlp יתפוס את המקום עבור שירים שאי אפשר להשיג. הפורמט המותאם אישית משתמש תמיד ב-yt-dlp.",
+          "options": {
+            "auto": "מובנה, ואז yt-dlp",
+            "yt-dlp": "רק yt-dlp"
+          }
+        },
+        "lyrics": {
+          "label": "הוסף מילים לקבצים",
+          "description": "משתמש בסדר הספקים של synced-lyrics כשהוא זמין, ולאחר מכן ב-LRCLib. רק המוריד המובנה מוסיף אותן."
+        },
+        "lyricsFile": {
+          "label": "שמור גם את המילים המסונכרנות בקובץ .lrc לצד השיר"
+        },
+        "archive": {
+          "label": "…גם כאשר שם הקבצים שלהם שונה",
+          "description": "זוכר מה הורד לתיקייה לפי שיר, ברשימה שם (ארכיון ההורדות של yt-dlp)."
+        },
+        "replayGain": {
+          "label": "הוסף תגי ReplayGain",
+          "description": "מודד את עוצמת הקול של כל שיר כדי שנגנים יוכלו לאזן אותה; הקול נותר כפי שהוא. עבור MP3 ו-Opus, עם המוריד המובנה."
+        },
+        "notifyWhenHidden": {
+          "label": "הודע לי כאשר הורדה מסתיימת בזמן שהחלון חבוי"
+        },
+        "offline": {
+          "label": "שיחק שירים שהורדו במצב לא מקוון",
+          "description": "דף ההורדות בספרייה שלך משמיע שירים שהורדו ללא חיבור לאינטרנט (השירים שהמוריד המובנה שומר). הורדות Premium של האתר עצמו מפסיקות לפעול כשפיצ'ור זה מופעל."
+        },
+        "exportFiles": {
+          "label": "שמור שירים בתיקיית ההורדות",
+          "description": "כשהוא כבוי, השירים שהורדו נשארים באפליקציה, ושם דף ההורדות משמיע אותם ללא חיבור לאינטרנט, עד שתייצא אותם מרשימת ההורדות. שירים שיכול להשיג רק yt-dlp נשמרים תמיד בתיקייה."
+        },
+        "showButton": {
+          "label": "הצג את פריט ההורדות בפאנל הצדדי",
+          "description": "כבה זאת כדי לשמור על הפאנל הצדדי מסודר; Ctrl/Cmd+J ותפריט האפליקציה עדיין פותחים את ההורדות."
+        },
+        "showPlayerButton": {
+          "label": "הצג את כפתור ההורדה בסרגל השמעה",
+          "description": "כבה זאת כדי להסתיר את הכפתור שלצד פקודות השמעת השיר; ההורדות עדיין פועלות דרך תפריט האפליקציה."
+        }
+      },
+      "errors": {
+        "starting": "המוורד עדיין מתחיל",
+        "nothing-playing": "שום דבר אינו מושמע",
+        "yt-dlp-not-found": "yt-dlp לא נמצא ב-“{{path}}”. תקן את הדרך שלו בהגדרות, או רוקן אותה כדי שה-yt-dlp יורד אוטומטית.",
+        "ffmpeg-broken": "yt-dlp לא יכול להשתמש ב-ffmpeg שהורד.",
+        "unsupported": "אי אפשר להוריד את {{tool}} אוטומטית במחשב הזה. התקינו בעצמכם וקבעו את הדרך שלו בהגדרות המורד.",
+        "install-failed": "לא ניתן להוריד את {{tool}} ({{error}}).",
+        "offline": "בדקו את חיבור האינטרנט ונסו שוב.",
+        "manual": "נסו שוב בהמשך, או התקינו את {{tool}} בעצמכם וקבעו את הדרך שלו בהגדרות המורד.",
+        "ffmpeg-not-usable": "yt-dlp לא יכול להשתמש ב-ffmpeg שב-“{{path}}”. תקן את הדרך שלו בהגדרות, או רוקן אותה.",
+        "update-missing": "yt-dlp עדיין לא הורד; זה קורה בפעם הראשונה שבה הוא נדרש.",
+        "update-external": "ה-yt-dlp הזה הוא {{source}}; עדכנו אותו באותו אופן שבו הוא הותקן."
+      },
+      "setup": {
+        "extracting": "פתיחת ארכיב של {{tool}}…",
+        "verifying": "בדיקת {{tool}}…",
+        "downloading": "הורדת {{tool}}… {{percent}}%",
+        "toast": "הורדת {{tool}}, הדרוש לשמירת שירים. זה קורה רק פעם אחת.",
+        "both-missing": "yt-dlp ו-ffmpeg לא מותקנים; הם יתורגנו בפעם הראשונה שתוריד שיר.",
+        "missing": "{{tool}} לא מותקן; הוא יתורגן בפעם הראשונה שתוריד שיר.",
+        "source-configured": "נקבע בהגדרות",
+        "source-system": "מותקן במחשב הזה",
+        "source-managed": "הורד אוטומטית",
+        "ready": "משתמש ב-yt-dlp {{version}} ({{ytDlpSource}}) וב-ffmpeg ({{ffmpegSource}}).",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "ffmpeg המובנה",
+        "fallback-ready": "yt-dlp ({{source}}) ייקח את המקום אם זה לא יצליח",
+        "fallback-missing": "yt-dlp יתורגן אם זה לא יצליח",
+        "ready-built-in": "מורד באמצעות המוריד המובנה, וממיר באמצעות {{converter}}; {{fallback}}."
+      },
+      "progress": {
+        "converting": "ממיר את “{{title}}” – {{percent}}%",
+        "starting": "מתחיל את “{{title}}”",
+        "downloading": "מורד את “{{title}}” – {{percent}}%",
+        "queued": "עוד {{count}} בתור"
+      },
+      "toast": {
+        "queued": "הוסף את “{{title}}” לתור",
+        "cannot-download": "אי אפשר להוריד: {{error}}",
+        "nothing-playing": "תנגן משהו כדי להוריד אותו",
+        "cancelled": "ההורדה בוטלה",
+        "failed": "ההורדה נכשלה: {{error}}",
+        "saved-many": "שמרו {{count}} שירים מתוך “{{title}}”",
+        "saved": "שמרו את “{{title}}”",
+        "show": "הצג",
+        "downloads": "הורדות",
+        "cannot-export": "אי אפשר לשמור זאת בתיקייה: {{error}}"
+      },
+      "labels": {
+        "album": "אלבום",
+        "playlist": "רשימת נגינה"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "פתח את תיקיית ההורדות"
+        },
+        "updateYtDlp": {
+          "label": "עדכן את yt-dlp",
+          "description": "בודק כעת אם יש גרסה חדשה יותר של yt-dlp (כאשר התוכנה להורדה הורידה אותה)."
+        },
+        "cancel": {
+          "label": "בטל את כל ההורדות"
+        },
+        "openDownloads": {
+          "label": "הצג הורדות"
+        },
+        "chooseFolder": {
+          "label": "בחר את תיקיית ההורדות",
+          "description": "מבקש תיקייה במקום להקליד את נתיבה."
+        },
+        "chooseFinishFolder": {
+          "label": "בחר את התיקייה להורדות אוטומטיות",
+          "description": "מבקש את התיקייה שבה נשמרות ההורדות האוטומטיות, במקום להקליד את נתיבה."
+        }
+      },
+      "downloads": "הורדות",
+      "popover": {
+        "show": "הצג בתיקייה",
+        "time": {
+          "seconds": "{{count}} ש",
+          "minutes": "{{count}} דק'",
+          "hours": "{{hours}} שעות {{minutes}} דקות"
+        },
+        "exporting": "משמר לתיקיית ההורדות…",
+        "export": "שמור לתיקיית ההורדות"
+      },
+      "page": {
+        "queue": "תור ההורדות"
+      },
+      "queue": {
+        "count": "{{done}} מתוך {{total}}",
+        "waiting": "מחכה",
+        "downloading": "מוריד",
+        "paused": "עוצר זמנית",
+        "cancelled": "ההורדה בוטלה",
+        "failed": "ההורדה נכשלה",
+        "all-done": "כל ההורדות הושלמו",
+        "empty": "עדיין לא הורד דבר",
+        "failed-count": "{{count}} נכשלו",
+        "waiting-count": "עוד {{count}} בתור",
+        "view-all": "הצג הכול",
+        "resume-all": "המשך הכול",
+        "pause-all": "עצור זמנית הכול",
+        "resume": "המשך",
+        "pause": "עצור זמנית",
+        "dismiss": "סגור",
+        "collapse": "הסתרת ההורדות",
+        "expand": "הצגת ההורדות",
+        "open-folder": "פתיחת תיקיה",
+        "legend": {
+          "download": "הורדה",
+          "convert": "עיבוד לאחר ההורדה"
+        },
+        "retry-failed": "ניסיון חוזר במקרה של כשל",
+        "resume-hint": "המשך כדי להמשיך",
+        "saved-one": "שיר אחד נשמר",
+        "saved-many": "{{count}} שירים נשמרו",
+        "starting": "מתחיל",
+        "converting": "ממיר",
+        "left": "{{time}} נותרו",
+        "cancelled-short": "בוטל",
+        "failed-short": "נכשל",
+        "retry": "ניסיון חוזר",
+        "remove": "הסרה",
+        "cancel": "ביטול",
+        "album": "אלבום",
+        "playlist": "רשימת נגינה",
+        "finished": "{{count}} הושלמו",
+        "hide": "הסתרה",
+        "show-finished": "הצגה",
+        "clear": "ניקוי",
+        "in-app": "בתוך האפליקציה",
+        "cancel-list": "ביטול “{{title}}”",
+        "downloading-title": "מורידים את {{title}}"
       }
     },
     "equalizer": {
       "description": "מוסיף אקולייזר לנגן",
       "menu": {
         "presets": {
-          "label": "הגדרות קבועות מראש",
           "list": {
             "bass-booster": "מגבר בס"
           }
-        }
+        },
+        "bypass": "עוקף האקוולייזר"
       },
-      "name": "אקולייזר"
+      "name": "אקולייזר",
+      "settings": {
+        "preset": {
+          "label": "הגדרה מראש"
+        },
+        "preamp": {
+          "label": "מגבר מקדים (מורשת)"
+        },
+        "band32": {
+          "label": "32 Hz (מורשת)"
+        },
+        "band64": {
+          "label": "64 Hz (מורשת)"
+        },
+        "band125": {
+          "label": "125 Hz (מורשת)"
+        },
+        "band250": {
+          "label": "250 Hz (מורשת)"
+        },
+        "band500": {
+          "label": "500 Hz (מורשת)"
+        },
+        "band1000": {
+          "label": "1 kHz (מורשת)"
+        },
+        "band2000": {
+          "label": "2 kHz (מורשת)"
+        },
+        "band4000": {
+          "label": "4 kHz (מורשת)"
+        },
+        "band8000": {
+          "label": "8 kHz (מורשת)"
+        },
+        "band16000": {
+          "label": "16 kHz (מורשת)"
+        },
+        "filters": {
+          "label": "מסננים נוספים (מתקדם)",
+          "description": "רשימת JSON של פילטרים ביקוואד שהוספו במקביל לטווחים, כפי שעשה pear-desktop, למשל: [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "יושם",
+        "band-reset": "איפוס טווח:",
+        "confirm-delete": "למחוק את ההגדרה המוקדמת הזאת?",
+        "confirm-replace": "קיימת הגדרה מוקדמת בשם זה. להחליף אותה?",
+        "curve-help": "גרירה: תדר / הגברה · גרירה עם Shift: Q · לחיצה כפולה: איפוס טווח",
+        "curve-label": "תצוגה מקדימה של עקומת האקולייזר",
+        "custom": "התאמה אישית",
+        "delete": "מחיקת הגדרה מוקדמת",
+        "deleted": "הגדרה מוקדמת שנמחקה:",
+        "export": "ייצוא",
+        "exported": "ההגדרות המוקדמות יוצאו.",
+        "flat": "שטוח",
+        "frequency": "תדר",
+        "gain": "הגברה",
+        "gain-number": "ערך ההגברה",
+        "gains-reset": "כל הגברות הטווחים הוסבו לאפס.",
+        "high-shelf": "מדף גבוה",
+        "import": "יבוא",
+        "import-empty": "הקובץ לא הכיל שום הגדרות מוקדמות תקפות.",
+        "import-error": "לא ניתן לקרוא את קובץ ההגדרה המוקדמת הזה.",
+        "imported": "הגדרות מוקדמות שיובאו:",
+        "low-shelf": "מדף נמוך",
+        "name-exists": "כבר קיימת הגדרה מוקדמת בשם הזה.",
+        "name-required": "הזן שם להגדרה המוקדמת.",
+        "output-gain": "הגברת יציאה",
+        "peaking": "שיא",
+        "preset-name": "שם ההגדרה המוקדמת",
+        "preset-name-placeholder": "למשל, אוזניות שלי",
+        "q": "Q / רוחב פס",
+        "recent": "אחרונות",
+        "rename": "שינוי שם",
+        "renamed": "ההגדרה המוקדמת שונה לשם:",
+        "reset-band": "איפוס פס",
+        "reset-done": "המאזן הוחזר להגדרה שטוחה.",
+        "reset-eq": "איפוס EQ",
+        "reset-gains": "איפוס הגברות",
+        "reserved-name": "השם הזה שמור להגדרה מוקדמת מובנית.",
+        "save-current": "שמור את ההגדרה הנוכחית",
+        "saved": "ההגדרה המוקדמת נשמרה:",
+        "select-user-preset": "קודם כול, בחרו באחת מההגדרות המוקדמות ששמרתם.",
+        "bypass": {
+          "label": "דילוג",
+          "description": "מעביר את האודיו ללא שינוי תוך שמירה על ההגדרות שלכם."
+        },
+        "outputGainDb": {
+          "label": "עוצמת הפלט",
+          "description": "עוצמת הפלט לאחר המסננים, בדציבלים. הורידו אותה כדי למנוע חיתוך בעת הגברת פסגות."
+        },
+        "bands": {
+          "label": "פסגות"
+        },
+        "recentPresets": {
+          "label": "הגדרות מוקדמות אחרונות"
+        },
+        "userPresets": {
+          "label": "הגדרות מוקדמות של המשתמש"
+        },
+        "output-gain-number": "עוצמת הפלט בדציבלים",
+        "close": "סגור את המשווה",
+        "presets-full": "אפשר לשמור עד {{max}} הגדרות מוקדמות.",
+        "export-empty": "עדיין אין הגדרות מוקדמות לייצוא.",
+        "import-full": "אין מקום להוספת הגדרות מוקדמות נוספות.",
+        "low-pass": "מסנן תחתון",
+        "high-pass": "מסנן עליון",
+        "band-pass": "מסנן פס",
+        "notch": "מסנן חריץ",
+        "all-pass": "מסנן כללי",
+        "type": "סוג"
+      },
+      "actions": {
+        "open": {
+          "label": "פתח את המשווה",
+          "description": "ערוך את העקומה והרצועות, ונהל הגדרות מוקדמות."
+        }
+      }
     },
     "exponential-volume": {
       "description": "הופך את מחוון עוצמת הקול לאקספוננציאלית כך שיהיה קל יותר לבחור עוצמות קול נמוכות יותר.",
@@ -785,24 +1182,26 @@
     },
     "in-app-menu": {
       "description": "נותן לסרגלי התפריטים מראה מהודר, כהה או בצבע אלבום",
+      "name": "תפריט פנים-אפליקצה",
       "menu": {
-        "hide-dom-window-controls": "הסתר פקדי חלון DOM"
+        "application-menu": "תפריט היישום"
       },
-      "name": "תפריט פנים-אפליקצה"
+      "settings": {
+        "windowControls": {
+          "label": "הצג כפתורי החלון",
+          "description": "הקטן, הגדל לסירוגין וסגר ב-Linux. כבה אם מנהל החלונות שלך מספק אפשרות משלו."
+        }
+      },
+      "window": {
+        "maximize": "הגדל לסירוגין",
+        "minimize": "הקטן",
+        "close": "סגור",
+        "restore": "שחזר"
+      }
     },
     "lumiastream": {
       "description": "מוסיף תמיכת Lumia Stream",
       "name": "Lumia Stream [בטא]"
-    },
-    "lyrics-genius": {
-      "description": "מוסיף תמיכת כתוביות לרוב השירים",
-      "renderer": {
-        "fetched-lyrics": "נאספו כתוביות לGenius"
-      },
-      "menu": {
-        "romanized-lyrics": "מילים ברומניזציה"
-      },
-      "name": "Lyrics Genius"
     },
     "music-together": {
       "description": "שתף רשימת השמעה עם אחרים. כאשר המארח מנגן שיר, כל השאר ישמעו את אותו שיר",
@@ -829,7 +1228,6 @@
         },
         "set-permission": "שנה רשות השליטה",
         "status": {
-          "disconnected": "מנותק",
           "guest": "מחובר בתור אורח",
           "host": "מחובר בתור מארח"
         },
@@ -874,7 +1272,6 @@
       },
       "name": "Music Together [בטא]",
       "toast": {
-        "add-song-failed": "נכשל בהוספת השיר",
         "closed": "Music Together נסגר",
         "disconnected": "Music Together נותק",
         "host-failed": "נכשל באירוח Music Together",
@@ -883,12 +1280,36 @@
         "join-failed": "הצטרפות ל-Music Together נכשלה",
         "joined": "הצטרפת ל-Music Together",
         "permission-changed": "הרשאת Music Together שונתה ל-\"{{permission}}\"",
-        "remove-song-failed": "הסרת השיר נכשלה",
         "user-connected": "{{name}} הצטרף ל-Music Together",
         "user-disconnected": "{{name}} עזב את Music Together",
         "diagnostics-copied": "סיכום האבחון הועתק ללוח",
         "diagnostics-copy-failed": "העתקת סיכום האבחון נכשלה",
         "diagnostics-running": "יש להמתין שבדיקת החיבור תסתיים"
+      },
+      "settings": {
+        "displayName": {
+          "label": "שםך",
+          "description": "מוצג לאחרים במהלך מפגש כשאינך מחובר; לאחר חיבור, זה שם החשבון שלך.",
+          "placeholder": "אורח 1234"
+        },
+        "defaultPermission": {
+          "label": "מה אורחים יכולים לעשות",
+          "description": "הגדרת ברירת המחדל למפגשים חדשים; אפשר לשנותה בכל עת במהלך אירוח.",
+          "options": {
+            "host-only": "הקשבה בלבד",
+            "playlist": "שנה את התור",
+            "all": "שליטה מלאה"
+          }
+        },
+        "iceServers": {
+          "label": "שרתי STUN ו-TURN",
+          "description": "אחד בכל שורה: `stun:host:port`, או `turn:host:port|username|credential` עבור מעבר. משמש למפגשים חדשים ולבדיקת החיבור."
+        }
+      },
+      "ui": {
+        "close": "סגור",
+        "join": "הצטרף",
+        "cancel": "ביטול"
       }
     },
     "navigation": {
@@ -900,6 +1321,16 @@
         },
         "forward": {
           "title": "עבור לדף הבא"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "מיקום",
+          "description": "המקום שבו ממוקמים כפתורי החזרה והקדימה. pear-desktop מציב אותם מימין לסרגל העליון.",
+          "options": {
+            "left": "סרגל עליון, שמאל",
+            "right": "סרגל עליון, ימין"
+          }
         }
       }
     },
@@ -922,9 +1353,64 @@
         },
         "priority": "עדיפות התראות",
         "toast-style": "סגנון התראה",
-        "unpause-notification": "הצג התראה בעת ביטול השהיה"
+        "unpause-notification": "הצג התראה בעת ביטול השהיה",
+        "title": "התראות…"
       },
-      "name": "התראות"
+      "name": "התראות",
+      "settings": {
+        "unpauseNotification": {
+          "label": "שלח התראה גם בעת חזרה לפעילות"
+        },
+        "urgency": {
+          "label": "עדיפות",
+          "description": "בלינוקס בלבד: עד כמה בולטת ההתראה על שולחן העבודה.",
+          "options": {
+            "low": "נמוכה",
+            "normal": "רגילה",
+            "critical": "גבוהה"
+          }
+        },
+        "interactive": {
+          "label": "כפתורי השמעה",
+          "description": "ב-Windows וב-macOS: כפתורי הקודם, השמעה/הפסקה והבא בהתראה."
+        },
+        "refreshOnPlayPause": {
+          "label": "עדכן לאחר השמעה/הפסקה מההתראה",
+          "description": "הצג שוב את ההתראה עם הכפתור ההפוך לאחר השימוש בכפתור ההשמעה/ההפסקה שלה."
+        },
+        "toastStyle": {
+          "label": "סגנון Toast",
+          "description": "מראה ההתראה הכוללת כפתורים.",
+          "options": {
+            "logo": "לוגו",
+            "banner_centered_top": "באנר ממוקם במרכז החלק העליון",
+            "hero": "גיבור",
+            "banner_top_custom": "באנר עליון מותאם אישית",
+            "banner_centered_bottom": "באנר ממוקם במרכז התחתית",
+            "banner_bottom": "באנר תחתון",
+            "legacy": "מורשת"
+          }
+        },
+        "trayControls": {
+          "label": "פתח וסגור אותו מתוך מגש המערכת",
+          "description": "לחיצה על סמל מגש המערכת מציגה או מסתירה את ההתראה; לחיצה כפולה מציגה או מסתירה את החלון."
+        },
+        "hoverControls": {
+          "label": "נגן מיניאטורי בעת העברת העכבר מעל מגש המערכת",
+          "description": "עבירו את העכבר מעל סמל מגש המערכת כדי לראות את עטיפת המדיה ואת כפתורי הקודם, נגינה/השהיה והבא."
+        },
+        "hideButtonText": {
+          "label": "הסתרת טקסט הכפתורים",
+          "description": "חלונות: מציג רק את הסמלים שעל כפתורי ההתראה."
+        }
+      },
+      "playing": "מנגן",
+      "buttons": {
+        "previous": "קודם",
+        "play": "נגן",
+        "pause": "השהיה",
+        "next": "הבא"
+      }
     },
     "performance-improvement": {
       "description": "שפר ביצועים על ידי הפעלת סקריפטים ניסיוניים",
@@ -935,25 +1421,11 @@
       "menu": {
         "always-on-top": "תמיד למעלה",
         "hotkey": {
-          "label": "מקש חם",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "מקש חם"
-            },
-            "label": "בחר מקש חם להפעלת תמונה-בתוך-תמונה",
-            "title": "מקש חם לתמונה-בתוך-תמונה"
-          }
+          "label": "מקש חם"
         },
         "save-window-position": "שמור מיקום חלון",
         "save-window-size": "שמור גודל חלון",
-        "use-native-pip": "השתמש ב-PiP המקורי של הדפדפן",
-        "prompt": {
-          "title": "תמונה בתוך תמונה",
-          "label": "הגדרת מקש הקיצור לתמונה בתוך תמונה",
-          "keybind-options": {
-            "hotkey": "מקש קיצור להחלפת מצב תמונה בתוך תמונה"
-          }
-        }
+        "use-native-pip": "השתמש ב-PiP המקורי של הדפדפן"
       },
       "name": "תמונה בתוך תמונה",
       "templates": {
@@ -961,10 +1433,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "מקש חם"
+          "label": "מקש חם",
+          "description": "פועל בזמן שהחלון ממוקד."
         },
         "useNativePiP": {
-          "label": "השתמש ב-PiP המקורי של הדפדפן"
+          "label": "השתמש ב-PiP המקורי של הדפדפן",
+          "description": "מציג רק את הסרטון. כבה כדי לצמצם את החלון כולו, כולל את כפתורי ההפעלה."
         },
         "alwaysOnTop": {
           "label": "תמיד למעלה"
@@ -980,42 +1454,31 @@
     "playback-speed": {
       "description": "האזן מהר, האזן לאט! מוסיף מחוון השולט במהירות השיר",
       "name": "מהירות השמעה",
-      "templates": {
-        "button": "מהירות"
-      },
       "menu": {
         "no-preserves-pitch": "השבתת שימור גובה הצליל"
-      }
+      },
+      "settings": {
+        "speed": {
+          "label": "מהירות"
+        },
+        "preservePitch": {
+          "label": "שימור גובה הקול",
+          "description": "כבויה: קולות מהירים יותר נשמעים גבוהים יותר, כמו תקליט."
+        }
+      },
+      "title": "מהירות השמעה"
     },
     "precise-volume": {
       "description": "שלוט בעוצמת הווליום במדויק באמצעות גלגלת/מקשים חמים, עם HUD מותאם אישית ושלבי ווליום ניתנים להתאמה",
       "menu": {
         "arrows-shortcuts": "בקרות מקומיות של מקשי חצים",
-        "custom-volume-steps": "הגדר שלבי ווליום מותאמים",
-        "global-shortcuts": "מקשים חמים גלובליים"
+        "open": "הגדרות עוצמת קול…"
       },
       "name": "עוצמה מדויקת",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "הפחת ווליום",
-            "increase": "הגבר ווליום"
-          },
-          "label": "בחר קיצורי ווליום גלובליים:",
-          "title": "קיצורי ווליום גלובליים"
-        },
-        "volume-steps": {
-          "label": "בחר שלבי הגברה/הפחתת ווליום",
-          "title": "שלבי ווליום"
-        }
-      },
       "settings": {
         "steps": {
           "label": "צעד עוצמת קול"
         },
-        "arrows-shortcut": "קיצורי מקשי החצים",
-        "shortcut-up": "קיצור גלובלי: הגברת עוצמת הקול",
-        "shortcut-down": "קיצור גלובלי: הנמכת עוצמת הקול",
         "arrowsShortcut": {
           "label": "קיצורי מקשי החצים"
         },
@@ -1024,25 +1487,30 @@
         },
         "volumeDown": {
           "label": "קיצור גלובלי: הנמכת עוצמת הקול"
+        },
+        "wheel": {
+          "label": "גללו מעל השחקן כדי לשנות את עוצמת הקול"
+        },
+        "showHud": {
+          "label": "הצג את עוצמת הקול בזמן שינויה"
+        },
+        "savedVolume": {
+          "label": "עוצמת הקול שנשמרה"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "איכות נוכחית: {{quality}}",
-            "message": "בחר איכות וידאו:",
-            "title": "בחר איכות וידאו"
-          }
-        }
-      },
       "description": "מאפשר לשנות את איכות הווידאו באמצעות כפתור על שכבת הווידאו",
       "name": "משנה איכות וידאו",
       "renderer": {
         "quality-settings-button": {
           "label": "פתח משנה איכות נגן"
         }
+      },
+      "popover": {
+        "heading": "איכות",
+        "auto": "אוטומטי",
+        "unavailable": "לא זמין עבור הקטע הזה"
       }
     },
     "scrobbler": {
@@ -1050,80 +1518,93 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "האימות מול Last.fm נכשל\nהסתר את החלון הקופץ עד להפעלה מחדש.",
             "title": "האימות נכשל"
+          },
+          "not-authorized": {
+            "message": "Pear Desktop לא אושר ב-Last.fm",
+            "detail": "ה-Scrobbling ל-Last.fm יישאר כבוה עד שתאשר אותו. כבה והדלק שוב את אפשרות Last.fm כדי לנסות מחדש."
           }
-        },
-        "invalid-regex": {
-          "title": "ביטוי רגולרי לא חוקי",
-          "message": "הביטוי הרגולרי בשורה {{line}} אינו חוקי: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "הגדרות API של Last.fm"
-        },
-        "listenbrainz": {
-          "token": "הזן אסימון משתמש ListenBrainz",
-          "api-root": "כתובת ה-API של ListenBrainz"
-        },
         "scrobble-alternative-artist": "השתמש באמנים חלופיים",
         "scrobble-alternative-title": "השתמש בכותרות חלופיות",
         "scrobble-other-media": "Scrobble מדיה אחרת",
         "regex-filters": "מסנני ביטויים רגולריים",
         "use-musicbrainz": "שימוש ב-MusicBrainz לתיקון מטא-נתונים",
-        "musicbrainz-email": "דוא״ל ליצירת קשר ב-MusicBrainz"
+        "musicbrainz-email": "דוא״ל ליצירת קשר ב-MusicBrainz",
+        "toggle-lastfm": "הפעל/כיבה את Last.fm",
+        "toggle-listenbrainz": "הפעל/כיבה את ListenBrainz",
+        "open-settings": "הגדרות ה-Scrobbler"
       },
       "name": "סקרובלר",
-      "prompt": {
-        "lastfm": {
-          "api-key": "מפתח API של Last.fm",
-          "api-secret": "סוד API של Last.fm"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "הזן את אסימון המשתמש של ListenBrainz:",
-            "title": "אסימון ListenBrainz"
-          },
-          "api-root": {
-            "label": "הזינו את כתובת ה-API הבסיסית:",
-            "title": "כתובת ה-API של ListenBrainz"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "הזינו ביטוי רגולרי אחד בכל שורה:"
-        },
-        "musicbrainz-email": {
-          "title": "דוא״ל ליצירת קשר ב-MusicBrainz",
-          "label": "הזינו דוא״ל עבור API של MusicBrainz:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "כתובת ה-API של Last.fm",
-        "musicbrainz-email-description": "משמש כמידע ליצירת קשר עבור API של MusicBrainz; נדרש לתיקון מטא-נתונים מ-MusicBrainz"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "הפעלה פותחת חלון Last.fm כדי לאשר את Pear Desktop."
+        },
+        "lastfmSessionKey": {
+          "label": "מסגרת Last.fm",
+          "description": "ממולא לאחר אישור. נקה אותה כדי לאשר מחדש (למשל, חשבון אחר)."
+        },
+        "lastfmApiKey": {
+          "label": "מפתח API של Last.fm"
+        },
+        "lastfmSecret": {
+          "label": "מפתח סודי של API של Last.fm"
+        },
+        "lastfmApiRoot": {
+          "label": "שורש API של Last.fm"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "טוקן המשתמש של ListenBrainz",
+          "description": "מתוך listenbrainz.org/settings."
+        },
+        "listenbrainzApiRoot": {
+          "label": "שורש API של ListenBrainz",
+          "description": "החלפו בשרת עצמי מאוחסן תואם."
+        },
+        "scrobbleOtherMedia": {
+          "label": "לערוך סקרובל גם של סרטונים אחרים",
+          "description": "לערוך סקרובל גם של פודקאסטים ושל קבצים שהמשתמשים העלו, ולא רק של שירים ושל סרטוני מוזיקה רשמיים."
+        },
+        "alternativeTitles": {
+          "label": "להשתמש בכותרות חלופיות",
+          "description": "לתעדף את הכותרת החלופית של \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 כאשר יש אחת (למשל, כותרות מהתסריט המקורי)."
+        },
+        "alternativeArtist": {
+          "label": "להשתמש באמן הקנוני",
+          "description": "לתעדף את התג הראשון של המסלול כאמן (למשל, “DECO*27” במקום “DECO*27 & marasy”)."
+        },
+        "customRegexFilters": {
+          "label": "מסנני כותרת ואמן",
+          "description": "ביטויים רגולריים מוסרים הן מהכותרת והן מהאמן לפני ביצוע הסקרובל. ביטוי שאינו מתקבל מושמט."
+        },
+        "useMusicBrainz": {
+          "label": "לאמת באמצעות MusicBrainz",
+          "description": "לחפש את השיר ב-MusicBrainz ולערוך סקרובל של הכותרת והאמן שלו. התוצאות מאוחסנות במטמון; שרת איטי לעולם לא יעכב סקרובל לזמן רב."
+        },
+        "musicBrainzEmail": {
+          "label": "אימייל הקשר של MusicBrainz",
+          "description": "MusicBrainz מבקש ממשתמשי ה-API לזהות את עצמם באמצעות כתובת קשר.",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "לאשר את Pear Desktop ב-Last.fm"
       }
     },
     "shortcuts": {
       "description": "מאפשר הגדרת מקשים חמים גלובליים לניגון (נגן/השהה/הבא/הקודם) וכיבוי OSD מדיה על ידי דריסת מקשי מדיה, הפעלת Ctrl/CMD + F לחיפוש, הפעלת תמיכת MPRIS בלינוקס למקשי מדיה, ומקשים חמים מותאמים אישית למשתמשים מתקדמים",
       "menu": {
-        "override-media-keys": "דרוס מקשי מדיה",
         "set-keybinds": "הגדר בקרות שירים גלובליות"
       },
       "name": "קיצורי דרך (& MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "הבא",
-            "play-pause": "נגן / השהה",
-            "previous": "הקודם"
-          },
-          "label": "בחר קיצורי מקלדת גלובליים לשליטה בשירים:",
-          "title": "קיצורי מקלדת גלובליים"
-        }
-      },
       "settings": {
-        "global-keybinds": "קיצורי מקשים גלובליים (פועלים בכל האפליקציה)",
-        "local-keybinds": "קיצורי מקשים מקומיים (רק כשהחלון במיקוד)",
         "playPause": {
           "label": "נגן / השהה"
         },
@@ -1143,15 +1624,39 @@
           "label": "הקודם"
         },
         "overrideMediaKeys": {
-          "label": "דרוס מקשי מדיה"
+          "label": "דרוס מקשי מדיה",
+          "description": "הפעלה/השהיה; מקשי השיר הבא והקודם שולטים באפליקציה הזאת גם כאשר נוצר מצב שבו נגן אחר היה לוכד אותם."
+        },
+        "volumeUp": {
+          "label": "הגברת עוצמת הקול"
+        },
+        "volumeDown": {
+          "label": "הנמכת עוצמת הקול"
+        },
+        "like": {
+          "label": "אהב את השיר הנוכחי"
+        },
+        "showWindow": {
+          "label": "הצג חלון"
+        },
+        "dislike": {
+          "label": "לא אהב את השיר הנוכחי"
+        },
+        "localLike": {
+          "label": "אהב את השיר הנוכחי"
+        },
+        "localDislike": {
+          "label": "לא אהב את השיר הנוכחי"
         }
+      },
+      "status": {
+        "not-registered": "לא ניתן לרשום את {{keys}} (לא תקין או כבר בשימוש באפליקציה אחרת)"
       }
     },
     "skip-silences": {
       "description": "דלג אוטומטית על קטעי שקט בשירים",
       "name": "דלג על שקט",
       "settings": {
-        "only-skip-beginning": "דלג על שקט רק בתחילת הרצועה",
         "onlySkipBeginning": {
           "label": "דלג על שקט רק בתחילת הרצועה"
         }
@@ -1161,7 +1666,6 @@
       "description": "מדלג אוטומטית על חלקים שאינם מוזיקה כמו פתיח/סיום או חלקים בסרטוני מוזיקה שבהם השיר לא מתנגן",
       "name": "חסימת ספונסרים",
       "settings": {
-        "categories": "קטעים לדילוג",
         "category": {
           "sponsor": "ספונסר",
           "intro": "פתיח",
@@ -1170,27 +1674,45 @@
           "selfpromo": "קידום עצמי",
           "music_offtopic": "קטע לא מוזיקלי"
         },
-        "api-url": "כתובת API",
         "sponsor": {
-          "label": "ספונסר"
+          "label": "ספונסר",
+          "description": "קידומים בתשלום."
         },
         "intro": {
-          "label": "פתיח"
+          "label": "פתיח",
+          "description": "הפסקות ואנימציות פתיח."
         },
         "outro": {
-          "label": "סיום"
+          "label": "סיום",
+          "description": "קלפי סיום וקרדיטים."
         },
         "interaction": {
-          "label": "תזכורת לאינטראקציה"
+          "label": "תזכורת לאינטראקציה",
+          "description": "“אהבו והירשמו”."
         },
         "selfpromo": {
-          "label": "קידום עצמי"
+          "label": "קידום עצמי",
+          "description": "מוצרי מרץ, תרומות והזכרות."
         },
         "music_offtopic": {
-          "label": "קטע לא מוזיקלי"
+          "label": "קטע לא מוזיקלי",
+          "description": "דיבורים, סקיטס ופתיחים בסרטוני מוזיקה."
         },
         "apiURL": {
-          "label": "כתובת API"
+          "label": "כתובת API",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "תצוגות מקדימות וסיכומים",
+          "description": "תצוגות מקדימות למה שעתיד להגיע."
+        },
+        "filler": {
+          "label": "סטיות מיותרות",
+          "description": "בדיחות וסטיות שלא קשורות לנושא."
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "הצג קטעים על סרגל ההתקדמות",
+          "description": "מצייר את הקטעים שהתקבלו על סרגל ההתקדמות, בצבעים לפי קטגוריה."
         }
       }
     },
@@ -1201,217 +1723,6 @@
         "not-found": "⚠️ לא נמצאו מילים לשיר זה."
       },
       "menu": {
-        "convert-chinese-character": {
-          "label": "המר תווים סיניים",
-          "submenu": {
-            "disabled": {
-              "label": "מושבת",
-              "tooltip": "השבת המרת תווים סיניים"
-            },
-            "simplified-to-traditional": {
-              "label": "מפושט למסורתי",
-              "tooltip": "המר סינית מפושטת לסינית מסורתית"
-            },
-            "traditional-to-simplified": {
-              "label": "מסורתי למפושט",
-              "tooltip": "המר סינית מסורתית לסינית מפושטת"
-            }
-          },
-          "tooltip": "המר תווים סיניים למסורתיים או מפושטים"
-        },
-        "default-text-string": {
-          "label": "תו ברירת מחדל בין מילים",
-          "tooltip": "בחר את התו שישמש כברירת מחדל לרווח בין המילים"
-        },
-        "line-effect": {
-          "label": "אפקט שורה",
-          "submenu": {
-            "fancy": {
-              "label": "מהודר",
-              "tooltip": "השתמש באפקטים גדולים דמויי אפליקציה על השורה הנוכחית"
-            },
-            "focus": {
-              "label": "מיקוד",
-              "tooltip": "הפוך רק את השורה הנוכחית ללבנה"
-            },
-            "offset": {
-              "label": "הסטה",
-              "tooltip": "הסט ימינה את השורה הנוכחית"
-            },
-            "scale": {
-              "label": "קנה מידה",
-              "tooltip": "שנה קנה מידה של השורה הנוכחית"
-            }
-          },
-          "tooltip": "בחר את האפקט להחלה על השורה הנוכחית"
-        },
-        "lyrics-font-size": {
-          "label": "גודל גופן מילים",
-          "submenu": {
-            "large": {
-              "label": "גדול",
-              "tooltip": "השתמש בגודל המילים הגדול המקורי"
-            },
-            "medium": {
-              "label": "בינוני",
-              "tooltip": "השתמש בגודל מילים מאוזן"
-            },
-            "small": {
-              "label": "קטן",
-              "tooltip": "השתמש בגודל מילים קומפקטי יותר"
-            }
-          },
-          "tooltip": "בחר כמה גדול טקסט המילים צריך להיות"
-        },
-        "precise-timing": {
-          "label": "הפוך את המילים למסונכרנות בצורה מושלמת",
-          "tooltip": "חשב באלפית השנייה את תצוגת השורה הבאה (עלולה להיות השפעה קלה על הביצועים)"
-        },
-        "preferred-provider": {
-          "label": "ספק מועדף",
-          "none": {
-            "label": "ללא",
-            "tooltip": "אין ספק מועדף"
-          },
-          "tooltip": "בחר את הספק המוגדר כברירת מחדל לשימוש"
-        },
-        "romanization": {
-          "label": "תעתיק לטיני של מילים",
-          "tooltip": "אם המילים בשפה שונה, נסה להציג גרסה לטינית."
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "הצג מילים גם אם אינן מדויקות",
-          "tooltip": "אם השיר לא נמצא, התוסף מנסה שוב עם שאילתת חיפוש שונה.\nייתכן שהתוצאה מהניסיון השני לא תהיה מדויקת."
-        },
-        "show-time-codes": {
-          "label": "הצג קודי זמן",
-          "tooltip": "הצג את קודי הזמן לצד המילים"
-        },
-        "translation": {
-          "clear-cache": {
-            "label": "נקה מטמון תרגומים",
-            "tooltip": "מחק את כל התרגומים השמורים במטמון בדיסק."
-          },
-          "configure": {
-            "label": "הגדר מפתח API ומודל…",
-            "tooltip": "הגדר אפשרויות תרגום ספציפיות לספק."
-          },
-          "enabled": {
-            "label": "הפעל תרגום",
-            "tooltip": "הצג שורה מתורגמת מתחת לכל שורת מילים מקורית."
-          },
-          "label": "תרגום מילים",
-          "provider": {
-            "label": "ספק",
-            "tooltip": "באיזה שירות להשתמש לתרגום."
-          },
-          "providers": {
-            "anthropic": {
-              "name": "אנתרופיק קלוד",
-              "prompt-label": "משתמש ב-API ההודעות המקורי של Anthropic.",
-              "prompt-title": "הגדרות Anthropic"
-            },
-            "gemini": {
-              "name": "גוגל ג'מיני",
-              "prompt-label": "משתמש ב-API השפה הגנרטיבית של Google (generateContent).",
-              "prompt-title": "הגדרות Gemini"
-            },
-            "google-translate": {
-              "host": "מארח",
-              "name": "גוגל תרגום",
-              "prompt-label": "משתמש בנקודת הקצה החינמית הלא רשמית של Google Translate. אין צורך במפתח API, אך Google עשויה להגביל את הקצב.",
-              "prompt-title": "הגדרות Google Translate"
-            },
-            "local-cli": {
-              "command": "פקודה",
-              "engine": "CLI מקומי",
-              "engine-claude": "קלוד קוד",
-              "engine-codex": "קודקס",
-              "engine-gemini": "ג'מיני CLI",
-              "name": "CLI מקומי",
-              "prompt-label": "השתמש ב-Claude Code, Codex או Gemini CLI המחוברים מקומית. הפקודה והמודל אוטומטיים; ה-CLI משתמש בברירת המחדל המחוברת שלו.",
-              "prompt-title": "הגדרות CLI מקומי",
-              "timeout": "זמן קצוב בשניות (15-600)"
-            },
-            "openai-compatible": {
-              "api-mode": "מצב API (responses / auto / chat-completions)",
-              "base-url": "כתובת בסיס",
-              "name": "תואם OpenAI",
-              "prompt-label": "השתמש בשרתים תואמי OpenAI, כולל Ollama (כתובת בסיס http://127.0.0.1:11434/v1, מצב API אוטומטי או chat-completions).",
-              "prompt-title": "הגדרות תואמות OpenAI"
-            },
-            "shared": {
-              "api-key": "מפתח API",
-              "model": "מודל"
-            }
-          },
-          "target-language": {
-            "label": "שפת יעד",
-            "options": {
-              "ar": "العربية",
-              "auto": "Follow app language",
-              "bg": "Български",
-              "bn": "বাংলা",
-              "cs": "Čeština",
-              "da": "Dansk",
-              "de": "Deutsch",
-              "el": "Ελληνικά",
-              "en": "English",
-              "es": "Español",
-              "fa": "فارسی",
-              "fi": "Suomi",
-              "fil": "Filipino",
-              "fr": "Français",
-              "he": "עברית",
-              "hi": "हिन्दी",
-              "hr": "Hrvatski",
-              "hu": "Magyar",
-              "id": "Bahasa Indonesia",
-              "it": "Italiano",
-              "ja": "日本語",
-              "ko": "한국어",
-              "lt": "Lietuvių",
-              "mr": "मराठी",
-              "ms": "Bahasa Melayu",
-              "nl": "Nederlands",
-              "no": "Norsk",
-              "pl": "Polski",
-              "pt-BR": "Português (Brasil)",
-              "pt-PT": "Português (Portugal)",
-              "ro": "Română",
-              "ru": "Русский",
-              "sk": "Slovenčina",
-              "sr": "Српски",
-              "sv": "Svenska",
-              "sw": "Kiswahili",
-              "ta": "தமிழ்",
-              "te": "తెలుగు",
-              "th": "ไทย",
-              "tr": "Türkçe",
-              "uk": "Українська",
-              "ur": "اردو",
-              "vi": "Tiếng Việt",
-              "zh-CN": "简体中文",
-              "zh-TW": "繁體中文"
-            },
-            "tooltip": "לאיזו שפה לתרגם את המילים."
-          },
-          "tooltip": "תרגם מילים והצג את התוצאה המתורגמת שורה אחר שורה."
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "השתמש במילות YTM ללא פרוקסי",
-          "tooltip": "דלג על פרוקסי ה-YTM והתקשר ישירות ל-\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 באמצעות הסשן המאומת של האפליקציה. שימושי אם אתה סומך על הרשת/אזור שלך לאפשר קריאות ישירות."
-        },
-        "show-custom-search-button": {
-          "label": "הצג כפתור חיפוש מותאם אישית",
-          "tooltip": "הצג כפתור חיפוש בבוחר המילים המאפשר לעקוף את שאילתת החיפוש והאמן לשיר הנוכחי."
-        },
-        "provider-priority": {
-          "tooltip": "הספקים ייבדקו לפי הסדר הזה: הראשון שיש לו מילים לשיר הנוכחי יזכה. השתמשו בחצים כדי לשנות את הסדר."
-        },
-        "prefer-synced": {
-          "tooltip": "בחר את הספק הראשון ברשימה שיש לו מילים מסונכרנות בזמן, במקום את הראשון שיש לו מילים בכלל."
-        },
         "previous-provider": {
           "tooltip": "ספק קודם"
         },
@@ -1426,9 +1737,6 @@
         },
         "unstar-provider": {
           "tooltip": "הפסק להצמיד את הספק הזה לשיר הזה."
-        },
-        "use-priority-list": {
-          "tooltip": "נסה את הספקים לפי הסדר שלמטה. כבה זאת כדי לתת למילים להחליט במקום: הספק עם המילים הטובות ביותר לשיר יזכה."
         }
       },
       "name": "מילים מסונכרנות",
@@ -1436,31 +1744,385 @@
         "fetching": "שולף...",
         "normal": "שלוף מילים מחדש"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - ייתכן שהמילים אינן מסונכרנות עקב אי התאמה במשך.",
-        "inexact": "⚠️ - ייתכן שהמילים לשיר זה אינן מדויקות",
-        "instrumental": "⚠️ - זהו שיר אינסטרומנטלי"
-      },
       "settings": {
-        "precise-timing": "תזמון מדויק",
-        "show-inexact": "הצג מילים לא מדויקות",
-        "show-time-codes": "הצג קודי זמן",
-        "romanization": "תעתיק מילים לאותיות לטיניות",
-        "line-effect": "אפקט שורה",
-        "effect": {
-          "fancy": "מפואר",
-          "scale": "קנה מידה",
-          "offset": "היסט",
-          "focus": "מיקוד"
+        "preferredProvider": {
+          "label": "ספק מועדף",
+          "description": "משווה בין ספקים עם מילות שיר עשירות באותה מידה; סדר הסוגים עדיין גובר.",
+          "options": {
+            "auto": "המיטב הזמין",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "העדף מילים מסונכרנות",
-        "provider-priority": "עדיפות ספקים",
-        "use-priority-list": "השתמש ברשימת עדיפויות"
-      }
+        "lineEffect": {
+          "label": "אפקט השורה הנוכחית",
+          "options": {
+            "fancy": "מפואר (זוהר)",
+            "scale": "סקאלה",
+            "offset": "היסט",
+            "focus": "מיקוד (טשטוש של האחרות)"
+          }
+        },
+        "gapText": {
+          "label": "הפסקות אינסטרומנטליות",
+          "options": {
+            "dots": "נקודות מנופחות",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "התאמה אישית"
+          }
+        },
+        "showTimeCodes": {
+          "label": "הצג קודי זמן"
+        },
+        "offsetMs": {
+          "label": "היסט זמני",
+          "description": "ערכים חיוביים מציגים שורות מוקדם יותר."
+        },
+        "romanization": {
+          "label": "רומניזציה של מילות השיר"
+        },
+        "convertChinese": {
+          "label": "סימנים סיניים",
+          "options": {
+            "off": "שמור כפי שהוא",
+            "s2t": "מפושט → מסורתי",
+            "t2s": "מסורתי → מפושט"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "הצג את המילים גם אם ההתאמה אינה מדויקת",
+          "description": "נסו גם חיפושים רופפים יותר; לעיתים עשוי להתקבלת התאמה לגרסה אחרת של השיר."
+        },
+        "usePriorityList": {
+          "label": "עקבו אחר סדר הספקים",
+          "description": "השתמשו ברשימה שלהלן במקום בתוצאה העשירה ביותר: הספק הראשון בסדר שמכיל מילים זוכה. הפעלה מדורגת את הספקים לפי איכות התוצאה (התאמה למילים, התאמה לזמן, תרגומים רשמיים), והספק המועדף פותר תיקויות."
+        },
+        "providerPriority": {
+          "label": "סדר הספקים",
+          "description": "כאשר עוקבים אחר הסדר, נסו את הספקים מלמעלה למטה; אחרת, הוא משמש לפתרון תיקויות. ספקים שאינם מופיעים ברשימה ננסים אחרונים.",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "תזמון מדויק של שורות",
+          "description": "סיים שורה בזמן הסיום שלה עצמה. הפעלה משאירה אותה מסומנת עד תחילת השורה הבאה, דבר המחליק את התצוגה אצל ספקים עם תזמון מקוצץ."
+        },
+        "lyricsFontSize": {
+          "label": "גודל המילים",
+          "options": {
+            "small": "קטן",
+            "medium": "בינוני",
+            "large": "גדול"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "הצג חיפוש מותאם אישית",
+          "description": "כפתור במבחר המילים לחיפוש השיר הנוכחי באמצעות כותרת וזמר מותאמים אישית, עם שמירה של ההעדפות לכל שיר."
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "מילים מ-\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 ללא פרוקסי",
+          "description": "השיגו ישירות את המילים של \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 עצמו, במקום דרך פרוקסי העיון הציבורי. הפעלה פונה תחילה לפרוקסי ומתחברת לבקשה הישירה במקרה של כישלון."
+        },
+        "translationEnabled": {
+          "label": "תרגם את המילים",
+          "description": "תרגם את המילים המוצגות בכרטיסיית המילים, ולאפשר ל-API של האפליקציה לבצע תרגום לפי בקשה."
+        },
+        "translationProvider": {
+          "label": "ספק תרגום",
+          "options": {
+            "openai-compatible": "תואם ל-OpenAI",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "CLI מקומי",
+            "google-translate": "Google Translate"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "תרגם ל-",
+          "description": "שפת האפליקציה ברירת המחדל. תרגום של מילות שיר שכבר נמצאות בשפה זו יחזיר אותן ללא שינוי.",
+          "options": {
+            "auto": "שפת האפליקציה",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "כתובת URL בסיסית תואמת OpenAI",
+          "description": "כל שרת תואם OpenAI; /responses ו-/chat/completions נתמכים."
+        },
+        "openaiApiKey": {
+          "label": "מפתח API"
+        },
+        "openaiModel": {
+          "label": "מודל"
+        },
+        "openaiApiMode": {
+          "label": "מצב API",
+          "options": {
+            "auto": "אוטומטי",
+            "responses": "Responses API",
+            "chat-completions": "Chat completions"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "מפתח API של Anthropic"
+        },
+        "anthropicModel": {
+          "label": "מודל Anthropic"
+        },
+        "geminiApiKey": {
+          "label": "מפתח API של Gemini"
+        },
+        "geminiModel": {
+          "label": "מודל Gemini"
+        },
+        "localCliEngine": {
+          "label": "CLI מקומי",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "פקודה",
+          "description": "הקובץ הניתן לביצוע שיש להפעיל (ברירת מחדל: הפקודה של המנוע)."
+        },
+        "localCliModel": {
+          "label": "מודל",
+          "description": "מודל אופציונלי המועבר ל-CLI."
+        },
+        "localCliTimeoutSeconds": {
+          "label": "מגבלת זמן"
+        },
+        "googleTranslateHost": {
+          "label": "מארח Google Translate",
+          "description": "מארח אזורי כגון translate.google.co.jp, או מראה Google Translate משלכם."
+        },
+        "lyricsTypePriority": {
+          "label": "סדר סוגי המילים",
+          "description": "המילים נבחרות לפי סוגן בסדר זה: תוצאה מילה אחר מילה גוברת על תוצאה מסונכרנת לזמן, והיא גוברת על בלוק טקסט רגיל. ספקים המספקים את אותו סוג מילים נבחרים לפי סדר הספקים.",
+          "options": {
+            "word": "מילה אחר מילה",
+            "synced": "מסונכרן לזמן",
+            "plain": "רגיל"
+          }
+        },
+        "lyricsStyle": {
+          "label": "סגנון המילים",
+          "description": "Apple Music מציגה את המילים באמצעות מציג הקריוקי המובנה של האפליקציה, המציג מילה אחר מילה. אפקטים בשורות וגודל המילים חלים רק על הסגנון הסטנדרטי.",
+          "options": {
+            "standard": "סטנדרטי",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "טקסט הפסקה מותאם אישית",
+          "description": "מוצג במקום האפשרות שלעיל כאשר לשורה אין מילים; השאירו ריק כדי לשמור על האפשרות.",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "יפנית"
+        },
+        "romanizeKorean": {
+          "label": "קוריאנית"
+        },
+        "romanizeChinese": {
+          "label": "סינית"
+        },
+        "romanizeThai": {
+          "label": "תאילנדית"
+        },
+        "romanizeBengali": {
+          "label": "בנגלית"
+        },
+        "romanizeHindi": {
+          "label": "הינדי"
+        },
+        "romanizeArabic": {
+          "label": "ערבית"
+        },
+        "romanizeHebrew": {
+          "label": "עברית"
+        },
+        "romanizeCyrillic": {
+          "label": "ציрилית"
+        },
+        "romanizationMigrated": {
+          "label": "הגדרות הרומניזציה הועברו"
+        },
+        "romanizeTamil": {
+          "label": "טמילית"
+        },
+        "romanizeTelugu": {
+          "label": "טלוגו"
+        },
+        "romanizeKannada": {
+          "label": "קנדה"
+        },
+        "romanizeMalayalam": {
+          "label": "מלאיאלאם"
+        },
+        "romanizeGujarati": {
+          "label": "גוג'ראטי"
+        },
+        "romanizePunjabi": {
+          "label": "פנג'אבי"
+        },
+        "romanizeOdia": {
+          "label": "אודיה"
+        },
+        "romanizePersian": {
+          "label": "פרסית"
+        },
+        "romanizeUrdu": {
+          "label": "אורדו"
+        },
+        "romanizeGreek": {
+          "label": "יוונית"
+        },
+        "romanizeArmenian": {
+          "label": "ארמנית"
+        },
+        "romanizeGeorgian": {
+          "label": "גאורגית"
+        },
+        "romanizationScripts": {
+          "label": "שפות",
+          "description": "למילים שנכתבו באותם כתביות מופיעה שורה מרומוזית מתחת לכתב המקורי.",
+          "options": {
+            "ja": "יפנית",
+            "ko": "קוריאנית",
+            "zh": "סינית",
+            "th": "תאילנדית",
+            "bn": "בנגלית",
+            "hi": "הינדי",
+            "ta": "טמילית",
+            "te": "טלוגו",
+            "kn": "קנדה",
+            "ml": "מלאיאלאם",
+            "gu": "גוג'ראטי",
+            "pa": "פנג'אבי",
+            "or": "אודיה",
+            "ar": "ערבית",
+            "fa": "פרסית",
+            "ur": "אורדו",
+            "he": "עברית",
+            "el": "יוונית",
+            "hy": "ארמנית",
+            "ka": "גאורגית",
+            "ru": "ציрилית"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "שפות רומניזציה שעברו העברה"
+        },
+        "convertJapanese": {
+          "label": "אותיות יפניות",
+          "description": "Kuroshiro מחליף קאנג'י בקריאות מן המילון. שמות ומילים דו־משמעיות עלולים להתקרא שלא נכון; המילון היפני (כ־17 מגה־בייט) יורד בפעם הראשונה שבה משתמשים בו.",
+          "options": {
+            "off": "שמור כפי שהוא",
+            "hiragana": "קאנג'י → היראגאנה",
+            "katakana": "קאנג'י → קאטאקאנה"
+          }
+        }
+      },
+      "nothing-playing": "אין שום דבר שמושמע",
+      "found": {
+        "words": "מילים המסונכרנות עם המילים",
+        "synced": "מילים מסונכרנות",
+        "plain": "מילים שאינן מסונכרנות לפי הזמן"
+      },
+      "picker": "ספק המילים",
+      "star": "השתמש תמיד ב־{{provider}} לשיר הזה",
+      "custom-search": {
+        "open": "חפש באמצעות הכותרת והאמן שלך",
+        "title": "כותרת",
+        "artist": "אמן",
+        "clear": "ניקוי",
+        "cancel": "ביטול",
+        "submit": "חיפוש"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "ניקוי מטמון התרגום",
+          "description": "מחקו את כל התרגומים המאוחסנים במטמון על הדיסק.",
+          "done": "נמחקו {{count}} תרגומים ממטמון"
+        }
+      },
+      "resume": "חזרה לשורה הנוכחית",
+      "instrumental": "אינסטרומנטלי"
     },
     "taskbar-mediacontrol": {
       "description": "שלוט בניגון משורת המשימות של Windows",
-      "name": "בקרת מדיה בשורת המשימות"
+      "name": "בקרת מדיה בשורת המשימות",
+      "pause": "הפסקה",
+      "play": "הפעלה",
+      "dislike": "אי־אהבה",
+      "like": "אהבה"
     },
     "touchbar": {
       "description": "מוסיף וידג'ט TouchBar למשתמשי macOS",
@@ -1468,33 +2130,11 @@
     },
     "transparent-player": {
       "description": "הופך את חלון האפליקציה לשקוף",
-      "menu": {
-        "opacity": {
-          "label": "אטימות",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
-        },
-        "type": {
-          "label": "סוג",
-          "submenu": {
-            "acrylic": "אקרילי",
-            "mica": "מיקה",
-            "none": "ללא",
-            "tabbed": "לשוניות",
-            "content": "תוכן",
-            "fullscreen-ui": "ממשק מסך מלא",
-            "under-page": "מתחת לדף",
-            "under-window": "מתחת לחלון",
-            "window": "חלון"
-          }
-        }
-      },
       "name": "נגן שקוף",
       "settings": {
-        "type-description": "חומר הרקע המשמש לשקיפות החלון",
         "opacity": {
-          "label": "אטימות"
+          "label": "אטימות",
+          "description": "כמה מהשולחן העבודה נראה דרך החלון"
         },
         "type": {
           "label": "סוג",
@@ -1511,11 +2151,20 @@
             "none": "ללא"
           }
         }
+      },
+      "menu": {
+        "settings": "הגדרות נגן שקופות…"
       }
     },
     "tuna-obs": {
       "description": "אינטגרציה עם תוסף Tuna של OBS",
-      "name": "טונה OBS"
+      "name": "טונה OBS",
+      "settings": {
+        "port": {
+          "label": "נמל Tuna",
+          "description": "נמל מקור שרת האינטרנט של Tuna ב-OBS."
+        }
+      }
     },
     "unobtrusive-player": {
       "description": "מונע מהנגן לקפוץ בעת ניגון שיר",
@@ -1523,29 +2172,11 @@
     },
     "video-toggle": {
       "description": "מוסיף כפתור למעבר בין מצב וידאו/שיר. ניתן גם להסיר לחלוטין את לשונית הווידאו",
-      "menu": {
-        "align": {
-          "label": "יישור",
-          "submenu": {
-            "left": "שמאל",
-            "middle": "מרכז",
-            "right": "ימין"
-          }
-        },
-        "force-hide": "הסר בכוח לשונית וידאו",
-        "mode": {
-          "label": "מצב",
-          "submenu": {
-            "custom": "מתג מותאם",
-            "disabled": "מושבת",
-            "native": "מתג מקורי"
-          }
-        }
-      },
       "name": "מתג וידאו",
       "templates": {
         "button-song": "שיר",
-        "button-video": "וידאו"
+        "button-video": "וידאו",
+        "group": "הצג"
       },
       "settings": {
         "mode": {
@@ -1565,36 +2196,154 @@
           }
         },
         "forceHide": {
-          "label": "הסר בכוח לשונית וידאו"
+          "label": "הסר בכוח לשונית וידאו",
+          "description": "תור ההמתנה והמילים תופסים את כל דף השחקן."
+        },
+        "hideVideo": {
+          "label": "הצג את תמונת הכריכה במקום את הסרטון",
+          "description": "נזכר כשתשתמש במתג."
         }
+      },
+      "menu": {
+        "open": "הגדרות החלפת וידאו…"
       }
     },
     "visualizer": {
       "description": "מוסיף ויזואלייזר לנגן",
-      "menu": {
-        "visualizer-type": "סוג ויזואלייזר"
-      },
       "name": "ויזואלייזר",
       "settings": {
         "preset": {
-          "label": "פריסט"
+          "label": "פריסט",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "זמן מיזוג",
-        "effect": "אפקט",
-        "accuracy": "דיוק",
-        "max-height": "גובה מרבי",
-        "max-size": "גודל מרבי",
-        "line-width": "רוחב קו",
-        "color": "צבע",
-        "shadow-blur": "טשטוש צל",
-        "shadow-color": "צבע צל",
-        "fade-side": "דהייה בצדדים",
-        "prettify": "ייפוי",
-        "prettify-description": "הצר את הפסים לקראת הקצוות",
-        "dottify": "הפיכה לנקודות",
-        "dottify-description": "צייר נקודות במקום קו רציף",
-        "horizontal-align": "יישור אופקי",
-        "vertical-align": "יישור אנכי",
         "blendTimeInSeconds": {
           "label": "זמן מיזוג"
         },
@@ -1608,13 +2357,15 @@
           "label": "רוחב קו"
         },
         "vudioColor": {
-          "label": "צבע"
+          "label": "צבע",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "טשטוש צל"
         },
         "vudioShadowColor": {
-          "label": "צבע צל"
+          "label": "צבע צל",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "דהייה בצדדים"
@@ -1628,11 +2379,112 @@
           "description": "צייר נקודות במקום קו רציף"
         },
         "vudioHorizontalAlign": {
-          "label": "יישור אופקי"
+          "label": "יישור אופקי",
+          "options": {
+            "left": "שמאל",
+            "center": "מרכז",
+            "right": "ימין"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "יישור אנכי"
+          "label": "יישור אנכי",
+          "options": {
+            "top": "למעלה",
+            "middle": "אמצע",
+            "bottom": "למטה"
+          }
+        },
+        "type": {
+          "label": "מאייר",
+          "options": {
+            "butterchurn": "Milkdrop (butterchurn)",
+            "bars": "פסי צבע",
+            "wave": "גל",
+            "vudio": "Vudio",
+            "wavy": "גלי",
+            "circles": "מעגלים",
+            "experimental": "ניסויי",
+            "spider-verse": "Spider-Verse",
+            "disco-ball": "כדור דיסקו",
+            "snowfall": "שלג נופל",
+            "retro-bars": "פסי צבע רטרו"
+          }
+        },
+        "songTitle": {
+          "label": "הצג את כותרת השיר בעת החלפה"
+        },
+        "vudioEffect": {
+          "label": "אפקט",
+          "options": {
+            "lighting": "תאורה",
+            "waveform": "צורת גל",
+            "circlewave": "גל מעגלי",
+            "circlebar": "סרגלי מעגל"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "דיוק",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "אנימציות",
+          "description": "רשימת JSON של אנימציות גל ({ type, config }), כמו ב-pear-desktop: קוביות, מעגלים, קווים, גלובוס, קשתות, פרח, ריבוע, פלטפורמה מסתובבת, גל, ברק."
+        },
+        "wavyLineWidth": {
+          "label": "רוחב קו"
+        },
+        "barsVariant": {
+          "label": "גרסה",
+          "options": {
+            "rgb": "RGB",
+            "accent": "מבטא",
+            "palette": "לוח צבעים",
+            "dancing-palette": "לוח צבעים רוקד"
+          }
+        },
+        "barsBarWidth": {
+          "label": "רוחב סרגל"
+        },
+        "barsGap": {
+          "label": "מרווח בין סרגלים"
+        },
+        "circlesVariant": {
+          "label": "גרסה",
+          "options": {
+            "rgb": "RGB",
+            "accent": "צבע מבליט",
+            "palette": "לוח צבעים",
+            "party": "מסיבה",
+            "bubbles": "בועות",
+            "twice": "שתי פעמים",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "גרסה",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "רגישות"
         }
+      },
+      "menu": {
+        "settings": "הגדרות המאייר"
       }
     },
     "audio-only": {
@@ -1646,10 +2498,17 @@
       },
       "name": "שחזור השמעה",
       "settings": {
-        "stall-timeout": "פסק זמן לתקיעה",
-        "stall-timeout-description": "כמה זמן הניגון יכול להימשך בלי התקדמות לפני ניסיון שחזור",
-        "max-retries": "מקסימום ניסיונות חוזרים",
-        "max-retries-description": "מספר ניסיונות השחזור לפני דילוג לרצועה הבאה"
+        "stallTimeoutMs": {
+          "label": "זמן המתנה להשהיה",
+          "description": "כמה זמן ההשמעה יכולה שלא להתקדם לפני שהיא תתחל מחדש."
+        },
+        "maxRetries": {
+          "label": "ניסיונות חוזרים לפני דילוג",
+          "description": "לאחר מספר זה של ניסיונות שחזור, הרצועה תדלג; שנייה של השמעה נקייה מאפס מחדש את המספר."
+        },
+        "logToConsole": {
+          "label": "תעדכן ביומן הקונסולה"
+        }
       }
     },
     "playlist-search": {
@@ -1680,10 +2539,6 @@
       "description": "הקלידו / בתיבת החיפוש כדי להריץ פקודות, עם השלמה אוטומטית עבור הארגומנטים שלהן",
       "name": "פקודות חיפוש",
       "settings": {
-        "open-keybind": "קיצור לפתיחה",
-        "open-keybind-description": "מקש האצה בסגנון Electron, למשל CmdOrCtrl+/ או Alt+Space",
-        "open-shortcut": "פתיחת תיבת החיפוש מכל מקום",
-        "open-shortcut-description": "מזמן את תיבת החיפוש כשהיא כבר במצב פקודה, כמו Spotlight. לחיצה נוספת סוגרת אותה.",
         "openShortcut": {
           "label": "פתיחת תיבת החיפוש מכל מקום",
           "description": "מזמן את תיבת החיפוש כשהיא כבר במצב פקודה, כמו Spotlight. לחיצה נוספת סוגרת אותה."
@@ -1708,38 +2563,183 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "כלול הגייה",
         "includePronunciation": {
-          "label": "כלול הגייה"
+          "label": "כלול הגייה",
+          "description": "השתמשו בשורה המרומונית כאשר יש מילים לשיר."
+        },
+        "maxLength": {
+          "label": "אורך מרבי",
+          "description": "מספר האותיות המוצגות בסרגל התפריט; 0 מסתיר את הכותרת."
         }
+      },
+      "name": "מילים בסרגל המצב",
+      "description": "מציג את שורת המילים הנוכחית המסונכרנת בסרגל התפריט של macOS. דורש מילים מסונכרנות.",
+      "menu": {
+        "max-length": "אורך מרבי"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "סגירת חלון קופץ של ריבוי מכשירים",
       "description": "סוגר אוטומטית את החלון הקופץ \"האזנה במכשיר זה\" שמופיע כשהניגון מתחיל במכשיר אחר."
     },
-    "memory-saver": {
-      "description": "מנקה את מטמוני המשאבים של הרנדרר כשהחלון מוסתר לאחר שהם גדלים מעבר לסף",
-      "name": "חוסך זיכרון",
+    "media-controls": {
+      "name": "בקרי מדיה",
+      "description": "בקר את ההשמעה באמצעות אביזרי המדיה והמקשים בשולחן העבודה שלך (MPRIS)."
+    },
+    "tray": {
+      "name": "סמל במגש",
+      "description": "אמצעי השליטה בהשמעה והרצועה הנוכחית במגש המערכת.",
       "settings": {
-        "threshold": "סף מטמון",
-        "threshold-description": "מנקה את המטמונים כאשר הזיכרון הפעיל שלהם עובר את הסף הזה בזמן שהחלון מוסתר",
-        "thresholdMB": {
-          "label": "סף מטמון",
-          "description": "מנקה את המטמונים כאשר הזיכרון הפעיל שלהם עובר את הסף הזה בזמן שהחלון מוסתר"
+        "closeToTray": {
+          "label": "סגור למגש",
+          "description": "סגירת החלון ממשיכה להשמיע מוזיקה ברקע."
+        },
+        "clickToToggle": {
+          "label": "לחיצה מפעילה ומכבה את החלון"
+        },
+        "clickPlayPause": {
+          "label": "לחיצה משמעת ומעצרת"
+        },
+        "moveToCurrentDesktop": {
+          "label": "הצג את החלון בשולחן העבודה הנוכחי"
+        },
+        "forceWhiteIcons": {
+          "label": "כפה סמלי מגש לבנים"
+        },
+        "clickAction": {
+          "label": "פעולה בלחיצה",
+          "description": "מה קורה בלחיצה על סמל המגש.",
+          "options": {
+            "toggle": "הפעל או כבה את החלון",
+            "play-pause": "השמע או עצר"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "הפעולה בלחיצה הועתקה"
+        },
+        "showAtStartup": {
+          "label": "הצג את החלון בהתחלה",
+          "description": "כבוי: התחל מוסתר במגש (דורש תוסף סמל המגש; אחרת החלון יוצג כרגיל)."
+        },
+        "startupMigrated": {
+          "label": "הגדרת ההתחלה הועתקה"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "דלג על תוכן AI מיותר",
+      "description": "דוחק ומסתיר רצועות שנוצרו באמצעות AI, באמצעות מילות מפתח, רשימות אישיות ורשימת קהילה.",
+      "settings": {
+        "hideInPages": {
+          "label": "הסתרה בדפים",
+          "description": "מסתיר רצועות שסומנו בחיפוש, בדף הבית, ב״גלילה״, בספרייה וברשימות ההשמעה."
+        },
+        "reportFeedback": {
+          "label": "שלח ״לא מעוניין״ עבור המלצות",
+          "description": "שולח משוב קבוע עבור כרטיסיות הבית והגלילה שסומנו. הפעולה איטית, מוגבלה ומוכרעת כמכובה כברירת מחדל."
+        },
+        "communityList": {
+          "label": "השתמש ברשימת הקהילה",
+          "description": "מתאים לרשימה שהורדה של ערוצים ורצועות שסומנו."
+        },
+        "keywords": {
+          "label": "מילות מפתח חסומות",
+          "description": "דוחק רצועות שהכותרת או שם הערוץ שלהן מכילים אחת מהמילים האלה כמילה שלמה (לדוגמה, ״AI cover״).",
+          "placeholder": "AI cover"
+        },
+        "userBlock": {
+          "label": "ערוצים חסומים",
+          "description": "מזהיי ערוצים (UC…), מזהיי רצועות או שמות ערוצים מדויקים שמתפilters תמיד.",
+          "placeholder": "UC…, מזהה רצועה או שם ערוץ"
+        },
+        "userAllow": {
+          "label": "ערוצים מותרים",
+          "description": "מזהיי ערוצים (UC…), מזהה של רצועה או שמות ערוצים מדויקים שלא יסוננו אף פעם. אלה תמיד גוברים על הרשימות ועל מילות המפתח.",
+          "placeholder": "UC…, מזהה רצועה או שם ערוץ"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "הורד עכשיו את הרשימה",
+          "description": "משיג שוב את רשימת הקהילה."
+        },
+        "clearCache": {
+          "label": "נקה את הנתונים השמורים",
+          "description": "מסיר את הרשימה השמורה, את ההתאמות האחרונות ואת היסטוריית המשוב."
+        },
+        "showRecent": {
+          "label": "הצג את מה שסונן לאחרונה",
+          "description": "מציג את ההתאמות האחרונות, יחד עם המזהים שלהן, בשורת המצב של התוסף הזה."
+        },
+        "allowRecent": {
+          "label": "התיר את ההתאמה האחרונה ביותר",
+          "description": "מוסיף את הפריט החדש ביותר מ־“הצג את מה שסונן לאחרונה” לרשימת הערוצים המותרים ומשכח אותו."
+        },
+        "removeRecent": {
+          "label": "שכח את ההתאמה האחרונה ביותר",
+          "description": "מסיר את הפריט החדש ביותר מ־“הצג את מה שסונן לאחרונה” בלי להתירו."
+        }
+      },
+      "status": {
+        "downloading": "מוריד…",
+        "none": "אין רשימה טעונה כרגע.",
+        "summary": "טעון: {{channels}} ערוצים, {{tracks}} רצועות (רשימה ממועד {{date}}).",
+        "recent-none": "עדיין לא סונן שום דבר.",
+        "recent": "סונן לאחרונה ({{count}}): {{entries}}",
+        "recent-unknown": "“{{id}}” אינו נמצא ברשימה שסוננה לאחרונה.",
+        "recent-allowed": "“{{name}}” מותר ({{id}}); הוא לא יסונן שוב.",
+        "recent-removed": "שכחת את {{name}} ({{id}}) מרשימת המסננים האחרונה.",
+        "downloaded": "הורד. {{summary}}",
+        "download-failed": "ההורדה נכשלה; הרשימה הישנה נשמרה (פרטים בקונסולה).",
+        "cache-cleared": "המזכירה נמחקה. רשימת הקהילה מושבתת עד שתלחץ על \"הורד עכשיו את הרשימה\" (או תפעיל מחדש את האפליקציה)."
+      }
+    },
+    "audio-track": {
+      "name": "מסלול אודיו",
+      "description": "בוחר באיזה מסלול אודיו של סרטון יש להשמיע, ובאיזה יש להשתמש כברירת מחדל.",
+      "settings": {
+        "preferOriginal": {
+          "label": "העדף את האודיו המקורי",
+          "description": "כאשר לא נבחר מסלול, השתמש במסלול שאינו דיבוב אוטומטי."
+        },
+        "audioTrack": {
+          "label": "מסלול אודיו"
+        }
+      },
+      "menu": {
+        "label": "מסלול אודיו…",
+        "automatic": "אוטומטי",
+        "message": "איזה מסלול אודיו צריך להישמע?",
+        "prefer-original": "העדף את האודיו המקורי"
+      },
+      "toast": {
+        "no-tracks": "לסרטון הזה יש מסלול אודיו אחד בלבד."
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "בחר מסלול אודיו…",
+          "description": "בחר את המסלול לסרטון הנוכחי, או בחר אוטומטי."
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "המשך ערבוב",
+      "description": "מערבב שוב את התור כאשר השיר האחרון חוזר להשמעה בעת ההפעלה.",
+      "settings": {
+        "shuffled": {
+          "label": "התור עורבב"
+        }
+      }
+    },
+    "needs": {
+      "status": "דורש {{plugins}}"
     }
   },
   "settings-ui": {
-    "name": "ממשק הגדרות",
-    "description": "מוסיף פאנל הגדרות בתוך האפליקציה, שנפתח מסרגל הצד",
     "title": "הגדרות",
     "settings": {
       "show-button": "הצג את פריט ההגדרות בסרגל הצד",
-      "show-button-description": "כבה זאת כדי לשמור על סרגל צד נקי; ההגדרות עדיין נמצאות תחת ניווט → פתח הגדרות.",
-      "separate-window": "פתח תמיד את ההגדרות בחלון נפרד",
-      "separate-window-description": "פותח את חלון ההגדרות העצמאי, כפי שפריט המגש עושה, במקום הפאנל שבתוך האפליקציה."
+      "separate-window": "פתח תמיד את ההגדרות בחלון נפרד"
     },
     "search-placeholder": "חיפוש הגדרות",
     "search-results": "תוצאות חיפוש",
@@ -1752,7 +2752,6 @@
     "later": "מאוחר יותר",
     "restart-pill": "הפעלה מחדש",
     "restart-pill-hint": "דורש הפעלה מחדש",
-    "refresh-options": "רענן אפשרויות",
     "move-up": "העבר למעלה",
     "move-down": "העבר למטה",
     "about": {
@@ -1796,23 +2795,62 @@
       },
       "about": {
         "label": "אודות"
+      },
+      "performance": {
+        "label": "ביצועים"
       }
     },
     "groups": {
-      "updates-session": "עדכונים והפעלה",
-      "startup-language": "הפעלה ושפה",
       "interface": "ממשק",
       "context-menu": "תפריט הקשר",
-      "window-title": "חלון",
       "window": "חלון",
       "system": "מערכת",
       "network": "רשת",
       "performance": "ביצועים",
       "configuration": "תצורה",
-      "updates": "עדכונים"
+      "updates": "עדכונים",
+      "startup": "התחלה",
+      "language": "שפה",
+      "access": "גישה",
+      "https": "HTTPS",
+      "blocklists": "רשימות חסימה",
+      "automatic-downloads": "הורדות אוטומטיות",
+      "programs": "תוכנות",
+      "in-the-window": "בחלון",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "פורמט מותאם אישית",
+      "lyrics": "מילים",
+      "site-features": "פיצ'רים באתר",
+      "equalizer": "מאזן צלילים",
+      "advanced": "מתקדם",
+      "filters": "מסננים",
+      "translation": "תרגום",
+      "openai-compatible": "תואם OpenAI",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "CLI מקומי",
+      "google-translate": "תרגום גוגל",
+      "wavy": "Wavy",
+      "bars": "פסי",
+      "circles": "מעגלים",
+      "experimental": "ניסויי",
+      "disco-ball": "כדור דיסקו",
+      "shared-links": "קישורים משותפים",
+      "mcp": "MCP",
+      "rendering": "עיבוד",
+      "theme": "ערכת נושא וצבעים",
+      "general": "כללי",
+      "ambilight": "Ambilight",
+      "romanization": "רומניזציה",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "סקרובלינג",
+      "background": "רקע",
+      "memory": "זיכרון"
     },
-    "stepper-decrement": "הקטן",
-    "stepper-increment": "הגדל",
     "flags": {
       "warning": "דגלי תכונות הם מתגים פנימיים של \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 עצמה. שינוי שלהם עלול לשבור ניגון, פריסה או תכונות חשבון, והם אינם מכוסים בתמיכה. דריסות נשמרות רק עבור הדגלים ששינית, וניתן להסיר אותן באמצעות ביטול.",
       "search-placeholder": "חיפוש דגלים",
@@ -1859,11 +2897,229 @@
       "theme-preset": "פריסט",
       "theme-variable-name": "משתנה",
       "theme-variable-value": "ערך",
-      "theme-variable-add": "הוספת משתנה",
-      "performance-mode": "מצב ביצועים",
-      "performance-mode-desc": "הפחת מעט את הנאמנות החזותית כדי לקבל רינדור חסכוני יותר.",
-      "in-process-gpu": "מזג את תהליך ה-GPU לתהליך האפליקציה",
-      "in-process-gpu-desc": "ניסיוני: חוסך תהליך אחד, אך מעביר את זיכרון ה-GPU לתהליך הראשי ועלול לעבור לרינדור בתוכנה."
+      "theme-variable-add": "הוספת משתנה"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "פותח את השיר ששיחקת לאחרונה כשהאפליקציה מתחילה."
+      },
+      "startingPage": {
+        "description": "הדף המוצג כשהאפליקציה מתחילה, הכולל גם את השיר האחרון שנמשך.",
+        "options": {
+          "Home": "בית",
+          "Explore": "גלה",
+          "New Releases": "השקות חדשות",
+          "Charts": "מפות דירוג",
+          "Moods & Genres": "מצבי רוח וז'אנרים",
+          "Library": "ספרייה",
+          "Playlists": "רשימות נגינה",
+          "Songs": "שירים",
+          "Albums": "אלבומים",
+          "Artists": "אמנים",
+          "Subscribed Artists": "אמנים מנויים",
+          "Uploads": "מאגרים",
+          "Uploaded Playlists": "רשימות נגינה שהועלו",
+          "Uploaded Songs": "שירים שהועלו",
+          "Uploaded Albums": "אלבומים שהועלו",
+          "Uploaded Artists": "אמנים שהועלו",
+          "Mixed for you": "תערובת בשבילך"
+        }
+      },
+      "autoUpdates": {
+        "description": "מספר לך כאשר יוצאת גרסה חדשה."
+      },
+      "hideMenu": {
+        "description": "לחצו על Alt כדי להציג זאת."
+      },
+      "appVisible": {
+        "label": "הצג את החלון בעת ההפעלה",
+        "description": "כבויה: התחל באופן חבוי במגש (דורש תוסף סמל המגש; אחרת החלון יוצג כרגיל)."
+      },
+      "disableHardwareAcceleration": {
+        "description": "נסו זאת אם הסרטונים או האנימציות מרצדים או שהחלון נשאר שחור."
+      },
+      "proxy": {
+        "description": "עבור פרוקסיים הדורשים שם משתמש וסיסמה, השתמשו בתוסף פרוקסי."
+      },
+      "enabled": {
+        "label": "הפעילו את שרת ה-API",
+        "description": "מאפשר ליישומים אחרים לשלוט בהשמעה ולקרוא את השיר הנוכחי דרך HTTP ו-WebSocket."
+      },
+      "hostname": {
+        "description": "127.0.0.1 מקבל חיבורים רק מהמחשב הזה; 0.0.0.0 מקבל גם מהרשת שלכם."
+      },
+      "authorizedClients": {
+        "label": "לקוחות מורשים",
+        "description": "מזהיי לקוחות המורשים להשתמש ב-API. הסירו אחד כדי לבטל את הרשאתו."
+      },
+      "secret": {
+        "label": "סוד הטוקן",
+        "description": "חותם על טוקני גישה; שינוי שלו יוציא כל לקוח מהמערכת. נוצר כאשר השדה ריק."
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "סרגל השחקן",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 מנסה סרגל שחקן חדש אצל חלק מהמשתמשים. הסרגל שלא נבחר עבורכם עדיין פועל, אך ללא כפתורי אהבה: הוא שולח אותם רק עבור הבחירה שלו.",
+        "options": {
+          "": "בחירת האתר",
+          "classic": "קלאסי",
+          "new": "חדש"
+        }
+      },
+      "siteFlags": {
+        "label": "החלפות דגלי תכונות",
+        "description": "דגל אחד לכל כניסה, בפורמט name=value. הערכים שומרים על סוגם: true או false, מספר, טקסט, או JSON עבור אובייקטים ורשימות. שמות לא ידועים אינם משפיעים על שום דבר.",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "גרסת הבטא מקבלת את הבילד המתעדכן מ-master; גרסת stable מקבלת גרסאות מפורסמות עם מספרי גרסה."
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "מחזיר קישורים מ-music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com לקישורים רגילים."
+      },
+      "stripSIFromSharedLinks": {
+        "description": "מסיר את פרמטר המעקב של YTM מקישורים המועתקים באמצעות חלון השיתוף."
+      },
+      "forceSmtc": {
+        "description": "מחליף את סשן המדיה של Chromium ב-System Media Transport Controls המקומי."
+      },
+      "useYtmIcons": {
+        "description": "חלון האפליקציה, סמל השעון והגרפיקה בדף About משתמשים בלוגו של YTM במקום בלוגו של Pear Desktop."
+      },
+      "hideDislikeButton": {
+        "description": "רק בסרגל השחקן הישן יש אפשרות להסתיר אותו."
+      },
+      "hideVideoCaptions": {
+        "description": "מסתיר את כפתור הכתוביות של השחקן; כתוביות שכבר מופעלות ימשיכו להופיע."
+      },
+      "overrideUserAgent": {
+        "description": "מספר ל-\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 שמדובר ב-Chrome ולא באפליקציית Electron. כניסת המשתמש של Google תמיד תראה את האפליקציה כפי שהיא באמת."
+      },
+      "flags": {
+        "label": "ממשק קליל יותר ל-\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+        "description": "מכבה את הגרפיקה הכבדה יותר, את התנועה ואת אפשרויות הצגת הרשימות של \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063. הגדרות הדגל האישיות שלך עדיין גוברות."
+      },
+      "css": {
+        "label": "מכבה אנימציות וטשטוש רקע",
+        "description": "מצרף גיליון סגנונות שמצמצם אנימציות ומעברי הצגה ומכבה את טשטוש הרקע בכל הממשק."
+      },
+      "animations": {
+        "label": "מפחית עומס אנימציה באשור הראשי",
+        "description": "מסיים את אנימציות העיצוב ש-\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 מריץ באשור הראשי מיד לאחר שהן מתחילות."
+      },
+      "plugins": {
+        "label": "דוחק תוספים חזותיים כבדים",
+        "description": "אינו מפעיל את רכיב הצגה של מצב Ambient, את סרגל הניווט המטושטש ואת ה-Visualizer. ההגדרות שלהם נשמרות."
+      },
+      "showButton": {
+        "description": "כיבה זאת כדי לשמור על הצד הצדדי נקי; אפשרויות ההגדרה עדיין נמצאות תחת Options › Settings וגם ב-Ctrl/Cmd+,."
+      },
+      "separateWindow": {
+        "description": "פותח את חלון ההגדרות העצמאי במקום את הלוח בתוך האפליקציה."
+      },
+      "removeBackdropBlur": {
+        "label": "הסר את טשטוש הרקע בהגדרות",
+        "description": "מכבה את הטשטוש שמאחורי לוח ההגדרות בתוך האפליקציה בזמן שהוא פתוח. טשטושים אחרים באפליקציה ימשיכו לפעול."
+      },
+      "restartOnConfigChanges": {
+        "description": "מיישם מיד כל שינוי בהגדרות באמצעות איפוס האפליקציה, במקום לחכות שתעשה זאת בעצמך."
+      },
+      "visualQuality": {
+        "label": "הגבל אפקטים חזותיים",
+        "description": "מגביל את הניצוץ הסביבתי ל-15 fps עם דגימה קטנה יותר, ואת המציג החזותי ל-30 fps. האפקטים החזותיים נשארים, אך בפחות פרטים."
+      },
+      "lightAdblock": {
+        "label": "חסימת פרסומות קלה",
+        "description": "שומר על חסימת הרשת של Do Not Track, אך דוחק את הסתרת האלמנטים הקוסמטיים שלה, שעוקבים אחר DOM העמוד."
+      },
+      "disableHeavyObservers": {
+        "label": "דלג על מעקבים אחר DOM ברקע",
+        "description": "מכבה את מעקבי התמיד הפועלים בנקיון הקישורים בתיבת השיתוף, בהתראה ללא פעילות, בפריטים החבויים בתפריט ההקשר, בסגירה האוטומטית של ה-toast ובסגירת הפופ-אפ במכשירים מרובים; תכונות אלה יפסיקו לפעול כשהאפשרות הזאת מופעלת. ההשמעה ברקע תשמור על ההגנה שלה בכל מקרה."
+      },
+      "backgroundThrottle": {
+        "label": "האט פעילות כשהחלון חבוי",
+        "description": "מאט את התזמון ואת מסגרות האנימציה של העמוד כשהחלון חבוי או מזעם. אינטגרציות ברקע יתעדכנו לעיתים רחוקות יותר."
+      },
+      "ecoPolling": {
+        "label": "בדיקות מקלות",
+        "description": "בודקת פחות לעיתים את השקט, את סטיית המעבר ההדרגתי, את מצב ההשמעה ואת תורים בעמוד. שינויים עשויים להגיב מעט יותר לאט."
+      },
+      "noLiveThemeWatch": {
+        "label": "טען ערכות נושא רק בהתחלה",
+        "description": "מפסיקה לעקוב אחר תיקיית ערכות הנושא לשינויים; שינויים בערכות הנושא ייושמו בהפעלה הבאה או לאחר בחירת ערכת נושא."
+      },
+      "aggressiveMemoryRelease": {
+        "label": "שחרר זיכרון כשהחלון מזעם",
+        "description": "מפנה את מטמון התמונות המפענחות ואת מטמון הגופנים של העמוד כשהחלון מזעם, ולא רק כשהוא חבוי בתפריט המשיכה."
+      },
+      "lowMemory": {
+        "label": "מעבר הדרגתי בזיכרון נמוך",
+        "description": "אינה מאחסנת בזיכרון את המסלול הבא; במקום זאת, המעבר ההדרגתי מזרים את סופו. עלול להופיע קפיצה בעת המעבר."
+      }
+    },
+    "sections-label": "חלקי הגדרות",
+    "show-config": "הצג config.json",
+    "restart-plugin-hint": "הפעלה או השבתה ייכנסו לתוקף לאחר איפוס",
+    "error-pill": "שגיאה",
+    "configure": "הגדרת {{name}}",
+    "enable": "הפעל {{name}}",
+    "add": "הוסף",
+    "remove": "הסר {{item}}",
+    "entry": "פריט {{number}}",
+    "decrease": "הפחת {{label}}",
+    "increase": "הגדל {{label}}",
+    "shortcut-recording": "לחץ על מקשים...",
+    "shortcut-unset": "לא הוגדר",
+    "shortcut-hint": "לחץ, ולאחר מכן הקלד שילוב מקשים. Backspace מנקה, Escape מבטל.",
+    "open": "הגדרות Pear Desktop",
+    "open-hint": "הגדרות Pear Desktop (Ctrl+,)",
+    "api-server-status": "מקשיב ב-{{address}} · מסמכי API ב-{{address}}/swagger",
+    "blocks": {
+      "tray": "שורת המערכת",
+      "title-bar": "שורת הכותרת",
+      "api-server": "שרת API",
+      "updates": "עדכונים",
+      "configuration": "הגדרות מערכת",
+      "settings-menu": "תפריט ההגדרות"
+    },
+    "toggle-devtools": "הפעלה/כיבוי של כלי המפתחים",
+    "language-sync": {
+      "label": "לסנכרן שפה",
+      "from": "מ־\u0059\u006f\u0075\u0054\u0075\u0062\u0065",
+      "to": "ל־\u0059\u006f\u0075\u0054\u0075\u0062\u0065"
+    },
+    "themes": {
+      "description": "ערכות נושא הן תיקיות בתיקיית הערכות הנושא, וכל אחת מהן מכילה קובץ מטמון theme.json. בחרו באחת כאן או תחת אפשרויות › ערכת נושא.",
+      "empty": "עדיין אין תיקיות ערכת נושא. צרו אחת בתיקיית הערכות הנושא, או שיבאו קובץ CSS.",
+      "js-blocked": "תסריט ערכת הנושא הזו חסום עד שתאשרו אותו. תסריטי ערכת נושא פועלים עם גישה מלאה לאפליקציה.",
+      "allow": "הרש תסריט",
+      "declined": "תסריט ערכת הנושא לא הורשה.",
+      "author": "מאת {{author}}",
+      "no-variables": "לפלטת הצבעים של ערכת הנושא הזו אין משתנים לעריכה."
+    },
+    "plugin-categories": {
+      "playback": "השמעה",
+      "audio": "קול",
+      "interface": "ממשק",
+      "lyrics": "מילים",
+      "integrations": "אינטגרציות",
+      "system": "מערכת",
+      "other": "אחר"
+    },
+    "boot-failed": {
+      "title": "לא הצליחו לטעון את ההגדרות",
+      "message": "לא ניתן לפתוח את חלון ההגדרות: {{error}}",
+      "reload": "טעון מחדש"
+    },
+    "audio-device": {
+      "system-default": "ברירת המחדל של המערכת",
+      "unnamed": "פלטת {{number}}",
+      "refresh": "רענן את המכשירים"
     }
   }
 }

@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "{{pluginName}}::{{contextName}} eklentisi çalıştırılamadı",
-        "executed-at-ms": "{{pluginName}}::{{contextName}} eklentisi {{ms}}ms'de çalıştırıldı",
-        "initialize-failed": "\"{{pluginName}}\" eklentisi başlatılamadı",
-        "load-all": "Tüm eklentiler yükleniyor",
-        "load-failed": "\"{{pluginName}}\" eklentisi yüklenemedi",
-        "loaded": "\"{{pluginName}}\" eklentisi yüklendi",
-        "unload-failed": "\"{{pluginName}}\" eklentisi çıkartılamadı",
-        "unloaded": "\"{{pluginName}}\" eklentisi çıkartıldı"
-      }
-    }
-  },
   "language": {
     "code": "tr",
     "local-name": "Türkçe",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "Yükleme tamamlandı. Geliştirici araçları açıldı"
-      },
-      "i18n": {
-        "loaded": "i18n yüklendi"
-      },
-      "second-instance": {
-        "receive-command": "Protokol üzerinden alınan komut: \"{{command}}\""
-      },
-      "theme": {
-        "css-file-not-found": "\"{{cssFile}}\" adlı CSS dosyası bulunamadı, yok sayılıyor"
-      },
       "unresponsive": {
         "details": "Yanıt verilmedi!\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "Uygulama ön belleği temizleniyor"
-      },
-      "window": {
-        "tried-to-render-offscreen": "Pencere ekranın dışında oluşturulmaya çalışıldı, windowSize={{windowSize}}, displaySize={{displaySize}}, position={{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "Daha Sonra",
           "restart-now": "Şimdi yeniden başlat"
-        },
-        "detail": "\"{{pluginName}}\" eklentisinin çalışması için uygulamanın yeniden başlatılması gerekiyor",
-        "message": "\"{{pluginName}}\" eklentisi için uygulamanın yeniden başlatılması gerekiyor",
-        "title": "Uygulamanın yeniden başlatılması gerekiyor"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "Rahatsızlık için özür dileriz! Lütfen ne yapacağınızı seçin:",
         "message": "Uygulama yanıt vermiyor",
-        "title": "Pencere yanıt vermiyor",
-        "details": "Neden: {{error}}"
+        "title": "Pencere yanıt vermiyor"
       },
       "update-available": {
         "buttons": {
           "disable": "Güncellemeleri devre dışı bırak",
-          "download": "İndir",
-          "ok": "Tamam"
+          "ok": "Tamam",
+          "install": "İndir ve Yükle",
+          "release": "Sürümü Görüntüle"
         },
         "detail": "Yeni bir sürüm mevcut. {{downloadLink}} adresi üzerinden indirebilirsin",
         "message": "Yeni bir sürüm mevcut",
@@ -98,6 +63,24 @@
         "detail": "Geri dönmek bazı ayarları sıfırlayabilir: daha yeni bir sürümden daha eski bir sürüme geçmek hiçbir geçiş işlemi çalıştırmaz ve daha yeni ayarları okunamaz bırakabilir.",
         "confirm": "Kararlı sürüme geç",
         "cancel": "İptal"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "Şimdi Yeniden Başlat",
+          "later": "Daha Sonra"
+        },
+        "title": "Güncelleme İndirildi",
+        "message": "{{version}} sürümü indirildi.",
+        "detail": "Güncellemeyi yüklemek için uygulamayı yeniden başlatın."
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "Tamam",
+          "release": "Sürümü Görüntüle"
+        },
+        "title": "Güncelleme İndirimi Başarısız",
+        "message": "Güncelleme indirilemedi.",
+        "detail": "Güncellemeyi GitHub sürüm sayfasından manuel olarak indirebilirsiniz."
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "Geri dön",
           "go-forward": "İlerle",
           "quit": "Çıkış",
-          "restart": "Uygulamayı Yeniden Başlat",
-          "open-settings": "Ayarları Aç"
+          "restart": "Uygulamayı Yeniden Başlat"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "Proxy ayarla",
                 "prompt": {
-                  "label": "Proxy Adresini Gir: (devre dışı bırakmak için boş bırakın)",
-                  "placeholder": "Örnek: SOCKS5://127.0.0.1:9999",
-                  "title": "Proxy ayarla"
+                  "placeholder": "Örnek: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "DevTools'u Aç / Kapat",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "Her zaman üstte",
-          "auto-update": "Otomatik Güncelleme",
           "hide-menu": {
-            "dialog": {
-              "message": "Menü bir sonraki açılışta gizlenecektir, göstermek için [Alt] tuşunu kullanın (veya uygulama-içi-menü kullanıyorsanız [`] tuşuna geri basın)",
-              "title": "Gizli Menü Aktif"
-            },
             "label": "Gizli Menü"
           },
           "language": {
-            "dialog": {
-              "message": "Dil değişikliği yeniden başlattıktan sonra etkinleşecektir",
-              "title": "Dil değiştirildi"
-            },
-            "label": "Dil",
-            "submenu": {
-              "to-help-translate": "Çeviriye yardım etmek ister misiniz? Buraya tıklayın",
-              "sync": {
-                "label": "Dili eşitle",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065'dan",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065'a"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "Dil Değiştirilmedi",
-                    "message": "Dil veya yerel ayar henüz uygulamada mevcut değil."
-                  }
-                }
-              }
-            }
+            "label": "Dil"
           },
           "resume-on-start": "Uygulama başlatıldığında son şarkıyı devam ettir",
           "single-instance-lock": "Tek Örnek Kilidi",
@@ -175,24 +130,11 @@
             "label": "Başlangıç sayfası",
             "unset": "Ayarlanmadı"
           },
-          "tray": {
-            "label": "Tepsi",
-            "submenu": {
-              "disabled": "Devre Dışı",
-              "enabled-and-hide-app": "Uygulamayı etkinleştirin gizleyin",
-              "enabled-and-show-app": "Etkinleştir ve uygulamayı göster",
-              "play-pause-on-click": "Tıklandığında Oynat/Duraklat",
-              "move-to-current-desktop": "Gösterildiğinde mevcut sanal masaüstüne taşı",
-              "force-white-icons": "Beyaz simgelerin kullanımını zorla"
-            }
-          },
           "visual-tweaks": {
-            "label": "Görsel İnce Ayarlar",
             "submenu": {
               "custom-window-title": {
                 "label": "Özel pencere başlığı",
                 "prompt": {
-                  "label": "Özel pencere başlığı girin: (devre dışı bırakmak için boş bırakın)",
                   "placeholder": "Örnek: {{applicationName}}"
                 }
               },
@@ -205,14 +147,6 @@
               },
               "remove-upgrade-button": "Yükseltme düğmesini kaldır",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "İptal",
-                    "remove": "Kaldır"
-                  },
-                  "remove-theme": "Özel temayı kaldırmak istediğinizden emin misiniz?",
-                  "remove-theme-message": "Bu işlem özel temayı kaldıracaktır"
-                },
                 "label": "Tema",
                 "submenu": {
                   "import-css-file": "Özel CSS dosyanı içeri aktar",
@@ -221,7 +155,6 @@
                     "label": "Renkler"
                   },
                   "presets": {
-                    "label": "Ön ayarlar",
                     "default": "Varsayılan",
                     "custom": "Özel"
                   },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "Güncellemeler",
-            "check": "Güncellemeleri kontrol et",
             "auto-update": "Güncellemeleri otomatik kontrol et",
             "channel": {
               "label": "Güncelleme kanalı",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "Paylaşılan bağlantılar",
             "submenu": {
               "strip-music": "'music.' kısmını kaldır",
               "strip-si": "'&si=' kısmını kaldır"
             }
-          }
+          },
+          "keep-shuffle": "Karıştırma'yı sürdür",
+          "settings": "Ayarlar"
         }
       },
       "plugins": {
-        "enabled": "Aktif",
-        "label": "Eklentiler",
-        "new": "YENİ"
+        "label": "Eklentiler"
       },
       "view": {
         "label": "Görüntü",
@@ -282,7 +212,8 @@
       "like": "Beğen",
       "dislike": "Beğenme",
       "unlike": "Beğenmekten vazgeç",
-      "undislike": "Beğenmeme"
+      "undislike": "Beğenmeme",
+      "hide": "Pencereyi gizle"
     },
     "themes": {
       "consent": {
@@ -292,28 +223,26 @@
         "allow": "Bu temayı çalıştır",
         "cancel": "İptal"
       }
+    },
+    "error-page": {
+      "message": "{{applicationName}} yüklenemiyor… İnternet bağlantısı kesildi mi?",
+      "retry": "Tekrar Dene"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Bir reklam oynatılırsa sesi kapatır ve oynatma hızını 16x olarak ayarlar",
-      "name": "Reklam Hızlandırma"
-    },
     "album-actions": {
       "description": "Çalma listesindeki veya albümdeki tüm şarkılara Beğendim ve Beğenmedim düğmeleri ekler",
-      "name": "Albüm Eylemleri"
+      "name": "Albüm Eylemleri",
+      "like": "Hepsini Beğen",
+      "unlike": "Tüm beğenileri kaldır",
+      "dislike": "Hepsini Beğenme",
+      "undislike": "Tüm beğenmemeleri kaldır",
+      "progress": "{{action}} ({{total}} içinde {{pending}})",
+      "loading": "Tam liste yükleniyor… ({{loaded}} parça)",
+      "too-long": "Liste tamamen yüklenemeyecek kadar uzun. Sonuna kaydırıp tekrar deneyin."
     },
     "album-color-theme": {
       "description": "Albümün renk paletine dayalı dinamik bir tema ve efektler uygular",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "Renk karışım oranı",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "Arama çubuğu temalarını etkinleştir"
-      },
       "name": "Albüm Renk Teması",
       "settings": {
         "ratio": {
@@ -322,62 +251,124 @@
         "enableSeekbar": {
           "label": "Arama çubuğu temalarını etkinleştir"
         }
+      },
+      "menu": {
+        "open": "Albüm renk teması…"
       }
     },
     "ambient-mode": {
       "description": "Videodaki yumuşak renkleri ekranınızın arka planına yansıtarak bir ışık efekti uygular",
+      "name": "Ambiyans Modu",
       "menu": {
-        "blur-amount": {
-          "label": "Bulanıklık miktarı",
-          "submenu": {
-            "pixels": "{{blurAmount}} piksel"
-          }
-        },
-        "buffer": {
-          "label": "Önbellek",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "Opaklık Miktarı",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "Ambient mod ayarları"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "Geçiş akıcılığı",
+          "description": "Parıltının videoyu takip etmesi ne kadar sürer."
         },
         "quality": {
-          "label": "Kalite",
-          "submenu": {
-            "pixels": "{{quality}} piksel"
-          }
+          "label": "Kalite"
         },
         "size": {
-          "label": "Boyut",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "Boyut"
+        },
+        "buffer": {
+          "label": "Kare hızı"
+        },
+        "opacity": {
+          "label": "Şeffaflık"
+        },
+        "blur": {
+          "label": "Bulanıklık"
+        },
+        "fullscreen": {
+          "label": "Pencereyi doldur",
+          "description": "Videonun parıltısının tüm oynatıcı sayfasını kaplamasına izin ver."
+        },
+        "extendSidebar": {
+          "label": "Yan çubuğun ötesine uzat",
+          "description": "Parıltının yan çubuğun yanında değil, altında uzanmasına ve yan çubuğun arka planını gizlemesine izin ver."
+        },
+        "style": {
+          "label": "Stil",
+          "description": "Ambient ışığın nasıl çizileceğini seçin.",
+          "options": {
+            "standard": "Standart",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "Yumuşak Geçiş",
-          "submenu": {
-            "during": "{{interpolationTime}} saniye boyunca"
+        "barDetection": {
+          "label": "Siyah çubukları yoksay",
+          "description": "Ambilight'ı çizerken siyah letterbox ve pillarbox çubuklarını atlar."
+        },
+        "brightness": {
+          "label": "Parlaklık"
+        },
+        "contrast": {
+          "label": "Kontrast"
+        },
+        "saturation": {
+          "label": "Doygunluk"
+        },
+        "theme": {
+          "label": "Tema",
+          "description": "Sayfanın okunabilir kalması için ambilight'ın üzerine eklenen ton.",
+          "options": {
+            "auto": "Otomatik",
+            "light": "Işık",
+            "dark": "Karanlık"
           }
         },
-        "use-fullscreen": {
-          "label": "Tam ekran kullanılıyor"
+        "dimming": {
+          "label": "Karartma",
+          "description": "Tema tonunun ambilight'ı ne kadar güçlü kapladığı."
+        },
+        "fadeStart": {
+          "label": "Sönme başlangıcı",
+          "description": "Ambilight'ın sayfa kenarlarına doğru sönmeye başladığı yer (%100: sönme yok)."
+        },
+        "fadeCurve": {
+          "label": "Sönme eğrisi",
+          "description": "Sayfa kenarlarına doğru sönmenin şekli."
+        },
+        "fadeIn": {
+          "label": "Yanma süresi"
+        },
+        "sync": {
+          "label": "Senkronizasyon",
+          "description": "Çözümlemiş: bir zamanlayıcı. Görüntüleme: ekran yenilemesi. Video: videonun kendi kare geri çağırmaları.",
+          "options": {
+            "decoded": "Çözülendi",
+            "display": "Görüntüle",
+            "video": "Video"
+          }
+        },
+        "energySaver": {
+          "label": "Statik videolarda enerji tasarrufu yap",
+          "description": "Video karesi değişmezken yeniden çizmeyi atlar."
         }
-      },
-      "name": "Ambiyans Modu"
+      }
     },
     "amuse": {
       "description": "6K Labs'ın Amuse oynatma widget'ı için {{applicationName}} desteği ekler",
       "name": "Amuse",
       "response": {
         "query": "Amuse API sunucusu çalışıyor. Şarkı bilgilerini almak için GET /query kullanabilirsiniz."
+      },
+      "settings": {
+        "port": {
+          "label": "Port",
+          "description": "Amuse 9863 bekliyor."
+        },
+        "hostname": {
+          "label": "Dinlenecek adres",
+          "description": "127.0.0.1 bunu bu bilgisayarla sınırlar. Boş bırakıldığında veya 0.0.0.0 olduğunda her adreste dinler; pear-desktop da bunu yapıyordu.",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "api-server": {
-      "description": "Oynatıcıyı kontrol etmek için API sunucusu ekler",
       "dialog": {
         "request": {
           "buttons": {
@@ -385,7 +376,8 @@
             "deny": "Reddet"
           },
           "message": "{{ID}} ({{origin}}) 'nın APIye erişmesine izin verilsin mi?",
-          "title": "APİ yetkilendirme isteği"
+          "title": "APİ yetkilendirme isteği",
+          "detail": "Erişimi API sunucusu ayarlarından geri alabilirsiniz."
         }
       },
       "menu": {
@@ -404,17 +396,14 @@
           "label": "Ana bilgisayar adı"
         },
         "https": {
-          "label": "HTTPS & Sertifikalar",
           "submenu": {
             "cert": {
-              "dialogTitle": "HTTPS sertifika dosyası seç",
               "label": "Sertifika dosyası (.crt/.pem)"
             },
             "enable-https": {
               "label": "HTTPS'i aktifleştir"
             },
             "key": {
-              "dialogTitle": "HTTPS özel anahtar dosyası seç",
               "label": "Özel anahtar dosyası (.key/.pem)"
             }
           }
@@ -426,76 +415,88 @@
           "label": "MCP sunucusu",
           "description": "v2 API'sini /mcp adresinde MCP araçları olarak sunar. API'nin geri kalanıyla aynı yetkilendirmeyi kullanır."
         }
-      },
-      "name": "API Sunucusu [Beta]",
-      "prompt": {
-        "hostname": {
-          "label": "API sunucusu için sunucu ismini (örneğin 0.0.0.0) girin:",
-          "title": "Sunucu ismi"
-        },
-        "port": {
-          "label": "API sunucusu için port girin:",
-          "title": "Bağlantı Noktası"
-        }
-      },
-      "settings": {
-        "choose-file": "Dosya seç…"
       }
     },
     "audio-compressor": {
       "description": "Ses sıkıştırma (dalganın en gürültülü bölümlerinin ses düzeyini azaltır ve daha yumuşak bölümlerin ses düzeyini artırır)",
       "name": "Ses Sıkıştırma",
       "menu": {
-        "auto-track-gain": "Otomatik parça kazancı (sessiz parçaları yükselt)",
-        "maximum-gain": {
-          "label": "Maksimum kazanç"
+        "auto-track-gain": "Otomatik parça kazancı (sessiz parçaları yükselt)"
+      },
+      "settings": {
+        "threshold": {
+          "label": "Eşik"
+        },
+        "ratio": {
+          "label": "Oran"
+        },
+        "knee": {
+          "label": "Diz"
+        },
+        "attack": {
+          "label": "Saldırı"
+        },
+        "release": {
+          "label": "Bırakma"
+        },
+        "autoTrackGain": {
+          "label": "Parça ses seviyesini dengele",
+          "description": "Sıkıştırma sonrası, YTM'nin bildirdiği ses seviyesine göre sessiz şarkıları yükselt."
+        },
+        "maxTrackGainDb": {
+          "label": "Maksimum yükseltme",
+          "description": "Bir şarkıyı asla bundan daha fazla yükseltme."
         }
       }
     },
     "auth-proxy-adapter": {
       "description": "Kimlik doğrulama proxy hizmetlerinin kullanımına destek",
-      "menu": {
-        "disable": "Proxy Bağdaştırıcısını Devre Dışı Bırak",
-        "enable": "Proxy Bağdaştırıcısını Etkinleştir",
-        "hostname": {
-          "label": "Ana makine adı"
-        },
-        "port": {
-          "label": "Port"
-        }
-      },
       "name": "Ara Sunucu Doğrulama Bağdaştırıcısı",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "Proxy adresi",
+          "description": "http://, https://, socks4:// veya socks5://. Kimlik bilgileri de adresin bir parçası olabilir.",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "Kullanıcı adı"
+        },
+        "password": {
+          "label": "Şifre"
+        },
+        "bypass": {
+          "label": "Atla listesi",
+          "description": "Doğrudan bağlanan virgülle ayrılmış ana bilgisayarlar. <local>, localhost gibi düz ana bilgisayar adları anlamına gelir.",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "label": "Yerel proxy sunucusu için ana makine adını girin (yeniden başlatma gerektirir):",
-          "title": "Proxy Ana Makine Adı"
+          "label": "Uyarlayıcı adresi",
+          "description": "Chromium, SOCKS proxy'lerine giriş yapamaz, bu nedenle Pear Desktop bunu yapan yerel bir uyarlayıcı çalıştırır. Dinleme yaptığı yer burasıdır."
         },
         "port": {
-          "label": "Yerel proxy sunucusu için bağlantı noktasını girin (yeniden başlatma gerektirir):",
-          "title": "Proxy Bağlantı Noktası"
+          "label": "Uyarlayıcı portu",
+          "description": "0, boş bir port seçer."
         }
       }
     },
     "blur-nav-bar": {
       "description": "Gezinme çubuğunu şeffaf ve bulanık yapar",
-      "name": "Navigasyon barını bulanıklaştır"
-    },
-    "bypass-age-restrictions": {
-      "description": "Music Player yaş doğrulamasını atla",
-      "name": "Yaş doğrulamasını atla"
+      "name": "Navigasyon barını bulanıklaştır",
+      "settings": {
+        "blur": {
+          "label": "Bulanıklık yarıçapı"
+        },
+        "opacity": {
+          "label": "Arka plan opaklığı"
+        }
+      }
     },
     "captions-selector": {
       "description": "{{applicationName}} için altyazı seçici",
-      "menu": {
-        "autoload": "Son kullanılan altyazıyı otomatik olarak seç",
-        "disable-captions": "Varsayılan olarak altyazı yok"
-      },
       "name": "Altyazı Seçici",
       "prompt": {
         "selector": {
-          "label": "Geçerli altyazı dili: {{language}}",
-          "none": "Hiçbiri",
-          "title": "Altyazı dilini seç"
+          "none": "Hiçbiri"
         }
       },
       "templates": {
@@ -508,69 +509,71 @@
       },
       "settings": {
         "autoload": {
-          "label": "Son kullanılan altyazıyı otomatik olarak seç"
+          "label": "Son kullanılan altyazıyı otomatik olarak seç",
+          "description": "Bunun olduğu her parça için tercih edilen dili etkinleştirir."
         },
         "disableCaptions": {
           "label": "Varsayılan olarak altyazı yok"
+        },
+        "lastCaptionsCode": {
+          "label": "Tercih edilen dil",
+          "description": "Altyazıyı seçtiğinizde hatırlanan dil kodu.",
+          "placeholder": "en"
         }
-      }
+      },
+      "menu": {
+        "settings": "Altyazı ayarları"
+      },
+      "heading": "Altyazılar"
     },
     "clock": {
       "description": "Navigasyon barına bir saat ekle",
-      "menu": {
-        "format": {
-          "24-hour-format": "24-Saat Formatı",
-          "display-seconds": "Saniyeleri Göster",
-          "label": "Format"
-        }
-      },
       "name": "Saat",
       "settings": {
-        "hour-12": "12 saatlik biçim kullan",
         "displaySeconds": {
           "label": "Saniyeleri Göster"
         },
         "hour12": {
           "label": "12 saatlik biçim kullan"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "Saniyeleri aç/kapat",
+        "toggle-24-hour-format": "24 saatlik formatı aç/kapat"
       }
-    },
-    "compact-sidebar": {
-      "description": "Her zaman kompakt kenar çubugu",
-      "name": "Kompakt Kenar Çubuğu"
     },
     "crossfade": {
       "description": "Şarkılar arasında Çapraz Geçiş",
-      "menu": {
-        "advanced": "Gelişmiş"
-      },
       "name": "Çapraz Geçiş [Beta]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "Güçlenme süresi (ms)",
-            "fade-out-duration": "Zayıflama süresi (ms)",
-            "fade-scaling": {
-              "label": "Zayıflama Ölçeği",
-              "linear": "Doğrusal",
-              "logarithmic": "Logaritmik",
-              "equal-power": "Eşit Güç"
-            },
-            "seconds-before-end": "Bitişten N saniye önce çapraz geçiş"
-          },
-          "title": "Çapraz Geçiş ayarları"
-        }
+      "menu": {
+        "options": "Kademeli geçiş seçenekleri"
       },
       "settings": {
-        "fade-in": "Giriş geçişi",
-        "fade-out": "Çıkış geçişi",
-        "seconds-before-end": "Bitişten önce başlat",
-        "fade-scaling": "Geçiş ölçekleme",
-        "scaling": {
-          "linear": "Doğrusal",
-          "logarithmic": "Logaritmik"
+        "fadeInDuration": {
+          "label": "Kademeli giriş"
         },
-        "seconds-before-end-description": "Bir sonraki parçaya geçişin başladığı, parça sonuna kalan saniye sayısı"
+        "fadeOutDuration": {
+          "label": "Kademeli çıkış"
+        },
+        "secondsBeforeEnd": {
+          "label": "Sonraki parçaya atla",
+          "description": "Sonundan önceki saniyeler; sonraki parçaya geçiş orada gerçekleşir."
+        },
+        "fadeScaling": {
+          "label": "Kademeli geçiş eğrisi",
+          "options": {
+            "linear": "Doğrusal",
+            "logarithmic": "Logaritmik (daha dengeli ses verir)",
+            "equalPower": "Eşit güç (parçalar arasında düşüş olmaz)"
+          }
+        },
+        "dynamicRange": {
+          "label": "Logaritmik aralık"
+        },
+        "streamUrlOnly": {
+          "label": "Her zaman akış URL'sini kullan",
+          "description": "Hiçbir parçayı tamamen belleğe indirme. Bunun yerine tarayıcı akış olarak oynatır. Yeni yüklenen parçalar için geçerlidir."
+        }
       }
     },
     "custom-output-device": {
@@ -581,8 +584,25 @@
       "name": "Özel Çıkış Aygıtı",
       "prompt": {
         "device-selector": {
-          "label": "Kullanılacak medya çıkış aygıtını seçin",
           "title": "Çıkış Aygıtını Seçin"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "Oynatıcı çubuğunda cihaz seçici"
+        },
+        "output": {
+          "label": "Çıkış cihazı",
+          "description": "Cihazın adı; oynatıcı çubuğundaki hoparlör düğmesinden bir tane seç. Boş bırakıldığında sistem varsayılanı kullanılır.",
+          "placeholder": "Sistem varsayılanı"
+        }
+      },
+      "system-default": "Sistem varsayılanı",
+      "unnamed-output": "Çıkış {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "Çıkış cihazını seç…",
+          "description": "Oyuncu çubuğundan cihaz listesini açar."
         }
       }
     },
@@ -594,27 +614,20 @@
       "name": "Otomatik oynatmayı devre dışı bırak",
       "settings": {
         "applyOnce": {
-          "label": "Yalnızca ilk şarkı için geçerlidir"
+          "label": "Yalnızca ilk şarkı için geçerlidir",
+          "description": "Uygulama başladıktan sonra sadece ilk parçayı duraklat, ardından normal şekilde çal."
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "Aktif bağlantı olduğu halde bağlantı kurulmaya çalışıldı",
         "connected": "Discord'a bağlandı",
         "disconnected": "Discord ile bağlantı kesildi"
       },
       "description": "Rich Presence ile Discord'da ne dinlediğinizi gösterin",
       "menu": {
-        "auto-reconnect": "Otomatik yeniden bağlan",
         "clear-activity": "Etkinliği temizle",
-        "clear-activity-after-timeout": "Zaman aşımından sonra etkinliği temizle",
-        "connected": "Bağlı",
-        "disconnected": "Bağlantı kesildi",
-        "hide-duration-left": "Kalan süreyi gizle",
-        "hide-github-button": "GitHub bağlantısını gizle",
         "play-on-application": "{{applicationName}} de oynat",
-        "set-inactivity-timeout": "Hareketsizlik zaman aşımını ayarla",
         "set-status-display-type": {
           "label": "Durum metni",
           "submenu": {
@@ -625,12 +638,6 @@
         }
       },
       "name": "Discord Etkinlik Durumu",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "Hareketsizlik zaman aşımını saniye cinsinden girin:",
-          "title": "Hareketsizlik zaman aşımını ayarla"
-        }
-      },
       "settings": {
         "auto-reconnect": "Otomatik yeniden bağlan",
         "activity-timeout-enabled": "Duraklatıldığında durumu temizle",
@@ -638,10 +645,12 @@
         "hide-github-button": "“GitHub'da Görüntüle” düğmesini gizle",
         "hide-duration-left": "Kalan süreyi gizle",
         "autoReconnect": {
-          "label": "Otomatik yeniden bağlan"
+          "label": "Otomatik yeniden bağlan",
+          "description": "Discord başladığında veya yeniden başladığında otomatik olarak yeniden bağlan."
         },
         "activityTimeoutEnabled": {
-          "label": "Duraklatıldığında durumu temizle"
+          "label": "Duraklatıldığında durumu temizle",
+          "description": "Oynatma duraklatılmış halde kaldığında etkinliği kaldır."
         },
         "activityTimeoutSeconds": {
           "label": "Şu süreden sonra temizle"
@@ -661,25 +670,35 @@
             "name": "{{applicationName}} Dinleniyor",
             "state": "{artist} Dinleniyor",
             "details": "{song title} Dinleniyor"
+          },
+          "description": "Etkinlik türünden sonra üye listenizdeki durumunuzun gösterdiği şey."
+        },
+        "activityType": {
+          "label": "Etkinlik türü",
+          "options": {
+            "listening": "Dinleniyor",
+            "playing": "Çalıyor",
+            "watching": "İzliyor"
           }
+        },
+        "hideWhenPaused": {
+          "label": "Duraklatırken gizle"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "Etkinliği temizle"
+          "label": "Etkinliği temizle",
+          "description": "Bir sonraki parçaya veya oynatma yeniden başlayana kadar etkinliği kaldır."
+        },
+        "connect": {
+          "label": "Bağlan",
+          "description": "Bir sonraki yeniden denemeyi beklemek yerine şimdi Discord'a bağlan."
         }
       }
     },
     "do-not-track": {
       "description": "Kurulumdan itibaren tüm izlemeyi engelle",
-      "menu": {
-        "blocker": "Engelleyici"
-      },
       "name": "İzlemeyi Engelle",
-      "settings": {
-        "cache": "Engelleme listelerini önbelleğe al",
-        "disable-default-lists": "Varsayılan engelleme listelerini devre dışı bırak"
-      },
       "dialog": {
         "reload": {
           "title": "Sayfayı yeniden yükle",
@@ -687,97 +706,475 @@
           "detail": "Ağ kuralları uygulama yeniden başlatılmadan güncellenir. Sayfa filtrelerindeki değişikliklerin tam olarak uygulanması için sayfayı yeniden yükleyin. Oynatma kesintiye uğrayabilir. Daha sonra yeniden yükleyebilirsiniz.",
           "reload-now": "Sayfayı şimdi yeniden yükle"
         }
+      },
+      "menu": {
+        "title": "İzleme…",
+        "custom-enabled": "Özel listeleri ve kuralları kullan",
+        "no-files": "Engelleme listeleri klasöründe henüz dosya yok",
+        "open-folder": "Engelleme listeleri klasörünü aç"
+      },
+      "settings": {
+        "blocker": {
+          "label": "Profil",
+          "description": "Lite, oyuncunun verilerinden reklam ve izleme yerleşimlerini kaldırır. Balanced, pakete dahil gizlilik listelerini ekler; strict ayrıca oynatma ve davranışsal telemetriyi de engeller.",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "Dengeli",
+            "Strict": "Katı"
+          }
+        },
+        "cache": {
+          "label": "Engelleme listelerini önbelleğe al",
+          "description": "Başlatıldığında engellemeyi anında başlatır; listeler arka planda yenilenir."
+        },
+        "additionalBlockLists": {
+          "label": "Ek engelleme listeleri",
+          "description": "Adblock Plus / uBlock sözdizimindeki ek listelerin URL'leri.",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "Varsayılan engelleme listelerini devre dışı bırak",
+          "description": "Yalnızca profilin paketli listelerini ve kendi listelerinizi kullanın."
+        },
+        "skipAds": {
+          "label": "Hâlâ çalan reklamları atla",
+          "description": "Onları bir göz açıp kapayıncaya kadar, sessizleştirilmiş ve parçayı kesmeden atlar."
+        },
+        "cosmeticFilters": {
+          "label": "Görünüm filtreleri",
+          "description": "Listelerin öğe gizleme işlevi; scriptlet'ler parçaların başlangıcını kesebilir.",
+          "options": {
+            "off": "Kapalı",
+            "styles": "Öğeleri gizle",
+            "all": "Öğeleri gizle ve scriptlet'leri çalıştır"
+          }
+        },
+        "customEnabled": {
+          "label": "Özel listeler ve kurallar",
+          "description": "Profilin üzerine kendi uzaktaki listelerinizi, satır içi kurallarınızı ve yerel listelerinizi kullanın."
+        },
+        "additionalBlockListRules": {
+          "label": "Satır içi kurallar",
+          "description": "Tekil Adblock Plus / uBlock kuralları, her girdi için bir tane.",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "Devre dışı bırakılmış yerel engelleme listeleri",
+          "description": "Engelleme listeleri klasöründeki yüklenmemiş dosyaların adları.",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "Yerel engelleme listeleri…",
+          "description": "Engelleme listeleri klasöründeki hangi dosyaların yükleneceğini seçin."
+        }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "Tamam"
-            },
-            "message": "Argh! Özür dilerim, indirme başarısız oldu…",
-            "title": "İndirme sırasında bir hata meydana geldi!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "Tamam"
-            },
-            "detail": "({{playlistSize}} şarkı)",
-            "message": "Oynatma listesini indir : {{playlistTitle}}",
-            "title": "İndirme Başladı"
-          }
-        },
         "feedback": {
-          "conversion-progress": "Dönüştürme : {{percent}}%",
-          "converting": "Dönüştürülüyor…",
-          "done": "Tamamlandı: {{filePath}}",
-          "download-info": "{{artist}} - {{title}} [{{videoId}} indiriliyor",
-          "download-progress": "İndirme : {{percent}}%",
-          "downloading": "İndiriliyor…",
-          "downloading-counter": "İndiriliyor {{current}}/{{total}}…",
-          "downloading-playlist": "\"{{playlistTitle}}\" şarkı listesi indiriliyor - {{playlistSize}} şarkı ({{playlistId}})",
-          "error-while-downloading": "\"{{author}} - {{title}}\" indirilirken hata oluştu: {{error}}",
           "folder-already-exists": "{{playlistFolder}} klasörü zaten mevcut",
-          "getting-playlist-info": "Oynatma listesi bilgisi alınıyor…",
-          "loading": "Yükleniyor…",
-          "playlist-has-only-one-song": "Oynatma listesinde yalnızca bir şarkı var, doğrudan indiriliyor",
-          "playlist-id-not-found": "Oynatma listesi ID'si bulunamadı",
           "playlist-is-empty": "Oynatma listesi boş",
-          "playlist-is-mix-or-private": "Çalma listesi bilgisi alınırken hata oluştu: özel veya \"Size özel karışık\" bir çalma listesi olmadığından emin olun\n\n{{error}}",
-          "preparing-file": "Dosya Hazırlanıyor…",
-          "saving": "Kaydediliyor…",
-          "trying-to-get-playlist-id": "Çalma listesi ID'si alınmaya çalışılıyor: {{playlistId}}",
-          "video-id-not-found": "Video bulunamadı",
-          "writing-id3": "ID3 etiketleri yazılıyor…",
           "ffmpeg-missing": "FFmpeg bulunamadı. Bu biçimde indirme yapmak için FFmpeg'i yükleyin ve `ffmpeg` komutunun PATH'inizde olduğundan emin olun."
         }
       },
       "description": "MP3 / kaynak sesini doğrudan arayüzden indir",
       "menu": {
-        "choose-download-folder": "İndirme klasörünü seç",
-        "download-finish-settings": {
-          "label": "Bittiğinde indir",
-          "prompt": {
-            "last-percent": "Yüzde x'ten sonra",
-            "last-seconds": "Son x saniyede",
-            "title": "Ne zaman indirileceğini ayarla"
-          },
-          "submenu": {
-            "advanced": "Gelişmiş",
-            "enabled": "Etkinleştirildi",
-            "mode": "Zaman türü",
-            "percent": "Yüzde",
-            "seconds": "Saniye"
-          }
-        },
         "download-playlist": "Oynatma listesini indir",
-        "presets": "Hazır Ayarlar",
-        "skip-existing": "Mevcut dosyaları atla"
+        "download-album": "Albümü indir"
       },
       "name": "İndirici",
-      "renderer": {
-        "can-not-update-progress": "İlerleme güncellenemiyor"
-      },
       "templates": {
         "button": "İndir"
       },
       "settings": {
-        "finish-folder": "Tamamlanan indirmeler için klasör",
-        "finish-folder-description": "Yukarıdaki indirme klasörünü kullanmak için boş bırakın."
+        "format": {
+          "label": "Format",
+          "options": {
+            "mp3": "MP3 (en uyumlu)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (boyuta göre en iyi kalite)",
+            "source": "Akış halinde olduğu gibi (dönüştürme yok)",
+            "custom": "Özel"
+          }
+        },
+        "template": {
+          "label": "Dosya adı",
+          "description": "Bir yt-dlp çıktı şablonu, örn. %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "Albümleri ve çalma listelerini kendi klasörlerinde sakla"
+        },
+        "skipExisting": {
+          "label": "Zaten indirilmiş şarkıları atla"
+        },
+        "squareCover": {
+          "label": "Kapak resmini kare şeklinde kırp"
+        },
+        "autoDownload": {
+          "label": "Dinlediğim her şeyi indir",
+          "description": "Her şarkıyı bitmeden kısa bir süre önce kaydeder."
+        },
+        "autoDownloadSeconds": {
+          "label": "…bitişten bu kadar süre önce"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "yt-dlp programının yolu.",
+          "placeholder": "Otomatik olarak bulundu"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "ffmpeg'in veya klasörünün yolu; yt-dlp'in sesi dönüştürmesi için buna ihtiyacı var.",
+          "placeholder": "Otomatik olarak bulundu"
+        },
+        "downloadFolder": {
+          "label": "İndirme klasörü",
+          "description": "pear-desktop gibi, İndirilenler klasörünüz için boş bırakın.",
+          "placeholder": "İndirilenler"
+        },
+        "playlistMaxItems": {
+          "label": "Oynatma listesi başına en fazla şarkı sayısı",
+          "description": "0, sınırsız anlamına gelir."
+        },
+        "autoDownloadMode": {
+          "label": "Ne zaman",
+          "options": {
+            "seconds": "Sonuna yakın",
+            "percent": "Kısmen oynatıldıktan sonra"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…bu kadar oynatıldıktan sonra"
+        },
+        "autoDownloadFolder": {
+          "label": "Bunlar için klasör",
+          "description": "İndirme klasörünü kullanmak için boş bırakın.",
+          "placeholder": "İndirme klasörü"
+        },
+        "customArgs": {
+          "label": "ffmpeg argümanları",
+          "description": "Dönüştürme sırasında ffmpeg'e iletilir, örneğin -b:a 320k.",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "Uzantı",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis veya wav; boş bırakmak akış formatını korur.",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "Hesabımla indir",
+          "description": "İndirmelerin, pear-desktop'ta olduğu gibi özel çalma listelerine, beğenilen şarkılara ve yaş kısıtlaması olan şarkılara ulaşmasını sağlar."
+        },
+        "engine": {
+          "label": "Şununla indir",
+          "description": "Dahili indirme aracı başka bir programa ihtiyaç duymaz; alamadığı şarkılar için yt-dlp devreye girer. Özel format her zaman yt-dlp kullanır.",
+          "options": {
+            "auto": "Önce dahili, sonra yt-dlp",
+            "yt-dlp": "Sadece yt-dlp"
+          }
+        },
+        "lyrics": {
+          "label": "Dosyalara sözler ekle",
+          "description": "Mümkün olduğunda synced-lyrics'in sağlayıcı sırasını, ardından LRCLib'i kullanır. Sadece dahili indirme aracı bunları ekler."
+        },
+        "lyricsFile": {
+          "label": "Senkronize sözleri ayrıca şarkının yanına bir .lrc dosyası olarak kaydet"
+        },
+        "archive": {
+          "label": "…dosyaları yeniden adlandırılmış olsa bile",
+          "description": "Bir klasöre şarkıya göre neyin indirildiğini oradaki bir listede hatırlar (yt-dlp'nin indirme arşivi)."
+        },
+        "replayGain": {
+          "label": "ReplayGain etiketleri ekle",
+          "description": "Oynatıcıların ses seviyesini dengeleyebilmesi için her şarkının ses yüksekliğini ölçer; ses orijinal haliyle kalır. Dahili indirme aracı ile MP3 ve Opus için geçerlidir."
+        },
+        "notifyWhenHidden": {
+          "label": "Pencere gizliyken bir indirme bittiğinde bana bildir"
+        },
+        "offline": {
+          "label": "İndirilen şarkıları çevrimdışı oyna",
+          "description": "Kütüphanenizdeki İndirmeler sayfası, internet olmadan indirilen şarkıları (dahili indirme aracının kaydettiği şarkıları) oynatır. Bu özellik açıkken sitenin kendi Premium indirmeleri çalışmayı durdurur."
+        },
+        "exportFiles": {
+          "label": "Şarkıları indirme klasörüne kaydet",
+          "description": "Kapalıyken, indirilen şarkılar uygulamada kalır ve İndirilenler sayfasında çevrimdışı olarak çalınır; ta ki onları İndirilenler listesinden dışa aktarana kadar. Yalnızca yt-dlp'nin alabildiği şarkılar her zaman klasöre kaydedilir."
+        },
+        "showButton": {
+          "label": "Yan menüde İndirilenler girdisini göster",
+          "description": "Yan menüyü temiz tutmak için bunu kapatın; Ctrl/Cmd+J ve uygulama menüsüyle İndirilenler yine de açılır."
+        },
+        "showPlayerButton": {
+          "label": "Oynatma çubuğunda indirme düğmesini göster",
+          "description": "Oynatma kontrollerinin yanındaki düğmeyi gizlemek için bunu kapatın; indirmeler uygulama menüsünden çalışmaya devam eder."
+        }
+      },
+      "errors": {
+        "starting": "indirici hala başlıyor",
+        "nothing-playing": "hiçbir şey çalmıyor",
+        "yt-dlp-not-found": "yt-dlp, “{{path}}” konumunda bulunamadı. Ayarlardan yolunu düzeltin veya otomatik olarak indirilmesi için temizleyin.",
+        "ffmpeg-broken": "yt-dlp indirilen ffmpeg'i kullanamıyor.",
+        "unsupported": "{{tool}} bu bilgisayarda otomatik olarak indirilemez. Kendiniz yükleyin ve yolunu indiricinin ayarlarından belirleyin.",
+        "install-failed": "{{tool}} indirilemedi ({{error}}).",
+        "offline": "İnternet bağlantınızı kontrol edin ve tekrar deneyin.",
+        "manual": "Daha sonra tekrar deneyin veya {{tool}}'u kendiniz yükleyip yolunu indiricinin ayarlarından belirleyin.",
+        "ffmpeg-not-usable": "yt-dlp, “{{path}}” konumundaki ffmpeg'i kullanamıyor. Ayarlardan yolunu düzeltin veya temizleyin.",
+        "update-missing": "yt-dlp henüz indirilmedi; bu, ilk kez gerektiğinde gerçekleşir.",
+        "update-external": "Bu yt-dlp {{source}}'dan geliyor; kurulum yöntemiyle güncelleyin."
+      },
+      "setup": {
+        "extracting": "{{tool}} paketi açılıyor…",
+        "verifying": "{{tool}} kontrol ediliyor…",
+        "downloading": "{{tool}} indiriliyor… {{percent}}%",
+        "toast": "Şarkıları kaydetmek için gerekli olan {{tool}} indiriliyor. Bu yalnızca bir kez gerçekleşir.",
+        "both-missing": "yt-dlp ve ffmpeg yüklü değil; bir şarkı indirdiğiniz ilk kez indirilecekler.",
+        "missing": "{{tool}} yüklü değil; bir şarkı indirdiğiniz ilk kez indirilecek.",
+        "source-configured": "ayarlar bölümünde ayarlandı",
+        "source-system": "bu bilgisayara yüklü",
+        "source-managed": "otomatik olarak indirildi",
+        "ready": "yt-dlp {{version}} ({{ytDlpSource}}) ve ffmpeg ({{ffmpegSource}}) kullanılıyor.",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "dahili ffmpeg",
+        "fallback-ready": "bu başarısız olduğunda yt-dlp ({{source}}) devreye girer",
+        "fallback-missing": "bu başarısız olduğunda yt-dlp indirilir",
+        "ready-built-in": "Dahili indirme aracıyla indiriliyor, {{converter}} ile dönüştürülüyor; {{fallback}}."
+      },
+      "progress": {
+        "converting": "“{{title}}” dönüştürülüyor – {{percent}}%",
+        "starting": "“{{title}}” başlatılıyor",
+        "downloading": "“{{title}}” indiriliyor – {{percent}}%",
+        "queued": "{{count}} tane daha sırada"
+      },
+      "toast": {
+        "queued": "“{{title}}” sıraya eklendi",
+        "cannot-download": "İndirilemiyor: {{error}}",
+        "nothing-playing": "İndirmek için bir şeyler çalın",
+        "cancelled": "İndirme iptal edildi",
+        "failed": "İndirme başarısız oldu: {{error}}",
+        "saved-many": "“{{title}}”den {{count}} şarkı kaydedildi",
+        "saved": "“{{title}}” kaydedildi",
+        "show": "Göster",
+        "downloads": "İndirmeler",
+        "cannot-export": "Bu klasöre kaydedilemiyor: {{error}}"
+      },
+      "labels": {
+        "album": "albüm",
+        "playlist": "çalma listesi"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "İndirme klasörünü aç"
+        },
+        "updateYtDlp": {
+          "label": "yt-dlp'yi güncelle",
+          "description": "Şimdi daha yeni bir yt-dlp olup olmadığını kontrol eder (indirici tarafından indirildiğinde)."
+        },
+        "cancel": {
+          "label": "Tüm indirmeleri iptal et"
+        },
+        "openDownloads": {
+          "label": "İndirmeleri göster"
+        },
+        "chooseFolder": {
+          "label": "İndirme klasörünü seç",
+          "description": "Yolunu yazmak yerine bir klasör istenir."
+        },
+        "chooseFinishFolder": {
+          "label": "Otomatik indirmeler için klasör seç",
+          "description": "Otomatik indirmelerin kaydedileceği klasör yolunu yazmak yerine istenir."
+        }
+      },
+      "downloads": "İndirmeler",
+      "popover": {
+        "show": "Klasörde göster",
+        "time": {
+          "seconds": "{{count}} s",
+          "minutes": "{{count}} dk",
+          "hours": "{{hours}} sa {{minutes}} dk"
+        },
+        "exporting": "İndirme klasörüne kaydediliyor…",
+        "export": "İndirme klasörüne kaydet"
+      },
+      "page": {
+        "queue": "İndirme sırası"
+      },
+      "queue": {
+        "count": "{{total}} içinden {{done}}",
+        "waiting": "Bekleniyor",
+        "downloading": "İndiriliyor",
+        "paused": "Duraklatıldı",
+        "cancelled": "İndirme iptal edildi",
+        "failed": "İndirme başarısız oldu",
+        "all-done": "Tüm indirmeler tamamlandı",
+        "empty": "Henüz hiçbir şey indirilmedi",
+        "failed-count": "{{count}} başarısız oldu",
+        "waiting-count": "{{count}} daha sırada",
+        "view-all": "Tümünü görüntüle",
+        "resume-all": "Tümünü devam ettir",
+        "pause-all": "Tümünü duraklat",
+        "resume": "Devam et",
+        "pause": "Duraklat",
+        "dismiss": "Kapat",
+        "collapse": "İndirmeleri gizle",
+        "expand": "İndirmeleri göster",
+        "open-folder": "Klasörü aç",
+        "legend": {
+          "download": "İndir",
+          "convert": "Son işleme"
+        },
+        "retry-failed": "Başarısız olanı tekrar dene",
+        "resume-hint": "Devam etmek için yeniden başlat",
+        "saved-one": "1 şarkı kaydedildi",
+        "saved-many": "{{count}} şarkı kaydedildi",
+        "starting": "Başlıyor",
+        "converting": "Dönüştürülüyor",
+        "left": "{{time}} kaldı",
+        "cancelled-short": "İptal edildi",
+        "failed-short": "Başarısız oldu",
+        "retry": "Tekrar dene",
+        "remove": "Kaldır",
+        "cancel": "İptal et",
+        "album": "Albüm",
+        "playlist": "Oynatma listesi",
+        "finished": "{{count}} tamamlandı",
+        "hide": "Gizle",
+        "show-finished": "Göster",
+        "clear": "Temizle",
+        "in-app": "Uygulamada",
+        "cancel-list": "“{{title}}”i iptal et",
+        "downloading-title": "{{title}} indiriliyor"
       }
     },
     "equalizer": {
       "description": "Oynatıcıya ekolayzer desteği ekler",
       "menu": {
         "presets": {
-          "label": "Ön Ayarlar",
           "list": {
             "bass-booster": "Bass güçlendirici"
           }
-        }
+        },
+        "bypass": "Ekolayzeri atla"
       },
-      "name": "Ekolayzer"
+      "name": "Ekolayzer",
+      "settings": {
+        "preset": {
+          "label": "Ön ayar"
+        },
+        "preamp": {
+          "label": "Ön yükseltici (eski sürüm)"
+        },
+        "band32": {
+          "label": "32 Hz (eski sürüm)"
+        },
+        "band64": {
+          "label": "64 Hz (eski sürüm)"
+        },
+        "band125": {
+          "label": "125 Hz (eski sürüm)"
+        },
+        "band250": {
+          "label": "250 Hz (eski sürüm)"
+        },
+        "band500": {
+          "label": "500 Hz (eski sürüm)"
+        },
+        "band1000": {
+          "label": "1 kHz (eski sürüm)"
+        },
+        "band2000": {
+          "label": "2 kHz (eski sürüm)"
+        },
+        "band4000": {
+          "label": "4 kHz (eski sürüm)"
+        },
+        "band8000": {
+          "label": "8 kHz (eski sürüm)"
+        },
+        "band16000": {
+          "label": "16 kHz (eski sürüm)"
+        },
+        "filters": {
+          "label": "Ek filtreler (ileri düzey)",
+          "description": "pear-desktop'un yaptığı gibi bantlara paralel olarak eklenen biquad filtrelerin bir JSON listesi, örn. [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "Uygulandı",
+        "band-reset": "Bant sıfırlama:",
+        "confirm-delete": "Bu ön ayarı silin mi?",
+        "confirm-replace": "Bu isimde bir ön ayar mevcut. Değiştirilsin mi?",
+        "curve-help": "Sürükleyin: frekans / kazanç · Shift ile sürükleyin: Q · Çift tıklayın: bantı sıfırla",
+        "curve-label": "Ekolayzer eğrisi önizlemesi",
+        "custom": "Özel",
+        "delete": "Ön ayarı sil",
+        "deleted": "Silinen ön ayar:",
+        "export": "Dışa Aktar",
+        "exported": "Ön ayarlar dışa aktarıldı.",
+        "flat": "Düz",
+        "frequency": "Frekans",
+        "gain": "Kazanç",
+        "gain-number": "Kazanç değeri",
+        "gains-reset": "Tüm bant kazançları sıfırlandı.",
+        "high-shelf": "Yüksek raf",
+        "import": "İçe Aktar",
+        "import-empty": "Dosya geçerli ön ayar içermiyordu.",
+        "import-error": "Bu öncel ayar dosyası okunamadı.",
+        "imported": "İthal edilen öncel ayarlar:",
+        "low-shelf": "Düşük raf",
+        "name-exists": "Bu isimde bir öncel ayar zaten mevcut.",
+        "name-required": "Bir öncel ayar adı girin.",
+        "output-gain": "Çıkış kazancı",
+        "peaking": "Zirve",
+        "preset-name": "Öncel ayar adı",
+        "preset-name-placeholder": "Örn. Kulaklıklarım",
+        "q": "Q / bant genişliği",
+        "recent": "Son zamanlarda",
+        "rename": "Yeniden adlandır",
+        "renamed": "Yeniden adlandırılan öncel ayar:",
+        "reset-band": "Bantı sıfırla",
+        "reset-done": "Ekolayzer Düz konuma sıfırlandı.",
+        "reset-eq": "EQ'yu sıfırla",
+        "reset-gains": "Kazançları sıfırla",
+        "reserved-name": "Bu isim yerleşik bir öncel ayar için ayrılmıştır.",
+        "save-current": "Mevcut olanı kaydet",
+        "saved": "Kaydedilen öncel ayar:",
+        "select-user-preset": "Önce kaydedilmiş ön ayarlarınızdan birini seçin.",
+        "bypass": {
+          "label": "Atla",
+          "description": "Ayarlarınızı korurken sesi değiştirmeden geçirin."
+        },
+        "outputGainDb": {
+          "label": "Çıkış kazancı",
+          "description": "Filtrelerden sonra dB cinsinden ayarlayın. Bantları yükseltirken kesilmeyi önlemek için düşürün."
+        },
+        "bands": {
+          "label": "Bantlar"
+        },
+        "recentPresets": {
+          "label": "Son ön ayarlar"
+        },
+        "userPresets": {
+          "label": "Kullanıcı ön ayarları"
+        },
+        "output-gain-number": "Çıkış kazancı desibel cinsinden",
+        "close": "Ekolayzırı kapat",
+        "presets-full": "En fazla {{max}} ön ayar saklayabilirsiniz.",
+        "export-empty": "Henüz dışa aktarılacak ön ayar yok.",
+        "import-full": "Daha fazla ön ayar için yer yok.",
+        "low-pass": "Alçak geçiren",
+        "high-pass": "Yüksek geçiren",
+        "band-pass": "Bant geçiren",
+        "notch": "Notch",
+        "all-pass": "Tüm geçiren",
+        "type": "Tür"
+      },
+      "actions": {
+        "open": {
+          "label": "Ekolayzırı aç",
+          "description": "Eğriyi ve bantları düzenleyin ve öncel ayarları yönetin."
+        }
+      }
     },
     "exponential-volume": {
       "description": "Ses seviyesi kaydırıcısını üstel hale getirir, böylece daha düşük ses seviyelerini seçmek daha kolay olur.",
@@ -785,24 +1182,26 @@
     },
     "in-app-menu": {
       "description": "Menü çubuklarına süslü, koyu veya albüm renginde bir görünüm verir",
+      "name": "Uygulama İçi Menü",
       "menu": {
-        "hide-dom-window-controls": "DOM penceresi kontrollerini gizle"
+        "application-menu": "Uygulama menüsü"
       },
-      "name": "Uygulama İçi Menü"
+      "settings": {
+        "windowControls": {
+          "label": "Pencere düğmelerini göster",
+          "description": "Linux'ta küçült, büyüt ve kapat. Pencere yöneticiniz kendi düğmelerini sağlıyorsa devre dışı bırakın."
+        }
+      },
+      "window": {
+        "maximize": "Büyüt",
+        "minimize": "Küçült",
+        "close": "Kapat",
+        "restore": "Geri yükle"
+      }
     },
     "lumiastream": {
       "description": "Lumia Stream desteği ekler",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Çoğu şarkı için şarkı sözü desteği ekler",
-      "menu": {
-        "romanized-lyrics": "Romanlaştırılmış Şarkı Sözleri"
-      },
-      "name": "Genius Şarkı Sözleri",
-      "renderer": {
-        "fetched-lyrics": "Şarkı sözleri genius tarafından alındı"
-      }
     },
     "music-together": {
       "description": "Oynatma listesini başkalarıyla paylaşın. Sunucu sahibi bir şarkı çaldığında, diğer herkes aynı şarkıyı duyacak",
@@ -829,7 +1228,6 @@
         },
         "set-permission": "Kontrol İznini Değiştir",
         "status": {
-          "disconnected": "Bağlantı kesildi",
           "guest": "Misafir olarak bağlandı",
           "host": "Sunucu Sahibi olarak bağlandı"
         },
@@ -874,7 +1272,6 @@
       },
       "name": "Birlikte Müzik [Beta]",
       "toast": {
-        "add-song-failed": "Şarkı eklenirken bir hata meydana geldi",
         "closed": "Birlikte Müzik kapatıldı",
         "disconnected": "Birlikte Müzik bağlantı kesildi",
         "host-failed": "Birlikte Müzik sunucusu kurulamadı",
@@ -883,12 +1280,36 @@
         "join-failed": "Birlikte Müziğe katılırken bir hata meydana geldi",
         "joined": "Birlikte Müziğe Katıldı",
         "permission-changed": "Birlikte Müzik yetkisi \"{{permission}}\" olarak değiştirildi",
-        "remove-song-failed": "Şarkı kaldırılırken bir hata meydana geldi",
         "user-connected": "{{name}} Birlikte Müziğe Katıldı",
         "user-disconnected": "{{name}} Birlikte Müzik'ten ayrıldı",
         "diagnostics-copied": "Tanılama özeti panoya kopyalandı",
         "diagnostics-copy-failed": "Tanılama özeti kopyalanamadı",
         "diagnostics-running": "Bağlantı testinin bitmesini bekleyin"
+      },
+      "settings": {
+        "displayName": {
+          "label": "Adınız",
+          "description": "Oturum açmadığınızda oturumda diğerlerine gösterilir; oturum açtığınızda ise hesabınızın adı gösterilir.",
+          "placeholder": "Misafir 1234"
+        },
+        "defaultPermission": {
+          "label": "Misafirlerin yapabilecekleri",
+          "description": "Yeni oturumlar için varsayılan; ev sahipliği yaparken istediğiniz zaman değiştirebilirsiniz.",
+          "options": {
+            "host-only": "Sadece dinle",
+            "playlist": "Sırayı değiştir",
+            "all": "Tam kontrol"
+          }
+        },
+        "iceServers": {
+          "label": "STUN ve TURN sunucuları",
+          "description": "Her satırda bir tane: `stun:host:port` veya bir röle için `turn:host:port|kullanıcıadı|kimlikbilgisi`. Yeni oturumlar ve bağlantı testi için kullanılır."
+        }
+      },
+      "ui": {
+        "close": "Kapat",
+        "join": "Katıl",
+        "cancel": "İptal"
       }
     },
     "navigation": {
@@ -900,6 +1321,16 @@
         },
         "forward": {
           "title": "Sonraki sayfaya geç"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "Yerleşim",
+          "description": "Geri ve ileri düğmelerinin bulunduğu yer. pear-desktop bunları üst çubuğun sağına yerleştirdi.",
+          "options": {
+            "left": "Üst çubuk, sol",
+            "right": "Üst çubuk, sağ"
+          }
         }
       }
     },
@@ -922,9 +1353,64 @@
         },
         "priority": "Bildirim Önceliği",
         "toast-style": "Bildirim Tarzı",
-        "unpause-notification": "Şarkı tekrar oynatılınca bildirim göster"
+        "unpause-notification": "Şarkı tekrar oynatılınca bildirim göster",
+        "title": "Bildirimler…"
       },
-      "name": "Bildirimler"
+      "name": "Bildirimler",
+      "settings": {
+        "unpauseNotification": {
+          "label": "Devam edildiğinde de bildir"
+        },
+        "urgency": {
+          "label": "Öncelik",
+          "description": "Sadece Linux: masaüstünün bunu ne kadar belirgin gösterdiği.",
+          "options": {
+            "low": "Düşük",
+            "normal": "Normal",
+            "critical": "Yüksek"
+          }
+        },
+        "interactive": {
+          "label": "Oynatma düğmeleri",
+          "description": "Windows ve macOS: bildirimdeki önceki, oynat/duraklat ve sonraki düğmeler."
+        },
+        "refreshOnPlayPause": {
+          "label": "Bildirimden oynat/duraklat sonrası güncelle",
+          "description": "Oynat/duraklat düğmesini kullandıktan sonra karşıt düğmeyle tekrar göster."
+        },
+        "toastStyle": {
+          "label": "Toast stili",
+          "description": "Düğmeli bildirimin görünüşü.",
+          "options": {
+            "logo": "Logo",
+            "banner_centered_top": "Üstte ortalanmış banner",
+            "hero": "Kahraman",
+            "banner_top_custom": "Özel üst banner",
+            "banner_centered_bottom": "Ortalanmış alt banner",
+            "banner_bottom": "Alt banner",
+            "legacy": "Eski sürüm"
+          }
+        },
+        "trayControls": {
+          "label": "Tepsiden açın ve kapatın",
+          "description": "Tepsi simgesine tıklamak bildirimi gösterir veya gizler; çift tıklamak pencereyi gösterir veya gizler."
+        },
+        "hoverControls": {
+          "label": "Tepsiye gelindiğinde mini oynatıcı",
+          "description": "Kapak görselini ve önceki, oynat/duraklat ve sonraki kontrollerini görmek için tepsi simgesinin üzerine gelin."
+        },
+        "hideButtonText": {
+          "label": "Düğme metnini gizle",
+          "description": "Windows: Bildirim düğmelerinde yalnızca simgeleri göster."
+        }
+      },
+      "playing": "Oynatılıyor",
+      "buttons": {
+        "previous": "Önceki",
+        "play": "Oynat",
+        "pause": "Duraklat",
+        "next": "Sonraki"
+      }
     },
     "performance-improvement": {
       "description": "Deneysel komut dosyalarını etkinleştirerek performansı artırın",
@@ -935,25 +1421,11 @@
       "menu": {
         "always-on-top": "Her zaman üstte",
         "hotkey": {
-          "label": "Kısayol",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "Kısayol"
-            },
-            "label": "Resim-içinde-resim arasında geçiş yapmak için bir kısayol tuşu seçin",
-            "title": "Resim-içinde-resim Kısayol Tuşu"
-          }
+          "label": "Kısayol"
         },
         "save-window-position": "Pencere konumunu kaydet",
         "save-window-size": "Pencere boyutunu kaydet",
-        "use-native-pip": "Tarayıcı yerel PiP'sini kullan",
-        "prompt": {
-          "title": "Resim İçinde Resim",
-          "label": "Resim İçinde Resim kısayol tuşunu yapılandır",
-          "keybind-options": {
-            "hotkey": "Resim İçinde Resim'i açıp kapatma kısayol tuşu"
-          }
-        }
+        "use-native-pip": "Tarayıcı yerel PiP'sini kullan"
       },
       "name": "Resim-içinde-resim",
       "templates": {
@@ -961,10 +1433,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "Kısayol"
+          "label": "Kısayol",
+          "description": "Pencere odaklıyken çalışır."
         },
         "useNativePiP": {
-          "label": "Tarayıcı yerel PiP'sini kullan"
+          "label": "Tarayıcı yerel PiP'sini kullan",
+          "description": "Sadece videoyu ön plana çıkarır. Tüm pencereyi, kontroller de dahil olmak üzere küçültmek için kapatın."
         },
         "alwaysOnTop": {
           "label": "Her zaman üstte"
@@ -980,42 +1454,31 @@
     "playback-speed": {
       "description": "Hızlı dinle, yavaş dinle! Şarkı hızını kontrol eden bir kaydırıcı ekler",
       "name": "Oynatma Hızı",
-      "templates": {
-        "button": "Hız"
-      },
       "menu": {
         "no-preserves-pitch": "Perde korumayı devre dışı bırak"
-      }
+      },
+      "settings": {
+        "speed": {
+          "label": "Hız"
+        },
+        "preservePitch": {
+          "label": "Perdeyi koru",
+          "description": "Kapalı: daha hızlı sesler daha tiz olur, tıpkı bir plak gibi."
+        }
+      },
+      "title": "Oynatma hızı"
     },
     "precise-volume": {
       "description": "Özel bir HUD ve özelleştirilebilir ses seviyesi adımları ile fare tekerleği / kısayol tuşlarını kullanarak ses seviyesini hassas bir şekilde kontrol edin",
       "menu": {
         "arrows-shortcuts": "Yerel Ok Tuşu Kontrolleri",
-        "custom-volume-steps": "Özel Ses Seviyesi Adımlarını Ayarlama",
-        "global-shortcuts": "Genel Kısayol Tuşları"
+        "open": "Ses ayarları…"
       },
       "name": "Hassas Ses Seviyesi",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "Ses Seviyesi Azaltma",
-            "increase": "Ses Seviyesi Yükseltme"
-          },
-          "label": "Genel Ses Tuş Atamalarını seçin:",
-          "title": "Genel Ses Tuş Atamaları"
-        },
-        "volume-steps": {
-          "label": "Ses Artırma/Azaltma Kademelerini Seçin",
-          "title": "Ses Kademeleri"
-        }
-      },
       "settings": {
         "steps": {
           "label": "Ses adımı"
         },
-        "arrows-shortcut": "Ok tuşu kısayolları",
-        "shortcut-up": "Genel kısayol: sesi artır",
-        "shortcut-down": "Genel kısayol: sesi azalt",
         "arrowsShortcut": {
           "label": "Ok tuşu kısayolları"
         },
@@ -1024,25 +1487,30 @@
         },
         "volumeDown": {
           "label": "Genel kısayol: sesi azalt"
+        },
+        "wheel": {
+          "label": "Sesi değiştirmek için oynatıcı üzerinde kaydırın"
+        },
+        "showHud": {
+          "label": "Ses değiştirilirken göster"
+        },
+        "savedVolume": {
+          "label": "Kaydedilen ses"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "Mevcut Kalite: {{quality}}",
-            "message": "Video Kalitesini Seçin:",
-            "title": "Video Kalitesini Seçin"
-          }
-        }
-      },
       "description": "Video katmanı üzerindeki bir düğme ile video kalitesinin değiştirilmesine izin verir",
       "name": "Video Kalitesi Değiştirici",
       "renderer": {
         "quality-settings-button": {
           "label": "Açık oynatıcı kalite değiştirici"
         }
+      },
+      "popover": {
+        "heading": "Kalite",
+        "auto": "Otomatik",
+        "unavailable": "Bu parça için mevcut değil"
       }
     },
     "scrobbler": {
@@ -1050,80 +1518,93 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "Last.fm ile kimlik doğrulaması yapılamadı\nBir sonraki yeniden başlatmaya kadar açılır pencereyi gizle.",
             "title": "Kimlik Doğrulama Başarısız"
+          },
+          "not-authorized": {
+            "message": "Pear Desktop, Last.fm'de yetkilendirilmedi",
+            "detail": "Last.fm'e scrobbling, siz yetkilendirene kadar kapalı kalır. Tekrar denemek için Last.fm seçeneğini kapatıp yeniden açın."
           }
-        },
-        "invalid-regex": {
-          "title": "Geçersiz düzenli ifade",
-          "message": "{{line}}. satırdaki düzenli ifade geçersiz: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "Last.fm API Ayarları"
-        },
-        "listenbrainz": {
-          "token": "ListenBrainz kullanıcı kimliğinizi girin",
-          "api-root": "ListenBrainz API URL'si"
-        },
         "scrobble-alternative-artist": "Alternatif sanatçıları kullan",
         "scrobble-alternative-title": "Alternatif başlıklar kullan",
         "scrobble-other-media": "Diğer medya ortamlarında listele",
         "regex-filters": "Düzenli ifade filtreleri",
         "use-musicbrainz": "Meta verileri düzeltmek için MusicBrainz kullan",
-        "musicbrainz-email": "MusicBrainz iletişim e-postası"
+        "musicbrainz-email": "MusicBrainz iletişim e-postası",
+        "toggle-lastfm": "Last.fm'i aç/kapat",
+        "toggle-listenbrainz": "ListenBrainz'ı aç/kapat",
+        "open-settings": "Scrobbler ayarları"
       },
       "name": "Listeleyici",
-      "prompt": {
-        "lastfm": {
-          "api-key": "Last.fm API anahtarı",
-          "api-secret": "Last.fm API gizli anahtar"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "ListenBrainz kullanıcı kimliğinizi girin:",
-            "title": "ListenBrainz kimliği"
-          },
-          "api-root": {
-            "label": "Temel API URL'sini girin:",
-            "title": "ListenBrainz API URL'si"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "Her satıra bir düzenli ifade girin:"
-        },
-        "musicbrainz-email": {
-          "title": "MusicBrainz İletişim E-postası",
-          "label": "MusicBrainz API'si için bir e-posta girin:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "Last.fm API URL'si",
-        "musicbrainz-email-description": "MusicBrainz API'si için iletişim bilgisi olarak kullanılır; MusicBrainz meta veri düzeltmesi için gereklidir"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "Etkinleştirmek, Pear Desktop'ı yetkilendirmek için bir Last.fm penceresi açar."
+        },
+        "lastfmSessionKey": {
+          "label": "Last.fm oturumu",
+          "description": "Yetkilendirme yapıldıktan sonra doldurulur. Tekrar yetkilendirmek için temizleyin (örneğin başka bir hesap)."
+        },
+        "lastfmApiKey": {
+          "label": "Last.fm API anahtarı"
+        },
+        "lastfmSecret": {
+          "label": "Last.fm API sırrı"
+        },
+        "lastfmApiRoot": {
+          "label": "Last.fm API kök adresi"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "ListenBrainz kullanıcı belirteci",
+          "description": "listenbrainz.org/settings adresinden alınır."
+        },
+        "listenbrainzApiRoot": {
+          "label": "ListenBrainz API kök adresi",
+          "description": "Uyumlu bir kendi barındırıcılı sunucu için değiştirin."
+        },
+        "scrobbleOtherMedia": {
+          "label": "Diğer videoları da scrobble et",
+          "description": "Yalnızca şarkıları ve resmi müzik videolarını değil, podcast'leri ve kullanıcı yüklemelerini de scrobble et."
+        },
+        "alternativeTitles": {
+          "label": "Alternatif başlıkları kullan",
+          "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063'in alternatif başlığı varsa onu tercih et (ör. orijinal senaryo başlıkları)."
+        },
+        "alternativeArtist": {
+          "label": "Kanonik sanatçıyı kullan",
+          "description": "Sanatçı olarak parçanın ilk etiketini tercih et (ör. “DECO*27 & marasy” yerine “DECO*27”)."
+        },
+        "customRegexFilters": {
+          "label": "Başlık ve sanatçı filtreleri",
+          "description": "Scrobble yapmadan önce hem başlıktan hem de sanatçıdan düzenli ifadeler kaldırılır. Derlenemeyen bir ifade atlanır."
+        },
+        "useMusicBrainz": {
+          "label": "MusicBrainz ile doğrula",
+          "description": "Şarkıyı MusicBrainz'de ara ve başlığını ve sanatçısını scrobble et. Sonuçlar önbelleğe alınır; yavaş bir sunucu bir scrobble'ı asla uzun süre tutmaz."
+        },
+        "musicBrainzEmail": {
+          "label": "MusicBrainz iletişim e-postası",
+          "description": "MusicBrainz, API kullanıcılarından bir iletişim adresiyle kendilerini tanımlamalarını ister.",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "Pear Desktop'ı Last.fm'de yetkilendir"
       }
     },
     "shortcuts": {
       "description": "Oynatma için global kısayol tuşları (oynat/duraklat/sonraki/önceki) ayarlamaya ve medya tuşlarını geçersiz kılarak medya OSD'sini kapatmaya, arama yapmak için Ctrl/CMD + F tuşlarını açmaya, medya tuşları için Linux MPRIS desteğini açmaya ve ileri düzey kullanıcılar için özel kısayol tuşlarına izin verir",
       "menu": {
-        "override-media-keys": "Medya Tuşlarını Geçersiz Kıl",
         "set-keybinds": "Global Şarkı Kontrollerini Ayarla"
       },
       "name": "Kısayollar (& MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "İler",
-            "play-pause": "Oynat / Durdur",
-            "previous": "Önceki"
-          },
-          "label": "Şarkı Kontrolü için Genel Tuş Atamaları'nı seçin:",
-          "title": "Genel Tuş Atamaları"
-        }
-      },
       "settings": {
-        "global-keybinds": "Genel tuş bağlamaları (uygulama genelinde çalışır)",
-        "local-keybinds": "Yerel tuş bağlamaları (yalnızca pencere odaktayken)",
         "playPause": {
           "label": "Oynat / Durdur"
         },
@@ -1143,19 +1624,39 @@
           "label": "Önceki"
         },
         "overrideMediaKeys": {
-          "label": "Medya Tuşlarını Geçersiz Kıl"
+          "label": "Medya Tuşlarını Geçersiz Kıl",
+          "description": "Başka bir oynatıcı bu tuşları kullansa bile Oynat/duraklat, sonraki ve önceki tuşları bu uygulama kontrol eder."
+        },
+        "volumeUp": {
+          "label": "Sesi artır"
+        },
+        "volumeDown": {
+          "label": "Sesi azalt"
+        },
+        "like": {
+          "label": "Mevcut parçayı beğen"
+        },
+        "showWindow": {
+          "label": "Pencereyi göster"
+        },
+        "dislike": {
+          "label": "Mevcut parçayı beğenme"
+        },
+        "localLike": {
+          "label": "Mevcut parçayı beğen"
+        },
+        "localDislike": {
+          "label": "Mevcut parçayı beğenme"
         }
+      },
+      "status": {
+        "not-registered": "{{keys}} kaydedilemedi (geçersiz veya başka bir uygulama tarafından kullanılıyor)"
       }
-    },
-    "skip-disliked-songs": {
-      "description": "Beğenmediğin şarkıları atlar",
-      "name": "Beğenmediklerini Atla"
     },
     "skip-silences": {
       "description": "Şarkılardaki sessiz bölümleri otomatik olarak atlar",
       "name": "Sessizlikleri Atla",
       "settings": {
-        "only-skip-beginning": "Yalnızca parçanın başlangıcındaki sessizliği atla",
         "onlySkipBeginning": {
           "label": "Yalnızca parçanın başlangıcındaki sessizliği atla"
         }
@@ -1165,7 +1666,6 @@
       "description": "Giriş/Çıkış gibi müzik olmayan kısımları veya müzik videolarında şarkının çalmadığı kısımları otomatik olarak atlar",
       "name": "SponsorBlock",
       "settings": {
-        "categories": "Atlanacak bölümler",
         "category": {
           "sponsor": "Sponsor",
           "intro": "Giriş",
@@ -1174,27 +1674,45 @@
           "selfpromo": "Kendini tanıtma",
           "music_offtopic": "Müzik dışı bölüm"
         },
-        "api-url": "API URL'si",
         "sponsor": {
-          "label": "Sponsor"
+          "label": "Sponsor",
+          "description": "Ücretli tanıtımlar."
         },
         "intro": {
-          "label": "Giriş"
+          "label": "Giriş",
+          "description": "Ara bölümler ve giriş animasyonları."
         },
         "outro": {
-          "label": "Çıkış"
+          "label": "Çıkış",
+          "description": "Son kartları ve jenerikler."
         },
         "interaction": {
-          "label": "Etkileşim hatırlatması"
+          "label": "Etkileşim hatırlatması",
+          "description": "“Beğen ve abone ol”."
         },
         "selfpromo": {
-          "label": "Kendini tanıtma"
+          "label": "Kendini tanıtma",
+          "description": "Ürünler, bağışlar ve teşekkürler."
         },
         "music_offtopic": {
-          "label": "Müzik dışı bölüm"
+          "label": "Müzik dışı bölüm",
+          "description": "Müzik videolarındaki konuşmalar, skeçler ve girişler."
         },
         "apiURL": {
-          "label": "API URL'si"
+          "label": "API URL'si",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "Önizlemeler ve özetler",
+          "description": "Yaklaşan içeriklerin önizlemeleri."
+        },
+        "filler": {
+          "label": "Konudan sapan dolgu lafları",
+          "description": "Konu dışı şakalar ve sapmalar."
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "İlerleme çubuğunda bölümleri göster",
+          "description": "Alınan segmentleri arama çubuğuna kategorilerine göre renklendirerek çizer."
         }
       }
     },
@@ -1205,217 +1723,6 @@
         "not-found": "⚠️ Bu şarkı için şarkı sözleri bulunamadı."
       },
       "menu": {
-        "convert-chinese-character": {
-          "label": "Çince karakterleri çevir",
-          "submenu": {
-            "disabled": {
-              "label": "Devre dışı bırak",
-              "tooltip": "Çince karakterleri çevirmeyi devre dışı bırak"
-            },
-            "simplified-to-traditional": {
-              "label": "Basitleştirilmişten Geleneksele",
-              "tooltip": "Basitleştirilmiş Ç*nceyi Geleneksel Ç*nceye Çevir"
-            },
-            "traditional-to-simplified": {
-              "label": "Gelenekselden Basitleştirilmişe",
-              "tooltip": "Geleneksel Çince'yi Basitleştirilmiş Çince'ye dönüştür"
-            }
-          },
-          "tooltip": "Çince karakterleri Geleneksel veya Basitleştirilmiş Çinceye dönüştür"
-        },
-        "default-text-string": {
-          "label": "Şarkı sözleri arasında varsayılan karakter",
-          "tooltip": "Şarkı sözleri arasındaki boşluk için kullanılacak varsayılan karakteri seçin"
-        },
-        "line-effect": {
-          "label": "Çizgi etkisi",
-          "submenu": {
-            "fancy": {
-              "label": "Süslü",
-              "tooltip": "Mevcut satırda büyük, uygulama benzeri efektler kullan"
-            },
-            "focus": {
-              "label": "odak",
-              "tooltip": "Yalnızca geçerli satırı beyaz yapın"
-            },
-            "offset": {
-              "label": "telafi etmek,ofset",
-              "tooltip": "Geçerli satırın sağındaki ofset"
-            },
-            "scale": {
-              "label": "ölçek",
-              "tooltip": "Geçerli satırı ölçeklendirir"
-            }
-          },
-          "tooltip": "Geçerli satıra uygulanacak efekti seçin"
-        },
-        "precise-timing": {
-          "label": "Şarkı sözlerini mükemmel şekilde senkronize edin",
-          "tooltip": "Bir sonraki satırın görüntülenmesini milisaniyesine kadar hesaplayın (performans üzerinde küçük bir etkisi olabilir)"
-        },
-        "preferred-provider": {
-          "label": "Tercih edilen Sağlayıcı",
-          "none": {
-            "label": "Hiçbiri",
-            "tooltip": "Varsayılan sağlayıcı yok"
-          },
-          "tooltip": "Kullanmak İçin varsayılan sağlayıcıyı seçin"
-        },
-        "romanization": {
-          "label": "Sözleri Romanize Et",
-          "tooltip": "Sözler başka bir dilde gözüküyorsa, Latin versiyonunu dene."
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "Kesin olmasa bile şarkı sözlerini gösterin",
-          "tooltip": "Şarkı bulunamazsa, eklenti farklı bir arama sorgusuyla tekrar dener. \nİkinci denemenin sonucu tam olmayabilir."
-        },
-        "show-time-codes": {
-          "label": "Zaman kodlarını göster",
-          "tooltip": "Şarkı sözlerinin yanında zaman kodlarını gösterin"
-        },
-        "lyrics-font-size": {
-          "label": "Şarkı sözü yazı tipi boyutu",
-          "submenu": {
-            "large": {
-              "label": "Büyük",
-              "tooltip": "Orijinal daha büyük şarkı sözü boyutunu kullan"
-            },
-            "medium": {
-              "label": "Orta",
-              "tooltip": "Dengeli bir şarkı sözü boyutu kullan"
-            },
-            "small": {
-              "label": "Küçük",
-              "tooltip": "Daha kompakt bir şarkı sözü boyutu kullan"
-            }
-          },
-          "tooltip": "Şarkı sözü metninin ne kadar büyük olacağını seçin"
-        },
-        "translation": {
-          "clear-cache": {
-            "label": "Çeviri önbelleğini temizle",
-            "tooltip": "Diskte depolanan tüm önbelleğe alınmış çevirileri sil"
-          },
-          "configure": {
-            "label": "API anahtarını ve modeli yapılandır…",
-            "tooltip": "Sağlayıcıya özel çeviri seçeneklerini ayarla"
-          },
-          "enabled": {
-            "label": "Çeviriyi etkinleştir",
-            "tooltip": "Her orijinal şarkı sözü satırının altında çevrilmiş bir satır göster"
-          },
-          "label": "Şarkı sözü çevirisi",
-          "provider": {
-            "label": "Sağlayıcı",
-            "tooltip": "Çeviri için hangi hizmetin kullanılacağı"
-          },
-          "providers": {
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-label": "Yerel Anthropic Messages API'sini kullanır.",
-              "prompt-title": "Anthropic ayarları"
-            },
-            "gemini": {
-              "name": "Google Gemini",
-              "prompt-label": "Google Generative Language API (generateContent) kullanır.",
-              "prompt-title": "Gemini ayarları"
-            },
-            "google-translate": {
-              "host": "Ana makine",
-              "name": "Google Çeviri",
-              "prompt-label": "Resmi olmayan ücretsiz Google Translate uç noktasını kullanır. API anahtarı gerekmez, ancak Google hız sınırlaması uygulayabilir.",
-              "prompt-title": "Google Translate ayarları"
-            },
-            "local-cli": {
-              "command": "Komut",
-              "engine": "Yerel CLI",
-              "engine-claude": "Claude Code",
-              "engine-codex": "Codex",
-              "engine-gemini": "Gemini CLI",
-              "name": "Yerel CLI",
-              "prompt-label": "Yerel olarak oturum açmış Claude Code, Codex veya Gemini CLI kullan. Komut ve model otomatiktir; CLI kendi varsayılan oturumunu kullanır.",
-              "prompt-title": "Yerel CLI ayarları",
-              "timeout": "Zaman aşımı saniyesi (15-600)"
-            },
-            "openai-compatible": {
-              "api-mode": "API modu (responses / auto / chat-completions)",
-              "base-url": "Temel URL",
-              "name": "OpenAI uyumlu",
-              "prompt-label": "Ollama dahil OpenAI uyumlu sunucuları kullan (base URL http://127.0.0.1:11434/v1, API modu auto veya chat-completions).",
-              "prompt-title": "OpenAI uyumlu ayarlar"
-            },
-            "shared": {
-              "api-key": "API anahtarı",
-              "model": "Model"
-            }
-          },
-          "target-language": {
-            "label": "Hedef dil",
-            "options": {
-              "ar": "العربية",
-              "auto": "Uygulama dilini takip et",
-              "bg": "Български",
-              "bn": "বাংলা",
-              "cs": "Čeština",
-              "da": "Dansk",
-              "de": "Deutsch",
-              "el": "Ελληνικά",
-              "en": "English",
-              "es": "Español",
-              "fa": "فارسی",
-              "fi": "Suomi",
-              "fil": "Filipino",
-              "fr": "Français",
-              "he": "עברית",
-              "hi": "हिन्दी",
-              "hr": "Hrvatski",
-              "hu": "Magyar",
-              "id": "Bahasa Indonesia",
-              "it": "Italiano",
-              "ja": "日本語",
-              "ko": "한국어",
-              "lt": "Lietuvių",
-              "mr": "मराठी",
-              "ms": "Bahasa Melayu",
-              "nl": "Nederlands",
-              "no": "Norsk",
-              "pl": "Polski",
-              "pt-BR": "Português (Brasil)",
-              "pt-PT": "Português (Portugal)",
-              "ro": "Română",
-              "ru": "Русский",
-              "sk": "Slovenčina",
-              "sr": "Српски",
-              "sv": "Svenska",
-              "sw": "Kiswahili",
-              "ta": "தமிழ்",
-              "te": "తెలుగు",
-              "th": "ไทย",
-              "tr": "Türkçe",
-              "uk": "Українська",
-              "ur": "اردو",
-              "vi": "Tiếng Việt",
-              "zh-CN": "简体中文",
-              "zh-TW": "繁體中文"
-            },
-            "tooltip": "Şarkı sözlerinin çevrileceği dil"
-          },
-          "tooltip": "Şarkı sözlerini çevir ve çevrilen sonucu satır satır göster"
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "YTM şarkı sözlerini proxy olmadan kullan",
-          "tooltip": "YTM tarama proxy'sini atla ve uygulamanın kimliği doğrulanmış oturumunu kullanarak doğrudan \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063'i çağır. Ağınıza/bölgenize güveniyorsanız ve doğrudan tarama çağrılarına izin veriyorsanız kullanışlıdır."
-        },
-        "show-custom-search-button": {
-          "label": "Özel arama düğmesini göster",
-          "tooltip": "Şarkı sözü seçicide, mevcut şarkı için arama sorgusunu ve sanatçıyı değiştirmenizi sağlayan bir arama düğmesi göster."
-        },
-        "provider-priority": {
-          "tooltip": "Sağlayıcılar bu sırayla denenir: geçerli şarkı için şarkı sözü bulunan ilk sağlayıcı kazanır. Yeniden sıralamak için okları kullanın."
-        },
-        "prefer-synced": {
-          "tooltip": "Herhangi bir şarkı sözü olan ilk sağlayıcı yerine, listede zamanla senkronize şarkı sözü olan ilk sağlayıcıyı seç."
-        },
         "previous-provider": {
           "tooltip": "Önceki sağlayıcı"
         },
@@ -1430,9 +1737,6 @@
         },
         "unstar-provider": {
           "tooltip": "Bu sağlayıcıyı bu şarkıya sabitlemeyi bırak."
-        },
-        "use-priority-list": {
-          "tooltip": "Aşağıdaki sırayla sağlayıcıları dene. Bunu kapatırsanız kararı şarkı sözleri versin: şarkı için en iyi söz hangi sağlayıcıdaysa o kazanır."
         }
       },
       "name": "Senkronize Şarkı Sözleri",
@@ -1440,31 +1744,385 @@
         "fetching": "Getiriliyor...",
         "normal": "Refetch şarkı sözleri"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Süre uyuşmazlığı nedeniyle şarkı sözleri senkronize olmayabilir.",
-        "inexact": "⚠️ - Bu şarkının sözleri tam olmayabilir",
-        "instrumental": "⚠️ - Bu enstrümantal bir şarkıdır"
-      },
       "settings": {
-        "precise-timing": "Kesin zamanlama",
-        "show-inexact": "Kesin olmayan şarkı sözlerini göster",
-        "show-time-codes": "Zaman kodlarını göster",
-        "romanization": "Şarkı sözlerini romanize et",
-        "line-effect": "Satır efekti",
-        "effect": {
-          "fancy": "Süslü",
-          "scale": "Ölçek",
-          "offset": "Ofset",
-          "focus": "Odak"
+        "preferredProvider": {
+          "label": "Tercih edilen sağlayıcı",
+          "description": "Eşit derecede zengin şarkı sözlerine sahip sağlayıcılar arasındaki eşitliği bozar; tür sırası yine de önceliklidir.",
+          "options": {
+            "auto": "Mevcut en iyi",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "Senkronize şarkı sözlerini tercih et",
-        "provider-priority": "Sağlayıcı Önceliği",
-        "use-priority-list": "Öncelik listesini kullan"
-      }
+        "lineEffect": {
+          "label": "Mevcut satır efekti",
+          "options": {
+            "fancy": "Şık (parıltı)",
+            "scale": "Ölçek",
+            "offset": "Ofset",
+            "focus": "Odakla (diğerlerini bulanıklaştır)"
+          }
+        },
+        "gapText": {
+          "label": "Enstrümantal aralar",
+          "options": {
+            "dots": "Animasyonlu noktalar",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "Özel"
+          }
+        },
+        "showTimeCodes": {
+          "label": "Zaman kodlarını göster"
+        },
+        "offsetMs": {
+          "label": "Zamanlama ofseti",
+          "description": "Pozitif değerler satırların daha erken görünmesini sağlar."
+        },
+        "romanization": {
+          "label": "Şarkı sözlerini Romacalaştır"
+        },
+        "convertChinese": {
+          "label": "Çince karakterler",
+          "options": {
+            "off": "Olduğu gibi tut",
+            "s2t": "Basitleştirilmiş → Geleneksel",
+            "t2s": "Geleneksel → Basitleştirilmiş"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "Tam eşleşme olmasa bile sözleri göster",
+          "description": "Daha esnek aramaları da dene; bazen şarkının farklı bir versiyonuyla eşleşebilir."
+        },
+        "usePriorityList": {
+          "label": "Sağlayıcı sırasını takip et",
+          "description": "En zengin sonuç yerine aşağıdaki listeyi kullan: sıradaki sözleri olan ilk sağlayıcı seçilir. Sağlayıcılar sonuç kalitesine göre (kelime senkronizasyonlu, zaman senkronizasyonlu, resmi çeviriler) sıralanır ve tercih edilen sağlayıcı eşitlikleri bozar."
+        },
+        "providerPriority": {
+          "label": "Sağlayıcı sırası",
+          "description": "Sıra takip edildiğinde yukarıdan aşağıya doğru denenir, aksi takdirde eşitlikleri bozmak için kullanılır. Listede yer almayan sağlayıcılar en son denenir.",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "Kesin satır zamanlaması",
+          "description": "Bir satırı kendi bitiş zamanında sonlandır. Kapalı konumda, bir sonraki satır başlayana kadar vurgulu kalmasını sağlar; bu da kesik zamanlamaları olan sağlayıcıları daha akıcı hale getirir."
+        },
+        "lyricsFontSize": {
+          "label": "Söz boyutu",
+          "options": {
+            "small": "Küçük",
+            "medium": "Orta",
+            "large": "Büyük"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "Özel aramayı göster",
+          "description": "Söz seçicide, mevcut şarkı için kendi başlık ve sanatçınla arama yapmanı sağlayan ve şarkı başına hatırlanan bir düğme."
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "Proxy olmadan \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 sözleri",
+          "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063'in kendi sözlerini halka açık gözatma proxy'si üzerinden değil, doğrudan al. Kapalı konumda önce proxy'ye sorar ve ardından doğrudan isteğe geçer."
+        },
+        "translationEnabled": {
+          "label": "Sözleri çevir",
+          "description": "Sözler sekmesinde gösterilen sözleri çevir ve uygulamanın API'sinin istek üzerine çevirmesine izin ver."
+        },
+        "translationProvider": {
+          "label": "Çeviri sağlayıcısı",
+          "options": {
+            "openai-compatible": "OpenAI uyumlu",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "Yerel CLI",
+            "google-translate": "Google Çeviri"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "Şuna çevir",
+          "description": "Uygulamanın varsayılan dili. Zaten bu dildeki şarkı sözlerini çevirmek, onları değiştirmeden döndürür.",
+          "options": {
+            "auto": "Uygulama dili",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "OpenAI uyumlu temel URL",
+          "description": "Herhangi bir OpenAI uyumlu sunucu; /responses ve /chat/completions desteklenir."
+        },
+        "openaiApiKey": {
+          "label": "API anahtarı"
+        },
+        "openaiModel": {
+          "label": "Model"
+        },
+        "openaiApiMode": {
+          "label": "API modu",
+          "options": {
+            "auto": "Otomatik",
+            "responses": "Yanıtlar API'si",
+            "chat-completions": "Sohbet tamamlamaları"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "Anthropic API anahtarı"
+        },
+        "anthropicModel": {
+          "label": "Anthropic modeli"
+        },
+        "geminiApiKey": {
+          "label": "Gemini API anahtarı"
+        },
+        "geminiModel": {
+          "label": "Gemini modeli"
+        },
+        "localCliEngine": {
+          "label": "Yerel CLI",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "Komut",
+          "description": "Çalıştırılacak yürütülebilir dosya (varsayılan: motorun komutu)."
+        },
+        "localCliModel": {
+          "label": "Model",
+          "description": "CLI'ye iletilen isteğe bağlı model."
+        },
+        "localCliTimeoutSeconds": {
+          "label": "Zaman Aşımı"
+        },
+        "googleTranslateHost": {
+          "label": "Google Çeviri sunucusu",
+          "description": "translate.google.co.jp gibi bölgesel bir sunucu veya kendi Google Çeviri aynanız."
+        },
+        "lyricsTypePriority": {
+          "label": "Şarkı sözü türü sırası",
+          "description": "Şarkı sözleri bu sırayla türe göre seçilir: kelime kelime bir sonuç, zaman senkronlu bir sonuçtan, düz metin bloğundan ise önce tercih edilir. Aynı tür şarkı sözlerine sahip sağlayıcılar, sağlayıcı sırasına göre seçilir.",
+          "options": {
+            "word": "Kelime kelime",
+            "synced": "Zaman senkronlu",
+            "plain": "Düz"
+          }
+        },
+        "lyricsStyle": {
+          "label": "Şarkı sözü stili",
+          "description": "Apple Music, şarkı sözlerini uygulamanın kendi kelime kelime karaoke görüntüleyicisiyle çizer. Satır efektleri ve şarkı sözü boyutu yalnızca standart stil için geçerlidir.",
+          "options": {
+            "standard": "Standart",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "Özel kesme metni",
+          "description": "Bir satırın sözleri olmadığında yukarıdaki seçimin yerine gösterilir; seçimi korumak için boş bırakın.",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "Japonca"
+        },
+        "romanizeKorean": {
+          "label": "Korece"
+        },
+        "romanizeChinese": {
+          "label": "Çince"
+        },
+        "romanizeThai": {
+          "label": "Tayca"
+        },
+        "romanizeBengali": {
+          "label": "Bengalce"
+        },
+        "romanizeHindi": {
+          "label": "Hintçe"
+        },
+        "romanizeArabic": {
+          "label": "Arapça"
+        },
+        "romanizeHebrew": {
+          "label": "İbrani"
+        },
+        "romanizeCyrillic": {
+          "label": "Kiril"
+        },
+        "romanizationMigrated": {
+          "label": "Romanizasyon ayarları taşındı"
+        },
+        "romanizeTamil": {
+          "label": "Tamilce"
+        },
+        "romanizeTelugu": {
+          "label": "Telugu"
+        },
+        "romanizeKannada": {
+          "label": "Kannada"
+        },
+        "romanizeMalayalam": {
+          "label": "Malayalam"
+        },
+        "romanizeGujarati": {
+          "label": "Gujarati"
+        },
+        "romanizePunjabi": {
+          "label": "Pencapça"
+        },
+        "romanizeOdia": {
+          "label": "Odia"
+        },
+        "romanizePersian": {
+          "label": "Farsça"
+        },
+        "romanizeUrdu": {
+          "label": "Urduca"
+        },
+        "romanizeGreek": {
+          "label": "Yunanca"
+        },
+        "romanizeArmenian": {
+          "label": "Ermence"
+        },
+        "romanizeGeorgian": {
+          "label": "Gürcüce"
+        },
+        "romanizationScripts": {
+          "label": "Diller",
+          "description": "Bu yazı sistemleriyle yazılmış şarkı sözlerinin orijinalinin altında romanize edilmiş bir satırı bulunur.",
+          "options": {
+            "ja": "Japonca",
+            "ko": "Korece",
+            "zh": "Çince",
+            "th": "Tayca",
+            "bn": "Bengalce",
+            "hi": "Hintçe",
+            "ta": "Tamilce",
+            "te": "Telugu",
+            "kn": "Kannada",
+            "ml": "Malayalam",
+            "gu": "Gujarati",
+            "pa": "Pencapça",
+            "or": "Odia",
+            "ar": "Arapça",
+            "fa": "Farsça",
+            "ur": "Urdu",
+            "he": "İbrani",
+            "el": "Yunanca",
+            "hy": "Ermenice",
+            "ka": "Gürcüce",
+            "ru": "Kiril"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "Romanizasyon dilleri taşındı"
+        },
+        "convertJapanese": {
+          "label": "Japonca karakterler",
+          "description": "Kuroshiro, kanji'leri sözlük okunuşlarıyla değiştirir. İsimler ve belirsiz kelimeler yanlış okunabilir; Japonca sözlük (yaklaşık 17 MB) ilk kullanımda indirilir.",
+          "options": {
+            "off": "Olduğu gibi tut",
+            "hiragana": "Kanji → Hiragana",
+            "katakana": "Kanji → Katakana"
+          }
+        }
+      },
+      "nothing-playing": "Oynatılan bir şey yok",
+      "found": {
+        "words": "Kelime senkronlu şarkı sözleri",
+        "synced": "Senkronlu şarkı sözleri",
+        "plain": "Zaman senkronlu olmayan şarkı sözleri"
+      },
+      "picker": "Şarkı sözü sağlayıcısı",
+      "star": "Bu şarkı için her zaman {{provider}} kullan",
+      "custom-search": {
+        "open": "Kendi başlık ve sanatçınla ara",
+        "title": "Başlık",
+        "artist": "Sanatçı",
+        "clear": "Temizle",
+        "cancel": "İptal et",
+        "submit": "Ara"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "Çeviri önbelleğini temizle",
+          "description": "Diskte saklanan tüm önbelleklenmiş çeviriler silindi.",
+          "done": "{{count}} önbelleklenmiş çeviri silindi"
+        }
+      },
+      "resume": "Mevcut satıra geri dön",
+      "instrumental": "Enstrümantal"
     },
     "taskbar-mediacontrol": {
       "description": "Windows görev çubuğu üzerinden oynatmayı kontrol edebilmenize olanak sağlar",
-      "name": "Görev Çubuğu Medya Kontrolü"
+      "name": "Görev Çubuğu Medya Kontrolü",
+      "pause": "Duraklat",
+      "play": "Oynat",
+      "dislike": "Beğenme",
+      "like": "Beğen"
     },
     "touchbar": {
       "description": "macOS kullanıcıları için bir TouchBar widget'ı ekler",
@@ -1472,33 +2130,11 @@
     },
     "transparent-player": {
       "description": "Uygulama penceresini şeffaf yapar",
-      "menu": {
-        "opacity": {
-          "label": "Opaklık",
-          "submenu": {
-            "percent": "%{{opacity}}"
-          }
-        },
-        "type": {
-          "label": "Tür",
-          "submenu": {
-            "acrylic": "Akrilik",
-            "content": "İçerik",
-            "fullscreen-ui": "Tam Ekran Kullanıcı Arayüzü",
-            "mica": "Mika",
-            "none": "Hiçbiri",
-            "tabbed": "Sekmeli",
-            "under-page": "Sayfanın alt kısmı",
-            "under-window": "Pencerenin alt kısmı",
-            "window": "Pencere"
-          }
-        }
-      },
       "name": "Şeffaf Oynatıcı",
       "settings": {
-        "type-description": "Pencere saydamlığı için kullanılan arka plan malzemesi",
         "opacity": {
-          "label": "Opaklık"
+          "label": "Opaklık",
+          "description": "Masaüstünün ne kadarının pencerenin arkasından göründüğü"
         },
         "type": {
           "label": "Tür",
@@ -1515,11 +2151,20 @@
             "none": "Hiçbiri"
           }
         }
+      },
+      "menu": {
+        "settings": "Şeffaf oynatıcı ayarları…"
       }
     },
     "tuna-obs": {
       "description": "OBS eklentisi Tuna ile entegrasyon sağlar",
-      "name": "Tuna OBS"
+      "name": "Tuna OBS",
+      "settings": {
+        "port": {
+          "label": "Tuna portu",
+          "description": "Tuna'nın web sunucusu kaynağının OBS'teki portu."
+        }
+      }
     },
     "unobtrusive-player": {
       "description": "Müzik oynatıcının şarkı çalarken saçmalamasını engeller",
@@ -1527,29 +2172,11 @@
     },
     "video-toggle": {
       "description": "Video/Şarkı modu arasında geçiş yapmak için bir düğme ekler. ayrıca isteğe bağlı olarak tüm video sekmesini kaldırabilir",
-      "menu": {
-        "align": {
-          "label": "Hizalama",
-          "submenu": {
-            "left": "Sol",
-            "middle": "Orta",
-            "right": "Sağ"
-          }
-        },
-        "force-hide": "Video sekmesini kaldırmaya zorla",
-        "mode": {
-          "label": "Mod",
-          "submenu": {
-            "custom": "Özel Ayar",
-            "disabled": "Devre dışı",
-            "native": "Yerel geçiş"
-          }
-        }
-      },
       "name": "Video Geçiş",
       "templates": {
         "button-song": "Şarkı",
-        "button-video": "Video"
+        "button-video": "Video",
+        "group": "Göster"
       },
       "settings": {
         "mode": {
@@ -1569,36 +2196,154 @@
           }
         },
         "forceHide": {
-          "label": "Video sekmesini kaldırmaya zorla"
+          "label": "Video sekmesini kaldırmaya zorla",
+          "description": "Sıra ve şarkı sözleri tüm oynatıcı sayfasını kaplar."
+        },
+        "hideVideo": {
+          "label": "Video yerine kapak sanatını göster",
+          "description": "Anahtarı kullandığınızda hatırlanır."
         }
+      },
+      "menu": {
+        "open": "Video geçiş ayarları…"
       }
     },
     "visualizer": {
       "description": "Oynatıcıya bir görselleştirici ekler",
-      "menu": {
-        "visualizer-type": "Görselleştirici Tipi"
-      },
       "name": "Görselleştirici",
       "settings": {
         "preset": {
-          "label": "Ön ayar"
+          "label": "Ön ayar",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "Karışım süresi",
-        "effect": "Efekt",
-        "accuracy": "Doğruluk",
-        "max-height": "Maksimum yükseklik",
-        "max-size": "Maksimum boyut",
-        "line-width": "Çizgi genişliği",
-        "color": "Renk",
-        "shadow-blur": "Gölge bulanıklığı",
-        "shadow-color": "Gölge rengi",
-        "fade-side": "Kenarları soluklaştır",
-        "prettify": "Güzelleştir",
-        "prettify-description": "Çubukları kenarlara doğru incelt",
-        "dottify": "Noktalı yap",
-        "dottify-description": "Sürekli çizgi yerine noktalar çiz",
-        "horizontal-align": "Yatay hizalama",
-        "vertical-align": "Dikey hizalama",
         "blendTimeInSeconds": {
           "label": "Karışım süresi"
         },
@@ -1612,13 +2357,15 @@
           "label": "Çizgi genişliği"
         },
         "vudioColor": {
-          "label": "Renk"
+          "label": "Renk",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "Gölge bulanıklığı"
         },
         "vudioShadowColor": {
-          "label": "Gölge rengi"
+          "label": "Gölge rengi",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "Kenarları soluklaştır"
@@ -1632,11 +2379,112 @@
           "description": "Sürekli çizgi yerine noktalar çiz"
         },
         "vudioHorizontalAlign": {
-          "label": "Yatay hizalama"
+          "label": "Yatay hizalama",
+          "options": {
+            "left": "Sol",
+            "center": "Orta",
+            "right": "Sağ"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "Dikey hizalama"
+          "label": "Dikey hizalama",
+          "options": {
+            "top": "Üst",
+            "middle": "Orta",
+            "bottom": "Alt"
+          }
+        },
+        "type": {
+          "label": "Görselleştirici",
+          "options": {
+            "butterchurn": "Milkdrop (tereyağı çırpan)",
+            "bars": "Çubuklar",
+            "wave": "Dalga",
+            "vudio": "Vudio",
+            "wavy": "Dalgalı",
+            "circles": "Daireler",
+            "experimental": "Deneysel",
+            "spider-verse": "Örümcek Evreni",
+            "disco-ball": "Disko topu",
+            "snowfall": "Kar yağışı",
+            "retro-bars": "Retro çubuklar"
+          }
+        },
+        "songTitle": {
+          "label": "Parça değiştiğinde başlığını göster"
+        },
+        "vudioEffect": {
+          "label": "Efekt",
+          "options": {
+            "lighting": "Aydınlatma",
+            "waveform": "Dalga formu",
+            "circlewave": "Dairesel dalga",
+            "circlebar": "Dairesel çubuklar"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "Doğruluk",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "Animasyonlar",
+          "description": "Wave animasyonlarının JSON listesi ({ type, config }), pear-desktop'taki gibi: Küpler, Daireler, Çizgiler, Küre, Yaylar, Çiçek, Kare, Döner masa, Dalga, Parıltı."
+        },
+        "wavyLineWidth": {
+          "label": "Çizgi genişliği"
+        },
+        "barsVariant": {
+          "label": "Varyant",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Vurgu",
+            "palette": "Palet",
+            "dancing-palette": "Dans eden palet"
+          }
+        },
+        "barsBarWidth": {
+          "label": "Çubuk genişliği"
+        },
+        "barsGap": {
+          "label": "Çubuk aralığı"
+        },
+        "circlesVariant": {
+          "label": "Varyant",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Vurgu",
+            "palette": "Palet",
+            "party": "Parti",
+            "bubbles": "Kabarcıklar",
+            "twice": "İki Kat",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "Varyant",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "Duyarlılık"
         }
+      },
+      "menu": {
+        "settings": "Görselleştirici ayarları"
       }
     },
     "audio-only": {
@@ -1650,10 +2498,17 @@
       },
       "name": "Oynatma Kurtarma",
       "settings": {
-        "stall-timeout": "Takılma zaman aşımı",
-        "stall-timeout-description": "Oynatmanın bir kurtarma denemesinden önce ne kadar süre ilerleme kaydetmeden kalabileceği",
-        "max-retries": "Maksimum yeniden deneme",
-        "max-retries-description": "Sonraki parçaya geçmeden önceki kurtarma denemesi sayısı"
+        "stallTimeoutMs": {
+          "label": "Duraksama zaman aşımı",
+          "description": "Oynatma yeniden başlatılmadan önce ne kadar süre ilerleme kaydedemeyebilir."
+        },
+        "maxRetries": {
+          "label": "Atlamadan önceki denemeler",
+          "description": "Bu kadar kurtarma denemesinden sonra parça atlanır; bir saniyelik temiz oynatma sayacı sıfırlar."
+        },
+        "logToConsole": {
+          "label": "Konsola kaydet"
+        }
       }
     },
     "playlist-search": {
@@ -1684,10 +2539,6 @@
       "description": "Komutları çalıştırmak için arama kutusuna / yazın; bağımsız değişkenleri için otomatik tamamlama vardır",
       "name": "Arama Komutları",
       "settings": {
-        "open-keybind": "Açma kısayolu",
-        "open-keybind-description": "Electron tarzı hızlandırıcı, örn. CmdOrCtrl+/ veya Alt+Space",
-        "open-shortcut": "Arama kutusunu her yerden aç",
-        "open-shortcut-description": "Spotlight gibi, arama kutusunu doğrudan komut modunda açar. Tekrar basıldığında kapanır.",
         "openShortcut": {
           "label": "Arama kutusunu her yerden aç",
           "description": "Spotlight gibi, arama kutusunu doğrudan komut modunda açar. Tekrar basıldığında kapanır."
@@ -1712,38 +2563,183 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "Telaffuzu dahil et",
         "includePronunciation": {
-          "label": "Telaffuzu dahil et"
+          "label": "Telaffuzu dahil et",
+          "description": "Şarkı sözlerinde varsa romanize edilmiş satırı kullan."
+        },
+        "maxLength": {
+          "label": "Maksimum uzunluk",
+          "description": "Menü çubuğunda gösterilen karakter sayısı; 0 başlığı gizler."
         }
+      },
+      "name": "Durum çubuğu şarkı sözleri",
+      "description": "Mevcut senkronize şarkı sözü satırını macOS menü çubuğunda gösterir. Senkronize şarkı sözleri gerektirir.",
+      "menu": {
+        "max-length": "Maksimum uzunluk"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "Çoklu Cihaz Açılır Penceresini Kapat",
       "description": "Başka bir cihazda oynatma başladığında görünen \"Bu cihazda dinle\" açılır penceresini otomatik olarak kapatır."
     },
-    "memory-saver": {
-      "description": "Pencere gizliyken işleyicinin kaynak önbellekleri bir eşiği aştığında bunları temizler",
-      "name": "Bellek Tasarrufu",
+    "media-controls": {
+      "name": "Medya kontrolleri",
+      "description": "Oynatmayı masaüstünüzün medya bileşenleri ve tuşları (MPRIS) üzerinden kontrol edin."
+    },
+    "tray": {
+      "name": "Sistem tepsisi simgesi",
+      "description": "Oynatma kontrolleri ve sistem tepsisindeki mevcut parça.",
       "settings": {
-        "threshold": "Önbellek eşiği",
-        "threshold-description": "Pencere gizliyken canlı bellek kullanımı bunu aştığında önbellekleri temizle",
-        "thresholdMB": {
-          "label": "Önbellek eşiği",
-          "description": "Pencere gizliyken canlı bellek kullanımı bunu aştığında önbellekleri temizle"
+        "closeToTray": {
+          "label": "Tepsiye yakın",
+          "description": "Pencereyi kapatmak müziğin arka planda çalmaya devam etmesini sağlar."
+        },
+        "clickToToggle": {
+          "label": "Tıklamak pencereyi açar/kapar"
+        },
+        "clickPlayPause": {
+          "label": "Tıklamak oynatır ve duraklatır"
+        },
+        "moveToCurrentDesktop": {
+          "label": "Pencereyi mevcut masaüstünde göster"
+        },
+        "forceWhiteIcons": {
+          "label": "Beyaz tepsi simgelerini zorla kullan"
+        },
+        "clickAction": {
+          "label": "Tıklama eylemi",
+          "description": "Tepsi simgesine tıklamanın ne yaptığı.",
+          "options": {
+            "toggle": "Pencereyi aç/kap",
+            "play-pause": "Oynat veya duraklat"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "Tıklama eylemi taşındı"
+        },
+        "showAtStartup": {
+          "label": "Başlatırken pencereyi göster",
+          "description": "Kapalı: tepside gizli başlar (Tepsi simgesi eklentisi gerektirir; aksi takdirde pencere normal şekilde gösterilir)."
+        },
+        "startupMigrated": {
+          "label": "Başlatma ayarı taşındı"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "Yapay zeka kalitesizliğini atla",
+      "description": "Anahtar kelimeler, kendi listeleriniz ve bir topluluk listesi kullanarak yapay zeka tarafından oluşturulan parçaları atlar ve gizler.",
+      "settings": {
+        "hideInPages": {
+          "label": "Sayfalarda gizle",
+          "description": "İşaretlenmiş parçaları arama, ana sayfa, keşfet, kütüphane ve çalma listelerinde gizler."
+        },
+        "reportFeedback": {
+          "label": "Öneriler için \"İlgilenmiyorum\" gönder",
+          "description": "İşaretlenmiş ana sayfa ve keşfet kartları için kalıcı geri bildirim gönderir. Yavaş, sınırlı ve varsayılan olarak kapalıdır."
+        },
+        "communityList": {
+          "label": "Topluluk listesini kullan",
+          "description": "İndirilmiş işaretlenmiş kanal ve parça listesiyle eşleşir."
+        },
+        "keywords": {
+          "label": "Engellenmiş anahtar kelimeler",
+          "description": "Başlığı veya kanal adında bu kelimelerden birini tam kelime olarak içeren parçaları atlar (örneğin, “AI cover”).",
+          "placeholder": "AI cover"
+        },
+        "userBlock": {
+          "label": "Engellenmiş kanallar",
+          "description": "Her zaman filtrelenen kanal kimlikleri (UC…), parça kimlikleri veya tam kanal adları.",
+          "placeholder": "UC…, parça kimliği veya kanal adı"
+        },
+        "userAllow": {
+          "label": "İzin verilen kanallar",
+          "description": "Asla filtrelenmeyecek kanal kimlikleri (UC…), bir parça kimliği veya tam kanal adları. Bunlar her zaman listelerden ve anahtar kelimelerden önce gelir.",
+          "placeholder": "UC…, parça kimliği veya kanal adı"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "Listeyi şimdi indir",
+          "description": "Topluluk listesini yeniden alır."
+        },
+        "clearCache": {
+          "label": "Kaydedilen verileri temizle",
+          "description": "Kaydedilmiş listeyi, son eşleşmeleri ve geri bildirim geçmişini kaldırır."
+        },
+        "showRecent": {
+          "label": "Son zamanlarda filtrelenenleri göster",
+          "description": "En son eşleşmeleri kimlikleriyle birlikte bu eklentinin durum satırında gösterir."
+        },
+        "allowRecent": {
+          "label": "En yeni son eşleşmeye izin ver",
+          "description": "“Son zamanlarda filtrelenenleri göster” bölümündeki en yeni girdiyi İzin verilen kanallara ekler ve onu unutur."
+        },
+        "removeRecent": {
+          "label": "En yeni son eşleşmeyi unut",
+          "description": "“Son zamanlarda filtrelenenleri göster” bölümündeki en yeni girdiyi izin vermeden kaldırır."
+        }
+      },
+      "status": {
+        "downloading": "İndiriliyor…",
+        "none": "Şu anda yüklenmiş bir liste yok.",
+        "summary": "Yüklendi: {{channels}} kanal, {{tracks}} parça (liste tarihi: {{date}}).",
+        "recent-none": "Henüz hiçbir şey filtrelenmedi.",
+        "recent": "Son zamanlarda filtrelenenler ({{count}}): {{entries}}",
+        "recent-unknown": "“{{id}}” son zamanlarda filtrelenenler listesinde değil.",
+        "recent-allowed": "{{name}} izin verildi ({{id}}); artık filtrelenmeyecek.",
+        "recent-removed": "Son filtrelenmiş listeden {{name}} ({{id}}) öğesini unuttu.",
+        "downloaded": "İndirildi. {{summary}}",
+        "download-failed": "İndirme başarısız oldu, eski liste korundu (ayrıntılar konsolda).",
+        "cache-cleared": "Önbellek temizlendi. Topluluk listesi, \"Listeyi şimdi indir\"e basana kadar (veya uygulamayı yeniden başlatana kadar) devre dışıdır."
+      }
+    },
+    "audio-track": {
+      "name": "Ses kanalı",
+      "description": "Bir videonun hangi ses kanalının çalınacağını ve varsayılan olarak hangisinin tercih edileceğini seçer.",
+      "settings": {
+        "preferOriginal": {
+          "label": "Orijinal sesi tercih et",
+          "description": "Hiçbir kanal seçilmediğinde, otomatik dublaj olmayan kanalı kullan."
+        },
+        "audioTrack": {
+          "label": "Ses kanalı"
+        }
+      },
+      "menu": {
+        "label": "Ses kanalı…",
+        "automatic": "Otomatik",
+        "message": "Hangi ses kanalı çalmalı?",
+        "prefer-original": "Orijinal sesi tercih et"
+      },
+      "toast": {
+        "no-tracks": "Bu videonun yalnızca bir ses kanalı var."
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "Ses kanalını seç…",
+          "description": "Mevcut video için bir kanal seçin veya Otomatik'i seçin."
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "Karıştırma işlemini devam et",
+      "description": "Başlangıçta son şarkı devam ettirildiğinde kuyruğu yeniden karıştırır.",
+      "settings": {
+        "shuffled": {
+          "label": "Kuyruk karıştırıldı"
+        }
+      }
+    },
+    "needs": {
+      "status": "{{plugins}} gerektirir"
     }
   },
   "settings-ui": {
-    "name": "Ayarlar Arayüzü",
-    "description": "Kenar çubuğundan açılan uygulama içi bir ayarlar paneli ekler",
     "title": "Ayarlar",
     "settings": {
       "show-button": "Kenar çubuğunda ayarlar girişini göster",
-      "show-button-description": "Kenar çubuğunu temiz tutmak için bunu kapatın; Ayarlar hâlâ Gezinme → Ayarları Aç altındadır.",
-      "separate-window": "Ayarları her zaman ayrı bir pencerede aç",
-      "separate-window-description": "Uygulama içi panel yerine, sistem tepsisindeki girişte olduğu gibi bağımsız ayarlar penceresini açar."
+      "separate-window": "Ayarları her zaman ayrı bir pencerede aç"
     },
     "search-placeholder": "Ayarlarda ara",
     "search-results": "Arama sonuçları",
@@ -1756,7 +2752,6 @@
     "later": "Daha sonra",
     "restart-pill": "yeniden başlat",
     "restart-pill-hint": "Yeniden başlatma gerektirir",
-    "refresh-options": "Seçenekleri yenile",
     "move-up": "Yukarı taşı",
     "move-down": "Aşağı taşı",
     "about": {
@@ -1800,23 +2795,62 @@
       },
       "about": {
         "label": "Hakkında"
+      },
+      "performance": {
+        "label": "Performans"
       }
     },
     "groups": {
-      "updates-session": "Güncellemeler ve oturum",
-      "startup-language": "Başlangıç ve dil",
       "interface": "Arayüz",
       "context-menu": "Bağlam menüsü",
-      "window-title": "Pencere",
       "window": "Pencere",
       "system": "Sistem",
       "network": "Ağ",
       "performance": "Performans",
       "configuration": "Yapılandırma",
-      "updates": "Güncellemeler"
+      "updates": "Güncellemeler",
+      "startup": "Başlangıç",
+      "language": "Dil",
+      "access": "Erişim",
+      "https": "HTTPS",
+      "blocklists": "Engelleme listeleri",
+      "automatic-downloads": "Otomatik indirmeler",
+      "programs": "Programlar",
+      "in-the-window": "Pencerede",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "Özel format",
+      "lyrics": "Şarkı sözleri",
+      "site-features": "Site özellikleri",
+      "equalizer": "Ekolayzer",
+      "advanced": "Gelişmiş",
+      "filters": "Filtreler",
+      "translation": "Çeviri",
+      "openai-compatible": "OpenAI uyumlu",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "Yerel CLI",
+      "google-translate": "Google Çeviri",
+      "wavy": "Wavy",
+      "bars": "Çubuklar",
+      "circles": "Daireler",
+      "experimental": "Deneysel",
+      "disco-ball": "Disco topu",
+      "shared-links": "Paylaşılan bağlantılar",
+      "mcp": "MCP",
+      "rendering": "İşleme",
+      "theme": "Tema ve renkler",
+      "general": "Genel",
+      "ambilight": "Ambilight",
+      "romanization": "Romanizasyon",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "Scrobbling",
+      "background": "Arka plan",
+      "memory": "Bellek"
     },
-    "stepper-decrement": "Azalt",
-    "stepper-increment": "Artır",
     "flags": {
       "warning": "Özellik bayrakları \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063'in kendi dahili anahtarlarıdır. Bunları değiştirmek oynatmayı, düzeni veya hesap özelliklerini bozabilir ve destek kapsamında değildir. Geçersiz kılmalar yalnızca değiştirdiğiniz bayraklar için saklanır ve Geri Al ile kaldırılabilir.",
       "search-placeholder": "Bayraklarda ara",
@@ -1863,11 +2897,229 @@
       "theme-preset": "Ön ayar",
       "theme-variable-name": "Değişken",
       "theme-variable-value": "Değer",
-      "theme-variable-add": "Değişken ekle",
-      "performance-mode": "Performans modu",
-      "performance-mode-desc": "Daha düşük işleme maliyeti karşılığında görsel kaliteden biraz ödün verin.",
-      "in-process-gpu": "GPU sürecini uygulama süreciyle birleştir",
-      "in-process-gpu-desc": "Deneysel: bir süreçten tasarruf sağlar, ancak GPU belleğini ana sürece taşır ve yazılım tabanlı işlemeye geri dönebilir."
+      "theme-variable-add": "Değişken ekle"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "Uygulama başladığında en son çaldığınız şarkıyı açar."
+      },
+      "startingPage": {
+        "description": "Uygulama başladığında gösterilen sayfa; aynı zamanda en son devam ettirilen şarkıyı da içerir.",
+        "options": {
+          "Home": "Ana Sayfa",
+          "Explore": "Keşfet",
+          "New Releases": "Yeni Çıkanlar",
+          "Charts": "Listeler",
+          "Moods & Genres": "Modlar ve Türler",
+          "Library": "Kütüphane",
+          "Playlists": "Çalma Listeleri",
+          "Songs": "Şarkılar",
+          "Albums": "Albümler",
+          "Artists": "Sanatçılar",
+          "Subscribed Artists": "Abone Olunan Sanatçılar",
+          "Uploads": "Yüklemeler",
+          "Uploaded Playlists": "Yüklenen Çalma Listeleri",
+          "Uploaded Songs": "Yüklenen Şarkılar",
+          "Uploaded Albums": "Yüklenen Albümler",
+          "Uploaded Artists": "Yüklenen Sanatçılar",
+          "Mixed for you": "Sizin için karıştırıldı"
+        }
+      },
+      "autoUpdates": {
+        "description": "Yeni bir sürüm çıktığında size bildirir."
+      },
+      "hideMenu": {
+        "description": "Göstermek için Alt'a basın."
+      },
+      "appVisible": {
+        "label": "Başlangıçta pencereyi göster",
+        "description": "Kapalı: tepside gizli başlar (Tepsi simgesi eklentisi gerektirir; aksi takdirde pencere normal şekilde gösterilir)."
+      },
+      "disableHardwareAcceleration": {
+        "description": "Video veya animasyonlar titriyorsa ya da pencere siyah kalıyorsa bunu deneyin."
+      },
+      "proxy": {
+        "description": "Kullanıcı adı ve şifre gerektiren proxy'ler için Proxy eklentisini kullanın."
+      },
+      "enabled": {
+        "label": "API sunucusunu etkinleştir",
+        "description": "Diğer uygulamaların oynatmayı kontrol etmesine ve mevcut şarkıyı HTTP ve WebSocket üzerinden okumasına olanak tanır."
+      },
+      "hostname": {
+        "description": "127.0.0.1 yalnızca bu bilgisayardan gelen bağlantıları kabul eder; 0.0.0.0 ise ağınızdakileri de kabul eder."
+      },
+      "authorizedClients": {
+        "label": "Yetkilendirilmiş istemciler",
+        "description": "API'yi kullanabilecek istemci kimlikleri. İzinleri iptal etmek için birini kaldırın."
+      },
+      "secret": {
+        "label": "Token sırrı",
+        "description": "Erişim tokenlarını imzalar; değiştirildiğinde tüm istemcilerin oturumu kapatılır. Boş olduğunda oluşturulur."
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "Oynatma çubuğu",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 bazı kullanıcılarda yeni bir oynatma çubuğu deniyor. Sizin için seçilmeyen çubuk çalışıyor, ancak beğenme düğmeleri olmadan: yalnızca kendi seçimi için bunları gönderiyor.",
+        "options": {
+          "": "Sitenin seçimi",
+          "classic": "Klasik",
+          "new": "Yeni"
+        }
+      },
+      "siteFlags": {
+        "label": "Özellik bayrağı geçersizleştirmeleri",
+        "description": "Her girdi için bir bayrak, ad=değer formatında. Değerler türlerini korur: true veya false, bir sayı, metin ya da nesneler ve listeler için JSON. Tanınmayan adlar hiçbir şey yapmaz.",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "Beta, master'dan sürekli güncellenen sürümü alır; stable ise sürüm numaralı yayınları alır."
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com bağlantılarını tekrar normal bağlantılara dönüştürür."
+      },
+      "stripSIFromSharedLinks": {
+        "description": "Paylaşım iletişim kutusuyla kopyalanan bağlantılardan YTM'nin izleme parametresini kaldırır."
+      },
+      "forceSmtc": {
+        "description": "Chromium'un medya oturumunu yerel Sistem Medya Taşıma Kontrolleri ile değiştirir."
+      },
+      "useYtmIcons": {
+        "description": "Pencere, sistem tepsisi ve Hakkında görselleri Pear Desktop'ınki yerine YTM'nin logosunu kullanır."
+      },
+      "hideDislikeButton": {
+        "description": "Gizlenecek bir düğmesi yalnızca eski oynatıcı çubuğunda bulunur."
+      },
+      "hideVideoCaptions": {
+        "description": "Oynatıcının altyazı düğmesini gizler; zaten açık olan altyazılar gösterilmeye devam eder."
+      },
+      "overrideUserAgent": {
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063'e bunun bir Electron uygulaması değil, Chrome olduğunu bildirir. Google ile oturum açma her zaman uygulamayı olduğu gibi görür."
+      },
+      "flags": {
+        "label": "Daha hafif \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 arayüzü",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063'in daha ağır görsel, hareket ve liste oluşturma özelliklerini devre dışı bırakır. Kendi bayrak ayarlarınız yine de önceliklidir."
+      },
+      "css": {
+        "label": "Animasyonları ve arka plan bulanıklığını devre dışı bırak",
+        "description": "Animasyonları ve geçişleri daraltan ve arayüz genelinde arka plan bulanıklığını kapatan bir stil sayfası enjekte eder."
+      },
+      "animations": {
+        "label": "Ana iş parçacığındaki animasyon yükünü azalt",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063'in ana iş parçacığında çalıştırdığı düzen animasyonları başlar başlamaz sonlandırır."
+      },
+      "plugins": {
+        "label": "Ağır görsel eklentileri atla",
+        "description": "Ambient modunun, Bulanıklaştırılmış gezinme çubuğunun ve Görselleştiricinin iş parçacığı oluşturma kısmını başlatmaz. Ayarları korunur."
+      },
+      "showButton": {
+        "description": "Yan menüyü temiz tutmak için bunu kapatın; Ayarlar hâlâ Seçenekler › Ayarlar altında ve Ctrl/Cmd+, tuş kombinasyonuyla ulaşılabilir."
+      },
+      "separateWindow": {
+        "description": "Uygulama içi panel yerine bağımsız ayarlar penceresini açar."
+      },
+      "removeBackdropBlur": {
+        "label": "Ayarlar arka plan bulanıklığını kaldır",
+        "description": "Uygulama içi ayarlar paneli açıkken arkasındaki bulanıklığı kapatır. Uygulamadaki diğer bulanıklıklar çalışmaya devam eder."
+      },
+      "restartOnConfigChanges": {
+        "description": "Uygulamanın yeniden başlatılmasıyla tüm ayar değişikliklerini sizin beklemeniz yerine aynı anda uygular."
+      },
+      "visualQuality": {
+        "label": "Görsel efektleri sınırla",
+        "description": "Ortam parıltısını daha küçük bir örneklemeyle 15 fps ile, görselleştiriciyi ise 30 fps ile sınırlar. Görseller kalır, ancak daha az ayrıntılı olur."
+      },
+      "lightAdblock": {
+        "label": "Hafif reklam engelleme",
+        "description": "İzleme Yapma'nın ağ engellemesini korur, ancak sayfa DOM'unu izleyen kozmetik eleman gizleme özelliğini atlar."
+      },
+      "disableHeavyObservers": {
+        "label": "Arka plan DOM izleyicilerini atla",
+        "description": "Paylaşım iletişim kutusunun bağlantı temizleme özelliği, hareketsizlik uyarısının aktif kalması, gizli bağlam menüsü girdileri, bildirimlerin otomatik kapanması ve çoklu cihaz açılır penceresinin kapatılması için kullanılan sürekli aktif izleyicileri kapatır; bu özellikler bu ayar açıkken çalışmayı durdurur. Arka plan çalma her durumda korumasını sürdürür."
+      },
+      "backgroundThrottle": {
+        "label": "Gizli olduğunda kısıtla",
+        "description": "Pencere gizlendiğinde veya küçültüldüğünde sayfanın zamanlayıcılarını ve animasyon karelerini yavaşlatır. Arka plan entegrasyonları daha seyrek güncellenir."
+      },
+      "ecoPolling": {
+        "label": "Gevşek sorgulama",
+        "description": "Sessizliği, geçiş kaymasını, oynatma sağlığını ve sayfa kuyruklarını daha seyrek kontrol eder. Değişikliklerin etkisini göstermesi biraz daha uzun sürebilir."
+      },
+      "noLiveThemeWatch": {
+        "label": "Temaları yalnızca başlangıçta yükle",
+        "description": "Temalar klasöründeki değişiklikleri izlemeyi durdurur; tema değişiklikleri bir sonraki başlatmada veya bir tema seçildikten sonra uygulanır."
+      },
+      "aggressiveMemoryRelease": {
+        "label": "Küçültüldüğünde belleği serbest bırak",
+        "description": "Pencere yalnızca sistem tepsisine gizlendiğinde değil, küçültüldüğünde de sayfanın kod çözülmüş görüntü ve yazı tipi önbelleklerini boşaltır."
+      },
+      "lowMemory": {
+        "label": "Düşük bellekli geçiş",
+        "description": "Bir sonraki parçayı bellekte önbelleğe almaz; bunun yerine geçiş sırasında parçanın sonunu akışla oynatır. Geçiş sırasında takılma olabilir."
+      }
+    },
+    "sections-label": "Ayarlar bölümleri",
+    "show-config": "config.json'i göster",
+    "restart-plugin-hint": "Etkinleştirme veya devre dışı bırakma yeniden başlatma sonrası uygulanır",
+    "error-pill": "hata",
+    "configure": "{{name}}'i yapılandır",
+    "enable": "{{name}}'i etkinleştir",
+    "add": "Ekle",
+    "remove": "{{item}}'i kaldır",
+    "entry": "{{number}}. girdi",
+    "decrease": "{{label}}'i azalt",
+    "increase": "{{label}}'i artır",
+    "shortcut-recording": "Tuşlara basın…",
+    "shortcut-unset": "Ayarlanmadı",
+    "shortcut-hint": "Tıklayın, ardından bir tuş kombinasyonuna basın. Geri Silme tuşu temizler, Kaçış tuşu iptal eder.",
+    "open": "Pear Masaüstü ayarları",
+    "open-hint": "Pear Masaüstü ayarları (Ctrl+,)",
+    "api-server-status": "{{address}} adresinde dinleniyor · API belgeleri: {{address}}/swagger",
+    "blocks": {
+      "tray": "Sistem tepsisi",
+      "title-bar": "Başlık çubuğu",
+      "api-server": "API sunucusu",
+      "updates": "Güncellemeler",
+      "configuration": "Yapılandırma",
+      "settings-menu": "Ayarlar menüsü"
+    },
+    "toggle-devtools": "Geliştirici araçlarını aç/kapat",
+    "language-sync": {
+      "label": "Dili senkronize et",
+      "from": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065'dan",
+      "to": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065'a"
+    },
+    "themes": {
+      "description": "Temalar, temalar dizinindeki klasörlerdir ve her birinin bir theme.json manifest dosyası bulunur. Buradan veya Seçenekler › Tema altından bir tane seçin.",
+      "empty": "Henüz tema klasörü yok. Temalar klasöründe bir tane oluşturun veya bir CSS dosyası içe aktarın.",
+      "js-blocked": "Bu temanın betiği, izin verene kadar engellendi. Tema betikleri uygulamaya tam erişimle çalışır.",
+      "allow": "Betik için izin ver",
+      "declined": "Temanın betiğine izin verilmedi.",
+      "author": "{{author}} tarafından",
+      "no-variables": "Bu temanın paletinde düzenlenecek değişken yok."
+    },
+    "plugin-categories": {
+      "playback": "Oynatma",
+      "audio": "Ses",
+      "interface": "Arayüz",
+      "lyrics": "Şarkı Sözleri",
+      "integrations": "Entegrasyonlar",
+      "system": "Sistem",
+      "other": "Diğer"
+    },
+    "boot-failed": {
+      "title": "Ayarlar yüklenemedi",
+      "message": "Ayarlar penceresi başlatılamadı: {{error}}",
+      "reload": "Yeniden yükle"
+    },
+    "audio-device": {
+      "system-default": "Sistem varsayılanı",
+      "unnamed": "Çıktı {{number}}",
+      "refresh": "Cihazları yenile"
     }
   }
 }

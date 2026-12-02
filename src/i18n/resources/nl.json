@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "Mislukt om plugin {{pluginName}}::{{contextName}} uit te voeren",
-        "executed-at-ms": "Plugin {{pluginName}}::{{contextName}} uitgevoerd in {{ms}}ms",
-        "initialize-failed": "Initialisatie van plugin \"{{pluginName}}\" mislukt",
-        "load-all": "Alle plugins aan het laden",
-        "load-failed": "Mislukt om plugin \"{{pluginName}}\" te laden",
-        "loaded": "Plugin \"{{pluginName}}\" geladen",
-        "unload-failed": "Mislukt om plugin \"{{pluginName}}\" te ontladen",
-        "unloaded": "Plugin \"{{pluginName}}\" gelost"
-      }
-    }
-  },
   "language": {
     "code": "nl",
     "local-name": "Nederlands",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "Laden voltooid. DevTools geopend"
-      },
-      "i18n": {
-        "loaded": "i18n geladen"
-      },
-      "second-instance": {
-        "receive-command": "Commando ontvangen via protocol: \"{{command}}\""
-      },
-      "theme": {
-        "css-file-not-found": "CSS-bestand \"{{cssFile}}\" bestaat niet, wordt genegeerd"
-      },
       "unresponsive": {
         "details": "Niet-reagerende fout!\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "App-cache wissen"
-      },
-      "window": {
-        "tried-to-render-offscreen": "Venster probeerde buiten het scherm te renderen, venstergrootte={{windowSize}}, weergavegrootte={{displaySize}}, positie={{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "Later",
           "restart-now": "Nu Opnieuw Opstarten"
-        },
-        "detail": "\"{{pluginName}}\" plugin vereist een herstart om van kracht te worden",
-        "message": "\"{{pluginName}}\" moet opnieuw worden opgestart",
-        "title": "Herstart Vereist"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "Het programma reageert niet! Kies wat u wilt doen:",
         "message": "De applicatie reageert niet",
-        "title": "Venster reageert niet",
-        "details": "Reden: {{error}}"
+        "title": "Venster reageert niet"
       },
       "update-available": {
         "buttons": {
           "disable": "Updates uitschakelen",
-          "download": "Downloaden",
-          "ok": "OK"
+          "ok": "OK",
+          "install": "Downloaden en installeren",
+          "release": "Versie bekijken"
         },
         "detail": "Er is een nieuwe versie beschikbaar en kan worden gedownload op {{downloadLink}}",
         "message": "Een nieuwe versie is beschikbaar",
@@ -98,6 +63,24 @@
         "detail": "Terugschakelen kan sommige instellingen resetten: bij het overschakelen van een nieuwere naar een oudere versie worden geen migraties uitgevoerd, waardoor nieuwere instellingen onleesbaar kunnen worden.",
         "confirm": "Overschakelen naar stabiel",
         "cancel": "Annuleren"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "Nu opnieuw opstarten",
+          "later": "Later"
+        },
+        "title": "Update gedownload",
+        "message": "Versie {{version}} is gedownload.",
+        "detail": "Start de applicatie opnieuw op om de update te installeren."
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "OK",
+          "release": "Versie bekijken"
+        },
+        "title": "Download van update mislukt",
+        "message": "De update kon niet worden gedownload.",
+        "detail": "Je kunt de update handmatig downloaden van de GitHub-releasepagina."
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "Terug",
           "go-forward": "Vooruit",
           "quit": "Afsluiten",
-          "restart": "Applicatie Opnieuw Opstarten",
-          "open-settings": "Instellingen openen"
+          "restart": "Applicatie Opnieuw Opstarten"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "Proxy instellen",
                 "prompt": {
-                  "label": "Proxy-adres invoeren: (leeg laten om uit te schakelen)",
-                  "placeholder": "Voorbeeld: SOCKS5://127.0.0.1:9999",
-                  "title": "Proxy instellen"
+                  "placeholder": "Voorbeeld: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "DevTools schakelen",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "Altijd bovenop",
-          "auto-update": "Automatisch bijwerken",
           "hide-menu": {
-            "dialog": {
-              "message": "Menu wordt verborgen bij de volgende start, gebruik [Alt] om het weer te geven (of backtick [`] als u de in-app-menu gebruikt)",
-              "title": "Menu Verbergen Ingeschakeld"
-            },
             "label": "Menu Verbergen"
           },
           "language": {
-            "dialog": {
-              "message": "Taal wordt gewijzigd na herstart",
-              "title": "Taal Gewijzigd"
-            },
-            "label": "Taal",
-            "submenu": {
-              "to-help-translate": "Wil je helpen vertalen? Klik hier",
-              "sync": {
-                "label": "Taal synchroniseren",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Van \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Naar \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "Taal niet gewijzigd",
-                    "message": "Taal of locale bestaat nog niet in de app."
-                  }
-                }
-              }
-            }
+            "label": "Taal"
           },
           "resume-on-start": "Hervat laatste liedje bij het opstarten van de app",
           "single-instance-lock": "Eenmalige instantievergrendeling",
@@ -175,24 +130,11 @@
             "label": "Startpagina",
             "unset": "Niet ingesteld"
           },
-          "tray": {
-            "label": "Systeemvak",
-            "submenu": {
-              "disabled": "Uitgeschakeld",
-              "enabled-and-hide-app": "Ingeschakeld en applicatie verbergen",
-              "enabled-and-show-app": "Ingeschakeld en applicatie weergeven",
-              "play-pause-on-click": "Afspelen/Pauzeren bij klikken",
-              "move-to-current-desktop": "Verplaats naar huidig virtueel bureaublad bij weergave",
-              "force-white-icons": "Forceer het gebruik van witte pictogrammen"
-            }
-          },
           "visual-tweaks": {
-            "label": "Visuele Aanpassingen",
             "submenu": {
               "custom-window-title": {
                 "label": "Aangepaste venstertitel",
                 "prompt": {
-                  "label": "Voer aangepaste venstertitel in: (laat leeg om uit te schakelen)",
                   "placeholder": "Voorbeeld: {{applicationName}}"
                 }
               },
@@ -205,14 +147,6 @@
               },
               "remove-upgrade-button": "Upgrade-knop verwijderen",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Annuleren",
-                    "remove": "Verwijderen"
-                  },
-                  "remove-theme": "Weet je zeker dat je het aangepaste thema wil verwijderen?",
-                  "remove-theme-message": "Dit verwijdert het aangepaste thema"
-                },
                 "label": "Thema",
                 "submenu": {
                   "import-css-file": "Importeer aangepast CSS-bestand",
@@ -221,7 +155,6 @@
                     "label": "Kleuren"
                   },
                   "presets": {
-                    "label": "Voorinstellingen",
                     "default": "Standaard",
                     "custom": "Aangepast"
                   },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "Updates",
-            "check": "Controleren op updates",
             "auto-update": "Automatisch controleren op updates",
             "channel": {
               "label": "Updatekanaal",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "Gedeelde links",
             "submenu": {
               "strip-music": "'music.' verwijderen",
               "strip-si": "'&si=' verwijderen"
             }
-          }
+          },
+          "keep-shuffle": "Shuffle aanhouden",
+          "settings": "Instellingen"
         }
       },
       "plugins": {
-        "enabled": "Ingeschakeld",
-        "label": "Invoegtoepassingen",
-        "new": "NIEUW"
+        "label": "Invoegtoepassingen"
       },
       "view": {
         "label": "Bekijken",
@@ -282,7 +212,8 @@
       "like": "Vind ik leuk",
       "dislike": "Niet leuk vinden",
       "unlike": "Anders dan",
-      "undislike": "Niet meer niet leuk vinden"
+      "undislike": "Niet meer niet leuk vinden",
+      "hide": "Venster verbergen"
     },
     "themes": {
       "consent": {
@@ -292,28 +223,26 @@
         "allow": "Dit thema uitvoeren",
         "cancel": "Annuleren"
       }
+    },
+    "error-page": {
+      "message": "Kan {{applicationName}} niet laden… Internetverbinding verbroken?",
+      "retry": "Opnieuw proberen"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Bij het afspelen van een advertentie wordt het geluid gedempt en wordt de afspeelsnelheid wordt verhoogd naar 16x",
-      "name": "Advertenties versnellen"
-    },
     "album-actions": {
       "description": "Voegt niet-Niet Leuk, Niet Leuk, Leuk, niet-Leuk knoppen toe om dit toe te passen op alle nummers in een afspeellijst of album",
-      "name": "Albumacties"
+      "name": "Albumacties",
+      "like": "Allemaal liken",
+      "unlike": "Alle likes verwijderen",
+      "dislike": "Allemaal dislike geven",
+      "undislike": "Verwijder alle dislikes",
+      "progress": "{{action}} ({{pending}} van {{total}})",
+      "loading": "De volledige lijst wordt geladen… ({{loaded}} nummers)",
+      "too-long": "De lijst is te lang om volledig te laden. Scroll naar het einde en probeer het opnieuw."
     },
     "album-color-theme": {
       "description": "Past een dynamisch thema en visuele effecten toe op basis van het kleurenpalet van het album",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "Kleurmixverhouding",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "Schakel thema's voor de schuifbalk in"
-      },
       "name": "Albumkleurthema",
       "settings": {
         "ratio": {
@@ -322,62 +251,124 @@
         "enableSeekbar": {
           "label": "Schakel thema's voor de schuifbalk in"
         }
+      },
+      "menu": {
+        "open": "Kleurethema van album…"
       }
     },
     "ambient-mode": {
       "description": "Past een verlichtingseffect toe door zachte kleuren van de video op het achtergrondscherm te werpen",
+      "name": "Omgevingsmodus",
       "menu": {
-        "blur-amount": {
-          "label": "Vervagingshoeveelheid",
-          "submenu": {
-            "pixels": "{{blurAmount}} pixels"
-          }
-        },
-        "buffer": {
-          "label": "Buffer",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "Transparantie",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "Instellingen voor ambientmodus"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "Overgangsvloeiendheid",
+          "description": "Hoe lang de gloed nodig heeft om de video te volgen."
         },
         "quality": {
-          "label": "Kwaliteit",
-          "submenu": {
-            "pixels": "{{quality}} pixels"
-          }
+          "label": "Kwaliteit"
         },
         "size": {
-          "label": "Formaat",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "Grootte"
+        },
+        "buffer": {
+          "label": "Beeldsnelheid"
+        },
+        "opacity": {
+          "label": "Doorzichtigheid"
+        },
+        "blur": {
+          "label": "Vervaging"
+        },
+        "fullscreen": {
+          "label": "Vul het venster",
+          "description": "Laat de gloed van de video de hele afspeelpagina bedekken."
+        },
+        "extendSidebar": {
+          "label": "Reik verder dan de zijbalk",
+          "description": "Laat de gloed onder de zijbalk doorlopen in plaats van ernaast, waardoor de achtergrond van de zijbalk wordt weggelaten."
+        },
+        "style": {
+          "label": "Stijl",
+          "description": "Kies hoe het ambientlicht wordt getekend.",
+          "options": {
+            "standard": "Standaard",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "Vloeiende overgang",
-          "submenu": {
-            "during": "Tijdens {{interpolationTime}} s"
+        "barDetection": {
+          "label": "Negeer zwarte balken",
+          "description": "Slaat zwarte letterbox- en pillarboxbalken over bij het tekenen van de ambilight."
+        },
+        "brightness": {
+          "label": "Helderheid"
+        },
+        "contrast": {
+          "label": "Contrast"
+        },
+        "saturation": {
+          "label": "Verzadiging"
+        },
+        "theme": {
+          "label": "Thema",
+          "description": "Kleurtoon die over de ambilight wordt gemengd om de pagina leesbaar te houden.",
+          "options": {
+            "auto": "Auto",
+            "light": "Licht",
+            "dark": "Donker"
           }
         },
-        "use-fullscreen": {
-          "label": "Volledig scherm gebruiken"
+        "dimming": {
+          "label": "Dimmen",
+          "description": "Hoe sterk de themakleurtoon de ambilight bedekt."
+        },
+        "fadeStart": {
+          "label": "Start uitfade",
+          "description": "Waar de ambilight begint uit te faden richting de randen van de pagina (100%: geen uitfade)."
+        },
+        "fadeCurve": {
+          "label": "Uitfadecurve",
+          "description": "Vorm van de uitfade richting de randen van de pagina."
+        },
+        "fadeIn": {
+          "label": "Duur infade"
+        },
+        "sync": {
+          "label": "Synchronisatie",
+          "description": "Gedecodeerd: één timer. Weergave: de schermverversing. Video: de frame-callbacks van de video zelf.",
+          "options": {
+            "decoded": "Gedecodeerd",
+            "display": "Weergave",
+            "video": "Video"
+          }
+        },
+        "energySaver": {
+          "label": "Bespaar energie bij statische video's",
+          "description": "Slaat hertekeningen over zolang het videoframe niet verandert."
         }
-      },
-      "name": "Omgevingsmodus"
+      }
     },
     "amuse": {
       "description": "Voegt {{applicationName}} ondersteuning toe voor de Amuse now playing widget van 6K Labs",
       "name": "Amuse",
       "response": {
         "query": "Amuse API server loopt. Gebruik /query voor nummer informatie."
+      },
+      "settings": {
+        "port": {
+          "label": "Poort",
+          "description": "Amuse verwacht 9863."
+        },
+        "hostname": {
+          "label": "Adres om op te luisteren",
+          "description": "127.0.0.1 beperkt dit tot deze computer. Leeg of 0.0.0.0 luistert op elk adres, zoals pear-desktop deed.",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "api-server": {
-      "description": "Voegt een API server toe om de speler te besturen",
       "dialog": {
         "request": {
           "buttons": {
@@ -385,7 +376,8 @@
             "deny": "Weigeren"
           },
           "message": "Sta {{ID}} {{origin}} toegang toe tot de API?",
-          "title": "API autorisatieverzoek"
+          "title": "API autorisatieverzoek",
+          "detail": "Je kunt de toegang intrekken in de instellingen van de API-server."
         }
       },
       "menu": {
@@ -404,17 +396,14 @@
           "label": "Hostnaam"
         },
         "https": {
-          "label": "HTTPS & Certificaten",
           "submenu": {
             "cert": {
-              "dialogTitle": "Selecteer HTTPS certificaat",
               "label": "Certificaatbestand (.crt/.pem)"
             },
             "enable-https": {
               "label": "HTTPS aanzetten"
             },
             "key": {
-              "dialogTitle": "Selecteer HTTPS privésleutel",
               "label": "Privésleutelbestand (.key/.pem)"
             }
           }
@@ -426,76 +415,88 @@
           "label": "MCP-server",
           "description": "Biedt de v2-API aan als MCP-tools op /mcp. Gebruikt dezelfde autorisatie als de rest van de API."
         }
-      },
-      "name": "API Server [Beta]",
-      "prompt": {
-        "hostname": {
-          "label": "Voeg de hostnaam (bv. 0.0.0.0) voor de API server in:",
-          "title": "Hostnaam"
-        },
-        "port": {
-          "label": "Voeg de poort voor de API server in:",
-          "title": "Poort"
-        }
-      },
-      "settings": {
-        "choose-file": "Bestand kiezen…"
       }
     },
     "audio-compressor": {
       "description": "Past compressie toe op audio (verlaagt het volume van de luidste delen van het signaal en verhoogt het volume van de zachtste delen)",
       "name": "Audiocompressor",
       "menu": {
-        "auto-track-gain": "Automatische trackgain (stille nummers versterken)",
-        "maximum-gain": {
-          "label": "Maximale versterking"
+        "auto-track-gain": "Automatische trackgain (stille nummers versterken)"
+      },
+      "settings": {
+        "threshold": {
+          "label": "Drempel"
+        },
+        "ratio": {
+          "label": "Verhouding"
+        },
+        "knee": {
+          "label": "Knie"
+        },
+        "attack": {
+          "label": "Aanval"
+        },
+        "release": {
+          "label": "Vrijgave"
+        },
+        "autoTrackGain": {
+          "label": "Geluidsniveau van nummers egaliseren",
+          "description": "Versterk zachte nummers met het geluidsniveau dat YTM voor hen rapporteert na compressie."
+        },
+        "maxTrackGainDb": {
+          "label": "Maximale versterking",
+          "description": "Versterk een nummer nooit meer dan dit."
         }
       }
     },
     "auth-proxy-adapter": {
       "description": "Ondersteuning voor het gebruik van authenticatie proxy diensten",
-      "menu": {
-        "disable": "Proxy adapter uitschakelen",
-        "enable": "Proxy adapter inschakelen",
-        "hostname": {
-          "label": "Hostnaam"
-        },
-        "port": {
-          "label": "Poort"
-        }
-      },
       "name": "Proxy-authenticatieadapter",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "Proxyadres",
+          "description": "http://, https://, socks4:// of socks5://. Inloggegevens kunnen ook deel uitmaken van het adres.",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "Gebruikersnaam"
+        },
+        "password": {
+          "label": "Wachtwoord"
+        },
+        "bypass": {
+          "label": "Bypasslijst",
+          "description": "Met komma's gescheiden hosts die rechtstreeks verbinden. <local> betekent gewone hostnamen zoals localhost.",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "label": "Hostname voor lokale proxy server (vereist herstart):",
-          "title": "Proxy hostnaam"
+          "label": "Adapteradres",
+          "description": "Chromium kan niet inloggen bij SOCKS-proxies, dus Pear Desktop voert een lokale adapter uit die dit wel doet. Hier luistert deze naar verkeer."
         },
         "port": {
-          "label": "Poort voor lokale proxy server (herstart vereist):",
-          "title": "Proxy poort"
+          "label": "Adapterpoort",
+          "description": "0 kiest een vrije poort."
         }
       }
     },
     "blur-nav-bar": {
       "description": "Maakt de navigatiebalk transparant en wazig",
-      "name": "Vervagen Navigatiebalk"
-    },
-    "bypass-age-restrictions": {
-      "description": "Omzeil de leeftijdsverificatie van Music Player",
-      "name": "Leeftijdsbeperkingen Omzeilen"
+      "name": "Vervagen Navigatiebalk",
+      "settings": {
+        "blur": {
+          "label": "Vervaagingsradius"
+        },
+        "opacity": {
+          "label": "Doorzichtigheid achtergrond"
+        }
+      }
     },
     "captions-selector": {
       "description": "Ondertitelkeuze voor {{applicationName}}-audiotracks",
-      "menu": {
-        "autoload": "Automatisch de laatst gebruikte ondertitel selecteren",
-        "disable-captions": "Standaard geen ondertitels"
-      },
       "name": "Ondertitelkeuze",
       "prompt": {
         "selector": {
-          "label": "Huidige ondertitel taal: {{language}}",
-          "none": "Geen",
-          "title": "Selecteer ondertitel taal"
+          "none": "Geen"
         }
       },
       "templates": {
@@ -508,69 +509,71 @@
       },
       "settings": {
         "autoload": {
-          "label": "Automatisch de laatst gebruikte ondertitel selecteren"
+          "label": "Automatisch de laatst gebruikte ondertitel selecteren",
+          "description": "Zet de voorkeurstaal aan voor elk spoor dat deze ondersteunt."
         },
         "disableCaptions": {
           "label": "Standaard geen ondertitels"
+        },
+        "lastCaptionsCode": {
+          "label": "Voorkeurstaal",
+          "description": "Taalcodering, onthouden wanneer je ondertitels kiest.",
+          "placeholder": "en"
         }
-      }
+      },
+      "menu": {
+        "settings": "Ondertitelinstellingen"
+      },
+      "heading": "Ondertitels"
     },
     "clock": {
       "description": "Voeg een klok toe aan de navigatiebalk",
-      "menu": {
-        "format": {
-          "24-hour-format": "24-uursformaat",
-          "display-seconds": "Toon Seconden",
-          "label": "Formaat"
-        }
-      },
       "name": "Klok",
       "settings": {
-        "hour-12": "12-uursnotatie gebruiken",
         "displaySeconds": {
           "label": "Toon Seconden"
         },
         "hour12": {
           "label": "12-uursnotatie gebruiken"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "Seconden omkeren",
+        "toggle-24-hour-format": "Schakel 24-uursformaat in"
       }
-    },
-    "compact-sidebar": {
-      "description": "Stel de zijbalk altijd in op compacte modus",
-      "name": "Compacte Zijbalk"
     },
     "crossfade": {
       "description": "Vervagen tussen nummers",
-      "menu": {
-        "advanced": "Geavanceerd"
-      },
       "name": "Crossfade [Beta]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "Fade-in-duur (ms)",
-            "fade-out-duration": "Fade-out-duur (ms)",
-            "fade-scaling": {
-              "label": "Vervagingschaal",
-              "linear": "Lineair",
-              "logarithmic": "Logaritmisch",
-              "equal-power": "Gelijk vermogen"
-            },
-            "seconds-before-end": "Vervagen N seconden voor het einde"
-          },
-          "title": "Crossfade-opties"
-        }
+      "menu": {
+        "options": "Crossfade-opties"
       },
       "settings": {
-        "fade-in": "Fade-in",
-        "fade-out": "Fade-out",
-        "seconds-before-end": "Starten voor het einde",
-        "fade-scaling": "Fadeschaling",
-        "scaling": {
-          "linear": "Lineair",
-          "logarithmic": "Logaritmisch"
+        "fadeInDuration": {
+          "label": "Fade-in"
         },
-        "seconds-before-end-description": "Aantal seconden voor het einde van een nummer waarop de crossfade naar het volgende nummer begint"
+        "fadeOutDuration": {
+          "label": "Fade-out"
+        },
+        "secondsBeforeEnd": {
+          "label": "Spring naar het volgende nummer",
+          "description": "Seconden voor het einde; de overgang naar het volgende nummer vindt daar plaats."
+        },
+        "fadeScaling": {
+          "label": "Fade-curve",
+          "options": {
+            "linear": "Lineair",
+            "logarithmic": "Logaritmisch (klinkt gelijkmatiger)",
+            "equalPower": "Gelijke vermogensverdeling (geen daling tussen nummers)"
+          }
+        },
+        "dynamicRange": {
+          "label": "Logaritmisch bereik"
+        },
+        "streamUrlOnly": {
+          "label": "Gebruik altijd de stream-URL",
+          "description": "Download nooit een volledig nummer in het geheugen. De browser streamt het in plaats daarvan. Geldt voor nieuw geladen nummers."
+        }
       }
     },
     "custom-output-device": {
@@ -581,8 +584,25 @@
       "name": "Aangepast uitvoerapparaat",
       "prompt": {
         "device-selector": {
-          "label": "Kies het uitvoermedia-apparaat dat gebruikt zal worden",
           "title": "Selecteer het uitvoermedia"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "Apparaatselector in de afspeelbalk"
+        },
+        "output": {
+          "label": "Uitvoerapparaat",
+          "description": "De naam van het apparaat; kies er een via de luidsprekerknop in de afspeelbalk. Als dit leeg is, wordt de systeemstandaard gebruikt.",
+          "placeholder": "Systeemstandaard"
+        }
+      },
+      "system-default": "Systeemstandaard",
+      "unnamed-output": "Uitvoer {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "Kies uitvoerapparaat…",
+          "description": "Opent de apparaatlijst vanuit de spelerbalk."
         }
       }
     },
@@ -594,27 +614,20 @@
       "name": "Automatisch afspelen uitschakelen",
       "settings": {
         "applyOnce": {
-          "label": "Alleen toepassen bij opstarten"
+          "label": "Alleen toepassen bij opstarten",
+          "description": "Pauzeer alleen het eerste nummer na het opstarten van de app, en speel daarna normaal af."
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "Geprobeerd verbinding te maken met een actieve verbinding",
         "connected": "Verbonden met Discord",
         "disconnected": "Verbinding met Discord verbroken"
       },
       "description": "Laat je vrienden zien waar je naar luistert met Rich Presence",
       "menu": {
-        "auto-reconnect": "Automatisch opnieuw verbinden",
         "clear-activity": "Activiteit wissen",
-        "clear-activity-after-timeout": "Activiteit na time-out wissen",
-        "connected": "Verbonden",
-        "disconnected": "Verbinding verbroken",
-        "hide-duration-left": "Verberg resterende tijd",
-        "hide-github-button": "GitHub-knop verbergen",
         "play-on-application": "Afspelen op {{applicationName}}",
-        "set-inactivity-timeout": "Inactiviteitstime-out instellen",
         "set-status-display-type": {
           "label": "Status tekst",
           "submenu": {
@@ -625,12 +638,6 @@
         }
       },
       "name": "Discord Rich Presence",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "Voer inactiviteitstime-out in seconden in:",
-          "title": "Inactiviteitstime-out instellen"
-        }
-      },
       "settings": {
         "auto-reconnect": "Automatisch opnieuw verbinden",
         "activity-timeout-enabled": "Aanwezigheid wissen bij pauzeren",
@@ -638,10 +645,12 @@
         "hide-github-button": "Knop “Bekijken op GitHub” verbergen",
         "hide-duration-left": "Resterende tijd verbergen",
         "autoReconnect": {
-          "label": "Automatisch opnieuw verbinden"
+          "label": "Automatisch opnieuw verbinden",
+          "description": "Herstel automatisch de verbinding wanneer Discord opstart of opnieuw opstart."
         },
         "activityTimeoutEnabled": {
-          "label": "Aanwezigheid wissen bij pauzeren"
+          "label": "Aanwezigheid wissen bij pauzeren",
+          "description": "Verwijder de activiteit wanneer de weergave gepauzeerd blijft."
         },
         "activityTimeoutSeconds": {
           "label": "Wissen na"
@@ -661,25 +670,35 @@
             "name": "Naar {{applicationName}} aan het luisteren",
             "state": "Naar {artist} aan het luisteren",
             "details": "Naar {song title} aan het luisteren"
+          },
+          "description": "Wat je lidmaatschapsstatus toont na het activiteitstype."
+        },
+        "activityType": {
+          "label": "Activiteitstype",
+          "options": {
+            "listening": "Luistert naar",
+            "playing": "Speelt af",
+            "watching": "Kijkt naar"
           }
+        },
+        "hideWhenPaused": {
+          "label": "Verbergen tijdens pauze"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "Activiteit wissen"
+          "label": "Activiteit wissen",
+          "description": "Verwijder de activiteit tot het volgende nummer of tot de weergave wordt hervat."
+        },
+        "connect": {
+          "label": "Verbinden",
+          "description": "Verbind nu met Discord in plaats van te wachten op de volgende poging."
         }
       }
     },
     "do-not-track": {
       "description": "standaard alle tracking blokkeren",
-      "menu": {
-        "blocker": "Blokker"
-      },
       "name": "Niet tracken",
-      "settings": {
-        "cache": "Blokkeerlijsten cachen",
-        "disable-default-lists": "Standaardblokkeerlijsten uitschakelen"
-      },
       "dialog": {
         "reload": {
           "title": "Pagina herladen",
@@ -687,97 +706,475 @@
           "detail": "Netwerkregels worden bijgewerkt zonder de app opnieuw te starten. Herlaad de pagina om wijzigingen aan paginapfilters volledig toe te passen. Het afspelen kan worden onderbroken. Je kunt later herladen.",
           "reload-now": "Pagina nu herladen"
         }
+      },
+      "menu": {
+        "title": "Niet volgen…",
+        "custom-enabled": "Gebruik aangepaste lijsten en regels",
+        "no-files": "Nog geen bestanden in de map met blokkeerlijsten",
+        "open-folder": "Open de map met blokkeerlijsten"
+      },
+      "settings": {
+        "blocker": {
+          "label": "Profiel",
+          "description": "Lite verwijdert advertentie- en trackingelementen uit de gegevens van de speler. Balanced voegt de meegeleverde privacylijsten toe; strict blokkeert ook weergave- en gedragsgegevensverzameling.",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "Gebalanceerd",
+            "Strict": "Strikt"
+          }
+        },
+        "cache": {
+          "label": "Blokkeerlijsten cachen",
+          "description": "Begint direct met blokkeren bij het opstarten; lijsten worden op de achtergrond vernieuwd."
+        },
+        "additionalBlockLists": {
+          "label": "Aanvullende blokkeerlijsten",
+          "description": "URL's van extra lijsten in Adblock Plus / uBlock-syntaxis.",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "Standaard blokkeerlijsten uitschakelen",
+          "description": "Gebruik alleen de meegeleverde lijsten van het profiel en je eigen lijsten."
+        },
+        "skipAds": {
+          "label": "Advertenties die toch afspelen overslaan",
+          "description": "Gaat er in een oogwenk doorheen, gedempt, zonder het nummer te onderbreken."
+        },
+        "cosmeticFilters": {
+          "label": "Cosmetische filters",
+          "description": "Het verbergen van elementen door de lijsten; scriptlets kunnen het begin van nummers onderbreken.",
+          "options": {
+            "off": "Uit",
+            "styles": "Elementen verbergen",
+            "all": "Elementen verbergen en scriptlets uitvoeren"
+          }
+        },
+        "customEnabled": {
+          "label": "Aangepaste lijsten en regels",
+          "description": "Gebruik je eigen externe lijsten, inline-regels en lokale lijsten bovenop het profiel."
+        },
+        "additionalBlockListRules": {
+          "label": "Inline-regels",
+          "description": "Afzonderlijke Adblock Plus / uBlock-regels, één per item.",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "Uitgeschakelde lokale blokkeerlijsten",
+          "description": "Namen van bestanden in de map met blokkeerlijsten die niet zijn geladen.",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "Lokale blokkeerlijsten…",
+          "description": "Kies welke bestanden in de map met blokkeerlijsten worden geladen."
+        }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "Oke"
-            },
-            "message": "Excuses, de download is mislukt…",
-            "title": "Er is een fout opgetreden tijdens het downloaden!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "Oké"
-            },
-            "detail": "({{playlistSize}} nummers)",
-            "message": "Afspeellijst \"{{playlistTitle}}\" aan het downloaden",
-            "title": "Download is gestart"
-          }
-        },
         "feedback": {
-          "conversion-progress": "Converteren: {{percent}}%",
-          "converting": "Converteren…",
-          "done": "Gereed: {{filePath}}",
-          "download-info": "{{artist}} - {{title}} ([{{videoId}}) aan het downloaden",
-          "download-progress": "Downloaden: {{percent}}%",
-          "downloading": "Aan het downloaden…",
-          "downloading-counter": "{{current}}/{{total}} aan het downloaden…",
-          "downloading-playlist": "Afspeellijst \"{{playlistTitle}}\" {{playlistId}} aan het downloaden ({{playlistSize}} nummers)",
-          "error-while-downloading": "Er is een fout opgetreden tijdens het downloaden van \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "De map \"{{playlistFolder}}\" bestaat al",
-          "getting-playlist-info": "Afspeellijst informatie ophalen…",
-          "loading": "Laden…",
-          "playlist-has-only-one-song": "Afspeellijst heeft maar 1 item, item direct aan het downloaden",
-          "playlist-id-not-found": "Geen playlist ID gevonden",
           "playlist-is-empty": "Afspeellijst is leeg",
-          "playlist-is-mix-or-private": "Er is een fout opgetreden tijdens het ophalen van de afspeellijst informatie: zorg ervoor dat het geen verborgen of \"Mixed for you\" afspeellijst is\n\n{{error}}",
-          "preparing-file": "Bestand voorbereiden…",
-          "saving": "Opslaan…",
-          "trying-to-get-playlist-id": "Proberen om het afspeellijst ID op te halen: {{playlistId}}",
-          "video-id-not-found": "Video niet gevonden",
-          "writing-id3": "ID3 tags aan het schrijven…",
           "ffmpeg-missing": "FFmpeg is niet gevonden. Installeer FFmpeg en zorg ervoor dat `ffmpeg` in je PATH staat om in dit formaat te downloaden."
         }
       },
       "description": "Download MP3 / bron-audio rechtstreeks vanuit de interface",
       "menu": {
-        "choose-download-folder": "Kies de downloadmap",
-        "download-finish-settings": {
-          "label": "Downloaden bij voltooiing",
-          "prompt": {
-            "last-percent": "Na x procent",
-            "last-seconds": "Laatste x seconden",
-            "title": "Configureren wanneer te downloaden"
-          },
-          "submenu": {
-            "advanced": "Geavanceerd",
-            "enabled": "Ingeschakeld",
-            "mode": "Tijd-modus",
-            "percent": "Procent",
-            "seconds": "Seconden"
-          }
-        },
         "download-playlist": "Afspeellijst downloaden",
-        "presets": "Voorinstellingen",
-        "skip-existing": "Bestaande bestanden overslaan"
+        "download-album": "Album downloaden"
       },
       "name": "Downloader",
-      "renderer": {
-        "can-not-update-progress": "Kan de voortgang niet bijwerken"
-      },
       "templates": {
         "button": "Download"
       },
       "settings": {
-        "finish-folder": "Map voor voltooide downloads",
-        "finish-folder-description": "Laat leeg om de downloadmap hierboven te gebruiken."
+        "format": {
+          "label": "Formaat",
+          "options": {
+            "mp3": "MP3 (meest compatibel)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (beste kwaliteit voor de grootte)",
+            "source": "Zoals gestreamd (geen conversie)",
+            "custom": "Aangepast"
+          }
+        },
+        "template": {
+          "label": "Bestandsnaam",
+          "description": "Een yt-dlp-outputsjabloon, bijv. %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "Zet albums en afspeellijsten in hun eigen map"
+        },
+        "skipExisting": {
+          "label": "Sla nummers over die al zijn gedownload"
+        },
+        "squareCover": {
+          "label": "Snij omslagkunst tot een vierkant"
+        },
+        "autoDownload": {
+          "label": "Download alles waar ik naar luister",
+          "description": "Slaat elk nummer kort voor het einde op."
+        },
+        "autoDownloadSeconds": {
+          "label": "…zoveel tijd voor het einde"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "Pad naar het yt-dlp-programma.",
+          "placeholder": "Automatisch gevonden"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "Pad naar ffmpeg of de map ervan; yt-dlp heeft dit nodig om audio om te zetten.",
+          "placeholder": "Automatisch gevonden"
+        },
+        "downloadFolder": {
+          "label": "Downloadmap",
+          "description": "Laat leeg voor je Downloads-map, zoals bij pear-desktop.",
+          "placeholder": "Downloads"
+        },
+        "playlistMaxItems": {
+          "label": "Maximaal aantal nummers per afspeellijst",
+          "description": "0 betekent geen limiet."
+        },
+        "autoDownloadMode": {
+          "label": "Wanneer",
+          "options": {
+            "seconds": "Tegen het einde",
+            "percent": "Zodra een deel is afgespeeld"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…zodra dit veel is afgespeeld"
+        },
+        "autoDownloadFolder": {
+          "label": "Map hiervoor",
+          "description": "Laat leeg om de downloadmap te gebruiken.",
+          "placeholder": "De downloadmap"
+        },
+        "customArgs": {
+          "label": "ffmpeg-argumenten",
+          "description": "Worden doorgegeven aan ffmpeg bij het omzetten, bijv. -b:a 320k.",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "Extensie",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis of wav; leeg laten behoudt het gestreamde formaat.",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "Downloaden met mijn account",
+          "description": "Zorgt ervoor dat downloads toegang hebben tot privé-playlists, favoriete nummers en leeftijdsbeperkte nummers, net zoals pear-desktop dat deed."
+        },
+        "engine": {
+          "label": "Downloaden met",
+          "description": "De ingebouwde downloader heeft geen ander programma nodig; yt-dlp neemt het over voor nummers die niet te verkrijgen zijn. Het aangepaste formaat gebruikt altijd yt-dlp.",
+          "options": {
+            "auto": "Ingebouwd, dan yt-dlp",
+            "yt-dlp": "Alleen yt-dlp"
+          }
+        },
+        "lyrics": {
+          "label": "Songteksten aan de bestanden toevoegen",
+          "description": "Gebruikt de leveranciersvolgorde van synced-lyrics als die beschikbaar is, en daarna LRCLib. Alleen de ingebouwde downloader voegt ze toe."
+        },
+        "lyricsFile": {
+          "label": "Ook gesynchroniseerde songteksten opslaan als een .lrc-bestand naast het nummer"
+        },
+        "archive": {
+          "label": "…zelfs als hun bestanden zijn hernoemd",
+          "description": "Onthoudt wat er per nummer in een map is gedownload, in een lijst daar (het downloadarchief van yt-dlp)."
+        },
+        "replayGain": {
+          "label": "ReplayGain-tags toevoegen",
+          "description": "Meet de luidheid van elk nummer zodat afspeelapparaten deze kunnen egaliseren; het geluid blijft ongewijzigd. Voor MP3 en Opus, met de ingebouwde downloader."
+        },
+        "notifyWhenHidden": {
+          "label": "Stuur me een melding als een download klaar is terwijl het venster verborgen is"
+        },
+        "offline": {
+          "label": "Gedownloade nummers offline afspelen",
+          "description": "De pagina Downloads in je bibliotheek speelt gedownloade nummers af zonder internet (de nummers die de ingebouwde downloader opslaat). De Premium-downloads van de site zelf stoppen met werken als dit is ingeschakeld."
+        },
+        "exportFiles": {
+          "label": "Nummers opslaan in de downloadmap",
+          "description": "Uit: gedownloade nummers blijven in de app staan, waar de pagina Downloads ze offline afspeelt, totdat je ze uit de Downloadslijst exporteert. Nummers die alleen met yt-dlp kunnen worden opgehaald, worden altijd opgeslagen in de map."
+        },
+        "showButton": {
+          "label": "Toon het item Downloads in de zijbalk",
+          "description": "Zet dit uit om de zijbalk overzichtelijk te houden; Ctrl/Cmd+J en het appmenu openen Downloads nog steeds."
+        },
+        "showPlayerButton": {
+          "label": "Toon de downloadknop in de spelerbalk",
+          "description": "Zet dit uit om de knop naast de spelerbesturingen te verbergen; downloads werken nog steeds via het appmenu."
+        }
+      },
+      "errors": {
+        "starting": "de downloader is nog steeds aan het starten",
+        "nothing-playing": "er wordt niets afgespeeld",
+        "yt-dlp-not-found": "yt-dlp werd niet gevonden op “{{path}}”. Corrigeer het pad in de instellingen, of wis het om yt-dlp automatisch te laten downloaden.",
+        "ffmpeg-broken": "yt-dlp kan de gedownloade ffmpeg niet gebruiken.",
+        "unsupported": "{{tool}} kan niet automatisch op deze computer worden gedownload. Installeer het zelf en stel het pad in in de instellingen van de downloader.",
+        "install-failed": "{{tool}} kon niet worden gedownload ({{error}}).",
+        "offline": "Controleer je internetverbinding en probeer het opnieuw.",
+        "manual": "Probeer het later opnieuw, of installeer {{tool}} zelf en stel het pad in in de instellingen van de downloader.",
+        "ffmpeg-not-usable": "yt-dlp kan de ffmpeg op “{{path}}” niet gebruiken. Corrigeer het pad in de instellingen, of wis het.",
+        "update-missing": "yt-dlp is nog niet gedownload; dat gebeurt de eerste keer dat het nodig is.",
+        "update-external": "Deze yt-dlp is {{source}}; update het op dezelfde manier als het is geïnstalleerd."
+      },
+      "setup": {
+        "extracting": "{{tool}} wordt uitgepakt…",
+        "verifying": "{{tool}} wordt gecontroleerd…",
+        "downloading": "{{tool}} wordt gedownload… {{percent}}%",
+        "toast": "{{tool}} wordt gedownload, wat nodig is om nummers op te slaan. Dit gebeurt maar één keer.",
+        "both-missing": "yt-dlp en ffmpeg zijn niet geïnstalleerd; ze worden gedownload de eerste keer dat je een nummer downloadt.",
+        "missing": "{{tool}} is niet geïnstalleerd; het wordt gedownload de eerste keer dat je een nummer downloadt.",
+        "source-configured": "ingesteld in de instellingen",
+        "source-system": "geïnstalleerd op deze computer",
+        "source-managed": "automatisch gedownload",
+        "ready": "Gebruik van yt-dlp {{version}} ({{ytDlpSource}}) en ffmpeg ({{ffmpegSource}}).",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "de ingebouwde ffmpeg",
+        "fallback-ready": "yt-dlp ({{source}}) neemt het over als dat mislukt",
+        "fallback-missing": "yt-dlp wordt gedownload als dat mislukt",
+        "ready-built-in": "Downloaden met de ingebouwde downloader, converteren met {{converter}}; {{fallback}}."
+      },
+      "progress": {
+        "converting": "Converteren van “{{title}}” – {{percent}}%",
+        "starting": "Starten van “{{title}}”",
+        "downloading": "Downloaden van “{{title}}” – {{percent}}%",
+        "queued": "{{count}} meer in de wachtrij"
+      },
+      "toast": {
+        "queued": "“{{title}}” in de wachtrij geplaatst",
+        "cannot-download": "Kan niet downloaden: {{error}}",
+        "nothing-playing": "Speel iets af om het te downloaden",
+        "cancelled": "Download geannuleerd",
+        "failed": "Download mislukt: {{error}}",
+        "saved-many": "{{count}} nummers van “{{title}}” opgeslagen",
+        "saved": "“{{title}}” opgeslagen",
+        "show": "Toon",
+        "downloads": "Downloads",
+        "cannot-export": "Kan niet opslaan in de map: {{error}}"
+      },
+      "labels": {
+        "album": "album",
+        "playlist": "afspeellijst"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "Open de downloadmap"
+        },
+        "updateYtDlp": {
+          "label": "yt-dlp bijwerken",
+          "description": "Zoekt nu naar een nieuwere versie van yt-dlp (wanneer de downloader deze heeft gedownload)."
+        },
+        "cancel": {
+          "label": "Annuleer alle downloads"
+        },
+        "openDownloads": {
+          "label": "Toon downloads"
+        },
+        "chooseFolder": {
+          "label": "Kies de downloadmap",
+          "description": "Vraagt om een map in plaats van het pad te typen."
+        },
+        "chooseFinishFolder": {
+          "label": "Kies de map voor automatische downloads",
+          "description": "Vraagt om de map waarin automatische downloads worden opgeslagen, in plaats van het pad te typen."
+        }
+      },
+      "downloads": "Downloads",
+      "popover": {
+        "show": "Toon in map",
+        "time": {
+          "seconds": "{{count}} s",
+          "minutes": "{{count}} min",
+          "hours": "{{hours}} u {{minutes}} min"
+        },
+        "exporting": "Opslaan in de downloadmap…",
+        "export": "Opslaan in de downloadmap"
+      },
+      "page": {
+        "queue": "Downloadwachtrij"
+      },
+      "queue": {
+        "count": "{{done}} van {{total}}",
+        "waiting": "Wachtend",
+        "downloading": "Downloaden",
+        "paused": "Pauzeerd",
+        "cancelled": "Download geannuleerd",
+        "failed": "Download mislukt",
+        "all-done": "Alle downloads voltooid",
+        "empty": "Nog niets gedownload",
+        "failed-count": "{{count}} mislukt",
+        "waiting-count": "{{count}} meer in de wachtrij",
+        "view-all": "Bekijk alles",
+        "resume-all": "Alles hervatten",
+        "pause-all": "Alles pauzeren",
+        "resume": "Hervatten",
+        "pause": "Pauzeren",
+        "dismiss": "Sluiten",
+        "collapse": "Verberg de downloads",
+        "expand": "Toon de downloads",
+        "open-folder": "Map openen",
+        "legend": {
+          "download": "Downloaden",
+          "convert": "Nabewerking"
+        },
+        "retry-failed": "Probeer opnieuw als het mislukt is",
+        "resume-hint": "Hervatten om door te gaan",
+        "saved-one": "1 nummer opgeslagen",
+        "saved-many": "{{count}} nummers opgeslagen",
+        "starting": "Starten",
+        "converting": "Converteren",
+        "left": "{{time}} over",
+        "cancelled-short": "Annuleerd",
+        "failed-short": "Mislukt",
+        "retry": "Probeer opnieuw",
+        "remove": "Verwijderen",
+        "cancel": "Annuleren",
+        "album": "Album",
+        "playlist": "Afspeellijst",
+        "finished": "{{count}} voltooid",
+        "hide": "Verbergen",
+        "show-finished": "Weergeven",
+        "clear": "Wissen",
+        "in-app": "In de app",
+        "cancel-list": "Annuleer “{{title}}”",
+        "downloading-title": "Downloaden van {{title}}"
       }
     },
     "equalizer": {
       "description": "Voegt een equalizer toe aan de speler",
       "menu": {
         "presets": {
-          "label": "Voorinstellingen",
           "list": {
             "bass-booster": "Basversterker"
           }
-        }
+        },
+        "bypass": "Equalizer omzeilen"
       },
-      "name": "Equalizer"
+      "name": "Equalizer",
+      "settings": {
+        "preset": {
+          "label": "Voorinstelling"
+        },
+        "preamp": {
+          "label": "Preamp (oude versie)"
+        },
+        "band32": {
+          "label": "32 Hz (oude versie)"
+        },
+        "band64": {
+          "label": "64 Hz (oude versie)"
+        },
+        "band125": {
+          "label": "125 Hz (oude versie)"
+        },
+        "band250": {
+          "label": "250 Hz (oude versie)"
+        },
+        "band500": {
+          "label": "500 Hz (oude versie)"
+        },
+        "band1000": {
+          "label": "1 kHz (oude versie)"
+        },
+        "band2000": {
+          "label": "2 kHz (oude versie)"
+        },
+        "band4000": {
+          "label": "4 kHz (oude versie)"
+        },
+        "band8000": {
+          "label": "8 kHz (oude versie)"
+        },
+        "band16000": {
+          "label": "16 kHz (oude versie)"
+        },
+        "filters": {
+          "label": "Extra filters (geavanceerd)",
+          "description": "Een JSON-lijst van biquadfilters die parallel aan de banden zijn toegevoegd, zoals pear-desktop deed, bijv. [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "Toegepast",
+        "band-reset": "Band resetten:",
+        "confirm-delete": "Deze preset verwijderen?",
+        "confirm-replace": "Er bestaat al een preset met deze naam. Deze vervangen?",
+        "curve-help": "Sleep: frequentie / gain · Shift + sleep: Q · Dubbelklik: band resetten",
+        "curve-label": "Voorbeeld van de equalizercurve",
+        "custom": "Aangepast",
+        "delete": "Preset verwijderen",
+        "deleted": "Verwijderde preset:",
+        "export": "Exporteren",
+        "exported": "Presets geëxporteerd.",
+        "flat": "Vlak",
+        "frequency": "Frequentie",
+        "gain": "Gain",
+        "gain-number": "Gainwaarde",
+        "gains-reset": "Alle bandgains gereset.",
+        "high-shelf": "High shelf",
+        "import": "Importeren",
+        "import-empty": "Het bestand bevatte geen geldige presets.",
+        "import-error": "Kan dat presetbestand niet lezen.",
+        "imported": "Geïmporteerde presets:",
+        "low-shelf": "Lage shelf",
+        "name-exists": "Er bestaat al een preset met die naam.",
+        "name-required": "Voer een presetnaam in.",
+        "output-gain": "Uitgangsversterking",
+        "peaking": "Pieken",
+        "preset-name": "Presetnaam",
+        "preset-name-placeholder": "Bijv. Mijn koptelefoon",
+        "q": "Q / bandbreedte",
+        "recent": "Recent",
+        "rename": "Hernoem",
+        "renamed": "Preset hernoemd naar:",
+        "reset-band": "Band resetten",
+        "reset-done": "Equalizer gereset naar vlak.",
+        "reset-eq": "EQ resetten",
+        "reset-gains": "Versterkingen resetten",
+        "reserved-name": "Die naam is gereserveerd voor een ingebouwde preset.",
+        "save-current": "Huidige opslaan",
+        "saved": "Preset opgeslagen:",
+        "select-user-preset": "Selecteer eerst een van je opgeslagen presets.",
+        "bypass": {
+          "label": "Bypass",
+          "description": "Laat het geluid ongewijzigd doorlopen terwijl je instellingen behouden blijven."
+        },
+        "outputGainDb": {
+          "label": "Uitgangsversterking",
+          "description": "Pas na de filters aan, in dB. Verlaag deze waarde om clipping te voorkomen bij het versterken van banden."
+        },
+        "bands": {
+          "label": "Banden"
+        },
+        "recentPresets": {
+          "label": "Recente presets"
+        },
+        "userPresets": {
+          "label": "Gebruikerspresets"
+        },
+        "output-gain-number": "Uitgangsversterking in decibels",
+        "close": "Equalizer sluiten",
+        "presets-full": "Je kunt maximaal {{max}} presets bewaren.",
+        "export-empty": "Er zijn nog geen presets om te exporteren.",
+        "import-full": "Geen ruimte voor meer presets.",
+        "low-pass": "Laagdoorlaatfilter",
+        "high-pass": "Hoogdoorlaatfilter",
+        "band-pass": "Banddoorlaatfilter",
+        "notch": "Notchfilter",
+        "all-pass": "Alldoorlaatfilter",
+        "type": "Type"
+      },
+      "actions": {
+        "open": {
+          "label": "Equalizer openen",
+          "description": "Bewerk de curve en banden en beheer voorinstellingen."
+        }
+      }
     },
     "exponential-volume": {
       "description": "Maakt de volumeschuif exponentieel zodat het gemakkelijker is om lagere volumes te selecteren.",
@@ -785,24 +1182,26 @@
     },
     "in-app-menu": {
       "description": "Geeft menubalken een chique, donkere of albumkleurige uitstraling",
+      "name": "In-App Menu",
       "menu": {
-        "hide-dom-window-controls": "Verberg DOM-vensterbedieningselementen"
+        "application-menu": "Applicatiemenu"
       },
-      "name": "In-App Menu"
+      "settings": {
+        "windowControls": {
+          "label": "Toon vensterknoppen",
+          "description": "Minimaliseren, maximaliseren en sluiten op Linux. Schakel dit uit als je vensterbeheerder dit zelf aanbiedt."
+        }
+      },
+      "window": {
+        "maximize": "Maximaliseren",
+        "minimize": "Minimaliseren",
+        "close": "Sluiten",
+        "restore": "Herstellen"
+      }
     },
     "lumiastream": {
       "description": "Voegt ondersteuning voor Lumia Stream toe",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Voegt songtekstondersteuning toe voor de meeste nummers",
-      "menu": {
-        "romanized-lyrics": "Geromaniseerde Teksten"
-      },
-      "name": "Lyrics Genius",
-      "renderer": {
-        "fetched-lyrics": "Teksten opgehaald voor Genius"
-      }
     },
     "music-together": {
       "description": "Deel een afspeellijst met anderen. Wanneer de host een nummer afspeelt, hoort iedereen hetzelfde nummer",
@@ -829,7 +1228,6 @@
         },
         "set-permission": "Bedieningsmachtiging wijzigen",
         "status": {
-          "disconnected": "Verbroken",
           "guest": "Verbonden als Gast",
           "host": "Verbonden als Host"
         },
@@ -874,7 +1272,6 @@
       },
       "name": "Music Samen [Beta]",
       "toast": {
-        "add-song-failed": "Toevoegen van nummer mislukt",
         "closed": "Music Samen gesloten",
         "disconnected": "Music Samen verbroken",
         "host-failed": "Hosten van Music Samen mislukt",
@@ -883,12 +1280,36 @@
         "join-failed": "Aansluiten bij Music Samen mislukt",
         "joined": "Music Samen toegetreden",
         "permission-changed": "Music Samen machtiging gewijzigd naar \"{{permission}}\"",
-        "remove-song-failed": "Verwijderen van nummer mislukt",
         "user-connected": "{{name}} heeft Music Samen toegetreden",
         "user-disconnected": "{{name}} heeft Music Samen verlaten",
         "diagnostics-copied": "Samenvatting van diagnose gekopieerd naar klembord",
         "diagnostics-copy-failed": "Kopiëren van diagnosesamenvatting mislukt",
         "diagnostics-running": "Wacht tot de verbindingstest is voltooid"
+      },
+      "settings": {
+        "displayName": {
+          "label": "Jouw naam",
+          "description": "Wordt aan anderen getoond tijdens een sessie als je niet bent ingelogd; als je wel bent ingelogd, is dit de naam van je account.",
+          "placeholder": "Gast 1234"
+        },
+        "defaultPermission": {
+          "label": "Wat gasten kunnen doen",
+          "description": "Standaard voor nieuwe sessies; wijzig dit op elk moment tijdens het hosten.",
+          "options": {
+            "host-only": "Alleen luisteren",
+            "playlist": "Wijzig de wachtrij",
+            "all": "Volledige controle"
+          }
+        },
+        "iceServers": {
+          "label": "STUN- en TURN-servers",
+          "description": "Eén per regel: `stun:host:port`, of `turn:host:port|username|credential` voor een relay. Wordt gebruikt voor nieuwe sessies en de verbindingscontrole."
+        }
+      },
+      "ui": {
+        "close": "Sluiten",
+        "join": "Doe mee",
+        "cancel": "Annuleren"
       }
     },
     "navigation": {
@@ -900,6 +1321,16 @@
         },
         "forward": {
           "title": "Ga naar de volgende pagina"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "Plaatsing",
+          "description": "Waar de terug- en vooruitknoppen staan. pear-desktop plaatst ze rechts van de bovenbalk.",
+          "options": {
+            "left": "Bovenbalk, links",
+            "right": "Bovenbalk, rechts"
+          }
         }
       }
     },
@@ -922,9 +1353,64 @@
         },
         "priority": "Meldingprioriteit",
         "toast-style": "Toast stijl",
-        "unpause-notification": "Laat een notificatie zijn bij het depauzeren"
+        "unpause-notification": "Laat een notificatie zijn bij het depauzeren",
+        "title": "Meldingen…"
       },
-      "name": "Meldingen"
+      "name": "Meldingen",
+      "settings": {
+        "unpauseNotification": {
+          "label": "Ook een melding bij het hervatten"
+        },
+        "urgency": {
+          "label": "Prioriteit",
+          "description": "Alleen Linux: hoe prominent het bureaublad dit weergeeft.",
+          "options": {
+            "low": "Laag",
+            "normal": "Normaal",
+            "critical": "Hoog"
+          }
+        },
+        "interactive": {
+          "label": "Afspeelknoppen",
+          "description": "Windows en macOS: vorige, afspelen/pauzeren en volgende knoppen in de melding."
+        },
+        "refreshOnPlayPause": {
+          "label": "Update na afspelen/pauzeren vanuit de melding",
+          "description": "Toon het opnieuw met de tegenovergestelde knop nadat de afspelen/pauzeren-knop is gebruikt."
+        },
+        "toastStyle": {
+          "label": "Toast-stijl",
+          "description": "Hoe de melding met knoppen eruitziet.",
+          "options": {
+            "logo": "Logo",
+            "banner_centered_top": "Banner gecentreerd bovenaan",
+            "hero": "Hero",
+            "banner_top_custom": "Aangepaste bovenste banner",
+            "banner_centered_bottom": "Gecentreerde onderste banner",
+            "banner_bottom": "Onderste banner",
+            "legacy": "Legacy"
+          }
+        },
+        "trayControls": {
+          "label": "Open en sluit het vanuit de systeemvak",
+          "description": "Door op het systeemvakicoon te klikken, wordt de melding getoond of verborgen; door er dubbel te klikken, wordt het venster getoond of verborgen."
+        },
+        "hoverControls": {
+          "label": "Minispeler bij hover over systeemvak",
+          "description": "Houd de cursor boven het systeemvakicoon om de artwork en de knoppen voor vorige, afspelen/pauzeren en volgende te zien."
+        },
+        "hideButtonText": {
+          "label": "Knoptekst verbergen",
+          "description": "Windows: toon alleen de iconen op de knoppen van de melding."
+        }
+      },
+      "playing": "Afspeelt",
+      "buttons": {
+        "previous": "Vorige",
+        "play": "Afspelen",
+        "pause": "Pauzeren",
+        "next": "Volgende"
+      }
     },
     "performance-improvement": {
       "description": "Verbeter prestaties door experimentale scripts aan te zetten",
@@ -935,25 +1421,11 @@
       "menu": {
         "always-on-top": "Altijd bovenaan",
         "hotkey": {
-          "label": "Sneltoets",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "Sneltoets"
-            },
-            "label": "Kies een sneltoets om tussen picture-in-picture te schakelen",
-            "title": "Picture-in-picture sneltoets"
-          }
+          "label": "Sneltoets"
         },
         "save-window-position": "Sla schermpositie op",
         "save-window-size": "Sla schermgrootte op",
-        "use-native-pip": "Gebruik browser ingebouwde PiP",
-        "prompt": {
-          "title": "Beeld-in-beeld",
-          "label": "Configureer de Beeld-in-beeld-sneltoets",
-          "keybind-options": {
-            "hotkey": "Sneltoets om Beeld-in-beeld in/uit te schakelen"
-          }
-        }
+        "use-native-pip": "Gebruik browser ingebouwde PiP"
       },
       "name": "Picture-in-picture",
       "templates": {
@@ -961,10 +1433,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "Sneltoets"
+          "label": "Sneltoets",
+          "description": "Werkt terwijl het venster gefocust is."
         },
         "useNativePiP": {
-          "label": "Gebruik browser ingebouwde PiP"
+          "label": "Gebruik browser ingebouwde PiP",
+          "description": "Alleen de video wordt weergegeven. Zet uit om het hele venster, inclusief de bedieningselementen, te verkleinen."
         },
         "alwaysOnTop": {
           "label": "Altijd bovenaan"
@@ -980,42 +1454,31 @@
     "playback-speed": {
       "description": "Luister snel, luister langzaam! Voegt een schuifregelaar toe die de muzieksnelheid regelt",
       "name": "Afspeelsnelheid",
-      "templates": {
-        "button": "Snelheid"
-      },
       "menu": {
         "no-preserves-pitch": "Toonhoogtebehoud uitschakelen"
-      }
+      },
+      "settings": {
+        "speed": {
+          "label": "Snelheid"
+        },
+        "preservePitch": {
+          "label": "Toonhoogte behouden",
+          "description": "Uit: snellere geluiden klinken hoger, net als een plaat."
+        }
+      },
+      "title": "Afspeelsnelheid"
     },
     "precise-volume": {
       "description": "Regel het volume nauwkeurig met behulp van het muiswiel/sneltoetsen, met een aangepaste HUD en aanpasbare volumestappen",
       "menu": {
         "arrows-shortcuts": "Lokale Pijltjestoetsen bediening",
-        "custom-volume-steps": "Stel aangepaste volumestappen in",
-        "global-shortcuts": "Globale sneltoetsen"
+        "open": "Volumeverinstellingen…"
       },
       "name": "Nauwkeurig volume",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "Volume verlagen",
-            "increase": "Volume verhogen"
-          },
-          "label": "Kies Globale Volume toetsen:",
-          "title": "Globale Volume toetsen"
-        },
-        "volume-steps": {
-          "label": "Kies Stappen voor volumeverhoging/-verlaging",
-          "title": "Volume Stappen"
-        }
-      },
       "settings": {
         "steps": {
           "label": "Volumestap"
         },
-        "arrows-shortcut": "Sneltoetsen met pijltjestoetsen",
-        "shortcut-up": "Globale sneltoets: volume omhoog",
-        "shortcut-down": "Globale sneltoets: volume omlaag",
         "arrowsShortcut": {
           "label": "Sneltoetsen met pijltjestoetsen"
         },
@@ -1024,25 +1487,30 @@
         },
         "volumeDown": {
           "label": "Globale sneltoets: volume omlaag"
+        },
+        "wheel": {
+          "label": "Scroll over de speler om het volume aan te passen"
+        },
+        "showHud": {
+          "label": "Toon het volume tijdens het aanpassen"
+        },
+        "savedVolume": {
+          "label": "Opgeslagen volume"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "Huidige kwaliteit: {{quality}}",
-            "message": "Kies videokwaliteit:",
-            "title": "Kies Videokwaliteit"
-          }
-        }
-      },
       "description": "Maakt het mogelijk de videokwaliteit te wijzigen met een knop op de video-overlay",
       "name": "Videokwaliteitwisselaar",
       "renderer": {
         "quality-settings-button": {
           "label": "Open speler kwaliteitswisselaar"
         }
+      },
+      "popover": {
+        "heading": "Kwaliteit",
+        "auto": "Auto",
+        "unavailable": "Niet beschikbaar voor dit nummer"
       }
     },
     "scrobbler": {
@@ -1050,80 +1518,93 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "Kan niet verifiëren bij Last.fm\nVerberg de pop-up tot de volgende herstart.",
             "title": "Authenticatie mislukt"
+          },
+          "not-authorized": {
+            "message": "Pear Desktop is niet geautoriseerd op Last.fm",
+            "detail": "Scrobbling naar Last.fm blijft uitgeschakeld totdat je het autoriseert. Zet de Last.fm-optie uit en weer aan om het opnieuw te proberen."
           }
-        },
-        "invalid-regex": {
-          "title": "Ongeldige reguliere expressie",
-          "message": "Reguliere expressie op regel {{line}} is ongeldig: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "Last.fm API Instellingen"
-        },
-        "listenbrainz": {
-          "token": "Voer het ListenBrainz-gebruikerstoken in",
-          "api-root": "ListenBrainz-API-URL"
-        },
         "scrobble-alternative-artist": "Gebruik alternatieve artiesten",
         "scrobble-alternative-title": "Gebruik alternatieve titels",
         "scrobble-other-media": "Scrobble andere media",
         "regex-filters": "Filters met reguliere expressies",
         "use-musicbrainz": "MusicBrainz gebruiken om metadata te corrigeren",
-        "musicbrainz-email": "Contact-e-mailadres voor MusicBrainz"
+        "musicbrainz-email": "Contact-e-mailadres voor MusicBrainz",
+        "toggle-lastfm": "Last.fm omzetten",
+        "toggle-listenbrainz": "ListenBrainz omzetten",
+        "open-settings": "Scrobbler-instellingen"
       },
       "name": "Scrobbler",
-      "prompt": {
-        "lastfm": {
-          "api-key": "Last.fm API sleutel",
-          "api-secret": "Last.fm API geheim"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "Voer uw ListenBrainz-gebruikerstoken in:",
-            "title": "ListenBrainz token"
-          },
-          "api-root": {
-            "label": "Voer de basis-API-URL in:",
-            "title": "ListenBrainz-API-URL"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "Voer één regex per regel in:"
-        },
-        "musicbrainz-email": {
-          "title": "Contact-e-mailadres voor MusicBrainz",
-          "label": "Voer een e-mailadres in voor de MusicBrainz-API:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "Last.fm-API-URL",
-        "musicbrainz-email-description": "Wordt gebruikt als contactgegevens voor de MusicBrainz-API; vereist voor het corrigeren van MusicBrainz-metadata"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "Inschakelen opent een Last.fm-venster om Pear Desktop te autoriseren."
+        },
+        "lastfmSessionKey": {
+          "label": "Last.fm-sessie",
+          "description": "Wordt ingevuld na autorisatie. Wis dit om opnieuw te autoriseren (bijv. met een ander account)."
+        },
+        "lastfmApiKey": {
+          "label": "Last.fm API-sleutel"
+        },
+        "lastfmSecret": {
+          "label": "Last.fm API-geheim"
+        },
+        "lastfmApiRoot": {
+          "label": "Last.fm API-root"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "ListenBrainz-gebruikerstoken",
+          "description": "Van listenbrainz.org/settings."
+        },
+        "listenbrainzApiRoot": {
+          "label": "ListenBrainz API-root",
+          "description": "Wijzig dit naar een compatibele zelfgehoste server."
+        },
+        "scrobbleOtherMedia": {
+          "label": "Scrobble andere video's",
+          "description": "Scrobble ook podcasts en door gebruikers geüploade content, niet alleen nummers en officiële muziekvideo's."
+        },
+        "alternativeTitles": {
+          "label": "Gebruik alternatieve titels",
+          "description": "Geef de alternatieve titel van \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 de voorkeur als die beschikbaar is (bijv. titels uit het originele script)."
+        },
+        "alternativeArtist": {
+          "label": "Gebruik de canonieke artiest",
+          "description": "Geef de eerste tag van het nummer de voorkeur als artiest (bijv. “DECO*27” in plaats van “DECO*27 & marasy”)."
+        },
+        "customRegexFilters": {
+          "label": "Titel- en artiestfilters",
+          "description": "Reguliere uitdrukkingen worden zowel uit de titel als uit de artiest verwijderd voor het scrobblen. Een uitdrukking die niet compileert, wordt overgeslagen."
+        },
+        "useMusicBrainz": {
+          "label": "Verifieer met MusicBrainz",
+          "description": "Zoek het nummer op in MusicBrainz en scrobble de titel en artiest ervan. Resultaten worden gecached; een trage server vertraagt een scrobble nooit langdurig."
+        },
+        "musicBrainzEmail": {
+          "label": "MusicBrainz-contact-e-mailadres",
+          "description": "MusicBrainz vraagt API-gebruikers om zichzelf te identificeren met een contactadres.",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "Autoriseer Pear Desktop op Last.fm"
       }
     },
     "shortcuts": {
       "description": "Maakt het mogelijk algemene sneltoetsen in te stellen voor afspelen (afspelen/pauzeren/volgende/vorige) en het uitschakelen van media-OSD door mediatoetsen te overschrijven, het inschakelen van Ctrl/CMD + F om te zoeken, het inschakelen van Linux MPRIS-ondersteuning voor mediatoetsen en aangepaste sneltoetsen voor gevorderde gebruikers",
       "menu": {
-        "override-media-keys": "Media toetsen overschrijven",
         "set-keybinds": "Stel de algemene songbediening in"
       },
       "name": "Snelkoppelingen (& MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "Volgende",
-            "play-pause": "Afspelen / Pauzeren",
-            "previous": "Vorige"
-          },
-          "label": "Kies globale toetsen voor nummer bediening:",
-          "title": "Globale toetsen"
-        }
-      },
       "settings": {
-        "global-keybinds": "Globale sneltoetsen (werken in de hele app)",
-        "local-keybinds": "Lokale sneltoetsen (alleen terwijl het venster focus heeft)",
         "playPause": {
           "label": "Afspelen / Pauzeren"
         },
@@ -1143,19 +1624,39 @@
           "label": "Vorige"
         },
         "overrideMediaKeys": {
-          "label": "Media toetsen overschrijven"
+          "label": "Media toetsen overschrijven",
+          "description": "Afspelen/pauzeren; de knoppen voor volgend en vorig nummer besturen deze app, zelfs wanneer een andere speler ze zou ontvangen."
+        },
+        "volumeUp": {
+          "label": "Volume omhoog"
+        },
+        "volumeDown": {
+          "label": "Volume omlaag"
+        },
+        "like": {
+          "label": "Like voor het huidige nummer"
+        },
+        "showWindow": {
+          "label": "Venster weergeven"
+        },
+        "dislike": {
+          "label": "Dislike voor het huidige nummer"
+        },
+        "localLike": {
+          "label": "Like voor het huidige nummer"
+        },
+        "localDislike": {
+          "label": "Dislike voor het huidige nummer"
         }
+      },
+      "status": {
+        "not-registered": "Kon {{keys}} niet registreren (ongeldig of al gebruikt door een andere app)"
       }
-    },
-    "skip-disliked-songs": {
-      "description": "Slaat disliked nummers over",
-      "name": "Sla disliked nummers over"
     },
     "skip-silences": {
       "description": "Sla automatisch stiltesecties in nummers over",
       "name": "Stiltes overslaan",
       "settings": {
-        "only-skip-beginning": "Sla stilte alleen aan het begin van een nummer over",
         "onlySkipBeginning": {
           "label": "Sla stilte alleen aan het begin van een nummer over"
         }
@@ -1165,7 +1666,6 @@
       "description": "Slaat automatisch niet-muziekgedeelten over, zoals intro/outro of gedeelten van muziekvideo's waarin het nummer niet wordt afgespeeld",
       "name": "SponsorBlock",
       "settings": {
-        "categories": "Over te slaan segmenten",
         "category": {
           "sponsor": "Sponsor",
           "intro": "Intro",
@@ -1174,27 +1674,45 @@
           "selfpromo": "Zelfpromotie",
           "music_offtopic": "Niet-muzieksectie"
         },
-        "api-url": "API-URL",
         "sponsor": {
-          "label": "Sponsor"
+          "label": "Sponsor",
+          "description": "Betaalde promoties."
         },
         "intro": {
-          "label": "Intro"
+          "label": "Intro",
+          "description": "Tussenspelletjes en intro-animaties."
         },
         "outro": {
-          "label": "Outro"
+          "label": "Outro",
+          "description": "Eindkaarten en aftiteling."
         },
         "interaction": {
-          "label": "Interactieherinnering"
+          "label": "Interactieherinnering",
+          "description": "“Like en abonneer”."
         },
         "selfpromo": {
-          "label": "Zelfpromotie"
+          "label": "Zelfpromotie",
+          "description": "Merchandise, donaties en shout-outs."
         },
         "music_offtopic": {
-          "label": "Niet-muzieksectie"
+          "label": "Niet-muzieksectie",
+          "description": "Gesprekken, sketches en intro's in muziekvideo's."
         },
         "apiURL": {
-          "label": "API-URL"
+          "label": "API-URL",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "Voorbeschouwingen en samenvattingen",
+          "description": "Voorbeschouwingen van wat er komt."
+        },
+        "filler": {
+          "label": "Vullende zijpaden",
+          "description": "Grappen en zijpaden die niet bij het onderwerp passen."
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "Segementen op de voortgangsbalk weergeven",
+          "description": "Schildert de opgehaalde segmenten op de zoekbalk, gekleurd per categorie."
         }
       }
     },
@@ -1205,217 +1723,6 @@
         "not-found": "⚠️ Er is geen songtekst gevonden voor dit nummer."
       },
       "menu": {
-        "convert-chinese-character": {
-          "label": "Converteer Chinees karakter",
-          "submenu": {
-            "disabled": {
-              "label": "Uitgeschakeld",
-              "tooltip": "Schakel chinese karakter conversie"
-            },
-            "simplified-to-traditional": {
-              "label": "Vereenvoudigd naar Traditioneel",
-              "tooltip": "Zet Vereenvoudigd Chinees om naar Traditioneel Chinees"
-            },
-            "traditional-to-simplified": {
-              "label": "Traditioneel naar Vereenvoudigd",
-              "tooltip": "Zet Traditioneel Chinees om naar Vereenvoudigd Chinees"
-            }
-          },
-          "tooltip": "Vertaal Chinese karakters naar Vereenvoudigd of Traditioneel Chinees"
-        },
-        "default-text-string": {
-          "label": "Standaardteken tussen songteksten",
-          "tooltip": "Kies het standaardteken dat u wilt gebruiken voor de opening tussen de songteksten"
-        },
-        "line-effect": {
-          "label": "Lijneffect",
-          "submenu": {
-            "fancy": {
-              "label": "Luxe",
-              "tooltip": "Gebruik grote, app-achtige effecten op de huidige regel"
-            },
-            "focus": {
-              "label": "Focus",
-              "tooltip": "Maak alleen de huidige regel wit"
-            },
-            "offset": {
-              "label": "Offset",
-              "tooltip": "Offset aan de rechterkant van de huidige lijn"
-            },
-            "scale": {
-              "label": "Schaal",
-              "tooltip": "Schaal de huidige regel"
-            }
-          },
-          "tooltip": "Kies het effect dat u op de huidige regel wilt toepassen"
-        },
-        "precise-timing": {
-          "label": "Zorg ervoor dat de songteksten perfect gesynchroniseerd zijn",
-          "tooltip": "Bereken tot op de milliseconde de weergave van de volgende regel (kan een kleine impact hebben op de prestaties)"
-        },
-        "preferred-provider": {
-          "label": "Voorkeur van Provider",
-          "none": {
-            "label": "Geen",
-            "tooltip": "Geen provider beschikbaar"
-          },
-          "tooltip": "Kies de standaardprovider om te gebruiken"
-        },
-        "romanization": {
-          "label": "Romaniseer songtekst",
-          "tooltip": "Als de songtekst in een andere taal is, probeer dan een Latijnse versie weer te geven."
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "Toon songteksten, zelfs als ze onnauwkeurig zijn",
-          "tooltip": "Als het nummer niet wordt gevonden, probeert de plug-in het opnieuw met een andere zoekopdracht.\nHet resultaat van de tweede poging is mogelijk niet exact."
-        },
-        "show-time-codes": {
-          "label": "Toon tijdcodes",
-          "tooltip": "Toon de tijdcodes naast de songtekst"
-        },
-        "lyrics-font-size": {
-          "label": "Lettergrootte songtekst",
-          "submenu": {
-            "large": {
-              "label": "Groot",
-              "tooltip": "Gebruik de originele grotere songtekstgrootte"
-            },
-            "medium": {
-              "label": "Middel",
-              "tooltip": "Gebruik een gebalanceerde songtekstgrootte"
-            },
-            "small": {
-              "label": "Klein",
-              "tooltip": "Gebruik een compactere songtekstgrootte"
-            }
-          },
-          "tooltip": "Kies hoe groot de songtekst moet zijn"
-        },
-        "translation": {
-          "clear-cache": {
-            "label": "Vertalingscache wissen",
-            "tooltip": "Verwijder alle gecachte vertalingen op schijf."
-          },
-          "configure": {
-            "label": "API-sleutel & model configureren…",
-            "tooltip": "Stel providerspecifieke vertaalopties in."
-          },
-          "enabled": {
-            "label": "Vertaling inschakelen",
-            "tooltip": "Toon een vertaalde regel onder elke originele songtekstregel."
-          },
-          "label": "Songtekstvertaling",
-          "provider": {
-            "label": "Aanbieder",
-            "tooltip": "Welke service te gebruiken voor vertaling."
-          },
-          "providers": {
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-label": "Gebruikt de native Anthropic Messages API.",
-              "prompt-title": "Anthropic instellingen"
-            },
-            "gemini": {
-              "name": "Google Gemini",
-              "prompt-label": "Gebruikt Google Generative Language API (generateContent).",
-              "prompt-title": "Gemini instellingen"
-            },
-            "google-translate": {
-              "host": "Gastheer",
-              "name": "Google Translate",
-              "prompt-label": "Gebruikt het onofficiële gratis Google Translate eindpunt. Geen API-sleutel nodig, maar Google kan snelheidsbeperkingen toepassen.",
-              "prompt-title": "Google Translate instellingen"
-            },
-            "local-cli": {
-              "command": "Opdracht",
-              "engine": "Lokale CLI",
-              "engine-claude": "Claude Code",
-              "engine-codex": "Codex",
-              "engine-gemini": "Gemini CLI",
-              "name": "Lokale CLI",
-              "prompt-label": "Gebruik een lokaal ingelogde Claude Code, Codex of Gemini CLI. De opdracht en model zijn automatisch; de CLI gebruikt zijn eigen ingelogde standaard.",
-              "prompt-title": "Lokale CLI instellingen",
-              "timeout": "Timeout seconden (15-600)"
-            },
-            "openai-compatible": {
-              "api-mode": "API-modus (responses / auto / chat-completions)",
-              "base-url": "Basis-URL",
-              "name": "OpenAI compatibel",
-              "prompt-label": "Gebruik OpenAI-compatibele servers, inclusief Ollama (basis-URL http://127.0.0.1:11434/v1, API-modus auto of chat-completions).",
-              "prompt-title": "OpenAI-compatibele instellingen"
-            },
-            "shared": {
-              "api-key": "API-sleutel",
-              "model": "Model"
-            }
-          },
-          "target-language": {
-            "label": "Doeltaal",
-            "options": {
-              "ar": "العربية",
-              "auto": "Volg app-taal",
-              "bg": "Български",
-              "bn": "বাংলা",
-              "cs": "Čeština",
-              "da": "Dansk",
-              "de": "Deutsch",
-              "el": "Ελληνικά",
-              "en": "English",
-              "es": "Español",
-              "fa": "فارسی",
-              "fi": "Suomi",
-              "fil": "Filipino",
-              "fr": "Français",
-              "he": "עברית",
-              "hi": "हिन्दी",
-              "hr": "Hrvatski",
-              "hu": "Magyar",
-              "id": "Bahasa Indonesia",
-              "it": "Italiano",
-              "ja": "日本語",
-              "ko": "한국어",
-              "lt": "Lietuvių",
-              "mr": "मराठी",
-              "ms": "Bahasa Melayu",
-              "nl": "Nederlands",
-              "no": "Norsk",
-              "pl": "Polski",
-              "pt-BR": "Português (Brasil)",
-              "pt-PT": "Português (Portugal)",
-              "ro": "Română",
-              "ru": "Русский",
-              "sk": "Slovenčina",
-              "sr": "Српски",
-              "sv": "Svenska",
-              "sw": "Kiswahili",
-              "ta": "தமிழ்",
-              "te": "తెలుగు",
-              "th": "ไทย",
-              "tr": "Türkçe",
-              "uk": "Українська",
-              "ur": "اردو",
-              "vi": "Tiếng Việt",
-              "zh-CN": "简体中文",
-              "zh-TW": "繁體中文"
-            },
-            "tooltip": "De taal waarin songteksten vertaald moeten worden."
-          },
-          "tooltip": "Vertaal songteksten en toon het vertaalde resultaat regel voor regel."
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "Gebruik YTM-teksten zonder proxy",
-          "tooltip": "Sla de YTM-browseproxy over en bel \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 rechtstreeks via de geverifieerde sessie van de app. Nuttig als u uw netwerk/regio vertrouwt om directe browse-oproepen toe te staan."
-        },
-        "show-custom-search-button": {
-          "label": "Toon aangepaste zoekknop",
-          "tooltip": "Toon een zoekknop in de tekstkiezer waarmee je de zoekopdracht en artiest voor het huidige nummer kunt overschrijven."
-        },
-        "provider-priority": {
-          "tooltip": "Providers worden in deze volgorde geprobeerd: de eerste met songteksten voor het huidige nummer wint. Gebruik de pijlen om de volgorde te wijzigen."
-        },
-        "prefer-synced": {
-          "tooltip": "Kies de eerste provider in de lijst met tijdsynchrone songteksten, in plaats van de eerste met überhaupt songteksten."
-        },
         "previous-provider": {
           "tooltip": "Vorige provider"
         },
@@ -1430,9 +1737,6 @@
         },
         "unstar-provider": {
           "tooltip": "Stop met het vastzetten van deze provider voor dit nummer."
-        },
-        "use-priority-list": {
-          "tooltip": "Probeer de providers in de onderstaande volgorde. Schakel dit uit om de songteksten te laten beslissen: de provider met de beste songteksten voor het nummer wint."
         }
       },
       "name": "Gesynchroniseerde songteksten",
@@ -1440,31 +1744,385 @@
         "fetching": "Ophalen...",
         "normal": "Songteksten opnieuw ophalen"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - De songteksten zijn mogelijk niet synchroon vanwege een niet-overeenkomende duur.",
-        "inexact": "⚠️ - De songtekst van dit nummer is mogelijk niet exact",
-        "instrumental": "⚠️ - Dit is een instrumentaal nummer"
-      },
       "settings": {
-        "precise-timing": "Nauwkeurige timing",
-        "show-inexact": "Onnauwkeurige songteksten tonen",
-        "show-time-codes": "Tijdcodes tonen",
-        "romanization": "Songteksten romaniseren",
-        "line-effect": "Regel-effect",
-        "effect": {
-          "fancy": "Fraai",
-          "scale": "Schalen",
-          "offset": "Verschuiving",
-          "focus": "Focus"
+        "preferredProvider": {
+          "label": "Voorkeursaanbieder",
+          "description": "Breekt gelijke standen tussen aanbieders met even uitgebreide songteksten; de volgorde van het type weegt nog steeds zwaarder.",
+          "options": {
+            "auto": "Beste beschikbare",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "Tijdsynchrone songteksten verkiezen",
-        "provider-priority": "Providerprioriteit",
-        "use-priority-list": "Prioriteitslijst gebruiken"
-      }
+        "lineEffect": {
+          "label": "Huidig lijneffect",
+          "options": {
+            "fancy": "Fancy (gloed)",
+            "scale": "Schaal",
+            "offset": "Verschuiving",
+            "focus": "Focus (vervaag anderen)"
+          }
+        },
+        "gapText": {
+          "label": "Instrumentale pauzes",
+          "options": {
+            "dots": "Geanimeerde stippen",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "Aangepast"
+          }
+        },
+        "showTimeCodes": {
+          "label": "Toon tijdcodes"
+        },
+        "offsetMs": {
+          "label": "Tijdverschuiving",
+          "description": "Positieve waarden tonen regels eerder."
+        },
+        "romanization": {
+          "label": "Romaniseer songteksten"
+        },
+        "convertChinese": {
+          "label": "Chinese karakters",
+          "options": {
+            "off": "Laat zoals het is",
+            "s2t": "Vereenvoudigd → Traditioneel",
+            "t2s": "Traditioneel → Vereenvoudigd"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "Toon tekst ook als deze niet exact is",
+          "description": "Probeer ook losser zoekopdrachten; af en toe kan dit overeenkomen met een andere versie van het nummer."
+        },
+        "usePriorityList": {
+          "label": "Volg de volgorde van aanbieders",
+          "description": "Gebruik de onderstaande lijst in plaats van het meest complete resultaat: de eerste aanbieder in de volgorde met tekst wint. De aanbieders worden gerangschikt op basis van de kwaliteit van het resultaat (woordgesynchroniseerd, tijdgesynchroniseerd, officiële vertalingen) en de voorkeursaanbieder beslist bij een gelijkspel."
+        },
+        "providerPriority": {
+          "label": "Volgorde van aanbieders",
+          "description": "Wordt van boven naar beneden geprobeerd wanneer de volgorde wordt gevolgd, en wordt anders gebruikt om een gelijkspel te beslechten. Aanbieders die niet op de lijst staan, worden als laatste geprobeerd.",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "Precieze timing van regels",
+          "description": "Eindig een regel op zijn eigen eindtijd. Uit staat houdt de regel gemarkeerd totdat de volgende regel begint, wat aanbieders met afgekorte timing soepeler maakt."
+        },
+        "lyricsFontSize": {
+          "label": "Grootte van de tekst",
+          "options": {
+            "small": "Klein",
+            "medium": "Middelgroot",
+            "large": "Groot"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "Toon aangepaste zoekopdracht",
+          "description": "Een knop in de tekstselector om met je eigen titel en artiest te zoeken naar het huidige nummer; deze voorkeur wordt per nummer onthouden."
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063-tekst zonder proxy",
+          "description": "Haal de eigen tekst van \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 rechtstreeks op in plaats van via de openbare browse-proxy. Uit staat vraagt eerst aan de proxy en valt anders terug op de directe aanvraag."
+        },
+        "translationEnabled": {
+          "label": "Vertaal tekst",
+          "description": "Vertaal de tekst die wordt weergegeven in het tabblad Tekst, en laat de API van de app op verzoek vertalen."
+        },
+        "translationProvider": {
+          "label": "Vertaalprovider",
+          "options": {
+            "openai-compatible": "OpenAI-compatibel",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "Lokale CLI",
+            "google-translate": "Google Translate"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "Vertalen naar",
+          "description": "De apptaal standaard. Het vertalen van songteksten die al in die taal zijn, geeft ze ongewijzigd terug.",
+          "options": {
+            "auto": "Apptaal",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "OpenAI-compatibele basis-URL",
+          "description": "Elke OpenAI-compatibele server; /responses en /chat/completions worden ondersteund."
+        },
+        "openaiApiKey": {
+          "label": "API-sleutel"
+        },
+        "openaiModel": {
+          "label": "Model"
+        },
+        "openaiApiMode": {
+          "label": "API-modus",
+          "options": {
+            "auto": "Auto",
+            "responses": "Responses API",
+            "chat-completions": "Chat-completions"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "Anthropic API-sleutel"
+        },
+        "anthropicModel": {
+          "label": "Anthropic-model"
+        },
+        "geminiApiKey": {
+          "label": "Gemini API-sleutel"
+        },
+        "geminiModel": {
+          "label": "Gemini-model"
+        },
+        "localCliEngine": {
+          "label": "Lokale CLI",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "Command",
+          "description": "Het uitvoerbare bestand om te starten (standaard: het commando van de engine)."
+        },
+        "localCliModel": {
+          "label": "Model",
+          "description": "Optioneel model dat aan de CLI wordt doorgegeven."
+        },
+        "localCliTimeoutSeconds": {
+          "label": "Timeout"
+        },
+        "googleTranslateHost": {
+          "label": "Google Translate-host",
+          "description": "Een regionale host zoals translate.google.co.jp, of je eigen Google Translate-mirror."
+        },
+        "lyricsTypePriority": {
+          "label": "Volgorde van songteksttypes",
+          "description": "Songteksten worden op basis van type in deze volgorde gekozen: een woord-voor-woordresultaat heeft voorrang op een tijdgesynchroniseerd resultaat, dat op zijn beurt voorrang heeft op een eenvoudig tekstblok. Aanbieders met hetzelfde type songtekst worden gekozen op basis van de volgorde van de aanbieders.",
+          "options": {
+            "word": "Woord-voor-woord",
+            "synced": "Tijdgesynchroniseerd",
+            "plain": "Eenvoudig"
+          }
+        },
+        "lyricsStyle": {
+          "label": "Stijl van de songtekst",
+          "description": "Apple Music toont de songtekst met de eigen woord-voor-woord-karaoke-renderer van de app. Regelseffecten en de grootte van de songtekst zijn alleen van toepassing op de standaardstijl.",
+          "options": {
+            "standard": "Standaard",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "Aangepaste pauzetekst",
+          "description": "Wordt weergegeven in plaats van de bovenstaande keuze wanneer een regel geen tekst heeft; laat leeg om de keuze te behouden.",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "Japans"
+        },
+        "romanizeKorean": {
+          "label": "Koreaans"
+        },
+        "romanizeChinese": {
+          "label": "Chinees"
+        },
+        "romanizeThai": {
+          "label": "Thais"
+        },
+        "romanizeBengali": {
+          "label": "Bengals"
+        },
+        "romanizeHindi": {
+          "label": "Hindi"
+        },
+        "romanizeArabic": {
+          "label": "Arabisch"
+        },
+        "romanizeHebrew": {
+          "label": "Hebreeuws"
+        },
+        "romanizeCyrillic": {
+          "label": "Kyrillisch"
+        },
+        "romanizationMigrated": {
+          "label": "Romanisatie-instellingen gemigreerd"
+        },
+        "romanizeTamil": {
+          "label": "Tamil"
+        },
+        "romanizeTelugu": {
+          "label": "Telugu"
+        },
+        "romanizeKannada": {
+          "label": "Kannada"
+        },
+        "romanizeMalayalam": {
+          "label": "Malayalam"
+        },
+        "romanizeGujarati": {
+          "label": "Gujarati"
+        },
+        "romanizePunjabi": {
+          "label": "Punjabi"
+        },
+        "romanizeOdia": {
+          "label": "Odia"
+        },
+        "romanizePersian": {
+          "label": "Perzisch"
+        },
+        "romanizeUrdu": {
+          "label": "Urdu"
+        },
+        "romanizeGreek": {
+          "label": "Grieks"
+        },
+        "romanizeArmenian": {
+          "label": "Armeens"
+        },
+        "romanizeGeorgian": {
+          "label": "Georgisch"
+        },
+        "romanizationScripts": {
+          "label": "Talen",
+          "description": "Teksten die in deze schriftsystemen zijn geschreven, krijgen een geromaniseerde regel onder het origineel.",
+          "options": {
+            "ja": "Japans",
+            "ko": "Koreaans",
+            "zh": "Chinees",
+            "th": "Thais",
+            "bn": "Bengals",
+            "hi": "Hindi",
+            "ta": "Tamil",
+            "te": "Telugu",
+            "kn": "Kannada",
+            "ml": "Malayalam",
+            "gu": "Gujarati",
+            "pa": "Punjabi",
+            "or": "Odia",
+            "ar": "Arabisch",
+            "fa": "Perzisch",
+            "ur": "Urdu",
+            "he": "Hebreeuws",
+            "el": "Grieks",
+            "hy": "Armeens",
+            "ka": "Georgisch",
+            "ru": "Kirillisch"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "Geroomiseerde talen gemigreerd"
+        },
+        "convertJapanese": {
+          "label": "Japanse karakters",
+          "description": "Kuroshiro vervangt kanji door woordenboekuitspraken. Namen en dubbelzinnige woorden kunnen verkeerd worden gelezen; het Japanse woordenboek (ongeveer 17 MB) wordt bij het eerste gebruik gedownload.",
+          "options": {
+            "off": "Zoals het is houden",
+            "hiragana": "Kanji → Hiragana",
+            "katakana": "Kanji → Katakana"
+          }
+        }
+      },
+      "nothing-playing": "Niets afgespeeld",
+      "found": {
+        "words": "Woordgesynchroniseerde songteksten",
+        "synced": "Gesynchroniseerde songteksten",
+        "plain": "Songtekst, niet tijdgesynchroniseerd"
+      },
+      "picker": "Aanbieder van songteksten",
+      "star": "Gebruik altijd {{provider}} voor dit nummer",
+      "custom-search": {
+        "open": "Zoek met je eigen titel en artiest",
+        "title": "Titel",
+        "artist": "Artiest",
+        "clear": "Wissen",
+        "cancel": "Annuleren",
+        "submit": "Zoeken"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "Vertaalcache wissen",
+          "description": "Alle opgeslagen vertalingen in de cache op de schijf worden verwijderd.",
+          "done": "{{count}} vertalingen uit de cache verwijderd"
+        }
+      },
+      "resume": "Terug naar de huidige regel",
+      "instrumental": "Instrumentaal"
     },
     "taskbar-mediacontrol": {
       "description": "Bedien het afspelen vanaf uw Windows-taakbalk",
-      "name": "Taakbalk Mediabediening"
+      "name": "Taakbalk Mediabediening",
+      "pause": "Pauzeren",
+      "play": "Afspelen",
+      "dislike": "Niet leuk",
+      "like": "Leuk"
     },
     "touchbar": {
       "description": "Voegt een TouchBar-widget toe voor macOS-gebruikers",
@@ -1472,33 +2130,11 @@
     },
     "transparent-player": {
       "description": "Maakt de applicatiescherm doorzichtbaar",
-      "menu": {
-        "opacity": {
-          "label": "Dekking",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
-        },
-        "type": {
-          "label": "Soort",
-          "submenu": {
-            "acrylic": "Acrylic",
-            "mica": "Mica",
-            "none": "Geen",
-            "tabbed": "Tabbed",
-            "content": "Inhoud",
-            "fullscreen-ui": "Volledig scherm-UI",
-            "under-page": "Onder pagina",
-            "under-window": "Onder venster",
-            "window": "Venster"
-          }
-        }
-      },
       "name": "Doorzichtige muziek speler",
       "settings": {
-        "type-description": "Achtergrondmateriaal dat wordt gebruikt voor venstertransparantie",
         "opacity": {
-          "label": "Dekking"
+          "label": "Dekking",
+          "description": "Hoeveel van het bureaublad door het venster heen zichtbaar is"
         },
         "type": {
           "label": "Soort",
@@ -1515,11 +2151,20 @@
             "none": "Geen"
           }
         }
+      },
+      "menu": {
+        "settings": "Transparante afspeelinstellingen…"
       }
     },
     "tuna-obs": {
       "description": "Integratie met OBS's plug-in Tuna",
-      "name": "Tuna OBS"
+      "name": "Tuna OBS",
+      "settings": {
+        "port": {
+          "label": "Tuna-poort",
+          "description": "De poort van de bron van Tuna's webserver in OBS."
+        }
+      }
     },
     "unobtrusive-player": {
       "description": "Voorkomt dat de speler omhoog springt tijdens het afspelen van een nummer",
@@ -1527,29 +2172,11 @@
     },
     "video-toggle": {
       "description": "Voegt een knop toe om te schakelen tussen de video-/nummermodus. kan optioneel ook het hele videotabblad verwijderen",
-      "menu": {
-        "align": {
-          "label": "Uitlijning",
-          "submenu": {
-            "left": "Links",
-            "middle": "Midden",
-            "right": "Rechts"
-          }
-        },
-        "force-hide": "Forceer het verwijderen van het videotabblad",
-        "mode": {
-          "label": "Modus",
-          "submenu": {
-            "custom": "Aangepaste schakelaar",
-            "disabled": "Uitgeschakeld",
-            "native": "Native schakelaar"
-          }
-        }
-      },
       "name": "Videoschakelaar",
       "templates": {
         "button-song": "Nummer",
-        "button-video": "Video"
+        "button-video": "Video",
+        "group": "Weergeven"
       },
       "settings": {
         "mode": {
@@ -1569,36 +2196,154 @@
           }
         },
         "forceHide": {
-          "label": "Forceer het verwijderen van het videotabblad"
+          "label": "Forceer het verwijderen van het videotabblad",
+          "description": "De wachtrij en de songtekst nemen de hele afspeelpagina in beslag."
+        },
+        "hideVideo": {
+          "label": "Omslagafbeelding weergeven in plaats van video",
+          "description": "Onthouden wanneer je de schakelaar gebruikt."
         }
+      },
+      "menu": {
+        "open": "Video-instellingen schakelen…"
       }
     },
     "visualizer": {
       "description": "Voegt een visualisator toe aan de speler",
-      "menu": {
-        "visualizer-type": "Visualisatietype"
-      },
       "name": "Visualisator",
       "settings": {
         "preset": {
-          "label": "Voorinstelling"
+          "label": "Voorinstelling",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "Mengtijd",
-        "effect": "Effect",
-        "accuracy": "Nauwkeurigheid",
-        "max-height": "Max. hoogte",
-        "max-size": "Max. grootte",
-        "line-width": "Lijndikte",
-        "color": "Kleur",
-        "shadow-blur": "Schaduwvervaging",
-        "shadow-color": "Schaduwkleur",
-        "fade-side": "Zijden vervagen",
-        "prettify": "Verfraaien",
-        "prettify-description": "Laat de balken naar de randen toe smaller worden",
-        "dottify": "Puntjes",
-        "dottify-description": "Teken stippen in plaats van een doorlopende lijn",
-        "horizontal-align": "Horizontale uitlijning",
-        "vertical-align": "Verticale uitlijning",
         "blendTimeInSeconds": {
           "label": "Mengtijd"
         },
@@ -1612,13 +2357,15 @@
           "label": "Lijndikte"
         },
         "vudioColor": {
-          "label": "Kleur"
+          "label": "Kleur",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "Schaduwvervaging"
         },
         "vudioShadowColor": {
-          "label": "Schaduwkleur"
+          "label": "Schaduwkleur",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "Zijden vervagen"
@@ -1632,11 +2379,112 @@
           "description": "Teken stippen in plaats van een doorlopende lijn"
         },
         "vudioHorizontalAlign": {
-          "label": "Horizontale uitlijning"
+          "label": "Horizontale uitlijning",
+          "options": {
+            "left": "Links",
+            "center": "Midden",
+            "right": "Rechts"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "Verticale uitlijning"
+          "label": "Verticale uitlijning",
+          "options": {
+            "top": "Boven",
+            "middle": "Midden",
+            "bottom": "Onder"
+          }
+        },
+        "type": {
+          "label": "Visualisator",
+          "options": {
+            "butterchurn": "Milkdrop (boterkarnemelk)",
+            "bars": "Balken",
+            "wave": "Golf",
+            "vudio": "Vudio",
+            "wavy": "Golvend",
+            "circles": "Cirkels",
+            "experimental": "Experimenteel",
+            "spider-verse": "Spider-Verse",
+            "disco-ball": "Disco-bal",
+            "snowfall": "Sneeuwval",
+            "retro-bars": "Retro-balken"
+          }
+        },
+        "songTitle": {
+          "label": "Toon de titel van het nummer bij een wisseling"
+        },
+        "vudioEffect": {
+          "label": "Effect",
+          "options": {
+            "lighting": "Verlichting",
+            "waveform": "Golfvorm",
+            "circlewave": "Cirkelgolf",
+            "circlebar": "Cirkelbalken"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "Nauwkeurigheid",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "Animaties",
+          "description": "JSON-lijst van Wave-animaties ({ type, config }), zoals in pear-desktop: Kubussen, Cirkels, Lijnen, Glob, Bogen, Bloem, Vierkant, Draaitafel, Wave, Shine."
+        },
+        "wavyLineWidth": {
+          "label": "Lijnbreedte"
+        },
+        "barsVariant": {
+          "label": "Variant",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Accent",
+            "palette": "Palet",
+            "dancing-palette": "Dansend palet"
+          }
+        },
+        "barsBarWidth": {
+          "label": "Balkbreedte"
+        },
+        "barsGap": {
+          "label": "Balkafstand"
+        },
+        "circlesVariant": {
+          "label": "Variant",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Accent",
+            "palette": "Palette",
+            "party": "Party",
+            "bubbles": "Bubbles",
+            "twice": "Twice",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "Variant",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "Gevoeligheid"
         }
+      },
+      "menu": {
+        "settings": "Visualisatorinstellingen"
       }
     },
     "audio-only": {
@@ -1650,10 +2498,17 @@
       },
       "name": "Afspeelherstel",
       "settings": {
-        "stall-timeout": "Time-out bij vastlopen",
-        "stall-timeout-description": "Hoe lang de weergave geen voortgang mag boeken voordat er een herstelpoging plaatsvindt",
-        "max-retries": "Max. nieuwe pogingen",
-        "max-retries-description": "Aantal herstelpogingen voordat naar het volgende nummer wordt overgeslagen"
+        "stallTimeoutMs": {
+          "label": "Wachttijd bij vastlopen",
+          "description": "Hoe lang het afspelen geen vooruitgang mag boeken voordat het opnieuw wordt gestart."
+        },
+        "maxRetries": {
+          "label": "Herpogingen voor overslaan",
+          "description": "Na dit aantal herstelpogingen wordt het nummer overgeslagen; een schone seconde afspelen zet de telling opnieuw op nul."
+        },
+        "logToConsole": {
+          "label": "Log naar de console"
+        }
       }
     },
     "playlist-search": {
@@ -1684,10 +2539,6 @@
       "description": "Typ / in het zoekvak om opdrachten uit te voeren, met automatische aanvulling voor hun argumenten",
       "name": "Zoekopdrachten",
       "settings": {
-        "open-keybind": "Sneltoets openen",
-        "open-keybind-description": "Opdrachttoetsaanduiding in Electron-stijl, bijv. CmdOrCtrl+/ of Alt+Space",
-        "open-shortcut": "Het zoekvak overal vandaan openen",
-        "open-shortcut-description": "Opent het zoekvak al in opdrachtmodus, zoals Spotlight. Nogmaals indrukken sluit het.",
         "openShortcut": {
           "label": "Het zoekvak overal vandaan openen",
           "description": "Opent het zoekvak al in opdrachtmodus, zoals Spotlight. Nogmaals indrukken sluit het."
@@ -1712,38 +2563,183 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "Uitspraak opnemen",
         "includePronunciation": {
-          "label": "Uitspraak opnemen"
+          "label": "Uitspraak opnemen",
+          "description": "Gebruik de geromaniseerde regel als de songtekst die heeft."
+        },
+        "maxLength": {
+          "label": "Maximale lengte",
+          "description": "Tekens die in de menubalk worden weergegeven; 0 verbergt de titel."
         }
+      },
+      "name": "Songtekst in de statusbalk",
+      "description": "Toont de huidige gesynchroniseerde songtekstregel in de menubalk van macOS. Vereist gesynchroniseerde songteksten.",
+      "menu": {
+        "max-length": "Maximale lengte"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "Pop-up voor meerdere apparaten sluiten",
       "description": "Sluit automatisch de pop-up \"Luisteren op dit apparaat\" die verschijnt wanneer het afspelen op een ander apparaat begint."
     },
-    "memory-saver": {
-      "description": "Wist de resourcecaches van de renderer wanneer het venster verborgen is, zodra ze een drempelwaarde overschrijden",
-      "name": "Geheugenbespaarder",
+    "media-controls": {
+      "name": "Mediabeheer",
+      "description": "Beheer de afspeelweergave via de mediawidgets en -toetsen op je bureaublad (MPRIS)."
+    },
+    "tray": {
+      "name": "Systeemvakicoon",
+      "description": "Afspelbediening en het huidige nummer in de systeemvak.",
       "settings": {
-        "threshold": "Cache-drempelwaarde",
-        "threshold-description": "Leeg de caches zodra hun actuele geheugengebruik deze waarde overschrijdt terwijl het venster verborgen is",
-        "thresholdMB": {
-          "label": "Cache-drempelwaarde",
-          "description": "Leeg de caches zodra hun actuele geheugengebruik deze waarde overschrijdt terwijl het venster verborgen is"
+        "closeToTray": {
+          "label": "Sluit naar systeemvak",
+          "description": "Door het venster te sluiten blijft de muziek op de achtergrond afspelen."
+        },
+        "clickToToggle": {
+          "label": "Klik om het venster in/uit te schakelen"
+        },
+        "clickPlayPause": {
+          "label": "Klik om af te spelen en te pauzeren"
+        },
+        "moveToCurrentDesktop": {
+          "label": "Toon het venster op het huidige bureaublad"
+        },
+        "forceWhiteIcons": {
+          "label": "Forceer witte systeemvakicoontjes"
+        },
+        "clickAction": {
+          "label": "Klikactie",
+          "description": "Wat er gebeurt als je op het systeemvakicoontje klikt.",
+          "options": {
+            "toggle": "Schakel het venster in/uit",
+            "play-pause": "Afspelen of pauzeren"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "Klikactie gemigreerd"
+        },
+        "showAtStartup": {
+          "label": "Toon het venster bij opstarten",
+          "description": "Uit: start verborgen in het systeemvak (vereist de Systeemvakicoon-plug-in; anders wordt het venster zoals gewoonlijk weergegeven)."
+        },
+        "startupMigrated": {
+          "label": "Opstartinstelling gemigreerd"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "Sla AI-onzin over",
+      "description": "Slaat en verbergt AI-gegenereerde nummers, met behulp van trefwoorden, je eigen lijsten en een communitylijst.",
+      "settings": {
+        "hideInPages": {
+          "label": "Verberg op pagina's",
+          "description": "Verbergt gemarkeerde nummers in zoekresultaten, op de startpagina, bij Verken, in de bibliotheek en in afspeellijsten."
+        },
+        "reportFeedback": {
+          "label": "Stuur \"Niet geïnteresseerd\" voor aanbevelingen",
+          "description": "Stuurt permanente feedback voor gemarkeerde kaarten op de startpagina en bij Verken. Traag, beperkt en standaard uitgeschakeld."
+        },
+        "communityList": {
+          "label": "Gebruik de communitylijst",
+          "description": "Komt overeen met de gedownloade lijst van gemarkeerde kanalen en nummers."
+        },
+        "keywords": {
+          "label": "Geblokkeerde trefwoorden",
+          "description": "Slaat nummers over waarvan de titel of kanaalnaam een van deze als een volledig woord bevat (bijvoorbeeld \"AI-cover\").",
+          "placeholder": "AI-cover"
+        },
+        "userBlock": {
+          "label": "Geblokkeerde kanalen",
+          "description": "Kanaal-ID's (UC…), nummer-ID's of exacte kanaalnaam die altijd worden gefilterd.",
+          "placeholder": "UC…, nummer-ID of kanaalnaam"
+        },
+        "userAllow": {
+          "label": "Toegestane kanalen",
+          "description": "Kanaal-ID's (UC…), een track-ID of exacte kanaalnaam die nooit worden gefilterd. Dit heeft altijd voorrang op de lijsten en trefwoorden.",
+          "placeholder": "UC…, track-ID of kanaalnaam"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "Download lijst nu",
+          "description": "Haalt de communitylijst opnieuw op."
+        },
+        "clearCache": {
+          "label": "Weggegooide gegevens wissen",
+          "description": "Verwijderd de opgeslagen lijst, recente overeenkomsten en de feedbackgeschiedenis."
+        },
+        "showRecent": {
+          "label": "Laat recent gefilterde zien",
+          "description": "Plaatst de meest recente overeenkomsten, met hun ID's, op de statusregel van deze plugin."
+        },
+        "allowRecent": {
+          "label": "Sta de nieuwste recente overeenkomst toe",
+          "description": "Voegt de nieuwste toevoeging van “Laat recent gefilterde zien” toe aan Toegestane kanalen en vergeet deze."
+        },
+        "removeRecent": {
+          "label": "Vergeet de nieuwste recente overeenkomst",
+          "description": "Verwijderd de nieuwste toevoeging van “Laat recent gefilterde zien” zonder deze toe te staan."
+        }
+      },
+      "status": {
+        "downloading": "Downloaden…",
+        "none": "Er is momenteel geen lijst geladen.",
+        "summary": "Geladen: {{channels}} kanalen, {{tracks}} tracks (lijst van {{date}}).",
+        "recent-none": "Er is nog niets gefilterd.",
+        "recent": "Recent gefilterd ({{count}}): {{entries}}",
+        "recent-unknown": "“{{id}}” staat niet op de lijst met recent gefilterde items.",
+        "recent-allowed": "{{name}} ({{id}}) is toegestaan; deze wordt niet opnieuw gefilterd.",
+        "recent-removed": "Vergeten {{name}} ({{id}}) uit de recent gefilterde lijst.",
+        "downloaded": "Gedownload. {{summary}}",
+        "download-failed": "Download mislukt, de oude lijst is behouden (details in de console).",
+        "cache-cleared": "Cache gewist. De communitylijst is uit totdat je op \"Lijst nu downloaden\" drukt (of de app opnieuw opstart)."
+      }
+    },
+    "audio-track": {
+      "name": "Audiospoor",
+      "description": "Kiest welk audiospoor van een video wordt afgespeeld, en welke standaard de voorkeur heeft.",
+      "settings": {
+        "preferOriginal": {
+          "label": "Geef de voorkeur aan het originele audio",
+          "description": "Wanneer geen spoor is gekozen, wordt het spoor gebruikt dat geen automatische nasynchronisatie is."
+        },
+        "audioTrack": {
+          "label": "Audiospoor"
+        }
+      },
+      "menu": {
+        "label": "Audiospoor…",
+        "automatic": "Automatisch",
+        "message": "Welk audiospoor moet worden afgespeeld?",
+        "prefer-original": "Geef de voorkeur aan het originele audio"
+      },
+      "toast": {
+        "no-tracks": "Deze video heeft slechts één audiospoor."
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "Kies audiospoor…",
+          "description": "Kies het spoor voor de huidige video, of Automatisch."
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "Shuffle hervatten",
+      "description": "Zet de wachtrij opnieuw op shuffle wanneer het laatste nummer bij het opstarten wordt hervat.",
+      "settings": {
+        "shuffled": {
+          "label": "Wachtrij is op shuffle gezet"
+        }
+      }
+    },
+    "needs": {
+      "status": "Heeft {{plugins}} nodig"
     }
   },
   "settings-ui": {
-    "name": "Instellingen-UI",
-    "description": "Voegt een instellingenpaneel in de app toe, te openen vanuit de zijbalk",
     "title": "Instellingen",
     "settings": {
       "show-button": "Toon de vermelding Instellingen in de zijbalk",
-      "show-button-description": "Schakel dit uit om de zijbalk overzichtelijk te houden; Instellingen staat nog steeds onder Navigatie → Instellingen openen.",
-      "separate-window": "Instellingen altijd in een apart venster openen",
-      "separate-window-description": "Opent het zelfstandige instellingenvenster, zoals de vermelding in het systeemvak, in plaats van het paneel in de app."
+      "separate-window": "Instellingen altijd in een apart venster openen"
     },
     "search-placeholder": "Instellingen zoeken",
     "search-results": "Zoekresultaten",
@@ -1756,7 +2752,6 @@
     "later": "Later",
     "restart-pill": "herstart",
     "restart-pill-hint": "Herstart vereist",
-    "refresh-options": "Opties vernieuwen",
     "move-up": "Omhoog verplaatsen",
     "move-down": "Omlaag verplaatsen",
     "about": {
@@ -1800,23 +2795,62 @@
       },
       "about": {
         "label": "Over"
+      },
+      "performance": {
+        "label": "Prestaties"
       }
     },
     "groups": {
-      "updates-session": "Updates en sessie",
-      "startup-language": "Opstarten en taal",
       "interface": "Interface",
       "context-menu": "Contextmenu",
-      "window-title": "Venster",
       "window": "Venster",
       "system": "Systeem",
       "network": "Netwerk",
       "performance": "Prestaties",
       "configuration": "Configuratie",
-      "updates": "Updates"
+      "updates": "Updates",
+      "startup": "Opstarten",
+      "language": "Taal",
+      "access": "Toegang",
+      "https": "HTTPS",
+      "blocklists": "Blokkeerlijsten",
+      "automatic-downloads": "Automatische downloads",
+      "programs": "Programma's",
+      "in-the-window": "In het venster",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "Aangepast formaat",
+      "lyrics": "Songteksten",
+      "site-features": "Sitefuncties",
+      "equalizer": "Equalizer",
+      "advanced": "Geavanceerd",
+      "filters": "Filters",
+      "translation": "Vertaling",
+      "openai-compatible": "OpenAI-compatibel",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "Lokale CLI",
+      "google-translate": "Google Translate",
+      "wavy": "Wavy",
+      "bars": "Staven",
+      "circles": "Cirkels",
+      "experimental": "Experimenteel",
+      "disco-ball": "Disco-bal",
+      "shared-links": "Gedeelde links",
+      "mcp": "MCP",
+      "rendering": "Weergave",
+      "theme": "Thema & kleuren",
+      "general": "Algemeen",
+      "ambilight": "Ambilight",
+      "romanization": "Romanisatie",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "Scrobbling",
+      "background": "Achtergrond",
+      "memory": "Geheugen"
     },
-    "stepper-decrement": "Verlagen",
-    "stepper-increment": "Verhogen",
     "flags": {
       "warning": "Functievlaggen zijn interne schakelaars van \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 zelf. Als je ze wijzigt, kunnen afspelen, lay-out of accountfuncties kapotgaan, en ze vallen niet onder ondersteuning. Overschrijvingen worden alleen bewaard voor de vlaggen die je wijzigt, en kunnen met Ongedaan maken worden verwijderd.",
       "search-placeholder": "Functievlaggen zoeken",
@@ -1863,11 +2897,229 @@
       "theme-preset": "Voorinstelling",
       "theme-variable-name": "Variabele",
       "theme-variable-value": "Waarde",
-      "theme-variable-add": "Variabele toevoegen",
-      "performance-mode": "Prestatiemodus",
-      "performance-mode-desc": "Ruil wat visuele kwaliteit in voor zuinigere rendering.",
-      "in-process-gpu": "Voeg het GPU-proces samen met het app-proces",
-      "in-process-gpu-desc": "Experimenteel: bespaart één proces, maar verplaatst GPU-geheugen naar het hoofdproces en kan terugvallen op softwarerendering."
+      "theme-variable-add": "Variabele toevoegen"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "Opent het nummer dat je als laatste hebt afgespeeld wanneer de app start."
+      },
+      "startingPage": {
+        "description": "De pagina die wordt weergegeven wanneer de app start, ook met het laatst afgespeelde nummer.",
+        "options": {
+          "Home": "Home",
+          "Explore": "Verken",
+          "New Releases": "Nieuwe releases",
+          "Charts": "Hitlijsten",
+          "Moods & Genres": "Stemmingen & genres",
+          "Library": "Bibliotheek",
+          "Playlists": "Afspeellijsten",
+          "Songs": "Nummers",
+          "Albums": "Albums",
+          "Artists": "Artiesten",
+          "Subscribed Artists": "Abonneerde artiesten",
+          "Uploads": "Uploads",
+          "Uploaded Playlists": "Geüploade afspeellijsten",
+          "Uploaded Songs": "Geüploade nummers",
+          "Uploaded Albums": "Geüploade albums",
+          "Uploaded Artists": "Geüploade artiesten",
+          "Mixed for you": "Gemixt voor jou"
+        }
+      },
+      "autoUpdates": {
+        "description": "Laat je weten wanneer er een nieuwe versie beschikbaar is."
+      },
+      "hideMenu": {
+        "description": "Druk op Alt om het weer te geven."
+      },
+      "appVisible": {
+        "label": "Toon het venster bij opstarten",
+        "description": "Uit: start verborgen in de systeemvak (vereist de Systeemvak-icoonplugin; anders wordt het venster zoals gewoonlijk weergegeven)."
+      },
+      "disableHardwareAcceleration": {
+        "description": "Probeer dit als video's of animaties flikkeren of als het venster zwart blijft."
+      },
+      "proxy": {
+        "description": "Voor proxies die een gebruikersnaam en wachtwoord vereisen, gebruik je de Proxy-plugin."
+      },
+      "enabled": {
+        "label": "Schakel de API-server in",
+        "description": "Hiermee kunnen andere apps de weergave bedienen en het huidige nummer via HTTP en WebSocket lezen."
+      },
+      "hostname": {
+        "description": "127.0.0.1 accepteert alleen verbindingen vanaf deze computer; 0.0.0.0 ook vanaf je netwerk."
+      },
+      "authorizedClients": {
+        "label": "Geautoriseerde clients",
+        "description": "Client-ID's die de API mogen gebruiken. Verwijder er een om de toegang in te trekken."
+      },
+      "secret": {
+        "label": "Tokengeheim",
+        "description": "Ondertekent toegangstokens; als je dit wijzigt, wordt elke client uitgelogd. Wordt gegenereerd als het leeg is."
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "Spelerbalk",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 test bij sommige gebruikers een nieuwe spelerbalk. De balk die niet voor jou is gekozen, werkt wel, maar heeft geen like-knoppen: die worden alleen verzonden voor de gekozen balk.",
+        "options": {
+          "": "Keuze van de site",
+          "classic": "Klassiek",
+          "new": "Nieuw"
+        }
+      },
+      "siteFlags": {
+        "label": "Overschrijvingen van functievlaggen",
+        "description": "Eén vlag per invoer, als naam=waarde. Waarden behouden hun type: true of false, een getal, tekst of JSON voor objecten en lijsten. Onbekende namen doen niets.",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "Beta krijgt de rolling build van master; stable krijgt versiegemerkte releases."
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "Zet links van music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com weer om in gewone links."
+      },
+      "stripSIFromSharedLinks": {
+        "description": "Verwijdt de trackingparameter van YTM uit links die met het deelvenster worden gekopieerd."
+      },
+      "forceSmtc": {
+        "description": "Vervangt de mediasessie van Chromium door de native System Media Transport Controls."
+      },
+      "useYtmIcons": {
+        "description": "Het venster, de systeemvakicoon en de About-afbeelding gebruiken het logo van YTM in plaats van dat van Pear Desktop."
+      },
+      "hideDislikeButton": {
+        "description": "Alleen de oude afspeelbalk heeft er een die verborgen kan worden."
+      },
+      "hideVideoCaptions": {
+        "description": "Verbergt de knop voor ondertitels van de afspeelbalk; bestaande ondertitels blijven zichtbaar."
+      },
+      "overrideUserAgent": {
+        "description": "Zeg tegen \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 dat dit Chrome is in plaats van een Electron-app. Google-inloggen ziet de app altijd zoals die is."
+      },
+      "flags": {
+        "label": "Lichtere \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063-interface",
+        "description": "Schakelt de zwaardere afbeeldingen, bewegingen en lijstweergavefuncties van \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 uit. Je eigen vlagconfiguratie heeft nog steeds voorrang."
+      },
+      "css": {
+        "label": "Schakel animaties en achtergrondvervaging uit",
+        "description": "Injecteert een stylesheet die animaties en overgangen inkrimpt en achtergrondvervaging over de hele interface uitschakelt."
+      },
+      "animations": {
+        "label": "Vermindert animatiewerk op de hoofdthread",
+        "description": "Stopt de lay-outanimaties die \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 op de hoofdthread uitvoert zodra ze beginnen."
+      },
+      "plugins": {
+        "label": "Sla zware visuele plug-ins over",
+        "description": "Start de renderer-helft van Ambient-modus, Blur-navigatiebalk en Visualizer niet. Hun instellingen blijven behouden."
+      },
+      "showButton": {
+        "description": "Schakel dit uit om de zijbalk netjes te houden; Instellingen staan nog steeds onder Opties › Instellingen en op Ctrl/Cmd+,."
+      },
+      "separateWindow": {
+        "description": "Opent het zelfstandige instellingenvenster in plaats van het paneel binnen de app."
+      },
+      "removeBackdropBlur": {
+        "label": "Verwijder de achtergrondvervaging van de instellingen",
+        "description": "Schakelt de vervaging achter het instellingenpaneel in de app uit terwijl dit geopend is. Andere vervagingen in de app blijven werken."
+      },
+      "restartOnConfigChanges": {
+        "description": "Past elke wijziging in de instellingen direct toe door de app opnieuw te starten, in plaats van te wachten tot u dat doet."
+      },
+      "visualQuality": {
+        "label": "Beperk visuele effecten",
+        "description": "Beperkt de omgevingsgloed tot 15 fps met een kleinere steekproef, en de visualisator tot 30 fps. De beelden blijven zichtbaar, maar met minder detail."
+      },
+      "lightAdblock": {
+        "label": "Lichte advertentieblokkering",
+        "description": "Behoudt de netwerkblokkering van 'Niet volgen', maar slaat het verbergen van cosmetische elementen over, dat de DOM van de pagina controleert."
+      },
+      "disableHeavyObservers": {
+        "label": "Sla DOM-wachters op de achtergrond over",
+        "description": "Schakelt de altijd actieve wachters uit die worden gebruikt voor het opschonen van links in het deelvenster, het actief houden van de inactiviteitsmelding, verborgen contextmenu-items, het automatisch sluiten van toasts en het sluiten van pop-ups op meerdere apparaten; deze functies werken niet meer als dit is ingeschakeld. Achtergrondafspeelbescherming blijft in beide gevallen behouden."
+      },
+      "backgroundThrottle": {
+        "label": "Vertraag wanneer verborgen",
+        "description": "Vertraagt de timers en animatieframes van de pagina terwijl het venster verborgen of geminimaliseerd is. Integraties op de achtergrond werken minder vaak bij."
+      },
+      "ecoPolling": {
+        "label": "Ontspannen polling",
+        "description": "Controleert stilte, crossfade-afwijkingen, de status van de afspeling en wachtrijen op de pagina minder vaak. Wijzigingen kunnen iets langer duren om te reageren."
+      },
+      "noLiveThemeWatch": {
+        "label": "Laad thema's alleen bij opstarten",
+        "description": "Stopt met het controleren van de themamap op wijzigingen; themawijzigingen worden toegepast bij de volgende start of nadat een thema is geselecteerd."
+      },
+      "aggressiveMemoryRelease": {
+        "label": "Vrijgeef geheugen wanneer geminimaliseerd",
+        "description": "Verwijdert de gedecodeerde afbeeldings- en lettertypecaches van de pagina wanneer het venster is geminimaliseerd, niet alleen wanneer het in het systeemvak is verborgen."
+      },
+      "lowMemory": {
+        "label": "Crossfade bij weinig geheugen",
+        "description": "Buffert het volgende nummer niet in het geheugen; de crossfade streamt in plaats daarvan het einde ervan. Dit kan haperen bij de overgang."
+      }
+    },
+    "sections-label": "Instellingensecties",
+    "show-config": "Toon config.json",
+    "restart-plugin-hint": "In- of uitschakelen wordt na een herstart toegepast",
+    "error-pill": "fout",
+    "configure": "Configureer {{name}}",
+    "enable": "Schakel {{name}} in",
+    "add": "Toevoegen",
+    "remove": "Verwijder {{item}}",
+    "entry": "item {{number}}",
+    "decrease": "Verlaag {{label}}",
+    "increase": "Verhoog {{label}}",
+    "shortcut-recording": "Druk op toetsen…",
+    "shortcut-unset": "Niet ingesteld",
+    "shortcut-hint": "Klik en druk vervolgens op een toetsencombinatie. Backspace wist, Escape annuleert.",
+    "open": "Pear Desktop-instellingen",
+    "open-hint": "Pear Desktop-instellingen (Ctrl+,)",
+    "api-server-status": "Luistert op {{address}} · API-documentatie op {{address}}/swagger",
+    "blocks": {
+      "tray": "Systeemvak",
+      "title-bar": "Titelbalk",
+      "api-server": "API-server",
+      "updates": "Updates",
+      "configuration": "Configuratie",
+      "settings-menu": "Instellingenmenu"
+    },
+    "toggle-devtools": "Ontwikkelaarstools in- of uitschakelen",
+    "language-sync": {
+      "label": "Taal synchroniseren",
+      "from": "Van \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
+      "to": "Naar \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
+    },
+    "themes": {
+      "description": "Thema's zijn mappen in de themamap, elk met een theme.json-manifest. Kies er hier een of onder Opties › Thema.",
+      "empty": "Nog geen themamappen. Maak er een aan in de themamap, of importeer een CSS-bestand.",
+      "js-blocked": "Het script van dit thema is geblokkeerd totdat je het toestaat. Themascrits hebben volledige toegang tot de app.",
+      "allow": "Script toestaan",
+      "declined": "Het script van het thema is niet toegestaan.",
+      "author": "door {{author}}",
+      "no-variables": "Het palet van dit thema heeft geen variabelen om aan te passen."
+    },
+    "plugin-categories": {
+      "playback": "Afspeelweergave",
+      "audio": "Audio",
+      "interface": "Interface",
+      "lyrics": "Songteksten",
+      "integrations": "Integraties",
+      "system": "Systeem",
+      "other": "Overig"
+    },
+    "boot-failed": {
+      "title": "Instellingen konden niet worden geladen",
+      "message": "Het instellingenvenster kon niet worden gestart: {{error}}",
+      "reload": "Herladen"
+    },
+    "audio-device": {
+      "system-default": "Systeemstandaard",
+      "unnamed": "Output {{number}}",
+      "refresh": "Apparaten vernieuwen"
     }
   }
 }

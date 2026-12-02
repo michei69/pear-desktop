@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "ปลั๊กอิน {{pluginName}}::{{contextName}} ไม่สามารถทำงานได้",
-        "executed-at-ms": "ปลั๊กอิน {{pluginName}}::{{contextName}} ทำงานแล้วที่ {{ms}}ms",
-        "initialize-failed": "ไม่สามารถเริ่มปลั๊กอิน \"{{pluginName}}\"ได้",
-        "load-all": "กำลังโหลดปลั๊กอินทั้งหมด",
-        "load-failed": "ไม่สามารถโหลดปลั๊กอิน \"{{pluginName}}\"ได้",
-        "loaded": "โหลดปลั๊กอิน \"{{pluginName}}\" เรียบร้อยแล้ว",
-        "unload-failed": "ไม่สามารถโหลดปลั๊กอิน \"{{pluginName}}\"ได้",
-        "unloaded": "ยกเลิกโหลดปลั๊กอิน \"{{pluginName}}\" แล้ว"
-      }
-    }
-  },
   "language": {
     "code": "th",
     "local-name": "ภาษาไทย",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "การโหลดเสร็จสิ้น. โหมดนักพัฒนาสามรถใช้งานได้แล้ว"
-      },
-      "i18n": {
-        "loaded": "โหลด i18n แล้ว"
-      },
-      "second-instance": {
-        "receive-command": "รับคำสั่งผ่านโปรโตคอล: \"{{command}}\""
-      },
-      "theme": {
-        "css-file-not-found": "ไม่พบไฟล์ CSS \"{{cssFile}}\" กำลังข้าม"
-      },
       "unresponsive": {
         "details": "พบข้อผิดพลาด!\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "กำลังล้างแคชแอป"
-      },
-      "window": {
-        "tried-to-render-offscreen": "หน้าต่างพยายามแสดงผลเกินขนาดหน้าจอ ขนาดหน้าต่าง={{windowSize}}, ขนาดหน้าจอ={{displaySize}}, ตำแหน่ง={{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "รีสตาร์ตภายหลัง",
           "restart-now": "รีสตาร์ตตอนนี้"
-        },
-        "detail": "ปลั๊กอิน \"{{pluginName}}\" ต้องการการรีสตาร์ตเพื่อจะทำงานได้",
-        "message": "\"{{pluginName}}\" ต้องการรีสตาร์ต",
-        "title": "แนะนำให้รีสตาร์ต"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "ขออภัยในความไม่สะดวก! โปรดเลือกสิ่งที่ต้องการจะทำ:",
         "message": "แอปพลิเคชันไม่ตอบสนอง",
-        "title": "หน้าต่างไม่ตอบสนอง",
-        "details": "สาเหตุ: {{error}}"
+        "title": "หน้าต่างไม่ตอบสนอง"
       },
       "update-available": {
         "buttons": {
           "disable": "ปิดใช้งานการอัปเดต",
-          "download": "ดาวน์โหลด",
-          "ok": "ตกลง"
+          "ok": "ตกลง",
+          "install": "ดาวน์โหลดและติดตั้ง",
+          "release": "ดูเวอร์ชันที่เผยแพร่"
         },
         "detail": "มีเวอร์ชันใหม่ให้ใช้งานได้สามารถดาวน์โหลดได้ที่ {{downloadLink}}",
         "message": "มีเวอร์ชันใหม่ให้ใช้งานแล้ว",
@@ -98,6 +63,24 @@
         "detail": "การสลับกลับอาจรีเซ็ตการตั้งค่าบางอย่าง: การเปลี่ยนจากเวอร์ชันใหม่ไปเป็นเวอร์ชันเก่าจะไม่รันการย้ายข้อมูล และอาจทำให้การตั้งค่าใหม่กว่าอ่านไม่ได้",
         "confirm": "สลับไปเวอร์ชันเสถียร",
         "cancel": "ยกเลิก"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "เริ่มใหม่ตอนนี้",
+          "later": "ทีหลัง"
+        },
+        "title": "ดาวน์โหลดการอัปเดตเสร็จสิ้น",
+        "message": "เวอร์ชัน {{version}} ได้รับการดาวน์โหลดแล้ว",
+        "detail": "เริ่มแอปพลิเคชันใหม่เพื่อติดตั้งการอัปเดต"
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "ตกลง",
+          "release": "ดูเวอร์ชันที่เผยแพร่"
+        },
+        "title": "ดาวน์โหลดการอัปเดตล้มเหลว",
+        "message": "ไม่สามารถดาวน์โหลดการอัปเดตได้",
+        "detail": "คุณสามารถดาวน์โหลดการอัปเดตด้วยตนเองได้จากหน้าการเผยแพร่บน GitHub"
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "ก่อนหน้า",
           "go-forward": "ถัดไป",
           "quit": "ออก",
-          "restart": "รีสตาร์ตแอป",
-          "open-settings": "เปิดการตั้งค่า"
+          "restart": "รีสตาร์ตแอป"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "ตั้งค่าพร็อกซี่",
                 "prompt": {
-                  "label": "ใส่ที่อยู่ของพร็อกซี่: (เว้นว่างเพื่อปิดใช้งาน)",
-                  "placeholder": "ตัวอย่าง: SOCKS5://127.0.0.1:9999",
-                  "title": "ตั้งค่าพร็อกซี่"
+                  "placeholder": "ตัวอย่าง: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "เปิด/ปิดเครื่องมือสำหรับนักพัฒนา",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "อยู่ด้านบนหน้าต่างอื่นตลอดเวลา",
-          "auto-update": "อัปเดตอัตโนมัติ",
           "hide-menu": {
-            "dialog": {
-              "message": "เมนูจะถูกซ่อนในการเปิดครั้งถัดไป กด [Alt] เพื่อแสดงเมนู (หรือใช้ backtick [`] หากอยู่ในเมนูแอป)",
-              "title": "เปิดใช้งานการซ่อนเมนู"
-            },
             "label": "ซ่อนเมนู"
           },
           "language": {
-            "dialog": {
-              "message": "ภาษาจะเปลี่ยนหลังจากทำการรีสตาร์ต",
-              "title": "ภาษาถูกเปลี่ยนแล้ว"
-            },
-            "label": "ภาษา",
-            "submenu": {
-              "to-help-translate": "ต้องการช่วยแปลภาษา? คลิกที่นี่",
-              "sync": {
-                "label": "ซิงก์ภาษา",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "จาก \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "ไปยัง \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "ภาษาไม่ถูกเปลี่ยน",
-                    "message": "ยังไม่มีภาษาหรือโลแคลนี้ในแอป"
-                  }
-                }
-              }
-            }
+            "label": "ภาษา"
           },
           "resume-on-start": "เล่นเพลงที่เล่นล่าสุดต่อ เมื่อเปิดแอป",
           "single-instance-lock": "ล็อกไม่ให้เปิดซำ้ซ้อน",
@@ -175,24 +130,11 @@
             "label": "หน้าเริ่มต้น",
             "unset": "ยกเลิกการตั้งค่า"
           },
-          "tray": {
-            "label": "ถาดรายการ",
-            "submenu": {
-              "disabled": "ปิดการใช้งาน",
-              "enabled-and-hide-app": "เปิดใช้งานและซ่อนแอป",
-              "enabled-and-show-app": "เปิดใช้งานและแสดงแอป",
-              "play-pause-on-click": "เล่น/หยุดเล่น เมื่อคลิก",
-              "move-to-current-desktop": "ย้ายไปยังเดสก์ท็อปเสมือนปัจจุบันเมื่อแสดง",
-              "force-white-icons": "บังคับใช้ไอคอนสีขาว"
-            }
-          },
           "visual-tweaks": {
-            "label": "ปรับแต่งหน้าตาแอป",
             "submenu": {
               "custom-window-title": {
                 "label": "ชื่อหน้าต่างกำหนดเอง",
                 "prompt": {
-                  "label": "กำหนดชื่อหน้าต่างที่ต้องการ: (ปล่อยว่างเพื่อปิดใช้งาน)",
                   "placeholder": "ตัวอย่าง: {{applicationName}}"
                 }
               },
@@ -205,14 +147,6 @@
               },
               "remove-upgrade-button": "ลบปุ่มอัปเกรด",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "ยกเลิก",
-                    "remove": "ลบ"
-                  },
-                  "remove-theme": "คุณแน่ใจหรือหรือไม่ที่จะลบธีม?",
-                  "remove-theme-message": "สิ่งนี้จะลบธีมที่กำหนดเอง"
-                },
                 "label": "ธีม",
                 "submenu": {
                   "import-css-file": "นำเข้าไฟล์ CSS ที่กำหนดเอง",
@@ -221,7 +155,6 @@
                     "label": "สี"
                   },
                   "presets": {
-                    "label": "พรีเซ็ต",
                     "default": "ค่าเริ่มต้น",
                     "custom": "กำหนดเอง"
                   },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "อัปเดต",
-            "check": "ตรวจสอบอัปเดต",
             "auto-update": "ตรวจสอบอัปเดตอัตโนมัติ",
             "channel": {
               "label": "ช่องอัปเดต",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "ลิงก์ที่แชร์",
             "submenu": {
               "strip-music": "ตัด 'music.' ออก",
               "strip-si": "ตัด '&si=' ออก"
             }
-          }
+          },
+          "keep-shuffle": "เล่นแบบสุ่มต่อไป",
+          "settings": "การตั้งค่า"
         }
       },
       "plugins": {
-        "enabled": "เปิดใช้งาน",
-        "label": "ปลั๊กอิน",
-        "new": "ใหม่"
+        "label": "ปลั๊กอิน"
       },
       "view": {
         "label": "มุมมอง",
@@ -282,7 +212,8 @@
       "like": "ถูกใจ",
       "dislike": "ไม่ชอบ",
       "unlike": "ไม่เหมือน",
-      "undislike": "เลิกไม่ชอบ"
+      "undislike": "เลิกไม่ชอบ",
+      "hide": "ซ่อนหน้าต่าง"
     },
     "themes": {
       "consent": {
@@ -292,28 +223,26 @@
         "allow": "เรียกใช้ธีมนี้",
         "cancel": "ยกเลิก"
       }
+    },
+    "error-page": {
+      "message": "ไม่สามารถโหลด {{applicationName}} ได้… ไม่สามารถเชื่อมต่ออินเทอร์เน็ตได้หรือไม่?",
+      "retry": "ลองใหม่"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "หากมีโฆษณาเล่นขึ้น เสียงจะถูกปิดและตั้งความเร็วในการเล่นเป็น 16 เท่า",
-      "name": "เพิ่มความเร็วโฆษณา"
-    },
     "album-actions": {
       "description": "เพิ่ม ยกเลิกไม่ชอบ, ไม่ชอบ, ถูกใจ, และ ยกเลิกถูกใจ ที่มีผลกับเพลงทั้งหมดในรายการเพลงหรืออัลบั้ม",
-      "name": "การกระทำที่เกี่ยวกับอัลบั้ม"
+      "name": "การกระทำที่เกี่ยวกับอัลบั้ม",
+      "like": "ถูกใจทั้งหมด",
+      "unlike": "ลบการถูกใจทั้งหมด",
+      "dislike": "ไม่ถูกใจทั้งหมด",
+      "undislike": "ลบการไม่ชอบทั้งหมด",
+      "progress": "{{action}} ({{pending}} จาก {{total}})",
+      "loading": "กำลังโหลดรายการทั้งหมด… ({{loaded}} เพลง)",
+      "too-long": "รายการยาวเกินไปจนโหลดไม่หมด เลื่อนไปที่ส่วนท้ายแล้วลองใหม่อีกครั้ง"
     },
     "album-color-theme": {
       "description": "ใช้ธีมและเอฟเฟกต์ไดนามิก โดยขึ้นอยู่กับสีของอัลบั้ม",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "สัดส่วนการผสมสี",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "ใช้ธีมบนแถบกรอ"
-      },
       "name": "ธีมสีของอัลบั้ม",
       "settings": {
         "ratio": {
@@ -322,62 +251,124 @@
         "enableSeekbar": {
           "label": "ใช้ธีมบนแถบกรอ"
         }
+      },
+      "menu": {
+        "open": "ธีมสีอัลบั้ม…"
       }
     },
     "ambient-mode": {
       "description": "เอฟเฟกต์แสงที่ดึงสีอ่อนๆจากวีดิโอมาบนพื้นหลังแอป",
+      "name": "โหมดสภาพแวดล้อม",
       "menu": {
-        "blur-amount": {
-          "label": "ระดับความเบลอ",
-          "submenu": {
-            "pixels": "{{blurAmount}} พิกเซล"
-          }
-        },
-        "buffer": {
-          "label": "บัฟเฟอร์",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "ความโปร่งใส",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "การตั้งค่าโหมด Ambient"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "ความราบรื่นของการเปลี่ยนผ่าน",
+          "description": "ระยะเวลาที่แสงเรืองจะใช้ในการเคลื่อนตามวิดีโอ"
         },
         "quality": {
-          "label": "คุณภาพ",
-          "submenu": {
-            "pixels": "{{quality}} พิกเซล"
-          }
+          "label": "คุณภาพ"
         },
         "size": {
-          "label": "ขนาด",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "ขนาด"
+        },
+        "buffer": {
+          "label": "อัตราเฟรม"
+        },
+        "opacity": {
+          "label": "ความโปร่งใส"
+        },
+        "blur": {
+          "label": "ความเบลอ"
+        },
+        "fullscreen": {
+          "label": "เติมเต็มหน้าต่าง",
+          "description": "ให้แสงเรืองของวิดีโอครอบคลุมทั้งหน้าผู้เล่น"
+        },
+        "extendSidebar": {
+          "label": "ขยายเกินแถบด้านข้าง",
+          "description": "ให้แสงเรืองขยายไปใต้แถบด้านข้างแทนที่จะอยู่ข้างๆ และทำให้พื้นหลังของแถบด้านข้างหายไป"
+        },
+        "style": {
+          "label": "สไตล์",
+          "description": "เลือกวิธีวาดแสงรอบข้าง",
+          "options": {
+            "standard": "มาตรฐาน",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "ความเรียบการเปลี่ยน",
-          "submenu": {
-            "during": "ในระยะเวลา {{interpolationTime}} วินาที"
+        "barDetection": {
+          "label": "ไม่รวมแถบสีดำ",
+          "description": "ข้ามแถบสีดำแบบ letterbox และ pillarbox เมื่อวาด ambilight"
+        },
+        "brightness": {
+          "label": "ความสว่าง"
+        },
+        "contrast": {
+          "label": "ความต่างสี"
+        },
+        "saturation": {
+          "label": "ความอิ่มตัวของสี"
+        },
+        "theme": {
+          "label": "ธีม",
+          "description": "โทนสีที่ผสมทับบน ambilight เพื่อให้ยังอ่านหน้าจอได้",
+          "options": {
+            "auto": "อัตโนมัติ",
+            "light": "สว่าง",
+            "dark": "มืด"
           }
         },
-        "use-fullscreen": {
-          "label": "ใช้โหมดเต็มหน้าจอ"
+        "dimming": {
+          "label": "หรี่แสง",
+          "description": "ระดับความเข้มของโทนสีธีมที่ทับบน ambilight"
+        },
+        "fadeStart": {
+          "label": "เริ่มจางออก",
+          "description": "ตำแหน่งที่ ambilight เริ่มจางเข้าหาขอบหน้าจอ (100%: ไม่มีการจาง)"
+        },
+        "fadeCurve": {
+          "label": "เส้นโค้งการจางออก",
+          "description": "รูปแบบการจางเข้าหาขอบหน้าจอ"
+        },
+        "fadeIn": {
+          "label": "ระยะเวลาการจางเข้า"
+        },
+        "sync": {
+          "label": "การซิงโครไนซ์",
+          "description": "ที่ถอดรหัสแล้ว: ไตเมอร์เดียว การแสดงผล: การรีเฟรชหน้าจอ วิดีโอ: frame callback ของวิดีโอเอง",
+          "options": {
+            "decoded": "ถอดรหัสแล้ว",
+            "display": "แสดง",
+            "video": "วิดีโอ"
+          }
+        },
+        "energySaver": {
+          "label": "ประหยัดพลังงานสำหรับวิดีโอที่ไม่เคลื่อนไหว",
+          "description": "ข้ามการวาดใหม่ในขณะที่เฟรมวิดีโอไม่เปลี่ยนแปลง"
         }
-      },
-      "name": "โหมดสภาพแวดล้อม"
+      }
     },
     "amuse": {
       "description": "เพิ่มการรองรับ {{applicationName}} สำหรับ Widget Amuse Now Playing ของ 6K Labs",
       "name": "Amuse",
       "response": {
         "query": "API Server ของ Amuse ทำงานอยู่ ส่ง GET ไปที่ /query เพื่อขอข้อมูลเกี่ยวกับเพลง"
+      },
+      "settings": {
+        "port": {
+          "label": "พอร์ต",
+          "description": "Amuse คาดหวัง 9863"
+        },
+        "hostname": {
+          "label": "ที่อยู่ที่จะรับฟัง",
+          "description": "127.0.0.1 จะจำกัดให้อยู่แค่บนคอมพิวเตอร์เครื่องนี้ หากเว้นว่างหรือเป็น 0.0.0.0 จะรับฟังทุกที่อยู่ ซึ่งเป็นวิธีที่ pear-desktop ทำ",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "api-server": {
-      "description": "เพิ่มเซิร์ฟเวอร์ API เพื่อควบคุมการเล่น",
       "dialog": {
         "request": {
           "buttons": {
@@ -385,7 +376,8 @@
             "deny": "ปฏิเสธ"
           },
           "message": "อนุญาตให้ {{ID}} ({{origin}}) เข้าถึง API หรือไม่?",
-          "title": "คำขอลงชื่อเข้าใช้งาน API"
+          "title": "คำขอลงชื่อเข้าใช้งาน API",
+          "detail": "คุณสามารถเพิกถอนการเข้าถึงได้ในการตั้งค่าเซิร์ฟเวอร์ API"
         }
       },
       "menu": {
@@ -404,17 +396,14 @@
           "label": "ชื่อโฮสต์ (Hostname)"
         },
         "https": {
-          "label": "HTTPS กับ Certificates",
           "submenu": {
             "cert": {
-              "dialogTitle": "เลือกไฟล์ certificate HTTPS",
               "label": "ไฟล์ Certificate (.crt/.pem)"
             },
             "enable-https": {
               "label": "เปิดใช้งาน HTTPS"
             },
             "key": {
-              "dialogTitle": "เลือกไฟล์ private key HTTPS",
               "label": "ไฟล์ Private Key (.key/.pem)"
             }
           }
@@ -426,76 +415,88 @@
           "label": "เซิร์ฟเวอร์ MCP",
           "description": "ให้บริการ API v2 เป็นเครื่องมือ MCP ที่ /mcp โดยใช้การอนุญาตเดียวกับ API ส่วนที่เหลือ"
         }
-      },
-      "name": "เซิร์ฟเวอร์ API [เบต้า]",
-      "prompt": {
-        "hostname": {
-          "label": "ใส่ชื่อโฮสต์ (Hostname) เช่น 0.0.0.0 สำหรับเซิร์ฟเวอร์ API:",
-          "title": "ชื่อโฮสต์ (Hostname)"
-        },
-        "port": {
-          "label": "ใส่พอร์ต (Port) ในการเข้าถึงเซิร์ฟเวอร์ API:",
-          "title": "พอร์ต (Port) ของ Server"
-        }
-      },
-      "settings": {
-        "choose-file": "เลือกไฟล์…"
       }
     },
     "audio-compressor": {
       "description": "ใช้การบีบอัดเสียง (ลดระดับเสียงของส่วนที่ดังที่สุดของสัญญาณและเพิ่มระดับเสียงของส่วนที่เบาที่สุด)",
       "name": "เครื่องมือบีบอัดเสียง",
       "menu": {
-        "auto-track-gain": "เพิ่มเกนแทร็กอัตโนมัติ (เพิ่มเสียงแทร็กที่เบา)",
-        "maximum-gain": {
-          "label": "เกนสูงสุด"
+        "auto-track-gain": "เพิ่มเกนแทร็กอัตโนมัติ (เพิ่มเสียงแทร็กที่เบา)"
+      },
+      "settings": {
+        "threshold": {
+          "label": "ค่าขีดจำกัด"
+        },
+        "ratio": {
+          "label": "อัตราส่วน"
+        },
+        "knee": {
+          "label": "จุดหักเห"
+        },
+        "attack": {
+          "label": "การโจมตี"
+        },
+        "release": {
+          "label": "การปล่อย"
+        },
+        "autoTrackGain": {
+          "label": "ปรับความดังของแทร็กให้สม่ำเสมอ",
+          "description": "เพิ่มความดังให้เพลงที่เบาตามค่าความดังที่ YTM รายงานหลังการบีบอัด"
+        },
+        "maxTrackGainDb": {
+          "label": "การเพิ่มความดังสูงสุด",
+          "description": "ไม่เพิ่มความดังของเพลงเกินกว่าค่านี้"
         }
       }
     },
     "auth-proxy-adapter": {
       "description": "รองรับการใช้พร็อกซีสำหรับการตรวจสอบสิทธิ์",
-      "menu": {
-        "disable": "เปิดใช้งาน ตัวเชื่อมต่อพร็อกซี",
-        "enable": "ปิดใช้งาน ตัวเชื่อมต่อพร็อกซี",
-        "hostname": {
-          "label": "ชื่อโฮสต์"
-        },
-        "port": {
-          "label": "พอร์ต"
-        }
-      },
       "name": "ตัวเชื่อมต่อสำหรับตรวจสอบสิทธิ์ผ่านพร็อกซี",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "ที่อยู่พร็อกซี",
+          "description": "http://, https://, socks4:// หรือ socks5:// ข้อมูลประจำตัวอาจเป็นส่วนหนึ่งของที่อยู่ได้เช่นกัน",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "ชื่อผู้ใช้"
+        },
+        "password": {
+          "label": "รหัสผ่าน"
+        },
+        "bypass": {
+          "label": "รายการข้าม",
+          "description": "โฮสต์ที่คั่นด้วยจุลภาคซึ่งเชื่อมต่อโดยตรง <local> หมายถึงชื่อโฮสต์ธรรมดา เช่น localhost",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "label": "ป้อนชื่อโฮสต์สำหรับพร็อกซีเซิร์ฟเวอร์ภายในเครื่อง (ต้องรีสตาร์ท):",
-          "title": "ชื่อโฮสต์พร็อกซี"
+          "label": "ที่อยู่อะแดปเตอร์",
+          "description": "Chromium ไม่สามารถลงชื่อเข้าใช้พร็อกซี SOCKS ได้ ดังนั้น Pear Desktop จึงรันอะแดปเตอร์ในเครื่องเพื่อทำหน้าที่นี้ นี่คือที่ที่มันจะรอรับการเชื่อมต่อ"
         },
         "port": {
-          "label": "ป้อนพอร์ตสำหรับพร็อกซีเซิร์ฟเวอร์ภายในเครื่อง (ต้องรีสตาร์ท):",
-          "title": "พอร์ตพร็อกซี"
+          "label": "พอร์ตอะแดปเตอร์",
+          "description": "0 คือการเลือกพอร์ตที่ว่างอยู่"
         }
       }
     },
     "blur-nav-bar": {
       "description": "ทำให้แถบนำทางโปร่งแสงและเบลอ",
-      "name": "เบลอแถบนำทาง"
-    },
-    "bypass-age-restrictions": {
-      "description": "ข้ามการตรวจสอบอายุของ Music Player",
-      "name": "ข้ามข้อจำกัดอายุ"
+      "name": "เบลอแถบนำทาง",
+      "settings": {
+        "blur": {
+          "label": "รัศมีเบลอ"
+        },
+        "opacity": {
+          "label": "ความโปร่งแสงของพื้นหลัง"
+        }
+      }
     },
     "captions-selector": {
       "description": "ตัวเลือกคำบรรยายสำหรับเพลงใน {{applicationName}}",
-      "menu": {
-        "autoload": "เลือกคำบรรยายที่ใช้ครั้งล่าสุดโดยอัตโนมัติ",
-        "disable-captions": "ไม่มีคำบรรยายเป็นค่าเริ่มต้น"
-      },
       "name": "ตัวเลือกคำบรรยาย",
       "prompt": {
         "selector": {
-          "label": "ภาษาคำบรรยายปัจจุบัน: {{language}}",
-          "none": "ไม่มี",
-          "title": "เลือกภาษาคำบรรยาย"
+          "none": "ไม่มี"
         }
       },
       "templates": {
@@ -508,69 +509,71 @@
       },
       "settings": {
         "autoload": {
-          "label": "เลือกคำบรรยายที่ใช้ครั้งล่าสุดโดยอัตโนมัติ"
+          "label": "เลือกคำบรรยายที่ใช้ครั้งล่าสุดโดยอัตโนมัติ",
+          "description": "เปิดใช้งานภาษาที่ต้องการสำหรับทุกแทร็กที่มีคำบรรยาย"
         },
         "disableCaptions": {
           "label": "ไม่มีคำบรรยายเป็นค่าเริ่มต้น"
+        },
+        "lastCaptionsCode": {
+          "label": "ภาษาที่ต้องการ",
+          "description": "รหัสภาษา ซึ่งจะถูกจดจำเมื่อคุณเลือกคำบรรยาย",
+          "placeholder": "en"
         }
-      }
+      },
+      "menu": {
+        "settings": "การตั้งค่าคำบรรยาย"
+      },
+      "heading": "คำบรรยาย"
     },
     "clock": {
       "description": "เพิ่มนาฬิกาที่แถบนำทาง",
-      "menu": {
-        "format": {
-          "24-hour-format": "รูปแบบ 24 ชั่วโมง",
-          "display-seconds": "แสดงวินาที",
-          "label": "รูปแบบ"
-        }
-      },
       "name": "นาฬิกา",
       "settings": {
-        "hour-12": "ใช้รูปแบบ 12 ชั่วโมง",
         "displaySeconds": {
           "label": "แสดงวินาที"
         },
         "hour12": {
           "label": "ใช้รูปแบบ 12 ชั่วโมง"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "สลับวินาที",
+        "toggle-24-hour-format": "สลับรูปแบบ 24 ชั่วโมง"
       }
-    },
-    "compact-sidebar": {
-      "description": "ตั้งค่าแถบข้างให้อยู่ในโหมดกระชับเสมอ",
-      "name": "แถบข้างแบบกระชับ"
     },
     "crossfade": {
       "description": "การเฟดเพลงระหว่างเพลง",
-      "menu": {
-        "advanced": "ขั้นสูง"
-      },
       "name": "การเฟดเพลง [เบต้า]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "ระยะเวลาการเฟดเข้าสู่ (มิลลิวินาที)",
-            "fade-out-duration": "ระยะเวลาการเฟดออก (มิลลิวินาที)",
-            "fade-scaling": {
-              "label": "การปรับขนาดของการเฟด",
-              "linear": "การเปลี่ยนแปลงเชิงเส้น",
-              "logarithmic": "การเปลี่ยนแปลงเชิงลอการิทึม",
-              "equal-power": "กำลังเท่ากัน"
-            },
-            "seconds-before-end": "เฟดเพลง N วินาทีก่อนจบ"
-          },
-          "title": "ตัวเลือกเฟดเพลง"
-        }
+      "menu": {
+        "options": "ตัวเลือกการค่อยๆ เปลี่ยนเพลง"
       },
       "settings": {
-        "fade-in": "เฟดเข้า",
-        "fade-out": "เฟดออก",
-        "seconds-before-end": "เริ่มก่อนจบ",
-        "fade-scaling": "การปรับขนาดเฟด",
-        "scaling": {
-          "linear": "เชิงเส้น",
-          "logarithmic": "ลอการิทึม"
+        "fadeInDuration": {
+          "label": "ค่อยๆ เริ่มเล่น"
         },
-        "seconds-before-end-description": "จำนวนวินาทีก่อนจบแทร็กที่จะเริ่มครอสเฟดไปยังแทร็กถัดไป"
+        "fadeOutDuration": {
+          "label": "ค่อยๆ จบเพลง"
+        },
+        "secondsBeforeEnd": {
+          "label": "ข้ามไปที่เพลงถัดไป",
+          "description": "จำนวนวินาทีก่อนจบเพลง; เพลงจะเปลี่ยนไปเป็นเพลงถัดไป ณ จุดนี้"
+        },
+        "fadeScaling": {
+          "label": "เส้นโค้งการค่อยๆ เปลี่ยนเพลง",
+          "options": {
+            "linear": "เชิงเส้น",
+            "logarithmic": "ลอการิทึม (เสียงสม่ำเสมอ)",
+            "equalPower": "กำลังเสียงเท่ากัน (ไม่มีเสียงดรอปลงระหว่างเพลง)"
+          }
+        },
+        "dynamicRange": {
+          "label": "ช่วงลอการิทึม"
+        },
+        "streamUrlOnly": {
+          "label": "ใช้ URL ของสตรีมเสมอ",
+          "description": "ไม่ดาวน์โหลดเพลงทั้งเพลงลงในหน่วยความจำ แต่เบราว์เซอร์จะสตรีมแทน ใช้ได้กับเพลงที่โหลดใหม่"
+        }
       }
     },
     "custom-output-device": {
@@ -581,8 +584,25 @@
       "name": "อุปกรณ์เสียงออกที่กำหนดเอง",
       "prompt": {
         "device-selector": {
-          "label": "เลือกอุปกรณ์เสียงออกที่ต้องการใช้",
           "title": "เลือกอุปกรณ์เสียงออก"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "ตัวเลือกอุปกรณ์ในแถบผู้เล่น"
+        },
+        "output": {
+          "label": "อุปกรณ์เอาต์พุต",
+          "description": "ชื่ออุปกรณ์; เลือกจากปุ่มลำโพงในแถบผู้เล่น หากไม่เลือก จะใช้ค่าเริ่มต้นของระบบ",
+          "placeholder": "ค่าเริ่มต้นของระบบ"
+        }
+      },
+      "system-default": "ค่าเริ่มต้นของระบบ",
+      "unnamed-output": "เอาต์พุต {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "เลือกอุปกรณ์เอาต์พุต…",
+          "description": "เปิดรายการอุปกรณ์จากแถบผู้เล่น"
         }
       }
     },
@@ -594,27 +614,20 @@
       "name": "ปิดใช้งานการเล่นอัตโนมัติ",
       "settings": {
         "applyOnce": {
-          "label": "ใช้เฉพาะเมื่อเริ่มต้นแอป"
+          "label": "ใช้เฉพาะเมื่อเริ่มต้นแอป",
+          "description": "หยุดเพลงแรกชั่วคราวหลังจากเปิดแอป จากนั้นเล่นตามปกติ"
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "กำลังพยายามเชื่อมต่อด้วยการเชื่อมต่อที่มีอยู่",
         "connected": "เชื่อมต่อกับดิสคอร์ดแล้ว",
         "disconnected": "ไม่มีการเชื่อมต่อกับดิสคอร์ดอยู่"
       },
       "description": "แสดงให้เพื่อนเห็นว่าคุณกำลังฟังอะไรด้วย Rich Presence บนดิสคอร์ด",
       "menu": {
-        "auto-reconnect": "เชื่อมต่อใหม่โดยอัตโนมัติ",
         "clear-activity": "ล้างกิจกรรม",
-        "clear-activity-after-timeout": "ล้างกิจกรรมหลังจากหมดเวลา",
-        "connected": "เชื่อมต่อแล้ว",
-        "disconnected": "ตัดการเชื่อมต่อ",
-        "hide-duration-left": "ซ่อนระยะเวลาที่เหลือ",
-        "hide-github-button": "ซ่อนปุ่มลิงก์ GitHub",
         "play-on-application": "เล่นบน {{applicationName}}",
-        "set-inactivity-timeout": "ตั้งระยะเวลาไม่มีกิจกรรม",
         "set-status-display-type": {
           "label": "ข้อความสถานะ",
           "submenu": {
@@ -625,12 +638,6 @@
         }
       },
       "name": "แสดงกิจกรรมบนดิสคอร์ด",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "ป้อนระยะเวลาไม่มีกิจกรรมเป็นวินาที:",
-          "title": "ตั้งระยะเวลาไม่มีกิจกรรม"
-        }
-      },
       "settings": {
         "auto-reconnect": "เชื่อมต่อใหม่โดยอัตโนมัติ",
         "activity-timeout-enabled": "ล้างสถานะเมื่อหยุดชั่วคราว",
@@ -638,10 +645,12 @@
         "hide-github-button": "ซ่อนปุ่ม “ดูบน GitHub”",
         "hide-duration-left": "ซ่อนเวลาที่เหลือ",
         "autoReconnect": {
-          "label": "เชื่อมต่อใหม่โดยอัตโนมัติ"
+          "label": "เชื่อมต่อใหม่โดยอัตโนมัติ",
+          "description": "เชื่อมต่ออัตโนมัติเมื่อ Discord เริ่มทำงานหรือเริ่มใหม่"
         },
         "activityTimeoutEnabled": {
-          "label": "ล้างสถานะเมื่อหยุดชั่วคราว"
+          "label": "ล้างสถานะเมื่อหยุดชั่วคราว",
+          "description": "ลบกิจกรรมเมื่อการเล่นหยุดนิ่ง"
         },
         "activityTimeoutSeconds": {
           "label": "ล้างหลังจาก"
@@ -661,25 +670,35 @@
             "name": "กำลังฟัง {{applicationName}}",
             "state": "กำลังฟัง {ชื่อนักร้อง}",
             "details": "กำลังฟัง {ชื่อเพลง}"
+          },
+          "description": "สถานะที่แสดงในรายการสมาชิกของคุณหลังจากประเภทกิจกรรม"
+        },
+        "activityType": {
+          "label": "ประเภทกิจกรรม",
+          "options": {
+            "listening": "กำลังฟัง",
+            "playing": "กำลังเล่น",
+            "watching": "กำลังดู"
           }
+        },
+        "hideWhenPaused": {
+          "label": "ซ่อนขณะหยุดชั่วคราว"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "ล้างกิจกรรม"
+          "label": "ล้างกิจกรรม",
+          "description": "ลบกิจกรรมจนกว่าจะถึงเพลงถัดไปหรือจนกว่าการเล่นจะกลับมาทำงาน"
+        },
+        "connect": {
+          "label": "เชื่อมต่อ",
+          "description": "เชื่อมต่อกับ Discord ตอนนี้แทนที่จะรอการลองใหม่ครั้งต่อไป"
         }
       }
     },
     "do-not-track": {
       "description": "ป้องกันการติดตามข้อมูลทั้งหมดทันที",
-      "menu": {
-        "blocker": "รูปแบบการป้องกัน"
-      },
       "name": "ป้องกันการติดตามข้อมูล",
-      "settings": {
-        "cache": "แคชรายการบล็อก",
-        "disable-default-lists": "ปิดใช้งานรายการบล็อกเริ่มต้น"
-      },
       "dialog": {
         "reload": {
           "title": "โหลดหน้าใหม่",
@@ -687,97 +706,475 @@
           "detail": "กฎเครือข่ายจะอัปเดตโดยไม่ต้องรีสตาร์ทแอป โหลดหน้าใหม่เพื่อให้การเปลี่ยนแปลงมีผลกับตัวกรองหน้าอย่างสมบูรณ์ การเล่นอาจหยุดชะงัก คุณสามารถโหลดใหม่ภายหลังได้",
           "reload-now": "โหลดหน้าใหม่ตอนนี้"
         }
+      },
+      "menu": {
+        "title": "ไม่ต้องติดตาม…",
+        "custom-enabled": "ใช้รายการและกฎที่กำหนดเอง",
+        "no-files": "ยังไม่มีไฟล์ในโฟลเดอร์รายการบล็อก",
+        "open-folder": "เปิดโฟลเดอร์รายการบล็อก"
+      },
+      "settings": {
+        "blocker": {
+          "label": "โปรไฟล์",
+          "description": "Lite จะลบโฆษณาและส่วนที่ใช้ติดตามออกจากข้อมูลของผู้เล่น Balanced จะเพิ่มรายการความเป็นส่วนตัวที่รวมมาด้วย ส่วน strict จะบล็อกการเล่นและข้อมูลการวัดพฤติกรรมด้วย",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "สมดุล",
+            "Strict": "เข้มงวด"
+          }
+        },
+        "cache": {
+          "label": "แคชรายการบล็อก",
+          "description": "เริ่มบล็อกทันทีเมื่อเปิดใช้งาน; รายการจะรีเฟรชในเบื้องหลัง"
+        },
+        "additionalBlockLists": {
+          "label": "รายการบล็อกเพิ่มเติม",
+          "description": "URL ของรายการเพิ่มเติมในรูปแบบไวยากรณ์ของ Adblock Plus / uBlock",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "ปิดใช้งานรายการบล็อกเริ่มต้น",
+          "description": "ใช้เฉพาะรายการที่มากับโปรไฟล์และรายการของคุณเอง"
+        },
+        "skipAds": {
+          "label": "ข้ามโฆษณาที่ยังคงเล่น",
+          "description": "ผ่านไปอย่างรวดเร็วโดยไม่ส่งผลกระทบต่อเพลง และจะถูกปิดเสียง"
+        },
+        "cosmeticFilters": {
+          "label": "ตัวกรองเพื่อความสวยงาม",
+          "description": "การซ่อนองค์ประกอบของรายการ; สคริปต์เล็ตอาจตัดช่วงต้นของเพลง",
+          "options": {
+            "off": "ปิด",
+            "styles": "ซ่อนองค์ประกอบ",
+            "all": "ซ่อนองค์ประกอบและรันสคริปต์เล็ต"
+          }
+        },
+        "customEnabled": {
+          "label": "รายการและกฎที่กำหนดเอง",
+          "description": "ใช้รายการระยะไกลของคุณเอง กฎแบบอินไลน์ และรายการในเครื่องเพิ่มเติมจากโปรไฟล์"
+        },
+        "additionalBlockListRules": {
+          "label": "กฎแบบอินไลน์",
+          "description": "กฎ Adblock Plus / uBlock เดี่ยวๆ หนึ่งกฎต่อหนึ่งรายการ",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "รายการบล็อกในเครื่องที่ถูกปิดใช้งาน",
+          "description": "ชื่อไฟล์ในโฟลเดอร์รายการบล็อกที่ยังไม่ได้โหลด",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "รายการบล็อกในเครื่อง…",
+          "description": "เลือกไฟล์ในโฟลเดอร์รายการบล็อกที่ต้องการโหลด"
+        }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "ตกลง"
-            },
-            "message": "อ๊ะ! ขออภัย ดาวน์โหลดล้มเหลว…",
-            "title": "มีข้อผิดพลาดในการดาวน์โหลด!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "ตกลง"
-            },
-            "detail": "({{playlistSize}} เพลง)",
-            "message": "กำลังดาวน์โหลดเพลย์ลิสต์ {{playlistTitle}}",
-            "title": "เริ่มต้นการดาวน์โหลดแล้ว"
-          }
-        },
         "feedback": {
-          "conversion-progress": "การแปลง: {{percent}}%",
-          "converting": "กำลังแปลง…",
-          "done": "เสร็จสิ้น: {{filePath}}",
-          "download-info": "กำลังดาวน์โหลด {{artist}} - {{title}} [{{videoId}}",
-          "download-progress": "ดาวน์โหลด: {{percent}}%",
-          "downloading": "กำลังดาวน์โหลด…",
-          "downloading-counter": "กำลังดาวน์โหลด {{current}}/{{total}}…",
-          "downloading-playlist": "กำลังดาวน์โหลดเพลย์ลิสต์ \"{{playlistTitle}}\" - {{playlistSize}} เพลง ({{playlistId}})",
-          "error-while-downloading": "เกิดข้อผิดพลาดในการดาวน์โหลด \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "มีโฟลเดอร์ {{playlistFolder}} อยู่แล้ว",
-          "getting-playlist-info": "กำลังรับข้อมูลเพลย์ลิสต์…",
-          "loading": "กำลังโหลด…",
-          "playlist-has-only-one-song": "เพลย์ลิสต์มีเพียงเพลงเดียวเท่านั้น กำลังดาวน์โหลดเพลงนั้นโดยตรง",
-          "playlist-id-not-found": "ไม่พบ ID เพลย์ลิสต์",
           "playlist-is-empty": "เพลย์ลิสต์ว่างเปล่า",
-          "playlist-is-mix-or-private": "เกิดข้อผิดพลาดในการรับข้อมูลเพลย์ลิสต์: ตรวจสอบให้แน่ใจว่าไม่ใช่เพลย์ลิสต์ส่วนตัวหรือเพลย์ลิสต์ \"มิกซ์สำหรับคุณ\"\n\n{{error}}",
-          "preparing-file": "กำลังเตรียมไฟล์…",
-          "saving": "กำลังบันทึก…",
-          "trying-to-get-playlist-id": "กำลังพยายามรับ ID เพลย์ลิสต์: {{playlistId}}",
-          "video-id-not-found": "ไม่พบวิดีโอ",
-          "writing-id3": "กำลังเขียนแท็ก ID3…",
           "ffmpeg-missing": "ไม่พบ FFmpeg โปรดติดตั้ง FFmpeg และตรวจสอบว่า `ffmpeg` อยู่ใน PATH ของคุณเพื่อดาวน์โหลดในรูปแบบนี้"
         }
       },
       "description": "ดาวน์โหลด MP3 / เสียงต้นฉบับโดยตรงจากอินเทอร์เฟซ",
       "menu": {
-        "choose-download-folder": "เลือกโฟลเดอร์ดาวน์โหลด",
-        "download-finish-settings": {
-          "label": "ดาวน์โหลดเมื่อเล่นเสร็จ",
-          "prompt": {
-            "last-percent": "หลังจาก x เปอร์เซ็นต์",
-            "last-seconds": "x วินาทีล่าสุด",
-            "title": "ตั่งค่าเวลาที่จะดาวน์โหลด"
-          },
-          "submenu": {
-            "advanced": "การตั้งค่าขั้นสูง",
-            "enabled": "เปิดใช้งาน",
-            "mode": "โหมดเวลา",
-            "percent": "โหมดเปอร์เซ็นต์",
-            "seconds": "โหมดวินาที"
-          }
-        },
         "download-playlist": "ดาวน์โหลดเพลย์ลิสต์",
-        "presets": "พรีเซ็ต",
-        "skip-existing": "ข้ามไฟล์ที่มีอยู่แล้ว"
+        "download-album": "ดาวน์โหลดอัลบั้ม"
       },
       "name": "ตัวดาวน์โหลด",
-      "renderer": {
-        "can-not-update-progress": "ไม่สามารถอัปเดตความคืบหน้าได้"
-      },
       "templates": {
         "button": "ดาวน์โหลด"
       },
       "settings": {
-        "finish-folder": "โฟลเดอร์สำหรับดาวน์โหลดที่เสร็จแล้ว",
-        "finish-folder-description": "เว้นว่างไว้เพื่อใช้โฟลเดอร์ดาวน์โหลดด้านบน"
+        "format": {
+          "label": "รูปแบบ",
+          "options": {
+            "mp3": "MP3 (เข้ากันได้ดีที่สุด)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (คุณภาพดีที่สุดเมื่อเทียบกับขนาด)",
+            "source": "ตามที่สตรีม (ไม่มีการแปลง)",
+            "custom": "กำหนดเอง"
+          }
+        },
+        "template": {
+          "label": "ชื่อไฟล์",
+          "description": "เทมเพลตผลลัพธ์ของ yt-dlp เช่น %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "เก็บอัลบั้มและเพลย์ลิสต์ไว้ในโฟลเดอร์ของตัวเอง"
+        },
+        "skipExisting": {
+          "label": "ข้ามเพลงที่ดาวน์โหลดแล้ว"
+        },
+        "squareCover": {
+          "label": "ตัดภาพปกให้เป็นรูปสี่เหลี่ยมจัตุรัส"
+        },
+        "autoDownload": {
+          "label": "ดาวน์โหลดทุกอย่างที่ฉันฟัง",
+          "description": "บันทึกแต่ละเพลงก่อนที่เพลงจะจบลงเล็กน้อย"
+        },
+        "autoDownloadSeconds": {
+          "label": "…ก่อนจบเป็นเวลานานขนาดนี้"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "เส้นทางไปยังโปรแกรม yt-dlp",
+          "placeholder": "ค้นพบโดยอัตโนมัติ"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "เส้นทางไปยัง ffmpeg หรือโฟลเดอร์ที่ติดตั้ง; yt-dlp ต้องการไฟล์นี้เพื่อแปลงไฟล์เสียง",
+          "placeholder": "ค้นพบโดยอัตโนมัติ"
+        },
+        "downloadFolder": {
+          "label": "โฟลเดอร์ดาวน์โหลด",
+          "description": "ปล่อยว่างไว้หากต้องการใช้โฟลเดอร์ Downloads ของคุณ เช่น pear-desktop",
+          "placeholder": "Downloads"
+        },
+        "playlistMaxItems": {
+          "label": "จำนวนเพลงสูงสุดต่อเพลย์ลิสต์",
+          "description": "0 หมายถึงไม่มีขีดจำกัด"
+        },
+        "autoDownloadMode": {
+          "label": "เมื่อใด",
+          "options": {
+            "seconds": "ใกล้สิ้นสุด",
+            "percent": "หลังจากเล่นไปบางส่วนแล้ว"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…หลังจากเล่นไปเท่านี้แล้ว"
+        },
+        "autoDownloadFolder": {
+          "label": "โฟลเดอร์สำหรับไฟล์เหล่านี้",
+          "description": "ปล่อยว่างไว้หากต้องการใช้โฟลเดอร์ดาวน์โหลด",
+          "placeholder": "โฟลเดอร์ดาวน์โหลด"
+        },
+        "customArgs": {
+          "label": "อาร์กิวเมนต์ของ ffmpeg",
+          "description": "ส่งต่อไปยัง ffmpeg เมื่อทำการแปลงไฟล์ เช่น -b:a 320k",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "ส่วนขยาย",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis หรือ wav; หากปล่อยว่างจะใช้รูปแบบเดิมที่สตรีมมา",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "ดาวน์โหลดด้วยบัญชีของฉัน",
+          "description": "ช่วยให้ไฟล์ที่ดาวน์โหลดเข้าถึงเพลย์ลิสต์ส่วนตัว เพลงที่ถูกใจ และเพลงที่จำกัดอายุได้ เหมือนที่ pear-desktop เคยทำ"
+        },
+        "engine": {
+          "label": "ดาวน์โหลดด้วย",
+          "description": "ตัวดาวน์โหลดในตัวไม่ต้องการโปรแกรมอื่นใด; yt-dlp จะเข้ามาจัดการเพลงที่ไม่สามารถดึงมาได้ รูปแบบที่กำหนดเองจะใช้ yt-dlp เสมอ",
+          "options": {
+            "auto": "ใช้ในตัวก่อน แล้วตามด้วย yt-dlp",
+            "yt-dlp": "ใช้ yt-dlp เท่านั้น"
+          }
+        },
+        "lyrics": {
+          "label": "เพิ่มเนื้อเพลงลงในไฟล์",
+          "description": "ใช้ลำดับผู้ให้บริการของ synced-lyrics หากมี จากนั้นใช้ LRCLib มีเพียงตัวดาวน์โหลดในตัวเท่านั้นที่เพิ่มเนื้อเพลงได้"
+        },
+        "lyricsFile": {
+          "label": "บันทึกเนื้อเพลงที่ซิงค์แล้วเป็นไฟล์ .lrc ไว้ข้างๆ เพลงด้วย"
+        },
+        "archive": {
+          "label": "…แม้ว่าไฟล์เหล่านั้นจะถูกเปลี่ยนชื่อแล้วก็ตาม",
+          "description": "จดจำสิ่งที่ดาวน์โหลดลงในโฟลเดอร์ตามเพลงในรายการที่นั่น (คลังการดาวน์โหลดของ yt-dlp)"
+        },
+        "replayGain": {
+          "label": "เพิ่มแท็ก ReplayGain",
+          "description": "วัดความดังของแต่ละเพลงเพื่อให้โปรแกรมเล่นสามารถปรับให้สม่ำเสมอได้; เสียงยังคงเป็นเหมือนเดิม สำหรับ MP3 และ Opus ด้วยตัวดาวน์โหลดในตัว"
+        },
+        "notifyWhenHidden": {
+          "label": "แจ้งเตือนฉันเมื่อการดาวน์โหลดเสร็จสิ้นในขณะที่หน้าต่างถูกซ่อน"
+        },
+        "offline": {
+          "label": "เล่นเพลงที่ดาวน์โหลดแล้วแบบออฟไลน์",
+          "description": "หน้า Downloads ใน Library ของคุณสามารถเล่นเพลงที่ดาวน์โหลดแล้วได้โดยไม่ต้องใช้อินเทอร์เน็ต (เพลงที่ตัวดาวน์โหลดในตัวบันทึกไว้) การดาวน์โหลดแบบ Premium ของเว็บไซต์เองจะหยุดทำงานเมื่อเปิดตัวเลือกนี้"
+        },
+        "exportFiles": {
+          "label": "บันทึกเพลงลงในโฟลเดอร์ดาวน์โหลด",
+          "description": "เมื่อปิดใช้งาน เพลงที่ดาวน์โหลดแล้วจะยังคงอยู่ในแอป โดยหน้า Downloads จะเล่นเพลงเหล่านี้แบบออฟไลน์ จนกว่าคุณจะส่งออกเพลงจากรายการ Downloads เพลงที่ yt-dlp สามารถดึงมาได้เท่านั้นจะถูกบันทึกไว้ในโฟลเดอร์เสมอ"
+        },
+        "showButton": {
+          "label": "แสดงรายการ Downloads ในแถบด้านข้าง",
+          "description": "ปิดตัวเลือกนี้เพื่อให้แถบด้านข้างดูเรียบร้อยขึ้น แต่คุณยังสามารถเปิด Downloads ได้ด้วย Ctrl/Cmd+J หรือเมนูแอป"
+        },
+        "showPlayerButton": {
+          "label": "แสดงปุ่มดาวน์โหลดในแถบเครื่องเล่น",
+          "description": "ปิดตัวเลือกนี้เพื่อซ่อนปุ่มที่อยู่ข้างปุ่มควบคุมเครื่องเล่น แต่การดาวน์โหลดยังคงทำงานได้จากเมนูแอป"
+        }
+      },
+      "errors": {
+        "starting": "โปรแกรมดาวน์โหลดยังคงกำลังเริ่มทำงาน",
+        "nothing-playing": "ไม่มีเพลงใดกำลังเล่นอยู่",
+        "yt-dlp-not-found": "ไม่พบ yt-dlp ที่ “{{path}}” โปรดแก้ไขพาธในการตั้งค่า หรือล้างพาธเพื่อให้ดาวน์โหลด yt-dlp โดยอัตโนมัติ",
+        "ffmpeg-broken": "yt-dlp ไม่สามารถใช้ ffmpeg ที่ดาวน์โหลดมาได้",
+        "unsupported": "ไม่สามารถดาวน์โหลด {{tool}} บนคอมพิวเตอร์นี้โดยอัตโนมัติได้ โปรดติดตั้งด้วยตนเองแล้วตั้งค่าพาธในการตั้งค่าของโปรแกรมดาวน์โหลด",
+        "install-failed": "ไม่สามารถดาวน์โหลด {{tool}} ได้ ({{error}})",
+        "offline": "ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตของคุณแล้วลองใหม่อีกครั้ง",
+        "manual": "ลองใหม่ในภายหลัง หรือติดตั้ง {{tool}} ด้วยตนเองแล้วตั้งค่าพาธในการตั้งค่าของโปรแกรมดาวน์โหลด",
+        "ffmpeg-not-usable": "yt-dlp ไม่สามารถใช้ ffmpeg ที่ “{{path}}” ได้ โปรดแก้ไขพาธในการตั้งค่า หรือล้างพาธนั้น",
+        "update-missing": "yt-dlp ยังไม่ได้ถูกดาวน์โหลด ซึ่งจะเกิดขึ้นในครั้งแรกที่มีการใช้งาน",
+        "update-external": "yt-dlp นี้มาจาก {{source}} โปรดอัปเดตตามวิธีที่ติดตั้งไว้"
+      },
+      "setup": {
+        "extracting": "กำลังแตกไฟล์ {{tool}}…",
+        "verifying": "กำลังตรวจสอบ {{tool}}…",
+        "downloading": "กำลังดาวน์โหลด {{tool}}… {{percent}}%",
+        "toast": "กำลังดาวน์โหลด {{tool}} ซึ่งจำเป็นสำหรับการบันทึกเพลง ขั้นตอนนี้จะเกิดขึ้นเพียงครั้งเดียวเท่านั้น",
+        "both-missing": "yt-dlp และ ffmpeg ยังไม่ได้ติดตั้ง ซึ่งจะถูกดาวน์โหลดในครั้งแรกที่คุณดาวน์โหลดเพลง",
+        "missing": "{{tool}} ยังไม่ได้ติดตั้ง ซึ่งจะถูกดาวน์โหลดในครั้งแรกที่คุณดาวน์โหลดเพลง",
+        "source-configured": "ตั้งค่าในส่วนการตั้งค่า",
+        "source-system": "ติดตั้งบนคอมพิวเตอร์นี้แล้ว",
+        "source-managed": "ดาวน์โหลดโดยอัตโนมัติ",
+        "ready": "กำลังใช้ yt-dlp {{version}} ({{ytDlpSource}}) และ ffmpeg ({{ffmpegSource}})",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "ffmpeg ที่ติดตั้งมาในตัว",
+        "fallback-ready": "yt-dlp ({{source}}) จะเข้ามาทำงานแทนเมื่อวิธีนั้นล้มเหลว",
+        "fallback-missing": "yt-dlp จะถูกดาวน์โหลดเมื่อวิธีนั้นล้มเหลว",
+        "ready-built-in": "ดาวน์โหลดด้วยตัวดาวน์โหลดในตัว และแปลงไฟล์ด้วย {{converter}}; {{fallback}}"
+      },
+      "progress": {
+        "converting": "กำลังแปลง “{{title}}” – {{percent}}%",
+        "starting": "กำลังเริ่ม “{{title}}”",
+        "downloading": "กำลังดาวน์โหลด “{{title}}” – {{percent}}%",
+        "queued": "มีรายการรอเพิ่มอีก {{count}} รายการ"
+      },
+      "toast": {
+        "queued": "เพิ่ม “{{title}}” เข้าคิวแล้ว",
+        "cannot-download": "ดาวน์โหลดไม่ได้: {{error}}",
+        "nothing-playing": "เล่นเพลงใดเพลงหนึ่งเพื่อดาวน์โหลด",
+        "cancelled": "ยกเลิกการดาวน์โหลดแล้ว",
+        "failed": "ดาวน์โหลดล้มเหลว: {{error}}",
+        "saved-many": "บันทึกเพลง {{count}} เพลงจาก “{{title}}”",
+        "saved": "บันทึก “{{title}}”",
+        "show": "แสดง",
+        "downloads": "ไฟล์ที่ดาวน์โหลด",
+        "cannot-export": "ไม่สามารถบันทึกไปยังโฟลเดอร์: {{error}}"
+      },
+      "labels": {
+        "album": "อัลบั้ม",
+        "playlist": "เพลย์ลิสต์"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "เปิดโฟลเดอร์ดาวน์โหลด"
+        },
+        "updateYtDlp": {
+          "label": "อัปเดต yt-dlp",
+          "description": "ตรวจสอบการมีอยู่ของ yt-dlp เวอร์ชันใหม่ตอนนี้ (เมื่อตัวดาวน์โหลดได้ดาวน์โหลดแล้ว)"
+        },
+        "cancel": {
+          "label": "ยกเลิกการดาวน์โหลดทั้งหมด"
+        },
+        "openDownloads": {
+          "label": "แสดงรายการดาวน์โหลด"
+        },
+        "chooseFolder": {
+          "label": "เลือกโฟลเดอร์ดาวน์โหลด",
+          "description": "จะถามหาโฟลเดอร์แทนการพิมพ์พาธ"
+        },
+        "chooseFinishFolder": {
+          "label": "เลือกโฟลเดอร์สำหรับการดาวน์โหลดอัตโนมัติ",
+          "description": "จะถามหาโฟลเดอร์ที่ใช้บันทึกการดาวน์โหลดอัตโนมัติแทนการพิมพ์พาธ"
+        }
+      },
+      "downloads": "การดาวน์โหลด",
+      "popover": {
+        "show": "แสดงในโฟลเดอร์",
+        "time": {
+          "seconds": "{{count}} วินาที",
+          "minutes": "{{count}} นาที",
+          "hours": "{{hours}} ชม. {{minutes}} น."
+        },
+        "exporting": "กำลังบันทึกไปยังโฟลเดอร์ดาวน์โหลด…",
+        "export": "บันทึกไปยังโฟลเดอร์ดาวน์โหลด"
+      },
+      "page": {
+        "queue": "คิวดาวน์โหลด"
+      },
+      "queue": {
+        "count": "{{done}} จาก {{total}}",
+        "waiting": "กำลังรอ",
+        "downloading": "กำลังดาวน์โหลด",
+        "paused": "หยุดชั่วคราว",
+        "cancelled": "ยกเลิกการดาวน์โหลด",
+        "failed": "ดาวน์โหลดล้มเหลว",
+        "all-done": "ดาวน์โหลดทั้งหมดเสร็จสิ้นแล้ว",
+        "empty": "ยังไม่มีการดาวน์โหลดใดๆ",
+        "failed-count": "{{count}} ล้มเหลว",
+        "waiting-count": "มีอีก {{count}} รายการในคิว",
+        "view-all": "ดูทั้งหมด",
+        "resume-all": "เริ่มใหม่ทั้งหมด",
+        "pause-all": "หยุดชั่วคราวทั้งหมด",
+        "resume": "เริ่มใหม่",
+        "pause": "หยุดชั่วคราว",
+        "dismiss": "ปิด",
+        "collapse": "ซ่อนไฟล์ที่ดาวน์โหลด",
+        "expand": "แสดงไฟล์ที่ดาวน์โหลด",
+        "open-folder": "เปิดโฟลเดอร์",
+        "legend": {
+          "download": "ดาวน์โหลด",
+          "convert": "ประมวลผลหลังดาวน์โหลด"
+        },
+        "retry-failed": "ลองใหม่เมื่อล้มเหลว",
+        "resume-hint": "กลับมาดำเนินการต่อ",
+        "saved-one": "บันทึกเพลงแล้ว 1 เพลง",
+        "saved-many": "บันทึกเพลงแล้ว {{count}} เพลง",
+        "starting": "กำลังเริ่มต้น",
+        "converting": "กำลังแปลงไฟล์",
+        "left": "เหลืออีก {{time}}",
+        "cancelled-short": "ยกเลิกแล้ว",
+        "failed-short": "ล้มเหลว",
+        "retry": "ลองใหม่",
+        "remove": "ลบ",
+        "cancel": "ยกเลิก",
+        "album": "อัลบั้ม",
+        "playlist": "เพลย์ลิสต์",
+        "finished": "เสร็จสิ้นแล้ว {{count}}",
+        "hide": "ซ่อน",
+        "show-finished": "แสดง",
+        "clear": "ล้าง",
+        "in-app": "ในแอป",
+        "cancel-list": "ยกเลิก “{{title}}”",
+        "downloading-title": "กำลังดาวน์โหลด {{title}}"
       }
     },
     "equalizer": {
       "description": "เพิ่มอีควอไลเซอร์ให้ที่เล่นเพลง",
       "menu": {
         "presets": {
-          "label": "การตั้งค่าล่วงหน้า",
           "list": {
             "bass-booster": "เพิ่มเบส"
           }
-        }
+        },
+        "bypass": "ข้ามอีควอไลเซอร์"
       },
-      "name": "อีควอไลเซอร์"
+      "name": "อีควอไลเซอร์",
+      "settings": {
+        "preset": {
+          "label": "พรีเซ็ต"
+        },
+        "preamp": {
+          "label": "พรีแอมป์ (เวอร์ชันเก่า)"
+        },
+        "band32": {
+          "label": "32 Hz (เวอร์ชันเก่า)"
+        },
+        "band64": {
+          "label": "64 Hz (เวอร์ชันเก่า)"
+        },
+        "band125": {
+          "label": "125 Hz (เวอร์ชันเก่า)"
+        },
+        "band250": {
+          "label": "250 Hz (เวอร์ชันเก่า)"
+        },
+        "band500": {
+          "label": "500 Hz (เวอร์ชันเก่า)"
+        },
+        "band1000": {
+          "label": "1 kHz (เวอร์ชันเก่า)"
+        },
+        "band2000": {
+          "label": "2 kHz (เวอร์ชันเก่า)"
+        },
+        "band4000": {
+          "label": "4 kHz (เวอร์ชันเก่า)"
+        },
+        "band8000": {
+          "label": "8 kHz (เวอร์ชันเก่า)"
+        },
+        "band16000": {
+          "label": "16 kHz (เวอร์ชันเก่า)"
+        },
+        "filters": {
+          "label": "ฟิลเตอร์เพิ่มเติม (ขั้นสูง)",
+          "description": "รายการ JSON ของฟิลเตอร์ biquad ที่เพิ่มแบบขนานเข้าไปในแต่ละแบนด์ ดังที่ pear-desktop ทำ เช่น [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}]",
+          "placeholder": "[]"
+        },
+        "applied": "ใช้งานแล้ว",
+        "band-reset": "รีเซ็ตแบนด์:",
+        "confirm-delete": "ลบพรีเซ็ตนี้หรือไม่?",
+        "confirm-replace": "มีพรีเซ็ตชื่อนี้อยู่แล้ว ต้องการแทนที่หรือไม่?",
+        "curve-help": "ลาก: ความถี่ / การขยายเสียง · ลากพร้อม Shift: Q · ดับเบิลคลิก: รีเซ็ตแบนด์",
+        "curve-label": "ตัวอย่างเส้นโค้งอีควอไลเซอร์",
+        "custom": "กำหนดเอง",
+        "delete": "ลบพรีเซ็ต",
+        "deleted": "พรีเซ็ตที่ลบ:",
+        "export": "ส่งออก",
+        "exported": "ส่งออกพรีเซ็ตเรียบร้อยแล้ว",
+        "flat": "เรียบ",
+        "frequency": "ความถี่",
+        "gain": "การขยายเสียง",
+        "gain-number": "ค่าการขยายเสียง",
+        "gains-reset": "รีเซ็ตการขยายเสียงของทุกแบนด์แล้ว",
+        "high-shelf": "ชั้นวางเสียงสูง",
+        "import": "นำเข้า",
+        "import-empty": "ไฟล์นี้ไม่มีพรีเซ็ตที่ถูกต้อง",
+        "import-error": "ไม่สามารถอ่านไฟล์พรีเซ็ตนี้ได้",
+        "imported": "พรีเซ็ตที่นำเข้า:",
+        "low-shelf": "Low shelf",
+        "name-exists": "มีพรีเซ็ตชื่อนี้อยู่แล้ว",
+        "name-required": "ป้อนชื่อพรีเซ็ต",
+        "output-gain": "Output gain",
+        "peaking": "Peaking",
+        "preset-name": "ชื่อพรีเซ็ต",
+        "preset-name-placeholder": "เช่น หูฟังของฉัน",
+        "q": "Q / bandwidth",
+        "recent": "ล่าสุด",
+        "rename": "เปลี่ยนชื่อ",
+        "renamed": "พรีเซ็ตที่เปลี่ยนชื่อ:",
+        "reset-band": "รีเซ็ตแบนด์",
+        "reset-done": "รีเซ็ตอีควอไลเซอร์เป็น Flat",
+        "reset-eq": "รีเซ็ต EQ",
+        "reset-gains": "รีเซ็ตเกน",
+        "reserved-name": "ชื่อนี้ถูกสงวนไว้สำหรับพรีเซ็ตในตัว",
+        "save-current": "บันทึกปัจจุบัน",
+        "saved": "พรีเซ็ตที่บันทึกแล้ว:",
+        "select-user-preset": "เลือกพรีเซ็ตที่บันทึกไว้ก่อน",
+        "bypass": {
+          "label": "บายพาส",
+          "description": "ส่งสัญญาณเสียงผ่านไปโดยไม่เปลี่ยนแปลง พร้อมทั้งรักษาค่าการตั้งค่าของคุณไว้"
+        },
+        "outputGainDb": {
+          "label": "ระดับเสียงเอาต์พุต",
+          "description": "ปรับระดับเสียงหลังฟิลเตอร์ ในหน่วยเดซิเบล ลดค่าลงเพื่อหลีกเลี่ยงการตัดสัญญาณเมื่อเพิ่มระดับเสียงในแต่ละแบนด์"
+        },
+        "bands": {
+          "label": "แบนด์"
+        },
+        "recentPresets": {
+          "label": "พรีเซ็ตล่าสุด"
+        },
+        "userPresets": {
+          "label": "พรีเซ็ตผู้ใช้"
+        },
+        "output-gain-number": "ระดับเสียงเอาต์พุตในหน่วยเดซิเบล",
+        "close": "ปิดอีควอไลเซอร์",
+        "presets-full": "คุณสามารถเก็บพรีเซ็ตได้สูงสุด {{max}} รายการ",
+        "export-empty": "ยังไม่มีพรีเซ็ตให้ส่งออก",
+        "import-full": "ไม่มีพื้นที่พอสำหรับพรีเซ็ตเพิ่มเติม",
+        "low-pass": "ต่ำผ่าน",
+        "high-pass": "สูงผ่าน",
+        "band-pass": "แบนด์ผ่าน",
+        "notch": "นอตช์",
+        "all-pass": "ทั้งหมดผ่าน",
+        "type": "ประเภท"
+      },
+      "actions": {
+        "open": {
+          "label": "เปิดอีควอไลเซอร์",
+          "description": "แก้ไขเส้นโค้งและแถบสี และจัดการการตั้งค่าที่บันทึกไว้"
+        }
+      }
     },
     "exponential-volume": {
       "description": "ทำให้ตัวเลือกความดังมีลักษณะเอ็กซ์โปเนนเชียล เพื่อให้ง่ายต่อการเลือกระดับความดังที่ต่ำลง",
@@ -785,24 +1182,26 @@
     },
     "in-app-menu": {
       "description": "ให้เแถบเมนูดูทันสมัย มืดหรือเป็นสีของอัลบั้มอย่างน่าสนใจ",
+      "name": "เมนูในแอป",
       "menu": {
-        "hide-dom-window-controls": "ซ่อนตัวควบคุมหน้าต่าง DOM"
+        "application-menu": "เมนูแอปพลิเคชัน"
       },
-      "name": "เมนูในแอป"
+      "settings": {
+        "windowControls": {
+          "label": "แสดงปุ่มหน้าต่าง",
+          "description": "ลดขนาด ขยายเต็มหน้าจอ และปิดบน Linux ปิดการใช้งานหากโปรแกรมจัดการหน้าต่างของคุณมีฟังก์ชันนี้อยู่แล้ว"
+        }
+      },
+      "window": {
+        "maximize": "ขยายเต็มหน้าจอ",
+        "minimize": "ลดขนาด",
+        "close": "ปิด",
+        "restore": "คืนค่า"
+      }
     },
     "lumiastream": {
       "description": "เพิ่มการรองรับ ลูเมีย สตรีม",
       "name": "ลูเมีย สตรีม [เบต้า]"
-    },
-    "lyrics-genius": {
-      "description": "เพิ่มการสนับสนุนเนื้อเพลงสำหรับเพลงหลายๆ เพลง",
-      "menu": {
-        "romanized-lyrics": "เนื้อเพลงโรมันไรซ์"
-      },
-      "name": "เนื้อเพลงแบบอัจฉริยะ",
-      "renderer": {
-        "fetched-lyrics": "ดึงข้อมูลเนื้อเพลงแบบอัจฉริยะแล้ว"
-      }
     },
     "music-together": {
       "description": "แบ่งปันเพลย์ลิสต์กับผู้อื่น โดยเมื่อเจ้าภาพเล่นเพลง ทุกคนอื่นๆ จะได้ยินเพลงเดียวกัน",
@@ -829,7 +1228,6 @@
         },
         "set-permission": "เปลี่ยนการอนุญาตในการควบคุม",
         "status": {
-          "disconnected": "ตัดการเชื่อมต่อแล้ว",
           "guest": "เชื่อมต่อเป็นแขก",
           "host": "เชื่อมต่อเป็นโฮสต์"
         },
@@ -874,7 +1272,6 @@
       },
       "name": "Music Together [เบต้า]",
       "toast": {
-        "add-song-failed": "เพิ่มเพลงล้มเหลว",
         "closed": "ปิด Music Together แล้ว",
         "disconnected": "การฟังเพลงร่วมกัน ถูกตัดการเชื่อมต่อแล้ว",
         "host-failed": "มีปัญหาสำหรับโฮสต์ฟังเพลงร่วมกัน",
@@ -883,12 +1280,36 @@
         "join-failed": "ไม่สามรถเข้าร่วมฟังเพลงร่วมกันได้",
         "joined": "เข้าร่วมฟังเพลงด้วยกันแล้ว",
         "permission-changed": "สิทธิการฟังเพลงร่วมกันเปลี่ยนเป็น \"{{permission}}\"",
-        "remove-song-failed": "ไม่สารถลบเพลงได้",
         "user-connected": "{{name}}เข้าร่วมตี้ฟังเพลงด้วยกัน",
         "user-disconnected": "{{name}}ออกจากตี้ฟังเพลงด้วยกัน",
         "diagnostics-copied": "คัดลอกสรุปการวินิจฉัยไปยังคลิปบอร์ดแล้ว",
         "diagnostics-copy-failed": "คัดลอกสรุปการวินิจฉัยไม่สำเร็จ",
         "diagnostics-running": "รอให้การทดสอบการเชื่อมต่อเสร็จสิ้น"
+      },
+      "settings": {
+        "displayName": {
+          "label": "ชื่อของคุณ",
+          "description": "จะแสดงให้ผู้อื่นเห็นในเซสชันเมื่อคุณยังไม่ได้ลงชื่อเข้าใช้ แต่เมื่อลงชื่อเข้าใช้แล้ว จะเป็นชื่อบัญชีของคุณ",
+          "placeholder": "Guest 1234"
+        },
+        "defaultPermission": {
+          "label": "สิ่งที่แขกสามารถทำได้",
+          "description": "เป็นค่าเริ่มต้นสำหรับเซสชันใหม่ สามารถเปลี่ยนได้ตลอดเวลาขณะเป็นเจ้าภาพ",
+          "options": {
+            "host-only": "ฟังเท่านั้น",
+            "playlist": "เปลี่ยนคิว",
+            "all": "ควบคุมเต็มรูปแบบ"
+          }
+        },
+        "iceServers": {
+          "label": "เซิร์ฟเวอร์ STUN และ TURN",
+          "description": "หนึ่งรายการต่อหนึ่งบรรทัด: `stun:host:port` หรือ `turn:host:port|username|credential` สำหรับรีเลย์ ใช้สำหรับเซสชันใหม่และการทดสอบการเชื่อมต่อ"
+        }
+      },
+      "ui": {
+        "close": "ปิด",
+        "join": "เข้าร่วม",
+        "cancel": "ยกเลิก"
       }
     },
     "navigation": {
@@ -900,6 +1321,16 @@
         },
         "forward": {
           "title": "ไปหน้าถัดไป"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "ตำแหน่ง",
+          "description": "ตำแหน่งที่ปุ่มย้อนกลับและไปข้างหน้าจะอยู่ pear-desktop วางไว้ทางขวาของแถบด้านบน",
+          "options": {
+            "left": "แถบด้านบน, ซ้าย",
+            "right": "แถบด้านบน, ขวา"
+          }
         }
       }
     },
@@ -922,9 +1353,64 @@
         },
         "priority": "ลำดับความสำคัญของการแจ้งเตือน",
         "toast-style": "แบบไม่ถาวร",
-        "unpause-notification": "แสดงการแจ้งเตือนเมื่อหยุดพัก"
+        "unpause-notification": "แสดงการแจ้งเตือนเมื่อหยุดพัก",
+        "title": "การแจ้งเตือน…"
       },
-      "name": "การแจ้งเตือน"
+      "name": "การแจ้งเตือน",
+      "settings": {
+        "unpauseNotification": {
+          "label": "แจ้งเตือนเมื่อกลับมาใช้งานด้วย"
+        },
+        "urgency": {
+          "label": "ความสำคัญ",
+          "description": "เฉพาะ Linux: ระดับความโดดเด่นที่เดสก์ท็อปจะแสดง",
+          "options": {
+            "low": "ต่ำ",
+            "normal": "ปกติ",
+            "critical": "สูง"
+          }
+        },
+        "interactive": {
+          "label": "ปุ่มเล่นเพลง",
+          "description": "Windows และ macOS: ปุ่มเพลงก่อนหน้า, เล่น/หยุดชั่วคราว และเพลงถัดไปในการแจ้งเตือน"
+        },
+        "refreshOnPlayPause": {
+          "label": "อัปเดตหลังจากเล่น/หยุดชั่วคราวจากการแจ้งเตือน",
+          "description": "แสดงอีกครั้งด้วยปุ่มตรงข้ามหลังจากใช้ปุ่มเล่น/หยุดชั่วคราว"
+        },
+        "toastStyle": {
+          "label": "สไตล์ Toast",
+          "description": "รูปลักษณ์ของการแจ้งเตือนที่มีปุ่ม",
+          "options": {
+            "logo": "โลโก้",
+            "banner_centered_top": "แบนเนอร์ตรงกลางด้านบน",
+            "hero": "ฮีโร่",
+            "banner_top_custom": "แบนเนอร์ด้านบนแบบกำหนดเอง",
+            "banner_centered_bottom": "แบนเนอร์ตรงกลางด้านล่าง",
+            "banner_bottom": "แบนเนอร์ด้านล่าง",
+            "legacy": "เวอร์ชันดั้งเดิม"
+          }
+        },
+        "trayControls": {
+          "label": "เปิดและปิดจากแถบระบบ",
+          "description": "การคลิกไอคอนบนแถบระบบจะแสดงหรือซ่อนการแจ้งเตือน การดับเบิลคลิกจะแสดงหรือซ่อนหน้าต่าง"
+        },
+        "hoverControls": {
+          "label": "เครื่องเล่นขนาดเล็กเมื่อวางเมาส์เหนือแถบระบบ",
+          "description": "วางเมาส์เหนือไอคอนบนแถบระบบเพื่อดูภาพปกและปุ่มเพลงก่อนหน้า เล่น/หยุด และเพลงถัดไป"
+        },
+        "hideButtonText": {
+          "label": "ซ่อนข้อความปุ่ม",
+          "description": "Windows: แสดงเฉพาะไอคอนบนปุ่มของการแจ้งเตือน"
+        }
+      },
+      "playing": "กำลังเล่น",
+      "buttons": {
+        "previous": "เพลงก่อนหน้า",
+        "play": "เล่น",
+        "pause": "หยุดชั่วคราว",
+        "next": "เพลงถัดไป"
+      }
     },
     "performance-improvement": {
       "description": "ปรับปรุงประสิทธิภาพโดยเปิดใช้งานสคริปต์ทดลอง",
@@ -935,25 +1421,11 @@
       "menu": {
         "always-on-top": "อยู่ด้านบนเสมอ",
         "hotkey": {
-          "label": "ปุ่มลัด",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "ปุ่มลัด"
-            },
-            "label": "เลือกปุ่มลัดเพื่อสลับโหมดภาพในภาพ",
-            "title": "ปุ่มลัดสำหรับโหมดภาพในภาพ"
-          }
+          "label": "ปุ่มลัด"
         },
         "save-window-position": "บันทึกตำแหน่งหน้าต่าง",
         "save-window-size": "บันทึกขนาดหน้าต่าง",
-        "use-native-pip": "ใช้โหมดภาพซ้อนภาพของเบราเซอร์",
-        "prompt": {
-          "title": "ภาพซ้อนภาพ",
-          "label": "กำหนดค่าปุ่มลัดภาพซ้อนภาพ",
-          "keybind-options": {
-            "hotkey": "ปุ่มลัดสำหรับสลับภาพซ้อนภาพ"
-          }
-        }
+        "use-native-pip": "ใช้โหมดภาพซ้อนภาพของเบราเซอร์"
       },
       "name": "โหมดภาพซ้อนภาพ",
       "templates": {
@@ -961,10 +1433,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "ปุ่มลัด"
+          "label": "ปุ่มลัด",
+          "description": "ทำงานได้ขณะที่หน้าต่างกำลังได้รับโฟกัส"
         },
         "useNativePiP": {
-          "label": "ใช้โหมดภาพซ้อนภาพของเบราเซอร์"
+          "label": "ใช้โหมดภาพซ้อนภาพของเบราเซอร์",
+          "description": "แสดงเฉพาะวิดีโอเท่านั้น ปิดตัวเลือกนี้เพื่อให้หน้าต่างทั้งหมดเล็กลง รวมถึงแถบควบคุมด้วย"
         },
         "alwaysOnTop": {
           "label": "อยู่ด้านบนเสมอ"
@@ -980,42 +1454,31 @@
     "playback-speed": {
       "description": "ฟังเพลงได้ทั้งช้าและเร็ว เพิ่มที่เลื่อนปรับความเร็วของเพลง",
       "name": "ความเร็วเพลง",
-      "templates": {
-        "button": "ความเร็ว"
-      },
       "menu": {
         "no-preserves-pitch": "ปิดการคงระดับเสียง"
-      }
+      },
+      "settings": {
+        "speed": {
+          "label": "ความเร็ว"
+        },
+        "preservePitch": {
+          "label": "รักษาความสูงของเสียง",
+          "description": "ปิด: เสียงเร็วขึ้นจะสูงขึ้น เหมือนแผ่นเสียง"
+        }
+      },
+      "title": "ความเร็วในการเล่น"
     },
     "precise-volume": {
       "description": "ควบคุมระดับเสียงได้อย่างแม่นยำด้วยที่เลื่อนเมาส์หรือปุ่มลัด พร้อมด้วยหน้าจอแสดงข้อมูลและขั้นระดับเสียงที่ปรับแต่งได้",
       "menu": {
         "arrows-shortcuts": "ควบคุมด้วยปุ่มลูกศรเมื่ออยู่ในแอป",
-        "custom-volume-steps": "ตั้งขั้นการปรับระดับเสียง",
-        "global-shortcuts": "ตั้งปุ่มลัดที่ใช้ได้ทั้งระบบ"
+        "open": "การตั้งค่าระดับเสียง…"
       },
       "name": "ระดับเสียงแม่นยำ",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "ปุ่มลดระดับเสียง",
-            "increase": "ปุ่มเพิ่มระดับเสียง"
-          },
-          "label": "ตั้งค่าปุ่มลัดระดับเสียงที่ใช้ได้ทั้งระบบ:",
-          "title": "ปุ่มลัดระดับเสียงที่ใช้ได้ทั้งระบบ"
-        },
-        "volume-steps": {
-          "label": "ตั้งขั้นการเพิ่ม/ลดระดับเสียง",
-          "title": "ขั้นการปรับระดับเสียง"
-        }
-      },
       "settings": {
         "steps": {
           "label": "ขั้นการปรับเสียง"
         },
-        "arrows-shortcut": "ปุ่มลัดลูกศร",
-        "shortcut-up": "ปุ่มลัดทั่วระบบ: เพิ่มเสียง",
-        "shortcut-down": "ปุ่มลัดทั่วระบบ: ลดเสียง",
         "arrowsShortcut": {
           "label": "ปุ่มลัดลูกศร"
         },
@@ -1024,25 +1487,30 @@
         },
         "volumeDown": {
           "label": "ปุ่มลัดทั่วระบบ: ลดเสียง"
+        },
+        "wheel": {
+          "label": "เลื่อนเมาส์ไปบนเครื่องเล่นเพื่อเปลี่ยนระดับเสียง"
+        },
+        "showHud": {
+          "label": "แสดงระดับเสียงขณะเปลี่ยน"
+        },
+        "savedVolume": {
+          "label": "ระดับเสียงที่บันทึกไว้"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "คุณภาพปัจจุบัน: {{quality}}",
-            "message": "เลือกคุณภาพวิดีโอ:",
-            "title": "เลือกคุณภาพวิดีโอ"
-          }
-        }
-      },
       "description": "อนุญาตให้เปลี่ยนคุณภาพของวิดีโอด้วยปุ่มที่แสดงเหนือวิดีโอ",
       "name": "ที่เปลี่ยนคุณภาพวิดีโอ",
       "renderer": {
         "quality-settings-button": {
           "label": "เปิดตัวเปลี่ยนคุณภาพเครื่องเล่น"
         }
+      },
+      "popover": {
+        "heading": "คุณภาพ",
+        "auto": "อัตโนมัติ",
+        "unavailable": "ไม่พร้อมใช้งานสำหรับแทร็กนี้"
       }
     },
     "scrobbler": {
@@ -1050,80 +1518,93 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "เกิดปัญหาระหว่างเข้าใช้งาน Last.fm\nซ่อนข้อความนี้จนการรีสตาร์ตครั้งถัดไป",
             "title": "เกิดปัญหาในการเข้าใช้งาน"
+          },
+          "not-authorized": {
+            "message": "Pear Desktop ยังไม่ได้รับการอนุญาตบน Last.fm",
+            "detail": "การส่งข้อมูลไปยัง Last.fm จะยังคงปิดอยู่จนกว่าคุณจะอนุญาต เปิดและปิดตัวเลือก Last.fm เพื่อลองใหม่"
           }
-        },
-        "invalid-regex": {
-          "title": "นิพจน์ปกติไม่ถูกต้อง",
-          "message": "นิพจน์ปกติในบรรทัด {{line}} ไม่ถูกต้อง: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "การตั้งค่า API Last.fm"
-        },
-        "listenbrainz": {
-          "token": "ใส่ user token ของ ListenBrainz",
-          "api-root": "URL API ของ ListenBrainz"
-        },
         "scrobble-alternative-artist": "ใช้ชื่อศิลปินอื่น",
         "scrobble-alternative-title": "ใช้ชื่ออื่น",
         "scrobble-other-media": "บันทึกการเล่นสื่ออื่นๆ",
         "regex-filters": "ตัวกรองนิพจน์ปกติ",
         "use-musicbrainz": "ใช้ MusicBrainz เพื่อแก้ไขข้อมูลเมตา",
-        "musicbrainz-email": "อีเมลติดต่อ MusicBrainz"
+        "musicbrainz-email": "อีเมลติดต่อ MusicBrainz",
+        "toggle-lastfm": "สลับ Last.fm",
+        "toggle-listenbrainz": "สลับ ListenBrainz",
+        "open-settings": "การตั้งค่าตัวส่งข้อมูล"
       },
       "name": "บันทึกการเล่น (Scrobbler)",
-      "prompt": {
-        "lastfm": {
-          "api-key": "API Key ของ Last.fm",
-          "api-secret": "API secret ของ Last.fm"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "ใส่ user token ListenBrainz ของคุณ:",
-            "title": "token ListenBrainz"
-          },
-          "api-root": {
-            "label": "ป้อน URL ฐานของ API:",
-            "title": "URL API ของ ListenBrainz"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "ป้อนนิพจน์ปกติหนึ่งรายการต่อบรรทัด:"
-        },
-        "musicbrainz-email": {
-          "title": "อีเมลติดต่อ MusicBrainz",
-          "label": "ป้อนอีเมลสำหรับ API ของ MusicBrainz:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "URL API ของ Last.fm",
-        "musicbrainz-email-description": "ใช้เป็นข้อมูลติดต่อสำหรับ API ของ MusicBrainz; จำเป็นสำหรับการแก้ไขข้อมูลเมตาผ่าน MusicBrainz"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "การเปิดใช้งานจะเปิดหน้าต่าง Last.fm เพื่ออนุญาต Pear Desktop"
+        },
+        "lastfmSessionKey": {
+          "label": "เซสชัน Last.fm",
+          "description": "จะถูกกรอกหลังจากอนุญาตแล้ว ล้างข้อมูลเพื่ออนุญาตใหม่ (เช่น บัญชีอื่น)"
+        },
+        "lastfmApiKey": {
+          "label": "กุญแจ API ของ Last.fm"
+        },
+        "lastfmSecret": {
+          "label": "ค่าลับ API ของ Last.fm"
+        },
+        "lastfmApiRoot": {
+          "label": "ราก API ของ Last.fm"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "โทเค็นผู้ใช้ ListenBrainz",
+          "description": "จาก listenbrainz.org/settings."
+        },
+        "listenbrainzApiRoot": {
+          "label": "ราก API ของ ListenBrainz",
+          "description": "เปลี่ยนเป็นเซิร์ฟเวอร์โฮสต์เองที่เข้ากันได้"
+        },
+        "scrobbleOtherMedia": {
+          "label": "บันทึกการฟังวิดีโออื่น ๆ",
+          "description": "บันทึกพอดแคสต์และไฟล์ที่ผู้ใช้อัปโหลดด้วย ไม่ใช่แค่เพลงและมิวสิกวิดีโออย่างเป็นทางการ"
+        },
+        "alternativeTitles": {
+          "label": "ใช้ชื่อทางเลือก",
+          "description": "เลือกใช้ชื่อทางเลือกของ \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 หากมี (เช่น ชื่อตามสคริปต์ดั้งเดิม)"
+        },
+        "alternativeArtist": {
+          "label": "ใช้ชื่อศิลปินหลัก",
+          "description": "เลือกใช้แท็กแรกของแทร็กเป็นชื่อศิลปิน (เช่น “DECO*27” แทน “DECO*27 & marasy”)"
+        },
+        "customRegexFilters": {
+          "label": "ตัวกรองชื่อและศิลปิน",
+          "description": "นิพจน์ปกติจะถูกลบออกจากทั้งชื่อและศิลปินก่อนบันทึกการฟัง หากนิพจน์คอมไพล์ไม่ได้ จะถูกข้ามไป"
+        },
+        "useMusicBrainz": {
+          "label": "ตรวจสอบกับ MusicBrainz",
+          "description": "ค้นหาเพลงใน MusicBrainz แล้วบันทึกชื่อและศิลปินของเพลงนั้น ผลลัพธ์จะถูกแคชไว้ เซิร์ฟเวอร์ที่ช้าจะไม่ทำให้การบันทึกการฟังล่าช้านานเกินไป"
+        },
+        "musicBrainzEmail": {
+          "label": "อีเมลติดต่อของ MusicBrainz",
+          "description": "MusicBrainz ขอให้ผู้ใช้ API ระบุตัวตนด้วยที่อยู่ติดต่อ",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "อนุญาตให้ Pear Desktop ทำงานบน Last.fm"
       }
     },
     "shortcuts": {
       "description": "อนุญาตให้ตั้งปุ่มลัดทั่วระบบสำหรับการเล่น (เล่น/หยุดชั่วคราว/ถัดไป/ก่อนหน้า) และปิดการแสดงผลสื่อโดยทับปุ่มควบคุมสื่อ เปิด Ctrl/CMD + F เพื่อค้นหา เปิดการใช้งานการควบคุมเพลงผ่าน MPRIS สำหรับ Linux และปุ่มลัดที่กำหนดเองได้สำหรับผู้ใช้ขั้นสูง",
       "menu": {
-        "override-media-keys": "เปลี่ยนการทำงานของปุ่มควบคุมสื่อ",
         "set-keybinds": "ตั้งค่าปุ่มลัดควบคุมเพลง"
       },
       "name": "ปุ่มลัด (และ MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "เพลงถัดไป",
-            "play-pause": "เล่น/หยุดชั่วคราว",
-            "previous": "เพลงก่อนหน้า"
-          },
-          "label": "ตั้งค่าปุ่มลัดทั่วระบบสำหรับควบคุมเพลง:",
-          "title": "ปุ่มลัดทั่วระบบ"
-        }
-      },
       "settings": {
-        "global-keybinds": "ปุ่มลัดทั่วระบบ (ใช้ได้ทั้งแอป)",
-        "local-keybinds": "ปุ่มลัดเฉพาะหน้า (ใช้เมื่อหน้าต่างอยู่ในโฟกัสเท่านั้น)",
         "playPause": {
           "label": "เล่น/หยุดชั่วคราว"
         },
@@ -1143,19 +1624,39 @@
           "label": "เพลงก่อนหน้า"
         },
         "overrideMediaKeys": {
-          "label": "เปลี่ยนการทำงานของปุ่มควบคุมสื่อ"
+          "label": "เปลี่ยนการทำงานของปุ่มควบคุมสื่อ",
+          "description": "เล่น/หยุดชั่วคราว ปุ่มเพลงถัดไปและเพลงก่อนหน้าจะควบคุมแอปนี้แม้ว่าแอปเล่นเพลงอื่นจะใช้งานอยู่ก็ตาม"
+        },
+        "volumeUp": {
+          "label": "เพิ่มระดับเสียง"
+        },
+        "volumeDown": {
+          "label": "ลดระดับเสียง"
+        },
+        "like": {
+          "label": "ถูกใจเพลงปัจจุบัน"
+        },
+        "showWindow": {
+          "label": "แสดงหน้าต่าง"
+        },
+        "dislike": {
+          "label": "ไม่ถูกใจเพลงปัจจุบัน"
+        },
+        "localLike": {
+          "label": "ถูกใจเพลงปัจจุบัน"
+        },
+        "localDislike": {
+          "label": "ไม่ถูกใจเพลงปัจจุบัน"
         }
+      },
+      "status": {
+        "not-registered": "ไม่สามารถลงทะเบียน {{keys}} ได้ (ไม่ถูกต้องหรือมีแอปอื่นใช้อยู่)"
       }
-    },
-    "skip-disliked-songs": {
-      "description": "ข้ามเพลงที่ไม่ถูกใจ",
-      "name": "ข้ามเพลงที่ไม่ถูกใจ"
     },
     "skip-silences": {
       "description": "ข้ามช่วงที่เงียบในเพลงโดยอัตโนมัติ",
       "name": "ข้ามช่วงเงียบ",
       "settings": {
-        "only-skip-beginning": "ข้ามความเงียบเฉพาะช่วงต้นแทร็ก",
         "onlySkipBeginning": {
           "label": "ข้ามความเงียบเฉพาะช่วงต้นแทร็ก"
         }
@@ -1165,7 +1666,6 @@
       "description": "ข้ามช่วงที่ไม่ใช่เพลงเช่น intro/outro หรือ ช่วงที่ไม่มีเพลงเล่นใน mv โดยอัตโนมัติ",
       "name": "SponsorBlock",
       "settings": {
-        "categories": "ช่วงที่จะข้าม",
         "category": {
           "sponsor": "สปอนเซอร์",
           "intro": "ช่วงเกริ่น",
@@ -1174,27 +1674,45 @@
           "selfpromo": "โปรโมตตัวเอง",
           "music_offtopic": "ช่วงที่ไม่ใช่เพลง"
         },
-        "api-url": "URL API",
         "sponsor": {
-          "label": "สปอนเซอร์"
+          "label": "สปอนเซอร์",
+          "description": "การโปรโมตแบบชำระเงิน"
         },
         "intro": {
-          "label": "ช่วงเกริ่น"
+          "label": "ช่วงเกริ่น",
+          "description": "ช่วงพักและแอนิเมชันแนะนำ"
         },
         "outro": {
-          "label": "ช่วงท้าย"
+          "label": "ช่วงท้าย",
+          "description": "การ์ดปิดท้ายและเครดิต"
         },
         "interaction": {
-          "label": "เตือนการมีปฏิสัมพันธ์"
+          "label": "เตือนการมีปฏิสัมพันธ์",
+          "description": "“กดถูกใจและติดตาม”"
         },
         "selfpromo": {
-          "label": "โปรโมตตัวเอง"
+          "label": "โปรโมตตัวเอง",
+          "description": "สินค้า, เงินบริจาค และการกล่าวถึง"
         },
         "music_offtopic": {
-          "label": "ช่วงที่ไม่ใช่เพลง"
+          "label": "ช่วงที่ไม่ใช่เพลง",
+          "description": "เสียงพูด, บทพูดตลก และเสียงแนะนำในวิดีโอเพลง"
         },
         "apiURL": {
-          "label": "URL API"
+          "label": "URL API",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "ตัวอย่างและสรุปย้อนหลัง",
+          "description": "ตัวอย่างสิ่งที่จะเกิดขึ้นต่อไป"
+        },
+        "filler": {
+          "label": "เรื่องนอกประเด็นที่ไม่จำเป็น",
+          "description": "มุกตลกและเรื่องนอกประเด็น"
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "แสดงส่วนต่างๆ บนแถบความคืบหน้า",
+          "description": "ระบายสีช่วงที่ดึงมาบนแถบเลื่อน โดยใช้สีตามหมวดหมู่"
         }
       }
     },
@@ -1205,217 +1723,6 @@
         "not-found": "⚠️ ไม่เจอเนื้อเพลงสำหรับเพลงนี้"
       },
       "menu": {
-        "convert-chinese-character": {
-          "label": "แปลงตัวอักษรจีน",
-          "submenu": {
-            "disabled": {
-              "label": "ปิด",
-              "tooltip": "ปิดการแปลงตัวอักษรจีน"
-            },
-            "simplified-to-traditional": {
-              "label": "ตัวย่อเป็นตัวเต็ม",
-              "tooltip": "แปลงอักษรจีนตัวย่อเป็นอักษรจีนตัวเต็ม"
-            },
-            "traditional-to-simplified": {
-              "label": "ตัวเต็มเป็นตัวย่อ",
-              "tooltip": "แปลงอักษรจีนตัวเต็มเป็นอักษรจีนตัวย่อ"
-            }
-          },
-          "tooltip": "แปลงอักษรจีนเป็นตัวเต็มหรือตัวย่อ"
-        },
-        "default-text-string": {
-          "label": "อักขระคั่นระหว่างเนื้อเพลง",
-          "tooltip": "เลือกอักขระที่คั่นในช่วงที่อยู่ระหว่างเนื้อเพลง"
-        },
-        "line-effect": {
-          "label": "เอฟเฟกต์บรรทัด",
-          "submenu": {
-            "fancy": {
-              "label": "อลังการ",
-              "tooltip": "ใช้เอฟเฟกต์ใหญ่คล้ายบนแอพ บนบรรทัดปัจจุบัน"
-            },
-            "focus": {
-              "label": "เด่น",
-              "tooltip": "ทำให้แค่บรรทัดปัจจุบันสีขาว"
-            },
-            "offset": {
-              "label": "เลื่อน",
-              "tooltip": "เลื่อนบรรทัดปัจจุบันไปทางขวา"
-            },
-            "scale": {
-              "label": "ขยายขนาด",
-              "tooltip": "ขยายบรรทัดปัจจุบันให้ใหญ่ขึ้น"
-            }
-          },
-          "tooltip": "เลือกเอฟเฟกต์ที่จะใช้กับบรรทัดปัจจุบัน"
-        },
-        "precise-timing": {
-          "label": "ให้เนื้อเพลงตรงกับเพลงเป๊ะๆ",
-          "tooltip": "คำนวณมิลิวินาทีในการแสดงบรรทัดถัดไป (มีผลเล็กน้อยกับประสิทธิภาพการทำงาน)"
-        },
-        "preferred-provider": {
-          "label": "ผู้ให้บริการที่ต้องการ",
-          "none": {
-            "label": "ไม่มี",
-            "tooltip": "ไม่มีผู้ให้บริการที่ต้องการ"
-          },
-          "tooltip": "เลือกผู้ให้บริการที่ต้องการใช้งาน"
-        },
-        "romanization": {
-          "label": "เนื้อเพลงตัวด้วยอักษรโรมัน",
-          "tooltip": "ถ้าหากเนื้อเพลงอยู่ในภาษาอื่น ลองเปลี่ยนการแสดงผลโดยใช้เวอร์ชั่นลาติน"
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "แสดงเนื้อเพลงแม้ไม่ตรงเป๊ะ",
-          "tooltip": "ถ้าหาเนื้อเพลงไม่เจอจะลองหาด้วยคำค้นหาที่ต่างกัน\nอาจได้เนื้อเพลงไม่ตรง"
-        },
-        "show-time-codes": {
-          "label": "แสดงตำแหน่งเวลา",
-          "tooltip": "แสดงตำแหน่งเวลาข้างๆเนื้อเพลง"
-        },
-        "lyrics-font-size": {
-          "label": "ขนาดตัวอักษรเนื้อเพลง",
-          "submenu": {
-            "large": {
-              "label": "ใหญ่",
-              "tooltip": "ใช้ขนาดเนื้อเพลงดั้งเดิมที่ใหญ่ขึ้น"
-            },
-            "medium": {
-              "label": "กลาง",
-              "tooltip": "ใช้ขนาดเนื้อเพลงที่สมดุล"
-            },
-            "small": {
-              "label": "เล็ก",
-              "tooltip": "ใช้ขนาดเนื้อเพลงที่กะทัดรัดขึ้น"
-            }
-          },
-          "tooltip": "เลือกขนาดตัวอักษรของเนื้อเพลง"
-        },
-        "translation": {
-          "clear-cache": {
-            "label": "ล้างแคชการแปล",
-            "tooltip": "ลบการแปลที่แคชไว้ทั้งหมดในดิสก์"
-          },
-          "configure": {
-            "label": "กำหนดค่า API key และโมเดล…",
-            "tooltip": "ตั้งค่าตัวเลือกการแปลเฉพาะผู้ให้บริการ"
-          },
-          "enabled": {
-            "label": "เปิดใช้งานการแปล",
-            "tooltip": "แสดงบรรทัดที่แปลใต้บรรทัดเนื้อเพลงต้นฉบับแต่ละบรรทัด"
-          },
-          "label": "แปลเนื้อเพลง",
-          "provider": {
-            "label": "ผู้ให้บริการ",
-            "tooltip": "เลือกบริการที่ใช้ในการแปล"
-          },
-          "providers": {
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-label": "ใช้ Anthropic Messages API ดั้งเดิม",
-              "prompt-title": "การตั้งค่า Anthropic"
-            },
-            "gemini": {
-              "name": "Google Gemini",
-              "prompt-label": "ใช้ Google Generative Language API (generateContent)",
-              "prompt-title": "การตั้งค่า Gemini"
-            },
-            "google-translate": {
-              "host": "โฮสต์",
-              "name": "Google แปลภาษา",
-              "prompt-label": "ใช้ปลายทาง Google Translate ฟรีที่ไม่เป็นทางการ ไม่ต้องใช้ API key แต่อาจถูก Google จำกัดอัตรา",
-              "prompt-title": "การตั้งค่า Google Translate"
-            },
-            "local-cli": {
-              "command": "คำสั่ง",
-              "engine": "CLI ท้องถิ่น",
-              "engine-claude": "Claude Code",
-              "engine-codex": "โคเด็กซ์",
-              "engine-gemini": "Gemini CLI",
-              "name": "CLI ท้องถิ่น",
-              "prompt-label": "ใช้ Claude Code, Codex หรือ Gemini CLI ที่ล็อกอินในเครื่อง คำสั่งและโมเดลเป็นแบบอัตโนมัติ CLI จะใช้ค่าเริ่มต้นที่ล็อกอินไว้",
-              "prompt-title": "การตั้งค่า Local CLI",
-              "timeout": "หมดเวลาเป็นวินาที (15-600)"
-            },
-            "openai-compatible": {
-              "api-mode": "โหมด API (responses / auto / chat-completions)",
-              "base-url": "URL ฐาน",
-              "name": "เข้ากันได้กับ OpenAI",
-              "prompt-label": "ใช้เซิร์ฟเวอร์ที่เข้ากันได้กับ OpenAI รวมถึง Ollama (base URL http://127.0.0.1:11434/v1, โหมด API auto หรือ chat-completions)",
-              "prompt-title": "การตั้งค่า OpenAI-compatible"
-            },
-            "shared": {
-              "api-key": "คีย์ API",
-              "model": "โมเดล"
-            }
-          },
-          "target-language": {
-            "label": "ภาษาเป้าหมาย",
-            "options": {
-              "ar": "العربية",
-              "auto": "ตามภาษาแอป",
-              "bg": "Български",
-              "bn": "বাংলা",
-              "cs": "Čeština",
-              "da": "Dansk",
-              "de": "Deutsch",
-              "el": "Ελληνικά",
-              "en": "English",
-              "es": "Español",
-              "fa": "فارسی",
-              "fi": "Suomi",
-              "fil": "Filipino",
-              "fr": "Français",
-              "he": "עברית",
-              "hi": "हिन्दी",
-              "hr": "Hrvatski",
-              "hu": "Magyar",
-              "id": "Bahasa Indonesia",
-              "it": "Italiano",
-              "ja": "日本語",
-              "ko": "한국어",
-              "lt": "Lietuvių",
-              "mr": "मराठी",
-              "ms": "Bahasa Melayu",
-              "nl": "Nederlands",
-              "no": "Norsk",
-              "pl": "Polski",
-              "pt-BR": "Português (Brasil)",
-              "pt-PT": "Português (Portugal)",
-              "ro": "Română",
-              "ru": "Русский",
-              "sk": "Slovenčina",
-              "sr": "Српски",
-              "sv": "Svenska",
-              "sw": "Kiswahili",
-              "ta": "தமிழ்",
-              "te": "తెలుగు",
-              "th": "ไทย",
-              "tr": "Türkçe",
-              "uk": "Українська",
-              "ur": "اردو",
-              "vi": "Tiếng Việt",
-              "zh-CN": "简体中文",
-              "zh-TW": "繁體中文"
-            },
-            "tooltip": "ภาษาที่จะใช้แปลเนื้อเพลง"
-          },
-          "tooltip": "แปลเนื้อเพลงและแสดงผลลัพธ์ทีละบรรทัด"
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "ใช้เนื้อเพลง YTM โดยไม่ต้องใช้พร็อกซี",
-          "tooltip": "ข้ามพร็อกซีการเรียกดู YTM และเรียก \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 โดยตรงโดยใช้เซสชันที่รับรองความถูกต้องของแอป มีประโยชน์หากคุณเชื่อถือเครือข่าย/ภูมิภาคของคุณให้อนุญาตการเรียกดูโดยตรง"
-        },
-        "show-custom-search-button": {
-          "label": "แสดงปุ่มค้นหาแบบกำหนดเอง",
-          "tooltip": "แสดงปุ่มค้นหาในตัวเลือกเนื้อเพลงที่ให้คุณแทนที่คำค้นหาและศิลปินสำหรับเพลงปัจจุบัน"
-        },
-        "provider-priority": {
-          "tooltip": "ผู้ให้บริการจะถูกลองตามลำดับนี้ ผู้ให้บริการรายแรกที่มีเนื้อเพลงสำหรับเพลงปัจจุบันจะถูกใช้ ใช้ลูกศรเพื่อจัดลำดับใหม่"
-        },
-        "prefer-synced": {
-          "tooltip": "เลือกผู้ให้บริการรายแรกในรายการที่มีเนื้อเพลงตรงจังหวะ แทนที่จะเป็นรายแรกที่มีเนื้อเพลงใด ๆ"
-        },
         "previous-provider": {
           "tooltip": "ผู้ให้บริการก่อนหน้า"
         },
@@ -1430,9 +1737,6 @@
         },
         "unstar-provider": {
           "tooltip": "หยุดปักหมุดผู้ให้บริการนี้กับเพลงนี้"
-        },
-        "use-priority-list": {
-          "tooltip": "ลองผู้ให้บริการตามลำดับด้านล่าง ปิดตัวเลือกนี้เพื่อให้เนื้อเพลงเป็นตัวตัดสิน: ผู้ให้บริการที่มีเนื้อเพลงดีที่สุดสำหรับเพลงจะถูกเลือก"
         }
       },
       "name": "เนื้อเพลงตรงกับเพลง",
@@ -1440,31 +1744,385 @@
         "fetching": "กำลังดึงข้อมูล...",
         "normal": "ดึงเนื้อเพลงใหม่"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - เนื้อเพลงอาจไม่ตรงกับเวลาเนื่องจากความยาวไม่ตรงกัน",
-        "inexact": "⚠️ - เนื้อเพลงอาจไม่ตรง",
-        "instrumental": "⚠️ - เพลงนี้เป็นเพลงบรรเลง"
-      },
       "settings": {
-        "precise-timing": "จับเวลาอย่างแม่นยำ",
-        "show-inexact": "แสดงเนื้อเพลงที่ไม่ตรงเวลา",
-        "show-time-codes": "แสดงรหัสเวลา",
-        "romanization": "ถอดเสียงเป็นอักษรโรมัน",
-        "line-effect": "เอฟเฟกต์บรรทัด",
-        "effect": {
-          "fancy": "หรูหรา",
-          "scale": "สเกล",
-          "offset": "ออฟเซต",
-          "focus": "โฟกัส"
+        "preferredProvider": {
+          "label": "ผู้ให้บริการที่ต้องการ",
+          "description": "ใช้ตัดสินเมื่อผู้ให้บริการมีเนื้อเพลงที่สมบูรณ์เท่ากัน โดยลำดับประเภทยังคงมีผล",
+          "options": {
+            "auto": "ดีที่สุดที่มี",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "เลือกเนื้อเพลงตรงจังหวะก่อน",
-        "provider-priority": "ลำดับความสำคัญผู้ให้บริการ",
-        "use-priority-list": "ใช้รายการลำดับความสำคัญ"
-      }
+        "lineEffect": {
+          "label": "เอฟเฟกต์บรรทัดปัจจุบัน",
+          "options": {
+            "fancy": "หรูหรา (เรืองแสง)",
+            "scale": "สเกล",
+            "offset": "ออฟเซ็ต",
+            "focus": "โฟกัส (เบลออื่น ๆ)"
+          }
+        },
+        "gapText": {
+          "label": "ช่วงพักของดนตรีบรรเลง",
+          "options": {
+            "dots": "จุดเคลื่อนไหว",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "กำหนดเอง"
+          }
+        },
+        "showTimeCodes": {
+          "label": "แสดงรหัสเวลา"
+        },
+        "offsetMs": {
+          "label": "ออฟเซ็ตเวลา",
+          "description": "ค่าบวกจะทำให้แสดงบรรทัดเร็วขึ้น"
+        },
+        "romanization": {
+          "label": "แปลงเนื้อเพลงเป็นอักษรโรมัน"
+        },
+        "convertChinese": {
+          "label": "อักษรจีน",
+          "options": {
+            "off": "คงไว้ตามเดิม",
+            "s2t": "แบบย่อ → แบบเต็ม",
+            "t2s": "แบบเต็ม → แบบย่อ"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "แสดงเนื้อเพลงแม้ไม่ตรงเป๊ะ",
+          "description": "ลองใช้การค้นหาที่ผ่อนปรนกว่าด้วย บางครั้งอาจจับคู่กับเนื้อเพลงเวอร์ชันอื่นได้"
+        },
+        "usePriorityList": {
+          "label": "ทำตามลำดับผู้ให้บริการ",
+          "description": "ใช้รายการด้านล่างแทนผลลัพธ์ที่ดีที่สุด: ผู้ให้บริการตัวแรกในลำดับที่มีเนื้อเพลงจะถูกเลือก การปิดตัวเลือกนี้จะจัดลำดับผู้ให้บริการตามคุณภาพของผลลัพธ์ (ซิงค์ตามคำ ซิงค์ตามเวลา คำแปลอย่างเป็นทางการ) และผู้ให้บริการที่ตั้งเป็นตัวเลือกแรกจะใช้ตัดสินในกรณีที่คะแนนเท่ากัน"
+        },
+        "providerPriority": {
+          "label": "ลำดับผู้ให้บริการ",
+          "description": "จะลองจากบนลงล่างเมื่อทำตามลำดับ และใช้เพื่อตัดสินในกรณีที่คะแนนเท่ากัน ผู้ให้บริการที่ไม่มีอยู่ในรายการจะถูกลองเป็นลำดับสุดท้าย",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "กำหนดเวลาแต่ละบรรทัดอย่างแม่นยำ",
+          "description": "สิ้นสุดบรรทัดที่เวลาสิ้นสุดของบรรทัดนั้นๆ การปิดตัวเลือกนี้จะทำให้บรรทัดยังคงถูกไฮไลต์จนกว่าบรรทัดถัดไปจะเริ่มขึ้น ซึ่งจะช่วยให้ผู้ให้บริการที่มีการกำหนดเวลาตัดทอนดูราบรื่นขึ้น"
+        },
+        "lyricsFontSize": {
+          "label": "ขนาดเนื้อเพลง",
+          "options": {
+            "small": "เล็ก",
+            "medium": "กลาง",
+            "large": "ใหญ่"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "แสดงการค้นหาแบบกำหนดเอง",
+          "description": "ปุ่มในตัวเลือกเนื้อเพลงเพื่อค้นหาด้วยชื่อเพลงและศิลปินของคุณเองสำหรับเพลงปัจจุบัน โดยจะจดจำข้อมูลแยกตามแต่ละเพลง"
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "เนื้อเพลง \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 โดยไม่ผ่านพร็อกซี",
+          "description": "ดึงเนื้อเพลงจาก \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 โดยตรงแทนที่จะผ่านพร็อกซีการเรียกดูสาธารณะ การปิดตัวเลือกนี้จะถามพร็อกซีก่อนแล้วจึงเปลี่ยนไปใช้การร้องขอโดยตรง"
+        },
+        "translationEnabled": {
+          "label": "แปลเนื้อเพลง",
+          "description": "แปลเนื้อเพลงที่แสดงในแท็บเนื้อเพลง และให้ API ของแอปแปลตามคำขอ"
+        },
+        "translationProvider": {
+          "label": "ผู้ให้บริการการแปล",
+          "options": {
+            "openai-compatible": "เข้ากันได้กับ OpenAI",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "Local CLI",
+            "google-translate": "Google Translate"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "แปลเป็น",
+          "description": "ภาษาของแอปโดยค่าเริ่มต้น การแปลเนื้อเพลงที่อยู่ในภาษานั้นอยู่แล้วจะไม่เปลี่ยนแปลง",
+          "options": {
+            "auto": "ภาษาของแอป",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "URL พื้นฐานที่เข้ากันได้กับ OpenAI",
+          "description": "เซิร์ฟเวอร์ใดก็ได้ที่เข้ากันได้กับ OpenAI; รองรับ /responses และ /chat/completions"
+        },
+        "openaiApiKey": {
+          "label": "กุญแจ API"
+        },
+        "openaiModel": {
+          "label": "โมเดล"
+        },
+        "openaiApiMode": {
+          "label": "โหมด API",
+          "options": {
+            "auto": "อัตโนมัติ",
+            "responses": "Responses API",
+            "chat-completions": "Chat completions"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "กุญแจ API ของ Anthropic"
+        },
+        "anthropicModel": {
+          "label": "โมเดล Anthropic"
+        },
+        "geminiApiKey": {
+          "label": "กุญแจ API ของ Gemini"
+        },
+        "geminiModel": {
+          "label": "โมเดล Gemini"
+        },
+        "localCliEngine": {
+          "label": "Local CLI",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "คำสั่ง",
+          "description": "ไฟล์ที่สามารถรันได้ (ค่าเริ่มต้น: คำสั่งของเอนจิน)"
+        },
+        "localCliModel": {
+          "label": "โมเดล",
+          "description": "โมเดลที่ไม่บังคับซึ่งส่งไปยัง CLI"
+        },
+        "localCliTimeoutSeconds": {
+          "label": "เวลาหมด"
+        },
+        "googleTranslateHost": {
+          "label": "โฮสต์ Google Translate",
+          "description": "โฮสต์ตามภูมิภาค เช่น translate.google.co.jp หรือ Google Translate mirror ของคุณเอง"
+        },
+        "lyricsTypePriority": {
+          "label": "ลำดับประเภทเนื้อเพลง",
+          "description": "เนื้อเพลงจะถูกเลือกตามประเภทตามลำดับนี้: ผลลัพธ์แบบคำต่อคำจะถูกเลือกก่อนผลลัพธ์แบบซิงค์เวลา และก่อนบล็อกข้อความธรรมดา ผู้ให้บริการที่มีเนื้อเพลงประเภทเดียวกันจะถูกเลือกตามลำดับของผู้ให้บริการ",
+          "options": {
+            "word": "แบบคำต่อคำ",
+            "synced": "แบบซิงค์เวลา",
+            "plain": "แบบธรรมดา"
+          }
+        },
+        "lyricsStyle": {
+          "label": "สไตล์เนื้อเพลง",
+          "description": "Apple Music จะแสดงเนื้อเพลงด้วยตัวเรนเดอร์คาราโอเกะแบบคำต่อคำของแอปเอง เอฟเฟกต์บรรทัดและขนาดตัวอักษรเนื้อเพลงจะใช้ได้กับสไตล์มาตรฐานเท่านั้น",
+          "options": {
+            "standard": "มาตรฐาน",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "ข้อความคั่นแบบกำหนดเอง",
+          "description": "จะแสดงแทนตัวเลือกข้างต้นเมื่อบทเพลงไม่มีเนื้อเพลง; ทิ้งว่างไว้เพื่อรักษาตัวเลือกเดิม",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "ภาษาญี่ปุ่น"
+        },
+        "romanizeKorean": {
+          "label": "ภาษาเกาหลี"
+        },
+        "romanizeChinese": {
+          "label": "ภาษาจีน"
+        },
+        "romanizeThai": {
+          "label": "ภาษาไทย"
+        },
+        "romanizeBengali": {
+          "label": "ภาษาเบงกาลี"
+        },
+        "romanizeHindi": {
+          "label": "ภาษาฮินดี"
+        },
+        "romanizeArabic": {
+          "label": "ภาษาอาหรับ"
+        },
+        "romanizeHebrew": {
+          "label": "ภาษาฮีบรู"
+        },
+        "romanizeCyrillic": {
+          "label": "อักษรซีริลลิก"
+        },
+        "romanizationMigrated": {
+          "label": "การตั้งค่าการเขียนแบบโรมันถูกย้ายแล้ว"
+        },
+        "romanizeTamil": {
+          "label": "ภาษามาลายาลัม"
+        },
+        "romanizeTelugu": {
+          "label": "ภาษาเตลูกู"
+        },
+        "romanizeKannada": {
+          "label": "ภาษาคันนาดา"
+        },
+        "romanizeMalayalam": {
+          "label": "ภาษามลายาลัม"
+        },
+        "romanizeGujarati": {
+          "label": "ภาษากุจาราตี"
+        },
+        "romanizePunjabi": {
+          "label": "ภาษาปัญจาบี"
+        },
+        "romanizeOdia": {
+          "label": "ภาษโอดียา"
+        },
+        "romanizePersian": {
+          "label": "ภาษาเปอร์เซีย"
+        },
+        "romanizeUrdu": {
+          "label": "ภาษาอูรดู"
+        },
+        "romanizeGreek": {
+          "label": "กรีก"
+        },
+        "romanizeArmenian": {
+          "label": "อาร์เมเนีย"
+        },
+        "romanizeGeorgian": {
+          "label": "จอร์เจีย"
+        },
+        "romanizationScripts": {
+          "label": "ภาษา",
+          "description": "เนื้อเพลงที่เขียนด้วยอักษรเหล่านี้จะมีบรรทัดแบบโรมันอยู่ใต้ต้นฉบับ",
+          "options": {
+            "ja": "ญี่ปุ่น",
+            "ko": "เกาหลี",
+            "zh": "จีน",
+            "th": "ไทย",
+            "bn": "เบงกาลี",
+            "hi": "ฮินดี",
+            "ta": "ทมิฬ",
+            "te": "เตลูกู",
+            "kn": "กันนาดา",
+            "ml": "มาลายาลัม",
+            "gu": "กุจาราตี",
+            "pa": "ปัญจาบี",
+            "or": "โอดีอา",
+            "ar": "อาหรับ",
+            "fa": "เปอร์เซีย",
+            "ur": "อูรดู",
+            "he": "ฮีบรู",
+            "el": "กรีก",
+            "hy": "อาร์เมเนีย",
+            "ka": "จอร์เจีย",
+            "ru": "ซีริลลิก"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "ภาษาที่ย้ายมาเป็นแบบโรมานซ์"
+        },
+        "convertJapanese": {
+          "label": "อักษรญี่ปุ่น",
+          "description": "Kuroshiro จะแทนที่คันจิด้วยการอ่านตามพจนานุกรม ชื่อและคำที่กำกวมอาจถูกอ่านผิดได้ พจนานุกรมภาษาญี่ปุ่น (ประมาณ 17 MB) จะดาวน์โหลดเมื่อใช้งานครั้งแรก",
+          "options": {
+            "off": "คงไว้ตามเดิม",
+            "hiragana": "คันจิ → ฮิรางานะ",
+            "katakana": "คันจิ → คาตาคานะ"
+          }
+        }
+      },
+      "nothing-playing": "ไม่มีอะไรกำลังเล่น",
+      "found": {
+        "words": "เนื้อเพลงซิงค์กับคำ",
+        "synced": "เนื้อเพลงที่ซิงค์แล้ว",
+        "plain": "เนื้อเพลงที่ไม่ได้ซิงค์กับเวลา"
+      },
+      "picker": "ผู้ให้บริการเนื้อเพลง",
+      "star": "ใช้ {{provider}} สำหรับเพลงนี้เสมอ",
+      "custom-search": {
+        "open": "ค้นหาด้วยชื่อเพลงและศิลปินของคุณเอง",
+        "title": "ชื่อเพลง",
+        "artist": "ศิลปิน",
+        "clear": "ล้าง",
+        "cancel": "ยกเลิก",
+        "submit": "ค้นหา"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "ล้างแคชคำแปล",
+          "description": "ลบคำแปลที่เก็บไว้ในแคชบนดิสก์ทั้งหมด",
+          "done": "ลบคำแปลในแคชไปแล้ว {{count}} รายการ"
+        }
+      },
+      "resume": "กลับไปยังบรรทัดปัจจุบัน",
+      "instrumental": "เวอร์ชันไม่มีเสียงร้อง"
     },
     "taskbar-mediacontrol": {
       "description": "ควบคุมการเล่นผ่าน taskbar ของ Windows",
-      "name": "ควบคุมสื่อผ่าน Taskbar"
+      "name": "ควบคุมสื่อผ่าน Taskbar",
+      "pause": "หยุดชั่วคราว",
+      "play": "เล่น",
+      "dislike": "ไม่ชอบ",
+      "like": "ชอบ"
     },
     "touchbar": {
       "description": "เพิ่ม Widget บน TouchBar สำหรับผู้ใช้ macOS",
@@ -1472,33 +2130,11 @@
     },
     "transparent-player": {
       "description": "ทำให้หน้าต่างของแอปโปร่งใส",
-      "menu": {
-        "opacity": {
-          "label": "ความทึบแสง",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
-        },
-        "type": {
-          "label": "ประเภท",
-          "submenu": {
-            "acrylic": "อะคริลิก",
-            "content": "เนื้อหา",
-            "fullscreen-ui": "หน้าต่างเต็มหน้าจอ",
-            "mica": "ไมกา (Mica)",
-            "none": "ไม่มี",
-            "tabbed": "แบบแท็บ (Tabbed)",
-            "under-page": "ใต้หน้า",
-            "under-window": "ใต้หน้าต่าง",
-            "window": "หน้าต่างปกติ"
-          }
-        }
-      },
       "name": "ที่เล่นเพลงโปร่งใส",
       "settings": {
-        "type-description": "วัสดุพื้นหลังที่ใช้สำหรับความโปร่งใสของหน้าต่าง",
         "opacity": {
-          "label": "ความทึบแสง"
+          "label": "ความทึบแสง",
+          "description": "พื้นที่เดสก์ท็อปที่มองเห็นผ่านหน้าต่างมีขนาดเท่าใด"
         },
         "type": {
           "label": "ประเภท",
@@ -1515,11 +2151,20 @@
             "none": "ไม่มี"
           }
         }
+      },
+      "menu": {
+        "settings": "การตั้งค่าเครื่องเล่นแบบโปร่งใส…"
       }
     },
     "tuna-obs": {
       "description": "ใช้งานร่วมกันกับปลั้กอิน Tuna บน OBS",
-      "name": "Tuna OBS"
+      "name": "Tuna OBS",
+      "settings": {
+        "port": {
+          "label": "พอร์ต Tuna",
+          "description": "พอร์ตของซอร์สเซิร์ฟเวอร์เว็บ Tuna ใน OBS"
+        }
+      }
     },
     "unobtrusive-player": {
       "description": "ป้องกันเครื่องเล่นแสดงขึ้นเมื่อเริ่มเล่นเพลง",
@@ -1527,29 +2172,11 @@
     },
     "video-toggle": {
       "description": "เพิ่มปุ่มสลับระหว่างโหมดเพลงกับโหมดวิดีโอ หรือลบแถบวิดีโอออกทั้งแถบ",
-      "menu": {
-        "align": {
-          "label": "ตำแหน่งปุ่ม",
-          "submenu": {
-            "left": "ซ้าย",
-            "middle": "กลาง",
-            "right": "ขวา"
-          }
-        },
-        "force-hide": "บังคับลบแถบวิดีโอ",
-        "mode": {
-          "label": "โหมด",
-          "submenu": {
-            "custom": "ปุ่มกำหนดเอง",
-            "disabled": "ปิด",
-            "native": "ปุ่มเริ่มต้น"
-          }
-        }
-      },
       "name": "ปุ่มวิดีโอ",
       "templates": {
         "button-song": "เพลง",
-        "button-video": "วิดีโอ"
+        "button-video": "วิดีโอ",
+        "group": "แสดง"
       },
       "settings": {
         "mode": {
@@ -1569,36 +2196,154 @@
           }
         },
         "forceHide": {
-          "label": "บังคับลบแถบวิดีโอ"
+          "label": "บังคับลบแถบวิดีโอ",
+          "description": "คิวและเนื้อเพลงจะใช้พื้นที่ทั้งหน้าผู้เล่น"
+        },
+        "hideVideo": {
+          "label": "แสดงภาพปกแทนวิดีโอ",
+          "description": "จะจำไว้เมื่อคุณใช้สวิตช์"
         }
+      },
+      "menu": {
+        "open": "การตั้งค่าสลับวิดีโอ…"
       }
     },
     "visualizer": {
       "description": "เพิ่มวิชวลไลเซอร์ให้ที่เล่นเพลง",
-      "menu": {
-        "visualizer-type": "ประเภทวิชวลไลเซอร์"
-      },
       "name": "วิชวลไลเซอร์",
       "settings": {
         "preset": {
-          "label": "พรีเซ็ต"
+          "label": "พรีเซ็ต",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "เวลาผสม",
-        "effect": "เอฟเฟกต์",
-        "accuracy": "ความแม่นยำ",
-        "max-height": "ความสูงสูงสุด",
-        "max-size": "ขนาดสูงสุด",
-        "line-width": "ความกว้างเส้น",
-        "color": "สี",
-        "shadow-blur": "ความเบลอเงา",
-        "shadow-color": "สีเงา",
-        "fade-side": "ด้านที่จางหาย",
-        "prettify": "ทำให้สวยงาม",
-        "prettify-description": "ลดความสูงแท่งกราฟลงเมื่อเข้าใกล้ขอบ",
-        "dottify": "แสดงเป็นจุด",
-        "dottify-description": "วาดจุดแทนเส้นต่อเนื่อง",
-        "horizontal-align": "การจัดแนวนอน",
-        "vertical-align": "การจัดแนวตั้ง",
         "blendTimeInSeconds": {
           "label": "เวลาผสม"
         },
@@ -1612,13 +2357,15 @@
           "label": "ความกว้างเส้น"
         },
         "vudioColor": {
-          "label": "สี"
+          "label": "สี",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "ความเบลอเงา"
         },
         "vudioShadowColor": {
-          "label": "สีเงา"
+          "label": "สีเงา",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "ด้านที่จางหาย"
@@ -1632,11 +2379,112 @@
           "description": "วาดจุดแทนเส้นต่อเนื่อง"
         },
         "vudioHorizontalAlign": {
-          "label": "การจัดแนวนอน"
+          "label": "การจัดแนวนอน",
+          "options": {
+            "left": "ซ้าย",
+            "center": "กลาง",
+            "right": "ขวา"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "การจัดแนวตั้ง"
+          "label": "การจัดแนวตั้ง",
+          "options": {
+            "top": "บน",
+            "middle": "กลาง",
+            "bottom": "ล่าง"
+          }
+        },
+        "type": {
+          "label": "Visualizer",
+          "options": {
+            "butterchurn": "Milkdrop (butterchurn)",
+            "bars": "แท่ง",
+            "wave": "คลื่น",
+            "vudio": "Vudio",
+            "wavy": "คลื่นลูก",
+            "circles": "วงกลม",
+            "experimental": "ทดลอง",
+            "spider-verse": "Spider-Verse",
+            "disco-ball": "ลูกแก้วดิสโก้",
+            "snowfall": "หิมะตก",
+            "retro-bars": "แท่งสไตล์เรโทร"
+          }
+        },
+        "songTitle": {
+          "label": "แสดงชื่อเพลงเมื่อมีการเปลี่ยนแปลง"
+        },
+        "vudioEffect": {
+          "label": "เอฟเฟกต์",
+          "options": {
+            "lighting": "แสงสว่าง",
+            "waveform": "รูปคลื่น",
+            "circlewave": "คลื่นวงกลม",
+            "circlebar": "แถบวงกลม"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "ความแม่นยำ",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "แอนิเมชัน",
+          "description": "รายการ JSON ของแอนิเมชัน Wave ({ type, config }) เช่นเดียวกับใน pear-desktop: Cubes, Circles, Lines, Glob, Arcs, Flower, Square, Turntable, Wave, Shine"
+        },
+        "wavyLineWidth": {
+          "label": "ความกว้างของเส้น"
+        },
+        "barsVariant": {
+          "label": "รูปแบบ",
+          "options": {
+            "rgb": "RGB",
+            "accent": "สีเน้น",
+            "palette": "ชุดสี",
+            "dancing-palette": "ชุดสีแบบเต้น"
+          }
+        },
+        "barsBarWidth": {
+          "label": "ความกว้างของแถบ"
+        },
+        "barsGap": {
+          "label": "ช่องว่างระหว่างแถบ"
+        },
+        "circlesVariant": {
+          "label": "Variant",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Accent",
+            "palette": "Palette",
+            "party": "Party",
+            "bubbles": "Bubbles",
+            "twice": "Twice",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "Variant",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "ความไว"
         }
+      },
+      "menu": {
+        "settings": "การตั้งค่า Visualizer"
       }
     },
     "audio-only": {
@@ -1650,10 +2498,17 @@
       },
       "name": "การกู้คืนการเล่น",
       "settings": {
-        "stall-timeout": "เวลาหมดสำหรับการหยุดชะงัก",
-        "stall-timeout-description": "ระยะเวลาที่การเล่นอาจไม่มีความคืบหน้าก่อนจะพยายามกู้คืน",
-        "max-retries": "จำนวนครั้งลองใหม่สูงสุด",
-        "max-retries-description": "จำนวนครั้งที่พยายามกู้คืนก่อนข้ามไปยังแทร็กถัดไป"
+        "stallTimeoutMs": {
+          "label": "เวลาหมดอายุเมื่อหยุดชะงัก",
+          "description": "ระยะเวลาที่การเล่นอาจไม่มีความคืบหน้าก่อนที่จะเริ่มใหม่"
+        },
+        "maxRetries": {
+          "label": "จำนวนครั้งที่ลองใหม่ก่อนข้ามเพลง",
+          "description": "หลังจากพยายามกู้คืนตามจำนวนนี้แล้ว เพลงจะถูกข้าม; การเล่นที่ต่อเนื่องเป็นเวลาหนึ่งวินาทีจะรีเซ็ตการนับ"
+        },
+        "logToConsole": {
+          "label": "บันทึกไปยังคอนโซล"
+        }
       }
     },
     "playlist-search": {
@@ -1684,10 +2539,6 @@
       "description": "พิมพ์ / ในช่องค้นหาเพื่อเรียกใช้คำสั่ง พร้อมเติมข้อความอัตโนมัติสำหรับอาร์กิวเมนต์",
       "name": "คำสั่งค้นหา",
       "settings": {
-        "open-keybind": "ปุ่มลัดเปิด",
-        "open-keybind-description": "ตัวเร่งแบบ Electron เช่น CmdOrCtrl+/ หรือ Alt+Space",
-        "open-shortcut": "เปิดช่องค้นหาจากทุกที่",
-        "open-shortcut-description": "เรียกช่องค้นหาในโหมดคำสั่งทันที คล้าย Spotlight กดอีกครั้งเพื่อปิด",
         "openShortcut": {
           "label": "เปิดช่องค้นหาจากทุกที่",
           "description": "เรียกช่องค้นหาในโหมดคำสั่งทันที คล้าย Spotlight กดอีกครั้งเพื่อปิด"
@@ -1712,38 +2563,183 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "รวมการออกเสียง",
         "includePronunciation": {
-          "label": "รวมการออกเสียง"
+          "label": "รวมการออกเสียง",
+          "description": "ใช้บรรทัดแบบโรมันเมื่อเนื้อเพลงมี"
+        },
+        "maxLength": {
+          "label": "ความยาวสูงสุด",
+          "description": "อักขระที่แสดงในแถบเมนู; 0 จะซ่อนชื่อเรื่อง"
         }
+      },
+      "name": "เนื้อเพลงบนแถบสถานะ",
+      "description": "แสดงบรรทัดเนื้อเพลงที่ซิงค์อยู่ปัจจุบันในแถบเมนูของ macOS ต้องใช้เนื้อเพลงที่ซิงค์แล้ว",
+      "menu": {
+        "max-length": "ความยาวสูงสุด"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "ปิดป๊อปอัปหลายอุปกรณ์",
       "description": "ปิดป๊อปอัป \"ฟังบนอุปกรณ์นี้\" ที่ปรากฏเมื่อเริ่มเล่นบนอุปกรณ์อื่นโดยอัตโนมัติ"
     },
-    "memory-saver": {
-      "description": "ล้างแคชทรัพยากรของ renderer ขณะที่หน้าต่างถูกซ่อนเมื่อแคชมีขนาดเกินเกณฑ์ที่กำหนด",
-      "name": "ตัวประหยัดหน่วยความจำ",
+    "media-controls": {
+      "name": "การควบคุมสื่อ",
+      "description": "ควบคุมการเล่นสื่อจากวิดเจ็ตสื่อและปุ่มบนเดสก์ท็อปของคุณ (MPRIS)"
+    },
+    "tray": {
+      "name": "ไอคอนที่ถาดระบบ",
+      "description": "ปุ่มควบคุมการเล่นและเพลงปัจจุบันในถาดระบบ",
       "settings": {
-        "threshold": "เกณฑ์แคช",
-        "threshold-description": "ล้างแคชเมื่อหน่วยความจำที่ใช้งานจริงเกินค่านี้ขณะที่หน้าต่างถูกซ่อน",
-        "thresholdMB": {
-          "label": "เกณฑ์แคช",
-          "description": "ล้างแคชเมื่อหน่วยความจำที่ใช้งานจริงเกินค่านี้ขณะที่หน้าต่างถูกซ่อน"
+        "closeToTray": {
+          "label": "ปิดใกล้ถาด",
+          "description": "การปิดหน้าต่างจะยังคงให้เพลงเล่นอยู่ในพื้นหลัง"
+        },
+        "clickToToggle": {
+          "label": "คลิกเพื่อเปิด/ปิดหน้าต่าง"
+        },
+        "clickPlayPause": {
+          "label": "คลิกเพื่อเล่นและหยุดชั่วคราว"
+        },
+        "moveToCurrentDesktop": {
+          "label": "แสดงหน้าต่างบนเดสก์ท็อปปัจจุบัน"
+        },
+        "forceWhiteIcons": {
+          "label": "บังคับใช้ไอคอนถาดสีขาว"
+        },
+        "clickAction": {
+          "label": "การดำเนินการเมื่อคลิก",
+          "description": "สิ่งที่จะเกิดขึ้นเมื่อคลิกไอคอนถาด",
+          "options": {
+            "toggle": "เปิด/ปิดหน้าต่าง",
+            "play-pause": "เล่นหรือหยุดชั่วคราว"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "ย้ายการดำเนินการเมื่อคลิก"
+        },
+        "showAtStartup": {
+          "label": "แสดงหน้าต่างเมื่อเริ่มทำงาน",
+          "description": "ปิด: เริ่มทำงานโดยซ่อนอยู่ในถาด (ต้องใช้ปลั๊กอินไอคอนถาด; มิฉะนั้นหน้าต่างจะแสดงตามปกติ)"
+        },
+        "startupMigrated": {
+          "label": "ย้ายการตั้งค่าเมื่อเริ่มทำงาน"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "ข้ามส่วนที่ AI สร้างขึ้นแบบไม่แม่นยำ",
+      "description": "ข้ามและซ่อนแทร็กที่สร้างโดย AI โดยใช้คำสำคัญ รายการของคุณเอง และรายการจากชุมชน",
+      "settings": {
+        "hideInPages": {
+          "label": "ซ่อนในหน้าต่าง",
+          "description": "ซ่อนแทร็กที่ถูกทำเครื่องหมายในการค้นหา หน้าหลัก สำรวจ ห้องสมุด และเพลย์ลิสต์"
+        },
+        "reportFeedback": {
+          "label": "ส่ง \"ไม่สนใจ\" สำหรับคำแนะนำ",
+          "description": "ส่งข้อเสนอแนะถาวรสำหรับการ์ดบนหน้าหลักและหน้าสำรวจที่ถูกทำเครื่องหมาย ทำงานช้า มีข้อจำกัด และปิดเป็นค่าเริ่มต้น"
+        },
+        "communityList": {
+          "label": "ใช้รายการจากชุมชน",
+          "description": "จับคู่กับรายการช่องและแทร็กที่ถูกทำเครื่องหมายซึ่งดาวน์โหลดมา"
+        },
+        "keywords": {
+          "label": "คำสำคัญที่ถูกบล็อก",
+          "description": "ข้ามแทร็กที่ชื่อเรื่องหรือชื่อช่องมีคำใดคำหนึ่งเหล่านี้เป็นคำเต็ม (เช่น “AI cover”)",
+          "placeholder": "AI cover"
+        },
+        "userBlock": {
+          "label": "ช่องที่ถูกบล็อก",
+          "description": "ID ช่อง (UC…), ID แทร็ก หรือชื่อช่องที่ตรงกันซึ่งจะถูกกรองเสมอ",
+          "placeholder": "UC…, ID แทร็ก หรือชื่อช่อง"
+        },
+        "userAllow": {
+          "label": "ช่องที่ได้รับอนุญาต",
+          "description": "ID ช่อง (UC…), ID เพลง หรือชื่อช่องที่แน่นอนซึ่งจะไม่ถูกกรองอย่างเด็ดขาด ตัวเลือกนี้จะมีผลสูงกว่ารายการและคำสำคัญเสมอ",
+          "placeholder": "UC…, ID เพลง หรือชื่อช่อง"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "ดาวน์โหลดรายการตอนนี้",
+          "description": "ดึงรายการชุมชนอีกครั้ง"
+        },
+        "clearCache": {
+          "label": "ล้างข้อมูลที่บันทึกไว้",
+          "description": "ลบรายการที่บันทึกไว้ ผลลัพธ์ที่ตรงกันล่าสุด และประวัติความคิดเห็น"
+        },
+        "showRecent": {
+          "label": "แสดงรายการที่เพิ่งกรอง",
+          "description": "แสดงผลลัพธ์ที่ตรงกันล่าสุดพร้อม ID บนแถบสถานะของปลั๊กอินนี้"
+        },
+        "allowRecent": {
+          "label": "อนุญาตผลลัพธ์ที่ตรงกันล่าสุด",
+          "description": "เพิ่มรายการล่าสุดจาก “แสดงรายการที่เพิ่งกรอง” ไปยังช่องที่ได้รับอนุญาตแล้วลืมรายการนั้น"
+        },
+        "removeRecent": {
+          "label": "ลืมผลลัพธ์ที่ตรงกันล่าสุด",
+          "description": "ลบรายการล่าสุดจาก “แสดงรายการที่เพิ่งกรอง” โดยไม่อนุญาต"
+        }
+      },
+      "status": {
+        "downloading": "กำลังดาวน์โหลด…",
+        "none": "ขณะนี้ยังไม่มีรายการที่โหลดอยู่",
+        "summary": "โหลดแล้ว: ช่อง {{channels}} เพลง {{tracks}} (รายการ ณ วันที่ {{date}})",
+        "recent-none": "ยังไม่มีรายการใดถูกกรอง",
+        "recent": "รายการที่เพิ่งกรอง ({{count}}): {{entries}}",
+        "recent-unknown": "“{{id}}” ไม่ได้อยู่ในรายการที่เพิ่งกรอง",
+        "recent-allowed": "{{name}} ({{id}}) ได้รับอนุญาตแล้ว; จะไม่ถูกกรองอีก",
+        "recent-removed": "ลืม {{name}} ({{id}}) จากรายการที่กรองล่าสุด",
+        "downloaded": "ดาวน์โหลดแล้ว {{summary}}",
+        "download-failed": "ดาวน์โหลดล้มเหลว รายการเก่าจะยังคงอยู่ (ดูรายละเอียดในคอนโซล)",
+        "cache-cleared": "ล้างแคชแล้ว รายการของชุมชนจะถูกปิดจนกว่าคุณจะกด \"ดาวน์โหลดรายการตอนนี้\" (หรือรีสตาร์ทแอป)"
+      }
+    },
+    "audio-track": {
+      "name": "แทร็กเสียง",
+      "description": "เลือกแทร็กเสียงของวิดีโอที่จะเล่น และแทร็กที่จะถูกเลือกเป็นค่าเริ่มต้น",
+      "settings": {
+        "preferOriginal": {
+          "label": "เลือกเสียงต้นฉบับ",
+          "description": "เมื่อไม่มีการเลือกแทร็ก ให้ใช้แทร็กที่ไม่ใช่เสียงพากย์อัตโนมัติ"
+        },
+        "audioTrack": {
+          "label": "แทร็กเสียง"
+        }
+      },
+      "menu": {
+        "label": "แทร็กเสียง…",
+        "automatic": "อัตโนมัติ",
+        "message": "ควรเล่นแทร็กเสียงใด?",
+        "prefer-original": "เลือกเสียงต้นฉบับ"
+      },
+      "toast": {
+        "no-tracks": "วิดีโอนี้มีแทร็กเสียงเพียงแทร็กเดียว"
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "เลือกแทร็กเสียง…",
+          "description": "เลือกแทร็กสำหรับวิดีโอปัจจุบัน หรือเลือกอัตโนมัติ"
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "เล่นต่อแบบสุ่ม",
+      "description": "สุ่มคิวอีกครั้งเมื่อเพลงสุดท้ายถูกเล่นต่อเมื่อเริ่มโปรแกรม",
+      "settings": {
+        "shuffled": {
+          "label": "คิวถูกสุ่มแล้ว"
+        }
+      }
+    },
+    "needs": {
+      "status": "ต้องการ {{plugins}}"
     }
   },
   "settings-ui": {
-    "name": "UI การตั้งค่า",
-    "description": "เพิ่มแผงการตั้งค่าภายในแอป เปิดจากแถบด้านข้าง",
     "title": "การตั้งค่า",
     "settings": {
       "show-button": "แสดงรายการการตั้งค่าในแถบด้านข้าง",
-      "show-button-description": "ปิดตัวเลือกนี้เพื่อให้แถบด้านข้างสะอาด การตั้งค่ายังอยู่ภายใต้ การนำทาง → เปิดการตั้งค่า",
-      "separate-window": "เปิดการตั้งค่าในหน้าต่างแยกเสมอ",
-      "separate-window-description": "เปิดหน้าต่างการตั้งค่าแบบแยกต่างหากเหมือนรายการในถาดระบบ แทนแผงภายในแอป"
+      "separate-window": "เปิดการตั้งค่าในหน้าต่างแยกเสมอ"
     },
     "search-placeholder": "ค้นหาการตั้งค่า",
     "search-results": "ผลการค้นหา",
@@ -1756,7 +2752,6 @@
     "later": "ไว้ภายหลัง",
     "restart-pill": "รีสตาร์ท",
     "restart-pill-hint": "ต้องรีสตาร์ท",
-    "refresh-options": "รีเฟรชตัวเลือก",
     "move-up": "เลื่อนขึ้น",
     "move-down": "เลื่อนลง",
     "about": {
@@ -1800,23 +2795,62 @@
       },
       "about": {
         "label": "เกี่ยวกับ"
+      },
+      "performance": {
+        "label": "ประสิทธิภาพ"
       }
     },
     "groups": {
-      "updates-session": "อัปเดตและเซสชัน",
-      "startup-language": "การเริ่มต้นและภาษา",
       "interface": "อินเทอร์เฟซ",
       "context-menu": "เมนูบริบท",
-      "window-title": "หน้าต่าง",
       "window": "หน้าต่าง",
       "system": "ระบบ",
       "network": "เครือข่าย",
       "performance": "ประสิทธิภาพ",
       "configuration": "การกำหนดค่า",
-      "updates": "อัปเดต"
+      "updates": "อัปเดต",
+      "startup": "การเริ่มโปรแกรม",
+      "language": "ภาษา",
+      "access": "การเข้าถึง",
+      "https": "HTTPS",
+      "blocklists": "บัญชีดำ",
+      "automatic-downloads": "การดาวน์โหลดอัตโนมัติ",
+      "programs": "โปรแกรม",
+      "in-the-window": "ในหน้าต่าง",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "รูปแบบที่กำหนดเอง",
+      "lyrics": "เนื้อเพลง",
+      "site-features": "คุณสมบัติของไซต์",
+      "equalizer": "อีควอไลเซอร์",
+      "advanced": "ขั้นสูง",
+      "filters": "ตัวกรอง",
+      "translation": "การแปล",
+      "openai-compatible": "เข้ากันได้กับ OpenAI",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "CLI ในเครื่อง",
+      "google-translate": "Google Translate",
+      "wavy": "Wavy",
+      "bars": "แท่ง",
+      "circles": "วงกลม",
+      "experimental": "ทดลอง",
+      "disco-ball": "ลูกแก้วดิสโก้",
+      "shared-links": "ลิงก์ที่แชร์",
+      "mcp": "MCP",
+      "rendering": "การเรนเดอร์",
+      "theme": "ธีมและสี",
+      "general": "ทั่วไป",
+      "ambilight": "Ambilight",
+      "romanization": "การเขียนแบบโรมัน",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "การส่งข้อมูลเพลง",
+      "background": "พื้นหลัง",
+      "memory": "หน่วยความจำ"
     },
-    "stepper-decrement": "ลด",
-    "stepper-increment": "เพิ่ม",
     "flags": {
       "warning": "แฟล็กฟีเจอร์เป็นสวิตช์ภายในของ \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 เอง การเปลี่ยนแปลงอาจทำให้การเล่น เลย์เอาต์ หรือฟีเจอร์บัญชีเสียหาย และไม่ได้รับการสนับสนุน การแทนที่จะถูกเก็บไว้เฉพาะแฟล็กที่คุณเปลี่ยนแปลง และสามารถลบได้ด้วยการเลิกทำ",
       "search-placeholder": "ค้นหาแฟล็ก",
@@ -1863,11 +2897,229 @@
       "theme-preset": "พรีเซ็ต",
       "theme-variable-name": "ตัวแปร",
       "theme-variable-value": "ค่า",
-      "theme-variable-add": "เพิ่มตัวแปร",
-      "performance-mode": "โหมดประสิทธิภาพ",
-      "performance-mode-desc": "แลกความสวยงามของภาพบางส่วนเพื่อการเรนเดอร์ที่เบาลง",
-      "in-process-gpu": "รวมโปรเซส GPU เข้ากับโปรเซสของแอป",
-      "in-process-gpu-desc": "ทดลอง: ประหยัดหนึ่งโปรเซส แต่ย้ายหน่วยความจำ GPU เข้าโปรเซสหลักและอาจถอยกลับไปใช้การเรนเดอร์ด้วยซอฟต์แวร์"
+      "theme-variable-add": "เพิ่มตัวแปร"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "เปิดเพลงล่าสุดที่คุณเล่นเมื่อเปิดแอป"
+      },
+      "startingPage": {
+        "description": "หน้าที่แสดงเมื่อเปิดแอป พร้อมทั้งเพลงล่าสุดที่เล่นค้างไว้",
+        "options": {
+          "Home": "หน้าหลัก",
+          "Explore": "สำรวจ",
+          "New Releases": "เพลงใหม่ล่าสุด",
+          "Charts": "ชาร์ต",
+          "Moods & Genres": "อารมณ์และแนวเพลง",
+          "Library": "คลังเพลง",
+          "Playlists": "เพลย์ลิสต์",
+          "Songs": "เพลง",
+          "Albums": "อัลบั้ม",
+          "Artists": "ศิลปิน",
+          "Subscribed Artists": "ศิลปินที่ติดตาม",
+          "Uploads": "ไฟล์ที่อัปโหลด",
+          "Uploaded Playlists": "เพลย์ลิสต์ที่อัปโหลด",
+          "Uploaded Songs": "เพลงที่อัปโหลด",
+          "Uploaded Albums": "อัลบั้มที่อัปโหลด",
+          "Uploaded Artists": "ศิลปินที่อัปโหลด",
+          "Mixed for you": "คัดสรรมาเพื่อคุณ"
+        }
+      },
+      "autoUpdates": {
+        "description": "แจ้งเตือนเมื่อมีเวอร์ชันใหม่ออกมา"
+      },
+      "hideMenu": {
+        "description": "กด Alt เพื่อแสดง"
+      },
+      "appVisible": {
+        "label": "แสดงหน้าต่างเมื่อเริ่มโปรแกรม",
+        "description": "ปิด: เริ่มโปรแกรมแบบซ่อนในถาด (ต้องใช้ปลั๊กอินไอคอนถาด; มิฉะนั้นหน้าต่างจะแสดงตามปกติ)"
+      },
+      "disableHardwareAcceleration": {
+        "description": "ลองวิธีนี้หากวิดีโอหรือแอนิเมชันกระพริบ หรือหน้าต่างยังคงเป็นสีดำ"
+      },
+      "proxy": {
+        "description": "สำหรับพร็อกซีที่ต้องการชื่อผู้ใช้และรหัสผ่าน ให้ใช้ปลั๊กอินพร็อกซี"
+      },
+      "enabled": {
+        "label": "เปิดใช้งานเซิร์ฟเวอร์ API",
+        "description": "ช่วยให้แอปอื่นสามารถควบคุมการเล่นและอ่านเพลงปัจจุบันผ่าน HTTP และ WebSocket ได้"
+      },
+      "hostname": {
+        "description": "127.0.0.1 รับการเชื่อมต่อจากคอมพิวเตอร์นี้เท่านั้น; 0.0.0.0 ยังรับจากเครือข่ายของคุณด้วย"
+      },
+      "authorizedClients": {
+        "label": "ไคลเอนต์ที่ได้รับอนุญาต",
+        "description": "ไอดีไคลเอนต์ที่สามารถใช้ API ได้ ลบหนึ่งรายการเพื่อเพิกถอนสิทธิ์"
+      },
+      "secret": {
+        "label": "โทเค็นลับ",
+        "description": "ใช้ลงนามโทเค็นการเข้าถึง; การเปลี่ยนค่านี้จะทำให้ไคลเอนต์ทั้งหมดออกจากระบบ สร้างขึ้นเมื่อว่างเปล่า"
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "แถบผู้เล่น",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 กำลังทดลองใช้แถบผู้เล่นแบบใหม่กับผู้ใช้บางส่วน แบบที่ไม่ได้เลือกให้คุณยังใช้งานได้ แต่ไม่มีปุ่มถูกใจ: เพราะจะส่งปุ่มเหล่านี้เฉพาะสำหรับตัวเลือกที่ระบบเลือกเท่านั้น",
+        "options": {
+          "": "ตัวเลือกของเว็บไซต์",
+          "classic": "แบบคลาสสิก",
+          "new": "แบบใหม่"
+        }
+      },
+      "siteFlags": {
+        "label": "การเขียนทับแฟล็กฟีเจอร์",
+        "description": "หนึ่งแฟล็กต่อหนึ่งรายการ ในรูปแบบ name=value ค่าต่างๆ จะยังคงประเภทเดิม: true หรือ false, ตัวเลข, ข้อความ หรือ JSON สำหรับอ็อบเจกต์และรายการ ชื่อที่ไม่รู้จักจะไม่มีผลใดๆ",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "เวอร์ชัน Beta จะได้รับการสร้างแบบ rolling build จาก master ส่วนเวอร์ชัน stable จะได้รับการปล่อยแบบมีหมายเลขเวอร์ชัน"
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "เปลี่ยนลิงก์ music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com กลับเป็นลิงก์ปกติ"
+      },
+      "stripSIFromSharedLinks": {
+        "description": "ลบพารามิเตอร์การติดตามของ YTM ออกจากลิงก์ที่คัดลอกโดยหน้าต่างแชร์"
+      },
+      "forceSmtc": {
+        "description": "แทนที่ media session ของ Chromium ด้วย System Media Transport Controls แบบเนทีฟ"
+      },
+      "useYtmIcons": {
+        "description": "หน้าต่าง, ไอคอนที่ tray และภาพอาร์ตเวิร์กในหน้า About จะใช้โลโก้ของ YTM แทนโลโก้ของ Pear Desktop"
+      },
+      "hideDislikeButton": {
+        "description": "มีเพียงแถบผู้เล่นแบบเก่าเท่านั้นที่มีปุ่มนี้ให้ซ่อน"
+      },
+      "hideVideoCaptions": {
+        "description": "ซ่อนปุ่มคำบรรยายของผู้เล่น แต่คำบรรยายที่เปิดอยู่แล้วจะยังคงแสดงต่อไป"
+      },
+      "overrideUserAgent": {
+        "description": "บอก \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 ว่านี่คือ Chrome ไม่ใช่แอป Electron การลงชื่อเข้าใช้ด้วย Google จะยังคงเห็นแอปตามที่เป็นอยู่เสมอ"
+      },
+      "flags": {
+        "label": "อินเทอร์เฟซ \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 ที่เบากว่า",
+        "description": "ปิดฟีเจอร์ภาพอาร์ตเวิร์กที่หนักขึ้น, การเคลื่อนไหว และการเรนเดอร์รายการของ \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 แต่แฟล็กที่คุณตั้งค่าไว้เองยังคงมีผล"
+      },
+      "css": {
+        "label": "ปิดแอนิเมชันและการเบลอของพื้นหลัง",
+        "description": "แทรก stylesheet ที่ลดแอนิเมชันและการเปลี่ยนผ่าน และปิดการเบลอของพื้นหลังทั่วทั้งอินเทอร์เฟซ"
+      },
+      "animations": {
+        "label": "ลดภาระงานแอนิเมชันบนเธรดหลัก",
+        "description": "หยุดแอนิเมชันการจัดเลย์เอาต์ที่ \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 รันบนเธรดหลักทันทีที่เริ่มทำงาน"
+      },
+      "plugins": {
+        "label": "ข้ามปลั๊กอินภาพที่ใช้ทรัพยากรสูง",
+        "description": "ไม่เริ่มส่วน renderer ของ Ambient mode, Blur navigation bar และ Visualizer แต่การตั้งค่าของส่วนเหล่านี้จะยังคงอยู่"
+      },
+      "showButton": {
+        "description": "ปิดตัวเลือกนี้เพื่อให้แถบด้านข้างดูเรียบง่าย แต่ Settings ยังคงอยู่ที่ Options › Settings และที่ Ctrl/Cmd+,"
+      },
+      "separateWindow": {
+        "description": "เปิดหน้าต่างการตั้งค่าแบบแยกต่างหากแทนแผงการตั้งค่าภายในแอป"
+      },
+      "removeBackdropBlur": {
+        "label": "เอาเบลอพื้นหลังหน้าต่างการตั้งค่าออก",
+        "description": "ปิดเอฟเฟกต์เบลอที่อยู่ด้านหลังหน้าต่างการตั้งค่าในแอปขณะเปิดอยู่ แต่เอฟเฟกต์เบลออื่นๆ ในแอปจะยังทำงานตามปกติ"
+      },
+      "restartOnConfigChanges": {
+        "description": "ใช้การเปลี่ยนแปลงการตั้งค่าทั้งหมดในครั้งเดียวโดยการรีสตาร์ทแอป แทนที่จะรอให้คุณทำ"
+      },
+      "visualQuality": {
+        "label": "จำกัดเอฟเฟกต์ภาพ",
+        "description": "จำกัดแสงสว่างรอบข้างไว้ที่ 15 fps ด้วยการสุ่มตัวอย่างที่น้อยลง และวิชวลไลเซอร์ที่ 30 fps ภาพจะยังคงแสดงอยู่ แต่มีรายละเอียดน้อยลง"
+      },
+      "lightAdblock": {
+        "label": "บล็อกโฆษณาแบบเบา",
+        "description": "ยังคงการบล็อกเครือข่ายของ Do Not Track ไว้ แต่จะข้ามการซ่อนองค์ประกอบตกแต่งซึ่งคอยตรวจสอบ DOM ของหน้าเว็บ"
+      },
+      "disableHeavyObservers": {
+        "label": "ข้ามตัวตรวจสอบ DOM ในพื้นหลัง",
+        "description": "ปิดตัวตรวจสอบที่ทำงานอยู่ตลอดเวลาซึ่งใช้ในการทำความสะอาดลิงก์ของหน้าต่างแชร์ การรักษาสถานะพร้อมใช้งานของกล่องแจ้งเตือนเมื่อไม่มีการใช้งาน รายการเมนูบริบทที่ซ่อนอยู่ การปิดโทสต์อัตโนมัติ และการปิดหน้าต่างป๊อปอัปหลายอุปกรณ์ ฟีเจอร์เหล่านี้จะหยุดทำงานเมื่อเปิดตัวเลือกนี้ แต่การเล่นเพลงในพื้นหลังจะยังคงได้รับการปกป้องอยู่ดี"
+      },
+      "backgroundThrottle": {
+        "label": "ลดความเร็วเมื่อซ่อนหน้าต่าง",
+        "description": "ชะลอไทม์เมอร์และเฟรมแอนิเมชันของหน้าเว็บขณะที่หน้าต่างถูกซ่อนหรือย่อไว้ การทำงานในพื้นหลังจะอัปเดตน้อยลง"
+      },
+      "ecoPolling": {
+        "label": "การตรวจสอบแบบผ่อนคลาย",
+        "description": "ตรวจสอบความเงียบ การเบี่ยงเบนของการค่อยๆ เปลี่ยนเพลง สถานะการเล่นเพลง และคิวของหน้าเว็บน้อยลง การเปลี่ยนแปลงอาจใช้เวลานานขึ้นเล็กน้อยในการตอบสนอง"
+      },
+      "noLiveThemeWatch": {
+        "label": "โหลดธีมเฉพาะตอนเริ่มโปรแกรม",
+        "description": "หยุดตรวจสอบโฟลเดอร์ธีมเพื่อหาการแก้ไข การเปลี่ยนแปลงธีมจะมีผลเมื่อเปิดโปรแกรมครั้งต่อไปหรือหลังจากเลือกธีม"
+      },
+      "aggressiveMemoryRelease": {
+        "label": "ปล่อยหน่วยความจำเมื่อย่อหน้าต่าง",
+        "description": "ล้างแคชภาพและฟอนต์ที่ถอดรหัสแล้วของหน้าเว็บเมื่อย่อหน้าต่าง ไม่ใช่แค่เมื่อซ่อนไปที่แถบระบบเท่านั้น"
+      },
+      "lowMemory": {
+        "label": "การค่อยๆ เปลี่ยนเพลงแบบประหยัดหน่วยความจำ",
+        "description": "ไม่บัฟเฟอร์เพลงถัดไปในหน่วยความจำ แต่จะสตรีมส่วนท้ายของเพลงแทน อาจเกิดการสะดุดในช่วงเปลี่ยนเพลง"
+      }
+    },
+    "sections-label": "ส่วนการตั้งค่า",
+    "show-config": "แสดง config.json",
+    "restart-plugin-hint": "การเปิดหรือปิดจะมีผลหลังจากเริ่มระบบใหม่",
+    "error-pill": "ข้อผิดพลาด",
+    "configure": "กำหนดค่า {{name}}",
+    "enable": "เปิดใช้งาน {{name}}",
+    "add": "เพิ่ม",
+    "remove": "ลบ {{item}}",
+    "entry": "รายการที่ {{number}}",
+    "decrease": "ลด {{label}}",
+    "increase": "เพิ่ม {{label}}",
+    "shortcut-recording": "กดปุ่ม…",
+    "shortcut-unset": "ยังไม่ได้ตั้งค่า",
+    "shortcut-hint": "คลิก จากนั้นกดปุ่มรวมกัน Backspace จะล้าง Escape จะยกเลิก",
+    "open": "การตั้งค่า Pear Desktop",
+    "open-hint": "การตั้งค่า Pear Desktop (Ctrl+,)",
+    "api-server-status": "กำลังรับฟังที่ {{address}} · เอกสาร API ที่ {{address}}/swagger",
+    "blocks": {
+      "tray": "แถบถาดระบบ",
+      "title-bar": "แถบชื่อหน้าต่าง",
+      "api-server": "เซิร์ฟเวอร์ API",
+      "updates": "การอัปเดต",
+      "configuration": "การกำหนดค่า",
+      "settings-menu": "เมนูการตั้งค่า"
+    },
+    "toggle-devtools": "เปิด/ปิดเครื่องมือนักพัฒนา",
+    "language-sync": {
+      "label": "ซิงค์ภาษา",
+      "from": "จาก \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
+      "to": "ไปยัง \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
+    },
+    "themes": {
+      "description": "ธีมคือโฟลเดอร์ในไดเรกทอรีธีม ซึ่งแต่ละโฟลเดอร์จะมีไฟล์ manifest theme.json เลือกธีมได้ที่นี่หรือที่ ตัวเลือก › ธีม",
+      "empty": "ยังไม่มีโฟลเดอร์ธีม สร้างโฟลเดอร์ในโฟลเดอร์ธีม หรือนำเข้าไฟล์ CSS",
+      "js-blocked": "สคริปต์ของธีมนี้ถูกบล็อกจนกว่าคุณจะอนุญาต สคริปต์ธีมสามารถเข้าถึงแอปได้อย่างเต็มรูปแบบ",
+      "allow": "อนุญาตสคริปต์",
+      "declined": "ไม่ได้อนุญาตสคริปต์ของธีม",
+      "author": "โดย {{author}}",
+      "no-variables": "พาเลตต์สีของธีมนี้ไม่มีตัวแปรให้แก้ไข"
+    },
+    "plugin-categories": {
+      "playback": "การเล่น",
+      "audio": "เสียง",
+      "interface": "ส่วนต่อประสาน",
+      "lyrics": "เนื้อเพลง",
+      "integrations": "การเชื่อมต่อ",
+      "system": "ระบบ",
+      "other": "อื่น"
+    },
+    "boot-failed": {
+      "title": "โหลดการตั้งค่าล้มเหลว",
+      "message": "หน้าต่างการตั้งค่าไม่สามารถเริ่มทำงานได้: {{error}}",
+      "reload": "โหลดใหม่"
+    },
+    "audio-device": {
+      "system-default": "ค่าเริ่มต้นของระบบ",
+      "unnamed": "เอาต์พุต {{number}}",
+      "refresh": "รีเฟรชอุปกรณ์"
     }
   }
 }

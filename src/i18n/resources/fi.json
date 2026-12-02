@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "Virhe pluginin lataamisessa: {{pluginName}}, koska {{contextName}}",
-        "executed-at-ms": "Lisäosa: {{pluginName}} ja {{contextName}} on ladattu/liitetty {{ms}}",
-        "initialize-failed": "Laajennuksen alustaminen epäonnistui kohteelle \"{{pluginName}}\"",
-        "load-all": "Ladataan kaikkia lisäosia",
-        "load-failed": "Virhe lisäosan lataamisessa kohteelle: {{pluginName}}",
-        "loaded": "Lisäosa {{pluginName}} on ladattu",
-        "unload-failed": "Laajennuksen purkaminen epäonnistui kohtelle: {{pluginName}}",
-        "unloaded": "Lisäosa {{pluginName}} on purettu"
-      }
-    }
-  },
   "language": {
     "code": "fi",
     "local-name": "Suomi",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "Onnistuneesti ladattu. Devtools avautuu"
-      },
-      "i18n": {
-        "loaded": "i18n ladattu"
-      },
-      "second-instance": {
-        "receive-command": "Komento \"{{command}}\" on vastaanotettu"
-      },
-      "theme": {
-        "css-file-not-found": "{{cssFile}} on jätetty väliin, koska tiedosto on virheellinen"
-      },
       "unresponsive": {
         "details": "Reagoimaton virhe\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "Puhdista välimuisti"
-      },
-      "window": {
-        "tried-to-render-offscreen": "Näyttö yritti renderöidä näyttöäsi asetuksilla: {{windowSize}}, {{displaySize}} sekä {{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "Myöhemmin",
           "restart-now": "Uudelleen käynnistä NYT"
-        },
-        "detail": "{{pluginName}} lisäosa vaatii uudelleen käynnistyksen YT musicille",
-        "message": "{{pluginName}} vaatii uudelleen käynnistyksen YT musicille",
-        "title": "Uudelleen käynnistä sovellus"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "Pahoittelemme häiriötä! ole hyvä ja valitse mitä teet:",
         "message": "Sovellus ei ole saataville eli tapahtui virhe",
-        "title": "Ikkuna ei vastaa",
-        "details": "Syy: {{error}}"
+        "title": "Ikkuna ei vastaa"
       },
       "update-available": {
         "buttons": {
           "disable": "Poista päivitykset käytöstä",
-          "download": "Lataa",
-          "ok": "Selvä"
+          "ok": "Selvä",
+          "install": "Lataa ja asenna",
+          "release": "Näytä julkaisu"
         },
         "detail": "Uusin versio sovelluksesta on nyt saatavilla, lataa se tästä {{downloadLink}}",
         "message": "Uusin versio on nyt saatavilla",
@@ -98,6 +63,24 @@
         "detail": "Takaisin vaihtaminen voi nollata joitakin asetuksia: uudemmasta versiosta vanhempaan siirtyminen ei suorita migraatioita ja voi jättää uudemmat asetukset lukukelvottomiksi.",
         "confirm": "Vaihda vakaaseen",
         "cancel": "Peruuta"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "Käynnistä uudelleen nyt",
+          "later": "Myöhemmin"
+        },
+        "title": "Päivitys ladattu",
+        "message": "Versio {{version}} on ladattu.",
+        "detail": "Käynnistä sovellus uudelleen asentaa päivitys."
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "OK",
+          "release": "Näytä julkaisu"
+        },
+        "title": "Päivityksen lataus epäonnistui",
+        "message": "Päivitystä ei voitu ladata.",
+        "detail": "Voit ladata päivityksen manuaalisesti GitHubin julkaisusivulta."
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "Takaisin",
           "go-forward": "Eteenpäin",
           "quit": "Poistu alustalta",
-          "restart": "Uudelleen käynnistä aplikaatio",
-          "open-settings": "Avaa asetukset"
+          "restart": "Uudelleen käynnistä aplikaatio"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "Aseta välityspalvelin (proxy)",
                 "prompt": {
-                  "label": "Aseta välityspalvelimen IP-osoite: (jos jätät tyhjäksi, palvelin ei käynnisty)",
-                  "placeholder": "Esimerkki osoite: penapertti://127.0.0.0:6969",
-                  "title": "Aseta välityspalvelin (proxy)"
+                  "placeholder": "Esimerkki osoite: penapertti://127.0.0.0:6969"
                 }
               },
               "toggle-dev-tools": "Ota DevTools käyttöön",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "Aina päällä",
-          "auto-update": "Automaattisest päivitykset",
           "hide-menu": {
-            "dialog": {
-              "message": "Valikko piilotetaan seuraavan käynnistyksen yhteydessä. Saat sen päälle painamalla [Alt] näppäintä (tai merkitse takaisin [`], jos käytät sovelluksen sisäistä valikkoa)",
-              "title": "Piilota valikko (päällä)"
-            },
             "label": "Piilota valikko"
           },
           "language": {
-            "dialog": {
-              "message": "Kieli vaihtuu uudelleen käynnistyksen jälkeen (Language will be changed after restart)",
-              "title": "Kieli vaihdettu (Language Changed)"
-            },
-            "label": "Kieli (languages)",
-            "submenu": {
-              "to-help-translate": "Haluatko kääntää puuttuvan kielen? Klkkaa tästä! (Want to help translate? Click here)",
-              "sync": {
-                "label": "Synkronoi kieli",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065sta",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065en"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "Kieltä ei vaihdettu",
-                    "message": "Kieltä tai kielialuetta ei ole vielä sovelluksessa."
-                  }
-                }
-              }
-            }
+            "label": "Kieli (languages)"
           },
           "resume-on-start": "Jatka kappaleesta, johon jäin aikaisemmin",
           "single-instance-lock": "Yhden instanssin lukko",
@@ -175,24 +130,11 @@
             "label": "Etusivu",
             "unset": "Valitsematta"
           },
-          "tray": {
-            "label": "Suositukset",
-            "submenu": {
-              "disabled": "Pois päältä",
-              "enabled-and-hide-app": "Suositukset ovat käytössä ja piilota valikko",
-              "enabled-and-show-app": "Päällä ja sovellus näkyvissä",
-              "play-pause-on-click": "Soita/pysäytä klikkaamalla",
-              "move-to-current-desktop": "Siirrä nykyiselle virtuaalityöpöydälle näytettäessä",
-              "force-white-icons": "Pakota valkoisten kuvakkeiden käyttö"
-            }
-          },
           "visual-tweaks": {
-            "label": "Visuaalisia tehosteita",
             "submenu": {
               "custom-window-title": {
                 "label": "Mukautettu ikkunan otsikko",
                 "prompt": {
-                  "label": "Syötä mukautettu ikkunan otsikko: (jätä tyhjäksi poistaaksesi päältä)",
                   "placeholder": "Esimerkki: {{applicationName}}"
                 }
               },
@@ -205,14 +147,6 @@
               },
               "remove-upgrade-button": "Poista päivitys nappula",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Peruuta",
-                    "remove": "Poista"
-                  },
-                  "remove-theme": "Oletko aivan varma, että haluat poistaa kustomoidun teeman?",
-                  "remove-theme-message": "Tämä poistaa kustomoidun teeman"
-                },
                 "label": "Teema",
                 "submenu": {
                   "import-css-file": "Liitä kustomoitu CSS tiedosto",
@@ -221,7 +155,6 @@
                     "label": "Värit"
                   },
                   "presets": {
-                    "label": "Esiasetukset",
                     "default": "Oletus",
                     "custom": "Mukautettu"
                   },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "Päivitykset",
-            "check": "Tarkista päivitykset",
             "auto-update": "Tarkista päivitykset automaattisesti",
             "channel": {
               "label": "Päivityskanava",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "Jaetut linkit",
             "submenu": {
               "strip-music": "Poista 'music.'",
               "strip-si": "Poista '&si='"
             }
-          }
+          },
+          "keep-shuffle": "Pidä sekoitus päällä",
+          "settings": "Asetukset"
         }
       },
       "plugins": {
-        "enabled": "Päällä",
-        "label": "Lisäosat",
-        "new": "UUSI"
+        "label": "Lisäosat"
       },
       "view": {
         "label": "Katso",
@@ -282,7 +212,8 @@
       "like": "Tykkää",
       "dislike": "En pidä",
       "unlike": "Toisin kuin",
-      "undislike": "Poista tykkäys"
+      "undislike": "Poista tykkäys",
+      "hide": "Piilota ikkuna"
     },
     "themes": {
       "consent": {
@@ -292,28 +223,26 @@
         "allow": "Suorita tämä teema",
         "cancel": "Peruuta"
       }
+    },
+    "error-page": {
+      "message": "Ei pystytä lataamaan {{applicationName}}:ää… Onko internetkatko päällä?",
+      "retry": "Yritä uudelleen"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Jos mainos toistuu, mykistä ääni ja aseta toistonopeus 16x:een",
-      "name": "Mainoksen nopeutus"
-    },
     "album-actions": {
       "description": "Lisää tykkäysnappulat, joilla voit lisätä tai poistaa tykkäyksiä kerralla kaikille soittolistan tai albumin kappaleille",
-      "name": "Albumin Toiminnot"
+      "name": "Albumin Toiminnot",
+      "like": "Tykkää kaikista",
+      "unlike": "Poista kaikki tykkäykset",
+      "dislike": "Tykkää kaikista kielteisesti",
+      "undislike": "Poista kaikki epätykkäykset",
+      "progress": "{{action}} ({{pending}} kohteesta {{total}})",
+      "loading": "Ladataan täyttä luetteloa… ({{loaded}} kappaleta)",
+      "too-long": "Luettelo on liian pitkä ladattavaksi kokonaan. Selaa loppuun asti ja yritä uudelleen."
     },
     "album-color-theme": {
       "description": "Käyttää dynaamista teemaa ja visuaalisia tehosteita albumin väripaletin perusteella",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "Värien sekoitussuhde",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "Ota käyttöön hakupalkin teemoitus"
-      },
       "name": "Albumin Värinen Teema",
       "settings": {
         "ratio": {
@@ -322,62 +251,124 @@
         "enableSeekbar": {
           "label": "Ota käyttöön hakupalkin teemoitus"
         }
+      },
+      "menu": {
+        "open": "Albumin väriteema…"
       }
     },
     "ambient-mode": {
       "description": "Antaa valaistustehosteen heittämällä videosta lempeitä värejä näytön taustalle",
+      "name": "Tunnelmallinen Tila",
       "menu": {
-        "blur-amount": {
-          "label": "Sumennuksen voimakkuus",
-          "submenu": {
-            "pixels": "{{blurAmount}} pikseliä"
-          }
-        },
-        "buffer": {
-          "label": "Puskurointi",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "Läpinäkyvyys",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "Ambient-tilan asetukset"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "Siirtymän sujuvuus",
+          "description": "Kuinka kauan hehkuun kestää seurata videota."
         },
         "quality": {
-          "label": "Laatu",
-          "submenu": {
-            "pixels": "{{quality}} pikseliä"
-          }
+          "label": "Laatu"
         },
         "size": {
-          "label": "Koko",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "Koko"
+        },
+        "buffer": {
+          "label": "Kuvataajuus"
+        },
+        "opacity": {
+          "label": "Läpikuultavuus"
+        },
+        "blur": {
+          "label": "Sumennus"
+        },
+        "fullscreen": {
+          "label": "Täytä ikkuna",
+          "description": "Anna videon hehkon peittää koko soittosivu."
+        },
+        "extendSidebar": {
+          "label": "Laajenna sivupalkin ulkopuolelle",
+          "description": "Anna hehkon kulkea sivupalkin alapuolella sen sijaan, että se olisi sen vieressä, jolloin sivupalkin tausta poistuu käytöstä."
+        },
+        "style": {
+          "label": "Tyyli",
+          "description": "Valitse, miten ambient-valo piirretään.",
+          "options": {
+            "standard": "Vakio",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "Siirtymän sujuvuus",
-          "submenu": {
-            "during": "Kesto {{interpolationTime}} s"
+        "barDetection": {
+          "label": "Ohita mustat reunat",
+          "description": "Ohittaa mustat letterbox- ja pillarbox-reunat piirtäessään ambilightia."
+        },
+        "brightness": {
+          "label": "Kirkkaus"
+        },
+        "contrast": {
+          "label": "Kontrasti"
+        },
+        "saturation": {
+          "label": "Kylläisyys"
+        },
+        "theme": {
+          "label": "Teema",
+          "description": "Ambilightin päälle sekoitettu sävy, jotta sivu pysyy luettavana.",
+          "options": {
+            "auto": "Auto",
+            "light": "Valo",
+            "dark": "Tumma"
           }
         },
-        "use-fullscreen": {
-          "label": "Käytetään koko näytön tilaa"
+        "dimming": {
+          "label": "Himmentäminen",
+          "description": "Kuinka voimakkaasti teeman sävy peittää ambilightin."
+        },
+        "fadeStart": {
+          "label": "Himmentymisen alku",
+          "description": "Piste, josta ambilight alkaa himmentyä sivun reunoja kohti (100 %: ei himmentymistä)."
+        },
+        "fadeCurve": {
+          "label": "Himmentymiskäyrä",
+          "description": "Himmentymisen muoto sivun reunoja kohti."
+        },
+        "fadeIn": {
+          "label": "Kirkastumisen kesto"
+        },
+        "sync": {
+          "label": "Synkronointi",
+          "description": "Dekoodattu: yksi ajastin. Näyttö: näytön virkistys. Video: videon omat ruutukutsut.",
+          "options": {
+            "decoded": "Selitetty",
+            "display": "Näytä",
+            "video": "Video"
+          }
+        },
+        "energySaver": {
+          "label": "Säästä energiaa staattisilla videoilla",
+          "description": "Ohittaa uudelleenpiirtämisen, kun videokehys ei muutu."
         }
-      },
-      "name": "Tunnelmallinen Tila"
+      }
     },
     "amuse": {
       "description": "Lisää {{applicationName}} tuen Amusen nyt soitetaan -widgetille, kehittäjänä 6K Labs",
       "name": "Amuse",
       "response": {
         "query": "Amuse API-palvelin on päällä. Käytä GET /query-rajapintaa saadaksesi kappaleen tiedot."
+      },
+      "settings": {
+        "port": {
+          "label": "Portti",
+          "description": "Amuse odottaa arvoa 9863."
+        },
+        "hostname": {
+          "label": "Kuunteluosoite",
+          "description": "127.0.0.1 rajoittaa sen tähän tietokoneeseen. Tyhjä arvo tai 0.0.0.0 kuuntelee kaikilla osoitteilla, kuten pear-desktop teki.",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "api-server": {
-      "description": "Lisää API-palvelimen hallitsemaan soitinta",
       "dialog": {
         "request": {
           "buttons": {
@@ -385,7 +376,8 @@
             "deny": "Kiellä"
           },
           "message": "Sallitaanko {{ID}} ({{origin}}) pääsy API:in?",
-          "title": "API vahvistuspyyntö"
+          "title": "API vahvistuspyyntö",
+          "detail": "Voit peruuttaa pääsyn API-palvelimen asetuksista."
         }
       },
       "menu": {
@@ -407,18 +399,15 @@
           "label": "Portti"
         },
         "https": {
-          "label": "HTTPS ja varmenteet",
           "submenu": {
             "enable-https": {
               "label": "Ota HTTPS käyttöön"
             },
             "cert": {
-              "label": "Varmennetiedosto (.crt/.pem)",
-              "dialogTitle": "Valitse HTTPS-varmennetiedosto"
+              "label": "Varmennetiedosto (.crt/.pem)"
             },
             "key": {
-              "label": "Yksityinen avaintiedosto (.key/.pem)",
-              "dialogTitle": "Valitse HTTPS-yksityinen avaintiedosto"
+              "label": "Yksityinen avaintiedosto (.key/.pem)"
             }
           }
         },
@@ -426,76 +415,88 @@
           "label": "MCP-palvelin",
           "description": "Tarjoilee v2-rajapinnan MCP-työkaluina osoitteessa /mcp. Käyttää samaa valtuutusta kuin muu rajapinta."
         }
-      },
-      "name": "API Serveri [Beta]",
-      "prompt": {
-        "hostname": {
-          "label": "Syötä isäntänimi (esimerkiksi 0.0.0.0) API-palvelimelle:",
-          "title": "Isäntänimi"
-        },
-        "port": {
-          "label": "Syötä API-palvelimen portti:",
-          "title": "Portti"
-        }
-      },
-      "settings": {
-        "choose-file": "Valitse tiedosto…"
       }
     },
     "audio-compressor": {
       "description": "Lisää äänen kompressointia (hiljentää voimakkaimpien äänien voimakkuutta ja tehostaa pehmeämpien äänien voimakkuutta)",
       "name": "Äänen Kompressoija",
       "menu": {
-        "auto-track-gain": "Automaattinen kappaleen vahvistus (korosta hiljaisia kappaleita)",
-        "maximum-gain": {
-          "label": "Enimmäisvahvistus"
+        "auto-track-gain": "Automaattinen kappaleen vahvistus (korosta hiljaisia kappaleita)"
+      },
+      "settings": {
+        "threshold": {
+          "label": "Kynnysarvo"
+        },
+        "ratio": {
+          "label": "Suhde"
+        },
+        "knee": {
+          "label": "Polve"
+        },
+        "attack": {
+          "label": "Hyökkäys"
+        },
+        "release": {
+          "label": "Päästö"
+        },
+        "autoTrackGain": {
+          "label": "Tasaa kappaleiden äänenvoimakkuus",
+          "description": "Vahvista hiljaisia kappaleita sen äänenvoimakkuuden verran, jonka YTM ilmoittaa niille kompressoinnin jälkeen."
+        },
+        "maxTrackGainDb": {
+          "label": "Enimmäisvahvistus",
+          "description": "Älä koskaan vahvista kappaleesta enempää kuin tämä."
         }
       }
     },
     "auth-proxy-adapter": {
       "description": "Tukee todennusvälipalvelinten käyttöä",
-      "menu": {
-        "disable": "Poista välipalvelimen adapteri pois käytöstä",
-        "enable": "Aseta välipalvelimen adapteri käyttöön",
-        "hostname": {
-          "label": "Isäntänimi"
-        },
-        "port": {
-          "label": "Portti"
-        }
-      },
       "name": "Todennusvälipalvelinadapteri",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "Välityspalvelimen osoite",
+          "description": "http://, https://, socks4:// tai socks5://. Tunnistetiedot voivat myös olla osa osoitetta.",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "Käyttäjänimi"
+        },
+        "password": {
+          "label": "Salasana"
+        },
+        "bypass": {
+          "label": "Ohitusluettelo",
+          "description": "Pilkulla erotellut isännät, joihin yhdistetään suoraan. <local> tarkoittaa tavallisia isäntänimiä, kuten localhost.",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "label": "Syötä paikallisen välipalvelimen isäntänimi (vaatii uudelleenkäynnistyksen):",
-          "title": "Välipalvelimen isäntänimi"
+          "label": "Adapterin osoite",
+          "description": "Chromium ei pysty kirjautumaan SOCKS-proksiseinille, joten Pear Desktop käynnistää paikallisen adapterin, joka hoitaa tämän. Tässä kohdassa se kuuntelee yhteyksiä."
         },
         "port": {
-          "label": "Syötä paikallisen välipalvelimen portti (vaatii uudelleenkäynnistyksen):",
-          "title": "Välipalvelimen portti"
+          "label": "Adapterin portti",
+          "description": "0 valitsee vapaan portin."
         }
       }
     },
     "blur-nav-bar": {
       "description": "Tekee siirtymäpalkista läpikuultavan ja sumean",
-      "name": "Sumenna Siirtymäpalkki"
-    },
-    "bypass-age-restrictions": {
-      "description": "Ohita Music Player iän vahvistus",
-      "name": "Ohita Ikään Perustuvat Rajoitukset"
+      "name": "Sumenna Siirtymäpalkki",
+      "settings": {
+        "blur": {
+          "label": "Sumennussäde"
+        },
+        "opacity": {
+          "label": "Taustan läpikuultavuus"
+        }
+      }
     },
     "captions-selector": {
       "description": "{{applicationName}} ääniraitojen tekstitysten valitsin",
-      "menu": {
-        "autoload": "Valitse automaattisesti viimeksi käytetty tekstitys",
-        "disable-captions": "Tekstitys ei oletusarvoisesti käytössä"
-      },
       "name": "Tekstitysten valinta",
       "prompt": {
         "selector": {
-          "label": "Tekstitysten nykyinen kieli: {{language}}",
-          "none": "Ei mitään",
-          "title": "Valitse tekstitysten kieli"
+          "none": "Ei mitään"
         }
       },
       "templates": {
@@ -508,49 +509,55 @@
       },
       "settings": {
         "autoload": {
-          "label": "Valitse automaattisesti viimeksi käytetty tekstitys"
+          "label": "Valitse automaattisesti viimeksi käytetty tekstitys",
+          "description": "Aktivoi etusijalla oleva kieli kaikille raidoille, joilla se on käytettävissä."
         },
         "disableCaptions": {
           "label": "Tekstitys ei oletusarvoisesti käytössä"
+        },
+        "lastCaptionsCode": {
+          "label": "Etusijalla oleva kieli",
+          "description": "Kielikoodi, joka muistetaan tekstitysten valinnan yhteydessä.",
+          "placeholder": "en"
         }
-      }
-    },
-    "compact-sidebar": {
-      "description": "Asettaa sivupalkin aina kompaktiin tilaan",
-      "name": "Kompakti sivupalkki"
+      },
+      "menu": {
+        "settings": "Tekstitysasetuksat"
+      },
+      "heading": "Tekstitykset"
     },
     "crossfade": {
       "description": "Ristihäivytä kappaleet",
-      "menu": {
-        "advanced": "Edistynyt"
-      },
       "name": "Ristihäivytys [Beta]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "Sisään häivytyksen kesto (ms)",
-            "fade-out-duration": "Ulos häivytyksen kesto (ms)",
-            "fade-scaling": {
-              "label": "Häivytyksen skaalaus",
-              "linear": "Lineaarinen",
-              "logarithmic": "Logaritminen",
-              "equal-power": "Samateho"
-            },
-            "seconds-before-end": "Ristihäivytä N sekuntia ennen loppua"
-          },
-          "title": "Ristihäivytyksen asetukset"
-        }
+      "menu": {
+        "options": "Ristihäiväytysvaihtoehdot"
       },
       "settings": {
-        "fade-in": "Sisäänhäivytys",
-        "fade-out": "Uloshäivytys",
-        "seconds-before-end": "Aloita ennen loppua",
-        "fade-scaling": "Häivytyksen skaalaus",
-        "scaling": {
-          "linear": "Lineaarinen",
-          "logarithmic": "Logaritminen"
+        "fadeInDuration": {
+          "label": "Häiväytyminen sisään"
         },
-        "seconds-before-end-description": "Sekunnit ennen kappaleen loppua, jolloin ristihäivytys seuraavaan kappaleeseen alkaa"
+        "fadeOutDuration": {
+          "label": "Häiväytyminen ulos"
+        },
+        "secondsBeforeEnd": {
+          "label": "Siirry seuraavaan kappaleeseen",
+          "description": "Sekunnit ennen loppua; siirtyminen seuraavaan kappaleeseen tapahtuu siinä."
+        },
+        "fadeScaling": {
+          "label": "Häiväytyskäyrä",
+          "options": {
+            "linear": "Lineaarinen",
+            "logarithmic": "Logaritminen (kuulostaa tasaisemmalta)",
+            "equalPower": "Yhtä tehokas (ei pudotusta kappaleiden välillä)"
+          }
+        },
+        "dynamicRange": {
+          "label": "Logaritminen alue"
+        },
+        "streamUrlOnly": {
+          "label": "Käytä aina striimin URL-osoitetta",
+          "description": "Älä koskaan lataa kokonaista kappaleetta muistiin. Selaimessa se striimataan sen sijaan. Koskee vasta ladattuja kappaleita."
+        }
       }
     },
     "disable-autoplay": {
@@ -561,27 +568,20 @@
       "name": "Poista automaattinen toisto käytöstä",
       "settings": {
         "applyOnce": {
-          "label": "Käytetään vain käynnistäessä"
+          "label": "Käytetään vain käynnistäessä",
+          "description": "Pysäytä vain ensimmäinen kappale sovelluksen käynnistymisen jälkeen ja jatka sitten normaalia toistoa."
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "Yritettiin yhdistää vaikka yhteys on jo aktiivinen",
         "connected": "Yhdistetty Discordiin",
         "disconnected": "Katkaistu yhteys Discordiin"
       },
       "description": "Näytä ystävillesi mitä kuuntelet \"Rich Presence\":n avulla",
       "menu": {
-        "auto-reconnect": "Automaatinen uudelleenyhdistys",
         "clear-activity": "Nollaa toiminta",
-        "clear-activity-after-timeout": "Nollaa toiminta aikakatkaisun jälkeen",
-        "connected": "Yhdistetty",
-        "disconnected": "Yhteys katkaistu",
-        "hide-duration-left": "Piilota kappaleen jäljellä oleva kesto",
-        "hide-github-button": "Piilota \"linkki GitHubiin\" -nappi",
         "play-on-application": "Kuuntele palvelussa {{applicationName}}",
-        "set-inactivity-timeout": "Aseta toimettomuuden aikakatkaisu",
         "set-status-display-type": {
           "label": "Tilan teksti",
           "submenu": {
@@ -592,12 +592,6 @@
         }
       },
       "name": "Discord Aktiviteetti (Rich Presence)",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "Anna toimettomuuden aikakatkaisun aika sekunteina:",
-          "title": "Aseta toimettomuuden aikakatkaisu"
-        }
-      },
       "settings": {
         "auto-reconnect": "Yhdistä automaattisesti uudelleen",
         "activity-timeout-enabled": "Tyhjennä tilatieto, kun toisto on keskeytetty",
@@ -605,10 +599,12 @@
         "hide-github-button": "Piilota “View on GitHub” -painike",
         "hide-duration-left": "Piilota jäljellä oleva aika",
         "autoReconnect": {
-          "label": "Yhdistä automaattisesti uudelleen"
+          "label": "Yhdistä automaattisesti uudelleen",
+          "description": "Yhdistä uudelleen automaattisesti, kun Discord käynnistyy tai käynnistetään uudelleen."
         },
         "activityTimeoutEnabled": {
-          "label": "Tyhjennä tilatieto, kun toisto on keskeytetty"
+          "label": "Tyhjennä tilatieto, kun toisto on keskeytetty",
+          "description": "Poista toiminta, kun toisto pysyy pysäytettynä."
         },
         "activityTimeoutSeconds": {
           "label": "Tyhjennä jälkeen"
@@ -628,104 +624,436 @@
             "name": "Kuuntelee: {{applicationName}}",
             "state": "Kuuntelee: {artist}",
             "details": "Kuuntelee: {song title}"
+          },
+          "description": "Mitä jäsenluettelosi tila näyttää toiminnan tyypin jälkeen."
+        },
+        "activityType": {
+          "label": "Toiminnan tyyppi",
+          "options": {
+            "listening": "Kuuntelee",
+            "playing": "Toistaa",
+            "watching": "Katsoo"
           }
+        },
+        "hideWhenPaused": {
+          "label": "Piilota pysäytyksen aikana"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "Nollaa toiminta"
+          "label": "Nollaa toiminta",
+          "description": "Poista toiminta seuraavaan kappaleeseen asti tai kunnes toisto jatkuu."
+        },
+        "connect": {
+          "label": "Yhdistä",
+          "description": "Yhdistä Discordiin nyt sen sijaan, että odottaisit seuraavaa uudelleenyritystä."
         }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "message": "Äh! Pahoittelut, lataus epäonnistui…",
-            "title": "Virhe latauksessa!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "detail": "({{playlistSize}} kappaletta)",
-            "message": "Lataa Soittolista {{playlistTitle}}",
-            "title": "Lataus aloitettu"
-          }
-        },
         "feedback": {
-          "conversion-progress": "Muunnetaan: {{percent}}%",
-          "converting": "Muuntaa…",
-          "done": "Valmis: {{filePath}}",
-          "download-info": "Ladataan {{artist}} -{{title}} [{{videoId}}",
-          "download-progress": "Latauksen edistyminen: {{percent}}%",
-          "downloading": "Ladataan…",
-          "downloading-counter": "Ladataan {{current}}/{{total}}…",
-          "downloading-playlist": "Ladataan soittolistaa \"{{playlistTitle}}\" {{playlistSize}} kappaletta ({{playlistId}})",
-          "error-while-downloading": "Virhe ladattaessa \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Kansio {{playlistFolder}} on jo olemassa",
-          "getting-playlist-info": "Haetaan soittolistan tietoja…",
-          "loading": "Ladataan…",
-          "playlist-has-only-one-song": "Soittolistalla on vain yksi kappale, se ladataan suoraan",
-          "playlist-id-not-found": "Soittolistan tunnistetta ei löytynyt",
           "playlist-is-empty": "Soittolista on tyhjä",
-          "playlist-is-mix-or-private": "Virhe haettaessa soittolista tietoja: varmista ettei soittolista ole yksityinen tai \"Miksattu sinulle\" soittolista\n\n{{error}}",
-          "preparing-file": "Valmistellaan tiedostoa…",
-          "saving": "Tallennetaan…",
-          "trying-to-get-playlist-id": "Yritetään hakea soittolistan tunnistetta: {{playlistId}}",
-          "video-id-not-found": "Videota ei löytynyt",
-          "writing-id3": "Kirjoitetaan ID3-tunnisteita…",
           "ffmpeg-missing": "FFmpegiä ei löytynyt. Asenna FFmpeg ja varmista, että `ffmpeg` löytyy PATH-ympäristömuuttujasta, jotta voit ladata tässä muodossa."
         }
       },
       "description": "Lataa MP3- tai lähdetiedoston suoraan käyttöliittymästä",
       "menu": {
-        "choose-download-folder": "Valitse latauskansio",
-        "download-finish-settings": {
-          "label": "Lataa toiston päätyttyä",
-          "prompt": {
-            "last-percent": "x prosentin jälkeen",
-            "last-seconds": "Viimeiset x sekuntia",
-            "title": "Määritä milloin ladata"
-          },
-          "submenu": {
-            "advanced": "Edistynyt",
-            "enabled": "Päällä",
-            "mode": "Aikatila",
-            "percent": "Prosentti",
-            "seconds": "Sekuntia"
-          }
-        },
         "download-playlist": "Lataa soittolista",
-        "presets": "Esiasetukset",
-        "skip-existing": "Ohita olemassa olevat tiedostot"
+        "download-album": "Lataa albumi"
       },
       "name": "Lataaja",
-      "renderer": {
-        "can-not-update-progress": "Edistystä ei voida päivittää"
-      },
       "templates": {
         "button": "Lataa"
       },
       "settings": {
-        "finish-folder": "Valmiiden latausten kansio",
-        "finish-folder-description": "Jätä asettamatta, jos haluat käyttää yllä olevaa latauskansiota."
+        "format": {
+          "label": "Muoto",
+          "options": {
+            "mp3": "MP3 (parhaat yhteensopivuudet)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (paras laatu kokoon nähden)",
+            "source": "Suoraan striimattuna (ei muunnosta)",
+            "custom": "Mukautettu"
+          }
+        },
+        "template": {
+          "label": "Tiedoston nimi",
+          "description": "yt-dlp:n tulostemalli, esim. %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "Luo albumeille ja soittolistoille oma kansionsa"
+        },
+        "skipExisting": {
+          "label": "Jätä väliin kappaleet, jotka on jo ladattu"
+        },
+        "squareCover": {
+          "label": "Leikkaa kannet neliömäisiksi"
+        },
+        "autoDownload": {
+          "label": "Lataa kaikki, mitä kuuntelen",
+          "description": "Tallentaa jokaisen kappaleen hieman ennen sen päättymistä."
+        },
+        "autoDownloadSeconds": {
+          "label": "…näin kauan ennen loppua"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "yt-dlp-ohjelman polku.",
+          "placeholder": "Löydetty automaattisesti"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "ffmpeg:n tai sen kansion polku; yt-dlp tarvitsee sen äänen muuntamiseen.",
+          "placeholder": "Löydetty automaattisesti"
+        },
+        "downloadFolder": {
+          "label": "Latauskansio",
+          "description": "Jätä tyhjäksi käyttääksesi latauskansiota, kuten pear-desktopissa.",
+          "placeholder": "Downloads"
+        },
+        "playlistMaxItems": {
+          "label": "Kappaleita soittolistaa kohden",
+          "description": "0 tarkoittaa rajoitusta ei ole."
+        },
+        "autoDownloadMode": {
+          "label": "Kun",
+          "options": {
+            "seconds": "Loppua lähellä",
+            "percent": "Kun osa on soitettu"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…kun tätä määrää on soitettu"
+        },
+        "autoDownloadFolder": {
+          "label": "Kansio näille tiedostoille",
+          "description": "Jätä tyhjäksi käyttääksesi latauskansiota.",
+          "placeholder": "Latauskansio"
+        },
+        "customArgs": {
+          "label": "ffmpeg-argumentit",
+          "description": "Lähetetään ffmpeg:lle muuntamisen yhteydessä, esim. -b:a 320k.",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "Laajennus",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis tai wav; tyhjä arvo säilyttää suoratoistomuodon.",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "Lataa tiliäni avulla",
+          "description": "Näin lataukset pääsevät yksityisiin soittolistoille, tykätyille kappaleille ja ikärajoitetuille kappaleille, aivan kuten pear-desktopissa."
+        },
+        "engine": {
+          "label": "Lataa avulla",
+          "description": "Sisäänrakennettu lataaja ei tarvitse muuta ohjelmaa; yt-dlp hoitaa kappaleet, joita se ei pysty hankkimaan. Mukautettu muoto käyttää aina yt-dlp:ää.",
+          "options": {
+            "auto": "Ensin sisäänrakennettu lataaja, sitten yt-dlp",
+            "yt-dlp": "Vain yt-dlp"
+          }
+        },
+        "lyrics": {
+          "label": "Lisää sanoitukset tiedostoihin",
+          "description": "Käyttää käytettävissä ollessaan synced-lyricsin tarjoajajärjestystä ja sen jälkeen LRCLibia. Vain sisäänrakennettu lataaja lisää niitä."
+        },
+        "lyricsFile": {
+          "label": "Tallenna myös synkronoidut sanoitukset .lrc-tiedostona kappaleen viereen"
+        },
+        "archive": {
+          "label": "…vaikka niiden tiedostot olisi nimetty uudelleen",
+          "description": "Muistaa, mitä kappaleittain on ladattu kansioon, luettelossa siellä (yt-dlp:n latausarkisto)."
+        },
+        "replayGain": {
+          "label": "Lisää ReplayGain-tunnisteet",
+          "description": "Mittaa kunkin kappaleen äänenvoimakkuuden, jotta soittimet voivat tasata sitä; ääni säilyy ennallaan. Käy MP3:n ja Opuksen kanssa sisäänrakennetulla lataajalla."
+        },
+        "notifyWhenHidden": {
+          "label": "Ilmoita minulle, kun lataus valmistuu ikkunan ollessa piilotettuna"
+        },
+        "offline": {
+          "label": "Toista ladatut kappaleet verkkojen ulkopuolella",
+          "description": "Kirjaston Lataukset-sivulla voit toistaa ladattuja kappaleita ilman internet-yhteyttä (kappaleet, jotka sisäänrakennettu lataaja tallentaa). Sivuston omat Premium-lataukset lakkaavat toimimasta, kun tämä on päällä."
+        },
+        "exportFiles": {
+          "label": "Tallenna kappaleet latauskansioon",
+          "description": "Kun tämä on pois päältä, ladatut kappaleet pysyvät sovelluksessa, ja Lataukset-sivu toistaa ne verkko-yhteyden ollessa poissa, kunnes vie ne Lataukset-listasta. Vain yt-dlp:n avulla saatavat kappaleet tallennetaan aina kansioon."
+        },
+        "showButton": {
+          "label": "Näytä Lataukset-kohde sivupalkissa",
+          "description": "Poista tämä käytöstä, jotta sivupalkki pysyy siistinä; Ctrl/Cmd+J ja sovelluksen valikko avaavat silti Lataukset-kohdan."
+        },
+        "showPlayerButton": {
+          "label": "Näytä latauspainike toistopalkissa",
+          "description": "Poista tämä käytöstä piilottaaksesi painikkeen toiston ohjauspainikkeiden vierestä; lataukset toimivat edelleen sovelluksen valikon kautta."
+        }
+      },
+      "errors": {
+        "starting": "lataaja käynnistyy yhä",
+        "nothing-playing": "mitään ei toisteta",
+        "yt-dlp-not-found": "yt-dlp:ää ei löydetty polusta “{{path}}”. Korjaa sen polku asetuksissa tai tyhjennä se, jotta yt-dlp latautuu automaattisesti.",
+        "ffmpeg-broken": "yt-dlp ei pysty käyttämään ladattua ffmpeg:ää.",
+        "unsupported": "{{tool}}:ia ei voida ladata automaattisesti tälle tietokoneelle. Asenna se itse ja määritä sen polku lataajan asetuksissa.",
+        "install-failed": "Ei onnistunut ladata {{tool}}:ia ({{error}}).",
+        "offline": "Tarkista internet-yhteytesi ja yritä uudelleen.",
+        "manual": "Yritä uudelleen myöhemmin tai asenna {{tool}} itse ja määritä sen polku lataajan asetuksissa.",
+        "ffmpeg-not-usable": "yt-dlp ei pysty käyttämään ffmpeg:ää polusta “{{path}}”. Korjaa sen polku asetuksissa tai tyhjennä se.",
+        "update-missing": "yt-dlp:ää ei ole vielä ladattu; se tapahtuu ensimmäisellä käyttökerralla.",
+        "update-external": "Tämä yt-dlp on {{source}}; päivitä se samalla tavalla kuin se asennettiin."
+      },
+      "setup": {
+        "extracting": "Pakataan {{tool}}…",
+        "verifying": "Tarkistetaan {{tool}}…",
+        "downloading": "Ladataan {{tool}}:ia… {{percent}}%",
+        "toast": "Ladataan {{tool}}:ia, jota tarvitaan kappaleiden tallentamiseen. Tämä tapahtuu vain kerran.",
+        "both-missing": "yt-dlp ja ffmpeg eivät ole asennettuna; ne ladataan ensimmäisellä kerralla, kun lataat kappaleen.",
+        "missing": "{{tool}} ei ole asennettuna; se ladataan ensimmäisellä kerralla, kun lataat kappaleen.",
+        "source-configured": "asetettu asetuksissa",
+        "source-system": "asennettu tälle tietokoneelle",
+        "source-managed": "ladataan automaattisesti",
+        "ready": "Käytössä yt-dlp {{version}} ({{ytDlpSource}}) ja ffmpeg ({{ffmpegSource}}).",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "sisäänrakennettu ffmpeg",
+        "fallback-ready": "yt-dlp ({{source}}) ottaa tehtävän hoitoon, jos se epäonnistuu",
+        "fallback-missing": "yt-dlp ladataan, jos se epäonnistuu",
+        "ready-built-in": "Ladataan sisäänrakennetulla latausohjelmalla ja muunnetaan ohjelmalla {{converter}}; {{fallback}}."
+      },
+      "progress": {
+        "converting": "Muunnetaan kappalea “{{title}}” – {{percent}}%",
+        "starting": "Aloitetaan kappaleen “{{title}}” toistamista",
+        "downloading": "Ladataan kappalea “{{title}}” – {{percent}}%",
+        "queued": "{{count}} lisää jonossa"
+      },
+      "toast": {
+        "queued": "Kappale “{{title}}” lisätty jonoon",
+        "cannot-download": "Ei voi ladata: {{error}}",
+        "nothing-playing": "Toista jotakin, jotta se ladattaisiin",
+        "cancelled": "Lataus peruutettiin",
+        "failed": "Lataus epäonnistui: {{error}}",
+        "saved-many": "Tallennettiin {{count}} kappaletta kohteesta “{{title}}”",
+        "saved": "Tallennettiin “{{title}}”",
+        "show": "Näytä",
+        "downloads": "Lataukset",
+        "cannot-export": "Ei voi tallentaa kansioon: {{error}}"
+      },
+      "labels": {
+        "album": "albumi",
+        "playlist": "soittolista"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "Avaa latauskansio"
+        },
+        "updateYtDlp": {
+          "label": "Päivitä yt-dlp",
+          "description": "Tarkistaa nyt, onko yt-dlp:stä saatavilla uudempi versio (kun latausohjelma on ladannut sen)."
+        },
+        "cancel": {
+          "label": "Peru kaikki lataukset"
+        },
+        "openDownloads": {
+          "label": "Näytä lataukset"
+        },
+        "chooseFolder": {
+          "label": "Valitse latauskansio",
+          "description": "Pyydää valitsemaan kansion sen sijasta, että sen polku kirjoitettaisiin."
+        },
+        "chooseFinishFolder": {
+          "label": "Valitse automaattisten latausten kansiota",
+          "description": "Pyydää valitsemaan kansion, johon automaattiset lataukset tallennetaan, sen sijasta että sen polku kirjoitettaisiin."
+        }
+      },
+      "downloads": "Lataukset",
+      "popover": {
+        "show": "Näytä kansiossa",
+        "time": {
+          "seconds": "{{count}} s",
+          "minutes": "{{count}} min",
+          "hours": "{{hours}} h {{minutes}} min"
+        },
+        "exporting": "Tallennetaan latauskansioon…",
+        "export": "Tallenna latauskansioon"
+      },
+      "page": {
+        "queue": "Latausjono"
+      },
+      "queue": {
+        "count": "{{done}} kohteesta {{total}}",
+        "waiting": "Odottaa",
+        "downloading": "Ladataan",
+        "paused": "Keskeytetty",
+        "cancelled": "Lataus peruutettiin",
+        "failed": "Lataus epäonnistui",
+        "all-done": "Kaikki lataukset valmistuivat",
+        "empty": "Mitään ei ole vielä ladattu",
+        "failed-count": "{{count}} epäonnistui",
+        "waiting-count": "{{count}} lisää jonossa",
+        "view-all": "Näytä kaikki",
+        "resume-all": "Jatka kaikkia",
+        "pause-all": "Keskeytä kaikki",
+        "resume": "Jatka",
+        "pause": "Keskeytä",
+        "dismiss": "Sulje",
+        "collapse": "Piilota lataukset",
+        "expand": "Näytä lataukset",
+        "open-folder": "Avaa kansio",
+        "legend": {
+          "download": "Lataa",
+          "convert": "Jälkikäsittely"
+        },
+        "retry-failed": "Yritä uudelleen epäonnistuneen jälkeen",
+        "resume-hint": "Jatka keskeytetyltä kohdalta",
+        "saved-one": "1 kappale tallennettu",
+        "saved-many": "{{count}} kappaletta tallennettu",
+        "starting": "Aloitetaan",
+        "converting": "Muunnetaan",
+        "left": "{{time}} jäljellä",
+        "cancelled-short": "Peruttu",
+        "failed-short": "Epäonnistui",
+        "retry": "Yritä uudelleen",
+        "remove": "Poista",
+        "cancel": "Peruuta",
+        "album": "Albumi",
+        "playlist": "Soittolista",
+        "finished": "{{count}} valmis",
+        "hide": "Piilota",
+        "show-finished": "Näytä",
+        "clear": "Tyhjennä",
+        "in-app": "Sovelluksessa",
+        "cancel-list": "Peruuta “{{title}}”",
+        "downloading-title": "Ladataan {{title}}"
       }
     },
     "equalizer": {
       "description": "Lisää taajuuskorjaimen toistimeen",
       "menu": {
         "presets": {
-          "label": "Pohjat",
           "list": {
             "bass-booster": "Bassonlisääjä"
           }
-        }
+        },
+        "bypass": "Ohita tasoitin"
       },
-      "name": "Taajuuskorjain"
+      "name": "Taajuuskorjain",
+      "settings": {
+        "preset": {
+          "label": "Esiasetus"
+        },
+        "preamp": {
+          "label": "Esivahvistin (vanha versio)"
+        },
+        "band32": {
+          "label": "32 Hz (vanha versio)"
+        },
+        "band64": {
+          "label": "64 Hz (vanha versio)"
+        },
+        "band125": {
+          "label": "125 Hz (vanha versio)"
+        },
+        "band250": {
+          "label": "250 Hz (vanha versio)"
+        },
+        "band500": {
+          "label": "500 Hz (vanha versio)"
+        },
+        "band1000": {
+          "label": "1 kHz (vanha versio)"
+        },
+        "band2000": {
+          "label": "2 kHz (vanha versio)"
+        },
+        "band4000": {
+          "label": "4 kHz (vanha versio)"
+        },
+        "band8000": {
+          "label": "8 kHz (vanha versio)"
+        },
+        "band16000": {
+          "label": "16 kHz (vanha versio)"
+        },
+        "filters": {
+          "label": "Lisäsuodattimet (edistynyt)",
+          "description": "Biquad-suodattimien JSON-luettelo, jotka on lisätty kaistojen rinnalle samalla tavalla kuin pear-desktopissa, esim. [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "Käytössä",
+        "band-reset": "Nollaa kaista:",
+        "confirm-delete": "Poistatko tämän esiasetuksen?",
+        "confirm-replace": "Tämän niminen esiasetus on jo olemassa. Korvaatko sen?",
+        "curve-help": "Napsauta ja vedä: taajuus / vahvistus · Vedä Shift-painettuna: Q · Kaksoisnapsauta: nollaa kaista",
+        "curve-label": "Ekvalisaattorikäyrän esikatselu",
+        "custom": "Kustomoitu",
+        "delete": "Poista esiasetus",
+        "deleted": "Poistettu esiasetus:",
+        "export": "Vie",
+        "exported": "Esiasetukset vietiin.",
+        "flat": "Tasainen",
+        "frequency": "Taajuus",
+        "gain": "Vahvistus",
+        "gain-number": "Vahvistuksen arvo",
+        "gains-reset": "Kaikkien kaistojen vahvistukset nollattiin.",
+        "high-shelf": "Korkea hylly",
+        "import": "Tuo",
+        "import-empty": "Tiedosto ei sisältänyt yhtäkään pätevää esiasetusta.",
+        "import-error": "Etua asetus tiedostoa ei voitu lukea.",
+        "imported": "Tuodut esiasetukset:",
+        "low-shelf": "Matala hylly",
+        "name-exists": "Esiasetus tällä nimellä on jo olemassa.",
+        "name-required": "Anna esiasetukselle nimi.",
+        "output-gain": "Lähtövahvistus",
+        "peaking": "Huippusuodatus",
+        "preset-name": "Esiasetuksen nimi",
+        "preset-name-placeholder": "esim. Kuulokkeeni",
+        "q": "Q / kaistanleveys",
+        "recent": "Viimeaikaiset",
+        "rename": "Nimeä uudelleen",
+        "renamed": "Uudelleennimetty esiasetus:",
+        "reset-band": "Nollaa kaista",
+        "reset-done": "Tasakorjain palautetaan tasoksi.",
+        "reset-eq": "Nolla EQ",
+        "reset-gains": "Nollaa vahvistukset",
+        "reserved-name": "Tämä nimi on varattu sisäänrakennetulle esiasetukselle.",
+        "save-current": "Tallenna nykyinen",
+        "saved": "Tallennettu esiasetus:",
+        "select-user-preset": "Valitse ensin jokin tallentamistasi esiasetuksista.",
+        "bypass": {
+          "label": "Ohitus",
+          "description": "Lähetää äänen läpi muuttumattomana säilyttäen samalla asetuksesi."
+        },
+        "outputGainDb": {
+          "label": "Lähtövahvistus",
+          "description": "Säädä suodattimien jälkeen dB:ssä. Pienennä arvoa välttääksesi leikkaantumisen vahvistettaessa kaistoja."
+        },
+        "bands": {
+          "label": "Kaistat"
+        },
+        "recentPresets": {
+          "label": "Viimeisimmät esiasetukset"
+        },
+        "userPresets": {
+          "label": "Käyttäjäesiasetukset"
+        },
+        "output-gain-number": "Lähtövahvistus desibeleissä",
+        "close": "Sulje tasoitin",
+        "presets-full": "Voit tallentaa enintään {{max}} esiasetusta.",
+        "export-empty": "Vientiä varten ei ole vielä esiasetuksia.",
+        "import-full": "Ei tilaa enempää esiasetuksille.",
+        "low-pass": "Alatasosuodatin",
+        "high-pass": "Ylitasosuodatin",
+        "band-pass": "Kaistasuodatin",
+        "notch": "Notch-suodatin",
+        "all-pass": "Kaikkiläpäisevä suodatin",
+        "type": "Tyyppi"
+      },
+      "actions": {
+        "open": {
+          "label": "Avaa tasoitin",
+          "description": "Muokkaa käyrää ja kaistoja sekä hallitse esiasetuksia."
+        }
+      }
     },
     "exponential-volume": {
       "description": "Tekee äänenvoimakkuuden säätimestä eksponentiaalisen, jotta matalampien äänenvoimakkuuksien valinta on helpompaa.",
@@ -733,24 +1061,26 @@
     },
     "in-app-menu": {
       "description": "Antaa valikkopalkeille hienon tumman tai albumin värisen ulkonäön",
+      "name": "Sovelluksen sisäinen valikko",
       "menu": {
-        "hide-dom-window-controls": "Piilota ikkunan DOM ohjaimet"
+        "application-menu": "Sovellusvalikko"
       },
-      "name": "Sovelluksen sisäinen valikko"
+      "settings": {
+        "windowControls": {
+          "label": "Näytä ikkunan painikkeet",
+          "description": "Pienennä, maksimoi ja sulje Linuxissa. Poista käytöstä, jos ikkunanhallintasi tarjoaa oman vaihtoehdon."
+        }
+      },
+      "window": {
+        "maximize": "Maksimoi",
+        "minimize": "Pienennä",
+        "close": "Sulje",
+        "restore": "Palauta"
+      }
     },
     "lumiastream": {
       "description": "Lisää tuen Lumia Stream -palvelulle",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Lisää tuen useimpien kappaleiden sanoituksille",
-      "menu": {
-        "romanized-lyrics": "Latinaistetut sanoitukset"
-      },
-      "name": "Lyrics Genius",
-      "renderer": {
-        "fetched-lyrics": "Sanoitukset haettu Geniukselle"
-      }
     },
     "music-together": {
       "description": "Jaa soittolista muiden kanssa. Kun isäntä soittaa kappaleen, kaikki muut kuulevat saman kappaleen",
@@ -777,7 +1107,6 @@
         },
         "set-permission": "Muuta hallintaoikeuksia",
         "status": {
-          "disconnected": "Yhteys katkaistu",
           "guest": "Yhdistetty vieraana",
           "host": "Yhdistetty isäntänä"
         },
@@ -822,7 +1151,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Kappaleen lisääminen epäonnistui",
         "closed": "Music Together suljettu",
         "disconnected": "\"Music Together\" yhteys katkaistu",
         "host-failed": "Music Together -istunnon isännöinti epäonnistui",
@@ -831,12 +1159,36 @@
         "join-failed": "Music Together -istuntoon liittyminen epäonnistui",
         "joined": "Liityttiin Music Together -istuntoon",
         "permission-changed": "Music Together -istunnon oikeuksia muutettiin \"{{permission}}\"",
-        "remove-song-failed": "Kappaleen poistaminen epäonnistui",
         "user-connected": "{{name}} liittyi Music Together -istuntoon",
         "user-disconnected": "{{name}} poistui Music Together -istunnosta",
         "diagnostics-copied": "Diagnostiikan yhteenveto kopioitu leikepöydälle",
         "diagnostics-copy-failed": "Diagnostiikkayhteenvedon kopiointi epäonnistui",
         "diagnostics-running": "Odota, että yhteystesti valmistuu"
+      },
+      "settings": {
+        "displayName": {
+          "label": "Nimesi",
+          "description": "Näytetään muille istunnon aikana, kun et ole kirjautunut sisään; kirjautumisen jälkeen näytetään tilisi nimi.",
+          "placeholder": "Vieras 1234"
+        },
+        "defaultPermission": {
+          "label": "Mitä vieraat voivat tehdä",
+          "description": "Uusien istuntojen oletusarvo; voit muuttaa sitä milloin tahansa isännöinnin aikana.",
+          "options": {
+            "host-only": "Kuuntele vain",
+            "playlist": "Muuta jonoa",
+            "all": "Täysi hallinta"
+          }
+        },
+        "iceServers": {
+          "label": "STUN- ja TURN-palvelimet",
+          "description": "Yksi per rivi: `stun:host:port` tai välityspalvelimelle `turn:host:port|käyttäjänimi|tunnistetiedot`. Käytetään uusissa istunnoissa ja yhteyden testissä."
+        }
+      },
+      "ui": {
+        "close": "Sulje",
+        "join": "Liity",
+        "cancel": "Peruuta"
       }
     },
     "navigation": {
@@ -848,6 +1200,16 @@
         },
         "forward": {
           "title": "Siirry seuraavalle sivulle"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "Sijoitus",
+          "description": "Paikka, jossa takaisin- ja eteenpäin-painikkeet sijaitsevat. pear-desktop sijoittaa ne yläpalkin oikealle puolelle.",
+          "options": {
+            "left": "Yläpalkki, vasen",
+            "right": "Yläpalkki, oikea"
+          }
         }
       }
     },
@@ -870,9 +1232,64 @@
         },
         "priority": "Ilmoitusten tärkeys",
         "toast-style": "Ponnahdusilmoitusten tyyli",
-        "unpause-notification": "Näytä ilmoitus toistamisen yhteydessä"
+        "unpause-notification": "Näytä ilmoitus toistamisen yhteydessä",
+        "title": "Ilmoitukset…"
       },
-      "name": "Ilmoitukset"
+      "name": "Ilmoitukset",
+      "settings": {
+        "unpauseNotification": {
+          "label": "Ilmoita myös jatkamisen yhteydessä"
+        },
+        "urgency": {
+          "label": "Etusijaluokitus",
+          "description": "Vain Linux: kuinka näkyvästi työpöytä näyttää sen.",
+          "options": {
+            "low": "Matala",
+            "normal": "Normaali",
+            "critical": "Korkea"
+          }
+        },
+        "interactive": {
+          "label": "Toistopainikkeet",
+          "description": "Windows ja macOS: edellinen, toista/pysäytä ja seuraava -painikkeet ilmoituksessa."
+        },
+        "refreshOnPlayPause": {
+          "label": "Päivitä ilmoituksen toista/pysäytä -toiminnon jälkeen",
+          "description": "Näytä se uudelleen vastakkaisella painikkeella sen toista/pysäytä -painikkeen käytön jälkeen."
+        },
+        "toastStyle": {
+          "label": "Toast-tyyli",
+          "description": "Miltä painikkeilla varustettu ilmoitus näyttää.",
+          "options": {
+            "logo": "Logo",
+            "banner_centered_top": "Banneri keskellä ylhäällä",
+            "hero": "Sankari",
+            "banner_top_custom": "Yläbanneri, mukautettava",
+            "banner_centered_bottom": "Keskialabanneri",
+            "banner_bottom": "Alabanneri",
+            "legacy": "Perintö"
+          }
+        },
+        "trayControls": {
+          "label": "Avaa ja sulje se alustakuvakkeesta",
+          "description": "Klikkaamalla alustakuvaketta ilmoitus näytetään tai piilotetaan; kaksoisklikkauksella ikkuna näytetään tai piilotetaan."
+        },
+        "hoverControls": {
+          "label": "Pienoissoitin alustakuvakkeella kohdistettaessa",
+          "description": "Kohdista alustakuvaketta nähdäksesi kansi sekä edellinen-, toista/pysäytä- ja seuraava-painikkeet."
+        },
+        "hideButtonText": {
+          "label": "Piilota painikkeiden teksti",
+          "description": "Windows: näytä ilmoituksen painikkeissa vain kuvakkeet."
+        }
+      },
+      "playing": "Toistetaan",
+      "buttons": {
+        "previous": "Edellinen",
+        "play": "Toista",
+        "pause": "Pysäytä",
+        "next": "Seuraava"
+      }
     },
     "performance-improvement": {
       "description": "Paranna suorituskykyä käyttämällä kokeellisia skriptejä",
@@ -883,25 +1300,11 @@
       "menu": {
         "always-on-top": "Aina päällimmäisenä",
         "hotkey": {
-          "label": "Pikanäppäin",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "Pikanäppäin"
-            },
-            "label": "Valitse pikanäppäin \"kuva kuvassa\" -tilan kytkemiseksi",
-            "title": "\"Kuva kuvassa\" -tilan pikanäppäin"
-          }
+          "label": "Pikanäppäin"
         },
         "save-window-position": "Tallenna ikkunan sijainti",
         "save-window-size": "Tallenna ikkunan koko",
-        "use-native-pip": "Käytä selaimen natiivia \"Kuva kuvassa\" -tilaa",
-        "prompt": {
-          "title": "Kuva kuvassa",
-          "label": "Määritä Kuva kuvassa -pikanäppäin",
-          "keybind-options": {
-            "hotkey": "Pikanäppäin kuva kuvassa -tilan vaihtamiseen"
-          }
-        }
+        "use-native-pip": "Käytä selaimen natiivia \"Kuva kuvassa\" -tilaa"
       },
       "name": "Kuva kuvassa",
       "templates": {
@@ -909,10 +1312,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "Pikanäppäin"
+          "label": "Pikanäppäin",
+          "description": "Toimii, kun ikkuna on aktiivinen."
         },
         "useNativePiP": {
-          "label": "Käytä selaimen natiivia \"Kuva kuvassa\" -tilaa"
+          "label": "Käytä selaimen natiivia \"Kuva kuvassa\" -tilaa",
+          "description": "Näyttää vain videon. Poista valinta pienentääksesi koko ikkunan, myös ohjaukset mukaan lukien."
         },
         "alwaysOnTop": {
           "label": "Aina päällimmäisenä"
@@ -928,42 +1333,31 @@
     "playback-speed": {
       "description": "Kuuntele nopeasti, kuuntele hitaasti! Lisää säätimen, jolla voit säätää kappaleen toistonopeutta",
       "name": "Toistonopeus",
-      "templates": {
-        "button": "Nopeus"
-      },
       "menu": {
         "no-preserves-pitch": "Poista sävelkorkeuden säilytys käytöstä"
-      }
+      },
+      "settings": {
+        "speed": {
+          "label": "Nopeus"
+        },
+        "preservePitch": {
+          "label": "Säilytä äänenvoimakkuus",
+          "description": "Off: nopeammat äänet ovat korkeampia, kuten vinyylilevyllä."
+        }
+      },
+      "title": "Toistonopeus"
     },
     "precise-volume": {
       "description": "Säädä äänenvoimakkuutta tarkasti hiiren rullaa tai pikanäppäimiä käyttäen. Kustomoidulla käyttöliittymällä ja säädettävällä äänenvoimakkuuden porrastuksella",
       "menu": {
         "arrows-shortcuts": "Paikallinen nuolinäppäinohjaus",
-        "custom-volume-steps": "Aseta mukautettu äänenvoimakkuuden porrastus",
-        "global-shortcuts": "Yleiset pikanäppäimet"
+        "open": "Äänenvoimakkuuden asetukset…"
       },
       "name": "Tarkka äänenvoimakkuus",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "Vähennä äänenvoimakkuutta",
-            "increase": "Lisää äänenvoimakkuutta"
-          },
-          "label": "Valitse yleiset äänenvoimakkuuden pikanäppäimet:",
-          "title": "Globaalit äänenvoimakkuusnäppäimet"
-        },
-        "volume-steps": {
-          "label": "Valitse äänenvoimakkuuden suurennus-/pienennysaskeleet",
-          "title": "Äänenvoimakkuusaskeleet"
-        }
-      },
       "settings": {
         "steps": {
           "label": "Äänenvoimakkuuden askel"
         },
-        "arrows-shortcut": "Nuolinäppäinoikotiet",
-        "shortcut-up": "Yleispikanäppäin: äänenvoimakkuus ylös",
-        "shortcut-down": "Yleispikanäppäin: äänenvoimakkuus alas",
         "arrowsShortcut": {
           "label": "Nuolinäppäinoikotiet"
         },
@@ -972,25 +1366,30 @@
         },
         "volumeDown": {
           "label": "Yleispikanäppäin: äänenvoimakkuus alas"
+        },
+        "wheel": {
+          "label": "Selaa toistimen yli vaihtaa äänenvoimakkuutta"
+        },
+        "showHud": {
+          "label": "Näytä äänenvoimakkuus sitä muutettaessa"
+        },
+        "savedVolume": {
+          "label": "Tallennettu äänenvoimakkuus"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "Nykyinen laatu: {{quality}}",
-            "message": "Valitse videon laatu:",
-            "title": "Valitse videon laatu"
-          }
-        }
-      },
       "description": "Salli videon laadun muuttaminen videon päällä näkyvällä painikkeella",
       "name": "Videonlaadunmuuttaja",
       "renderer": {
         "quality-settings-button": {
           "label": "Avaa toistimen laadun muuttaja"
         }
+      },
+      "popover": {
+        "heading": "Laatu",
+        "auto": "Auto",
+        "unavailable": "Ei saatavilla tälle kappaleelle"
       }
     },
     "scrobbler": {
@@ -998,80 +1397,93 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "Last.fm-varmennus epäonnistui\nPiilota ponnahdusikkuna kunnes käynnistät ohjelman uudelleen.",
             "title": "Todennus epäonnistui"
+          },
+          "not-authorized": {
+            "message": "Pear Desktopia ei ole valtuutettu Last.fm-palvelussa",
+            "detail": "Scrobblaus Last.fm-palveluun pysyy pois käytöstä, kunnes valtuutat sen. Poista Last.fm-valinta käytöstä ja ota se uudelleen käyttöön kokeillaksesi jälleen."
           }
-        },
-        "invalid-regex": {
-          "title": "Virheellinen säännöllinen lauseke",
-          "message": "Rivillä {{line}} oleva säännöllinen lauseke on virheellinen: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "Last.fm API:n asetukset"
-        },
-        "listenbrainz": {
-          "token": "Syötä ListenBrainz-käyttötunnus (token)",
-          "api-root": "ListenBrainz-API-osoite"
-        },
         "scrobble-alternative-title": "Käytä vaihtoehtoisia otsikoita",
         "scrobble-other-media": "Jaa muuta mediaa",
         "scrobble-alternative-artist": "Käytä vaihtoehtoisia artisteja",
         "regex-filters": "Säännöllisten lausekkeiden suodattimet",
         "use-musicbrainz": "Käytä MusicBrainzia metatietojen korjaamiseen",
-        "musicbrainz-email": "MusicBrainz-yhteyssähköposti"
+        "musicbrainz-email": "MusicBrainz-yhteyssähköposti",
+        "toggle-lastfm": "Kytke Last.fm päälle ja pois",
+        "toggle-listenbrainz": "Kytke ListenBrainz päälle ja pois",
+        "open-settings": "Scrobblausasetukset"
       },
       "name": "Jakaja",
-      "prompt": {
-        "lastfm": {
-          "api-key": "Last.fm:n API-avain",
-          "api-secret": "Last.fm:n API-salaisuus"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "Syötä ListenBrainz käyttötunnuksesi (token):",
-            "title": "ListenBrainz-käyttötunnus"
-          },
-          "api-root": {
-            "label": "Anna API:n perusosoite:",
-            "title": "ListenBrainz-API-osoite"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "Anna yksi säännöllinen lauseke per rivi:"
-        },
-        "musicbrainz-email": {
-          "title": "MusicBrainz-yhteyssähköposti",
-          "label": "Anna sähköposti MusicBrainz-APIa varten:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "Last.fm-API-osoite",
-        "musicbrainz-email-description": "Käytetään yhteystietona MusicBrainz-APIssa; vaaditaan MusicBrainz-metatietojen korjaamiseen"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "Käyttöönotto avaa Last.fm-ikkunan Pear Desktopin valtuuttamiseksi."
+        },
+        "lastfmSessionKey": {
+          "label": "Last.fm-istunto",
+          "description": "Täytetään valtuutuksen jälkeen. Tyhjennä se valtuuttaaksesi uudelleen (esim. toisella tilillä)."
+        },
+        "lastfmApiKey": {
+          "label": "Last.fm API-avain"
+        },
+        "lastfmSecret": {
+          "label": "Last.fm API-salaisuus"
+        },
+        "lastfmApiRoot": {
+          "label": "Last.fm API:n juuri"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "ListenBrainz-käyttäjätunniste",
+          "description": "Osoitteesta listenbrainz.org/settings."
+        },
+        "listenbrainzApiRoot": {
+          "label": "ListenBrainz API:n juuri",
+          "description": "Vaihda se yhteensopivaan itse isännöitäväksi palvelimeksi."
+        },
+        "scrobbleOtherMedia": {
+          "label": "Skrobbaa muita videoita",
+          "description": "Skrobbaa myös podcasteja ja käyttäjien lataamia videoita, ei vain kappaleita ja virallisia musiikkivideoita."
+        },
+        "alternativeTitles": {
+          "label": "Käytä vaihtoehtoisia nimiä",
+          "description": "Käytä mieluummin \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063in vaihtoehtoista nimeä, jos sellainen on (esim. alkuperäisen käsikirjoituksen nimet)."
+        },
+        "alternativeArtist": {
+          "label": "Käytä kanonista artistia",
+          "description": "Käytä mieluummin kappaleen ensimmäistä tagia artistina (esim. “DECO*27” sijasta “DECO*27 & marasy”)."
+        },
+        "customRegexFilters": {
+          "label": "Nimi- ja artistisuodattimet",
+          "description": "Säännölliset ilmeet poistetaan sekä nimestä että artistista ennen skrobbausta. Ilme, joka ei koota, jätetään huomiotta."
+        },
+        "useMusicBrainz": {
+          "label": "Tarkista MusicBrainzista",
+          "description": "Etsi kappale MusicBrainzista ja skrobbaa sen nimi ja artisti. Tulokset välimuistetaan; hidas palvelin ei koskaan pidätä skrobbausta pitkään."
+        },
+        "musicBrainzEmail": {
+          "label": "MusicBrainzin yhteydenotto-sähköposti",
+          "description": "MusicBrainz pyytää API-käyttäjiä tunnistautumaan yhteydenottoosoitteella.",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "Hyväksy Pear Desktopin käyttöoikeus Last.fmissa"
       }
     },
     "shortcuts": {
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "previous": "Edellinen",
-            "next": "Seuraava",
-            "play-pause": "Toisto / Tauko"
-          },
-          "label": "Valitse yleiset pikanäppäimet kappaleiden hallintaan:",
-          "title": "Yleiset pikanäppäimet"
-        }
-      },
       "description": "Mahdollistaa yleisten pikanäppäinten asettamisen toistolle (toisto/tauko/seuraava/edellinen) ja media-OSD:n poistamisen ohittamalla medianäppäimet, Ctrl/CMD + F käyttöönoton etsimiseen, Linux MPRIS -tuen käyttöönoton medianäppäimille, ja mukautetut pikanäppäimet edistyneille käyttäjille",
       "menu": {
-        "override-media-keys": "Ohita medianäppäimet",
         "set-keybinds": "Aseta yleiset kappaleiden hallintanäppäimet"
       },
       "name": "Pikanäppäimet (& MPRIS)",
       "settings": {
-        "global-keybinds": "Globaalit pikanäppäimet (toimivat koko sovelluksessa)",
-        "local-keybinds": "Paikalliset pikanäppäimet (vain ikkunan ollessa kohdistettuna)",
         "playPause": {
           "label": "Toisto / Tauko"
         },
@@ -1091,39 +1503,52 @@
           "label": "Edellinen"
         },
         "overrideMediaKeys": {
-          "label": "Ohita medianäppäimet"
+          "label": "Ohita medianäppäimet",
+          "description": "Toista/pysäytä; seuraava- ja edellinen-näppäimet hallitsevat tätä sovellusta myös silloin, kun toinen soittaja ottaisi ne käyttöön."
+        },
+        "volumeUp": {
+          "label": "Äänenvoimakkuus ylös"
+        },
+        "volumeDown": {
+          "label": "Äänenvoimakkuus alas"
+        },
+        "like": {
+          "label": "Tykkää nykyisestä kappaleesta"
+        },
+        "showWindow": {
+          "label": "Näytä ikkuna"
+        },
+        "dislike": {
+          "label": "Älä tykkää nykyisestä kappaleesta"
+        },
+        "localLike": {
+          "label": "Tykkää nykyisestä kappaleesta"
+        },
+        "localDislike": {
+          "label": "Älä tykkää nykyisestä kappaleesta"
         }
+      },
+      "status": {
+        "not-registered": "Ei pystytty rekisteröimään {{keys}} (epäkelvollinen tai jo toisen sovelluksen käytössä)"
       }
     },
     "tuna-obs": {
       "name": "Tuna OBS",
-      "description": "Integraatio OBS:n Tuna-lisäosan kanssa"
+      "description": "Integraatio OBS:n Tuna-lisäosan kanssa",
+      "settings": {
+        "port": {
+          "label": "Tuna-portti",
+          "description": "Tunan web-palvelimen lähdekoodin portti OBS:ssä."
+        }
+      }
     },
     "video-toggle": {
-      "menu": {
-        "align": {
-          "submenu": {
-            "left": "Vasen",
-            "right": "Oikea",
-            "middle": "Keskellä"
-          },
-          "label": "Tasaus"
-        },
-        "force-hide": "Pakota videovälilehden poisto",
-        "mode": {
-          "label": "Tila",
-          "submenu": {
-            "custom": "Mukautettu vaihto",
-            "disabled": "Pois käytöstä",
-            "native": "Natiivi vaihto"
-          }
-        }
-      },
       "description": "Lisää painikkeen Video/Kappale-tilan vaihtamiseen. Voi myös poistaa koko videovälilehden",
       "name": "Videon Vaihto",
       "templates": {
         "button-song": "Kappale",
-        "button-video": "Video"
+        "button-video": "Video",
+        "group": "Näytä"
       },
       "settings": {
         "mode": {
@@ -1143,8 +1568,16 @@
           }
         },
         "forceHide": {
-          "label": "Pakota videovälilehden poisto"
+          "label": "Pakota videovälilehden poisto",
+          "description": "Jono ja sanoitukset vievät koko toistinosan sivun."
+        },
+        "hideVideo": {
+          "label": "Näytä kannenkuvaa videon sijasta",
+          "description": "Muistetaan, kun käytät kytkintä."
         }
+      },
+      "menu": {
+        "open": "Videon vaihtoasetukset…"
       }
     },
     "audio-only": {
@@ -1154,21 +1587,17 @@
     "clock": {
       "description": "Lisää kello siirtymäpalkkiin",
       "name": "Kello",
-      "menu": {
-        "format": {
-          "label": "Muoto",
-          "display-seconds": "Näytä sekunnit",
-          "24-hour-format": "24 tunnin muoto"
-        }
-      },
       "settings": {
-        "hour-12": "Käytä 12 tunnin muotoa",
         "displaySeconds": {
           "label": "Näytä sekunnit"
         },
         "hour12": {
           "label": "Käytä 12 tunnin muotoa"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "Sekunnin vaihtokytkin",
+        "toggle-24-hour-format": "Kytke 24-tuntimuoto päälle"
       }
     },
     "custom-output-device": {
@@ -1179,8 +1608,25 @@
       "name": "Mukautettu Lähtölaite",
       "prompt": {
         "device-selector": {
-          "label": "Valitse käytettävä lähtömediatoistolaite",
           "title": "Valitse Lähtölaite"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "Laitteenvalitsin toistopalkissa"
+        },
+        "output": {
+          "label": "Lähtölaitte",
+          "description": "Laitteen nimi; valitse se toistopalkin kaiutinpainikkeesta. Tyhjyydessä käytetään järjestelmän oletusarvoa.",
+          "placeholder": "Järjestelmän oletusarvo"
+        }
+      },
+      "system-default": "Järjestelmän oletusarvo",
+      "unnamed-output": "Lähtö {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "Valitse lähtölaite…",
+          "description": "Avaa laiteluettelon toistopalkista."
         }
       }
     },
@@ -1191,17 +1637,23 @@
       },
       "name": "Toiston Palautus",
       "settings": {
-        "stall-timeout": "Toiston pysähtymisen aikakatkaisu",
-        "stall-timeout-description": "Kuinka kauan toisto saa olla edistymättä ennen palautusyritystä",
-        "max-retries": "Uudelleenyritysten enimmäismäärä",
-        "max-retries-description": "Palautusyritysten määrä ennen siirtymistä seuraavaan kappaleeseen"
+        "stallTimeoutMs": {
+          "label": "Jäädytysajan raja-arvo",
+          "description": "Kuinka kauan toisto saa olla edistymättä ennen kuin se käynnistetään uudelleen."
+        },
+        "maxRetries": {
+          "label": "Yrityksiä ohittamisen ennen",
+          "description": "Tämän määrän palautusyritysten jälkeen kappale ohitetaan; yksi sekunti puhdasta toistoa nollaa laskennan."
+        },
+        "logToConsole": {
+          "label": "Tallenna lokitieto konsoliin"
+        }
       }
     },
     "skip-silences": {
       "description": "Ohita automaattisesti kappaleiden hiljaiset kohdat",
       "name": "Ohita Hiljaisuudet",
       "settings": {
-        "only-skip-beginning": "Ohita hiljaisuus vain kappaleen alussa",
         "onlySkipBeginning": {
           "label": "Ohita hiljaisuus vain kappaleen alussa"
         }
@@ -1211,7 +1663,6 @@
       "description": "Ohittaa automaattisesti epämusikaaliset osat, kuten intron/outron tai musiikkivideoiden osat, joissa kappale ei soi",
       "name": "SponsorBlock",
       "settings": {
-        "categories": "Ohitettavat osiot",
         "category": {
           "sponsor": "Sponsori",
           "intro": "Intro",
@@ -1220,27 +1671,45 @@
           "selfpromo": "Oman sisällön mainostus",
           "music_offtopic": "Ei-musiikkiosio"
         },
-        "api-url": "API-osoite",
         "sponsor": {
-          "label": "Sponsori"
+          "label": "Sponsori",
+          "description": "Maksulliset mainokset."
         },
         "intro": {
-          "label": "Intro"
+          "label": "Intro",
+          "description": "Välilehdet ja aloitusanimaatiot."
         },
         "outro": {
-          "label": "Outro"
+          "label": "Outro",
+          "description": "Loppukortit ja tekijätiedot."
         },
         "interaction": {
-          "label": "Vuorovaikutusmuistutus"
+          "label": "Vuorovaikutusmuistutus",
+          "description": "“Tykkää ja tilaa”."
         },
         "selfpromo": {
-          "label": "Oman sisällön mainostus"
+          "label": "Oman sisällön mainostus",
+          "description": "Tuotteet, lahjoitukset ja maininnat."
         },
         "music_offtopic": {
-          "label": "Ei-musiikkiosio"
+          "label": "Ei-musiikkiosio",
+          "description": "Musiikkivideoiden puheet, skitit ja aloitusosuudet."
         },
         "apiURL": {
-          "label": "API-osoite"
+          "label": "API-osoite",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "Esikatsojat ja yhteenvetot",
+          "description": "Esikatsojat tulevista jutuista."
+        },
+        "filler": {
+          "label": "Täyteaiheet ja sivuraiteet",
+          "description": "Aihepiirin ulkopuoliset vitsit ja sivuraiteet."
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "Näytä osuudet edistymispalkissa",
+          "description": "Maalaa haetut segmentit etsintapalkille kategoriaittain värjättynä."
         }
       }
     },
@@ -1251,217 +1720,6 @@
         "not-found": "⚠️ Tälle kappaleelle ei löytynyt sanoituksia."
       },
       "menu": {
-        "preferred-provider": {
-          "label": "Suositeltu palveluntarjoaja",
-          "tooltip": "Valitse oletusarvoisesti käytettävä palveluntarjoaja",
-          "none": {
-            "label": "Ei mitään",
-            "tooltip": "Ei suositeltua palveluntarjoajaa"
-          }
-        },
-        "default-text-string": {
-          "label": "Oletusmerkki sanoitusten välissä",
-          "tooltip": "Valitse oletusmerkki käytettäväksi sanoitusten väliseen tyhjään tilaan"
-        },
-        "line-effect": {
-          "label": "Riviefekti",
-          "submenu": {
-            "fancy": {
-              "label": "Koristeellinen",
-              "tooltip": "Käytä suuria, sovelluksen kaltaisia efektejä nykyisellä rivillä"
-            },
-            "focus": {
-              "label": "Tarkennus",
-              "tooltip": "Tee vain nykyisestä rivistä valkoinen"
-            },
-            "offset": {
-              "label": "Siirtymä",
-              "tooltip": "Siirrä nykyinen rivi oikealle"
-            },
-            "scale": {
-              "label": "Skaalaus",
-              "tooltip": "Skaalaa nykyinen rivi"
-            }
-          },
-          "tooltip": "Valitse nykyiselle riville käytettävä efekti"
-        },
-        "lyrics-font-size": {
-          "label": "Sanoitusten kirjasinkoko",
-          "submenu": {
-            "small": {
-              "label": "Pieni",
-              "tooltip": "Käytä tiiviimpää sanoituskokoa"
-            },
-            "medium": {
-              "label": "Keskikokoinen",
-              "tooltip": "Käytä tasapainoista sanoituskokoa"
-            },
-            "large": {
-              "label": "Suuri",
-              "tooltip": "Käytä alkuperäistä suurempaa sanoituskokoa"
-            }
-          },
-          "tooltip": "Valitse kuinka suuri sanoitustekstin tulisi olla"
-        },
-        "precise-timing": {
-          "label": "Tee sanoituksista täydellisesti synkronoituja",
-          "tooltip": "Laske millisekunnin tarkkuudella seuraavan rivin näyttö (voi vaikuttaa hieman suorituskykyyn)"
-        },
-        "romanization": {
-          "label": "Romanisoi sanoitukset",
-          "tooltip": "Jos sanoitukset ovat eri kielellä, yritä näyttää latinankielinen versio."
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "Näytä sanoitukset vaikka ne olisivat epätarkkoja",
-          "tooltip": "Jos kappaletta ei löydy, lisäosa yrittää uudelleen eri hakukyselyllä.\nToisen yrityksen tulos ei välttämättä ole tarkka."
-        },
-        "show-time-codes": {
-          "label": "Näytä aikakoodit",
-          "tooltip": "Näytä aikakoodit sanoitusten vieressä"
-        },
-        "convert-chinese-character": {
-          "label": "Muunna kiinalaiset merkit",
-          "submenu": {
-            "disabled": {
-              "label": "Pois käytöstä",
-              "tooltip": "Poista kiinalaisten merkkien muunnos käytöstä"
-            },
-            "simplified-to-traditional": {
-              "label": "Yksinkertaistetusta perinteiseen",
-              "tooltip": "Muunna yksinkertaistettu kiina perinteiseksi kiinaksi"
-            },
-            "traditional-to-simplified": {
-              "label": "Perinteisestä yksinkertaistettuun",
-              "tooltip": "Muunna perinteinen kiina yksinkertaistetuksi kiinaksi"
-            }
-          },
-          "tooltip": "Muunna kiinalaiset merkit perinteisiksi tai yksinkertaistetuiksi"
-        },
-        "translation": {
-          "label": "Sanoitusten käännös",
-          "tooltip": "Käännä sanoitukset ja näytä käännetty tulos rivi riviltä.",
-          "enabled": {
-            "label": "Ota käännös käyttöön",
-            "tooltip": "Näytä käännetty rivi jokaisen alkuperäisen sanoitusrivin alla."
-          },
-          "provider": {
-            "label": "Palveluntarjoaja",
-            "tooltip": "Mitä palvelua käytetään kääntämiseen."
-          },
-          "target-language": {
-            "label": "Kohdekieli",
-            "tooltip": "Kieli johon sanoitukset käännetään.",
-            "options": {
-              "auto": "Seuraa sovelluksen kieltä",
-              "zh-CN": "简体中文",
-              "zh-TW": "繁體中文",
-              "en": "English",
-              "ja": "日本語",
-              "ko": "한국어",
-              "fr": "Français",
-              "de": "Deutsch",
-              "es": "Español",
-              "pt-BR": "Português (Brasil)",
-              "pt-PT": "Português (Portugal)",
-              "it": "Italiano",
-              "nl": "Nederlands",
-              "ru": "Русский",
-              "uk": "Українська",
-              "pl": "Polski",
-              "tr": "Türkçe",
-              "ar": "العربية",
-              "he": "עברית",
-              "fa": "فارسی",
-              "hi": "हिन्दी",
-              "bn": "বাংলা",
-              "ur": "اردو",
-              "ta": "தமிழ்",
-              "te": "తెలుగు",
-              "mr": "मराठी",
-              "id": "Bahasa Indonesia",
-              "ms": "Bahasa Melayu",
-              "vi": "Tiếng Việt",
-              "th": "ไทย",
-              "fil": "Filipino",
-              "sw": "Kiswahili",
-              "sv": "Svenska",
-              "no": "Norsk",
-              "da": "Dansk",
-              "fi": "Suomi",
-              "cs": "Čeština",
-              "ro": "Română",
-              "hu": "Magyar",
-              "el": "Ελληνικά",
-              "bg": "Български",
-              "sr": "Српски",
-              "hr": "Hrvatski",
-              "sk": "Slovenčina",
-              "lt": "Lietuvių"
-            }
-          },
-          "configure": {
-            "label": "Määritä API-avain ja malli…",
-            "tooltip": "Aseta palveluntarjoajakohtaiset käännösasetukset."
-          },
-          "clear-cache": {
-            "label": "Tyhjennä käännösten välimuisti",
-            "tooltip": "Poista kaikki levylle tallennetut välimuistissa olevat käännökset."
-          },
-          "providers": {
-            "shared": {
-              "api-key": "API-avain",
-              "model": "Malli"
-            },
-            "openai-compatible": {
-              "name": "OpenAI-yhteensopiva",
-              "prompt-title": "OpenAI-yhteensopivat asetukset",
-              "prompt-label": "Käytä OpenAI-yhteensopivia palvelimia, mukaan lukien Ollama (perus-URL http://127.0.0.1:11434/v1, API-tila auto tai chat-completions).",
-              "base-url": "Perus-URL",
-              "api-mode": "API-tila (responses / auto / chat-completions)"
-            },
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-title": "Anthropic-asetukset",
-              "prompt-label": "Käyttää natiivia Anthropic Messages -rajapintaa."
-            },
-            "gemini": {
-              "name": "Google Gemini",
-              "prompt-title": "Gemini-asetukset",
-              "prompt-label": "Käyttää Googlen Generative Language -rajapintaa (generateContent)."
-            },
-            "local-cli": {
-              "name": "Paikallinen CLI",
-              "prompt-title": "Paikallisen CLI:n asetukset",
-              "prompt-label": "Käytä paikallisesti kirjautunutta Claude Codea, Codexia tai Gemini CLI:tä. Komento ja malli ovat automaattisia; CLI käyttää omaa oletustaan.",
-              "engine": "Paikallinen CLI",
-              "engine-claude": "Claude Code",
-              "engine-codex": "Codex",
-              "engine-gemini": "Gemini CLI",
-              "command": "Komento",
-              "timeout": "Aikakatkaisu sekunteina (15-600)"
-            },
-            "google-translate": {
-              "name": "Google Kääntäjä",
-              "prompt-title": "Google Kääntäjän asetukset",
-              "prompt-label": "Käyttää epävirallista ilmaista Google Kääntäjän päätepistettä. API-avainta ei tarvita, mutta Google voi rajoittaa sitä.",
-              "host": "Isäntä"
-            }
-          }
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "Käytä YTM-lyriikoita ilman välityspalvelinta",
-          "tooltip": "Ohita YTM-selausproxy ja kutsu \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063ia suoraan sovelluksen todennetun istunnon kautta. Hyödyllinen, jos luotat verkkoosi/alueeseesi sallimaan suorat selauskutsut."
-        },
-        "show-custom-search-button": {
-          "label": "Näytä mukautettu hakupainike",
-          "tooltip": "Näytä hakupainike sanoitusvalitsimessa, jonka avulla voit ohittaa nykyisen kappaleen hakukyselyn ja artistin."
-        },
-        "provider-priority": {
-          "tooltip": "Tarjoajia kokeillaan tässä järjestyksessä: ensimmäinen, jolla on sanoitukset nykyiseen kappaleeseen, voittaa. Järjestä uudelleen nuolilla."
-        },
-        "prefer-synced": {
-          "tooltip": "Valitse luettelon ensimmäinen tarjoaja, jolla on aikasynkronoidut sanoitukset, sen sijaan että valittaisiin ensimmäinen, jolla on mitä tahansa sanoituksia."
-        },
         "previous-provider": {
           "tooltip": "Edellinen tarjoaja"
         },
@@ -1476,9 +1734,6 @@
         },
         "unstar-provider": {
           "tooltip": "Lopeta tämän tarjoajan kiinnittäminen tähän kappaleeseen."
-        },
-        "use-priority-list": {
-          "tooltip": "Kokeile tarjoajia alla olevassa järjestyksessä. Poista tämä käytöstä, jolloin sanoitukset päättävät: se tarjoaja voittaa, jolla on kappaleeseen parhaat sanoitukset."
         }
       },
       "name": "Synkronoidut Sanoitukset",
@@ -1486,31 +1741,385 @@
         "fetching": "Haetaan...",
         "normal": "Hae sanoitukset uudelleen"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Sanoitukset voivat olla epäsynkronoituja keston eroavaisuuden vuoksi.",
-        "inexact": "⚠️ - Tämän kappaleen sanoitukset eivät välttämättä ole tarkat",
-        "instrumental": "⚠️ - Tämä on instrumentaalinen kappale"
-      },
       "settings": {
-        "precise-timing": "Tarkka ajoitus",
-        "show-inexact": "Näytä epätarkat sanoitukset",
-        "show-time-codes": "Näytä aikakoodit",
-        "romanization": "Romanisoi sanoitukset",
-        "line-effect": "Riviefekti",
-        "effect": {
-          "fancy": "Hieno",
-          "scale": "Skaalaus",
-          "offset": "Siirtymä",
-          "focus": "Tarkennus"
+        "preferredProvider": {
+          "label": "Suosittu tarjoaja",
+          "description": "Rikkoo tasoitukset tarjoajien välillä, joilla on yhtä runsaat sanoitukset; tyypin järjestys ratkaisee edelleen.",
+          "options": {
+            "auto": "Paras saatavilla oleva",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "Suosi synkronoituja sanoituksia",
-        "provider-priority": "Tarjoajien prioriteetti",
-        "use-priority-list": "Käytä prioriteettilistaa"
-      }
+        "lineEffect": {
+          "label": "Nykyisen rivin efekti",
+          "options": {
+            "fancy": "Hienostunut (hehku)",
+            "scale": "Skala",
+            "offset": "Siirtymä",
+            "focus": "Keskitys (sumenna muut)"
+          }
+        },
+        "gapText": {
+          "label": "Instrumentaaliset taukot",
+          "options": {
+            "dots": "Animoidut pisteet",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "Mukautettu"
+          }
+        },
+        "showTimeCodes": {
+          "label": "Näytä aikakoodit"
+        },
+        "offsetMs": {
+          "label": "Aikataulusiirtymä",
+          "description": "Positiiviset arvot näyttävät rivit aiemmin."
+        },
+        "romanization": {
+          "label": "Romanisoi sanoitukset"
+        },
+        "convertChinese": {
+          "label": "Kiinalaiset merkit",
+          "options": {
+            "off": "Säilytä ennallaan",
+            "s2t": "Yksinkertaistettu → perinteinen",
+            "t2s": "Perinteinen → yksinkertaistettu"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "Näytä sanoitus, vaikka se ei täsmäisikään täydellisesti",
+          "description": "Kokeile myös väljempiä hakuja; joskus ne saattavat löytää laulun toisen version."
+        },
+        "usePriorityList": {
+          "label": "Seuraa tarjoajien järjestystä",
+          "description": "Käytä tätä luettelua parhaan tuloksen sijasta: voittaa se ensimmäinen tarjoaja, jolla on sanoitus. Järjestys perustuu tulosten laatuun (sanojen, ajan tai virallisten käännösten mukaan), ja valittu tarjoaja ratkaisee tasapelin."
+        },
+        "providerPriority": {
+          "label": "Tarjoajien järjestys",
+          "description": "Kokeillaan ylhäältä alaspäin, kun järjestystä noudatetaan; muussa tapauksessa se ratkaisee tasapelin. Luettelosta puuttuvat tarjoajat kokeillaan viimeisinä.",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "Tarkka riviajanotto",
+          "description": "Päätä rivi sen omaan loppu-aikaan. Pois-painikkeessa rivi pysyy valittuna seuraavan rivin alkuun asti, mikä tasoittaa tarjoajien katkaistuja ajoituksia."
+        },
+        "lyricsFontSize": {
+          "label": "Sanoituksen koko",
+          "options": {
+            "small": "Pieni",
+            "medium": "Keskikokoinen",
+            "large": "Suuri"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "Näytä mukautettu haku",
+          "description": "Lyriikkavalitsimessa oleva painike, jolla voit hakea nykyisen kappaleen omalla otsikolla ja artistilla; valinnat muistetaan kappaleittain."
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063in lyriikat ilman välityspalvelinta",
+          "description": "Hakaa \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063in omat lyriikat suoraan julkisen selailuvälityspalvelimen sijasta. Pois-asetossa pyydetään ensin välityspalvelinta ja siirrytään tarvittaessa suoraan pyyntöön."
+        },
+        "translationEnabled": {
+          "label": "Käännä lyriikat",
+          "description": "Käännä Lyriikat-välilehdessä näkyvät lyriikat ja anna sovelluksen API:n käsitellä käännöspyynnöt."
+        },
+        "translationProvider": {
+          "label": "Käännöspalveluntarjoaja",
+          "options": {
+            "openai-compatible": "OpenAI-yhteensopiva",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "Paikallinen CLI",
+            "google-translate": "Google Translate"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "Käännä kielelle",
+          "description": "Sovelluksen oletuskieli. Jo kyseisellä kielellä olevien sanojen kääntäminen palauttaa ne muuttumattomina.",
+          "options": {
+            "auto": "Sovelluksen kieli",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "OpenAI-yhteensopiva perus-URL",
+          "description": "Mikä tahansa OpenAI-yhteensopiva palvelin; /responses ja /chat/completions ovat tuettuja."
+        },
+        "openaiApiKey": {
+          "label": "API-avain"
+        },
+        "openaiModel": {
+          "label": "Malli"
+        },
+        "openaiApiMode": {
+          "label": "API-tila",
+          "options": {
+            "auto": "Auto",
+            "responses": "Responses API",
+            "chat-completions": "Chat-completions"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "Anthropic API-avain"
+        },
+        "anthropicModel": {
+          "label": "Anthropic-malli"
+        },
+        "geminiApiKey": {
+          "label": "Gemini API-avain"
+        },
+        "geminiModel": {
+          "label": "Gemini-malli"
+        },
+        "localCliEngine": {
+          "label": "Paikallinen CLI",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "Komento",
+          "description": "Suoritettava ohjelma (oletus: moottorin komento)."
+        },
+        "localCliModel": {
+          "label": "Malli",
+          "description": "Valinnainen CLI:lle annettava malli."
+        },
+        "localCliTimeoutSeconds": {
+          "label": "Aikaraja"
+        },
+        "googleTranslateHost": {
+          "label": "Google Translate -isäntä",
+          "description": "Alueellinen isäntä, kuten translate.google.co.jp, tai oma Google Translate -peilipalvelimesi."
+        },
+        "lyricsTypePriority": {
+          "label": "Laulunsanojen tyypin järjestys",
+          "description": "Laulunsanat valitaan tyypin mukaan tässä järjestyksessä: sana kerrallaan -tulos menee etusijalle aika-synkronoitua tulosta ja sitä puolestaan tavallista tekstilohkoa vastaan. Samantyyppisiä laulunsanoja tarjoavat palveluntarjoajat valitaan tarjoajien järjestyksen mukaan.",
+          "options": {
+            "word": "Sana kerrallaan",
+            "synced": "Aika-synkronoitu",
+            "plain": "Tavallinen"
+          }
+        },
+        "lyricsStyle": {
+          "label": "Laulunsanojen tyyli",
+          "description": "Apple Music näyttää laulunsanat sovelluksen omalla sana kerrallaan -karaoke-esiintyjällä. Riviefektit ja laulunsanojen koko koskevat vain vakiotyyliä.",
+          "options": {
+            "standard": "Vakio",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "Mukautettu katkokseteksti",
+          "description": "Näytetään yllä olevan valinnan sijasta, kun rivillä ei ole sanoja; jätä tyhjäksi, jos haluat säilyttää valinnan.",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "Japani"
+        },
+        "romanizeKorean": {
+          "label": "Korea"
+        },
+        "romanizeChinese": {
+          "label": "Kiina"
+        },
+        "romanizeThai": {
+          "label": "Thaimaa"
+        },
+        "romanizeBengali": {
+          "label": "Bengali"
+        },
+        "romanizeHindi": {
+          "label": "Hindi"
+        },
+        "romanizeArabic": {
+          "label": "Arabia"
+        },
+        "romanizeHebrew": {
+          "label": "Heprea"
+        },
+        "romanizeCyrillic": {
+          "label": "Kyrillinen"
+        },
+        "romanizationMigrated": {
+          "label": "Romanisointiasetukset siirretty"
+        },
+        "romanizeTamil": {
+          "label": "Tamil"
+        },
+        "romanizeTelugu": {
+          "label": "Telugu"
+        },
+        "romanizeKannada": {
+          "label": "Kannada"
+        },
+        "romanizeMalayalam": {
+          "label": "Malayalam"
+        },
+        "romanizeGujarati": {
+          "label": "Gujarati"
+        },
+        "romanizePunjabi": {
+          "label": "Punjabi"
+        },
+        "romanizeOdia": {
+          "label": "Odia"
+        },
+        "romanizePersian": {
+          "label": "Persia"
+        },
+        "romanizeUrdu": {
+          "label": "Urdu"
+        },
+        "romanizeGreek": {
+          "label": "kreikkalainen"
+        },
+        "romanizeArmenian": {
+          "label": "armenialainen"
+        },
+        "romanizeGeorgian": {
+          "label": "georgialainen"
+        },
+        "romanizationScripts": {
+          "label": "kielet",
+          "description": "Näillä kirjoitusjärjestelmillä kirjoitetuille sanoituksille lisätään alkuperäisen tekstin alle romanisoitu rivi.",
+          "options": {
+            "ja": "japanilainen",
+            "ko": "korealainen",
+            "zh": "kiinalainen",
+            "th": "thai",
+            "bn": "bengali",
+            "hi": "hindi",
+            "ta": "tamil",
+            "te": "telugu",
+            "kn": "kannada",
+            "ml": "malayalam",
+            "gu": "gujarati",
+            "pa": "punjabi",
+            "or": "odia",
+            "ar": "arabialainen",
+            "fa": "persialainen",
+            "ur": "Urdu",
+            "he": "Heprea",
+            "el": "Kreikka",
+            "hy": "Armenia",
+            "ka": "Gruusia",
+            "ru": "Kyrillinen"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "Romanisointikieliä siirretty"
+        },
+        "convertJapanese": {
+          "label": "Japanilaiset merkit",
+          "description": "Kuroshiro korvaa kanjit sanakirjalukemilla. Nimet ja monitulkintaiset sanat voivat tulla luettaviksi väärin; japanilainen sanakirja (noin 17 Mt) ladataan ensimmäisellä käyttökerralla.",
+          "options": {
+            "off": "Säilytä ennallaan",
+            "hiragana": "Kanji → Hiragana",
+            "katakana": "Kanji → Katakana"
+          }
+        }
+      },
+      "nothing-playing": "Ei mitään soinnussa",
+      "found": {
+        "words": "Sanojen synkronointi sanoituksen kanssa",
+        "synced": "Synkronoitu sanoitus",
+        "plain": "Sanoitus, ei ajassa synkronoitu"
+      },
+      "picker": "Sanoituksen tarjoaja",
+      "star": "Käytä aina {{provider}} tätä kappaletta varten",
+      "custom-search": {
+        "open": "Hae oman otsikon ja artistisi avulla",
+        "title": "Otsikko",
+        "artist": "Artisti",
+        "clear": "Tyhjennä",
+        "cancel": "Peruuta",
+        "submit": "Hae"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "Tyhjennä käännösvälimuisti",
+          "description": "Poista kaikki levylle tallennetut välimuistissa olevat käännökset.",
+          "done": "Poistettiin {{count}} välimuistissa olevaa käännöstä"
+        }
+      },
+      "resume": "Takaisin nykyiselle riville",
+      "instrumental": "Instrumentaalinen"
     },
     "taskbar-mediacontrol": {
       "description": "Ohjaa toistoa Windowsin tehtäväpalkista",
-      "name": "Tehtäväpalkin Mediatoisto-ohjain"
+      "name": "Tehtäväpalkin Mediatoisto-ohjain",
+      "pause": "Pysäytä",
+      "play": "Toista",
+      "dislike": "Tykkäämättä",
+      "like": "Tykkää"
     },
     "touchbar": {
       "description": "Lisää TouchBar-widgetin macOS-käyttäjille",
@@ -1519,32 +2128,10 @@
     "transparent-player": {
       "description": "Tekee sovellusikkunasta läpinäkyvän",
       "name": "Läpinäkyvä Soitin",
-      "menu": {
+      "settings": {
         "opacity": {
           "label": "Läpinäkyvyys",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
-        },
-        "type": {
-          "label": "Tyyppi",
-          "submenu": {
-            "acrylic": "Akryyli",
-            "mica": "Mica",
-            "tabbed": "Välilehdillä",
-            "none": "Ei mitään",
-            "content": "Sisältö",
-            "fullscreen-ui": "Koko näytön käyttöliittymä",
-            "under-page": "Sivun alla",
-            "under-window": "Ikkunan alla",
-            "window": "Ikkuna"
-          }
-        }
-      },
-      "settings": {
-        "type-description": "Ikkunan läpinäkyvyyteen käytettävä taustamateriaali",
-        "opacity": {
-          "label": "Läpinäkyvyys"
+          "description": "Kuinka suuri osa työpöydästä näkyy ikkunan läpi"
         },
         "type": {
           "label": "Tyyppi",
@@ -1561,6 +2148,9 @@
             "none": "Ei mitään"
           }
         }
+      },
+      "menu": {
+        "settings": "Läpinäkyvät toistimen asetukset…"
       }
     },
     "unobtrusive-player": {
@@ -1569,30 +2159,140 @@
     },
     "visualizer": {
       "description": "Lisää visualisoijan soittimeen",
-      "menu": {
-        "visualizer-type": "Visualisoijan tyyppi"
-      },
       "name": "Visualisoija",
       "settings": {
         "preset": {
-          "label": "Esiasetus"
+          "label": "Esiasetus",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "Sekoitusaika",
-        "effect": "Tehoste",
-        "accuracy": "Tarkkuus",
-        "max-height": "Enimmäiskorkeus",
-        "max-size": "Enimmäiskoko",
-        "line-width": "Viivan leveys",
-        "color": "Väri",
-        "shadow-blur": "Varjon sumennus",
-        "shadow-color": "Varjon väri",
-        "fade-side": "Häivytyssivut",
-        "prettify": "Kaunista",
-        "prettify-description": "Kapenevat palkit reunoja kohti",
-        "dottify": "Pisteytä",
-        "dottify-description": "Piirrä pisteitä jatkuvan viivan sijaan",
-        "horizontal-align": "Vaakasuuntainen tasaus",
-        "vertical-align": "Pystysuuntainen tasaus",
         "blendTimeInSeconds": {
           "label": "Sekoitusaika"
         },
@@ -1606,13 +2306,15 @@
           "label": "Viivan leveys"
         },
         "vudioColor": {
-          "label": "Väri"
+          "label": "Väri",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "Varjon sumennus"
         },
         "vudioShadowColor": {
-          "label": "Varjon väri"
+          "label": "Varjon väri",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "Häivytyssivut"
@@ -1626,11 +2328,112 @@
           "description": "Piirrä pisteitä jatkuvan viivan sijaan"
         },
         "vudioHorizontalAlign": {
-          "label": "Vaakasuuntainen tasaus"
+          "label": "Vaakasuuntainen tasaus",
+          "options": {
+            "left": "Vasen",
+            "center": "Keskellä",
+            "right": "Oikea"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "Pystysuuntainen tasaus"
+          "label": "Pystysuuntainen tasaus",
+          "options": {
+            "top": "Yläpuolella",
+            "middle": "Keskellä",
+            "bottom": "Alhaalla"
+          }
+        },
+        "type": {
+          "label": "Visualisoija",
+          "options": {
+            "butterchurn": "Milkdrop (voitaikina)",
+            "bars": "Palkit",
+            "wave": "Aalto",
+            "vudio": "Vudio",
+            "wavy": "Aaltoileva",
+            "circles": "Ympyrät",
+            "experimental": "Kokeellinen",
+            "spider-verse": "Hämähäkkiversumi",
+            "disco-ball": "Diskopallo",
+            "snowfall": "Lumisade",
+            "retro-bars": "Retro-palkit"
+          }
+        },
+        "songTitle": {
+          "label": "Näytä kappaleen nimi vaihtuessa"
+        },
+        "vudioEffect": {
+          "label": "Efekti",
+          "options": {
+            "lighting": "Valaistus",
+            "waveform": "Aaltomuoto",
+            "circlewave": "Ympyräaalto",
+            "circlebar": "Ympyräpalkit"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "Tarkkuus",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "Animaatiot",
+          "description": "Wave-animaatioiden JSON-luettelo ({ type, config }), kuten pear-desktopissa: Kuutiot, Ympyrät, Linjat, Glob, Kaaret, Kukka, Neliö, Levysoitin, Wave, Shine."
+        },
+        "wavyLineWidth": {
+          "label": "Linjan leveys"
+        },
+        "barsVariant": {
+          "label": "Muunnelma",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Värityskohde",
+            "palette": "Väripaletti",
+            "dancing-palette": "Tanssiva väripaletti"
+          }
+        },
+        "barsBarWidth": {
+          "label": "Palkin leveys"
+        },
+        "barsGap": {
+          "label": "Palkkien väli"
+        },
+        "circlesVariant": {
+          "label": "Variantti",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Väri",
+            "palette": "Paletti",
+            "party": "Juhla",
+            "bubbles": "Kuplat",
+            "twice": "Kahdesti",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "Variantti",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "Herkkyyden taso"
         }
+      },
+      "menu": {
+        "settings": "Visualisoijan asetukset"
       }
     },
     "playlist-search": {
@@ -1647,20 +2450,76 @@
     },
     "do-not-track": {
       "description": "Estä kaikki seuranta oletusarvoisesti",
-      "menu": {
-        "blocker": "Estäjä"
-      },
       "name": "Älä seuraa",
-      "settings": {
-        "cache": "Tallenna estolistat välimuistiin",
-        "disable-default-lists": "Poista oletusestolistat käytöstä"
-      },
       "dialog": {
         "reload": {
           "title": "Lataa sivu uudelleen",
           "message": "Do Not Track -asetukset ovat muuttuneet.",
           "detail": "Verkkosäännöt päivittyvät ilman sovelluksen uudelleenkäynnistystä. Lataa sivu uudelleen, jotta sivusuodattimien muutokset tulevat kokonaan voimaan. Toisto voi keskeytyä. Voit ladata uudelleen myöhemmin.",
           "reload-now": "Lataa sivu uudelleen nyt"
+        }
+      },
+      "menu": {
+        "title": "Älä seuraa…",
+        "custom-enabled": "Käytä mukautettuja luetteloita ja sääntöjä",
+        "no-files": "Estoluetteloiden kansiossa ei ole vielä tiedostoja",
+        "open-folder": "Avaa estoluetteloiden kansio"
+      },
+      "settings": {
+        "blocker": {
+          "label": "Profiili",
+          "description": "Lite poistaa mainos- ja seurantapaikat toistimen tiedoista. Balanced lisää mukana toimitettavat tietosuojaluettelot; strict estää myös toiston ja käyttäytymiseen perustuvan telemetrian.",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "Tasapainotettu",
+            "Strict": "Tiukka"
+          }
+        },
+        "cache": {
+          "label": "Välimuistiin estolistat",
+          "description": "Aloittaa estämisen heti käynnistyksen yhteydessä; listat päivittyvät taustalla."
+        },
+        "additionalBlockLists": {
+          "label": "Lisäestolistat",
+          "description": "Lisälistojen URL-osoitteet Adblock Plusin / uBlockin syntaksilla.",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "Poista oletusarvoiset estolistat käytöstä",
+          "description": "Käytä vain profiilin mukana toimitettuja listoja ja omia listoja."
+        },
+        "skipAds": {
+          "label": "Ohita mainokset, jotka silti toistuvat",
+          "description": "Ohittaa ne silmänräpäyksessä, ääneti ja keskeyttämättä kappaleen toistoa."
+        },
+        "cosmeticFilters": {
+          "label": "Ulkonäkösuodattimet",
+          "description": "Listojen elementinkätkeytys; scriptletit voivat katkaista kappaleiden alun.",
+          "options": {
+            "off": "Poissa",
+            "styles": "Kätke elementit",
+            "all": "Kätke elementit ja suorita scriptletit"
+          }
+        },
+        "customEnabled": {
+          "label": "Omistautuneet listat ja säännöt",
+          "description": "Käytä profiilin lisäksi omia etälistojasi, rivisääntöjäsi ja paikallisia listojasi."
+        },
+        "additionalBlockListRules": {
+          "label": "Rivisäännöt",
+          "description": "Yksittäiset Adblock Plusin / uBlockin säännöt, yksi per merkintä.",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "Poistettu käytöstä olevat paikalliset estolistat",
+          "description": "Tiedostojen nimet estolistakansiossa, joita ei ole ladattu.",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "Paikalliset estolistat…",
+          "description": "Valitse, mitkä estolistakansion tiedostot ladataan."
         }
       }
     },
@@ -1680,10 +2539,6 @@
       "description": "Kirjoita / hakukenttään suorittaaksesi komentoja, joiden argumentit täydentyvät automaattisesti",
       "name": "Hakukomennot",
       "settings": {
-        "open-keybind": "Avaamisen pikanäppäin",
-        "open-keybind-description": "Electron-tyylinen kiihdytin, esim. CmdOrCtrl+/ tai Alt+Space",
-        "open-shortcut": "Avaa hakukenttä mistä tahansa",
-        "open-shortcut-description": "Kutsuu hakukentän esiin valmiiksi komentotilassa, kuten Spotlight. Uudelleen painaminen sulkee sen.",
         "openShortcut": {
           "label": "Avaa hakukenttä mistä tahansa",
           "description": "Kutsuu hakukentän esiin valmiiksi komentotilassa, kuten Spotlight. Uudelleen painaminen sulkee sen."
@@ -1708,38 +2563,183 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "Sisällytä ääntäminen",
         "includePronunciation": {
-          "label": "Sisällytä ääntäminen"
+          "label": "Sisällytä ääntäminen",
+          "description": "Käytä romanisointiriviä, jos sanoituksissa sellainen on."
+        },
+        "maxLength": {
+          "label": "Enimmäispituus",
+          "description": "Valikkopalkissa näkyvät merkit; 0 kätkee otsikon."
         }
+      },
+      "name": "Tilapalkin sanoitukset",
+      "description": "Näyttää nykyisen synkronoidun sanoitusrivin macOS:n valikkopalkissa. Vaatii synkronoidut sanoitukset.",
+      "menu": {
+        "max-length": "Enimmäispituus"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "Sulje monilaite-ponnahdusikkuna",
       "description": "Sulkee automaattisesti \"Toista tällä laitteella\" -ponnahdusikkunan, joka ilmestyy, kun toisto alkaa toisella laitteella."
     },
-    "memory-saver": {
-      "description": "Tyhjentää renderöijän resurssivälimuistit ikkunan ollessa piilotettuna, kun ne kasvavat yli raja-arvon",
-      "name": "Muistinsäästäjä",
+    "media-controls": {
+      "name": "Mediasäätimet",
+      "description": "Ohjaa toistoa työpöytäsi medialetkuista ja näppäimistä (MPRIS)."
+    },
+    "tray": {
+      "name": "Tolppakuvake",
+      "description": "Toistohallinta ja nykyinen kappale järjestelmäalustassa.",
       "settings": {
-        "threshold": "Välimuistin raja-arvo",
-        "threshold-description": "Tyhjennä välimuistit, kun niiden käytössä oleva muisti ylittää tämän arvon ikkunan ollessa piilotettuna",
-        "thresholdMB": {
-          "label": "Välimuistin raja-arvo",
-          "description": "Tyhjennä välimuistit, kun niiden käytössä oleva muisti ylittää tämän arvon ikkunan ollessa piilotettuna"
+        "closeToTray": {
+          "label": "Lähelle alustaa",
+          "description": "Ikkunan sulkeminen jättää musiikin soimaan taustalla."
+        },
+        "clickToToggle": {
+          "label": "Napsautus kytkee ikkunan näkyviin tai piiloon"
+        },
+        "clickPlayPause": {
+          "label": "Napsautus käynnistää toiston tai pysäyttää sen"
+        },
+        "moveToCurrentDesktop": {
+          "label": "Näytä ikkuna nykyisellä työpöydällä"
+        },
+        "forceWhiteIcons": {
+          "label": "Pakota valkoiset alustakuvakkeet"
+        },
+        "clickAction": {
+          "label": "Napsautustoiminto",
+          "description": "Mitä alustakuvakkeen napsauttaminen tekee.",
+          "options": {
+            "toggle": "Kytke ikkuna näkyviin tai piiloon",
+            "play-pause": "Toista tai pysäytä"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "Napsautustoiminto siirretty"
+        },
+        "showAtStartup": {
+          "label": "Näytä ikkuna käynnistyksen yhteydessä",
+          "description": "Ei: käynnistyy piilotettuna alustassa (vaatii alustakuvake-lisäosan; muuten ikkuna näkyy tavalliseen tapaan)."
+        },
+        "startupMigrated": {
+          "label": "Käynnistysasetus siirretty"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "Jätä tekoälyn roskat väliin",
+      "description": "Jättää ja kätkee tekoälyn generoimat kappaleet käyttämällä avainsanoja, omia luetteloitasi ja yhteisöluetteloa.",
+      "settings": {
+        "hideInPages": {
+          "label": "Kätke sivuilla",
+          "description": "Kätkee merkityt kappaleet hakuissa, etusivulla, Tutustu-osiossa, kirjastossa ja soittolistoissa."
+        },
+        "reportFeedback": {
+          "label": "Lähetä suosituksille ”Ei kiinnostunut”",
+          "description": "Lähetää pysyvää palautetta merkityistä etusivun ja Tutustu-osion korteista. Hidasta, rajoitettu ja oletuksena pois päältä."
+        },
+        "communityList": {
+          "label": "Käytä yhteisöluetteloa",
+          "description": "Vastaavat ladattua luetteloa merkityistä kanavista ja kappaleista."
+        },
+        "keywords": {
+          "label": "Estetyt avainsanat",
+          "description": "Jättää väliin kappaleet, joiden otsikossa tai kanavan nimessä esiintyy jokin näistä kokonaisena sanana (esimerkiksi ”AI cover”).",
+          "placeholder": "AI cover"
+        },
+        "userBlock": {
+          "label": "Estetyt kanavat",
+          "description": "Kanavien tunnukset (UC…), kappaleiden tunnukset tai tarkat kanavanimet, jotka suodatetaan aina.",
+          "placeholder": "UC…, kappaleen tunnus tai kanavan nimi"
+        },
+        "userAllow": {
+          "label": "Sallitut kanavat",
+          "description": "Kanavien tunnukset (UC…), kappaleen tunnus tai tarkat kanavanimet, joita ei koskaan suodateta. Nämä menevät aina listojen ja avainsanojen edelle.",
+          "placeholder": "UC…, kappaleen tunnus tai kanavan nimi"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "Lataa lista nyt",
+          "description": "Hakee yhteisölistan uudelleen."
+        },
+        "clearCache": {
+          "label": "Tyhjennä tallennetut tiedot",
+          "description": "Poistaa tallennetun listan, viimeisimmät osumat ja palautehistorian."
+        },
+        "showRecent": {
+          "label": "Näytä viimeksi suodatetut",
+          "description": "Lisää uusimmat osumat tunnuksineen tämän lisäosan tilapalkkiin."
+        },
+        "allowRecent": {
+          "label": "Salli uusin viimeaikainen osuma",
+          "description": "Lisää kohdan ”Näytä viimeksi suodatetut” uusimman merkinnän sallittuihin kanaviin ja unohtaa sen."
+        },
+        "removeRecent": {
+          "label": "Unohda uusin viimeaikainen osuma",
+          "description": "Poistaa kohdan ”Näytä viimeksi suodatetut” uusimman merkinnän sallimatta sitä."
+        }
+      },
+      "status": {
+        "downloading": "Ladataan…",
+        "none": "Listaa ei ole tällä hetkellä ladattu.",
+        "summary": "Ladattu: {{channels}} kanavaa, {{tracks}} kappaletta (lista päivätty {{date}}).",
+        "recent-none": "Mitään ei ole vielä suodatettu.",
+        "recent": "Viimeksi suodatetut ({{count}}): {{entries}}",
+        "recent-unknown": "“{{id}}” ei kuulu viimeksi suodatettujen listaan.",
+        "recent-allowed": "{{name}} ({{id}}) on sallittu; sitä ei suodateta uudelleen.",
+        "recent-removed": "Unohdettu {{name}} ({{id}}) äskettäin suodatetusta luettelosta.",
+        "downloaded": "Ladattu. {{summary}}",
+        "download-failed": "Lataus epäonnistui, joten vanha luettelo säilytettiin (yksityiskohdat konsolissa).",
+        "cache-cleared": "Välimuisti tyhjennettiin. Yhteisöluettelo on poissa käytöstä, kunnes painat \"Lataa luettelo nyt\" (tai käynnistät sovelluksen uudelleen)."
+      }
+    },
+    "audio-track": {
+      "name": "Ääniraita",
+      "description": "Valitsee, mikä videon ääniraita toistetaan ja mikä on oletusarvoisesti suosittu.",
+      "settings": {
+        "preferOriginal": {
+          "label": "Suosi alkuperäistä ääntä",
+          "description": "Kun mitään raitaa ei ole valittu, käytä sellaista, joka ei ole automaattinen dubbaus."
+        },
+        "audioTrack": {
+          "label": "Ääniraita"
+        }
+      },
+      "menu": {
+        "label": "Ääniraita…",
+        "automatic": "Automaattinen",
+        "message": "Mikä ääniraita pitäisi toistaa?",
+        "prefer-original": "Suosi alkuperäistä ääntä"
+      },
+      "toast": {
+        "no-tracks": "Tässä videossa on vain yksi ääniraita."
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "Valitse ääniraita…",
+          "description": "Valitse nykyisen videon raita tai valitse Automaattinen."
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "Jatka sekoittamista",
+      "description": "Sekoittaa jonon uudelleen, kun viimeinen kappale jatketaan käynnistyksen yhteydessä.",
+      "settings": {
+        "shuffled": {
+          "label": "Jono sekoitettiin"
+        }
+      }
+    },
+    "needs": {
+      "status": "Vaatii {{plugins}}"
     }
   },
   "settings-ui": {
-    "name": "Asetukset-käyttöliittymä",
-    "description": "Lisää sovelluksen sisäisen asetuspaneelin, joka avataan sivupalkista",
     "title": "Asetukset",
     "settings": {
       "show-button": "Näytä Asetukset-merkintä sivupalkissa",
-      "show-button-description": "Poista tämä käytöstä pitääksesi sivupalkin siistinä; Asetukset ovat edelleen kohdassa Navigointi → Avaa asetukset.",
-      "separate-window": "Avaa Asetukset aina erillisessä ikkunassa",
-      "separate-window-description": "Avaa erillisen asetusikkunan, kuten ilmaisinalueen merkintä, sovelluksen sisäisen paneelin sijaan."
+      "separate-window": "Avaa Asetukset aina erillisessä ikkunassa"
     },
     "search-placeholder": "Hae asetuksista",
     "search-results": "Hakutulokset",
@@ -1752,7 +2752,6 @@
     "later": "Myöhemmin",
     "restart-pill": "uudelleenkäynnistys",
     "restart-pill-hint": "Vaatii uudelleenkäynnistyksen",
-    "refresh-options": "Päivitä vaihtoehdot",
     "move-up": "Siirrä ylös",
     "move-down": "Siirrä alas",
     "about": {
@@ -1796,23 +2795,62 @@
       },
       "about": {
         "label": "Tietoja"
+      },
+      "performance": {
+        "label": "Suorituskyky"
       }
     },
     "groups": {
-      "updates-session": "Päivitykset ja istunto",
-      "startup-language": "Käynnistys ja kieli",
       "interface": "Käyttöliittymä",
       "context-menu": "Kontekstivalikko",
-      "window-title": "Ikkuna",
       "window": "Ikkuna",
       "system": "Järjestelmä",
       "network": "Verkko",
       "performance": "Suorituskyky",
       "configuration": "Määritykset",
-      "updates": "Päivitykset"
+      "updates": "Päivitykset",
+      "startup": "Käynnistyminen",
+      "language": "Kieli",
+      "access": "Pääsy",
+      "https": "HTTPS",
+      "blocklists": "Estolistat",
+      "automatic-downloads": "Automaattiset lataukset",
+      "programs": "Ohjelmat",
+      "in-the-window": "Ikkunassa",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "Mukautettu muoto",
+      "lyrics": "Sanat",
+      "site-features": "Sivuston ominaisuudet",
+      "equalizer": "Tasainitin",
+      "advanced": "Edistynyt",
+      "filters": "Suodattimet",
+      "translation": "Kääntäminen",
+      "openai-compatible": "OpenAI-yhteensopiva",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "Paikallinen CLI",
+      "google-translate": "Google Translate",
+      "wavy": "Wavy",
+      "bars": "Palkit",
+      "circles": "Ympyrät",
+      "experimental": "Kokeellinen",
+      "disco-ball": "Diskopallo",
+      "shared-links": "Jaetut linkit",
+      "mcp": "MCP",
+      "rendering": "Renderöinti",
+      "theme": "Teema ja värit",
+      "general": "Yleiset",
+      "ambilight": "Ambilight",
+      "romanization": "Romanisointi",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "Scrobbling",
+      "background": "Tausta",
+      "memory": "Muisti"
     },
-    "stepper-decrement": "Vähennä",
-    "stepper-increment": "Lisää",
     "flags": {
       "warning": "Ominaisuusliput ovat \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063in omia sisäisiä kytkimiä. Niiden muuttaminen voi rikkoa toiston, asettelun tai tilitoiminnot, eivätkä ne kuulu tuen piiriin. Ohitukset säilytetään vain muuttamiesi lippujen osalta, ja ne voi poistaa Kumoa-toiminnolla.",
       "search-placeholder": "Hae lippuja",
@@ -1859,11 +2897,229 @@
       "theme-preset": "Esiasetus",
       "theme-variable-name": "Muuttuja",
       "theme-variable-value": "Arvo",
-      "theme-variable-add": "Lisää muuttuja",
-      "performance-mode": "Suorituskykytila",
-      "performance-mode-desc": "Vaihda hieman visuaalista tarkkuutta kevyempään renderöintiin.",
-      "in-process-gpu": "Yhdistä GPU-prosessi sovellusprosessiin",
-      "in-process-gpu-desc": "Kokeellinen: säästää yhden prosessin, mutta siirtää GPU-muistin pääprosessiin ja voi palata ohjelmistorenderöintiin."
+      "theme-variable-add": "Lisää muuttuja"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "Avaa viimeksi soittamasi kappaleen, kun sovellus käynnistyy."
+      },
+      "startingPage": {
+        "description": "Sivu, joka näkyy sovelluksen käynnistyessä ja jossa myös viimeisin kappale jatkuu keskeytyskohdasta.",
+        "options": {
+          "Home": "Kotisivu",
+          "Explore": "Tutustu",
+          "New Releases": "Uutuudet",
+          "Charts": "Listat",
+          "Moods & Genres": "Tunnelmat ja genret",
+          "Library": "Kirjasto",
+          "Playlists": "Soittolistat",
+          "Songs": "Kappaleet",
+          "Albums": "Albumit",
+          "Artists": "Artistit",
+          "Subscribed Artists": "Tilatut artistit",
+          "Uploads": "Lataukset",
+          "Uploaded Playlists": "Ladatut soittolistat",
+          "Uploaded Songs": "Ladatut kappaleet",
+          "Uploaded Albums": "Ladatut albumit",
+          "Uploaded Artists": "Ladatut artistit",
+          "Mixed for you": "Sinulle sekoitettu"
+        }
+      },
+      "autoUpdates": {
+        "description": "Ilmoittaa, kun uusi versio julkaistaan."
+      },
+      "hideMenu": {
+        "description": "Paina Alt näkyväksi saattamiseksi."
+      },
+      "appVisible": {
+        "label": "Näytä ikkuna käynnistyksen yhteydessä",
+        "description": "Ei: käynnisty piilotettuna syöttöalueella (vaatii syöttöaluekuvake-lisäosan; muuten ikkuna näkyy tavalliseen tapaan)."
+      },
+      "disableHardwareAcceleration": {
+        "description": "Kokeile tätä, jos video tai animaatiot välkkyvät tai ikkuna pysyy mustana."
+      },
+      "proxy": {
+        "description": "Käytä Proxy-lisäosaa välityspalvelimille, jotka vaativat käyttäjänimen ja salasanan."
+      },
+      "enabled": {
+        "label": "Ota API-palvelin käyttöön",
+        "description": "Sallii muiden sovellusten hallita toistoa ja lukea nykyisen kappaleen tiedot HTTP:n ja WebSocketin kautta."
+      },
+      "hostname": {
+        "description": "127.0.0.1 hyväksyy yhteyksiä vain tältä tietokoneelta; 0.0.0.0 myös verkostostasi."
+      },
+      "authorizedClients": {
+        "label": "Hyväksytyt asiakkaat",
+        "description": "Asiakas-ID:t, jotka voivat käyttää API:ta. Poista yksi niistä peruuttaaksesi luvan."
+      },
+      "secret": {
+        "label": "Token-salaisuus",
+        "description": "Allekirjoittaa pääsytokenit; sen vaihtaminen kirjaa kaikki asiakkaat ulos. Luodaan, kun se on tyhjä."
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "Toistopalkki",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 kokeilee uutta toistopalkkia joillakin käyttäjillä. Versio, jota se ei valinnut sinulle, toimii, mutta siinä ei ole tykkäyspainikkeita: se lähettää niitä vain valitsemalleen versiolle.",
+        "options": {
+          "": "Sivuston valinta",
+          "classic": "Klassinen",
+          "new": "Uusi"
+        }
+      },
+      "siteFlags": {
+        "label": "Ominaisuuslippujen yliajamiset",
+        "description": "Yksi lippu per merkintä muodossa nimi=arvo. Arvot säilyttävät tyypinsä: true tai false, numero, teksti tai JSON-objektit ja -listat. Tuntemattomat nimet eivät vaikuta mihinkään.",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "Beta saa master-haaran jatkuvasti päivitettävän rakennelman; stable-haara saa versioituja julkaisuja."
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "Muuttaa music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com-linkit takaisin tavallisiksi linkeiksi."
+      },
+      "stripSIFromSharedLinks": {
+        "description": "Poistaa YTM:n seurantaparametrit jakamisvalikon kopioimista linkeistä."
+      },
+      "forceSmtc": {
+        "description": "Korvaa Chromiumin mediasessionin järjestelmän alkuperäisillä mediatransportin ohjauksilla."
+      },
+      "useYtmIcons": {
+        "description": "Ikkunan, järjestelmäalustan ja Tietoja-näkymän grafiikassa käytetään YTM:n logoa Pear Desktopin logon sijasta."
+      },
+      "hideDislikeButton": {
+        "description": "Vain vanhassa toistopalkissa on piilotettava painike."
+      },
+      "hideVideoCaptions": {
+        "description": "Piilottaa toistimen tekstityspainikkeen; jo näkyvissä olevat tekstitykset pysyvät näkyvissä."
+      },
+      "overrideUserAgent": {
+        "description": "Ilmoittaa \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063ille, että kyseessä on Chrome eikä Electron-sovellus. Google-kirjautuminen näkee sovelluksen aina sellaisena kuin se todella on."
+      },
+      "flags": {
+        "label": "Kevyempi \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 -käyttöliittymä",
+        "description": "Poistaa käytöstä \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063in raskaammat grafiikka-, liike- ja listanrenderöintiominaisuudet. Omien lippujesi päällekirjoitukset voittavat silti."
+      },
+      "css": {
+        "label": "Poista animaatiot ja taustasumennus käytöstä",
+        "description": "Lisää tyylitiedoston, joka supistaa animaatiot ja siirtymät sekä poistaa taustasumennuksen käytöstä koko käyttöliittymässä."
+      },
+      "animations": {
+        "label": "Vähennä pääjuoksupuolen animaatiotyötä",
+        "description": "Pysäyttää \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063in pääjuoksupuolella suoritettavat asetteluanimaatiot heti niiden käynnistyessä."
+      },
+      "plugins": {
+        "label": "Ohita raskaat visuaaliset lisäosat",
+        "description": "Ei käynnistä Ambient-tilan renderöintiosaa, Sumennettua navigointipalkkia eikä Visualisointia. Niiden asetukset säilytetään."
+      },
+      "showButton": {
+        "description": "Poista tämä käytöstä, jotta sivupalkki pysyy siistinä; Asetukset löytyy yhä kohdasta Vaihtoehdot › Asetukset ja osoitteesta Ctrl/Cmd+,."
+      },
+      "separateWindow": {
+        "description": "Avaa itsenäinen asetusikkuna sovelluksen sisäisen paneelin sijasta."
+      },
+      "removeBackdropBlur": {
+        "label": "Poista asetusten taustasumennus",
+        "description": "Poistaa sovelluksen sisäisen asetuspaneelin takana olevan sumennuksen käytöstä sen ollessa auki. Sovelluksen muut sumennustoiminnot toimivat edelleen."
+      },
+      "restartOnConfigChanges": {
+        "description": "Toteuttaa kaikki asetusten muutokset kerralla käynnistämällä sovelluksen uudelleen sen sijaan, että odottaisi käyttäjän käynnistävän sen."
+      },
+      "visualQuality": {
+        "label": "Rajoita visuaalisia efektejä",
+        "description": "Rajaa ympäristöhehku 15 fps:ään pienemmällä näytteistystaajuudella ja visualisoija 30 fps:ään. Visuaaliset elementit säilyvät, mutta yksityiskohtia on vähemmän."
+      },
+      "lightAdblock": {
+        "label": "Kevyt mainosten esto",
+        "description": "Säilyttää Do Not Track -toiminnon verkkoeston, mutta jättää pois sen kosmeettisten elementtien piilottamisen, joka tarkkailee sivun DOM:ia."
+      },
+      "disableHeavyObservers": {
+        "label": "Jätä taustalla toimivat DOM-valvojat pois käytöstä",
+        "description": "Poistaa käytöstä jakamisdialogin linkkien puhdistuksessa, toimimattomuusilmoituksessa, piilotetuissa kontekstivalikon kohdissa, toast-ilmoitusten automaattisessa sulkemisessa ja useiden laitteiden välisessä ponnahdusikkunan sulkemisessa käytettävät jatkuvasti toimivat valvojat; nämä toiminnot lakkaavat toimimasta, kun tämä on päällä. Taustatoisto säilyttää suojauksensa joka tapauksessa."
+      },
+      "backgroundThrottle": {
+        "label": "Hidasta piilotettuna",
+        "description": "Hidastaa sivun ajastimia ja animaatiokuvia, kun ikkuna on piilotettu tai minimoituna. Taustaintegraatiot päivittyvät harvemmin."
+      },
+      "ecoPolling": {
+        "label": "Vapaa pulssi",
+        "description": "Tarkistaa hiljaisuuden, häivytysdriftin, toiston tilan ja sivun jonoja harvemmin. Muutokset saattavat reagoida hieman hitaammin."
+      },
+      "noLiveThemeWatch": {
+        "label": "Lataa teemat vain käynnistyksen yhteydessä",
+        "description": "Lopettaa teemakansion tarkkailemisen muutosten varalta; teemamuutokset tulevat voimaan seuraavan käynnistyksen yhteydessä tai teeman valinnan jälkeen."
+      },
+      "aggressiveMemoryRelease": {
+        "label": "Vapauta muistia pienennettäessä",
+        "description": "Poistaa sivun dekoodatun kuvan ja fonttikäsitteet, kun ikkuna pienennetään, ei vain silloin, kun se piilotetaan järjestelmäalustalle."
+      },
+      "lowMemory": {
+        "label": "Pienimuistinen häivytys",
+        "description": "Ei välimuistota seuraavaa kappaletta, vaan suoratoistaa sen loppuosan häivytyksen aikana. Siirtymässä voi esiintyä hakemista."
+      }
+    },
+    "sections-label": "Asetusosiot",
+    "show-config": "Näytä config.json",
+    "restart-plugin-hint": "Käynnistäminen tai poiskytkentä astuu voimaan uudelleenkäynnistyksen jälkeen",
+    "error-pill": "virhe",
+    "configure": "Määritä {{name}}",
+    "enable": "Käynnistä {{name}}",
+    "add": "Lisää",
+    "remove": "Poista {{item}}",
+    "entry": "kohta {{number}}",
+    "decrease": "Vähennä {{label}}",
+    "increase": "Lisää {{label}}",
+    "shortcut-recording": "Paina näppäimiä…",
+    "shortcut-unset": "Ei asetettu",
+    "shortcut-hint": "Napsauta ja paina sitten näppäinyhdistelmää. Backspace tyhjentää, Escape peruuttaa.",
+    "open": "Pear Desktopin asetukset",
+    "open-hint": "Pear Desktopin asetukset (Ctrl+,)",
+    "api-server-status": "Kuuntelee osoitteessa {{address}} · API-dokumentaatio osoitteessa {{address}}/swagger",
+    "blocks": {
+      "tray": "Kuvakealue",
+      "title-bar": "Otsikkopalkki",
+      "api-server": "API-palvelin",
+      "updates": "Päivitykset",
+      "configuration": "Konfigurointi",
+      "settings-menu": "Asetusvalikko"
+    },
+    "toggle-devtools": "Kytke kehittäjätyökalut päälle tai pois",
+    "language-sync": {
+      "label": "Synkronoi kieli",
+      "from": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065sta",
+      "to": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065en"
+    },
+    "themes": {
+      "description": "Teemat ovat teemakansion kansioita, joista jokaisessa on theme.json-manifesti. Valitse yksi täältä tai kohdasta Valinnat › Teema.",
+      "empty": "Teemakansioita ei ole vielä. Luo sellainen teemakansioon tai tuo CSS-tiedosto.",
+      "js-blocked": "Tämän teeman skripti on estetty, kunnes sallit sen. Teemaskriptit käyvät täydellä pääsyllä sovellukseen.",
+      "allow": "Salli skripti",
+      "declined": "Teeman skriptiä ei sallittu.",
+      "author": "tekijä {{author}}",
+      "no-variables": "Tämän teeman palettissa ei ole muokattavia muuttujia."
+    },
+    "plugin-categories": {
+      "playback": "Toisto",
+      "audio": "Ääni",
+      "interface": "Käyttöliittymä",
+      "lyrics": "Sanat",
+      "integrations": "Integraatiot",
+      "system": "Järjestelmä",
+      "other": "Muut"
+    },
+    "boot-failed": {
+      "title": "Asetuksia ei onnistuttu lataamaan",
+      "message": "Asetusikkunaa ei voitu käynnistää: {{error}}",
+      "reload": "Lataa uudelleen"
+    },
+    "audio-device": {
+      "system-default": "Järjestelmän oletusarvo",
+      "unnamed": "Tulos {{number}}",
+      "refresh": "Päivitä laitteet"
     }
   }
 }

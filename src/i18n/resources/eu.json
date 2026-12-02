@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "Ezin izan da {{pluginName}}{{contextName}} plugina exekutatu",
-        "executed-at-ms": "Plugina {{pluginName}}{{contextName}} {{ms}} m-tan exekutatu da",
-        "initialize-failed": "Ezin izan da {{pluginName}} plugina abiaraztea",
-        "load-all": "Plugin guztiak kargatzen",
-        "loaded": "{{pluginName}} plugina kargatuta",
-        "unloaded": "{{pluginName}} plugina deskargatuta",
-        "load-failed": "Ezin izan da \"{{pluginName}}\" plugina kargatu",
-        "unload-failed": "Ezin izan da \"{{pluginName}}\" plugina deskargatu"
-      }
-    }
-  },
   "language": {
     "code": "eu",
     "local-name": "Euskara",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "Karga bukaeraztatua. DevTool'ak irekita"
-      },
-      "i18n": {
-        "loaded": "i18n'a kargatuta"
-      },
-      "second-instance": {
-        "receive-command": "Komandoa protokoloaren bidez jasoa: \"{{command}}\""
-      },
-      "theme": {
-        "css-file-not-found": "\"{{cssFile}}\" CSS fitxategia ez da existitzen, alde batera utzita"
-      },
       "unresponsive": {
         "details": "Erantzunik gabeko errorea!\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "Aplikazioaren cachea garbitzen"
-      },
-      "window": {
-        "tried-to-render-offscreen": "Leihoa pantailatik kanpo errendatzen saiatu da, windowSize={{windowSize}}, displaySize={{displaySize}}, position={{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "Geroago",
           "restart-now": "Berrabiarazi orain"
-        },
-        "detail": "\"{{pluginName}}\" pluginak berrabiaraztea eskatzen du eragina izateko",
-        "message": "\"{{pluginName}}\"(e)k berrabiarazi behar du",
-        "title": "Berrabiaraztea beharrezkoa"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "Barkatu eragozpenak! Aukeratu zer egin:",
         "message": "Aplikazioak ez du erantzuten",
-        "title": "Leihoak ez du erantzuten",
-        "details": "Arrazoia: {{error}}"
+        "title": "Leihoak ez du erantzuten"
       },
       "update-available": {
         "buttons": {
           "disable": "Desgaitu eguneraketak",
-          "download": "Deskargatu",
-          "ok": "Ados"
+          "ok": "Ados",
+          "install": "Deskargatu eta instalatu",
+          "release": "Ikusi argitalpena"
         },
         "detail": "Bertsio berri bat eskuragarri dago eta hemen deskarga daiteke {{downloadLink}}",
         "message": "Bertsio berri bat eskuragarri dago",
@@ -98,6 +63,24 @@
         "detail": "Atzera egiteak zenbait ezarpen berrezar ditzake: bertsio berriago batetik zaharragora igarotzean ez da migraziorik exekutatzen, eta ezarpen berriagoak irakurrezin utz ditzake.",
         "confirm": "Aldatu bertsio egonkorrera",
         "cancel": "Ezeztatu"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "Abiarazi berriro orain",
+          "later": "Geroago"
+        },
+        "title": "Eguneraketa deskargatuta",
+        "message": "{{version}} bertsioa deskargatu da.",
+        "detail": "Abiarazi berriro aplikazioa eguneraketa instalatzeko."
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "Ados",
+          "release": "Ikusi argitalpena"
+        },
+        "title": "Eguneraketa deskargatzeak huts egin du",
+        "message": "Ezin izan da eguneraketa deskargatu.",
+        "detail": "Egin dezakezu eguneraketa eskuz deskargatu GitHub-eko argitalpen-orrietatik."
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "Atzera",
           "go-forward": "Aurrera",
           "quit": "Irten",
-          "restart": "Berrabiarazi aplikazioa",
-          "open-settings": "Ireki ezarpenak"
+          "restart": "Berrabiarazi aplikazioa"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "Ezarri proxya",
                 "prompt": {
-                  "label": "Sartu proxy helbidea: (utzi hutsik desgaitzeko)",
-                  "placeholder": "Adibidea: SOCKS5://127.0.0.1:9999",
-                  "title": "Ezarri proxya"
+                  "placeholder": "Adibidea: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "Txandakatu DevTools",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "Beti gainean",
-          "auto-update": "Eguneratze automatikoa",
           "hide-menu": {
-            "dialog": {
-              "message": "Menua ezkutatuta egongo da hurrengo abiaraztean, erabili [Alt] erakusteko (edo [`] aplikazio-barneko menua erabiltzen baduzu)",
-              "title": "Menua ezkutatzea gaituta"
-            },
             "label": "Ezkutatu menua"
           },
           "language": {
-            "dialog": {
-              "message": "Hizkuntza berrabiarazi ondoren aldatuko da",
-              "title": "Hizkuntza aldatuta"
-            },
-            "label": "Hizkuntza",
-            "submenu": {
-              "to-help-translate": "Itzultzen lagundu nahi? Klikatu hemen",
-              "sync": {
-                "label": "Sinkronizatu hizkuntza",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065-tik",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065-ra"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "Hizkuntza ez da aldatu",
-                    "message": "Hizkuntza edo lokalizazioa ez dago oraindik aplikazioan."
-                  }
-                }
-              }
-            }
+            "label": "Hizkuntza"
           },
           "resume-on-start": "Jarraitu azken abestia aplikazioa hastean",
           "single-instance-lock": "Instantzia bakarreko blokeoa",
@@ -175,24 +130,11 @@
             "label": "Hasierako orria",
             "unset": "Ezarri gabe"
           },
-          "tray": {
-            "label": "Erretilua",
-            "submenu": {
-              "disabled": "Desgaituta",
-              "enabled-and-hide-app": "Gaituta eta aplikazioa ezkutatu",
-              "enabled-and-show-app": "Gaituta eta aplikazioa erakutsi",
-              "move-to-current-desktop": "Erakustean uneko mahaigain birtualera eraman",
-              "play-pause-on-click": "Erreproduzitu/Pausatu klik egitean",
-              "force-white-icons": "Behartu ikono zuriak erabiltzera"
-            }
-          },
           "visual-tweaks": {
-            "label": "Doikuntza bisualak",
             "submenu": {
               "custom-window-title": {
                 "label": "Leihoaren izenburu pertsonalizatua",
                 "prompt": {
-                  "label": "Sartu leihoaren izenburu pertsonalizatua: (utzi hutsik desgaitzeko)",
                   "placeholder": "Adibidea: {{applicationName}}"
                 }
               },
@@ -205,14 +147,6 @@
               },
               "remove-upgrade-button": "Kendu igoera botoia",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Utzi",
-                    "remove": "Kendu"
-                  },
-                  "remove-theme": "Ziur zaude gai pertsonalizatua kendu nahi duzula?",
-                  "remove-theme-message": "Honek gai pertsonalizatua kenduko du"
-                },
                 "label": "Gaia",
                 "submenu": {
                   "import-css-file": "Inportatu CSS fitxategi pertsonalizatua",
@@ -221,7 +155,6 @@
                     "label": "Koloreak"
                   },
                   "presets": {
-                    "label": "Aurrezarpenak",
                     "default": "Lehenetsia",
                     "custom": "Pertsonalizatua"
                   },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "Eguneratzeak",
-            "check": "Egiaztatu eguneratzeak",
             "auto-update": "Egiaztatu eguneratzeak automatikoki",
             "channel": {
               "label": "Eguneratze-kanala",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "Partekatutako estekak",
             "submenu": {
               "strip-music": "Kendu 'music.'",
               "strip-si": "Kendu '&si='"
             }
-          }
+          },
+          "keep-shuffle": "Mantendu ausazko erreprodukzioa",
+          "settings": "Ezarpenak"
         }
       },
       "plugins": {
-        "enabled": "Gaituta",
-        "label": "Pluginak",
-        "new": "BERRIA"
+        "label": "Pluginak"
       },
       "view": {
         "label": "Ikusi",
@@ -282,7 +212,8 @@
       "like": "Atsegin",
       "dislike": "Ez gustatu",
       "unlike": "Ez bezala",
-      "undislike": "Ez gustatu"
+      "undislike": "Ez gustatu",
+      "hide": "Ezkutatu leihoa"
     },
     "themes": {
       "consent": {
@@ -292,35 +223,26 @@
         "allow": "Exekutatu gai hau",
         "cancel": "Ezeztatu"
       }
+    },
+    "error-page": {
+      "message": "Ezin kargatu {{applicationName}}… Internet deskonektatuta dago?",
+      "retry": "Saiatu berriro"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Iragarki bat erreproduzitzen bada, audioa isilarazi eta erreprodukzio abiadura 16x-era ezartzen du",
-      "name": "Iragarkien abiadura"
-    },
-    "adblocker": {
-      "description": "Blokeatu iragarki eta jarraipen guztiak lehenetsita",
-      "menu": {
-        "blocker": "Blokeatzailea"
-      },
-      "name": "Iragarki blokeatzailea"
-    },
     "album-actions": {
       "description": "Gustoko ez, Ez gustoko, Gustoko eta Gustokoa kendu botoiak gehitzen ditu erreprodukzio-zerrenda edo album bateko abesti guztiei aplikatzeko",
-      "name": "Albumaren ekintzak"
+      "name": "Albumaren ekintzak",
+      "like": "Gustatu denak",
+      "unlike": "Kendu gustatze guztiak",
+      "dislike": "Ez gustatu denak",
+      "undislike": "Desgustatze guztiak kendu",
+      "progress": "{{action}} ({{pending}}/{{total}})",
+      "loading": "Zerrenda osoa kargatzen ari da… ({{loaded}} abesti)",
+      "too-long": "Zerrenda luzeegia da osorik kargatzeko. Mugitu amaieraraino eta saiatu berriro."
     },
     "album-color-theme": {
       "description": "Albumaren kolore paletan oinarritutako gai dinamiko eta efektu bisualak aplikatzen ditu",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "Kolore nahaste ratioa",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "Gaitu bilaketa-barraren gaikuntza"
-      },
       "name": "Albumaren kolore gaia",
       "settings": {
         "ratio": {
@@ -329,6 +251,9 @@
         "enableSeekbar": {
           "label": "Gaitu bilaketa-barraren gaikuntza"
         }
+      },
+      "menu": {
+        "open": "Albumaren kolore-tema…"
       }
     },
     "audio-only": {
@@ -337,58 +262,117 @@
     },
     "ambient-mode": {
       "description": "Argiztapen efektu bat aplikatzen du bideoko kolore leunak zure pantailaren atzeko planora proiektatuz",
+      "name": "Giro modua",
       "menu": {
-        "blur-amount": {
-          "label": "Lausotze kantitatea",
-          "submenu": {
-            "pixels": "{{blurAmount}} pixel"
-          }
-        },
-        "buffer": {
-          "label": "Bufferra",
-          "submenu": {
-            "buffer": "buffer"
-          }
-        },
-        "opacity": {
-          "label": "Opakotasuna",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "Ambiente-moduko ezarpenak"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "Trantsizioaren leuntasuna",
+          "description": "Izarpenak bideoari jarraitzeko behar duen denbora."
         },
         "quality": {
-          "label": "Kalitatea",
-          "submenu": {
-            "pixels": "{{quality}} pixel"
-          }
+          "label": "Kalitatea"
         },
         "size": {
-          "label": "Tamaina",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "Tamaina"
+        },
+        "buffer": {
+          "label": "Framen maiztasuna"
+        },
+        "opacity": {
+          "label": "Opazitatea"
+        },
+        "blur": {
+          "label": "Lausotzea"
+        },
+        "fullscreen": {
+          "label": "Leihoa betetzea",
+          "description": "Utzi bideoaren izarpenari erreproduzitzailearen orrialde osoa estaltzen."
+        },
+        "extendSidebar": {
+          "label": "Alboko barra gainditzea",
+          "description": "Utzi izarpenari alboko barraren azpian igarotzen, haren alboan izatearen ordez, eta barraren atzeko planoak ez erakustea."
+        },
+        "style": {
+          "label": "Estiloa",
+          "description": "Aukeratu nola marraztu ambientearen argia.",
+          "options": {
+            "standard": "Estandarra",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "Leuntasun trantsizioa",
-          "submenu": {
-            "during": "{{interpolationTime}} s-tan zehar"
+        "barDetection": {
+          "label": "Utzi barra beltzak alde batera",
+          "description": "Utzi letra-kutxa beltzak eta zutabe-kutxa beltzak alde batera ambilighta marraztean."
+        },
+        "brightness": {
+          "label": "Argitasuna"
+        },
+        "contrast": {
+          "label": "Kontrastea"
+        },
+        "saturation": {
+          "label": "Saturazioa"
+        },
+        "theme": {
+          "label": "Tema",
+          "description": "Ambilightaren gainean nahastutako tonua, orria irakurteko moduan mantentzeko.",
+          "options": {
+            "auto": "Automatikoa",
+            "light": "Argia",
+            "dark": "Iluna"
           }
         },
-        "use-fullscreen": {
-          "label": "Pantaila osoa erabiltzen"
+        "dimming": {
+          "label": "Iluntzea",
+          "description": "Gaia-koloreak zenbateraino estaltzen duen ambilighta."
+        },
+        "fadeStart": {
+          "label": "Desagertzeko hasiera",
+          "description": "Ambilightak orrialdearen ertzetara desagertzen hasi behar duen tokia (%100: ez dago desagertzeko prozesurik)."
+        },
+        "fadeCurve": {
+          "label": "Desagertzeko kurba",
+          "description": "Orrialdearen ertzetarako desagertzeko prozesuaren forma."
+        },
+        "fadeIn": {
+          "label": "Agertzeko iraupena"
+        },
+        "sync": {
+          "label": "Sinkronizazioa",
+          "description": "Dekodifikatua: denbora-tartea bat. Pantaila: pantailaren berritzeko prozesua. Bideoa: bideoaren propioko fotograma-deitoraketak.",
+          "options": {
+            "decoded": "Dekodetuta",
+            "display": "Erakutsi",
+            "video": "Bideoa"
+          }
+        },
+        "energySaver": {
+          "label": "Aurrez energia bideo estatikoetan",
+          "description": "Berrirakurtzeak saihestzen ditu bideo-kuadroa aldatzen ez denean."
         }
-      },
-      "name": "Giro modua"
+      }
     },
     "amuse": {
       "description": "{{applicationName}}(r)i Amuse-ren unean erreproduzitzen ari den widget-erako euskarria gehitzen dio (6K Labs)",
       "name": "Amuse",
       "response": {
         "query": "Amuse API zerbitzaria martxan dago. GET /query erabili abestiaren informazioa lortzeko."
+      },
+      "settings": {
+        "port": {
+          "label": "Portua",
+          "description": "Amusek 9863 espero du."
+        },
+        "hostname": {
+          "label": "Entzuteko helbidea",
+          "description": "127.0.0.1ek ordenagailu honetara mugatzen du. Hutsik edo 0.0.0.0 izanik, helbide guztietan entzuten du; horixe egiten zuen pear-desktopek.",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "api-server": {
-      "description": "API zerbitzari bat gehitzen du erreproduzitzailea kontrolatzeko",
       "dialog": {
         "request": {
           "buttons": {
@@ -396,7 +380,8 @@
             "deny": "Ukatu"
           },
           "message": "Baimendu {{ID}} ({{origin}}) APIra sartzea?",
-          "title": "API baimen eskaera"
+          "title": "API baimen eskaera",
+          "detail": "Sarbidea API zerbitzariaren ezarpenetan erretira dezakezu."
         }
       },
       "menu": {
@@ -415,17 +400,14 @@
           "label": "Ostalari-izena"
         },
         "https": {
-          "label": "HTTPS eta Ziurtagiriak",
           "submenu": {
             "cert": {
-              "dialogTitle": "Hautatu HTTPS ziurtagiri fitxategia",
               "label": "Ziurtagiri fitxategia (.crt/.pem)"
             },
             "enable-https": {
               "label": "Gaitu HTTPS"
             },
             "key": {
-              "dialogTitle": "Hautatu HTTPS gako pribatuaren fitxategia",
               "label": "Gako pribatuaren fitxategia (.key/.pem)"
             }
           }
@@ -437,76 +419,88 @@
           "label": "MCP zerbitzaria",
           "description": "API v2a MCP tresna gisa eskaintzen du /mcp helbidean. APIaren gainerakoak erabiltzen duen baimen bera erabiltzen du."
         }
-      },
-      "name": "API Zerbitzaria [Beta]",
-      "prompt": {
-        "hostname": {
-          "label": "Sartu ostalari-izena (adib. 0.0.0.0) API zerbitzarirako:",
-          "title": "Ostalari-izena"
-        },
-        "port": {
-          "label": "Sartu ataka API zerbitzarirako:",
-          "title": "Ataka"
-        }
-      },
-      "settings": {
-        "choose-file": "Aukeratu fitxategia…"
       }
     },
     "audio-compressor": {
       "description": "Aplikatu audioari konpresioa (seinalearen zatirik ozenenen bolumena jaisten du eta zatirik apalenen bolumena igotzen du)",
       "name": "Audio konpresorea",
       "menu": {
-        "auto-track-gain": "Pisten irabazi automatikoa (pista isilak indartzeko)",
-        "maximum-gain": {
-          "label": "Irabazi maximoa"
+        "auto-track-gain": "Pisten irabazi automatikoa (pista isilak indartzeko)"
+      },
+      "settings": {
+        "threshold": {
+          "label": "Muga"
+        },
+        "ratio": {
+          "label": "Erlazioa"
+        },
+        "knee": {
+          "label": "Gurpil-ertza"
+        },
+        "attack": {
+          "label": "Erasoaldia"
+        },
+        "release": {
+          "label": "Askapenaldia"
+        },
+        "autoTrackGain": {
+          "label": "Babesteko ahots-maila berdindu",
+          "description": "Txantxotu abesti isilak YTMk haietarako jakinarazitako ahots-mailaren arabera, konpresioaren ondoren."
+        },
+        "maxTrackGainDb": {
+          "label": "Gehieneko indartzea",
+          "description": "Ez igo inoiz abesti bat honetatik gorago."
         }
       }
     },
     "auth-proxy-adapter": {
       "description": "Autentifikazio proxy zerbitzuen erabilerarako euskarria",
-      "menu": {
-        "disable": "Desgaitu Proxy Egokigailua",
-        "enable": "Gaitu Proxy Egokigailua",
-        "hostname": {
-          "label": "Ostalari-izena"
-        },
-        "port": {
-          "label": "Ataka"
-        }
-      },
       "name": "Auth Proxy Egokigailua",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "Proxy-helbidea",
+          "description": "http://, https://, socks4:// edo socks5://. Kredituak helbidearen parte ere izan daitezke.",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "Erabiltzaile-izena"
+        },
+        "password": {
+          "label": "Kontraseña"
+        },
+        "bypass": {
+          "label": "Bypass zerrenda",
+          "description": "Zuzenean konektatzen diren, koma bidez bereizitako ostalak. <local>ek localhost bezalako ostal-izen arruntak adierazten ditu.",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "label": "Sartu ostalari-izena tokiko proxy zerbitzarirako (berrabiaraztea eskatzen du):",
-          "title": "Proxy-aren ostalari-izena"
+          "label": "Adapterreko helbidea",
+          "description": "Chromiumek ezin du SOCKS proxyetan saioa ireki; horregatik, Pear Desktopek adapter lokal bat exekutatzen du hori egiteko. Hemen entzuten du."
         },
         "port": {
-          "label": "Sartu ataka tokiko proxy zerbitzarirako (berrabiaraztea eskatzen du):",
-          "title": "Proxy-aren ataka"
+          "label": "Adapterreko portua",
+          "description": "0k portu libre bat aukeratzen du."
         }
       }
     },
     "blur-nav-bar": {
       "description": "Nabigazio-barra gardena eta lausoa bihurtzen du",
-      "name": "Lausotu nabigazio-barra"
-    },
-    "bypass-age-restrictions": {
-      "description": "Musika-erreproduzitzailearen adin-egiaztapena saihestu",
-      "name": "Adin-murrizketak saihestu"
+      "name": "Lausotu nabigazio-barra",
+      "settings": {
+        "blur": {
+          "label": "Lausotze erradioa"
+        },
+        "opacity": {
+          "label": "Atzeko planoaren opazitatea"
+        }
+      }
     },
     "captions-selector": {
       "description": "Azpitituluen hautatzailea {{applicationName}} audio pistentzako",
-      "menu": {
-        "autoload": "Automatikoki hautatu azken erabilitako azpititulua",
-        "disable-captions": "Azpititulurik gabe lehenetsita"
-      },
       "name": "Azpitituluen hautatzailea",
       "prompt": {
         "selector": {
-          "label": "Uneko azpitituluen hizkuntza: {{language}}",
-          "none": "Bat ere ez",
-          "title": "Hautatu azpitituluen hizkuntza"
+          "none": "Bat ere ez"
         }
       },
       "templates": {
@@ -519,69 +513,71 @@
       },
       "settings": {
         "autoload": {
-          "label": "Automatikoki hautatu azken erabilitako azpititulua"
+          "label": "Automatikoki hautatu azken erabilitako azpititulua",
+          "description": "Hura duten pista guztietan lehentasuneko hizkuntza aktibatzen du."
         },
         "disableCaptions": {
           "label": "Azpititulurik gabe lehenetsita"
+        },
+        "lastCaptionsCode": {
+          "label": "Lehentasuneko hizkuntza",
+          "description": "Hizkuntza-kodea; azpitituluak aukeratzean gogoratzen da.",
+          "placeholder": "en"
         }
-      }
+      },
+      "menu": {
+        "settings": "Azpititulen ezarpenak"
+      },
+      "heading": "Azpitituluak"
     },
     "clock": {
       "description": "Gehitu erloju bat nabigazio-barrari",
-      "menu": {
-        "format": {
-          "24-hour-format": "24 orduko formatua",
-          "display-seconds": "Erakutsi segundoak",
-          "label": "Formatua"
-        }
-      },
       "name": "Erlojua",
       "settings": {
-        "hour-12": "Erabili 12 orduko formatua",
         "displaySeconds": {
           "label": "Erakutsi segundoak"
         },
         "hour12": {
           "label": "Erabili 12 orduko formatua"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "Segundoak aktibatu/desaktibatu",
+        "toggle-24-hour-format": "Aktibatu/desaktatu 24 orduko formatua"
       }
-    },
-    "compact-sidebar": {
-      "description": "Alboko barra beti modu trinkoan ezarri",
-      "name": "Alboko barra trinkoa"
     },
     "crossfade": {
       "description": "Abestien arteko gurutzatutako desagertzea",
-      "menu": {
-        "advanced": "Aurreratua"
-      },
       "name": "Gurutzatze [Beta]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "Sartze-desagertzearen iraupena (ms)",
-            "fade-out-duration": "Irteera-desagertzearen iraupena (ms)",
-            "fade-scaling": {
-              "label": "Desagertzearen eskalatzea",
-              "linear": "Lineala",
-              "logarithmic": "Logaritmikoa",
-              "equal-power": "Potentzia berdina"
-            },
-            "seconds-before-end": "Crossfade N segundo amaitu baino lehen"
-          },
-          "title": "Crossfade aukerak"
-        }
+      "menu": {
+        "options": "Trantsizio leunaren aukerak"
       },
       "settings": {
-        "fade-in": "Sarrera-fadea",
-        "fade-out": "Irteera-fadea",
-        "seconds-before-end": "Hasi amaiera baino lehen",
-        "fade-scaling": "Fade eskalatzea",
-        "scaling": {
-          "linear": "Lineala",
-          "logarithmic": "Logaritmikoa"
+        "fadeInDuration": {
+          "label": "Hasierako trantsizioa"
         },
-        "seconds-before-end-description": "Pista baten amaiera baino zenbat segundo lehenago hasten den hurrengorako crossfadea"
+        "fadeOutDuration": {
+          "label": "Amaitzeko trantsizioa"
+        },
+        "secondsBeforeEnd": {
+          "label": "Jarrai abesti hurrenera jauzi egin",
+          "description": "Amaitzerako segundoak; han gertatuko da hurrengo abestira trantsizioa."
+        },
+        "fadeScaling": {
+          "label": "Trantsizio-kurba",
+          "options": {
+            "linear": "Lineala",
+            "logarithmic": "Logaritmikoa (soinu baliokidea)",
+            "equalPower": "Potentzia baliokidea (ez dago beherakadarik abesti artean)"
+          }
+        },
+        "dynamicRange": {
+          "label": "Logaritmo-tartea"
+        },
+        "streamUrlOnly": {
+          "label": "Erabili beti streamaren URLa",
+          "description": "Ez deskargatu inoiz abesti oso bat memoria barrura. Nabigatzaileak stream bidez erreproduziko du, ordez. Kargatu berri diren abestiei aplikatzen zaie."
+        }
       }
     },
     "custom-output-device": {
@@ -592,8 +588,25 @@
       "name": "Irteera gailu pertsonalizatua",
       "prompt": {
         "device-selector": {
-          "label": "Aukeratu erabili beharreko irteera multimedia gailua",
           "title": "Hautatu irteera gailua"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "Gailu-selektorea erreproduzitzaile-barran"
+        },
+        "output": {
+          "label": "Irteera-gailua",
+          "description": "Gailuaren izena; aukeratu erreproduzitzaile-barrako bozgorailu-botoitik. Hutsik dagoenean, sistemako lehenetsia erabiliko da.",
+          "placeholder": "Sistemako lehenetsia"
+        }
+      },
+      "system-default": "Sistemako lehenetsia",
+      "unnamed-output": "Irteera {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "Aukeratu irteera-gailua…",
+          "description": "Abiarazleko barraetik gailuen zerrenda irekitzen du."
         }
       }
     },
@@ -605,27 +618,20 @@
       "name": "Desgaitu erreprodukzio automatikoa",
       "settings": {
         "applyOnce": {
-          "label": "Abiaraztean bakarrik aplikatzen da"
+          "label": "Abiaraztean bakarrik aplikatzen da",
+          "description": "Aplikazioa abiarazi ondoren, lehen abestiaren etenaldia soilik egiten du, eta gero normalean jokatzen du."
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "Konexio aktiboarekin konektatzen saiatu da",
         "connected": "Discord-era konektatuta",
         "disconnected": "Discord-etik deskonektatuta"
       },
       "description": "Erakutsi zure lagunei zer entzuten ari zaren Rich Presence-rekin",
       "menu": {
-        "auto-reconnect": "Birkonexio automatikoa",
         "clear-activity": "Garbitu jarduera",
-        "clear-activity-after-timeout": "Garbitu jarduera denbora-muga ondoren",
-        "connected": "Konektatuta",
-        "disconnected": "Deskonektatuta",
-        "hide-duration-left": "Ezkutatu geratzen den iraupena",
-        "hide-github-button": "Ezkutatu GitHub esteka botoia",
         "play-on-application": "Erreproduzitu {{applicationName}}(e)n",
-        "set-inactivity-timeout": "Ezarri jarduerarik gabeko denbora-muga",
         "set-status-display-type": {
           "label": "Egoera testua",
           "submenu": {
@@ -636,12 +642,6 @@
         }
       },
       "name": "Discord Rich Presence",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "Sartu jarduerarik gabeko denbora-muga segundotan:",
-          "title": "Ezarri jarduerarik gabeko denbora-muga"
-        }
-      },
       "settings": {
         "auto-reconnect": "Berriz konektatu automatikoki",
         "activity-timeout-enabled": "Garbitu presentzia pausatzean",
@@ -649,10 +649,12 @@
         "hide-github-button": "Ezkutatu “Ikusi GitHub-en” botoia",
         "hide-duration-left": "Ezkutatu falta den denbora",
         "autoReconnect": {
-          "label": "Berriz konektatu automatikoki"
+          "label": "Berriz konektatu automatikoki",
+          "description": "Birkonektatu automatikoki Discord abiarazten edo berrabiarazten denean."
         },
         "activityTimeoutEnabled": {
-          "label": "Garbitu presentzia pausatzean"
+          "label": "Garbitu presentzia pausatzean",
+          "description": "Kendu jardueraren erakustaldia erreprodukzioa etenuta jarraitzen duenean."
         },
         "activityTimeoutSeconds": {
           "label": "Garbitu denbora honen ondoren"
@@ -672,104 +674,436 @@
             "name": "{{applicationName}} entzuten",
             "state": "{artist} entzuten",
             "details": "{song title} entzuten"
+          },
+          "description": "Zure kideen zerrendako egoerak jardueraren motaren ondoren erakusten duena."
+        },
+        "activityType": {
+          "label": "Jardueraren mota",
+          "options": {
+            "listening": "Entzuten ari naiz",
+            "playing": "Jokatzen ari da",
+            "watching": "Ikusten ari da"
           }
+        },
+        "hideWhenPaused": {
+          "label": "Ezkutatu etenaldian"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "Garbitu jarduera"
+          "label": "Garbitu jarduera",
+          "description": "Kendu jardueraren erakustaldia hurrengo abestiaren artean edo erreprodukzioa berrabiarazten den artean."
+        },
+        "connect": {
+          "label": "Konektatu",
+          "description": "Konektatu Discord-ekin orain, hurrengo berrsailean zain egotearen ordez."
         }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "Ados"
-            },
-            "message": "Argh! Barkatu, deskargak huts egin du…",
-            "title": "Errorea deskargan!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "Ados"
-            },
-            "detail": "({{playlistSize}} abesti)",
-            "message": "{{playlistTitle}} erreprodukzio-zerrenda deskargatzen",
-            "title": "Deskarga hasi da"
-          }
-        },
         "feedback": {
-          "conversion-progress": "Bihurketa: {{percent}}%",
-          "converting": "Bihurtzen…",
-          "done": "Eginda: {{filePath}}",
-          "download-info": "Deskargatzen {{artist}} - {{title}} [{{videoId}}",
-          "download-progress": "Deskarga: {{percent}}%",
-          "downloading": "Deskargatzen…",
-          "downloading-counter": "Deskargatzen {{current}}/{{total}}…",
-          "downloading-playlist": "Erreprodukzio-zerrenda deskargatzen \"{{playlistTitle}}\" - {{playlistSize}} abesti ({{playlistId}})",
-          "error-while-downloading": "Errorea deskargatzean \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "{{playlistFolder}} karpeta badago lehendik",
-          "getting-playlist-info": "Erreprodukzio-zerrendaren informazioa lortzen…",
-          "loading": "Kargatzen…",
-          "playlist-has-only-one-song": "Erreprodukzio-zerrendak elementu bakarra du, zuzenean deskargatzen",
-          "playlist-id-not-found": "Ez da erreprodukzio-zerrendaren IDrik aurkitu",
           "playlist-is-empty": "Erreprodukzio-zerrenda hutsik dago",
-          "playlist-is-mix-or-private": "Errorea erreprodukzio-zerrendaren informazioa lortzean: ziurtatu ez dela pribatua edo \"Zuretzat nahastua\" erreprodukzio-zerrenda\n\n{{error}}",
-          "preparing-file": "Fitxategia prestatzen…",
-          "saving": "Gordetzen…",
-          "trying-to-get-playlist-id": "Erreprodukzio-zerrendaren IDa lortzen saiatzen: {{playlistId}}",
-          "video-id-not-found": "Bideoa ez da aurkitu",
-          "writing-id3": "ID3 etiketak idazten…",
           "ffmpeg-missing": "Ez da FFmpeg aurkitu. Instalatu FFmpeg eta ziurtatu `ffmpeg` PATH-en dagoela formatu honetan deskargatzeko."
         }
       },
       "description": "MP3 / jatorrizko audioa deskargatu zuzenean interfazetik",
       "menu": {
-        "choose-download-folder": "Aukeratu deskargaren karpeta",
-        "download-finish-settings": {
-          "label": "Deskargatu amaitzean",
-          "prompt": {
-            "last-percent": "X portzentajearen ondoren",
-            "last-seconds": "Azken x segundoak",
-            "title": "Konfiguratu noiz deskargatu"
-          },
-          "submenu": {
-            "advanced": "Aurreratua",
-            "enabled": "Gaituta",
-            "mode": "Denbora modua",
-            "percent": "Portzentajea",
-            "seconds": "Segundoak"
-          }
-        },
         "download-playlist": "Deskargatu erreprodukzio-zerrenda",
-        "presets": "Aurre-ezarpenak",
-        "skip-existing": "Saltatu lehendik dauden fitxategiak"
+        "download-album": "Albuma deskargatu"
       },
       "name": "Deskargatzailea",
-      "renderer": {
-        "can-not-update-progress": "Ezin da aurrerapena eguneratu"
-      },
       "templates": {
         "button": "Deskargatu"
       },
       "settings": {
-        "finish-folder": "Amaitutako deskargen karpeta",
-        "finish-folder-description": "Utzi ezarri gabe goiko deskarga-karpeta erabiltzeko."
+        "format": {
+          "label": "Formatua",
+          "options": {
+            "mp3": "MP3 (gehienbat bateragarria)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (kalitate onena tamaina-aldean)",
+            "source": "Transmisioan bezala (konbertsiorik gabe)",
+            "custom": "Nahasia"
+          }
+        },
+        "template": {
+          "label": "Fitxategiaren izena",
+          "description": "yt-dlp-ren irteera-eredu bat, adibidez: %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "Albumak eta erreprodukzio-zerrendak beren karpetan gorde"
+        },
+        "skipExisting": {
+          "label": "Dagoeneko deskargatutako abestiak baztertu"
+        },
+        "squareCover": {
+          "label": "Azal-irudia karratu bihurtu"
+        },
+        "autoDownload": {
+          "label": "Entzuten dudan guztia deskargatu",
+          "description": "Abesti bakoitza amaitu baino pixka bat lehenago gordetzen du."
+        },
+        "autoDownloadSeconds": {
+          "label": "…amaitu baino honaino lehenago"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "yt-dlp programaren bidea.",
+          "placeholder": "Automatikoki aurkitu da"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "ffmpeg-aren edo haren karpeta-ren bidea; yt-dlp-k audioa bihurtzeko behar du.",
+          "placeholder": "Automatikoki aurkitu da"
+        },
+        "downloadFolder": {
+          "label": "Deskargakarpeta",
+          "description": "Utzi huts pear-desktop-ek bezala, zure Deskargak karpeta erabiltzeko.",
+          "placeholder": "Deskargak"
+        },
+        "playlistMaxItems": {
+          "label": "Abesti gehienak playlista bakoitzeko",
+          "description": "0k mugarik ez duela esan nahi du."
+        },
+        "autoDownloadMode": {
+          "label": "Noiz",
+          "options": {
+            "seconds": "Amaieraren inguruan",
+            "percent": "Zati bat erreproduzitu ondoren"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…hainbeste erreproduzitu ondoren"
+        },
+        "autoDownloadFolder": {
+          "label": "Hauekentzako karpeta",
+          "description": "Utzi huts deskarga-karpeta erabiltzeko.",
+          "placeholder": "Deskarga-karpeta"
+        },
+        "customArgs": {
+          "label": "ffmpeg argumentuak",
+          "description": "Bihurketan ffmpeg-i igaroko zaizkionak, adibidez, -b:a 320k.",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "Hobekuntza",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis edo wav; hutsik utzita, streameratutako formatua mantentzen da.",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "Nire kontuarekin deskargatu",
+          "description": "Deskargak playlist pribatuetara, gustuko dituzun abestietara eta adin-mugarako abestietara irits daitezen aukera ematen du, pear-desktop-ek egiten zuen bezala."
+        },
+        "engine": {
+          "label": "Honekin deskargatu",
+          "description": "Barneko deskargagailuak ez du beste programa bakar bat ere behar; yt-dlp-k hartzen du haren lekua eskuratu ezin dituen abestietarako. Formatu Pertsonalizatuak beti erabiltzen du yt-dlp.",
+          "options": {
+            "auto": "Barnekoa, eta gero yt-dlp",
+            "yt-dlp": "yt-dlp soilik"
+          }
+        },
+        "lyrics": {
+          "label": "Gehitu testuak fitxerei",
+          "description": "synced-lyrics-en hornitzaileen ordena erabiltzen du eskuragarri dagoenean, eta gero LRCLib. Barneko deskargagailuak soilik gehitzen ditu."
+        },
+        "lyricsFile": {
+          "label": "Gorde, halaber, sinkronizatutako testuak .lrc fitxer gisa abestiaren ondoan"
+        },
+        "archive": {
+          "label": "…haien fitxerei izena aldatu zaie ere",
+          "description": "Gogoratzen du abesti bakoitzaren arabera karpetara zer deskargatu zen, bertako zerrenda batean (yt-dlp-ren deskarga-arkiboan)."
+        },
+        "replayGain": {
+          "label": "Gehitu ReplayGain etiketak",
+          "description": "Abesti bakoitzaren soinu-maila neurtzen du erreproduzitzaileek berdindu ahal izan dezaten; audioak bere jatorrizko egoera mantentzen du. MP3 eta Opus, barneko deskargagailuarekin."
+        },
+        "notifyWhenHidden": {
+          "label": "Jakinarazi deskarga bat amaitzen denean leihoa ezkutatuta badago"
+        },
+        "offline": {
+          "label": "Joko deskargatutako abestiak lineaz kanpo",
+          "description": "Zure Liburutegiko Deskargak orriak deskargatutako abestiak erreproduzitzen ditu Internetik gabe (barneko deskargagailuak gordetzen dituen abestiak). Webgunearen Premium deskargek funtzionatzen uzten dute hau aktibatuta dagoenean."
+        },
+        "exportFiles": {
+          "label": "Gorde abestiak deskarga-karpeta",
+          "description": "Ez: deskargatutako abestiak aplikazioan geratzen dira, eta Deskargak orriak kanpoan erreproduzitzen ditu, Deskargak zerrendatik esportatzen dituzun arte. yt-dlp-k soilik eskura ditzakeen abestiak beti gorde egiten dira karpetan."
+        },
+        "showButton": {
+          "label": "Erakuts Deskargak sarrera albo-barrean",
+          "description": "Desaktibu hau albo-barra garbi mantentzeko; Ctrl/Cmd+J eta aplikazioaren menuak Deskargak irekitzen jarraitzen dute."
+        },
+        "showPlayerButton": {
+          "label": "Erakuts deskarga-botoia erreproduzitzailearen barran",
+          "description": "Desaktibu hau botoia erreproduzitzailearen kontrolen ondokoan ezkutatzeko; deskargak aplikazioaren menuetik ere funtzionatzen jarraitzen dute."
+        }
+      },
+      "errors": {
+        "starting": "deskargagailua oraindik abiarazten ari da",
+        "nothing-playing": "ez dago ezer erreproduzitzen",
+        "yt-dlp-not-found": "yt-dlp ez da aurkitu “{{path}}” bidean. Zuzendu haren bidea ezarpenetan, edo garbi utzi yt-dlp automatikoki deskargatzeko.",
+        "ffmpeg-broken": "yt-dlp-k ezin du deskargatutako ffmpeg erabili.",
+        "unsupported": "{{tool}} ezin da automatikoki deskargatu ordenagailu honetan. Instalatu zeuk, eta ezarri haren bidea deskargagailuaren ezarpenetan.",
+        "install-failed": "Ezin izan da {{tool}} deskargatu ({{error}}).",
+        "offline": "Egiaztatu Interneteko konekzioa eta saiatu berriro.",
+        "manual": "Saiatu berriro geroago, edo instalatu {{tool}} zeuk eta ezarri haren bidea deskargagailuaren ezarpenetan.",
+        "ffmpeg-not-usable": "yt-dlp-k ezin du “{{path}}” bideko ffmpeg erabili. Zuzendu haren bidea ezarpenetan, edo garbi utzi.",
+        "update-missing": "yt-dlp oraindik deskargatu ez da; behar den lehen aldian gertatzen da hori.",
+        "update-external": "yt-dlp hau {{source}} da; instalatu zen moduan eguneratu."
+      },
+      "setup": {
+        "extracting": "{{tool}} deskonprimatzen ari da…",
+        "verifying": "{{tool}} egiaztatzen ari da…",
+        "downloading": "{{tool}} deskargatzen ari da… {{percent}}%",
+        "toast": "{{tool}} deskargatzen ari da, abestiak gordetzeko behar baita. Hau behin bakarrik gertatzen da.",
+        "both-missing": "yt-dlp eta ffmpeg ez daude instalatuta; lehen aldiz abesti bat deskargatzen duzunean deskargatuko dira.",
+        "missing": "{{tool}} ez dago instalatuta; lehen aldiz abesti bat deskargatzen duzunean deskargatuko da.",
+        "source-configured": "ezarpenetan ezarrita",
+        "source-system": "ordenagailu honetan instalatuta",
+        "source-managed": "automatikoki deskargatuta",
+        "ready": "yt-dlp {{version}} ({{ytDlpSource}}) eta ffmpeg ({{ffmpegSource}}) erabiliz.",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "barneko ffmpeg-a",
+        "fallback-ready": "yt-dlp ({{source}})-ek hartzen du bere gain huts egiten duenean",
+        "fallback-missing": "yt-dlp deskargatzen da huts egiten duenean",
+        "ready-built-in": "Barneko deskargagailuarekin deskargatzen ari da, {{converter}}-rekin bihurtzen ari da; {{fallback}}."
+      },
+      "progress": {
+        "converting": "“{{title}}” bihurtzen ari da – {{percent}}%",
+        "starting": "“{{title}}” abiarazten ari da",
+        "downloading": "“{{title}}” deskargatzen ari da – {{percent}}%",
+        "queued": "{{count}} gehiago ilaran"
+      },
+      "toast": {
+        "queued": "“{{title}}” ilaran",
+        "cannot-download": "Ezin da deskargatu: {{error}}",
+        "nothing-playing": "Joko zerbait deskargatzeko",
+        "cancelled": "Deskarga bertan behera utzi da",
+        "failed": "Deskarga huts egin du: {{error}}",
+        "saved-many": "“{{title}}”-tik {{count}} abesti gorde dira",
+        "saved": "“{{title}}” gorde da",
+        "show": "Erakutsi",
+        "downloads": "Deskargak",
+        "cannot-export": "Ezin da {{error}} karpetera gorde"
+      },
+      "labels": {
+        "album": "albuma",
+        "playlist": "abesti-zerrenda"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "Ireki deskarga-karpeta"
+        },
+        "updateYtDlp": {
+          "label": "Eguneratu yt-dlp",
+          "description": "Orain yt-dlp berririk dagoen egiaztatzen du (deskargatzaileak deskargatu duenean)."
+        },
+        "cancel": {
+          "label": "Etsi deskarga guztiak"
+        },
+        "openDownloads": {
+          "label": "Erakutsi deskargak"
+        },
+        "chooseFolder": {
+          "label": "Hautatu deskarga-karpeta",
+          "description": "Karpeta eskatzen du bideari idaztearen ordez."
+        },
+        "chooseFinishFolder": {
+          "label": "Hautatu deskarga automatikoetarako karpeta",
+          "description": "Deskarga automatikoak gordetzeko karpeta eskatzen du, haren bidea idaztearen ordez."
+        }
+      },
+      "downloads": "Deskargak",
+      "popover": {
+        "show": "Erakutsi karpetan",
+        "time": {
+          "seconds": "{{count}} s",
+          "minutes": "{{count}} min",
+          "hours": "{{hours}} h {{minutes}} min"
+        },
+        "exporting": "Deskargakarpetara gordetzen ari da…",
+        "export": "Gorde deskargakarpetara"
+      },
+      "page": {
+        "queue": "Deskarga-ilara"
+      },
+      "queue": {
+        "count": "{{done}} {{total}}-etik",
+        "waiting": "Itxaron ari da",
+        "downloading": "Deskargatzen ari da",
+        "paused": "Pausatuta",
+        "cancelled": "Deskarga bertan behera utzi",
+        "failed": "Deskarga huts egin du",
+        "all-done": "Deskarga guztiak amaitu dira",
+        "empty": "Oraindik ez da ezer deskargatu",
+        "failed-count": "{{count}} huts egin du",
+        "waiting-count": "{{count}} gehiago ilaran",
+        "view-all": "Ikusi guztiak",
+        "resume-all": "Hasi berriro guztiak",
+        "pause-all": "Pausatu guztiak",
+        "resume": "Hasi berriro",
+        "pause": "Pausatu",
+        "dismiss": "Baztertu",
+        "collapse": "Ezkutatu deskargak",
+        "expand": "Erakutsi deskargak",
+        "open-folder": "Ireki karpetea",
+        "legend": {
+          "download": "Deskargatu",
+          "convert": "Ondorengo prozesamendua"
+        },
+        "retry-failed": "Sartu huts egin duena berriro",
+        "resume-hint": "Hasi berriro jarraitzeko",
+        "saved-one": "1 abesti gorde da",
+        "saved-many": "{{count}} abesti gorde dira",
+        "starting": "Hasitzen ari da",
+        "converting": "Biroldatzen ari da",
+        "left": "{{time}} geratzen da",
+        "cancelled-short": "Ezabatu",
+        "failed-short": "Huts egin du",
+        "retry": "Saatu berriro",
+        "remove": "Kendu",
+        "cancel": "Ezabatu",
+        "album": "Albuma",
+        "playlist": "Abesti-zerrenda",
+        "finished": "{{count}} amaitu dira",
+        "hide": "Ezkutatu",
+        "show-finished": "Erakutsi",
+        "clear": "Garbitu",
+        "in-app": "Aplikazioan",
+        "cancel-list": "Ezabatu “{{title}}”",
+        "downloading-title": "{{title}} deskargatzen ari da"
       }
     },
     "equalizer": {
       "description": "Ekualizadore bat gehitzen dio erreproduzitzaileari",
       "menu": {
         "presets": {
-          "label": "Aurre-ezarpenak",
           "list": {
             "bass-booster": "Baxu indartzailea"
           }
-        }
+        },
+        "bypass": "Igortzailea saihestu"
       },
-      "name": "Ekualizadorea"
+      "name": "Ekualizadorea",
+      "settings": {
+        "preset": {
+          "label": "Aurrekonfigurazioa"
+        },
+        "preamp": {
+          "label": "Aurreampua (ohiko) "
+        },
+        "band32": {
+          "label": "32 Hz (ohiko) "
+        },
+        "band64": {
+          "label": "64 Hz (ohiko) "
+        },
+        "band125": {
+          "label": "125 Hz (ohiko) "
+        },
+        "band250": {
+          "label": "250 Hz (ohiko) "
+        },
+        "band500": {
+          "label": "500 Hz (ohiko) "
+        },
+        "band1000": {
+          "label": "1 kHz (ohiko) "
+        },
+        "band2000": {
+          "label": "2 kHz (ohiko) "
+        },
+        "band4000": {
+          "label": "4 kHz (ohiko) "
+        },
+        "band8000": {
+          "label": "8 kHz (ohiko) "
+        },
+        "band16000": {
+          "label": "16 kHz (ohiko) "
+        },
+        "filters": {
+          "label": "Filtro gehigarriak (aurreratua)",
+          "description": "Banda paraleloan gehitutako biquad iragazkien JSON zerrenda, pear-desktop-ek egindakoaren moduan, adibidez: [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "Aplikatuta",
+        "band-reset": "Banda berrezarri:",
+        "confirm-delete": "Presetingo hau ezabatu?",
+        "confirm-replace": "Izen horreko preset bat dago. Ordeztu?",
+        "curve-help": "Arrastatu: maiztasuna / irabazia · Shift + arrastatzea: Q · Biko klik: banda berrezarri",
+        "curve-label": "Igortzailearen kurba-aurrebista",
+        "custom": "Nahasmendua",
+        "delete": "Preset-a ezabatu",
+        "deleted": "Preset ezabatua:",
+        "export": "Esportatu",
+        "exported": "Preset-ak esportatu dira.",
+        "flat": "Laua",
+        "frequency": "Maiztasuna",
+        "gain": "Irabazia",
+        "gain-number": "Irabaziaren balioa",
+        "gains-reset": "Banda guztien irabaziak berrezarri dira.",
+        "high-shelf": "Goiko shelf-a",
+        "import": "Inportatu",
+        "import-empty": "Fitxategiak ez zuen preset baliodunik barne hartzen.",
+        "import-error": "Ezin izan da aurrez ezarritako fitxategi hori irakurri.",
+        "imported": "Inportatutako aurrez ezarritakoak:",
+        "low-shelf": "Apalera baxua",
+        "name-exists": "Izen horreko aurrez ezarritako bat dago dagoeneko.",
+        "name-required": "Sartu aurrez ezarritakoaren izena.",
+        "output-gain": "Irteerako irabazia",
+        "peaking": "Gailurra",
+        "preset-name": "Aurrez ezarritakoaren izena",
+        "preset-name-placeholder": "adibidez, Nire entzungailuak",
+        "q": "Q / banda-zabalera",
+        "recent": "Berriak",
+        "rename": "Izendatu berriro",
+        "renamed": "Izendapena aldatutako aurrez ezarritakoa:",
+        "reset-band": "Banda berrezarri",
+        "reset-done": "Igortzailea Berriro Lau.",
+        "reset-eq": "Berrezarri EQ-a",
+        "reset-gains": "Berrezarri irabaziak",
+        "reserved-name": "Izen hori barneko aurrez ezarritako baterako erreserbatuta dago.",
+        "save-current": "Gorde egungoa",
+        "saved": "Gordetako aurrez ezarritakoa:",
+        "select-user-preset": "Aukeratu lehenik gorde dituzun aurrezarpenetako bat.",
+        "bypass": {
+          "label": "Bypass",
+          "description": "Pasatu audioa aldatu gabe, ezarpenak mantenduz."
+        },
+        "outputGainDb": {
+          "label": "Irteerako irabazia",
+          "description": "Moztu iragazketen ondoren, dB-tan. Jaitsi bandaak indartzean muga gainditzea saihesteko."
+        },
+        "bands": {
+          "label": "Bandak"
+        },
+        "recentPresets": {
+          "label": "Aurrezarpen berriak"
+        },
+        "userPresets": {
+          "label": "Erabiltzailearen aurrezarpenak"
+        },
+        "output-gain-number": "Irteerako irabazia decibelioetan",
+        "close": "Itxi igorlea",
+        "presets-full": "Gehienez {{max}} aurrezarpen gorde ditzakezu.",
+        "export-empty": "Oraindik ez dago esportatzeko aurrezarpenik.",
+        "import-full": "Ez dago aurrezarpen gehiago sartzeko tokirik.",
+        "low-pass": "Beheko pasaketa",
+        "high-pass": "Goiko pasaketa",
+        "band-pass": "Bandako pasaketa",
+        "notch": "Notch",
+        "all-pass": "Denetako pasaketa",
+        "type": "Motela"
+      },
+      "actions": {
+        "open": {
+          "label": "Ireki igorlea",
+          "description": "Kurba eta bandak editatu, eta aurrezarpenak kudeatu."
+        }
+      }
     },
     "exponential-volume": {
       "description": "Bolumen graduatzailea esponentzial bihurtzen du, bolumen baxuagoak errazago hautatzeko.",
@@ -777,24 +1111,26 @@
     },
     "in-app-menu": {
       "description": "Menu-barrei itxura dotore, ilun edo albumaren kolorekoa ematen die",
+      "name": "Aplikazio-barneko menua",
       "menu": {
-        "hide-dom-window-controls": "Ezkutatu DOM leiho kontrolak"
+        "application-menu": "Aplikazioaren menua"
       },
-      "name": "Aplikazio-barneko menua"
+      "settings": {
+        "windowControls": {
+          "label": "Erakuts leihoaren botoiak",
+          "description": "Txikitu, handitu eta itxi Linuxen. Desaktibatu zure leiho-kudeatzaileak bere botoiak eskaintzen baditu."
+        }
+      },
+      "window": {
+        "maximize": "Handitu",
+        "minimize": "Txikitu",
+        "close": "Itxi",
+        "restore": "Berrezarri"
+      }
     },
     "lumiastream": {
       "description": "Lumia Stream euskarria gehitzen du",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Abesti gehienentzako letren euskarria gehitzen du",
-      "menu": {
-        "romanized-lyrics": "Letra erromanizatuak"
-      },
-      "name": "Letra Genius",
-      "renderer": {
-        "fetched-lyrics": "Genius-erako letrak eskuratu dira"
-      }
     },
     "music-together": {
       "description": "Partekatu erreprodukzio-zerrenda bat besteekin. Ostalariak abesti bat erreproduzitzen duenean, beste guztiek abesti bera entzungo dute",
@@ -821,7 +1157,6 @@
         },
         "set-permission": "Aldatu kontrol baimena",
         "status": {
-          "disconnected": "Deskonektatuta",
           "guest": "Gonbidatu gisa konektatuta",
           "host": "Ostalari gisa konektatuta"
         },
@@ -866,7 +1201,6 @@
       },
       "name": "Musika Elkartea [Beta]",
       "toast": {
-        "add-song-failed": "Ezin izan da abestia gehitu",
         "closed": "Music Together itxita",
         "disconnected": "Music Together deskonektatuta",
         "host-failed": "Music Together ostalaritzeak huts egin du",
@@ -875,12 +1209,36 @@
         "join-failed": "Music Together-era batzeak huts egin du",
         "joined": "Music Together-era batuta",
         "permission-changed": "Music Together baimena \"{{permission}}\"(e)ra aldatu da",
-        "remove-song-failed": "Ezin izan da abestia kendu",
         "user-connected": "{{name}} Music Together-era batu da",
         "user-disconnected": "{{name}}(e)k Music Together utzi du",
         "diagnostics-copied": "Diagnostikoaren laburpena arbelera kopiatu da",
         "diagnostics-copy-failed": "Ezin izan da diagnostiko-laburpena kopiatu",
         "diagnostics-running": "Itxaron konexio-proba amaitzen den arte"
+      },
+      "settings": {
+        "displayName": {
+          "label": "Zure izena",
+          "description": "Sesion batean besteek ikusiko dute, saioan sartuta ez zaudenean; saioan sartuta zaudenean, zure kontuaren izena izango da.",
+          "placeholder": "Guest 1234"
+        },
+        "defaultPermission": {
+          "label": "Hostek egin ditzaketenak",
+          "description": "Sesion berrietarako balio lehenetsia; edozein unetan alda dezakezu ostu ari zarela.",
+          "options": {
+            "host-only": "Entzun soilik",
+            "playlist": "Aldatu ilara",
+            "all": "Kontrol osoa"
+          }
+        },
+        "iceServers": {
+          "label": "STUN eta TURN zerbitzariak",
+          "description": "Bat lerroko: `stun:host:port`, edo `turn:host:port|username|credential` errepikagailu baterako. Sesion berrietan eta konexio-proban erabiltzen da."
+        }
+      },
+      "ui": {
+        "close": "Itxi",
+        "join": "Bat egin",
+        "cancel": "Baztertu"
       }
     },
     "navigation": {
@@ -892,6 +1250,16 @@
         },
         "forward": {
           "title": "Joan hurrengo orrira"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "Kokapena",
+          "description": "Atzera eta aurrera botoiak non jarri behar diren. pear-desktop-ek goiko barra-eskuinean jartzen ditu.",
+          "options": {
+            "left": "Goiko barra, ezkerrean",
+            "right": "Goiko barra, eskuinean"
+          }
         }
       }
     },
@@ -914,9 +1282,64 @@
         },
         "priority": "Jakinarazpenaren lehentasuna",
         "toast-style": "Jakinarazpenen estiloa",
-        "unpause-notification": "Erakutsi jakinarazpena erreprodukzioa berrabiaraztean"
+        "unpause-notification": "Erakutsi jakinarazpena erreprodukzioa berrabiaraztean",
+        "title": "Jakinarazpenak…"
       },
-      "name": "Jakinarazpenak"
+      "name": "Jakinarazpenak",
+      "settings": {
+        "unpauseNotification": {
+          "label": "Hasten denean ere jakinarazi"
+        },
+        "urgency": {
+          "label": "Lehentasuna",
+          "description": "Linux soilik: mahaigainak zenbateraino erakusten duen nabarmen.",
+          "options": {
+            "low": "Baxua",
+            "normal": "Normala",
+            "critical": "Gorria"
+          }
+        },
+        "interactive": {
+          "label": "Errepikapen-botoiak",
+          "description": "Windows eta macOS: jakinarazpeneko aurreko, erreproduzitu/pausatu eta hurrengo botoiak."
+        },
+        "refreshOnPlayPause": {
+          "label": "Jakinarazpenetik erreproduzitu/pausatu ondoren eguneratu",
+          "description": "Erreproduzitu/pausatu botoia erabili ondoren, kontrako botoiarekin erakutsi berriro."
+        },
+        "toastStyle": {
+          "label": "Toast-estiloa",
+          "description": "Botoiak dituen jakinarazpenak nola agertzen den.",
+          "options": {
+            "logo": "Logotipoa",
+            "banner_centered_top": "Goialdean erditan jarritako bannerra",
+            "hero": "Heroa",
+            "banner_top_custom": "Goiko banner pertsonalizatua",
+            "banner_centered_bottom": "Beheko banner erdialdekoa",
+            "banner_bottom": "Beheko bannerra",
+            "legacy": "Legacy"
+          }
+        },
+        "trayControls": {
+          "label": "Ireki eta itxi systrayetik",
+          "description": "Systrayeko ikonoa klik egiteak jakinarazpena erakusten edo ezkutatzen du; bi klik egiteak leihoa erakusten edo ezkutatzen du."
+        },
+        "hoverControls": {
+          "label": "Mini-erreproduzitzailea systrayean jartzean",
+          "description": "Ezarru systrayeko ikonoaren gainean artelanak eta aurreko, erreproduzitu/pausatu eta hurrengo kontrolak ikusteko."
+        },
+        "hideButtonText": {
+          "label": "Ezkutatu botoien testua",
+          "description": "Windows: erakuts jakinarazpeneko botoietan ikonoak soilik."
+        }
+      },
+      "playing": "Erreproduzitzen ari da",
+      "buttons": {
+        "previous": "Aurrekoa",
+        "play": "Erreproduzitu",
+        "pause": "Pausatu",
+        "next": "Hurrengoa"
+      }
     },
     "performance-improvement": {
       "description": "Hobetu errendimendua script esperimentalak gaituta",
@@ -929,10 +1352,17 @@
       },
       "name": "Erreprodukzioaren berreskurapena",
       "settings": {
-        "stall-timeout": "Blokeo-denbora",
-        "stall-timeout-description": "Zenbat denbora egon daitekeen erreprodukzioa aurrera egin gabe berreskuratze-saiakera bat egin aurretik",
-        "max-retries": "Gehienezko saiakera-kopurua",
-        "max-retries-description": "Zenbat berreskuratze-saiakera egin hurrengo pistara salto egin aurretik"
+        "stallTimeoutMs": {
+          "label": "Erdikatzeko denbora-muga",
+          "description": "Erreprodukzioak aurrera egiten ez duen bitarteko denbora, berrabiarazten da arte."
+        },
+        "maxRetries": {
+          "label": "Saltatu aurreko saio-sartzeak",
+          "description": "Berreskuratze-saiaketa kopuru hori egindakoan, abestia saltatzen da; erreprodukzio-segundo garbi batek zenbaketa berresten du."
+        },
+        "logToConsole": {
+          "label": "Erregistroa kontsolan"
+        }
       }
     },
     "picture-in-picture": {
@@ -940,25 +1370,11 @@
       "menu": {
         "always-on-top": "Beti gainean",
         "hotkey": {
-          "label": "Laster-tekla",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "Laster-tekla"
-            },
-            "label": "Aukeratu laster-tekla bat irudi-irudiana txandakatzeko",
-            "title": "Irudi-irudiko laster-tekla"
-          }
+          "label": "Laster-tekla"
         },
         "save-window-position": "Gorde leihoaren posizioa",
         "save-window-size": "Gorde leihoaren tamaina",
-        "use-native-pip": "Erabili nabigatzailearen jatorrizko PiP-a",
-        "prompt": {
-          "title": "Irudia irudiaren barruan",
-          "label": "Konfiguratu Picture-in-Picture laster-tekla",
-          "keybind-options": {
-            "hotkey": "Picture-in-Picture aktibatzeko laster-tekla"
-          }
-        }
+        "use-native-pip": "Erabili nabigatzailearen jatorrizko PiP-a"
       },
       "name": "Irudi-irudian",
       "templates": {
@@ -966,10 +1382,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "Laster-tekla"
+          "label": "Laster-tekla",
+          "description": "Leihoa fokusatuta dagoenean ere funtzionatzen du."
         },
         "useNativePiP": {
-          "label": "Erabili nabigatzailearen jatorrizko PiP-a"
+          "label": "Erabili nabigatzailearen jatorrizko PiP-a",
+          "description": "Bideoa soilik agertzen da. Desaktibatu leiho osoa, kontrolak barne, txikitzeko."
         },
         "alwaysOnTop": {
           "label": "Beti gainean"
@@ -985,42 +1403,31 @@
     "playback-speed": {
       "description": "Entzun azkar, entzun mantso! Abestiaren abiadura kontrolatzen duen graduatzailea gehitzen du",
       "name": "Erreprodukzio abiadura",
-      "templates": {
-        "button": "Abiadura"
-      },
       "menu": {
         "no-preserves-pitch": "Desaktibatu tonuaren mantentzea"
-      }
+      },
+      "settings": {
+        "speed": {
+          "label": "Abiadura"
+        },
+        "preservePitch": {
+          "label": "Kalitatea mantendu",
+          "description": "Off: zenbat eta azkarrago, orduan eta soinu garbiagoak, disko baten moduan."
+        }
+      },
+      "title": "Erreprodukzio-abiadura"
     },
     "precise-volume": {
       "description": "Kontrolatu bolumena zehaztasunez saguaren gurpila/laster-teklekin, HUD pertsonalizatu eta bolumen urrats konfiguragarriekin",
       "menu": {
         "arrows-shortcuts": "Tokiko gezi-teklen kontrolak",
-        "custom-volume-steps": "Ezarri bolumen urrats pertsonalizatuak",
-        "global-shortcuts": "Laster-tekla globalak"
+        "open": "Bolumen-konfigurazioak…"
       },
       "name": "Bolumen zehatza",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "Bolumena jaitsi",
-            "increase": "Bolumena igo"
-          },
-          "label": "Aukeratu bolumenaren laster-tekla globalak:",
-          "title": "Bolumenaren laster-tekla globalak"
-        },
-        "volume-steps": {
-          "label": "Aukeratu bolumena igotzeko/jaisteko urratsak",
-          "title": "Bolumen urratsak"
-        }
-      },
       "settings": {
         "steps": {
           "label": "Bolumen-urratsa"
         },
-        "arrows-shortcut": "Gezi-teklen lasterbideak",
-        "shortcut-up": "Lasterbide globala: bolumena igotzea",
-        "shortcut-down": "Lasterbide globala: bolumena jaistea",
         "arrowsShortcut": {
           "label": "Gezi-teklen lasterbideak"
         },
@@ -1029,25 +1436,30 @@
         },
         "volumeDown": {
           "label": "Lasterbide globala: bolumena jaistea"
+        },
+        "wheel": {
+          "label": "Izorratu erreproduzitzailearen gainean bolumena aldatzeko"
+        },
+        "showHud": {
+          "label": "Erakutsi bolumena aldatzen ari zarela"
+        },
+        "savedVolume": {
+          "label": "Bolumen gordeoa"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "Uneko kalitatea: {{quality}}",
-            "message": "Aukeratu bideo kalitatea:",
-            "title": "Aukeratu bideo kalitatea"
-          }
-        }
-      },
       "description": "Bideo-gainean botoi batekin bideo kalitatea aldatzeko aukera ematen du",
       "name": "Bideo kalitate aldatzailea",
       "renderer": {
         "quality-settings-button": {
           "label": "Ireki erreproduzitzailearen kalitate aldatzailea"
         }
+      },
+      "popover": {
+        "heading": "Kalitatea",
+        "auto": "Auto",
+        "unavailable": "Ez dago eskuragarri pista honetarako"
       }
     },
     "scrobbler": {
@@ -1055,80 +1467,93 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "Last.fm-rekin autentifikatzeak huts egin du\nEzkutatu popup-a hurrengo berrabiarazterarte.",
             "title": "Autentifikazioak huts egin du"
+          },
+          "not-authorized": {
+            "message": "Pear Desktop ez zen baimendu Last.fm-en",
+            "detail": "Last.fm-era scrobblatzea desaktibatuta jarraituko du baimentzen duzun arte. Desaktibatu eta aktibatu Last.fm aukera berriro saiatzeko."
           }
-        },
-        "invalid-regex": {
-          "title": "Erregular-adierazpen baliogabea",
-          "message": "{{line}} lerroko erregular-adierazpena baliogabea da: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "Last.fm API ezarpenak"
-        },
-        "listenbrainz": {
-          "token": "Sartu ListenBrainz erabiltzaile tokena",
-          "api-root": "ListenBrainz API URLa"
-        },
         "scrobble-alternative-artist": "Erabili artista alternatiboak",
         "scrobble-alternative-title": "Erabili izenburu alternatiboak",
         "scrobble-other-media": "Scrobbleatu beste multimedia batzuk",
         "regex-filters": "Erregular-adierazpenen iragazkiak",
         "use-musicbrainz": "Erabili MusicBrainz metadatuak zuzentzeko",
-        "musicbrainz-email": "MusicBrainz harremanetarako helbide elektronikoa"
+        "musicbrainz-email": "MusicBrainz harremanetarako helbide elektronikoa",
+        "toggle-lastfm": "Aktibatu/Desaktibatu Last.fm",
+        "toggle-listenbrainz": "Aktibatu/Desaktibatu ListenBrainz",
+        "open-settings": "Scrobbleraren konfigurazioak"
       },
       "name": "Scrobbler-a",
-      "prompt": {
-        "lastfm": {
-          "api-key": "Last.fm API gakoa",
-          "api-secret": "Last.fm API sekretua"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "Sartu zure ListenBrainz erabiltzaile tokena:",
-            "title": "ListenBrainz tokena"
-          },
-          "api-root": {
-            "label": "Sartu APIaren oinarrizko URLa:",
-            "title": "ListenBrainz API URLa"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "Sartu erregular-adierazpen bat lerro bakoitzeko:"
-        },
-        "musicbrainz-email": {
-          "title": "MusicBrainz Harremanetarako Helbide Elektronikoa",
-          "label": "Sartu helbide elektroniko bat MusicBrainz APIrako:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "Last.fm API URLa",
-        "musicbrainz-email-description": "MusicBrainz APIrako harreman-informazio gisa erabiltzen da; beharrezkoa da MusicBrainz metadatuak zuzentzeko"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "Aktibatzeak Last.fm leiho bat irekitzen du Pear Desktop baimentzeko."
+        },
+        "lastfmSessionKey": {
+          "label": "Last.fm saioa",
+          "description": "Baimendu ondoren betetzen da. Garbitu berriro baimentzeko (adibidez, beste kontu batekin)."
+        },
+        "lastfmApiKey": {
+          "label": "Last.fm API giltza"
+        },
+        "lastfmSecret": {
+          "label": "Last.fm API sekretua"
+        },
+        "lastfmApiRoot": {
+          "label": "Last.fm APIaren erroa"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "ListenBrainz erabiltzaile-tokena",
+          "description": "listenbrainz.org/settings/ helbidean."
+        },
+        "listenbrainzApiRoot": {
+          "label": "ListenBrainz APIaren erroa",
+          "description": "Aldatu bateragarria den auto-ostalitako zerbitzari batekin."
+        },
+        "scrobbleOtherMedia": {
+          "label": "Beste bideoak ere scrobbleatu",
+          "description": "Podcastak eta erabiltzaileek igo dituzten bideoak ere scrobbleatu, abestiak eta musika-bideo ofizialak ez ezik."
+        },
+        "alternativeTitles": {
+          "label": "Erabili beste izenburu batzuk",
+          "description": "Erabili \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063-en beste izenburua, baduenean (adibidez, jatorrizko gidoiko izenburuak)."
+        },
+        "alternativeArtist": {
+          "label": "Erabili artistaren izen kanonikoa",
+          "description": "Erabili abestiaren lehen etiketa artistatzat (adibidez, “DECO*27”, “DECO*27 & marasy”ren ordez)."
+        },
+        "customRegexFilters": {
+          "label": "Izenburuaren eta artistaren iragazkiak",
+          "description": "Izenburutik eta artistatik eragiketa arruntak kendu dira scrobblatu aurretik. Konpilatzen ez den adierazpen bat baztertu egingo da."
+        },
+        "useMusicBrainz": {
+          "label": "Berrikusi MusicBrainzekin",
+          "description": "Bilatu abestia MusicBrainzen, eta scrobblatu haren izenburua eta artista. Emaitzak cachean gordetzen dira; zerbitzari motel batek ez du scrobble bat luzaroan atxikiko."
+        },
+        "musicBrainzEmail": {
+          "label": "MusicBrainz-ekin harremanetarako emaila",
+          "description": "MusicBrainz-ek APIaren erabiltzaileei harremanetarako helbide batez identifikatzea eskatzen die.",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "Baimendu Pear Desktop Last.fm-en"
       }
     },
     "shortcuts": {
       "description": "Erreprodukziorako laster-tekla globalak ezartzea ahalbidetzen du (erreproduzitu/pausatu/hurrengoa/aurrekoa) eta multimedia OSD desaktibatzea multimedia teklak gainidatziz, Ctrl/CMD + F aktibatzea bilatzeko, Linux MPRIS euskarria aktibatzea multimedia tekletarako eta laster-tekla pertsonalizatuak erabiltzaile aurreratuentzat",
       "menu": {
-        "override-media-keys": "Gainidatzi multimedia teklak",
         "set-keybinds": "Ezarri abesti kontrol globalak"
       },
       "name": "Lasterbideak (& MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "Hurrengoa",
-            "play-pause": "Erreproduzitu / Pausatu",
-            "previous": "Aurrekoa"
-          },
-          "label": "Aukeratu laster-tekla globalak abestien kontrolerako:",
-          "title": "Laster-tekla globalak"
-        }
-      },
       "settings": {
-        "global-keybinds": "Lasterbide globalak (aplikazio osoan eragiten dute)",
-        "local-keybinds": "Lasterbide lokalak (leihoa fokatuta dagoenean soilik)",
         "playPause": {
           "label": "Erreproduzitu / Pausatu"
         },
@@ -1148,15 +1573,39 @@
           "label": "Aurrekoa"
         },
         "overrideMediaKeys": {
-          "label": "Gainidatzi multimedia teklak"
+          "label": "Gainidatzi multimedia teklak",
+          "description": "Jokatzea/pausatzea; hurrengoaren eta aurrekoaren tekloek aplikazio hau kontrolatzen dute beste erreproduzitzaile batek hartzen dituenetan ere."
+        },
+        "volumeUp": {
+          "label": "Bolumena gorantz"
+        },
+        "volumeDown": {
+          "label": "Bolumena beherantz"
+        },
+        "like": {
+          "label": "Uneko abestiari atsegin dut"
+        },
+        "showWindow": {
+          "label": "Leihoa erakutsi"
+        },
+        "dislike": {
+          "label": "Uneko abestiari ez diot atsegin"
+        },
+        "localLike": {
+          "label": "Uneko abestiari atsegin dut"
+        },
+        "localDislike": {
+          "label": "Uneko abestiari ez diot atsegin"
         }
+      },
+      "status": {
+        "not-registered": "Ezin izan da {{keys}} erregistratu (balio gabekoa da edo beste aplikazio batek erabiltzen du)"
       }
     },
     "skip-silences": {
       "description": "Automatikoki saltatu isilune atalak abestietan",
       "name": "Saltatu isiluneak",
       "settings": {
-        "only-skip-beginning": "Saltatu isiltasuna pista hasieran soilik",
         "onlySkipBeginning": {
           "label": "Saltatu isiltasuna pista hasieran soilik"
         }
@@ -1166,7 +1615,6 @@
       "description": "Automatikoki saltatzen ditu musika ez diren atalak, hala nola intro/outro edo musika bideoen zatiak non abestia erreproduzitzen ez den",
       "name": "SponsorBlock",
       "settings": {
-        "categories": "Saltatzeko segmentuak",
         "category": {
           "sponsor": "Babeslea",
           "intro": "Sarrera",
@@ -1175,27 +1623,45 @@
           "selfpromo": "Autopromozioa",
           "music_offtopic": "Musikarik gabeko atala"
         },
-        "api-url": "API URLa",
         "sponsor": {
-          "label": "Babeslea"
+          "label": "Babeslea",
+          "description": "Ordaindutako promozioak."
         },
         "intro": {
-          "label": "Sarrera"
+          "label": "Sarrera",
+          "description": "Tarteko etenak eta sarrera-animazioak."
         },
         "outro": {
-          "label": "Amaiera"
+          "label": "Amaiera",
+          "description": "Amaitze-txartelak eta kredituak."
         },
         "interaction": {
-          "label": "Interakzio-oharra"
+          "label": "Interakzio-oharra",
+          "description": "“Atsegin dut eta harpidetu”."
         },
         "selfpromo": {
-          "label": "Autopromozioa"
+          "label": "Autopromozioa",
+          "description": "Merchak, dohaintzak eta aipamenak."
         },
         "music_offtopic": {
-          "label": "Musikarik gabeko atala"
+          "label": "Musikarik gabeko atala",
+          "description": "Musika-bideoetako elkarrizketak, eszenak eta sarrerak."
         },
         "apiURL": {
-          "label": "API URLa"
+          "label": "API URLa",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "Aurkezpenak eta laburpenak",
+          "description": "Hurrengoaren aurrerapenak."
+        },
+        "filler": {
+          "label": "Gehigarriak eta norabidetik kanpoko saioak",
+          "description": "Gaia utziten duten txantxak eta norabidetik kanpoko saioak."
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "Aurrerapen-barrean saioak erakutsi",
+          "description": "Lortutako segmentuak bilaketa-barrean margotzen ditu, kategoriaren arabera koloreztatuta."
         }
       }
     },
@@ -1206,217 +1672,6 @@
         "not-found": "⚠️ Ez da letrarik aurkitu abesti honetarako."
       },
       "menu": {
-        "convert-chinese-character": {
-          "label": "Bihurtu karaktere txinatarra",
-          "submenu": {
-            "disabled": {
-              "label": "Desgaituta",
-              "tooltip": "Desgaitu karaktere txinatarren bihurketa"
-            },
-            "simplified-to-traditional": {
-              "label": "Sinplifikatutik tradizionalera",
-              "tooltip": "Bihurtu txinera sinplifikatua txinera tradizionalera"
-            },
-            "traditional-to-simplified": {
-              "label": "Tradizionaletik sinplifikatura",
-              "tooltip": "Bihurtu txinera tradizionala txinera sinplifikatura"
-            }
-          },
-          "tooltip": "Bihurtu karaktere txinatarra tradizionalera edo sinplifikatura"
-        },
-        "default-text-string": {
-          "label": "Letren arteko karaktere lehenetsia",
-          "tooltip": "Aukeratu letren arteko tarterako erabiliko den karaktere lehenetsia"
-        },
-        "line-effect": {
-          "label": "Lerro efektua",
-          "submenu": {
-            "fancy": {
-              "label": "Dotorea",
-              "tooltip": "Erabili efektu handi, aplikazio-antzekoak uneko lerroan"
-            },
-            "focus": {
-              "label": "Fokua",
-              "tooltip": "Egin uneko lerroa zuria bakarrik"
-            },
-            "offset": {
-              "label": "Desplazamendua",
-              "tooltip": "Desplazatu uneko lerroa eskuinera"
-            },
-            "scale": {
-              "label": "Eskala",
-              "tooltip": "Eskalatu uneko lerroa"
-            }
-          },
-          "tooltip": "Aukeratu uneko lerroari aplikatu beharreko efektua"
-        },
-        "lyrics-font-size": {
-          "label": "Letren letra-tamaina",
-          "submenu": {
-            "large": {
-              "label": "Handia",
-              "tooltip": "Erabili jatorrizko letren tamaina handiagoa"
-            },
-            "medium": {
-              "label": "Ertaina",
-              "tooltip": "Erabili letren tamaina orekatua"
-            },
-            "small": {
-              "label": "Txikia",
-              "tooltip": "Erabili letren tamaina trinkoagoa"
-            }
-          },
-          "tooltip": "Aukeratu zein handia izan behar duen letren testuak"
-        },
-        "precise-timing": {
-          "label": "Egin letrak guztiz sinkronizatuak",
-          "tooltip": "Kalkulatu hurrengo lerroaren bistaratzea milisegundoraino (errendimenduan eragin txikia izan dezake)"
-        },
-        "preferred-provider": {
-          "label": "Hornitzaile hobetsia",
-          "none": {
-            "label": "Bat ere ez",
-            "tooltip": "Ez dago hornitzaile hobetsirik"
-          },
-          "tooltip": "Aukeratu erabili beharreko hornitzaile lehenetsia"
-        },
-        "romanization": {
-          "label": "Erromanizatu letrak",
-          "tooltip": "Letrak beste hizkuntza batean badaude, saiatu bertsio latinoa bistaratzen."
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "Erakutsi letrak zehaztugabeak badira ere",
-          "tooltip": "Abestia aurkitzen ez bada, pluginak berriro saiatzen da beste bilaketa-kontsulta batekin.\nBigarren saiakeraren emaitza agian ez da zehatza izango."
-        },
-        "show-time-codes": {
-          "label": "Erakutsi denbora kodeak",
-          "tooltip": "Erakutsi denbora kodeak letren ondoan"
-        },
-        "translation": {
-          "clear-cache": {
-            "label": "Garbitu itzulpen cachea",
-            "tooltip": "Ezabatu diskoan gordetako cacheko itzulpen guztiak."
-          },
-          "configure": {
-            "label": "Konfiguratu API gakoa eta modeloa…",
-            "tooltip": "Ezarri hornitzailearen itzulpen aukera espezifikoak."
-          },
-          "enabled": {
-            "label": "Gaitu itzulpena",
-            "tooltip": "Erakutsi itzulitako lerro bat jatorrizko letra lerro bakoitzaren azpian."
-          },
-          "label": "Letren itzulpena",
-          "provider": {
-            "label": "Hornitzailea",
-            "tooltip": "Zein zerbitzu erabili itzulpenerako."
-          },
-          "providers": {
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-label": "Anthropic-en jatorrizko Mezuen APIa erabiltzen du.",
-              "prompt-title": "Anthropic ezarpenak"
-            },
-            "gemini": {
-              "name": "Google Gemini",
-              "prompt-label": "Google-ren Hizkuntza Sortzailearen APIa erabiltzen du (generateContent).",
-              "prompt-title": "Gemini ezarpenak"
-            },
-            "google-translate": {
-              "host": "Ostalaria",
-              "name": "Google Itzulpena",
-              "prompt-label": "Google Translate-ren doako amaiera-puntu ez-ofiziala erabiltzen du. Ez da API gakorik behar, baina Google-k tasa-muga ezar dezake.",
-              "prompt-title": "Google Translate ezarpenak"
-            },
-            "local-cli": {
-              "command": "Komandoa",
-              "engine": "CLI lokala",
-              "engine-claude": "Claude Code",
-              "engine-codex": "Kodexa",
-              "engine-gemini": "Gemini CLI",
-              "name": "CLI lokala",
-              "prompt-label": "Erabili lokalki saioa hasitako Claude Code, Codex edo Gemini CLI. Komandoa eta modeloa automatikoak dira; CLI-ak bere saio hasierako lehenetsia erabiltzen du.",
-              "prompt-title": "CLI lokalaren ezarpenak",
-              "timeout": "Denbora-muga segundotan (15-600)"
-            },
-            "openai-compatible": {
-              "api-mode": "API modua (responses / auto / chat-completions)",
-              "base-url": "Oinarri URLa",
-              "name": "OpenAI-rekin bateragarria",
-              "prompt-label": "Erabili OpenAI-rekin bateragarriak diren zerbitzariak, Ollama barne (oinarri URLa http://127.0.0.1:11434/v1, API modua auto edo chat-completions).",
-              "prompt-title": "OpenAI-rekin bateragarriak diren ezarpenak"
-            },
-            "shared": {
-              "api-key": "API gakoa",
-              "model": "Modeloa"
-            }
-          },
-          "target-language": {
-            "label": "Helburu hizkuntza",
-            "options": {
-              "ar": "العربية",
-              "auto": "Jarraitu aplikazioaren hizkuntza",
-              "bg": "Български",
-              "bn": "বাংলা",
-              "cs": "Čeština",
-              "da": "Dansk",
-              "de": "Deutsch",
-              "el": "Ελληνικά",
-              "en": "English",
-              "es": "Español",
-              "fa": "فارسی",
-              "fi": "Suomi",
-              "fil": "Filipino",
-              "fr": "Français",
-              "he": "עברית",
-              "hi": "हिन्दी",
-              "hr": "Hrvatski",
-              "hu": "Magyar",
-              "id": "Bahasa Indonesia",
-              "it": "Italiano",
-              "ja": "日本語",
-              "ko": "한국어",
-              "lt": "Lietuvių",
-              "mr": "मराठी",
-              "ms": "Bahasa Melayu",
-              "nl": "Nederlands",
-              "no": "Norsk",
-              "pl": "Polski",
-              "pt-BR": "Português (Brasil)",
-              "pt-PT": "Português (Portugal)",
-              "ro": "Română",
-              "ru": "Русский",
-              "sk": "Slovenčina",
-              "sr": "Српски",
-              "sv": "Svenska",
-              "sw": "Kiswahili",
-              "ta": "தமிழ்",
-              "te": "తెలుగు",
-              "th": "ไทย",
-              "tr": "Türkçe",
-              "uk": "Українська",
-              "ur": "اردو",
-              "vi": "Tiếng Việt",
-              "zh-CN": "简体中文",
-              "zh-TW": "繁體中文"
-            },
-            "tooltip": "Letrak zein hizkuntzatara itzuli."
-          },
-          "tooltip": "Itzuli letrak eta erakutsi itzulitako emaitza lerroz lerro."
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "Erabili YTM letrak proxyrik gabe",
-          "tooltip": "Saltatu YTM arakatze proxy-a eta deitu \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 zuzenean aplikazioaren saio autentifikatua erabiliz. Erabilgarria da zure sareak/eskualdeak arakatze-dei zuzenak baimentzen baditu."
-        },
-        "show-custom-search-button": {
-          "label": "Erakutsi bilaketa botoi pertsonalizatua",
-          "tooltip": "Erakutsi bilaketa-botoi bat letra-hautatzailean, uneko abestiaren bilaketa-kontsulta eta artista gainidazteko aukera ematen duena."
-        },
-        "provider-priority": {
-          "tooltip": "Hornitzaileak ordena honetan probatzen dira: uneko abestiaren letrak dituen lehena nagusitzen da. Erabili geziak ordena aldatzeko."
-        },
-        "prefer-synced": {
-          "tooltip": "Aukeratu zerrendako denbora sinkronizatuko letrak dituen lehen hornitzailea, edozein letra dituen lehenaren ordez."
-        },
         "previous-provider": {
           "tooltip": "Aurreko hornitzailea"
         },
@@ -1431,9 +1686,6 @@
         },
         "unstar-provider": {
           "tooltip": "Utzi hornitzaile hau abesti honetara finkatzeari."
-        },
-        "use-priority-list": {
-          "tooltip": "Probatu hornitzaileak beheko ordenan. Desaktibatu hau letrek erabakitzeko: abestiaren letra onenak dituen hornitzailea nagusituko da."
         }
       },
       "name": "Letra sinkronizatuak",
@@ -1441,31 +1693,385 @@
         "fetching": "Eskuratzen...",
         "normal": "Berreskuratu letrak"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Letrak sinkronizaziotik kanpo egon daitezke iraupenaren desadostasunagatik.",
-        "inexact": "⚠️ - Abesti honen letrak agian ez dira zehatzak",
-        "instrumental": "⚠️ - Hau abesti instrumentala da"
-      },
       "settings": {
-        "precise-timing": "Denboratze zehatza",
-        "show-inexact": "Erakutsi letra zehaztugabeak",
-        "show-time-codes": "Erakutsi denbora-kodeak",
-        "romanization": "Erromanizatu letrak",
-        "line-effect": "Lerro-efektua",
-        "effect": {
-          "fancy": "Deigarria",
-          "scale": "Eskala",
-          "offset": "Desplazamendua",
-          "focus": "Fokua"
+        "preferredProvider": {
+          "label": "Fornitzaile gogokoenak",
+          "description": "Letra berdin aberatsak dituzten hornitzaileen arteko berdinketak hautsi egiten ditu; ordena motak lehentasuna du oraindik ere.",
+          "options": {
+            "auto": "Eskuragarri onena",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "Lehenetsi sinkronizatutako letrak",
-        "provider-priority": "Hornitzaileen lehentasuna",
-        "use-priority-list": "Erabili lehentasun-zerrenda"
-      }
+        "lineEffect": {
+          "label": "Uneko lerroaren efektua",
+          "options": {
+            "fancy": "Elegantea (argi-izpia)",
+            "scale": "Eskala",
+            "offset": "Desplazamendua",
+            "focus": "Fokua (besteak lausotzea)"
+          }
+        },
+        "gapText": {
+          "label": "Instrumentu-pausoak",
+          "options": {
+            "dots": "Puntu animatuak",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "Nahasmendua"
+          }
+        },
+        "showTimeCodes": {
+          "label": "Erakuts denbora-kodeak"
+        },
+        "offsetMs": {
+          "label": "Denbora-desplazamendua",
+          "description": "Balio positiboek lerroak lehenago erakusten dituzte."
+        },
+        "romanization": {
+          "label": "Letrak erromantizatu"
+        },
+        "convertChinese": {
+          "label": "Txinako karaktereak",
+          "options": {
+            "off": "Erakusten dagoen bezala gorde",
+            "s2t": "Sinesgatua → tradizionala",
+            "t2s": "Tradizionala → sinesgatua"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "Erakuts letra zehatzak ez badira ere",
+          "description": "Probatu bilaketa malguagoak ere; batzuetan abestiaren beste bertsio batekin bat etor daiteke."
+        },
+        "usePriorityList": {
+          "label": "Jarraitu hornitzaileen ordenari",
+          "description": "Erabili beheko zerrenda emaitzarik aberatsenaren ordez: ordenan letra dituen lehen hornitzailea irabazten du. Desaktibatzeak hornitzaileak emaitzen kalitatearen arabera sailkatzen ditu (hitzekin sinkronizatutakoak, denborarekin sinkronizatutakoak, itzulpen ofizialak), eta lehendutako hornitzaileak berdinketak hautematen ditu."
+        },
+        "providerPriority": {
+          "label": "Hornitzaileen ordena",
+          "description": "Ordena jarraitzen denean, goitik behera probatzen dira; bestela, berdinketak hautemateko erabiltzen da. Zerrendan ez dauden hornitzaileak azkenetan probatzen dira.",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "Lerroen denbora-zehaztasuna",
+          "description": "Amaitu lerro bat bere amaierako denboran. Desaktibatzeak nabarmenduta mantentzen du hurrengo lerroa hasi arte, eta horrek denbora-mugak moztutako hornitzaileen errendimendua leuntzen du."
+        },
+        "lyricsFontSize": {
+          "label": "Letren tamaina",
+          "options": {
+            "small": "Txikia",
+            "medium": "Erdia",
+            "large": "Handia"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "Erakuts bilaketa pertsonalizatua",
+          "description": "Letren hautagailuan botoi bat, uneko abestiaren izenburu eta artistarekin zeure bilaketa egiteko; bilaketa hori abesti bakoitzeko gordetzen da."
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063-eko letra proxy gabe lortzea",
+          "description": "Lortu zuzenean \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063-eko letra propioak, publikoaren nabigazio-proxyaren bidezkoaren ordez. Desaktibatzeak lehenik proxyari eskatzen dio, eta gero eskaera zuzenera jotzen du."
+        },
+        "translationEnabled": {
+          "label": "Itzuli letraak",
+          "description": "Itzuli Letren fitxan erakusten diren letraak, eta utzi aplikazioaren APIari eskari bakoitzean itzultzen."
+        },
+        "translationProvider": {
+          "label": "Itzulpen-hornitzailea",
+          "options": {
+            "openai-compatible": "OpenAI-rekin bateragarria",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "Tokoko CLI",
+            "google-translate": "Google Translate"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "Itzuli honetara",
+          "description": "Aplicazioaren hizkuntza lehenetsia da. Hizkuntza horretan dagoeneko dauden abesti-testuak itzultzeak aldatu gabe itzultzen ditu.",
+          "options": {
+            "auto": "Aplicazioaren hizkuntza",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "OpenAI-rekin bateragarria den oinarrizko URLa",
+          "description": "OpenAI-rekin bateragarria den edozein zerbitzari; /responses eta /chat/completions eragiketak onartzen dira."
+        },
+        "openaiApiKey": {
+          "label": "API giltza"
+        },
+        "openaiModel": {
+          "label": "Eredu"
+        },
+        "openaiApiMode": {
+          "label": "API modua",
+          "options": {
+            "auto": "Automatikoa",
+            "responses": "Responses APIa",
+            "chat-completions": "Chat completions"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "Anthropic API giltza"
+        },
+        "anthropicModel": {
+          "label": "Anthropic eredu"
+        },
+        "geminiApiKey": {
+          "label": "Gemini API giltza"
+        },
+        "geminiModel": {
+          "label": "Gemini eredu"
+        },
+        "localCliEngine": {
+          "label": "Tokoko CLI",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "Komandoa",
+          "description": "Exekutatu beharreko exekutagarria (halakorik ez dagoenean: motorraren komandoa)."
+        },
+        "localCliModel": {
+          "label": "Eredu",
+          "description": "CLIra igarotzeko aukerako eredu."
+        },
+        "localCliTimeoutSeconds": {
+          "label": "Denbora-muga"
+        },
+        "googleTranslateHost": {
+          "label": "Google Translate-ren ostalaria",
+          "description": "translate.google.co.jp bezalako eskualdeko ostalari bat, edo zeure Google Translate ispilu bat."
+        },
+        "lyricsTypePriority": {
+          "label": "Letren moten ordena",
+          "description": "Letrak motaren arabera aukeratzen dira ordena honetan: hitz bakoitzeko emaitzak denborarekin sinkronizatutakoa irabazten du, eta horrek, berriz, testu-bloke arrunt bat; mota bereko letrek dituzten hornitzaileak hornitzaileen ordenaren arabera aukeratzen dira.",
+          "options": {
+            "word": "Hitz bakoitzeko",
+            "synced": "Denborarekin sinkronizatua",
+            "plain": "Arrunta"
+          }
+        },
+        "lyricsStyle": {
+          "label": "Letren estiloa",
+          "description": "Apple Music-ek letrak aplikazioaren hitz bakoitzeko karaoke errenditzailearekin marrazten ditu. Lerro-efektuak eta letren tamaina estilo estandarrari soilik aplikatzen zaizkio.",
+          "options": {
+            "standard": "Estandarra",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "Pauso-testu pertsonalizatua",
+          "description": "Goiko aukeraren ordez erakusten da lerroak ez badu testurik; utzi hutsik aukera mantentzeko.",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "Japoniera"
+        },
+        "romanizeKorean": {
+          "label": "Koreera"
+        },
+        "romanizeChinese": {
+          "label": "Txinera"
+        },
+        "romanizeThai": {
+          "label": "Tailandiera"
+        },
+        "romanizeBengali": {
+          "label": "Bengalera"
+        },
+        "romanizeHindi": {
+          "label": "Hindiera"
+        },
+        "romanizeArabic": {
+          "label": "Arabiera"
+        },
+        "romanizeHebrew": {
+          "label": "Hebreera"
+        },
+        "romanizeCyrillic": {
+          "label": "Zirilikoa"
+        },
+        "romanizationMigrated": {
+          "label": "Erromanizazio-ehizkak migratu dira"
+        },
+        "romanizeTamil": {
+          "label": "Tamilera"
+        },
+        "romanizeTelugu": {
+          "label": "Telugua"
+        },
+        "romanizeKannada": {
+          "label": "Kannada"
+        },
+        "romanizeMalayalam": {
+          "label": "Malayalam"
+        },
+        "romanizeGujarati": {
+          "label": "Gujarati"
+        },
+        "romanizePunjabi": {
+          "label": "Punjabi"
+        },
+        "romanizeOdia": {
+          "label": "Odia"
+        },
+        "romanizePersian": {
+          "label": "Persiera"
+        },
+        "romanizeUrdu": {
+          "label": "Urdua"
+        },
+        "romanizeGreek": {
+          "label": "Greziar"
+        },
+        "romanizeArmenian": {
+          "label": "Armeniar"
+        },
+        "romanizeGeorgian": {
+          "label": "Jorjiar"
+        },
+        "romanizationScripts": {
+          "label": "Hizkuntzak",
+          "description": "Idazkera hauetan idatzitako testuek jatorrizkoaren azpian erromanizazio-lerro bat jasotzen dute.",
+          "options": {
+            "ja": "Japoniar",
+            "ko": "Korear",
+            "zh": "Txinatar",
+            "th": "Tailandiar",
+            "bn": "Bengalier",
+            "hi": "Hindier",
+            "ta": "Tamiler",
+            "te": "Teluguer",
+            "kn": "Kannadar",
+            "ml": "Malayalamer",
+            "gu": "Gujarater",
+            "pa": "Punjaber",
+            "or": "Odiar",
+            "ar": "Arabier",
+            "fa": "Persier",
+            "ur": "Urdu",
+            "he": "Hebreeraz",
+            "el": "Grekeraz",
+            "hy": "Armenieraz",
+            "ka": "Georgieraz",
+            "ru": "Zirilikoa"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "Erromanizazio-hizkuntzak migratu dira"
+        },
+        "convertJapanese": {
+          "label": "Japoniako karaktereak",
+          "description": "Kuroshirok kanjiak hiztegiko irakurketekin ordezkatzen ditu. Izenak eta esanahi anbiguoko hitzak oker irakur daitezke; japoniako hiztegia (17 MB inguru) lehen erabileran deskargatzen da.",
+          "options": {
+            "off": "Horrela utzi",
+            "hiragana": "Kanji → Hiragana",
+            "katakana": "Kanji → Katakana"
+          }
+        }
+      },
+      "nothing-playing": "Ez dago ezer jotzen",
+      "found": {
+        "words": "Hitzekin sinkronizatutako letra",
+        "synced": "Sinkronizatutako letra",
+        "plain": "Letra, denborarekin sinkronizatuta ez"
+      },
+      "picker": "Letren hornitzailea",
+      "star": "Erabili beti {{provider}} abesti honetarako",
+      "custom-search": {
+        "open": "Bilatu zeure izenburuarekin eta artistarekin",
+        "title": "Izenburua",
+        "artist": "Artist",
+        "clear": "Garbitu",
+        "cancel": "Ezabatu",
+        "submit": "Bilatu"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "Itzulpenen cache-a garbitu",
+          "description": "Diskoan gordetako cacheko itzulpen guztiak ezabatu.",
+          "done": "{{count}} cacheko itzulpen ezabatu dira"
+        }
+      },
+      "resume": "Lerro aktualeko itzulara",
+      "instrumental": "Instrumentala"
     },
     "taskbar-mediacontrol": {
       "description": "Kontrolatu erreprodukzioa zure Windows ataza-barratik",
-      "name": "Ataza-barrako multimedia kontrola"
+      "name": "Ataza-barrako multimedia kontrola",
+      "pause": "Pausatu",
+      "play": "Jokatzen hasi",
+      "dislike": "Ez gustatzen zait",
+      "like": "Gustatzen zait"
     },
     "touchbar": {
       "description": "TouchBar widget bat gehitzen du macOS erabiltzaileentzat",
@@ -1473,33 +2079,11 @@
     },
     "transparent-player": {
       "description": "Aplikazioaren leihoa gardena bihurtzen du",
-      "menu": {
-        "opacity": {
-          "label": "Opakotasuna",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
-        },
-        "type": {
-          "label": "Mota",
-          "submenu": {
-            "acrylic": "Akrilikoa",
-            "mica": "Mika",
-            "none": "Bat ere ez",
-            "tabbed": "Fitxaduna",
-            "content": "Edukia",
-            "fullscreen-ui": "Pantaila osoko interfazea",
-            "under-page": "Orriaren azpian",
-            "under-window": "Leihoaren azpian",
-            "window": "Leihoa"
-          }
-        }
-      },
       "name": "Erreproduzitzaile gardena",
       "settings": {
-        "type-description": "Leihoaren gardentasunerako erabiltzen den atzeko materiala",
         "opacity": {
-          "label": "Opakotasuna"
+          "label": "Opakotasuna",
+          "description": "Mahaigainaren zenbateko agertzen da leihoaren bidez"
         },
         "type": {
           "label": "Mota",
@@ -1516,11 +2100,20 @@
             "none": "Bat ere ez"
           }
         }
+      },
+      "menu": {
+        "settings": "Reproduzitzailearen ezarpen gardena…"
       }
     },
     "tuna-obs": {
       "description": "OBS-ren Tuna pluginarekin integrazioa",
-      "name": "Atun OBS"
+      "name": "Atun OBS",
+      "settings": {
+        "port": {
+          "label": "Tuna portua",
+          "description": "Tunaren webzerbitzariaren iturriaren portua OBS-n."
+        }
+      }
     },
     "unobtrusive-player": {
       "description": "Erreproduzitzailea agertzea eragozten du abesti bat erreproduzitzerakoan",
@@ -1528,29 +2121,11 @@
     },
     "video-toggle": {
       "description": "Botoi bat gehitzen du Bideoa/Abestia moduen artean aldatzeko. Aukeran bideo fitxa osoa ere ken dezake",
-      "menu": {
-        "align": {
-          "label": "Lerrokatzea",
-          "submenu": {
-            "left": "Ezkerra",
-            "middle": "Erdia",
-            "right": "Eskuina"
-          }
-        },
-        "force-hide": "Behartu bideo fitxaren kentzea",
-        "mode": {
-          "label": "Modua",
-          "submenu": {
-            "custom": "Txandakatze pertsonalizatua",
-            "disabled": "Desgaituta",
-            "native": "Jatorrizko txandakatzea"
-          }
-        }
-      },
       "name": "Bideo txandakatzailea",
       "templates": {
         "button-song": "Abestia",
-        "button-video": "Bideoa"
+        "button-video": "Bideoa",
+        "group": "Erakutsi"
       },
       "settings": {
         "mode": {
@@ -1570,36 +2145,154 @@
           }
         },
         "forceHide": {
-          "label": "Behartu bideo fitxaren kentzea"
+          "label": "Behartu bideo fitxaren kentzea",
+          "description": "Ildoa eta letrak erreproduzitzailearen orrialde osoa hartzen dute."
+        },
+        "hideVideo": {
+          "label": "Erakutsi azal-irudia bideoaren ordez",
+          "description": "Gogoratzen da switch-a erabiltzen duzunean."
         }
+      },
+      "menu": {
+        "open": "Bideoaren aktibazio-ezarpenak…"
       }
     },
     "visualizer": {
       "description": "Bisualizatzaile bat gehitzen dio erreproduzitzaileari",
-      "menu": {
-        "visualizer-type": "Bisualizatzaile mota"
-      },
       "name": "Bisualizatzailea",
       "settings": {
         "preset": {
-          "label": "Aurrezarpena"
+          "label": "Aurrezarpena",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "Nahaste-denbora",
-        "effect": "Efektua",
-        "accuracy": "Zehaztasuna",
-        "max-height": "Gehienezko altuera",
-        "max-size": "Gehienezko tamaina",
-        "line-width": "Lerroaren zabalera",
-        "color": "Kolorea",
-        "shadow-blur": "Itzalaren lausotzea",
-        "shadow-color": "Itzalaren kolorea",
-        "fade-side": "Alboko lausotzea",
-        "prettify": "Edertu",
-        "prettify-description": "Estutu barrak ertzetarantz",
-        "dottify": "Puntuz egin",
-        "dottify-description": "Marraztu puntuak etengabeko lerroaren ordez",
-        "horizontal-align": "Lerrokatze horizontala",
-        "vertical-align": "Lerrokatze bertikala",
         "blendTimeInSeconds": {
           "label": "Nahaste-denbora"
         },
@@ -1613,13 +2306,15 @@
           "label": "Lerroaren zabalera"
         },
         "vudioColor": {
-          "label": "Kolorea"
+          "label": "Kolorea",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "Itzalaren lausotzea"
         },
         "vudioShadowColor": {
-          "label": "Itzalaren kolorea"
+          "label": "Itzalaren kolorea",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "Alboko lausotzea"
@@ -1633,11 +2328,112 @@
           "description": "Marraztu puntuak etengabeko lerroaren ordez"
         },
         "vudioHorizontalAlign": {
-          "label": "Lerrokatze horizontala"
+          "label": "Lerrokatze horizontala",
+          "options": {
+            "left": "Ezkerrean",
+            "center": "Erdian",
+            "right": "Eskuinean"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "Lerrokatze bertikala"
+          "label": "Lerrokatze bertikala",
+          "options": {
+            "top": "Goian",
+            "middle": "Erdian",
+            "bottom": "Behean"
+          }
+        },
+        "type": {
+          "label": "Bisualizatzailea",
+          "options": {
+            "butterchurn": "Milkdrop (butterchurn)",
+            "bars": "Barra",
+            "wave": "Uhin",
+            "vudio": "Vudio",
+            "wavy": "Uhin-itxurakoa",
+            "circles": "Zirkuluak",
+            "experimental": "Esperimental",
+            "spider-verse": "Spider-Verse",
+            "disco-ball": "Disco-baloia",
+            "snowfall": "Elur-ekaitza",
+            "retro-bars": "Barra retroak"
+          }
+        },
+        "songTitle": {
+          "label": "Erakutsi abestiaren izena aldatzean"
+        },
+        "vudioEffect": {
+          "label": "Efektua",
+          "options": {
+            "lighting": "Argiztapena",
+            "waveform": "Uhin-forma",
+            "circlewave": "Zirkulu-uhina",
+            "circlebar": "Zirkulu-barra"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "Zehaztasuna",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "Animazioak",
+          "description": "Wave animazioen JSON zerrenda ({ type, config }), pear-desktop-en bezala: Kuboak, Zirkuluak, Lerroak, Globoa, Arkuak, Lorea, Karratua, Giratzailea, Wave, Shine."
+        },
+        "wavyLineWidth": {
+          "label": "Lerroaren zabalera"
+        },
+        "barsVariant": {
+          "label": "Bariantea",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Azentuakoa",
+            "palette": "Paleta",
+            "dancing-palette": "Paleta dantzarria"
+          }
+        },
+        "barsBarWidth": {
+          "label": "Barren zabalera"
+        },
+        "barsGap": {
+          "label": "Barren arteko tartea"
+        },
+        "circlesVariant": {
+          "label": "Variant",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Accent",
+            "palette": "Palette",
+            "party": "Party",
+            "bubbles": "Bubbles",
+            "twice": "Twice",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "Variant",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "Sentsibilitatea"
         }
+      },
+      "menu": {
+        "settings": "Bisualizatzailearen ezarpenak"
       }
     },
     "playlist-search": {
@@ -1654,20 +2450,76 @@
     },
     "do-not-track": {
       "description": "Blokeatu jarraipen guztia berez",
-      "menu": {
-        "blocker": "Blokeatzailea"
-      },
       "name": "Ez jarraitu",
-      "settings": {
-        "cache": "Blokeo-zerrenden cachea",
-        "disable-default-lists": "Desgaitu lehenetsitako blokeo-zerrendak"
-      },
       "dialog": {
         "reload": {
           "title": "Kargatu orria berriro",
           "message": "Do Not Track ezarpenak aldatu dira.",
           "detail": "Sare-arauak aplikazioa berrabiarazi gabe eguneratzen dira. Kargatu orria berriro orrialde-iragazkietako aldaketak guztiz aplikatzeko. Erreprodukzioa eten daiteke. Geroago berriro kargatu ahal izango duzu.",
           "reload-now": "Kargatu orria orain berriro"
+        }
+      },
+      "menu": {
+        "title": "Ez jarrai…",
+        "custom-enabled": "Erabili zerrenda eta arau pertsonalizatuak",
+        "no-files": "Ez dago fitxategirik blokeo-zerrenden karpetan oraindik",
+        "open-folder": "Ireki blokeo-zerrenden karpetoa"
+      },
+      "settings": {
+        "blocker": {
+          "label": "Profil",
+          "description": "Litek iragarkiak eta jarraipen-puntuak abiarazleko datuetatik kentzen ditu. Balancedek paketearekin etortzen diren pribatutasun-zerrendak gehitzen ditu; strictek, gainera, erreprodukzioa eta portaera-telemetria blokeatzen ditu.",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "Baliokidea",
+            "Strict": "Zehatza"
+          }
+        },
+        "cache": {
+          "label": "Blokeo-zerrendak cachean gordetzea",
+          "description": "Blokeatzen hasten da berehala abiaraztean; zerrendak atzealdean eguneratzen dira."
+        },
+        "additionalBlockLists": {
+          "label": "Blokeo-zerrenda gehigarriak",
+          "description": "Adblock Plus / uBlock sintaxiko zerrenda gehigarrien URLak.",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "Blokeo-zerrenda lehenetsiak desaktibatu",
+          "description": "Erabili soilik profilarekin batera etorritako zerrendak eta zeureak."
+        },
+        "skipAds": {
+          "label": "Jarraitzen duten iragarkiak baztertu",
+          "description": "Iragarkiak berehala saihesten ditu, isilduta eta abestiaren etenik gabe."
+        },
+        "cosmeticFilters": {
+          "label": "Itxurazko iragazkiak",
+          "description": "Zerrendetako elementuen ezkutaketa; scriptletek abestien hasiera eten dezakete.",
+          "options": {
+            "off": "Desaktibatuta",
+            "styles": "Elementuak ezkutatu",
+            "all": "Elementuak ezkutatu eta scriptletek exekutatu"
+          }
+        },
+        "customEnabled": {
+          "label": "Zerrenda eta arau pertsonalizatuak",
+          "description": "Erabili zeure urrutiko zerrendak, lineako arauak eta tokiko zerrendak profilaren gainetik."
+        },
+        "additionalBlockListRules": {
+          "label": "Lineako arauak",
+          "description": "Adblock Plus / uBlock-eko arau bakarrak, sarrera bakoitzeko bat.",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "Tokiko blokeo-zerrendak desaktibatuta",
+          "description": "Blokeo-zerrenden karpetan dauden baina kargatu ez diren fitxategien izenak.",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "Blokeo-zerrenda lokalak…",
+          "description": "Hautatu blokeo-zerrenden karpetako kargatu beharreko fitxategiak."
         }
       }
     },
@@ -1687,10 +2539,6 @@
       "description": "Idatzi / bilaketa-koadroan komandoak exekutatzeko, haien argumentuen autokonpletatzearekin",
       "name": "Bilaketa-komandoak",
       "settings": {
-        "open-keybind": "Ireki lasterbidea",
-        "open-keybind-description": "Electron estiloko azeleragailua, adib. CmdOrCtrl+/ edo Alt+Space",
-        "open-shortcut": "Ireki bilaketa-koadroa edozein lekutatik",
-        "open-shortcut-description": "Bilaketa-koadroa komando moduan irekitzen du, Spotlight bezala. Berriro sakatzean ixten da.",
         "openShortcut": {
           "label": "Ireki bilaketa-koadroa edozein lekutatik",
           "description": "Bilaketa-koadroa komando moduan irekitzen du, Spotlight bezala. Berriro sakatzean ixten da."
@@ -1715,38 +2563,183 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "Sartu ahoskera",
         "includePronunciation": {
-          "label": "Sartu ahoskera"
+          "label": "Sartu ahoskera",
+          "description": "Erabili erromanizazio-lerroa testu lirikoa duenean."
+        },
+        "maxLength": {
+          "label": "Maksgo-luzera",
+          "description": "Menu-barrean erakusten diren karaktereak; 0k izena ezkutatzen du."
         }
+      },
+      "name": "Egoera-barreko testu lirikoa",
+      "description": "Une horretan sinkronizatutako testu lirikoko lerroa erakusten du macOS-eko menu-barrean. Testu lirikoa sinkronizatuta egotea behar du.",
+      "menu": {
+        "max-length": "Maksgo-luzera"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "Baztertu gailu anitzeko popup-a",
       "description": "Automatikoki ixten du beste gailu batean erreprodukzioa hastean agertzen den \"Entzun gailu honetan\" popup-a."
     },
-    "memory-saver": {
-      "description": "Errendatzailearen baliabide-cacheak garbitzen ditu leihoa ezkutatuta dagoenean, atalase bat gainditzen dutenean",
-      "name": "Memoria aurrezlea",
+    "media-controls": {
+      "name": "Multimediako kontrolak",
+      "description": "Kontrolatu erreprodukzioa zure mahaigaineko multimedia-widgetetatik eta teklatuko tekluetatik (MPRIS)."
+    },
+    "tray": {
+      "name": "Trayeko ikonoa",
+      "description": "Erreprodukzio-kontrolak eta une horretako abestia sistema-trayean.",
       "settings": {
-        "threshold": "Cachearen atalasea",
-        "threshold-description": "Garbitu cacheak haien uneko memoria atalase hau gainditzen duenean, leihoa ezkutatuta dagoela",
-        "thresholdMB": {
-          "label": "Cachearen atalasea",
-          "description": "Garbitu cacheak haien uneko memoria atalase hau gainditzen duenean, leihoa ezkutatuta dagoela"
+        "closeToTray": {
+          "label": "Trayarekin lotuta",
+          "description": "Leihoa ixteak musika atzealdean jotzen jarrai dezaten egiten du."
+        },
+        "clickToToggle": {
+          "label": "Klik egiteak leihoa agerian edo ezkutuan jartzen du"
+        },
+        "clickPlayPause": {
+          "label": "Klik egiteak erreprodukzioa abiarazten edo eten egiten du"
+        },
+        "moveToCurrentDesktop": {
+          "label": "Erakuts leihoa une horretako mahaigainean"
+        },
+        "forceWhiteIcons": {
+          "label": "Behartu trayeko ikonoak zuri izan daitezen"
+        },
+        "clickAction": {
+          "label": "Klik-ekintza",
+          "description": "Trayeko ikonoari klik egiteak zer egiten duen.",
+          "options": {
+            "toggle": "Aktibatu edo desaktibatu leihoa",
+            "play-pause": "Erreproduzitu edo eten"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "Klik-ekintza migratuta"
+        },
+        "showAtStartup": {
+          "label": "Erakuts leihoa abiaraztean",
+          "description": "Desaktibatuta: trayean ezkutuan abiarazten da (Tray icon plugin-a behar da; bestela, leihoa ohiko moduan agertzen da)."
+        },
+        "startupMigrated": {
+          "label": "Abariazteko ezarpena migratuta"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "AIren hondakinak baztertu",
+      "description": "AIk sortutako abestiak baztertzen eta ezkutatzen ditu, gako-hitzak, zure zerrendak eta komunitate-zerrenda bat erabiliz.",
+      "settings": {
+        "hideInPages": {
+          "label": "Ezkutatu orrialdeetan",
+          "description": "Abesti markatuak ezkutatzen ditu bilaketan, hasierako orrian, esplorazioan, liburutegian eta abesti-zerrendetan."
+        },
+        "reportFeedback": {
+          "label": "Bidali \"Ez dut interesik\" gomendioetarako",
+          "description": "Iruzkin iraunkorra bidaltzen du hasierako orriko eta esplorazioko karta markatuetarako. Motela da, mugatua eta lehenagotik desaktibatuta dago."
+        },
+        "communityList": {
+          "label": "Erabili komunitate-zerrenda",
+          "description": "Deskargatutako kanal eta abesti markatuen zerrendarekin bat dator."
+        },
+        "keywords": {
+          "label": "Blokeatutako gako-hitzak",
+          "description": "Izenburuan edo kanalaren izenean hitz oso gisa agertzen den horietako bat duten abestiak baztertzen ditu (adibidez, “AI cover”).",
+          "placeholder": "AI cover"
+        },
+        "userBlock": {
+          "label": "Kanal blokeatuak",
+          "description": "Beti iragaziko diren kanal-enkoderak (UC…), abesti-enkoderak edo kanal-izen zehatzak.",
+          "placeholder": "UC…, abesti-enkoderra edo kanal-izena"
+        },
+        "userAllow": {
+          "label": "Baimendutako kanalak",
+          "description": "Kanalen IDak (UC…), abesti baten IDa edo inoiz iragazten ez diren kanal-izen zehatzak. Horrek beti lehentasuna du zerrenden eta gako-hitzaren aurrean.",
+          "placeholder": "UC…, abestiaren IDa edo kanalaren izena"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "Deskargatu zerrenda orain",
+          "description": "Komunitateko zerrenda berriro eskuratzen du."
+        },
+        "clearCache": {
+          "label": "Gordeko datuak garbitu",
+          "description": "Gordetako zerrenda, azken bat-etena eta iritzien historikoa ezabatzen ditu."
+        },
+        "showRecent": {
+          "label": "Azkenaldian iragazitakoa erakutsi",
+          "description": "Azken bat-etena, haren IDarekin, plugin honen egoera-lerroan erakusten du."
+        },
+        "allowRecent": {
+          "label": "Azken bat-etena baimendu",
+          "description": "«Azkenaldian iragazitakoak erakutsi»ren sarrera berriena Baimendutako kanalei gehitzen dio eta ahazten du."
+        },
+        "removeRecent": {
+          "label": "Azken bat-bateko partida berriena ahaztu",
+          "description": "«Azkenaldian iragazitakoak erakutsi»ren sarrera berriena kentzen du, baimendu gabe."
+        }
+      },
+      "status": {
+        "downloading": "Deskargatzen…",
+        "none": "Ez dago oraindik zerrendarik kargatuta.",
+        "summary": "Kargatuta: {{channels}} kanal, {{tracks}} abesti ({{date}}ko zerrenda).",
+        "recent-none": "Oraindik ez da ezer iragazi.",
+        "recent": "Azkenaldian iragazitakoak ({{count}}): {{entries}}",
+        "recent-unknown": "«{{id}}» ez dago azkenaldian iragazitakoen zerrendan.",
+        "recent-allowed": "Baimendutako {{name}} ({{id}}); ez da berriro iragaziko.",
+        "recent-removed": "Ahaztu {{name}} ({{id}}) duela gutxi iragazitako zerrendatik.",
+        "downloaded": "Deskargatu da. {{summary}}",
+        "download-failed": "Deskarga huts egin du; zerrenda zaharra gordeta mantendu da (xehetasunak kontsolean).",
+        "cache-cleared": "Cache-a garbitu da. Komunitateko zerrenda desaktibatuta egongo da \"Deskargatu zerrenda orain\" sakatu arte (edo aplikazioa berrabiarazi arte)."
+      }
+    },
+    "audio-track": {
+      "name": "Audio-pista",
+      "description": "Bideo bateko zein audio-pista erreproduzitu behar den aukeratzen du, eta zein den lehenetsita.",
+      "settings": {
+        "preferOriginal": {
+          "label": "Jatorrizko audioa lehenetsi",
+          "description": "Ez dago pista bat aukeratu denean, ez automatikoki doblatutakoa erabili."
+        },
+        "audioTrack": {
+          "label": "Audio-pista"
+        }
+      },
+      "menu": {
+        "label": "Audio-pista…",
+        "automatic": "Automatikoa",
+        "message": "Zein audio-pista erreproduzitu behar da?",
+        "prefer-original": "Jatorrizko audioa lehenetsi"
+      },
+      "toast": {
+        "no-tracks": "Bideo honek audio-pista bakarra du."
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "Aukeratu audio-pista…",
+          "description": "Aukeratu egungo bideoaren pista, edo Automatikoa."
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "Hartu berriro ausazko erreprodukzioa",
+      "description": "Azken abestia berrabiaraztean, ilara berriro ausaz antolatzen da.",
+      "settings": {
+        "shuffled": {
+          "label": "Ilara ausaz antolatu da"
+        }
+      }
+    },
+    "needs": {
+      "status": "{{plugins}} behar ditu"
     }
   },
   "settings-ui": {
-    "name": "Ezarpenen interfazea",
-    "description": "Aplikazio barruko ezarpen-panela gehitzen du, alboko barratik irekitzen dena",
     "title": "Ezarpenak",
     "settings": {
       "show-button": "Erakutsi ezarpenen sarrera alboko barran",
-      "show-button-description": "Desaktibatu hau alboko barra garbi mantentzeko; Ezarpenak oraindik ere Nabigazioa → Ireki Ezarpenak menuan daude.",
-      "separate-window": "Ireki Ezarpenak beti leiho bereizi batean",
-      "separate-window-description": "Ezarpenen leiho autonomoa irekitzen du, erretiluko sarrerak egiten duen bezala, aplikazio barruko panela erabili beharrean."
+      "separate-window": "Ireki Ezarpenak beti leiho bereizi batean"
     },
     "search-placeholder": "Bilatu ezarpenak",
     "search-results": "Bilaketa-emaitzak",
@@ -1759,7 +2752,6 @@
     "later": "Geroago",
     "restart-pill": "berrabiarazi",
     "restart-pill-hint": "Berrabiaraztea behar du",
-    "refresh-options": "Freskatu aukerak",
     "move-up": "Mugitu gora",
     "move-down": "Mugitu behera",
     "about": {
@@ -1803,23 +2795,62 @@
       },
       "about": {
         "label": "Honi buruz"
+      },
+      "performance": {
+        "label": "Errendimendua"
       }
     },
     "groups": {
-      "updates-session": "Eguneraketak eta saioa",
-      "startup-language": "Abiaraztea eta hizkuntza",
       "interface": "Interfazea",
       "context-menu": "Testuinguru-menua",
-      "window-title": "Leihoa",
       "window": "Leihoa",
       "system": "Sistema",
       "network": "Sarea",
       "performance": "Errendimendua",
       "configuration": "Konfigurazioa",
-      "updates": "Eguneraketak"
+      "updates": "Eguneraketak",
+      "startup": "Abitaraztea",
+      "language": "Hizkuntza",
+      "access": "Sarbidea",
+      "https": "HTTPS",
+      "blocklists": "Blokeo-zerrendak",
+      "automatic-downloads": "Deskargak automatikoak",
+      "programs": "Programak",
+      "in-the-window": "Leihoan",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "Formatu pertsonalizatua",
+      "lyrics": "Letrak",
+      "site-features": "Gunearen ezaugarriak",
+      "equalizer": "Igortzailea",
+      "advanced": "Aurreratua",
+      "filters": "Iragazkiak",
+      "translation": "Itzulpena",
+      "openai-compatible": "OpenAI-rekin bateragarria",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "Tokoko CLI",
+      "google-translate": "Google Translate",
+      "wavy": "Wavy",
+      "bars": "Barra",
+      "circles": "Zirkuluak",
+      "experimental": "Esperimental",
+      "disco-ball": "Disco-bola",
+      "shared-links": "Lotura partekatuenak",
+      "mcp": "MCP",
+      "rendering": "Errendimendua",
+      "theme": "Tema eta koloreak",
+      "general": "Orokorra",
+      "ambilight": "Ambilight",
+      "romanization": "Erromanizazioa",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "Scrobbling",
+      "background": "Atzeko plano",
+      "memory": "Memoria"
     },
-    "stepper-decrement": "Txikitu",
-    "stepper-increment": "Handitu",
     "flags": {
       "warning": "Ezaugarri-bandera \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063-ek bere barnean erabiltzen dituen etengailuak dira. Hauek aldatzeak erreprodukzioa, diseinua edo kontu-funtzioak hondatu ditzake, eta laguntza-zerbitzuak ez ditu estaltzen. Gainidazketak aldatzen dituzun banderetarako baino ez dira gordetzen, eta Desegin aukerarekin kendu daitezke.",
       "search-placeholder": "Bilatu banderak",
@@ -1866,11 +2897,229 @@
       "theme-preset": "Aurrezarpena",
       "theme-variable-name": "Aldagaia",
       "theme-variable-value": "Balioa",
-      "theme-variable-add": "Gehitu aldagaia",
-      "performance-mode": "Errendimendu modua",
-      "performance-mode-desc": "Ikusmen-fideltasun pixka bat galdu errendatze merkeagoa lortzeko.",
-      "in-process-gpu": "Batu GPU prozesua aplikazioaren prozesura",
-      "in-process-gpu-desc": "Esperimentala: prozesu bat aurreztzen du, baina GPU memoria prozesu nagusira eramaten du eta software bidezko errendatzera jo dezake."
+      "theme-variable-add": "Gehitu aldagaia"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "Aplikazioa abiaraztean azken aldiz erreproduzitutako abestia irekitzen du."
+      },
+      "startingPage": {
+        "description": "Aplikazioa abiaraztean agertzen den orria, azken abestia berriro hasi denean ere.",
+        "options": {
+          "Home": "Hasiera",
+          "Explore": "Arakatu",
+          "New Releases": "Argitarapen berriak",
+          "Charts": "Taulak",
+          "Moods & Genres": "Egoerak eta generoak",
+          "Library": "Liburutegia",
+          "Playlists": "Playlistak",
+          "Songs": "Abestiak",
+          "Albums": "Albumak",
+          "Artists": "Artistak",
+          "Subscribed Artists": "Hartutako artistak",
+          "Uploads": "Kargatuak",
+          "Uploaded Playlists": "Kargatutako playlistak",
+          "Uploaded Songs": "Kargatutako abestiak",
+          "Uploaded Albums": "Kargatutako albumak",
+          "Uploaded Artists": "Kargatutako artistak",
+          "Mixed for you": "Zuretzat nahastua"
+        }
+      },
+      "autoUpdates": {
+        "description": "Bertsio berri bat argitaratzen denean jakinarazten du."
+      },
+      "hideMenu": {
+        "description": "Sakatu Alt hura erakusteko."
+      },
+      "appVisible": {
+        "label": "Erakuts leihoa abiaraztean",
+        "description": "Desaktibatuta: ezkutuan abiarazi saihetsean (Tray icon plugin-a behar da; bestela, leihoa ohiko moduan agertuko da)."
+      },
+      "disableHardwareAcceleration": {
+        "description": "Probatu hau bideoak edo animazioak dardarka badira edo leihoa beltz geratzen bada."
+      },
+      "proxy": {
+        "description": "Erabiltzaile-izena eta pasahitza behar dituzten proxyetarako, erabili Proxy plugin-a."
+      },
+      "enabled": {
+        "label": "Aktibatu API zerbitzaria",
+        "description": "Aplikazioek erreprodukzioa kontrolatzeko eta une horretako abestia HTTP eta WebSocket bidez irakurtzeko aukera ematen die."
+      },
+      "hostname": {
+        "description": "127.0.0.1 ordenagailu honetatik soilik onartzen ditu konekzioak; 0.0.0.0, berriz, zure sarekoetatik ere."
+      },
+      "authorizedClients": {
+        "label": "Baimendutako bezeroak",
+        "description": "APIa erabil dezaketen bezeroen identifikatzaileak. Kendu bat baimena bertan behera uzteko."
+      },
+      "secret": {
+        "label": "Token sekretua",
+        "description": "Sarbide-tokenak sinatzen ditu; aldatzeak bezero guztiak saiotik kanpo uzten ditu. Hutsik dagoenean sortzen da."
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "Jokalari-barra",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063-ek jokalari-barra berri bat probatzen ari da erabiltzaile batzuetan. Zuretzat aukeratu ez duena funtzionatzen du, baina atsegin duten botoirik gabe: berak aukeratutakoentzat soilik bidaltzen ditu.",
+        "options": {
+          "": "Gunearen aukera",
+          "classic": "Klasikoa",
+          "new": "Berria"
+        }
+      },
+      "siteFlags": {
+        "label": "Ezaugarri-banderen gainidazketa",
+        "description": "Sarrera bakoitzeko bandera bat, name=value moduan. Balioek beren mota mantentzen dute: true edo false, zenbaki bat, testua, edo JSON objektuetarako eta zerrendetarako. Izen ezezagunek ez dute ezer egiten.",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "Betak master adreiluaren eraikuntza korrika jasotzen du; stableak, berriz, bertsioizatutako argitalpenak."
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com estekak berriro ohiko esteketan bihurtzen ditu."
+      },
+      "stripSIFromSharedLinks": {
+        "description": "YTMren jarraipen-parametroa partekatze-hitzorduak kopiatutako esteketatik kentzen du."
+      },
+      "forceSmtc": {
+        "description": "Chromiumen multimedia-sesaioa System Media Transport Controls jatorrizkoarekin ordezkatzen du."
+      },
+      "useYtmIcons": {
+        "description": "Leihoak, trayak eta About arte-lanak Pear Desktopen logoa ordez YTMren logoa erabiltzen dute."
+      },
+      "hideDislikeButton": {
+        "description": "Eskultzaile-barra zaharrak bakarrik du ezkutatzeko aukera."
+      },
+      "hideVideoCaptions": {
+        "description": "Eskultzailearen azpititulu-botoia ezkutatzen du; dagoeneko aktibatuta dauden azpitituluak ikusten jarraitzen dute."
+      },
+      "overrideUserAgent": {
+        "description": "Esan \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063-i hau Chrome dela, eta ez Electron aplikazio bat. Googleko saio-hasierak aplikazioa beti halaxe ikusten du, nola den."
+      },
+      "flags": {
+        "label": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 interfaze arinagoa",
+        "description": "Desaktibatzen ditu \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063-en irudi-artefaktu astunagoak, mugimenduak eta zerrendak erakusteko ezaugarriak. Zure bandera-konfigurazioek lehentasuna izaten jarraitzen dute."
+      },
+      "css": {
+        "label": "Desaktibatu animazioak eta atzeko lausotzea",
+        "description": "Estilo-orri bat sartzen du animazioak eta trantsizioak uzkurtzeko, eta atzeko lausotzea desaktibatzen du interfaze osoan."
+      },
+      "animations": {
+        "label": "Murriztu hari nagusiko animazio-lana",
+        "description": "Amaitzen ditu \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063-ek hari nagusian exekutatzen dituen diseinu-animazioak hasi orduko."
+      },
+      "plugins": {
+        "label": "Utzi aldean ikusmen-plug-in astunak",
+        "description": "Ez du abiarazten Ambient moduko errenditzaile-aldea, Nabigazio-barra lausotzailea eta Visualizagailua. Haien konfigurazioak gordetzen dira."
+      },
+      "showButton": {
+        "description": "Desaktibatu hau albo-barra garbi mantentzeko; Konfigurazioak aukerak › Konfigurazioan daude oraindik, baita Ctrl/Cmd,+ tekla-konbinazioan ere."
+      },
+      "separateWindow": {
+        "description": "Aplikazio barruko panelaren ordez, konfigurazio-leihoi independentea irekitzen du."
+      },
+      "removeBackdropBlur": {
+        "label": "Kendu ezarpenetako atzealdeko lausotzea",
+        "description": "Desaktibatzen du aplikazio barruko ezarpen-panelaren atzeko lausotzea panela irekita dagoen bitartean. Aplikazioaren beste lausotzeek funtzionatzen jarraitzen dute."
+      },
+      "restartOnConfigChanges": {
+        "description": "Ezarpen-aldaketa guztiak batera aplikatzen ditu aplikazioa berrabiaraziz, zuk itxaron beharrean."
+      },
+      "visualQuality": {
+        "label": "Mugatu efektu bisualak",
+        "description": "Ambienteko distira 15 fps-ra mugatzen du lagin txikiago batekin, eta bisualizatzailea 30 fps-ra. Irudiak mantentzen dira, baina xehetasun gutxiagoz."
+      },
+      "lightAdblock": {
+        "label": "Iragarkien blokeo arina",
+        "description": "Ez Jarrai Sareari moduko sare-blokeoa mantentzen du, baina haren elementu estetikoak ezkutatzearen zatiak baztertzen du; elementu horrek orrialdearen DOMa zaintzen du."
+      },
+      "disableHeavyObservers": {
+        "label": "Baztertu atzealdeko DOM zaintzaileak",
+        "description": "Desaktibatzen ditu partekatze-dialogoaren esteken garbiketak, inaktibitate-abisua bizirik mantentzeko mekanismoa, testuinguru-menuko sarrera ezkutuak, toast automatikoaren itxitura eta hainbat gailutako popupak ixteko erabiltzen diren beti aktiboak diren zaintzaileak; ezaugarri horiek funtzionatzen uzten ez dute hau aktibo dagoen bitartean. Atzealdeko erreprodukzioak, ordea, bere babesari eusten dio beti."
+      },
+      "backgroundThrottle": {
+        "label": "Moteldu ezkututa dagoenean",
+        "description": "Orrialdearen kronometroak eta animazio-kuadroak moteltzen ditu leihoa ezkututa edo minimizatuta dagoenean. Atzealdeko integrazioak gutxiago eguneratzen dira."
+      },
+      "ecoPolling": {
+        "label": "Polloi arinagoa",
+        "description": "Isiltasuna, trantsizio-krokaren desbideratzea, erreprodukzioaren egoera eta orrialdeko ilarak gutxiago egiaztatzen ditu. Aldaketek denbora gehiago behar izan dezakete erreakzionatzeko."
+      },
+      "noLiveThemeWatch": {
+        "label": "Kargatu temak abiaraztean soilik",
+        "description": "Temak gordailuan egiten diren aldaketak zaintzea uzten du; tema-aldaketak hurrengo abiaraztean edo tema bat aukeratu ondoren aplikatzen dira."
+      },
+      "aggressiveMemoryRelease": {
+        "label": "Askatu memoria minimizatzean",
+        "description": "Orrialdearen irudi deskodetuen eta letra-tipoen cacheak askatzen ditu leihoa minimizatzean, systray-ra ezkutatzean bakarrik ez."
+      },
+      "lowMemory": {
+        "label": "Memoria urriko trantsizio-kroka",
+        "description": "Hurrengo abestia ez du memorian biltegiratzen; trantsizio-krokak haren amaiera zuzenean erreproduzitzen du ordez. Trantsizioan etenak izan daitezke."
+      }
+    },
+    "sections-label": "Ezarpenen atalak",
+    "show-config": "Erakuts config.json",
+    "restart-plugin-hint": "Aktibatzea edo desaktibatzea berrabiaraztearen ondoren aplikatuko da",
+    "error-pill": "error",
+    "configure": "Konfiguratu {{name}}",
+    "enable": "Aktibatu {{name}}",
+    "add": "Gehitu",
+    "remove": "Kendu {{item}}",
+    "entry": "sarrera {{number}}",
+    "decrease": "Murriztu {{label}}",
+    "increase": "Handitu {{label}}",
+    "shortcut-recording": "Sakatu tekloak…",
+    "shortcut-unset": "Ez dago ezarrita",
+    "shortcut-hint": "Egin klik, eta sakatu teklo-konbinazio bat. Backspace-k garbitzen du, eta Escape-k bertan behera uzten du.",
+    "open": "Pear Desktop-en ezarpenak",
+    "open-hint": "Pear Desktop-en ezarpenak (Ctrl+,)",
+    "api-server-status": "Entzuten ari da {{address}} · APIko dokumentazioa: {{address}}/swagger",
+    "blocks": {
+      "tray": "Tray-a",
+      "title-bar": "Izenburu-barra",
+      "api-server": "API zerbitzaria",
+      "updates": "Eguneraketak",
+      "configuration": "Konfigurazioa",
+      "settings-menu": "Ezarpenen menua"
+    },
+    "toggle-devtools": "Garatzaile-tresnak aktibatu/deaktibatu",
+    "language-sync": {
+      "label": "Hizkuntza sinkronizatu",
+      "from": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065-tik",
+      "to": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065-ra"
+    },
+    "themes": {
+      "description": "Temaak tema-bideriokeko karpeta dira, eta bakoitzak theme.json manifes bat du. Hautatu bat hemen edo Options › Theme aukeran.",
+      "empty": "Oraindik ez dago tema-karpeterik. Sortu bat themes karpetan, edo inportatu CSS fitxategi bat.",
+      "js-blocked": "Tema honen scripta blokeatuta dago baimentzen ez duzun arte. Tema-scriptek aplikazioan sarbide osoarekin exekutatzen dira.",
+      "allow": "Baimendu scripta",
+      "declined": "Tema honen scriptari ez zaio baimena eman.",
+      "author": "{{author}}-rek",
+      "no-variables": "Tema honen paletak ez du editatzeko aldagairik."
+    },
+    "plugin-categories": {
+      "playback": "Erreprodukzioa",
+      "audio": "Audioa",
+      "interface": "Interfazea",
+      "lyrics": "Letrak",
+      "integrations": "Integrazioak",
+      "system": "Sistema",
+      "other": "Besteak"
+    },
+    "boot-failed": {
+      "title": "Ezarpenak kargatu ezin izan dira",
+      "message": "Ezarpenen leihoa ezin izan da abiarazi: {{error}}",
+      "reload": "Kargatu berriro"
+    },
+    "audio-device": {
+      "system-default": "Sistemako lehenetsia",
+      "unnamed": "Irteera {{number}}",
+      "refresh": "Freskatu gailuak"
     }
   }
 }

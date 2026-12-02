@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "Nepavyko įvykdyti įskiepio {{pluginName}}::{{contextName}}",
-        "executed-at-ms": "Įskiepis {{pluginName}}::{{contextName}} įvykdytas per {{ms}}ms",
-        "initialize-failed": "Nepavyko inicijuoti įskiepio \"{{pluginName}}\"",
-        "load-all": "Kraunama visus įskiepius",
-        "load-failed": "Nepavyko užkrauti įskiepio \"{{pluginName}}\"",
-        "loaded": "Įskiepis \"{{pluginName}}\" užkrautas",
-        "unload-failed": "Nepavyko iškrauti įskiepio \"{{pluginName}}\"",
-        "unloaded": "Įskiepis \"{{pluginName}}\" iškrautas"
-      }
-    }
-  },
   "language": {
     "code": "lt",
     "local-name": "Lietuvių kalba",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "Baigta krauti. „DevTools“ atidaryta"
-      },
-      "i18n": {
-        "loaded": "„i18n“ užkrauta"
-      },
-      "second-instance": {
-        "receive-command": "Gauta komanda per protokolą: „{{command}}“"
-      },
-      "theme": {
-        "css-file-not-found": "CSS failas „{{cssFile}}“ neegzistuoja, ignoruojama"
-      },
       "unresponsive": {
         "details": "Nereguojanti klaida!\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "Išvaloma programos talpykla"
-      },
-      "window": {
-        "tried-to-render-offscreen": "Langas bandė vaizduotis už ekrano ribų, langoDydis={{windowSize}}, ekranoDydis={{displaySize}}, pozicija={{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "Vėliau",
           "restart-now": "Perkrauti Dabar"
-        },
-        "detail": "„{{pluginName}}“ įskiepis reikalauja perkrovimą, kad veiktų",
-        "message": "„{{pluginName}}“ reikia perkrovimo",
-        "title": "Reikiamas perkrovimas"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "Mes apgailestaujame dėl nepatogumų! Prašome pasirinkti ką daryti:",
         "message": "Programa Neatsako",
-        "title": "Langas Neatsako",
-        "details": "Priežastis: {{error}}"
+        "title": "Langas Neatsako"
       },
       "update-available": {
         "buttons": {
           "disable": "Išjungti Atnaujinimus",
-          "download": "Atsisiųsti",
-          "ok": "Gerai"
+          "ok": "Gerai",
+          "install": "Atsisiųsti ir įdiegti",
+          "release": "Peržiūrėti išleidimą"
         },
         "detail": "Nauja versija yra prieinama ir gali būti atsisiųsta {{downloadLink}}",
         "message": "Nauja versija yra prieinama",
@@ -98,6 +63,24 @@
         "detail": "Grįžus atgal kai kurie nustatymai gali būti nustatyti iš naujo: pereinant iš naujesnės versijos į senesnę, migracijos nevykdomos ir naujesni nustatymai gali likti neperskaitomi.",
         "confirm": "Perjungti į stabilią",
         "cancel": "Atšaukti"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "Paleisti iš naujo dabar",
+          "later": "Vėliau"
+        },
+        "title": "Atnaujinimas atsisiųstas",
+        "message": "Versija {{version}} buvo atsisiųsta.",
+        "detail": "Paleiskite programą iš naujo, kad įdiegtumėte atnaujinimą."
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "Gerai",
+          "release": "Peržiūrėti išleidimą"
+        },
+        "title": "Atnaujinimo atsisiuntimas nepavyko",
+        "message": "Atnaujinimo nepavyko atsisiųsti.",
+        "detail": "Atnaujinimą galite atsisiųsti rankiniu būdu iš „GitHub“ išleidimo puslapio."
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "Grįžti atgal",
           "go-forward": "Eiti į priekį",
           "quit": "Išeiti",
-          "restart": "Perkrauti programą",
-          "open-settings": "Atidaryti nustatymus"
+          "restart": "Perkrauti programą"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "Nustatyti ‚proxy‘ serverį",
                 "prompt": {
-                  "label": "Įvesti ‚proxy‘ serverio adresą: (palikti tuščią, kad išjungti)",
-                  "placeholder": "Pavyzdys: SOCKS5://127.0.0.1:9999",
-                  "title": "Nustatyti ‚proxy‘ serverį"
+                  "placeholder": "Pavyzdys: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "Įjungti/Išjungti „DevTools“",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "Visada viršuje",
-          "auto-update": "Automatinis Atnaujinimas",
           "hide-menu": {
-            "dialog": {
-              "message": "Meniu bus paslėpta per kitą paleidimą, naudokite [Alt], kad ją parodyti (arba kairinio kirčio ženklą [`] jei naudojama programos meniu)",
-              "title": "„Paslėpti Meniu“ įjungtas"
-            },
             "label": "Paslėpti Meniu"
           },
           "language": {
-            "dialog": {
-              "message": "Kalba bus pakeista po perkrovimo",
-              "title": "Kalba Pakeista"
-            },
-            "label": "Kalba",
-            "submenu": {
-              "to-help-translate": "Norite padėti išversti? Paspauskite čia",
-              "sync": {
-                "label": "Sinchronizuoti kalbą",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Iš \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Į \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "Kalba nepakeista",
-                    "message": "Kalba arba lokalė programoje dar neegzistuoja."
-                  }
-                }
-              }
-            }
+            "label": "Kalba"
           },
           "resume-on-start": "Programai pasileidus, tęsti paskutinę dainą",
           "single-instance-lock": "Vienkartinis užraktas",
@@ -175,24 +130,11 @@
             "label": "Pradžios puslapis",
             "unset": "Nenustatyta"
           },
-          "tray": {
-            "label": "Padėklas",
-            "submenu": {
-              "disabled": "Išjungta",
-              "enabled-and-hide-app": "Įjungta ir slėpti programos langą",
-              "enabled-and-show-app": "Įjungta ir rodyti programos langą",
-              "play-pause-on-click": "Paleisti/Pristabdyti ant paspaudimo",
-              "move-to-current-desktop": "Rodant perkelti į dabartinį virtualų darbalaukį",
-              "force-white-icons": "Priversti naudoti baltas piktogramas"
-            }
-          },
           "visual-tweaks": {
-            "label": "Vizualiniai patobulinimai",
             "submenu": {
               "custom-window-title": {
                 "label": "Pasirinktinis lango pavadinimas",
                 "prompt": {
-                  "label": "Įveskite pasirinktiną lango pavadinimą: (palikite tuščią kad išjungti)",
                   "placeholder": "Pavyzdys: {{applicationName}}"
                 }
               },
@@ -205,14 +147,6 @@
               },
               "remove-upgrade-button": "Nerodyti „Patobulinti“ mygtuko",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Atšaukti",
-                    "remove": "Pašalinti"
-                  },
-                  "remove-theme": "Ar tikrai norite pašalinti pasirinktinę temą?",
-                  "remove-theme-message": "Šis veiksmas pašalins pasirinktinę temą"
-                },
                 "label": "Tema",
                 "submenu": {
                   "import-css-file": "Įkelti pasirinktinį CSS failą",
@@ -221,7 +155,6 @@
                     "label": "Spalvos"
                   },
                   "presets": {
-                    "label": "Išankstiniai nustatymai",
                     "default": "Numatytasis",
                     "custom": "Pasirinktinis"
                   },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "Atnaujinimai",
-            "check": "Tikrinti atnaujinimus",
             "auto-update": "Automatiškai tikrinti atnaujinimus",
             "channel": {
               "label": "Atnaujinimų kanalas",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "Bendrinamos nuorodos",
             "submenu": {
               "strip-music": "Pašalinti 'music.'",
               "strip-si": "Pašalinti '&si='"
             }
-          }
+          },
+          "keep-shuffle": "Išlaikyti atsitiktinį grojimą",
+          "settings": "Nustatymai"
         }
       },
       "plugins": {
-        "enabled": "Įjungta",
-        "label": "Įskiepiai",
-        "new": "NAUJIENA"
+        "label": "Įskiepiai"
       },
       "view": {
         "label": "Vaizdas",
@@ -282,7 +212,8 @@
       "like": "Patinka",
       "dislike": "Nepatinka",
       "unlike": "Skirtingai nei",
-      "undislike": "Nepatinka"
+      "undislike": "Nepatinka",
+      "hide": "Slėpti langą"
     },
     "themes": {
       "consent": {
@@ -292,28 +223,26 @@
         "allow": "Vykdyti šią temą",
         "cancel": "Atšaukti"
       }
+    },
+    "error-page": {
+      "message": "Nepavyko įkelti {{applicationName}}… Ar nutrūko interneto ryšys?",
+      "retry": "Pabandyti dar kartą"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Jeigu gros reklama, įrašo garsas bus išjungtas ir pagreitintas 16x",
-      "name": "Reklamos Pagreitinimas"
-    },
     "album-actions": {
       "description": "Prideda mygtukus pažymėti „Nepatinka“, „Patinka“, „Atžymėti Nepatinka“ bei „Atžymėti Patinka“ visas dainas grojaraštyje arba albume",
-      "name": "Albumo Veiksmai"
+      "name": "Albumo Veiksmai",
+      "like": "Patikti visiems",
+      "unlike": "Pašalinti visus „Patinka“ žymėjimus",
+      "dislike": "Nepatikti visiems",
+      "undislike": "Pašalinti visus nepatiktus",
+      "progress": "{{action}} ({{pending}} iš {{total}})",
+      "loading": "Kraunamas visas sąrašas… ({{loaded}} kūrinių)",
+      "too-long": "Sąrašas per ilgas, kad būtų visiškai įkeltas. Slinkite iki galo ir pamėginkite dar kartą."
     },
     "album-color-theme": {
       "description": "Pritaiko dinamišką temą ir vizualinius efektus pagal albumo spalvų paletę",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "Spalvų maišymo santykis",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "Įjungti paieškos juostos temavimą"
-      },
       "name": "Albumo Spalvų Tema",
       "settings": {
         "ratio": {
@@ -322,62 +251,124 @@
         "enableSeekbar": {
           "label": "Įjungti paieškos juostos temavimą"
         }
+      },
+      "menu": {
+        "open": "Albumo spalvų tema…"
       }
     },
     "ambient-mode": {
       "description": "Pritaiko apšvietimo efektą, perteikdamas švelnias vaizdo įrašo spalvas į ekrano foną",
+      "name": "Aplinkos rėžimas",
       "menu": {
-        "blur-amount": {
-          "label": "Suliejimo kiekis",
-          "submenu": {
-            "pixels": "{{blurAmount}} pikseliai"
-          }
-        },
-        "buffer": {
-          "label": "Buferis",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "Skaidrumas",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "Ambientinio režimo nustatymai"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "Perėjimo sklandumas",
+          "description": "Kiek laiko reikia, kad švytėjimas prisitaikytų prie vaizdo įrašo."
         },
         "quality": {
-          "label": "Kokybė",
-          "submenu": {
-            "pixels": "{{quality}} pikseliai"
-          }
+          "label": "Kokybė"
         },
         "size": {
-          "label": "Dydis",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "Dydis"
+        },
+        "buffer": {
+          "label": "Kadro dažnis"
+        },
+        "opacity": {
+          "label": "Skaidrumas"
+        },
+        "blur": {
+          "label": "Nusilpninimas"
+        },
+        "fullscreen": {
+          "label": "Užpildyti langą",
+          "description": "Leisti vaizdo įrašo švytėjimui užimti visą atklausos puslapį."
+        },
+        "extendSidebar": {
+          "label": "Išplėsti už šoninės juostos ribų",
+          "description": "Leisti švytėjimui eiti po šonine juosta, o ne šalia jos, ir panaikinti jos foną."
+        },
+        "style": {
+          "label": "Stilius",
+          "description": "Pasirinkite, kaip bus piešiama ambientinė šviesa.",
+          "options": {
+            "standard": "Standartinis",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "Perliejimo švelnumas",
-          "submenu": {
-            "during": "Per {{interpolationTime}}s"
+        "barDetection": {
+          "label": "Ignoruoti juodas juostas",
+          "description": "Piešiant „ambilight“ praleidžiamos juodos „letterbox“ ir „pillarbox“ juostos."
+        },
+        "brightness": {
+          "label": "Šviesumas"
+        },
+        "contrast": {
+          "label": "Kontrastas"
+        },
+        "saturation": {
+          "label": "Sotumas"
+        },
+        "theme": {
+          "label": "Tema",
+          "description": "Temos atspalvis, sumaišomas su „ambilight“, kad puslapis liktų skaitomas.",
+          "options": {
+            "auto": "Automatiškai",
+            "light": "Šviesus",
+            "dark": "Tamsus"
           }
         },
-        "use-fullscreen": {
-          "label": "Naudojamas visas ekranas"
+        "dimming": {
+          "label": "Pritemimas",
+          "description": "Kiek stipriai temos atspalvis dengia „ambilight“."
+        },
+        "fadeStart": {
+          "label": "Išblukimo pradžia",
+          "description": "Vieta, kurioje „ambilight“ pradeda blukti puslapio kraštų link (100 %: be išblukimo)."
+        },
+        "fadeCurve": {
+          "label": "Išblukimo kreivė",
+          "description": "Išblukimo puslapio kraštų link forma."
+        },
+        "fadeIn": {
+          "label": "Įblukimo trukmė"
+        },
+        "sync": {
+          "label": "Sinchronizavimas",
+          "description": "Išdekoduota: vienas laikmatys. Vaizdas: ekrano atnaujinimas. Vaizdo įrašas: paties vaizdo įrašo kadrų grįžtamieji skambučiai.",
+          "options": {
+            "decoded": "Išdekoduota",
+            "display": "Rodymas",
+            "video": "Vaizdas"
+          }
+        },
+        "energySaver": {
+          "label": "Taupykite energiją statinių vaizdo įrašų atveju",
+          "description": "Nepersibrėžia vaizdo kadro, kol tas nepasikeičia."
         }
-      },
-      "name": "Aplinkos rėžimas"
+      }
     },
     "amuse": {
       "description": "Prideda {{applicationName}} palaikyma „Amuse“ grojimo valdikliui pagal „6K Labs“",
       "name": "„Amuse“ (Platforma Dainininkams)",
       "response": {
         "query": "„Amuse“ API serveris veikia. Parašykite GET /query kad gautumėte dainos informacija."
+      },
+      "settings": {
+        "port": {
+          "label": "Prievadas",
+          "description": "Amuse tikisi 9863."
+        },
+        "hostname": {
+          "label": "Adresas, kuriame klausytis",
+          "description": "127.0.0.1 apriboja tai šiam kompiuteriui. Tuščias arba 0.0.0.0 leidžia klausytis visuose adresuose, kaip tai darė pear-desktop.",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "api-server": {
-      "description": "Prideda API serveri, kad būtų galima kontroliuoti grotuvą",
       "dialog": {
         "request": {
           "buttons": {
@@ -385,7 +376,8 @@
             "deny": "Neleisti"
           },
           "message": "Leisti {{ID}} ({{origin}}) prieiga prie API?",
-          "title": "API įgaliojimo užklausa"
+          "title": "API įgaliojimo užklausa",
+          "detail": "Prieigą galite atšaukti API serverio nustatymuose."
         }
       },
       "menu": {
@@ -404,17 +396,14 @@
           "label": "Serverio Pavadinimas"
         },
         "https": {
-          "label": "HTTPS ir sertifikatai",
           "submenu": {
             "cert": {
-              "dialogTitle": "Pasirinkti HTTPS sertifikato failą",
               "label": "Sertifikato failas (.crt/.pem)"
             },
             "enable-https": {
               "label": "Įjungti HTTPS"
             },
             "key": {
-              "dialogTitle": "Pasirinkti HTTPS privataus rakto failą",
               "label": "Privataus rakto failas (.key/.pem)"
             }
           }
@@ -426,76 +415,88 @@
           "label": "MCP serveris",
           "description": "Teikia v2 API kaip MCP įrankius adresu /mcp. Naudoja tą pačią autorizaciją kaip ir likusi API dalis."
         }
-      },
-      "name": "API Serverio {Beta}",
-      "prompt": {
-        "hostname": {
-          "label": "Įveskite serverio pavadinimą (pavyzdžiui kaip 0.0.0.0) skirtą API serveriui:",
-          "title": "Serverio Pavadinimas"
-        },
-        "port": {
-          "label": "Įveskite prievadą API serveriui:",
-          "title": "Prievadas"
-        }
-      },
-      "settings": {
-        "choose-file": "Pasirinkti failą…"
       }
     },
     "audio-compressor": {
       "description": "Pritaikyti garso kompresiją (sumažina garsiausių signalo dalių garsumą ir padidina švelniausių dalių garsumą)",
       "name": "Garso Kompresorius",
       "menu": {
-        "auto-track-gain": "Automatinis kūrinio stiprinimas (stiprinti tylius kūrinius)",
-        "maximum-gain": {
-          "label": "Didžiausias stiprinimas"
+        "auto-track-gain": "Automatinis kūrinio stiprinimas (stiprinti tylius kūrinius)"
+      },
+      "settings": {
+        "threshold": {
+          "label": "Ryškis"
+        },
+        "ratio": {
+          "label": "Santykis"
+        },
+        "knee": {
+          "label": "Kelio taškas"
+        },
+        "attack": {
+          "label": "Ataka"
+        },
+        "release": {
+          "label": "Atsipalaidavimas"
+        },
+        "autoTrackGain": {
+          "label": "Išlyginkite takelio garsumą",
+          "description": "Padidinkite tylių dainų garsumą pagal YTM nurodytą jų garsumą po suspaudimo."
+        },
+        "maxTrackGainDb": {
+          "label": "Maksimalus padidinimas",
+          "description": "Dainos garsumas niekada nebus padidintas daugiau nei tiek."
         }
       }
     },
     "auth-proxy-adapter": {
       "description": "autentifikavimo „proxy“ paslaugų naudojimo palaikymas",
-      "menu": {
-        "disable": "Išjungti „Proxy“ adapterį",
-        "enable": "Įjungti „Proxy“ adapterį",
-        "hostname": {
-          "label": "Sistemos pavadinimas"
-        },
-        "port": {
-          "label": "Prievadas"
-        }
-      },
       "name": "Autentifikavimo „Proxy“ adapteris",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "Proxy adresas",
+          "description": "http://, https://, socks4:// arba socks5://. Kredencialai taip pat gali būti adreso dalis.",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "Vartotojo vardas"
+        },
+        "password": {
+          "label": "Slaptažodis"
+        },
+        "bypass": {
+          "label": "Apėjimo sąrašas",
+          "description": "Kableliais atskirti šeimininkai, su kuriais siejama tiesiogiai. <local> reiškia paprastus šeimininkų vardus, tokius kaip localhost.",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "label": "Įveskite sistemos vardą vietiniui „Proxy“ serveriui (reikalingas perkrovimas):",
-          "title": "„Proxy“ Sistemos pavadinimas"
+          "label": "Adapterio adresas",
+          "description": "Chromium negali prisijungti prie SOCKS tarpinių serverių, todėl „Pear Desktop“ paleidžia vietinį adapterį, kuris tai atlieka. Čia jis klausosi ryšio."
         },
         "port": {
-          "label": "Įveskite vietinio „Proxy“ serverio prievadą (reikalingas perkrovimas):",
-          "title": "„Proxy“ Prievadas"
+          "label": "Adapterio prievadas",
+          "description": "0 pasirenka laisvą prievadą."
         }
       }
     },
     "blur-nav-bar": {
       "description": "Padaro navigacijos lentą permatomą ir susiliejusią",
-      "name": "Sulieti Navigacijos Lentą"
-    },
-    "bypass-age-restrictions": {
-      "description": "Apeiti muzikos grotuvo amžiaus patikrinimą",
-      "name": "Apeiti Amžiaus Apribojimus"
+      "name": "Sulieti Navigacijos Lentą",
+      "settings": {
+        "blur": {
+          "label": "Nuskaidrinimo spindulys"
+        },
+        "opacity": {
+          "label": "Fono skaidrumas"
+        }
+      }
     },
     "captions-selector": {
       "description": "„{{applicationName}}“ Garso takelių antraščių parinkiklis",
-      "menu": {
-        "autoload": "Automatiškai pasirinkti paskutinę naudotą antraštę",
-        "disable-captions": "Antraštės išjungtos pagal numatytuosius nustatymus"
-      },
       "name": "Antraščių parinkiklis",
       "prompt": {
         "selector": {
-          "label": "Dabartinė antraščių kalba: {{language}}",
-          "none": "Joks",
-          "title": "Pasirinkti antraščių kalbą"
+          "none": "Joks"
         }
       },
       "templates": {
@@ -508,69 +509,71 @@
       },
       "settings": {
         "autoload": {
-          "label": "Automatiškai pasirinkti paskutinę naudotą antraštę"
+          "label": "Automatiškai pasirinkti paskutinę naudotą antraštę",
+          "description": "Įjungia pageidaujamą kalbą kiekvienoje dainoje, kurioje ji yra."
         },
         "disableCaptions": {
           "label": "Antraštės išjungtos pagal numatytuosius nustatymus"
+        },
+        "lastCaptionsCode": {
+          "label": "Pageidaujama kalba",
+          "description": "Kalbos kodas, įsimenamas pasirinkus subtitrus.",
+          "placeholder": "en"
         }
-      }
+      },
+      "menu": {
+        "settings": "Subtitrų nustatymai"
+      },
+      "heading": "Subtitrai"
     },
     "clock": {
       "description": "Pridėti laikrodį prie navigacijos lentos",
-      "menu": {
-        "format": {
-          "24-hour-format": "24‐Valandų Formatas",
-          "display-seconds": "Rodyti Sekundes",
-          "label": "Formatas"
-        }
-      },
       "name": "Laikrodis",
       "settings": {
-        "hour-12": "Naudoti 12 valandų formatą",
         "displaySeconds": {
           "label": "Rodyti Sekundes"
         },
         "hour12": {
           "label": "Naudoti 12 valandų formatą"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "Jungti/atsijungti sekundes",
+        "toggle-24-hour-format": "Perjungti 24 valandų formatą"
       }
-    },
-    "compact-sidebar": {
-      "description": "Visada nustatyti šoninę juostą kompaktiniame rėžime",
-      "name": "Kompaktinė šoninė juosta"
     },
     "crossfade": {
       "description": "Perliejimas tarp dainų",
-      "menu": {
-        "advanced": "Išplėsti Nustatymai"
-      },
       "name": "Perliejimas [Beta]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "Pasirodymo trukmė (ms)",
-            "fade-out-duration": "Išnykimo trukmė (ms)",
-            "fade-scaling": {
-              "label": "Išblukimo stiprumas",
-              "linear": "Linijinis",
-              "logarithmic": "Logaritminis",
-              "equal-power": "Vienoda galia"
-            },
-            "seconds-before-end": "Pradėti lieti dainas N sekundžių prieš pabaigą"
-          },
-          "title": "Perliejimo nustatymai"
-        }
+      "menu": {
+        "options": "Sklandaus perėjimo parinktys"
       },
       "settings": {
-        "fade-in": "Garso didinimas",
-        "fade-out": "Garso mažinimas",
-        "seconds-before-end": "Pradėti prieš pabaigą",
-        "fade-scaling": "Garso perėjimo skalė",
-        "scaling": {
-          "linear": "Tiesinis",
-          "logarithmic": "Logaritminis"
+        "fadeInDuration": {
+          "label": "Įsiliejimas"
         },
-        "seconds-before-end-description": "Sekundės iki kūrinio pabaigos, kai pradedamas perėjimas į kitą kūrinį"
+        "fadeOutDuration": {
+          "label": "Išsiliejimas"
+        },
+        "secondsBeforeEnd": {
+          "label": "Peršokti prie kito kūrinio",
+          "description": "Sekundės iki pabaigos; būtent tada vyksta perėjimas prie kito kūrinio."
+        },
+        "fadeScaling": {
+          "label": "Išsiliejimo kreivė",
+          "options": {
+            "linear": "Linijinė",
+            "logarithmic": "Logaritminė (skamba tolygiau)",
+            "equalPower": "Lygi galia (be nuosmukio tarp kūrinių)"
+          }
+        },
+        "dynamicRange": {
+          "label": "Logaritminis diapazonas"
+        },
+        "streamUrlOnly": {
+          "label": "Visada naudoti srauto URL",
+          "description": "Niekada neatsisiųskite viso kūrinio į atmintį. Vietoj to naršyklė jį atkurs tiesiogiai iš srauto. Taikoma naujai įkeltiems kūriniams."
+        }
       }
     },
     "custom-output-device": {
@@ -581,8 +584,25 @@
       "name": "Pasirinktinas išvesties įrenginys",
       "prompt": {
         "device-selector": {
-          "label": "Pasirinkti naudotiną medijos išvesties įrenginį",
           "title": "Pasirinkite išvesties įrenginį"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "Įrenginių pasirinktuvas atkūrimo juostoje"
+        },
+        "output": {
+          "label": "Išvesties įrenginys",
+          "description": "Įrenginio pavadinimas; pasirinkite jį spustelėję garsiakalbio mygtuką atkūrimo juostoje. Jei laukas tuščias, bus naudojamas sistemos numatytasis įrenginys.",
+          "placeholder": "Sistemos numatytasis"
+        }
+      },
+      "system-default": "Sistemos numatytasis",
+      "unnamed-output": "Išvestis {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "Pasirinkite išvesties įrenginį…",
+          "description": "Atveria įrenginių sąrašą iš atkūrimo juostos."
         }
       }
     },
@@ -594,27 +614,20 @@
       "name": "Išjungti automatinį leidimą",
       "settings": {
         "applyOnce": {
-          "label": "Pritaiko tik per programos paleidimą"
+          "label": "Pritaiko tik per programos paleidimą",
+          "description": "Po programos paleidimo pristabdykite tik pirmąjį kūrinį, o tada atkurkite įprastai."
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "Bandyta prisijungti naudojant aktyvų ryšį",
         "connected": "Prisijungta prie „Discord“",
         "disconnected": "Atsijungta nuo „Discord“"
       },
       "description": "Parodyk savo draugams ko tu klausaisi su „Rich Presence“",
       "menu": {
-        "auto-reconnect": "Automatiškai prisijungti",
         "clear-activity": "Išvalyti veiklą",
-        "clear-activity-after-timeout": "Išvalyti veiklą po skirtojo laiko",
-        "connected": "Prisijungta",
-        "disconnected": "Atsijungta",
-        "hide-duration-left": "Slėpti kiek liko laiko",
-        "hide-github-button": "Slėpti „GitHub“ nuorodos mygtuką",
         "play-on-application": "Leisti naudojant „{{applicationName}}“",
-        "set-inactivity-timeout": "Nustatyti neveiklumo laiką",
         "set-status-display-type": {
           "label": "Būsenos tekstas",
           "submenu": {
@@ -625,12 +638,6 @@
         }
       },
       "name": "„Discord“ Turtingas Buvimas (Rich Presence)",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "Įveskite neveiklumo skirtąjį laiką sekundėmis:",
-          "title": "Nustatyti neveiklumo laiką"
-        }
-      },
       "settings": {
         "auto-reconnect": "Automatiškai prisijungti iš naujo",
         "activity-timeout-enabled": "Išvalyti būseną, kai pristabdyta",
@@ -638,10 +645,12 @@
         "hide-github-button": "Slėpti mygtuką „Peržiūrėti GitHub“",
         "hide-duration-left": "Slėpti likusį laiką",
         "autoReconnect": {
-          "label": "Automatiškai prisijungti iš naujo"
+          "label": "Automatiškai prisijungti iš naujo",
+          "description": "Automatiškai prisijungti iš naujo, kai Discord pradeda veikti arba paleidžiamas iš naujo."
         },
         "activityTimeoutEnabled": {
-          "label": "Išvalyti būseną, kai pristabdyta"
+          "label": "Išvalyti būseną, kai pristabdyta",
+          "description": "Pašalinti veiklą, kai atkūrimas lieka pristabdytas."
         },
         "activityTimeoutSeconds": {
           "label": "Išvalyti po"
@@ -661,104 +670,436 @@
             "name": "Klausosi {{applicationName}}",
             "state": "Klausosi {artist]",
             "details": "Klausosi {song title}"
+          },
+          "description": "Ką rodo jūsų narių sąrašo būsenos žyma po veiklos tipo."
+        },
+        "activityType": {
+          "label": "Veiklos tipas",
+          "options": {
+            "listening": "Klausomasi",
+            "playing": "Atkuriamas",
+            "watching": "Žiūrima"
           }
+        },
+        "hideWhenPaused": {
+          "label": "Slėpti pristabdymo metu"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "Išvalyti veiklą"
+          "label": "Išvalyti veiklą",
+          "description": "Pašalinkite veiklą iki kitos dainos arba kol atkūrimas bus atnaujintas."
+        },
+        "connect": {
+          "label": "Sijungti",
+          "description": "Sijunkite su „Discord“ dabar, užuot laukę kitos bandymo."
         }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "Gerai"
-            },
-            "message": "Aaa! Apgailestaujame, nepavyko atsisiųsti…",
-            "title": "Klaida atsisiunčiant!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "Gerai"
-            },
-            "detail": "({{playlistSize}} dainų)",
-            "message": "Atsisiunčiama {{playlistTitle}} grojaraštį",
-            "title": "Prasidėjo atsisiuntimas"
-          }
-        },
         "feedback": {
-          "conversion-progress": "Konversija: {{percent}}%",
-          "converting": "Konvertuojama…",
-          "done": "Baigta: {{filePath}}",
-          "download-info": "Atsiunčiama {{artist}} - {{title}} {{videoId}}",
-          "download-progress": "Atsisiuntimas: {{percent}}%",
-          "downloading": "Atsisiunčiama…",
-          "downloading-counter": "Atsisiunčiama {{current}}/{{total}}…",
-          "downloading-playlist": "Atsisiunčiamas grojaraštis „{{playlistTitle}}“ - {{playlistSize}} dainų {{playlistId}}",
-          "error-while-downloading": "Klaida atsisiunčiant „{{author}} - {{title}}“: {{error}}",
           "folder-already-exists": "Aplankas {{playlistFolder}} jau egzistuoja",
-          "getting-playlist-info": "Gaunama grojaraščio informacija…",
-          "loading": "Kraunama…",
-          "playlist-has-only-one-song": "Grojaraštis turi tik vieną elementą, jis atsisiunčiamas tiesiogiai",
-          "playlist-id-not-found": "Grojaraščio ID nerastas",
           "playlist-is-empty": "Grojaraštis yra tuščias",
-          "playlist-is-mix-or-private": "Klaida gaunant grojaraščio informaciją: Pasitikrink, ar jis nėra privatus ar \"Surinkta specialiai jums\" grojaraštis\n\n{{error}}",
-          "preparing-file": "Failas ruošiamas…",
-          "saving": "Išsaugoma…",
-          "trying-to-get-playlist-id": "Bandoma gauti grojaraščio ID: {{playlistId}}",
-          "video-id-not-found": "Vaizdo įrašas nerastas",
-          "writing-id3": "Rašoma ID3 žymes…",
           "ffmpeg-missing": "FFmpeg nerastas. Įdiekite FFmpeg ir įsitikinkite, kad `ffmpeg` yra jūsų PATH, jei norite atsisiųsti šiuo formatu."
         }
       },
       "description": "Atsisiunčia MP3 / „šaltinio“ garsą tiesiogiai iš sąsajos",
       "menu": {
-        "choose-download-folder": "Pasirinkti atsisiuntimų aplanką",
-        "download-finish-settings": {
-          "label": "Atsisiųsti pabaigus dainą",
-          "prompt": {
-            "last-percent": "Po x procentų",
-            "last-seconds": "Paskutinės x sekundės",
-            "title": "Nustatyti kada atsisiųsti"
-          },
-          "submenu": {
-            "advanced": "Išplėsti Nustatymai",
-            "enabled": "Įjungtas",
-            "mode": "Laiko rėžimas",
-            "percent": "Procentai",
-            "seconds": "Sekundės"
-          }
-        },
         "download-playlist": "Atsisiųsti grojaraštį",
-        "presets": "Išankstiniai nustatymai",
-        "skip-existing": "Praleisti egzistuojančius failus"
+        "download-album": "Atsisiųsti albumą"
       },
       "name": "Atsiuntėjas",
-      "renderer": {
-        "can-not-update-progress": "Nepavyko atnaujinti eigos"
-      },
       "templates": {
         "button": "Atsisiųsti"
       },
       "settings": {
-        "finish-folder": "Baigtų atsisiuntimų aplankas",
-        "finish-folder-description": "Palikite nenustatytą, kad būtų naudojamas aukščiau nurodytas atsisiuntimų aplankas."
+        "format": {
+          "label": "Formatas",
+          "options": {
+            "mp3": "MP3 (didžiausias suderinamumas)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (geriausia kokybė atsižvelgiant į dydį)",
+            "source": "Kaip transliuojama (be konvertavimo)",
+            "custom": "Pritaikytas"
+          }
+        },
+        "template": {
+          "label": "Failo pavadinimas",
+          "description": "yt-dlp išvesties šablonas, pvz., %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "Įdėti albumus ir grojaraščius į atskirą aplanką"
+        },
+        "skipExisting": {
+          "label": "Praleisti jau atsisiųstas dainas"
+        },
+        "squareCover": {
+          "label": "Apkarpyti viršelio vaizdą iki kvadrato"
+        },
+        "autoDownload": {
+          "label": "Atsisiųsti viską, ko klausausi",
+          "description": "Išsaugo kiekvieną dainą likus trumpam laikui iki jos pabaigos."
+        },
+        "autoDownloadSeconds": {
+          "label": "…š tiek laiko iki pabaigos"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "yt-dlp programos kelias.",
+          "placeholder": "Rasta automatiškai"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "ffmpeg kelias arba jo aplanko kelias; yt-dlp jam reikia konvertuoti garsą.",
+          "placeholder": "Rasta automatiškai"
+        },
+        "downloadFolder": {
+          "label": "Atsisiuntimų aplankas",
+          "description": "Palikite tuščią, kad būtų naudojamas jūsų „Downloads“ aplankas, kaip pear-desktop.",
+          "placeholder": "Downloads"
+        },
+        "playlistMaxItems": {
+          "label": "Dainų skaičius viename grojaraštyje",
+          "description": "0 reiškia, kad ribojimo nėra."
+        },
+        "autoDownloadMode": {
+          "label": "Kai",
+          "options": {
+            "seconds": "Artėjant prie pabaigos",
+            "percent": "Kai bus išgirsta dalis"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…kai bus išgirsta tiek"
+        },
+        "autoDownloadFolder": {
+          "label": "Aplankas jiems",
+          "description": "Palikite tuščią, kad būtų naudojamas atsisiuntimų aplankas.",
+          "placeholder": "Atsisiuntimų aplankas"
+        },
+        "customArgs": {
+          "label": "ffmpeg argumentai",
+          "description": "Perduodami ffmpeg konvertuojant, pvz., -b:a 320k.",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "Papildinys",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis arba wav; palikus tuščią išlaikomas srautinis formatas.",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "Atsisiųsti su mano paskyra",
+          "description": "Leidžia atsisiųsti į privačius grojaraščius, patiktas dainas ir amžiaus apribojimų turinčias dainas, kaip tai darė pear-desktop."
+        },
+        "engine": {
+          "label": "Atsisiųsti su",
+          "description": "Integruotam atsisiuntėjui nereikia jokios kitos programos; yt-dlp perima dainas, kurių jis negali gauti. Pritaikytas formatas visada naudoja yt-dlp.",
+          "options": {
+            "auto": "Pirmiausia integruotasis, tada yt-dlp",
+            "yt-dlp": "Tik yt-dlp"
+          }
+        },
+        "lyrics": {
+          "label": "Pridėti tekstus prie failų",
+          "description": "Kai įmanoma, naudojamas synced-lyrics teikėjų eiliškumas, o tada – LRCLib. Tekstus prideda tik integruotasis atsisiuntėjas."
+        },
+        "lyricsFile": {
+          "label": "Taip pat išsaugoti sinchronizuotus tekstus kaip .lrc failą šalia dainos"
+        },
+        "archive": {
+          "label": "…net jei jų failai buvo pervadinti",
+          "description": "Priminama, kas buvo atsisiųsta į aplanką pagal dainą, sąraše ten (yt-dlp atsisiuntimų archyve)."
+        },
+        "replayGain": {
+          "label": "Pridėti ReplayGain žymes",
+          "description": "Išmatuoja kiekvienos dainos garsumą, kad grotuvai galėtų ją išlyginti; garso įrašas lieka toks, koks yra. MP3 ir Opus su integruotuoju atsisiuntėju."
+        },
+        "notifyWhenHidden": {
+          "label": "Pranešti, kai atsisiuntimas baigsis, o langas bus paslėptas"
+        },
+        "offline": {
+          "label": "Groti atsisiųstas dainas neprisijungus",
+          "description": "Atsisiuntimų puslapis jūsų Bibliotekoje leidžia groti atsisiųstas dainas be interneto ryšio (dainas, kurias išsaugo integruotasis atsisiuntėjas). Kai ši parinktis įjungta, svetainės Premium atsisiuntimai nustoja veikti."
+        },
+        "exportFiles": {
+          "label": "Išsaugoti dainas į atsisiuntimų aplanką",
+          "description": "Išjungus, atsisiųstos dainos lieka programoje, o „Atsisiuntimai“ puslapyje jos galima klausytis neprisijungus, kol jas neperkelsite iš „Atsisiuntimų“ sąrašo. Dainos, kurias gali gauti tik yt-dlp, visada išsaugomos į šį aplanką."
+        },
+        "showButton": {
+          "label": "Rodyti „Atsisiuntimai“ punktą šoniniame meniu",
+          "description": "Išjunkite šią parinktį, kad šoninis meniu liktų tvarkingas; Ctrl/Cmd+J ir programos meniu vis tiek atvers „Atsisiuntimus“."
+        },
+        "showPlayerButton": {
+          "label": "Rodyti atsisiuntimo mygtuką atkūrimo juostoje",
+          "description": "Išjunkite šią parinktį, kad paslėptumėte mygtuką šalia atkūrimo valdiklių; atsisiuntimai vis tiek veiks per programos meniu."
+        }
+      },
+      "errors": {
+        "starting": "atsisiuntiklis vis dar paleidžiamas",
+        "nothing-playing": "niekas neatkuriamas",
+        "yt-dlp-not-found": "yt-dlp nerastas adresu „{{path}}“. Ištaisykite jo kelią nustatymuose arba išvalykite jį, kad yt-dlp būtų atsisiųstas automatiškai.",
+        "ffmpeg-broken": "yt-dlp negali naudoti atsisiųsto ffmpeg.",
+        "unsupported": "{{tool}} negali būti automatiškai atsisiųstas šiame kompiuteryje. Įdiekite jį patys ir nurodykite jo kelią atsisiuntiklio nustatymuose.",
+        "install-failed": "Nepavyko atsisiųsti {{tool}} ({{error}}).",
+        "offline": "Patikrinkite interneto ryšį ir pamėginkite dar kartą.",
+        "manual": "Pamėginkite vėliau arba įdiekite {{tool}} patys ir nurodykite jo kelią atsisiuntiklio nustatymuose.",
+        "ffmpeg-not-usable": "yt-dlp negali naudoti ffmpeg, esančio adresu „{{path}}“. Ištaisykite jo kelią nustatymuose arba išvalykite jį.",
+        "update-missing": "yt-dlp dar neatsisiųstas; tai nutinka pirmą kartą, kai jis reikalingas.",
+        "update-external": "Šis yt-dlp yra iš {{source}}; atnaujinkite jį taip, kaip buvo įdiegtas."
+      },
+      "setup": {
+        "extracting": "Išpakuoju {{tool}}…",
+        "verifying": "Tikrinu {{tool}}…",
+        "downloading": "Atsisiunčiu {{tool}}… {{percent}}%",
+        "toast": "Atsisiunčiu {{tool}}, reikalingą dainoms išsaugoti. Tai nutinka tik kartą.",
+        "both-missing": "yt-dlp ir ffmpeg nėra įdiegti; jie bus atsisiųsti pirmą kartą atsisiunčiant dainą.",
+        "missing": "{{tool}} nėra įdiegtas; jis bus atsisiųstas pirmą kartą atsisiunčiant dainą.",
+        "source-configured": "nustatyta nustatymuose",
+        "source-system": "įdiegta šiame kompiuteryje",
+        "source-managed": "atsisiųsta automatiškai",
+        "ready": "Naudojamas yt-dlp {{version}} ({{ytDlpSource}}) ir ffmpeg ({{ffmpegSource}}).",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "įmontuotas ffmpeg",
+        "fallback-ready": "jei tai nepavyksta, perima yt-dlp ({{source}})",
+        "fallback-missing": "jei tai nepavyksta, atsisiunčiamas yt-dlp",
+        "ready-built-in": "Atsisiunčiama naudojant įmontuotą atsisiuntimo įrankį, konvertuojama naudojant {{converter}}; {{fallback}}."
+      },
+      "progress": {
+        "converting": "Konvertuojama „{{title}}“ – {{percent}}%",
+        "starting": "Pradedama „{{title}}“",
+        "downloading": "Atsisiunčiama „{{title}}“ – {{percent}}%",
+        "queued": "dar {{count}} eilėje"
+      },
+      "toast": {
+        "queued": "„{{title}}“ pridėta prie eilės",
+        "cannot-download": "Nepavyksta atsisiųsti: {{error}}",
+        "nothing-playing": "Paleiskite ką nors, kad tai atsisiųstumėte",
+        "cancelled": "Atsisiuntimas atšauktas",
+        "failed": "Atsisiuntimas nepavyko: {{error}}",
+        "saved-many": "Išsaugota {{count}} dainų iš „{{title}}“",
+        "saved": "Išsaugota „{{title}}“",
+        "show": "Rodyti",
+        "downloads": "Atsisiuntimai",
+        "cannot-export": "Negalima išsaugoti į aplanką: {{error}}"
+      },
+      "labels": {
+        "album": "albumas",
+        "playlist": "atkūrimo sąrašas"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "Atidaryti atsisiuntimų aplanką"
+        },
+        "updateYtDlp": {
+          "label": "Atnaujinti yt-dlp",
+          "description": "Dabar patikrina, ar yra naujesnė yt-dlp versija (kai atsisiuntėjas ją atsisiuntė)."
+        },
+        "cancel": {
+          "label": "Atšaukti visus atsisiuntimus"
+        },
+        "openDownloads": {
+          "label": "Rodyti atsisiuntimus"
+        },
+        "chooseFolder": {
+          "label": "Pasirinkti atsisiuntimų aplanką",
+          "description": "Paklausia apie aplanką užuot reikalavus įvesti jo kelią."
+        },
+        "chooseFinishFolder": {
+          "label": "Pasirinkti automatinio atsisiuntimo aplanką",
+          "description": "Paklausia apie aplanką, į kurį išsaugomi automatiniai atsisiuntimai, užuot reikalavus įvesti jo kelią."
+        }
+      },
+      "downloads": "Atsisiuntimai",
+      "popover": {
+        "show": "Rodyti aplanke",
+        "time": {
+          "seconds": "{{count}} s",
+          "minutes": "{{count}} min",
+          "hours": "{{hours}} val. {{minutes}} min"
+        },
+        "exporting": "Išsaugoma į atsisiuntimų aplanką…",
+        "export": "Išsaugoti į atsisiuntimų aplanką"
+      },
+      "page": {
+        "queue": "Atsisiuntimų eilė"
+      },
+      "queue": {
+        "count": "{{done}} iš {{total}}",
+        "waiting": "Laukiama",
+        "downloading": "Atsisiunčiama",
+        "paused": "Paūžėta",
+        "cancelled": "Atsisiuntimas atšauktas",
+        "failed": "Atsisiuntimas nepavyko",
+        "all-done": "Visi atsisiuntimai baigti",
+        "empty": "Kol kas nieko neatsisiųsta",
+        "failed-count": "{{count}} nepavyko",
+        "waiting-count": "{{count}} dar eilėje",
+        "view-all": "Peržiūrėti visus",
+        "resume-all": "Tęsti visus",
+        "pause-all": "Paūžinti visus",
+        "resume": "Tęsti",
+        "pause": "Paūžinti",
+        "dismiss": "Uždaryti",
+        "collapse": "Slėpti atsisiuntimus",
+        "expand": "Rodyti atsisiuntimus",
+        "open-folder": "Atverti aplanką",
+        "legend": {
+          "download": "Atsisiųsti",
+          "convert": "Baigiamasis apdorojimas"
+        },
+        "retry-failed": "Pakartoti nesėkmingą bandymą",
+        "resume-hint": "Tęsti",
+        "saved-one": "Išsaugota 1 daina",
+        "saved-many": "{{count}} dainų išsaugota",
+        "starting": "Pradedama",
+        "converting": "Konvertuojama",
+        "left": "{{time}} liko",
+        "cancelled-short": "Atšaukta",
+        "failed-short": "Nepavyko",
+        "retry": "Pabandyti dar kartą",
+        "remove": "Pašalinti",
+        "cancel": "Atšaukti",
+        "album": "Albumas",
+        "playlist": "Atkūrimo sąrašas",
+        "finished": "{{count}} baigta",
+        "hide": "Slėpti",
+        "show-finished": "Rodyti",
+        "clear": "Išvalyti",
+        "in-app": "Programėlėje",
+        "cancel-list": "Atšaukti „{{title}}“",
+        "downloading-title": "Atsisiunčiama {{title}}"
       }
     },
     "equalizer": {
       "description": "Prideda vienodintuvą į grotuvą",
       "menu": {
         "presets": {
-          "label": "Išankstiniai nustatymai",
           "list": {
             "bass-booster": "Žemų dažnių stiprintuvas"
           }
-        }
+        },
+        "bypass": "Apėjimas aplink ekvalizatorių"
       },
-      "name": "Vienodintuvas"
+      "name": "Vienodintuvas",
+      "settings": {
+        "preset": {
+          "label": "Išankstinis nustatymas"
+        },
+        "preamp": {
+          "label": "Išankstinis stiprintuvas (senoji versija)"
+        },
+        "band32": {
+          "label": "32 Hz (senoji versija)"
+        },
+        "band64": {
+          "label": "64 Hz (senoji versija)"
+        },
+        "band125": {
+          "label": "125 Hz (senoji versija)"
+        },
+        "band250": {
+          "label": "250 Hz (senoji versija)"
+        },
+        "band500": {
+          "label": "500 Hz (senoji versija)"
+        },
+        "band1000": {
+          "label": "1 kHz (senoji versija)"
+        },
+        "band2000": {
+          "label": "2 kHz (senoji versija)"
+        },
+        "band4000": {
+          "label": "4 kHz (senoji versija)"
+        },
+        "band8000": {
+          "label": "8 kHz (senoji versija)"
+        },
+        "band16000": {
+          "label": "16 kHz (senoji versija)"
+        },
+        "filters": {
+          "label": "Papildomi filtrai (išplėstiniai)",
+          "description": "Biquad filtrų, pridėtų lygiagrečiai juostoms kaip „pear-desktop“, JSON sąrašas, pvz., [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "Taikyta",
+        "band-reset": "Atstatyti juostą:",
+        "confirm-delete": "Ištrinti šį išankstinį nustatymą?",
+        "confirm-replace": "Jau egzistuoja išankstinis nustatymas su tokiu pavadinimu. Ar jį pakeisti?",
+        "curve-help": "Vilkimas: dažnis / stiprinimas · Vilkimas paspaudus „Shift“: Q · Dvigubas spustelėjimas: atstatyti juostą",
+        "curve-label": "Ekvalizatoriaus kreivės peržiūra",
+        "custom": "Pritaikytas",
+        "delete": "Ištrinti išankstinį nustatymą",
+        "deleted": "Ištrintas išankstinis nustatymas:",
+        "export": "Eksportuoti",
+        "exported": "Išankstiniai nustatymai eksportuoti.",
+        "flat": "Lygus",
+        "frequency": "Dažnis",
+        "gain": "Stiprinimas",
+        "gain-number": "Stiprinimo vertė",
+        "gains-reset": "Visų juostų stiprinimas atstatytas.",
+        "high-shelf": "Aukštųjų dažnių lentyna",
+        "import": "Importuoti",
+        "import-empty": "Faile nebuvo jokių galiojančių išankstinių nustatymų.",
+        "import-error": "Negalima perskaityti šio išankstinio nustatymo failo.",
+        "imported": "Importuoti išankstiniai nustatymai:",
+        "low-shelf": "Žemo dažnio lentyna",
+        "name-exists": "Išankstinis nustatymas su tokiu pavadinimu jau egzistuoja.",
+        "name-required": "Įveskite išankstinio nustatymo pavadinimą.",
+        "output-gain": "Išvesties stiprinimas",
+        "peaking": "Aukščiausio dažnio smailė",
+        "preset-name": "Išankstinio nustatymo pavadinimas",
+        "preset-name-placeholder": "pvz., Mano ausinės",
+        "q": "Q / juostos plotis",
+        "recent": "Neseniai",
+        "rename": "Pavadinkite iš naujo",
+        "renamed": "Pavadinimas pakeistas:",
+        "reset-band": "Nulinkite juostą",
+        "reset-done": "Ekvalizeris atkurtas į „Plokštą“ režimą.",
+        "reset-eq": "Nulinkite EQ",
+        "reset-gains": "Nulinkite stiprinimus",
+        "reserved-name": "Šis pavadinimas rezervuotas integruotam išankstiniam nustatymui.",
+        "save-current": "Išsaugokite dabartinį",
+        "saved": "Išsaugotas išankstinis nustatymas:",
+        "select-user-preset": "Pirmiausia pasirinkite vieną iš išsisaugotų išankstinių nustatymų.",
+        "bypass": {
+          "label": "Apeiti",
+          "description": "Perleiskite garsą nepakeistą, išlaikydami savo nustatymus."
+        },
+        "outputGainDb": {
+          "label": "Išvesties stipris",
+          "description": "Reguliuokite po filtrų, dB. Sumažinkite, kad išvengtumėte garso apkarpymo stiprinant juostas."
+        },
+        "bands": {
+          "label": "Juostos"
+        },
+        "recentPresets": {
+          "label": "Naujausi išankstiniai nustatymai"
+        },
+        "userPresets": {
+          "label": "Vartotojo išankstiniai nustatymai"
+        },
+        "output-gain-number": "Išvesties stipris decibelais",
+        "close": "Uždaryti ekvalizatorių",
+        "presets-full": "Galite išsaugoti iki {{max}} išankstinių nustatymų.",
+        "export-empty": "Dar nėra eksportuojamų išankstinių nustatymų.",
+        "import-full": "Nėra vietos daugiau išankstiniams nustatymams.",
+        "low-pass": "Žemųjų dažnių pralaidumas",
+        "high-pass": "Aukštųjų dažnių pralaidumas",
+        "band-pass": "Juostos pralaidumas",
+        "notch": "Notch filtras",
+        "all-pass": "Visų dažnių pralaidumas",
+        "type": "Tipas"
+      },
+      "actions": {
+        "open": {
+          "label": "Atidaryti ekvalizatorių",
+          "description": "Redaguokite kreivę ir juostas bei tvarkykite išankstines nuostatas."
+        }
+      }
     },
     "exponential-volume": {
       "description": "Padaro garsumo slankiklį eksponentinį, kad būtų lengviau pasirinkti mažesnį garsumą.",
@@ -766,24 +1107,26 @@
     },
     "in-app-menu": {
       "description": "Duoda meniu lentoms įmantrią, tamsią ar albumo spalvos išvaizdą",
+      "name": "Programos Meniu",
       "menu": {
-        "hide-dom-window-controls": "Slėpti „DOM“ lango kontroles"
+        "application-menu": "Programos meniu"
       },
-      "name": "Programos Meniu"
+      "settings": {
+        "windowControls": {
+          "label": "Rodyti lango mygtukus",
+          "description": "Mažinti, maksimaliai padidinti ir uždaryti sistemoje „Linux“. Išjunkite, jei jūsų langų valdytojas siūlo savo įgyvendinimą."
+        }
+      },
+      "window": {
+        "maximize": "Maksimaliai padidinti",
+        "minimize": "Mažinti",
+        "close": "Uždaryti",
+        "restore": "Atkurti"
+      }
     },
     "lumiastream": {
       "description": "Prideda „Lumia Stream“ palaikymą",
       "name": "„Lumia Stream“ [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Daugumai dainų prideda jų dainų žodžius",
-      "menu": {
-        "romanized-lyrics": "Romanizuoti dainų tekstai"
-      },
-      "name": "„Lyrics Genius“ dainų žodžiai",
-      "renderer": {
-        "fetched-lyrics": "Gauti žodžiai iš „Genius“"
-      }
     },
     "music-together": {
       "description": "Pasidalinti grojaraščiu su kitais. Kai vedėjas paleis dainą, visi kiti girdės tą pačią dainą",
@@ -810,7 +1153,6 @@
         },
         "set-permission": "Keisti valdymo leidimus",
         "status": {
-          "disconnected": "Atsijungta",
           "guest": "Prisijungta kaip Svečias",
           "host": "Prisijungta kaip Vedėjas"
         },
@@ -855,7 +1197,6 @@
       },
       "name": "„Muzika Kartu“ [Beta]",
       "toast": {
-        "add-song-failed": "Nepavyko pridėti dainos",
         "closed": "„Muzika Kartu“ uždaryta",
         "disconnected": "„Muzika Kartu“ atsijungė",
         "host-failed": "Nepavyko surengti „Muzika Kartu“",
@@ -864,12 +1205,36 @@
         "join-failed": "Nepavyko prisijungti prie „Muzika Kartu“",
         "joined": "Prisijungta prie „Muzika Kartu“",
         "permission-changed": "„Muzika Kartu“ leidimas pakeistas į „{{permission}}“",
-        "remove-song-failed": "Nepavyko pašalinti dainos",
         "user-connected": "{{name}} prisijungė prie „Muzika Kartu“",
         "user-disconnected": "{{name}} išėjo iš „Muzika Kartu“",
         "diagnostics-copied": "Diagnostikos santrauka nukopijuota į iškarpinę",
         "diagnostics-copy-failed": "Nepavyko nukopijuoti diagnostikos suvestinės",
         "diagnostics-running": "Palaukite, kol baigsis ryšio testas"
+      },
+      "settings": {
+        "displayName": {
+          "label": "Jūsų vardas",
+          "description": "Rodomas kitiems sesijos metu, kai nesate prisijungę; prisijungus rodomas jūsų paskyros vardas.",
+          "placeholder": "Svečias 1234"
+        },
+        "defaultPermission": {
+          "label": "Ką gali daryti svečiai",
+          "description": "Numatytasis naujoms sesijoms; jį galima bet kada pakeisti priimant svečius.",
+          "options": {
+            "host-only": "Tik klausytis",
+            "playlist": "Pakeisti eilę",
+            "all": "Visa kontrolė"
+          }
+        },
+        "iceServers": {
+          "label": "STUN ir TURN serveriai",
+          "description": "Po vieną eilutėje: `stun:host:port` arba `turn:host:port|username|credential` perjungtuvui. Naudojama naujoms sesijoms ir ryšio testui."
+        }
+      },
+      "ui": {
+        "close": "Uždaryti",
+        "join": "Prijungtis",
+        "cancel": "Atšaukti"
       }
     },
     "navigation": {
@@ -881,6 +1246,16 @@
         },
         "forward": {
           "title": "Eiti į kitą puslapį"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "Padėtis",
+          "description": "Kur bus „Atgal“ ir „Pirmyn“ mygtukai. pear-desktop patalpina juos dešinėje viršutinės juostos pusėje.",
+          "options": {
+            "left": "Viršutinė juosta, kairė",
+            "right": "Viršutinė juosta, dešinė"
+          }
         }
       }
     },
@@ -903,9 +1278,64 @@
         },
         "priority": "Pranešimų pirmenybė",
         "toast-style": "įspėjimo pranešimų stilius",
-        "unpause-notification": "Rodyti pranešimą po dainos paleidimo"
+        "unpause-notification": "Rodyti pranešimą po dainos paleidimo",
+        "title": "Pranešimai…"
       },
-      "name": "Pranešimai"
+      "name": "Pranešimai",
+      "settings": {
+        "unpauseNotification": {
+          "label": "Taip pat pranešti atnaujinant"
+        },
+        "urgency": {
+          "label": "Prioritetas",
+          "description": "Tik „Linux“: kiek ryškiai darbalaukis jį rodo.",
+          "options": {
+            "low": "Mažas",
+            "normal": "Įprastas",
+            "critical": "Didelis"
+          }
+        },
+        "interactive": {
+          "label": "Atkūrimo mygtukai",
+          "description": "„Windows“ ir „macOS“: ankstesnio, atkūrimo/paūsinimo ir kitamo dainos mygtukai pranešime."
+        },
+        "refreshOnPlayPause": {
+          "label": "Atnaujinti po atkūrimo/paūsinimo per pranešimą",
+          "description": "Po atkūrimo/paūsinimo mygtuko paspaudimo vėl parodyti priešingo veiksmo mygtuką."
+        },
+        "toastStyle": {
+          "label": "„Toast“ stilius",
+          "description": "Kaip atrodo pranešimas su mygtukais.",
+          "options": {
+            "logo": "Logotipas",
+            "banner_centered_top": "Banneris centre viršuje",
+            "hero": "Hero",
+            "banner_top_custom": "Banner top custom",
+            "banner_centered_bottom": "Banner centered bottom",
+            "banner_bottom": "Banner bottom",
+            "legacy": "Legacy"
+          }
+        },
+        "trayControls": {
+          "label": "Atidarykite ir uždarykite jį iš sistemos dėklo",
+          "description": "Spustelėjus dėklo piktogramą, pranešimas pasirodo arba pasislepia; dukart spustelėjus pasirodo arba pasislepia langas."
+        },
+        "hoverControls": {
+          "label": "Mini atkurtuvas užvedus žymeklį ant dėklo",
+          "description": "Užveskite žymeklį ant dėklo piktogramos, kad pamatytumėte viršelio vaizdą, ankstesnį kūrinį, atkūrimo/paūsinimo ir kitos valdiklius."
+        },
+        "hideButtonText": {
+          "label": "Slėpti mygtukų tekstą",
+          "description": "Windows: rodyti tik pranešimo mygtukų piktogramas."
+        }
+      },
+      "playing": "Atkuria",
+      "buttons": {
+        "previous": "Ankstesnis",
+        "play": "Atkurti",
+        "pause": "Paūsinimas",
+        "next": "Kitas"
+      }
     },
     "performance-improvement": {
       "description": "Pagerinkite našumą įjungdami eksperimentinius scenarijus",
@@ -916,25 +1346,11 @@
       "menu": {
         "always-on-top": "Visada ant viršaus",
         "hotkey": {
-          "label": "Spartusis klavišas",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "Spartusis klavišas"
-            },
-            "label": "Pasirinkti spartųjį klavišą, kad įjungti/išjungti „nuotrauka-nuotraukoje“ rėžimą",
-            "title": "„Nuotrauka-Nuotraukoje“ Spartusis klavišas"
-          }
+          "label": "Spartusis klavišas"
         },
         "save-window-position": "Išsaugoti lango poziciją",
         "save-window-size": "Išsaugoti lango dydį",
-        "use-native-pip": "Naudoti naršyklės savąjį „PiP“",
-        "prompt": {
-          "title": "Vaizdas paveikslėlyje",
-          "label": "Konfigūruokite vaizdo paveikslėlyje spartųjį klavišą",
-          "keybind-options": {
-            "hotkey": "Spartusis klavišas, perjungiantis vaizdą paveikslėlyje"
-          }
-        }
+        "use-native-pip": "Naudoti naršyklės savąjį „PiP“"
       },
       "name": "Nuotrauka-nuotraukoje",
       "templates": {
@@ -942,10 +1358,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "Spartusis klavišas"
+          "label": "Spartusis klavišas",
+          "description": "Veikia, kai langas yra fokusuotas."
         },
         "useNativePiP": {
-          "label": "Naudoti naršyklės savąjį „PiP“"
+          "label": "Naudoti naršyklės savąjį „PiP“",
+          "description": "Iššoka tik vaizdo įrašas. Išjunkite, kad sumažintumėte visą langą, įskaitant valdiklius."
         },
         "alwaysOnTop": {
           "label": "Visada ant viršaus"
@@ -961,42 +1379,31 @@
     "playback-speed": {
       "description": "Klausyk greitai, klausyk lėtai! Prideda slankiklį, kuris valdo dainos greitį",
       "name": "Atkūrimo Greitis",
-      "templates": {
-        "button": "Greitis"
-      },
       "menu": {
         "no-preserves-pitch": "Išjungti garso aukščio išlaikymą"
-      }
+      },
+      "settings": {
+        "speed": {
+          "label": "Greitis"
+        },
+        "preservePitch": {
+          "label": "Išlaikyti tono aukštį",
+          "description": "Išjungta: kuo greičiau, tuo garsiau, tarsi plokštelė."
+        }
+      },
+      "title": "Atkūrimo greitis"
     },
     "precise-volume": {
       "description": "Tiksliai valdykite garsumą naudodami pelės ratuką / sparčiuosius klavišus, naudodami pritaikytą „HUD“ ir pritaikomus garsumo žingsnius",
       "menu": {
         "arrows-shortcuts": "Vietiniai rodyklių klavišų valdikliai",
-        "custom-volume-steps": "Nustatykite Pasirinktinius Garsumo Laiptus",
-        "global-shortcuts": "Pasauliniai spartieji klavišai"
+        "open": "Garsumo nustatymai…"
       },
       "name": "Tikslus Garsas",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "Pamažinti Garsą",
-            "increase": "Padidinti Garsą"
-          },
-          "label": "Pasirinkti Pasaulinius garso klavišus:",
-          "title": "Pasauliniai Garso Klavišai"
-        },
-        "volume-steps": {
-          "label": "Pasirinkti Garso Didinimo/Mažinimo Laipsnius",
-          "title": "Garso Laipsniai"
-        }
-      },
       "settings": {
         "steps": {
           "label": "Garsumo žingsnis"
         },
-        "arrows-shortcut": "Rodyklių klavišų spartieji klavišai",
-        "shortcut-up": "Visuotinis spartusis klavišas: garsiau",
-        "shortcut-down": "Visuotinis spartusis klavišas: tyliau",
         "arrowsShortcut": {
           "label": "Rodyklių klavišų spartieji klavišai"
         },
@@ -1005,25 +1412,30 @@
         },
         "volumeDown": {
           "label": "Visuotinis spartusis klavišas: tyliau"
+        },
+        "wheel": {
+          "label": "Slinkite per atkūtuvą, kad pakeistumėte garsumą"
+        },
+        "showHud": {
+          "label": "Rodyti garsumą keičiant jį"
+        },
+        "savedVolume": {
+          "label": "Išsaugotas garsumas"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "Dabartinė Kokybė: {{quality}}",
-            "message": "Pasirinkite Vaizdo Kokybę:",
-            "title": "Pasirinkite Vaizdo Kokybę"
-          }
-        }
-      },
       "description": "Leidžia pakeisti vaizdo kokybę su mygtuku ant vaizdo perdangos",
       "name": "Vaizdo Kokybės Keitėjas",
       "renderer": {
         "quality-settings-button": {
           "label": "Atidaryti grotuvo kokybės keistuvą"
         }
+      },
+      "popover": {
+        "heading": "Kokybė",
+        "auto": "Automatiškai",
+        "unavailable": "Šiai dainai neprieinama"
       }
     },
     "scrobbler": {
@@ -1031,80 +1443,93 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "Nepavyko autentifikuotis su Last.fm\nPaslėpkite iššokantį langą iki kito paleidimo.",
             "title": "Autentifikacija nepavyko"
+          },
+          "not-authorized": {
+            "message": "Pear Desktop nebuvo suteikta Last.fm autorizacija",
+            "detail": "Scrobblingas į Last.fm liks išjungtas, kol nesuteiksite autorizacijos. Išjunkite ir įjunkite Last.fm parinktį, kad mėginumėte dar kartą."
           }
-        },
-        "invalid-regex": {
-          "title": "Neteisinga reguliarioji išraiška",
-          "message": "Reguliarioji išraiška {{line}} eilutėje yra neteisinga: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "Last.fm API nustatymai"
-        },
-        "listenbrainz": {
-          "token": "Įvesti „ListenBrainz“ vartotojo žetoną",
-          "api-root": "ListenBrainz API URL"
-        },
         "scrobble-alternative-artist": "Naudoti alternatyvius atlikėjus",
         "scrobble-alternative-title": "Naudoti alternatyvius pavadinimus",
         "scrobble-other-media": "„Scrobble“ kitas medijas",
         "regex-filters": "Reguliariųjų išraiškų filtrai",
         "use-musicbrainz": "Naudoti MusicBrainz metaduomenims taisyti",
-        "musicbrainz-email": "MusicBrainz kontaktinis el. paštas"
+        "musicbrainz-email": "MusicBrainz kontaktinis el. paštas",
+        "toggle-lastfm": "Įjungti/išjungti Last.fm",
+        "toggle-listenbrainz": "Įjungti/išjungti ListenBrainz",
+        "open-settings": "Scrobblerio nustatymai"
       },
       "name": "„Scrobbler“",
-      "prompt": {
-        "lastfm": {
-          "api-key": "Last.fm API raktas",
-          "api-secret": "Last.fm API paslaptis"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "Įveskite savo „ListenBrainz“ vartotojo žetoną:",
-            "title": "„ListenBrainz“ žetonas"
-          },
-          "api-root": {
-            "label": "Įveskite bazinį API URL:",
-            "title": "ListenBrainz API URL"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "Įveskite po vieną reguliariąją išraišką kiekvienoje eilutėje:"
-        },
-        "musicbrainz-email": {
-          "title": "MusicBrainz kontaktinis el. paštas",
-          "label": "Įveskite el. paštą MusicBrainz API:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "Last.fm API URL",
-        "musicbrainz-email-description": "Naudojamas kaip kontaktinė informacija MusicBrainz API; būtinas MusicBrainz metaduomenims taisyti"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "Įjungus bus atidarytas Last.fm langas, kad Pear Desktop gautų autorizaciją."
+        },
+        "lastfmSessionKey": {
+          "label": "Last.fm sesija",
+          "description": "Užpildoma suteikus autorizaciją. Išvalykite ją, kad autorizavumėte dar kartą (pvz., su kita paskyra)."
+        },
+        "lastfmApiKey": {
+          "label": "Last.fm API raktas"
+        },
+        "lastfmSecret": {
+          "label": "Last.fm API slaptažodis"
+        },
+        "lastfmApiRoot": {
+          "label": "Last.fm API pagrindinis URL"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "ListenBrainz naudotojo žetonas",
+          "description": "Iš listenbrainz.org/settings."
+        },
+        "listenbrainzApiRoot": {
+          "label": "ListenBrainz API pagrindinis URL",
+          "description": "Pakeiskite jį suderinamu savarankiškai talpinamu serveriu."
+        },
+        "scrobbleOtherMedia": {
+          "label": "Žymėti ir kitus vaizdo įrašus",
+          "description": "Taip pat žymėti podkastus ir naudotojų įkeltus įrašus, o ne tik dainas ir oficialius muzikos vaizdo įrašus."
+        },
+        "alternativeTitles": {
+          "label": "Naudoti alternatyvius pavadinimus",
+          "description": "Pasirinkti \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 alternatyvų pavadinimą, jei toks yra (pvz., pavadinimą pagal originalų scenarijų)."
+        },
+        "alternativeArtist": {
+          "label": "Naudoti kanoninį atlikėją",
+          "description": "Kaip atlikėją pasirinkti pirmąjį kūrinio žymą (pvz., „DECO*27“ už „DECO*27 & marasy“)."
+        },
+        "customRegexFilters": {
+          "label": "Pavadinimo ir atlikėjo filtrai",
+          "description": "Prieš žymėjimą tiek pavadinime, tiek atlikėjo pavadinime pašalinami reguliariosios išraiškos. Išraiškos, kurių negalima sukompiliuoti, nebus naudojamos."
+        },
+        "useMusicBrainz": {
+          "label": "Patikrinti per MusicBrainz",
+          "description": "Ieškoti dainos MusicBrainz ir žymėti jos pavadinimą bei atlikėją. Rezultatai saugomi talpykloje; lėtas serveris niekada ilgai neatidėlios žymėjimo."
+        },
+        "musicBrainzEmail": {
+          "label": "MusicBrainz kontaktinis el. pašto adresas",
+          "description": "MusicBrainz prašo API naudotojus prisistatyti nurodant kontaktinį adresą.",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "Suteikti Pear Desktop prieigą prie Last.fm"
       }
     },
     "shortcuts": {
       "description": "Leidžia nustatyti visuotinius atkūrimo sparčiuosius klavišus (paleisti / pristabdyti / kitą / ankstesnį) ir išjungti medijos OSD nepaisant medijos klavišų, įjungti Ctrl / CMD + F ieškoti, įjungti Linux MPRIS palaikymą medijos klavišams ir pasirinktinius sparčiuosius klavišus pažengusiems vartotojams",
       "menu": {
-        "override-media-keys": "Perrašyti Medijos klavišus",
         "set-keybinds": "Nustatyti Pasaulines Dainų Kontroles"
       },
       "name": "Spartieji klavišai (& MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "Kitas",
-            "play-pause": "Paleisti / Pristabdyti",
-            "previous": "Ankstesnis"
-          },
-          "label": "Pasirinkti Pasaulinius Klavišus Dainų Kontroliavimui:",
-          "title": "Pasauliniai Klavišai"
-        }
-      },
       "settings": {
-        "global-keybinds": "Visuotiniai spartieji klavišai (veikia visoje programoje)",
-        "local-keybinds": "Vietiniai spartieji klavišai (tik kai langas aktyvus)",
         "playPause": {
           "label": "Paleisti / Pristabdyti"
         },
@@ -1124,19 +1549,39 @@
           "label": "Ankstesnis"
         },
         "overrideMediaKeys": {
-          "label": "Perrašyti Medijos klavišus"
+          "label": "Perrašyti Medijos klavišus",
+          "description": "Atkurti/paust; „Kitas“ ir „Ankstesnis“ klavišai valdo šią programą net tada, kai juos gauna kita atkūrimo programa."
+        },
+        "volumeUp": {
+          "label": "Padidinti garsumą"
+        },
+        "volumeDown": {
+          "label": "Sumažinti garsumą"
+        },
+        "like": {
+          "label": "Patinka dabartiniam kūriniui"
+        },
+        "showWindow": {
+          "label": "Parodyti langą"
+        },
+        "dislike": {
+          "label": "Nepatinka dabartiniam kūriniui"
+        },
+        "localLike": {
+          "label": "Patinka dabartiniam kūriniui"
+        },
+        "localDislike": {
+          "label": "Nepatinka dabartiniam kūriniui"
         }
+      },
+      "status": {
+        "not-registered": "Nepavyko užregistruoti {{keys}} (netinkami arba naudojami kitoje programoje)"
       }
-    },
-    "skip-disliked-songs": {
-      "description": "Praleidžia nepatinkančias dainas",
-      "name": "Praleisti Nepatinkančias Dainas"
     },
     "skip-silences": {
       "description": "Automatiškai praleisti tylos dalis dainose",
       "name": "Praleisti Tylumas",
       "settings": {
-        "only-skip-beginning": "Praleisti tylą tik kūrinio pradžioje",
         "onlySkipBeginning": {
           "label": "Praleisti tylą tik kūrinio pradžioje"
         }
@@ -1146,7 +1591,6 @@
       "description": "Automatiškai praleidžia ne muzikines dalis, pvz., įžangą/užvedimą arba muzikinių vaizdo įrašų dalis, kuriose daina negrojama",
       "name": "Rėmėjų blokuotojas",
       "settings": {
-        "categories": "Praleidžiami segmentai",
         "category": {
           "sponsor": "Rėmėjas",
           "intro": "Įžanga",
@@ -1155,27 +1599,45 @@
           "selfpromo": "Savireklama",
           "music_offtopic": "Ne muzikos dalis"
         },
-        "api-url": "API URL",
         "sponsor": {
-          "label": "Rėmėjas"
+          "label": "Rėmėjas",
+          "description": "Mokamos reklamos."
         },
         "intro": {
-          "label": "Įžanga"
+          "label": "Įžanga",
+          "description": "Tarpdalyvių pauzės ir įžanginės animacijos."
         },
         "outro": {
-          "label": "Pabaiga"
+          "label": "Pabaiga",
+          "description": "Baigiamieji ekranai ir titrai."
         },
         "interaction": {
-          "label": "Sąveikos priminimas"
+          "label": "Sąveikos priminimas",
+          "description": "„Patinka ir prenumeruoti“."
         },
         "selfpromo": {
-          "label": "Savireklama"
+          "label": "Savireklama",
+          "description": "Prekės, aukos ir minėjimai."
         },
         "music_offtopic": {
-          "label": "Ne muzikos dalis"
+          "label": "Ne muzikos dalis",
+          "description": "Kalbos, scenėlių ir įžangų muzikos vaizdo įrašuose."
         },
         "apiURL": {
-          "label": "API URL"
+          "label": "API URL",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "Ištraukos ir santraukos",
+          "description": "Artėjančio turinio ištraukos."
+        },
+        "filler": {
+          "label": "Neišreikštos pašalinės temos",
+          "description": "Ne su tema susiję juokeliai ir pašalinės temos."
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "Parodyti segmentus progreso juostoje",
+          "description": "Nudažo gautus segmentus paieškos juostoje, kiekvieną spalvą priskirdama kategorijai."
         }
       }
     },
@@ -1186,217 +1648,6 @@
         "not-found": "⚠️ Šiai dainai nerasti dainos tekstai."
       },
       "menu": {
-        "convert-chinese-character": {
-          "label": "Konvertuoti Kinietišką ženklą",
-          "submenu": {
-            "disabled": {
-              "label": "Išjungtas",
-              "tooltip": "Išjungti Kinietiškų ženklų konvertavimą"
-            },
-            "simplified-to-traditional": {
-              "label": "Supaprastintą į Tradicinę",
-              "tooltip": "Konvertuoti Supaprastintą Kinų kalbą į Tradicinę Kinų kalbą"
-            },
-            "traditional-to-simplified": {
-              "label": "Tradicionalią į Supaprastintą",
-              "tooltip": "Konvertuoti Tradicionalią Kinų kalbą į Supaprastintą Kinų kalbą"
-            }
-          },
-          "tooltip": "Konvertuoti Kinietiškus ženklus į Tradicinę arba Supaprastintą"
-        },
-        "default-text-string": {
-          "label": "Numatyti simboliai tarp dainos žodžių",
-          "tooltip": "Pasirinkite numatytąjį simbolį kurį naudoti tarpui tarp dainos žodžių"
-        },
-        "line-effect": {
-          "label": "Teksto linijos efektas",
-          "submenu": {
-            "fancy": {
-              "label": "Prašmatnus",
-              "tooltip": "Naudoti didelius, panašius į programos efektus dabartinei eilutei"
-            },
-            "focus": {
-              "label": "Sutelkti dėmesį",
-              "tooltip": "Padaryti tik dabartinę eilutę baltą"
-            },
-            "offset": {
-              "label": "Nuokrypis",
-              "tooltip": "Dabartinę eilutę pastumti iš dešinės"
-            },
-            "scale": {
-              "label": "Skalė",
-              "tooltip": "Padidinti dabartinę eilutę"
-            }
-          },
-          "tooltip": "Pasirinkti efektą, kurį pritaikyti dabartinei linijai"
-        },
-        "precise-timing": {
-          "label": "Tobulai sinchronizuoti dainos žodžius",
-          "tooltip": "Apskaičiuoti kitos eilutės rodymą milisekundės tikslumu (gali turėti nedidelę įtaką našumui)"
-        },
-        "preferred-provider": {
-          "label": "Pageidaujamas tiekėjas",
-          "none": {
-            "label": "Jokio",
-            "tooltip": "Jokio pageidaujamo tiekėjo"
-          },
-          "tooltip": "Pasirinkti numatytąjį tiekėją kurį naudoti"
-        },
-        "romanization": {
-          "label": "Romanizuoti dainos žodžius",
-          "tooltip": "jei dainos žodžiai yra kita kalba, bandyti pateikti lotyniškų ženklų versiją."
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "Rodyti dainos žodžius, net jei jie netikslūs",
-          "tooltip": "Jeigu daina nerasta, įskiepis bando iš naujo su skirtinga paieškos užklausa.\nAntro bandymo rezultatas gali būti netikslus."
-        },
-        "show-time-codes": {
-          "label": "Rodyti laiko žymes",
-          "tooltip": "Rodyti laiko žymes kartu su dainos žodžiais"
-        },
-        "lyrics-font-size": {
-          "label": "Dainų žodžių šrifto dydis",
-          "submenu": {
-            "large": {
-              "label": "Didelis",
-              "tooltip": "Naudoti originalų didesnį dainų žodžių dydį"
-            },
-            "medium": {
-              "label": "Vidutinis",
-              "tooltip": "Naudoti subalansuotą dainų žodžių dydį"
-            },
-            "small": {
-              "label": "Mažas",
-              "tooltip": "Naudoti kompaktiškesnį dainų žodžių dydį"
-            }
-          },
-          "tooltip": "Pasirinkite kokio dydžio turėtų būti dainų žodžių tekstas"
-        },
-        "translation": {
-          "clear-cache": {
-            "label": "Išvalyti vertimo talpyklą",
-            "tooltip": "Ištrinti visus talpykloje saugomus vertimus iš disko."
-          },
-          "configure": {
-            "label": "Konfigūruoti API raktą ir modelį…",
-            "tooltip": "Nustatyti tiekėjui būdingus vertimo parinktis."
-          },
-          "enabled": {
-            "label": "Įjungti vertimą",
-            "tooltip": "Rodyti išverstą eilutę po kiekviena originalia dainų žodžių eilute."
-          },
-          "label": "Dainų žodžių vertimas",
-          "provider": {
-            "label": "Tiekėjas",
-            "tooltip": "Kurią paslaugą naudoti vertimui."
-          },
-          "providers": {
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-label": "Naudoja vietinę Anthropic Messages API.",
-              "prompt-title": "Anthropic nustatymai"
-            },
-            "gemini": {
-              "name": "Google Gemini",
-              "prompt-label": "Naudoja Google Generatyvinės Kalbos API (generateContent).",
-              "prompt-title": "Gemini nustatymai"
-            },
-            "google-translate": {
-              "host": "Serveris",
-              "name": "Google Vertėjas",
-              "prompt-label": "Naudoja neoficialų nemokamą Google Translate galinį tašką. API rakto nereikia, bet Google gali taikyti greičio apribojimus.",
-              "prompt-title": "Google Translate nustatymai"
-            },
-            "local-cli": {
-              "command": "Komanda",
-              "engine": "Vietinė CLI",
-              "engine-claude": "Claude Code",
-              "engine-codex": "Codex",
-              "engine-gemini": "Gemini CLI",
-              "name": "Vietinė CLI",
-              "prompt-label": "Naudoja vietoje prisijungusį Claude Code, Codex arba Gemini CLI. Komanda ir modelis yra automatiniai; CLI naudoja savo prisijungtą numatytąjį.",
-              "prompt-title": "Vietinės CLI nustatymai",
-              "timeout": "Skirtojo laiko sekundės (15-600)"
-            },
-            "openai-compatible": {
-              "api-mode": "API režimas (responses / auto / chat-completions)",
-              "base-url": "Bazinis URL",
-              "name": "OpenAI suderinamas",
-              "prompt-label": "Naudoja OpenAI suderinamus serverius, įskaitant Ollama (bazinis URL http://127.0.0.1:11434/v1, API režimas auto arba chat-completions).",
-              "prompt-title": "OpenAI suderinami nustatymai"
-            },
-            "shared": {
-              "api-key": "API raktas",
-              "model": "Modelis"
-            }
-          },
-          "target-language": {
-            "label": "Tikslinė kalba",
-            "options": {
-              "ar": "العربية",
-              "auto": "Sekti programos kalbą",
-              "bg": "Български",
-              "bn": "বাংলা",
-              "cs": "Čeština",
-              "da": "Dansk",
-              "de": "Deutsch",
-              "el": "Ελληνικά",
-              "en": "English",
-              "es": "Español",
-              "fa": "فارسی",
-              "fi": "Suomi",
-              "fil": "Filipino",
-              "fr": "Français",
-              "he": "עברית",
-              "hi": "हिन्दी",
-              "hr": "Hrvatski",
-              "hu": "Magyar",
-              "id": "Bahasa Indonesia",
-              "it": "Italiano",
-              "ja": "日本語",
-              "ko": "한국어",
-              "lt": "Lietuvių",
-              "mr": "मराठी",
-              "ms": "Bahasa Melayu",
-              "nl": "Nederlands",
-              "no": "Norsk",
-              "pl": "Polski",
-              "pt-BR": "Português (Brasil)",
-              "pt-PT": "Português (Portugal)",
-              "ro": "Română",
-              "ru": "Русский",
-              "sk": "Slovenčina",
-              "sr": "Српски",
-              "sv": "Svenska",
-              "sw": "Kiswahili",
-              "ta": "தமிழ்",
-              "te": "తెలుగు",
-              "th": "ไทย",
-              "tr": "Türkçe",
-              "uk": "Українська",
-              "ur": "اردو",
-              "vi": "Tiếng Việt",
-              "zh-CN": "简体中文",
-              "zh-TW": "繁體中文"
-            },
-            "tooltip": "Kalba, į kurią versti dainų žodžius."
-          },
-          "tooltip": "Išversti dainų žodžius ir rodyti išverstą rezultatą eilutė po eilutės."
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "Naudokite YTM dainų tekstus be proxy",
-          "tooltip": "Praleisti YTM naršymo proxy ir iškviesti \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 tiesiogiai naudojant programos autentifikuotą sesiją. Naudinga, jei pasitikite savo tinklu/regionu, kad leistų tiesioginius naršymo skambučius."
-        },
-        "show-custom-search-button": {
-          "label": "Rodyti pasirinktinį paieškos mygtuką",
-          "tooltip": "Rodyti paieškos mygtuką dainų tekstų parinkiklyje, leidžiantį pakeisti paieškos užklausą ir atlikėją dabartinei dainai."
-        },
-        "provider-priority": {
-          "tooltip": "Tiekėjai bandomi šia tvarka: laimi pirmasis, turintis dabartinės dainos tekstą. Norėdami pakeisti tvarką, naudokite rodykles."
-        },
-        "prefer-synced": {
-          "tooltip": "Pasirinkite pirmąjį sąraše esantį tiekėją su laiku sinchronizuotu tekstu, o ne pirmąjį su bet kokiu tekstu."
-        },
         "previous-provider": {
           "tooltip": "Ankstesnis tiekėjas"
         },
@@ -1411,9 +1662,6 @@
         },
         "unstar-provider": {
           "tooltip": "Atšaukite šio tiekėjo priskyrimą šiai dainai."
-        },
-        "use-priority-list": {
-          "tooltip": "Išbandykite tiekėjus žemiau nurodyta tvarka. Išjunkite tai, kad nuspręstų tekstas: laimi tiekėjas, turintis geriausią šios dainos tekstą."
         }
       },
       "name": "„Synced Lyrics“",
@@ -1421,31 +1669,385 @@
         "fetching": "Gaunama...",
         "normal": "Atgauti dainos žodžius"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Dainos žodžiai gali būti nesinchronizuoti dėl trukmės nesutikimo.",
-        "inexact": "⚠️ - Dainos žodžiai gali šiek tiek skirtis",
-        "instrumental": "⚠️ – Tai instrumentinė daina"
-      },
       "settings": {
-        "precise-timing": "Tikslus laiko sinchronizavimas",
-        "show-inexact": "Rodyti netikslius tekstus",
-        "show-time-codes": "Rodyti laiko kodus",
-        "romanization": "Romanizuoti tekstą",
-        "line-effect": "Eilutės efektas",
-        "effect": {
-          "fancy": "Įmantrus",
-          "scale": "Mastelis",
-          "offset": "Poslinkis",
-          "focus": "Fokusas"
+        "preferredProvider": {
+          "label": "Pageidaujamas teikėjas",
+          "description": "Išsprendžia lygiąsias tarp teikėjų, turinčių vienodai turtingus tekstus; eiliškumas pagal tipą vis tiek turi pirmenybę.",
+          "options": {
+            "auto": "Geriausias prieinamas variantas",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "Teikti sinchronizuotą tekstą",
-        "provider-priority": "Tiekėjų prioritetas",
-        "use-priority-list": "Naudoti prioritetų sąrašą"
-      }
+        "lineEffect": {
+          "label": "Dabartinės eilutės efektas",
+          "options": {
+            "fancy": "Stilingas (spindesys)",
+            "scale": "Mastelis",
+            "offset": "Poslinkis",
+            "focus": "Fokusas (išblukinti kitas)"
+          }
+        },
+        "gapText": {
+          "label": "Instrumentalinės pertraukos",
+          "options": {
+            "dots": "Animuoti taškai",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "Pritaikytas"
+          }
+        },
+        "showTimeCodes": {
+          "label": "Rodyti laiko kodus"
+        },
+        "offsetMs": {
+          "label": "Laikymo poslinkis",
+          "description": "Teigiamos reikšmės rodo eilutes anksčiau."
+        },
+        "romanization": {
+          "label": "Romanizuoti tekstą"
+        },
+        "convertChinese": {
+          "label": "Kinų hieroglifai",
+          "options": {
+            "off": "Palikti nepakeistus",
+            "s2t": "Supaprastinti → Tradiciniai",
+            "t2s": "Tradiciniai → Supaprastinti"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "Rodyti tekstą net ir esant netikslumams",
+          "description": "Taip pat išbandykite platesnį paiešką; kartais gali būti sugauti kitos šio kūrinio versijos tekstai."
+        },
+        "usePriorityList": {
+          "label": "Laikytis teikėjų tvarkos",
+          "description": "Vietoj geriausio rezultato naudokite toliau pateiktą sąrašą: laimi pirmasis tvarkoje esantis teikėjas, turintis tekstą. Teikėjai rūšiuojami pagal rezultatų kokybę (žodžių sinchronizacija, laiko sinchronizacija, oficialūs vertimai), o pageidaujamas teikėjas lemia lygiąsias."
+        },
+        "providerPriority": {
+          "label": "Teikėjų tvarka",
+          "description": "Laikantis tvarkos, išbandomi nuo viršaus žemyn; kitu atveju naudojamas siekiant išspręsti lygiąsias. Sąraše nepateikti teikėjai išbandomi paskutiniai.",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "Tikslus eilučių laiko nustatymas",
+          "description": "Baigti eilutę jos pačios pabaigos metu. Išjungus, ji lieka paryškinta iki kitos eilutės pradžios, todėl rezultatai su nupjautu laiko nustatymu atrodo sklandžiau."
+        },
+        "lyricsFontSize": {
+          "label": "Teksto dydis",
+          "options": {
+            "small": "Mažas",
+            "medium": "Vidutinis",
+            "large": "Didelis"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "Rodyti pasirinktinę paiešką",
+          "description": "Teksto pasirinkimo lange esantis mygtukas, leidžiantis ieškoti pagal savo pasirinktą pavadinimą ir atlikėją esamam kūriniai; pasirinkimas išsaugomas kiekvienam kūriniam atskirai."
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "„\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063“ tekstai be tarpininko",
+          "description": "Gauti pačius „\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063“ tekstus tiesiogiai, o ne per viešą naršymo tarpininką. Išjungus, pirmiausia kreipiamasi į tarpininką, o jei tai nepavyksta – atliekamas tiesioginis užklausa."
+        },
+        "translationEnabled": {
+          "label": "Versti tekstą",
+          "description": "Versti Lyrics skirtuke rodomą tekstą ir leisti programos API versti pagal užklausą."
+        },
+        "translationProvider": {
+          "label": "Vertimo teikėjas",
+          "options": {
+            "openai-compatible": "Suderinamas su „OpenAI“",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "Vietinis CLI",
+            "google-translate": "Google Translate"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "Versti į",
+          "description": "Numatomoji programos kalba. Dainų tekstai, jau esantys šia kalba, bus grąžinti nepakeisti.",
+          "options": {
+            "auto": "Programos kalba",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "Su OpenAI suderinamas bazinis URL",
+          "description": "Bet kuris su OpenAI suderinamas serveris; palaikomi /responses ir /chat/completions."
+        },
+        "openaiApiKey": {
+          "label": "API raktas"
+        },
+        "openaiModel": {
+          "label": "Modelis"
+        },
+        "openaiApiMode": {
+          "label": "API režimas",
+          "options": {
+            "auto": "Automatiškai",
+            "responses": "Responses API",
+            "chat-completions": "Chat completions"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "Anthropic API raktas"
+        },
+        "anthropicModel": {
+          "label": "Anthropic modelis"
+        },
+        "geminiApiKey": {
+          "label": "Gemini API raktas"
+        },
+        "geminiModel": {
+          "label": "Gemini modelis"
+        },
+        "localCliEngine": {
+          "label": "Vietinis CLI",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "Komanda",
+          "description": "Vykdomasis failas, kuris bus paleistas (numatytasis – variklio komanda)."
+        },
+        "localCliModel": {
+          "label": "Modelis",
+          "description": "Neprivalomas modelis, perduodamas CLI."
+        },
+        "localCliTimeoutSeconds": {
+          "label": "Laiko riba"
+        },
+        "googleTranslateHost": {
+          "label": "„Google Translate“ šeimininkas",
+          "description": "Regioninis šeimininkas, pavyzdžiui, translate.google.co.jp, arba jūsų paties sukurtas „Google Translate“ veidrodis."
+        },
+        "lyricsTypePriority": {
+          "label": "Tekstų tipų tvarka",
+          "description": "Tekstai parenkami pagal tipą šia tvarka: žodis po žodžio rezultatas turi pirmenybę prieš su laiku sinchronizuotą rezultatą, o šis – prieš paprastą teksto bloką. Tokios pačios tekstų rūšies teikėjai parenkami pagal jų tvarką.",
+          "options": {
+            "word": "Žodis po žodžio",
+            "synced": "Su laiku sinchronizuotas",
+            "plain": "Paprastas"
+          }
+        },
+        "lyricsStyle": {
+          "label": "Teksto stilius",
+          "description": "„Apple Music“ rodo tekstus naudojant programėlės patį žodis po žodžio karaoke atvaizdavimo įrankį. Eilučių efektai ir teksto dydis taikomi tik standartiniam stiliui.",
+          "options": {
+            "standard": "Standartinis",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "Pritaikytas pertraukos tekstas",
+          "description": "Rodoma vietoje pirmiau pateikto pasirinkimo, kai eilutė neturi žodžių; palikite tuščią, kad išlaikytumėte pasirinkimą.",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "Japonų"
+        },
+        "romanizeKorean": {
+          "label": "Korėjiečių"
+        },
+        "romanizeChinese": {
+          "label": "Kinų"
+        },
+        "romanizeThai": {
+          "label": "Tajų"
+        },
+        "romanizeBengali": {
+          "label": "Bengalų"
+        },
+        "romanizeHindi": {
+          "label": "Hindų"
+        },
+        "romanizeArabic": {
+          "label": "Arabų"
+        },
+        "romanizeHebrew": {
+          "label": "Ivritų"
+        },
+        "romanizeCyrillic": {
+          "label": "Kirilicos"
+        },
+        "romanizationMigrated": {
+          "label": "Romanizacijos nustatymai perkelti"
+        },
+        "romanizeTamil": {
+          "label": "Tamilų"
+        },
+        "romanizeTelugu": {
+          "label": "Telugu"
+        },
+        "romanizeKannada": {
+          "label": "Kannada"
+        },
+        "romanizeMalayalam": {
+          "label": "Malajalamų"
+        },
+        "romanizeGujarati": {
+          "label": "Gudžarati"
+        },
+        "romanizePunjabi": {
+          "label": "Pandžabų"
+        },
+        "romanizeOdia": {
+          "label": "Odia"
+        },
+        "romanizePersian": {
+          "label": "Persų"
+        },
+        "romanizeUrdu": {
+          "label": "Urdu"
+        },
+        "romanizeGreek": {
+          "label": "Graikų"
+        },
+        "romanizeArmenian": {
+          "label": "Armėnų"
+        },
+        "romanizeGeorgian": {
+          "label": "Gruzinių"
+        },
+        "romanizationScripts": {
+          "label": "Kalbos",
+          "description": "Šiais rašmenimis parašytų dainų tekstų apačioje po originalu rodoma romanizuota eilutė.",
+          "options": {
+            "ja": "Japonų",
+            "ko": "Korėjiečių",
+            "zh": "Kinų",
+            "th": "Tajų",
+            "bn": "Bengalų",
+            "hi": "Hindų",
+            "ta": "Tamilų",
+            "te": "Telugu",
+            "kn": "Kannada",
+            "ml": "Malajalamų",
+            "gu": "Gudžaratių",
+            "pa": "Pandžabiečių",
+            "or": "Odių",
+            "ar": "Arabų",
+            "fa": "Persų",
+            "ur": "Urdu",
+            "he": "Hebrajų",
+            "el": "Graikų",
+            "hy": "Armėnų",
+            "ka": "Gruzinių",
+            "ru": "Kirilica"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "Romanizacijos kalbos perkeltos"
+        },
+        "convertJapanese": {
+          "label": "Japonų simboliai",
+          "description": "Kuroshiro pakeičia kanji žodžių žinyno skaitmenimis. Vardai ir dviprasmiški žodžiai gali būti perskaityti neteisingai; japonų žodynas (maždaug 17 MB) atsisiunčiamas pirmą kartą naudojant.",
+          "options": {
+            "off": "Palikti kaip yra",
+            "hiragana": "Kanji → Hiragana",
+            "katakana": "Kanji → Katakana"
+          }
+        }
+      },
+      "nothing-playing": "Nieko nekuriamas",
+      "found": {
+        "words": "Su žodžiais sinchronizuoti dainos tekstai",
+        "synced": "Sinchronizuoti dainos tekstai",
+        "plain": "Dainos tekstai, nesinchronizuoti su laiku"
+      },
+      "picker": "Dainos tekstų teikėjas",
+      "star": "Šiai dainai visada naudoti {{provider}}",
+      "custom-search": {
+        "open": "Ieškoti pagal savo pasirinktą pavadinimą ir atlikėją",
+        "title": "Pavadinimas",
+        "artist": "Atlikėjas",
+        "clear": "Išvalyti",
+        "cancel": "Atšaukti",
+        "submit": "Ieškoti"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "Išvalyti vertimų talpyklę",
+          "description": "Ištrinti visas diske išsaugotas talpyklos vertimus.",
+          "done": "Ištrinta {{count}} talpyklos vertimų"
+        }
+      },
+      "resume": "Atgal prie dabartinės eilutės",
+      "instrumental": "Instrumentalas"
     },
     "taskbar-mediacontrol": {
       "description": "Valdykite atkūrimą iš „Windows“ užduočių juostos",
-      "name": "Užduočių juostos medijos valdymas"
+      "name": "Užduočių juostos medijos valdymas",
+      "pause": "Pauzė",
+      "play": "Paleisti",
+      "dislike": "Nepatinka",
+      "like": "Patinka"
     },
     "touchbar": {
       "description": "Pridedamas jutiklinės juostos valdiklis „MacOS“ vartotojams",
@@ -1453,33 +2055,11 @@
     },
     "transparent-player": {
       "description": "Padaro programos langą skaidrų",
-      "menu": {
-        "opacity": {
-          "label": "Skaidrumas",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
-        },
-        "type": {
-          "label": "Tipas",
-          "submenu": {
-            "acrylic": "Akrilas",
-            "mica": "Žėrutis",
-            "none": "Joks",
-            "tabbed": "Atskirtas",
-            "content": "Turinys",
-            "fullscreen-ui": "Viso ekrano sąsaja",
-            "under-page": "Po puslapiu",
-            "under-window": "Po langu",
-            "window": "Langas"
-          }
-        }
-      },
       "name": "Skaidrus Grotuvas",
       "settings": {
-        "type-description": "Fono medžiaga, naudojama lango permatomumui",
         "opacity": {
-          "label": "Skaidrumas"
+          "label": "Skaidrumas",
+          "description": "Kiek darbalaukio matyti pro langą"
         },
         "type": {
           "label": "Tipas",
@@ -1496,11 +2076,20 @@
             "none": "Joks"
           }
         }
+      },
+      "menu": {
+        "settings": "Skaidrių atkūrimo nustatymai…"
       }
     },
     "tuna-obs": {
       "description": "Integracija su OBS papildiniu „Tuna“",
-      "name": "„Tuna OBS“"
+      "name": "„Tuna OBS“",
+      "settings": {
+        "port": {
+          "label": "Tuna uostas",
+          "description": "Tuna internetinio serverio šaltinio uostas OBS."
+        }
+      }
     },
     "unobtrusive-player": {
       "description": "Trukdo grotuvo atsidarymui grojant dainą",
@@ -1508,29 +2097,11 @@
     },
     "video-toggle": {
       "description": "Pridedamas mygtukas, skirtas perjungti vaizdo įrašo/dainos režimą. Taip pat galite pasirinktinai pašalinti visą vaizdo įrašo skirtuką",
-      "menu": {
-        "align": {
-          "label": "Lygiavimas",
-          "submenu": {
-            "left": "Kairė",
-            "middle": "Vidurys",
-            "right": "Dešinė"
-          }
-        },
-        "force-hide": "Priverstinai pašalinti vaizdo įrašo skirtuką",
-        "mode": {
-          "label": "Rėžimas",
-          "submenu": {
-            "custom": "Pasirinktinis perjungimas",
-            "disabled": "Išjungta",
-            "native": "Vietinis perjungimas"
-          }
-        }
-      },
       "name": "Vaizdo įrašo perjungimas",
       "templates": {
         "button-song": "Daina",
-        "button-video": "Vaizdo įrašas"
+        "button-video": "Vaizdo įrašas",
+        "group": "Rodyti"
       },
       "settings": {
         "mode": {
@@ -1550,36 +2121,154 @@
           }
         },
         "forceHide": {
-          "label": "Priverstinai pašalinti vaizdo įrašo skirtuką"
+          "label": "Priverstinai pašalinti vaizdo įrašo skirtuką",
+          "description": "Eilė ir tekstas užima visą atklausos puslapį."
+        },
+        "hideVideo": {
+          "label": "Rodyti viršelio vaizdą vietoj vaizdo įrašo",
+          "description": "Prisimins, kai naudosite jungiklį."
         }
+      },
+      "menu": {
+        "open": "Vaizdo įjungimo/išjungimo nustatymai…"
       }
     },
     "visualizer": {
       "description": "Prie grotuvo pridedamas vizualizatorius",
-      "menu": {
-        "visualizer-type": "Vizualizatoriaus tipas"
-      },
       "name": "Vizualizatorius",
       "settings": {
         "preset": {
-          "label": "Išankstinis nustatymas"
+          "label": "Išankstinis nustatymas",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "Maišymo laikas",
-        "effect": "Efektas",
-        "accuracy": "Tikslumas",
-        "max-height": "Didžiausias aukštis",
-        "max-size": "Didžiausias dydis",
-        "line-width": "Linijos storis",
-        "color": "Spalva",
-        "shadow-blur": "Šešėlio suliejimas",
-        "shadow-color": "Šešėlio spalva",
-        "fade-side": "Šonų išblukimas",
-        "prettify": "Pagrąžinti",
-        "prettify-description": "Siaurinti stulpelius link kraštų",
-        "dottify": "Taškuoti",
-        "dottify-description": "Brėžti taškus, o ne ištisinę liniją",
-        "horizontal-align": "Horizontalus lygiavimas",
-        "vertical-align": "Vertikalus lygiavimas",
         "blendTimeInSeconds": {
           "label": "Maišymo laikas"
         },
@@ -1593,13 +2282,15 @@
           "label": "Linijos storis"
         },
         "vudioColor": {
-          "label": "Spalva"
+          "label": "Spalva",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "Šešėlio suliejimas"
         },
         "vudioShadowColor": {
-          "label": "Šešėlio spalva"
+          "label": "Šešėlio spalva",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "Šonų išblukimas"
@@ -1613,11 +2304,112 @@
           "description": "Brėžti taškus, o ne ištisinę liniją"
         },
         "vudioHorizontalAlign": {
-          "label": "Horizontalus lygiavimas"
+          "label": "Horizontalus lygiavimas",
+          "options": {
+            "left": "Kairė",
+            "center": "Centras",
+            "right": "Dešinė"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "Vertikalus lygiavimas"
+          "label": "Vertikalus lygiavimas",
+          "options": {
+            "top": "Viršus",
+            "middle": "Vidurys",
+            "bottom": "Apačia"
+          }
+        },
+        "type": {
+          "label": "Vizualizatorius",
+          "options": {
+            "butterchurn": "Milkdrop (butterchurn)",
+            "bars": "Juostos",
+            "wave": "Banga",
+            "vudio": "Vudio",
+            "wavy": "Banguota",
+            "circles": "Apskritimai",
+            "experimental": "Eksperimentinis",
+            "spider-verse": "Spider-Verse",
+            "disco-ball": "Disko rutulys",
+            "snowfall": "Sniego kritimas",
+            "retro-bars": "Retro juostos"
+          }
+        },
+        "songTitle": {
+          "label": "Rodyti kūrinio pavadinimą jį pakeitus"
+        },
+        "vudioEffect": {
+          "label": "Efektas",
+          "options": {
+            "lighting": "Apšvietimas",
+            "waveform": "Bangos forma",
+            "circlewave": "Apskritimo banga",
+            "circlebar": "Apvalios juostos"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "Tikslumas",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "Animacijos",
+          "description": "JSON sąrašas su „Wave“ animacijomis ({ type, config }), kaip „pear-desktop“: kubai, apskritimai, linijos, „Glob“, lankai, gėlė, kvadratas, sukamasis diskas, „Wave“, „Shine“."
+        },
+        "wavyLineWidth": {
+          "label": "Linijos storis"
+        },
+        "barsVariant": {
+          "label": "Variantas",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Akcentas",
+            "palette": "Paletė",
+            "dancing-palette": "Šokanti paletė"
+          }
+        },
+        "barsBarWidth": {
+          "label": "Juostos storis"
+        },
+        "barsGap": {
+          "label": "Juostų tarpas"
+        },
+        "circlesVariant": {
+          "label": "Variantas",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Akcentas",
+            "palette": "Paletė",
+            "party": "Šventė",
+            "bubbles": "Burbulai",
+            "twice": "Du kartus",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "Variantas",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "Jautrumas"
         }
+      },
+      "menu": {
+        "settings": "Vizualizatoriaus nustatymai"
       }
     },
     "audio-only": {
@@ -1631,10 +2423,17 @@
       },
       "name": "Atkūrimo Atkūrimas",
       "settings": {
-        "stall-timeout": "Užstrigimo laiko limitas",
-        "stall-timeout-description": "Kiek laiko atkūrimas gali nedaryti pažangos, kol bus bandoma atkurti",
-        "max-retries": "Maksimalus bandymų skaičius",
-        "max-retries-description": "Atkūrimo bandymų skaičius prieš peršokant prie kitos dainos"
+        "stallTimeoutMs": {
+          "label": "Sustojimo laukimo laikas",
+          "description": "Kiek laiko atkūrimas gali nejudėti pirmyn, kol bus paleistas iš naujo."
+        },
+        "maxRetries": {
+          "label": "Pabandymų prieš peršokimą skaičius",
+          "description": "Po tokio skaičiaus atkūrimo atkūrimo mėginimų takelis peršokiamas; viena sekundė sklandaus atkūrimo nulinėja skaičiavimą."
+        },
+        "logToConsole": {
+          "label": "Įrašyti į konsolę"
+        }
       }
     },
     "playlist-search": {
@@ -1651,20 +2450,76 @@
     },
     "do-not-track": {
       "description": "Iš karto blokuoti visą sekimą",
-      "menu": {
-        "blocker": "Blokuotojas"
-      },
       "name": "Nesekti",
-      "settings": {
-        "cache": "Saugoti blokavimo sąrašus talpykloje",
-        "disable-default-lists": "Išjungti numatytuosius blokavimo sąrašus"
-      },
       "dialog": {
         "reload": {
           "title": "Perkrauti puslapį",
           "message": "„Do Not Track“ nustatymai pasikeitė.",
           "detail": "Tinklo taisyklės atnaujinamos nepaleidžiant programos iš naujo. Perkraukite puslapį, kad puslapio filtrai būtų visiškai pritaikyti. Atkūrimas gali būti pertrauktas. Vėliau galite perkrauti.",
           "reload-now": "Perkrauti puslapį dabar"
+        }
+      },
+      "menu": {
+        "title": "Nesekti…",
+        "custom-enabled": "Naudoti pasirinktus sąrašus ir taisykles",
+        "no-files": "Blokuojamų sąrašų aplanko dar nėra failų",
+        "open-folder": "Atverti blokuojamų sąrašų aplanką"
+      },
+      "settings": {
+        "blocker": {
+          "label": "Profilis",
+          "description": "„Lite“ pašalina skelbimų ir sekimo elementus iš atkūrimo programos duomenų. „Balanced“ prideda komplekte esančius privatumo sąrašus; „Strict“ taip pat blokuoja atkūrimo ir elgsenos telemetriją.",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "Subalansuotas",
+            "Strict": "Griežtas"
+          }
+        },
+        "cache": {
+          "label": "Kachuoti blokavimo sąrašus",
+          "description": "Pradeda blokuoti iškart paleidus; sąrašai atnaujinami fone."
+        },
+        "additionalBlockLists": {
+          "label": "Papildomi blokavimo sąrašai",
+          "description": "Papildomų sąrašų URL’ai pagal „Adblock Plus“ / „uBlock“ sintaksę.",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "Išjungti numatytuosius blokavimo sąrašus",
+          "description": "Naudoti tik profilyje įtrauktus sąrašus ir savo sąrašus."
+        },
+        "skipAds": {
+          "label": "Neignoruoti vis tiek atkuriamų reklamų",
+          "description": "Akimirksniu jas apeina, palikdamas jas išjungtas ir netrukdydamas dainai."
+        },
+        "cosmeticFilters": {
+          "label": "Kosmetiniai filtrai",
+          "description": "Sąrašų elementų slėpimas; skripteliai gali nutraukti dainų pradžią.",
+          "options": {
+            "off": "Išjungta",
+            "styles": "Slėpti elementus",
+            "all": "Slėpti elementus ir vykdyti skriptelius"
+          }
+        },
+        "customEnabled": {
+          "label": "Pritaikyti sąrašai ir taisyklės",
+          "description": "Profilio papildymui naudoti savo nuotolinius sąrašus, tiesiogines taisykles ir vietinius sąrašus."
+        },
+        "additionalBlockListRules": {
+          "label": "Tiesioginės taisyklės",
+          "description": "Atskiros „Adblock Plus“ / „uBlock“ taisyklės – po vieną kiekvienam įrašui.",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "Išjungti vietinius blokavimo sąrašus",
+          "description": "Failų, kurie nėra įkelti į blokavimo sąrašų aplanką, pavadinimai.",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "Vietiniai blokavimo sąrašai…",
+          "description": "Pasirinkite, kurie blokavimo sąrašų aplanko failai bus įkeliami."
         }
       }
     },
@@ -1684,10 +2539,6 @@
       "description": "Įveskite / paieškos lauke, kad vykdytumėte komandas, su argumentų automatinio užbaigimo funkcija",
       "name": "Paieškos komandos",
       "settings": {
-        "open-keybind": "Atidarymo spartusis klavišas",
-        "open-keybind-description": "Electron stiliaus sparčioji kombinacija, pvz., CmdOrCtrl+/ arba Alt+Space",
-        "open-shortcut": "Atidaryti paieškos lauką iš bet kur",
-        "open-shortcut-description": "Iškvieskite paieškos lauką jau komandų režime, kaip Spotlight. Paspaudus dar kartą, jis uždaromas.",
         "openShortcut": {
           "label": "Atidaryti paieškos lauką iš bet kur",
           "description": "Iškvieskite paieškos lauką jau komandų režime, kaip Spotlight. Paspaudus dar kartą, jis uždaromas."
@@ -1712,38 +2563,183 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "Įtraukti tarimą",
         "includePronunciation": {
-          "label": "Įtraukti tarimą"
+          "label": "Įtraukti tarimą",
+          "description": "Naudojama romanizuota eilutė, jei dainos tekstas ją turi."
+        },
+        "maxLength": {
+          "label": "Maksimalus ilgis",
+          "description": "Simboliai, rodomi meniu juostoje; 0 paslepia pavadinimą."
         }
+      },
+      "name": "Būsenos juostos dainos tekstas",
+      "description": "macOS meniu juostoje rodo dabartinę sinchronizuotą dainos teksto eilutę. Reikia sinchronizuoto dainos teksto.",
+      "menu": {
+        "max-length": "Maksimalus ilgis"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "Uždaryti kelių įrenginių iškylantįjį langą",
       "description": "Automatiškai uždaro iškylantįjį langą „Klausytis šiame įrenginyje“, kuris pasirodo, kai atkūrimas pradedamas kitame įrenginyje."
     },
-    "memory-saver": {
-      "description": "Išvalo atvaizdavimo proceso išteklių talpyklas, kai langas paslėptas ir jos viršija ribą",
-      "name": "Atminties taupytojas",
+    "media-controls": {
+      "name": "Multimedijos valdikliai",
+      "description": "Valdykite atkūrimą naudodami darbalaukio multimedijos valdiklius ir klavišus (MPRIS)."
+    },
+    "tray": {
+      "name": "Sistemos dėklo piktograma",
+      "description": "Atkūrimo valdikliai ir dabartinis takelis sistemos dėkle.",
       "settings": {
-        "threshold": "Talpyklos riba",
-        "threshold-description": "Išvalyti talpyklas, kai jų naudojama atmintis viršija šią ribą, o langas paslėptas",
-        "thresholdMB": {
-          "label": "Talpyklos riba",
-          "description": "Išvalyti talpyklas, kai jų naudojama atmintis viršija šią ribą, o langas paslėptas"
+        "closeToTray": {
+          "label": "Uždaryti į dėklą",
+          "description": "Uždarant langą muzika toliau groja fone."
+        },
+        "clickToToggle": {
+          "label": "Spustelėjus langas įjungiamas arba išjungiamas"
+        },
+        "clickPlayPause": {
+          "label": "Spustelėjus paleidžiamas arba sustabdomas atkūrimas"
+        },
+        "moveToCurrentDesktop": {
+          "label": "Rodyti langą dabartiniame darbalaukyje"
+        },
+        "forceWhiteIcons": {
+          "label": "Priverstinai rodyti baltas dėklo piktogramas"
+        },
+        "clickAction": {
+          "label": "Spustelėjimo veiksmas",
+          "description": "Kas vyksta spustelėjus dėklo piktogramą.",
+          "options": {
+            "toggle": "Įjungti arba išjungti langą",
+            "play-pause": "Paleisti arba sustabdyti"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "Spustelėjimo veiksmas perkeltas"
+        },
+        "showAtStartup": {
+          "label": "Rodyti langą paleidžiant programą",
+          "description": "Išjungta: paleidžiant langas paslėptas dėkle (reikalingas dėklo piktogramos įskiepis; priešingu atveju langas rodomas įprastai)."
+        },
+        "startupMigrated": {
+          "label": "Paleidimo nustatymas perkeltas"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "Neįtraukti DI sukurtų kūrinių",
+      "description": "Neįtraukia ir slepia DI sukurtus kūrinius pagal raktažodžius, jūsų sąrašus ir bendruomenės sąrašą.",
+      "settings": {
+        "hideInPages": {
+          "label": "Slepti puslapiuose",
+          "description": "Slepia pažymėtus kūrinius paieškoje, pagrindiniame puslapyje, naršymo skiltyje, bibliotekoje ir grojlistuose."
+        },
+        "reportFeedback": {
+          "label": "Siųsti „Nesu suinteresuotas“ rekomendacijoms",
+          "description": "Siunčia nuolatinį atsiliepimą dėl pažymėtų pagrindinio puslapio ir naršymo kortelių. Veikia lėtai, yra ribotas ir pagal numatytuosius nustatymus išjungtas."
+        },
+        "communityList": {
+          "label": "Naudoti bendruomenės sąrašą",
+          "description": "Atitinka atsisiųstą pažymėtų kanalų ir kūrinių sąrašą."
+        },
+        "keywords": {
+          "label": "Užblokuoti raktažodžiai",
+          "description": "Neįtraukia kūrinių, kurių pavadinime arba kanalo pavadinime vienas iš šių žodžių yra pilnas žodis (pavyzdžiui, „DI atlikta dainos versija“).",
+          "placeholder": "DI atlikta dainos versija"
+        },
+        "userBlock": {
+          "label": "Užblokuoti kanalai",
+          "description": "Kanalų ID (UC…), kūrinių ID arba tikslius kanalų pavadinimus, kurie visada filtruojami.",
+          "placeholder": "UC…, kūrinio ID arba kanalo pavadinimas"
+        },
+        "userAllow": {
+          "label": "Leidžiami kanalai",
+          "description": "Kanalo ID (UC…), dainos ID arba tikslūs kanalų pavadinimai, kurie niekada nefiltruojami. Jie visada turi pirmenybę prieš sąrašus ir raktažodžius.",
+          "placeholder": "UC…, dainos ID arba kanalo pavadinimas"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "Atsisiųsti sąrašą dabar",
+          "description": "Iš naujo įkelia bendruomenės sąrašą."
+        },
+        "clearCache": {
+          "label": "Išvalyti išsaugotus duomenis",
+          "description": "Pašalina išsaugotą sąrašą, naujausius atitikimus ir atsiliepimų istoriją."
+        },
+        "showRecent": {
+          "label": "Rodyti neseniai filtruotus",
+          "description": "Į šio įskiepio būsenos eilutę įrašo naujausius atitikimus su jų ID."
+        },
+        "allowRecent": {
+          "label": "Leisti naujausiam atitikimui",
+          "description": "Prideda naujausią „Rodyti neseniai filtruotus“ įrašą prie „Leidžiamų kanalų“ ir jį pamiršta."
+        },
+        "removeRecent": {
+          "label": "Pamiršti naujausią atitikimą",
+          "description": "Pašalina naujausią „Rodyti neseniai filtruotus“ įrašą, neleidžiant jam."
+        }
+      },
+      "status": {
+        "downloading": "Atsisiunčiama…",
+        "none": "Šiuo metu sąrašas neįkeltas.",
+        "summary": "Įkelta: {{channels}} kanalų, {{tracks}} dainų (sąrašo data: {{date}}).",
+        "recent-none": "Kol kas niekas nefiltruotas.",
+        "recent": "Neseniai filtruoti ({{count}}): {{entries}}",
+        "recent-unknown": "„{{id}}“ nėra neseniai filtruotų sąraše.",
+        "recent-allowed": "{{name}} ({{id}}) leidžiamas; jis daugiau nebebus filtruojamas.",
+        "recent-removed": "Pašalinta {{name}} ({{id}}) iš neseniai filtruoto sąrašo.",
+        "downloaded": "Atsisiųsta. {{summary}}",
+        "download-failed": "Atsisiuntimas nepavyko, senasis sąrašas buvo išsaugotas (išsamiau – konsolėje).",
+        "cache-cleared": "Talpykla išvalyta. Bendruomenės sąrašas nebus naudojamas, kol nespausite „Atsisiųsti sąrašą dabar“ (arba neperkrausite programos)."
+      }
+    },
+    "audio-track": {
+      "name": "Garso takelis",
+      "description": "Nustato, kuris vaizdo įrašo garso takelis bus atkuriamas ir kuris bus naudojamas kaip numatytasis.",
+      "settings": {
+        "preferOriginal": {
+          "label": "Teikti pirmenybę originaliam garso takeliui",
+          "description": "Jei nėra pasirinkto takelio, naudokite tą, kuris nėra automatiškai dubliuotas."
+        },
+        "audioTrack": {
+          "label": "Garso takelis"
+        }
+      },
+      "menu": {
+        "label": "Garso takelis…",
+        "automatic": "Automatiškai",
+        "message": "Kuris garso takelis turėtų būti atkuriamas?",
+        "prefer-original": "Teikti pirmenybę originaliam garso takeliui"
+      },
+      "toast": {
+        "no-tracks": "Šis vaizdo įrašas turi tik vieną garso takelį."
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "Pasirinkti garso takelį…",
+          "description": "Pasirinkite takelį dabartiniam vaizdo įrašui arba „Automatiškai“."
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "Tęsti atsitiktinę atkūrimo tvarką",
+      "description": "Paskutinę dainą atnaujinus paleidimo metu, eilė vėl sumaišoma.",
+      "settings": {
+        "shuffled": {
+          "label": "Eilė sumaišyta"
+        }
+      }
+    },
+    "needs": {
+      "status": "Reikia {{plugins}}"
     }
   },
   "settings-ui": {
-    "name": "Nustatymų sąsaja",
-    "description": "Prideda programos vidinį nustatymų skydelį, atidaromą iš šoninės juostos",
     "title": "Nustatymai",
     "settings": {
       "show-button": "Rodyti nustatymų įrašą šoninėje juostoje",
-      "show-button-description": "Išjunkite šią parinktį, kad šoninė juosta liktų tvarkinga; Nustatymai vis tiek pasiekiami per Navigation → Open Settings.",
-      "separate-window": "Visada atidaryti Nustatymus atskirame lange",
-      "separate-window-description": "Atidaro atskirą nustatymų langą, kaip tai daro dėklo įrašas, o ne programos vidinį skydelį."
+      "separate-window": "Visada atidaryti Nustatymus atskirame lange"
     },
     "search-placeholder": "Ieškoti nustatymų",
     "search-results": "Paieškos rezultatai",
@@ -1756,7 +2752,6 @@
     "later": "Vėliau",
     "restart-pill": "paleisti iš naujo",
     "restart-pill-hint": "Reikia paleisti iš naujo",
-    "refresh-options": "Atnaujinti parinktis",
     "move-up": "Perkelti aukštyn",
     "move-down": "Perkelti žemyn",
     "about": {
@@ -1800,23 +2795,62 @@
       },
       "about": {
         "label": "Apie"
+      },
+      "performance": {
+        "label": "Našumas"
       }
     },
     "groups": {
-      "updates-session": "Atnaujinimai ir sesija",
-      "startup-language": "Paleistis ir kalba",
       "interface": "Sąsaja",
       "context-menu": "Kontekstinis meniu",
-      "window-title": "Langas",
       "window": "Langas",
       "system": "Sistema",
       "network": "Tinklas",
       "performance": "Našumas",
       "configuration": "Konfigūracija",
-      "updates": "Atnaujinimai"
+      "updates": "Atnaujinimai",
+      "startup": "Paleidimas",
+      "language": "Kalba",
+      "access": "Prieiga",
+      "https": "HTTPS",
+      "blocklists": "Juodųjų sąrašų",
+      "automatic-downloads": "Automatinis atsisiuntimas",
+      "programs": "Programos",
+      "in-the-window": "Langelyje",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "Pritaikytas formatas",
+      "lyrics": "Tekstai",
+      "site-features": "Svetainės funkcijos",
+      "equalizer": "Ekvalizeris",
+      "advanced": "Išplėstiniai",
+      "filters": "Filtrai",
+      "translation": "Vertimas",
+      "openai-compatible": "Suderinama su OpenAI",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "Vietinis CLI",
+      "google-translate": "Google Translate",
+      "wavy": "Wavy",
+      "bars": "Juostos",
+      "circles": "Apskritimai",
+      "experimental": "Eksperimentinis",
+      "disco-ball": "Disko rutulys",
+      "shared-links": "Bendrinamos nuorodos",
+      "mcp": "MCP",
+      "rendering": "Vaizdo generavimas",
+      "theme": "Tema ir spalvos",
+      "general": "Bendrieji nustatymai",
+      "ambilight": "Ambilight",
+      "romanization": "Romanizacija",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "Scrobblingas",
+      "background": "Fonas",
+      "memory": "Atmintis"
     },
-    "stepper-decrement": "Sumažinti",
-    "stepper-increment": "Padidinti",
     "flags": {
       "warning": "Funkcijų vėliavėlės yra pačios „\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063“ vidinės jungtys. Jų keitimas gali sutrikdyti atkūrimą, išdėstymą ar paskyros funkcijas, ir jos nėra palaikomos. Perrašymai saugomi tik toms vėliavėlėms, kurias pakeisite, ir juos galima pašalinti naudojant Anuliuoti.",
       "search-placeholder": "Ieškoti vėliavėlių",
@@ -1863,11 +2897,229 @@
       "theme-preset": "Išankstinis nustatymas",
       "theme-variable-name": "Kintamasis",
       "theme-variable-value": "Reikšmė",
-      "theme-variable-add": "Pridėti kintamąjį",
-      "performance-mode": "Našumo režimas",
-      "performance-mode-desc": "Iškeiskite šiek tiek vaizdo kokybės į efektyvesnį atvaizdavimą.",
-      "in-process-gpu": "Sujungti GPU procesą su programos procesu",
-      "in-process-gpu-desc": "Eksperimentinė funkcija: sutaupo vieną procesą, bet perkelia GPU atmintį į pagrindinį procesą ir gali pereiti prie programinio atvaizdavimo."
+      "theme-variable-add": "Pridėti kintamąjį"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "Atidaro paskutinį atkurtą dainą paleidus programą."
+      },
+      "startingPage": {
+        "description": "Puslapis, rodomas paleidus programą, taip pat su paskutine atkurtą daina.",
+        "options": {
+          "Home": "Pradžia",
+          "Explore": "Atraskite",
+          "New Releases": "Naujausi leidiniai",
+          "Charts": "Reitingai",
+          "Moods & Genres": "Nuotaikos ir žanrai",
+          "Library": "Biblioteka",
+          "Playlists": "Grojaraščiai",
+          "Songs": "Dainos",
+          "Albums": "Albumai",
+          "Artists": "Atlikėjai",
+          "Subscribed Artists": "Prenumeruoti atlikėjai",
+          "Uploads": "Įkelti objektai",
+          "Uploaded Playlists": "Įkelti grojaraščiai",
+          "Uploaded Songs": "Įkeltos dainos",
+          "Uploaded Albums": "Įkelti albumai",
+          "Uploaded Artists": "Įkelti atlikėjai",
+          "Mixed for you": "Sumaišyta jums"
+        }
+      },
+      "autoUpdates": {
+        "description": "Praneša, kai pasirodo nauja versija."
+      },
+      "hideMenu": {
+        "description": "Paspauskite Alt, kad jį parodytumėte."
+      },
+      "appVisible": {
+        "label": "Parodyti langą paleidžiant programą",
+        "description": "Išjungta: paleidžiama paslėpta sistemos dėkle (reikalingas dėklo piktogramos įskiepis; priešingu atveju langas rodomas įprastai)."
+      },
+      "disableHardwareAcceleration": {
+        "description": "Išbandykite tai, jei vaizdo įrašai ar animacijos mirksi arba langas lieka juodas."
+      },
+      "proxy": {
+        "description": "Proksiams, kuriems reikia naudotojo vardo ir slaptažodžio, naudokite „Proxy“ įskiepį."
+      },
+      "enabled": {
+        "label": "Įjungti API serverį",
+        "description": "Leidžia kitoms programoms valdyti atkūrimą ir gauti informaciją apie dabartinį kūrinį per HTTP ir WebSocket."
+      },
+      "hostname": {
+        "description": "127.0.0.1 priima ryšius tik iš šio kompiuterio; 0.0.0.0 – taip pat ir iš jūsų tinklo."
+      },
+      "authorizedClients": {
+        "label": "Autorizuoti klientai",
+        "description": "Klientų ID, galintys naudoti API. Pašalinkite vieną, kad atšauktumėte jo prieigą."
+      },
+      "secret": {
+        "label": "Žetono slaptažodis",
+        "description": "Pasirašo prieigos žetonus; jį pakeitus visi klientai bus išsijungti. Sukuriamas, kai yra tuščias."
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "Atkūrimo juosta",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 kai kuriems naudotojams išbando naują atkūrimo juostą. Ta, kurios ji jums nepasirinko, veikia, tačiau joje nėra „Patinka“ mygtukų: ji siunčia juos tik už savo pasirinktą variantą.",
+        "options": {
+          "": "Svetainės pasirinkimas",
+          "classic": "Klasikinis",
+          "new": "Naujas"
+        }
+      },
+      "siteFlags": {
+        "label": "Funkcijų vėliavėlių viršijimai",
+        "description": "Vienas vėliavėlės įrašas per įrašą, formatu pavadinimas=reikšmė. Reikšmės išlaiko savo tipą: true arba false, skaičius, tekstas arba JSON objektams ir sąrašams. Nežinomi pavadinimai neturi jokio poveikio.",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "Beta gauna nuolat atnaujinamą „master“ versiją; stabili versija gauna versijas žymimus atnaujinimus."
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "Paverčia „music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com“ nuorodas į įprastas nuorodas."
+      },
+      "stripSIFromSharedLinks": {
+        "description": "Pašalina YTM sekimo parametrą iš nuorodų, nukopijuotų naudojant dalijimosi langą."
+      },
+      "forceSmtc": {
+        "description": "Pakeičia „Chromium“ medijos sesiją vietine sistemos medijos valdymo sistema."
+      },
+      "useYtmIcons": {
+        "description": "Langas, sistemos dėklas ir „Apie“ grafika naudoja YTM logotipą užuot naudojus „Pear Desktop“ logotipą."
+      },
+      "hideDislikeButton": {
+        "description": "Paslėpti galima tik senąjame atkūrimo juostoje."
+      },
+      "hideVideoCaptions": {
+        "description": "Paslepia atkūrimo įrenginio titrų mygtuką; jau įjungti titrai ir toliau rodomi."
+      },
+      "overrideUserAgent": {
+        "description": "Praneša „\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063“, kad tai yra „Chrome“, o ne „Electron“ programa. „Google“ prisijungimo sistema visada mato programą tokia, kokia ji iš tikrųjų yra."
+      },
+      "flags": {
+        "label": "Lengvesnė „\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063“ sąsaja",
+        "description": "Išjungia sunkesnes „\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063“ grafikos, judėjimo ir sąrašų vaizdavimo funkcijas. Jūsų paties vėliavėlės nustatymai vis tiek turi pirmenybę."
+      },
+      "css": {
+        "label": "Išjungia animacijas ir foninio vaizdo nuskaidinimą",
+        "description": "Įterpia stiliaus lapą, kuris sustabdo animacijas ir perėjimus bei išjungia foninio vaizdo nuskaidinimą visoje sąsajoje."
+      },
+      "animations": {
+        "label": "Mažina animacijų apkrovą pagrindiniame gijoje",
+        "description": "Baigia išdėstymo animacijas, kurias „\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063“ vykdo pagrindiniame gijoje, vos tik jos prasideda."
+      },
+      "plugins": {
+        "label": "Neįkelia našios vizualinių papildinių",
+        "description": "Neįjungia aplinkos režimo atvaizdavimo dalies, nuskaidytos naršymo juostos ir vizualizatoriaus. Jų nustatymai išsaugomi."
+      },
+      "showButton": {
+        "description": "Išjunkite tai, kad šoninė juosta liktų tvarkinga; „Nustatymai“ vis tiek rasini „Parinktys › Nustatymai“ ir paspaudus Ctrl/Cmd+,."
+      },
+      "separateWindow": {
+        "description": "Atidaro atskirą nustatymų langą užuot atidaręs nustatymų skydelį programoje."
+      },
+      "removeBackdropBlur": {
+        "label": "Pašalinti nustatymų foninio neryškumo efektą",
+        "description": "Išjungia neryškumą už programos nustatymų skydelio, kol jis atviras. Kiti programos neryškumo efektai veikia toliau."
+      },
+      "restartOnConfigChanges": {
+        "description": "Visi nustatymų pakeitimai įgyvendinami iškart paleidus programą iš naujo, užuot laukus, kol tai padarysite patys."
+      },
+      "visualQuality": {
+        "label": "Apriboti vaizdo efektus",
+        "description": "Apriboja aplinkos švytėjimą iki 15 fps su mažesniu imtimi, o vizualizatorių – iki 30 fps. Vaizdas išlieka, tačiau su mažiau detalių."
+      },
+      "lightAdblock": {
+        "label": "Lengva skelbimų blokavimas",
+        "description": "Išlaiko „Nesekite mane“ tinklo blokavimą, tačiau neįgyvendina kosmetinių elementų slėpimo, kuris stebi puslapio DOM struktūrą."
+      },
+      "disableHeavyObservers": {
+        "label": "Neveikti foniniams DOM stebėtojams",
+        "description": "Išjungia nuolat veikiančius stebėtojus, naudojamus bendrinimo dialogo nuorodų valymui, neveiklumą primenančio pranešimo aktyvumui palaikyti, paslėptoms kontekstinio meniu parinktims, automatiniam „toast“ pranešimų uždarymui ir išpopinių langelių uždarymui keliuose įrenginiuose; įjungus šią parinktį, šios funkcijos nustoja veikti. Foninis atkūrimas tiek atveju išlieka apsaugotas."
+      },
+      "backgroundThrottle": {
+        "label": "Apriboti veikimą, kai programa paslėpta",
+        "description": "Lėtina puslapio laikmačius ir animacijos kadrus, kol langas yra paslėptas arba sumažintas. Foninės integracijos atnaujinamos rečiau."
+      },
+      "ecoPolling": {
+        "label": "Atsipalaidavęs apklausimas",
+        "description": "Rečiau tikrina tylos laikotarpį, sklandų perėjimą, atkūrimo būklę ir puslapio eiles. Pokyčiai gali įsigalioti šiek tiek vėliau."
+      },
+      "noLiveThemeWatch": {
+        "label": "Krauti temas tik paleidžiant",
+        "description": "Nustova stebėti temų aplanką dėl pakeitimų; temų pakeitimai įsigalios per kitą paleidimą arba pasirinkus temą."
+      },
+      "aggressiveMemoryRelease": {
+        "label": "Atsakyti atmintį sumažinus langą",
+        "description": "Išmeta iš puslapio išdekoduotų vaizdų ir šriftų talpyklės, kai langas sumažinamas, o ne tik kai jis paslėptas sistemos dėkle."
+      },
+      "lowMemory": {
+        "label": "Mažos atminties sklandus perėjimas",
+        "description": "Neišsaugo kitos dainos į atmintį; vietoj to sklandaus perėjimo metu transliuojama jos pabaiga. Perėjimo metu gali atsirasti strigčių."
+      }
+    },
+    "sections-label": "Nustatymų skirsniai",
+    "show-config": "Rodyti config.json",
+    "restart-plugin-hint": "Įjungimas arba išjungimas įsigalios po perkrovimo",
+    "error-pill": "klaida",
+    "configure": "Konfigūruoti {{name}}",
+    "enable": "Įjungti {{name}}",
+    "add": "Pridėti",
+    "remove": "Pašalinti {{item}}",
+    "entry": "įrašas {{number}}",
+    "decrease": "Sumažinti {{label}}",
+    "increase": "Padidinti {{label}}",
+    "shortcut-recording": "Paspauskite klavišus…",
+    "shortcut-unset": "Nenustatyta",
+    "shortcut-hint": "Spustelėkite, tada paspauskite klavišų derinį. Backspace išvalo, Escape atšaukia.",
+    "open": "Pear Desktop nustatymai",
+    "open-hint": "Pear Desktop nustatymai (Ctrl+,)",
+    "api-server-status": "Klausosi adresu {{address}} · API dokumentacija adresu {{address}}/swagger",
+    "blocks": {
+      "tray": "Sistemos dėžutė",
+      "title-bar": "Pavadinimo juosta",
+      "api-server": "API serveris",
+      "updates": "Atnaujinimai",
+      "configuration": "Konfigūravimas",
+      "settings-menu": "Nustatymų meniu"
+    },
+    "toggle-devtools": "Įjungti/išjungti kūrėjo įrankius",
+    "language-sync": {
+      "label": "Sinchronizuoti kalbą",
+      "from": "Iš „\u0059\u006f\u0075\u0054\u0075\u0062\u0065“",
+      "to": "Į „\u0059\u006f\u0075\u0054\u0075\u0062\u0065“"
+    },
+    "themes": {
+      "description": "Temos yra aplankai temų kataloge, kurių kiekvienas turi theme.json manifestą. Pasirinkite vieną čia arba skiltyje Parinktys › Tema.",
+      "empty": "Temų aplankų dar nėra. Sukurkite vieną temų aplanke arba importuokite CSS failą.",
+      "js-blocked": "Šios temos skriptas yra blokuojamas, kol jo neleidsite. Temų skriptai vykdomi su visu prieiga prie programos.",
+      "allow": "Leisti vykdyti skriptą",
+      "declined": "Temos skriptui nebuvo leista vykdyti.",
+      "author": "kurėjas {{author}}",
+      "no-variables": "Šios temos paletėje nėra kintamųjų, kuriuos būtų galima redaguoti."
+    },
+    "plugin-categories": {
+      "playback": "Atkūrimas",
+      "audio": "Garso įrašas",
+      "interface": "Sąsaja",
+      "lyrics": "Tekstai",
+      "integrations": "Integracijos",
+      "system": "Sistema",
+      "other": "Kita"
+    },
+    "boot-failed": {
+      "title": "Nepavyko įkelti nustatymų",
+      "message": "Nustatymų langas negalėjo būti paleistas: {{error}}",
+      "reload": "Įkelti iš naujo"
+    },
+    "audio-device": {
+      "system-default": "Sistemos numatytasis",
+      "unnamed": "Išvestis {{number}}",
+      "refresh": "Atnaujinti įrenginius"
     }
   }
 }

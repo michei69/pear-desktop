@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "Tókst ekki að framkvæma tengiforrit {{pluginName}}::{{contextName}}",
-        "executed-at-ms": "Tengiforrit {{pluginName}}::{{contextName}} var framkvæmd í {{ms}}ms",
-        "initialize-failed": "Tókst ekki að frumstilla tengiforrit \"{{pluginName}}\"",
-        "load-all": "Er að hlaða öllum tengiforritum",
-        "load-failed": "Tókst ekki að hlaða tengiforritinu \"{{pluginName}}\"",
-        "loaded": "Tengiforrit \"{{pluginName}}\" hlaðið",
-        "unload-failed": "Tókst ekki að afhlaða tengiforritinu \"{{pluginName}}\"",
-        "unloaded": "Tengiforrit „{{pluginName}}“ óhlaðin"
-      }
-    }
-  },
   "language": {
     "code": "is",
     "local-name": "Íslenska",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "Lokið við hleðslu. DevTools opnuð"
-      },
-      "i18n": {
-        "loaded": "i18n hlaðið"
-      },
-      "second-instance": {
-        "receive-command": "Fengið skipun yfir prótókoll: \"{{command}}\""
-      },
-      "theme": {
-        "css-file-not-found": "CSS skrá \"{{cssFile}}\" er ekki til, er að hunsa"
-      },
       "unresponsive": {
         "details": "Viðbragðslaust Villa!\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "Er að hreinsa forritabúfera"
-      },
-      "window": {
-        "tried-to-render-offscreen": "Gluggi reyndi að birta utan skjás, gluggastærð={{windowSize}}, skjástærð={{displaySize}}, stöðu={{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "Seinna",
           "restart-now": "Endurræsa Núna"
-        },
-        "detail": "\"{{pluginName}}\" tengiforrit þarfnast endurræsingar til að taka gildi",
-        "message": "\"{{pluginName}}\" þarf að endurræsa",
-        "title": "Endurræsa Krafist"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "Við biðjumst velvirðingar á óþægindunum! vinsamlegast veldu hvað á að gera:",
         "message": "Umsóknin svarar ekki",
-        "title": "Gluggi er svarar ekki",
-        "details": "Ástæða: {{error}}"
+        "title": "Gluggi er svarar ekki"
       },
       "update-available": {
         "buttons": {
           "disable": "Gera Uppfærslur Óvirkar",
-          "download": "Sækja",
-          "ok": "Í lagi"
+          "ok": "Í lagi",
+          "install": "Sækja og setja upp",
+          "release": "Sjá útgáfu"
         },
         "detail": "Ný útgáfa er fáanleg og hægt er að hlaða henni niður á {{downloadLink}}",
         "message": "Ný útgáfa er fáanleg",
@@ -98,6 +63,24 @@
         "detail": "Að fara aftur getur endurstillt sumar stillingar: að fara úr nýrri útgáfu í eldri keyrir engar yfirfærslur og getur skilið nýrri stillingar ólæsilegar.",
         "confirm": "Fara á stöðuga útgáfu",
         "cancel": "Hætta við"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "Endurræsa núna",
+          "later": "Síðar"
+        },
+        "title": "Uppfærsla sótt",
+        "message": "Útgáfa {{version}} hefur verið sótt.",
+        "detail": "Endurræstu forritið til að setja upp uppfærsluna."
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "Í lagi",
+          "release": "Sjá útgáfu"
+        },
+        "title": "Tók ekki að sækja uppfærsluna",
+        "message": "Það tókst ekki að sækja uppfærsluna.",
+        "detail": "Þú getur sótt uppfærsluna handvirkt af útgáfusíðunni á GitHub."
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "Farðu til baka",
           "go-forward": "Farðu áfram",
           "quit": "Útganga",
-          "restart": "Endurræstu Forritið",
-          "open-settings": "Opna stillingar"
+          "restart": "Endurræstu Forritið"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "Stilla umboð",
                 "prompt": {
-                  "label": "Sláðu inn umboðsfang: (skilið eftir autt til að slökkva á)",
-                  "placeholder": "Dæmi: SOCKS5://127.0.0.1:9999",
-                  "title": "Stilla umboð"
+                  "placeholder": "Dæmi: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "Breyta DevTools",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "Alltaf á toppnum",
-          "auto-update": "Sjálfvirk Uppfærsla",
           "hide-menu": {
-            "dialog": {
-              "message": "Valmyndin verður falin við næstu ræsingu, notaðu [Alt] til að sýna hana (eða bakaðu við [`] ef þú notar valmynd í forriti)",
-              "title": "Fela Valmynd Virkjuð"
-            },
             "label": "Fela Valmynd"
           },
           "language": {
-            "dialog": {
-              "message": "Tungumáli verður breytt eftir endurræsingu",
-              "title": "Tungumáli Breytt"
-            },
-            "label": "Tungumál",
-            "submenu": {
-              "to-help-translate": "Viltu hjálpa til við að þýða? Smellið hér",
-              "sync": {
-                "label": "Samstilla tungumál",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Frá \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Til \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "Tungumáli ekki breytt",
-                    "message": "Tungumálið eða svæðisstillingin er ekki til í forritinu ennþá."
-                  }
-                }
-              }
-            }
+            "label": "Tungumál"
           },
           "resume-on-start": "Haltu áfram síðasta lagi þegar forritið byrjar",
           "single-instance-lock": "Eittdæmilás",
@@ -175,19 +130,7 @@
             "label": "Upphafssíða",
             "unset": "Ósetja"
           },
-          "tray": {
-            "label": "Bakki",
-            "submenu": {
-              "disabled": "Fötluð",
-              "enabled-and-hide-app": "Bakki virkt, og fela forritsgluggi",
-              "enabled-and-show-app": "Virkjað og sýna forrit",
-              "play-pause-on-click": "Spila/hlé við smell",
-              "move-to-current-desktop": "Færa á núverandi sýndarskjáborð við birtingu",
-              "force-white-icons": "Þvinga notkun hvítra tákna"
-            }
-          },
           "visual-tweaks": {
-            "label": "Sjónrænaraðlögun",
             "submenu": {
               "like-buttons": {
                 "default": "Sjálfgefinn",
@@ -198,14 +141,6 @@
               },
               "remove-upgrade-button": "Fjarlægja uppgræðartakkan",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Hætta við",
-                    "remove": "Fjarlægja"
-                  },
-                  "remove-theme": "Ertu viss um að þú viljir fjarlægja þetta sérsniðna þema?",
-                  "remove-theme-message": "Þetta mun fjarlægja sérsniðna þema"
-                },
                 "label": "Þema",
                 "submenu": {
                   "import-css-file": "Flytja inn sérsniðna CSS skrá",
@@ -214,7 +149,6 @@
                     "label": "Litir"
                   },
                   "presets": {
-                    "label": "Forstillingar",
                     "default": "Sjálfgefið",
                     "custom": "Sérsniðið"
                   },
@@ -225,7 +159,6 @@
               "custom-window-title": {
                 "label": "Sérsniðinn gluggatitill",
                 "prompt": {
-                  "label": "Sláðu inn sérsniðinn gluggatitil (skilið eftir autt til að slökkva)",
                   "placeholder": "Dæmi: {{applicationName}}"
                 }
               },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "Uppfærslur",
-            "check": "Athuga með uppfærslur",
             "auto-update": "Athuga sjálfkrafa með uppfærslur",
             "channel": {
               "label": "Uppfærslurás",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "Deildir hlekkir",
             "submenu": {
               "strip-music": "Fjarlægja 'music.'",
               "strip-si": "Fjarlægja '&si='"
             }
-          }
+          },
+          "keep-shuffle": "Halda áfram að blanda",
+          "settings": "Stillingar"
         }
       },
       "plugins": {
-        "enabled": "Virkt",
-        "label": "Tengiforrit",
-        "new": "NÝR"
+        "label": "Tengiforrit"
       },
       "view": {
         "label": "Útsýni",
@@ -282,7 +212,8 @@
       "like": "eins",
       "dislike": "Ósætti",
       "unlike": "ólíkt",
-      "undislike": "Ólíkt"
+      "undislike": "Ólíkt",
+      "hide": "Fela glugga"
     },
     "themes": {
       "consent": {
@@ -292,28 +223,26 @@
         "allow": "Keyra þetta þema",
         "cancel": "Hætta við"
       }
+    },
+    "error-page": {
+      "message": "Það tekst ekki að hlaða inn {{applicationName}}… Er tenging við internetið brotin?",
+      "retry": "Reyna aftur"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Ef auglýsing spilar slökknar hún á hljóðinu og stillir spilunarhraðann á 16x",
-      "name": "Auglýsingahraða"
-    },
     "album-actions": {
       "description": "Bætir Ódíslika, Mislíkt, Líkt, og Ólíkt til að nota þetta á öll lög á spilunarlista eða albúm",
-      "name": "Albúmsaðgerðir"
+      "name": "Albúmsaðgerðir",
+      "like": "Líka öllu",
+      "unlike": "Fjarlægja allar líkanir",
+      "dislike": "Ólíka öllu",
+      "undislike": "Fjarlægðu allar ódáðir",
+      "progress": "{{action}} ({{pending}} af {{total}})",
+      "loading": "Hleð fulla listann… ({{loaded}} lag)",
+      "too-long": "Listinn er of langur til að hlaðast inn í heild. Skrunaðu niður á endann og prófaðu aftur."
     },
     "album-color-theme": {
       "description": "Beitir kraftmikið þema og sjónrænum áhrifum sem byggjast á litavali albúmsins",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "Litablöndunarhlutfall",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "Virkja leitarstikuþema"
-      },
       "name": "Albúmlitaþema",
       "settings": {
         "ratio": {
@@ -322,55 +251,106 @@
         "enableSeekbar": {
           "label": "Virkja leitarstikuþema"
         }
+      },
+      "menu": {
+        "open": "Litasnið albumsins…"
       }
     },
     "ambient-mode": {
       "description": "Beitir lýsingaráhrifum með því að varpa mildum litum úr myndbandinu í bakgrunn skjásins",
+      "name": "Umhverfishamur",
       "menu": {
-        "blur-amount": {
-          "label": "Þokuupphæð",
-          "submenu": {
-            "pixels": "{{blurAmount}} pixlum"
-          }
-        },
-        "buffer": {
-          "label": "Stuðpúði",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "Ógegnsæi",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "Stillingar fyrir umhverfislag"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "Sléttleiki yfirgangs",
+          "description": "Hversu lengur það tekur ljósglórann að fylgja myndbandinu."
         },
         "quality": {
-          "label": "Gæði",
-          "submenu": {
-            "pixels": "{{quality}} pixlum"
-          }
+          "label": "Gæði"
         },
         "size": {
-          "label": "Sæði",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "Stærð"
+        },
+        "buffer": {
+          "label": "Rammafrekvensi"
+        },
+        "opacity": {
+          "label": "Gagnsæi"
+        },
+        "blur": {
+          "label": "Óskýrleiki"
+        },
+        "fullscreen": {
+          "label": "Fylltu gluggann",
+          "description": "Leyfðu ljósglóra myndbandsins að ná yfir alla spilarasíðuna."
+        },
+        "extendSidebar": {
+          "label": "Lengdu út fyrir hliðarstikuna",
+          "description": "Leyfðu ljósglórann að renna undir hliðarstikuna í stað þess að vera við hlið hennar og fjarlægðu bakgrunn hennar."
+        },
+        "style": {
+          "label": "Stíll",
+          "description": "Veldu hvernig umhverfisljósið er teiknað.",
+          "options": {
+            "standard": "Staðlaður",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "Slétt umskipti",
-          "submenu": {
-            "during": "Meðan á {{interpolationTime}} s"
+        "barDetection": {
+          "label": "Hlýst ekki að svörtum línum",
+          "description": "Hleypur svörtum letterbox- og pillarbox-línum yfir þegar ambilight er teiknað."
+        },
+        "brightness": {
+          "label": "Ljósstyrkur"
+        },
+        "contrast": {
+          "label": "Munur"
+        },
+        "saturation": {
+          "label": "Litastyrkur"
+        },
+        "theme": {
+          "label": "Tema",
+          "description": "Litur sem blandaður er yfir ambilight til að halda síðunni lesanlegri.",
+          "options": {
+            "auto": "Sjálfvirkt",
+            "light": "Ljóst",
+            "dark": "Dökkt"
           }
         },
-        "use-fullscreen": {
-          "label": "Er að nota fullskjár"
+        "dimming": {
+          "label": "Dimming",
+          "description": "Hversu sterkt temaliturinn þekur ambilight."
+        },
+        "fadeStart": {
+          "label": "Upphaf útfadingar",
+          "description": "Hvar ambilight byrjar að dofna að jaðrum síðunnar (100%: engin útfading)."
+        },
+        "fadeCurve": {
+          "label": "Útfadingarkúrla",
+          "description": "Form útfadingarinnar að jaðrum síðunnar."
+        },
+        "fadeIn": {
+          "label": "Lengd innfadingar"
+        },
+        "sync": {
+          "label": "Samstilling",
+          "description": "Afkóðað: einur tímari. Skjár: endurnýjun skjáins. Myndband: eigin rammasóknir myndbandsins.",
+          "options": {
+            "decoded": "Afkóðað",
+            "display": "Sýning",
+            "video": "Myndband"
+          }
+        },
+        "energySaver": {
+          "label": "Spara orku við kyrrstæð myndbönd",
+          "description": "Hleypir endurmálunum yfir þegar myndrömm myndbandsins breytist ekki."
         }
-      },
-      "name": "Umhverfishamur"
+      }
     },
     "api-server": {
-      "description": "Bætir API netþjóni til að stjórna spilaranum",
       "dialog": {
         "request": {
           "buttons": {
@@ -378,7 +358,8 @@
             "deny": "Óleyfa"
           },
           "message": "Leyfa {{ID}} ({{origin}}) að aðganga API-ið?",
-          "title": "API heimildarbeiðni"
+          "title": "API heimildarbeiðni",
+          "detail": "Þú getur afturkallað aðganginn í stillingum API-netþjónsins."
         }
       },
       "menu": {
@@ -400,18 +381,15 @@
           "label": "Tengi"
         },
         "https": {
-          "label": "HTTPS og skilríki",
           "submenu": {
             "enable-https": {
               "label": "Virkja HTTPS"
             },
             "cert": {
-              "label": "Skilríkjaskrá (.crt/.pem)",
-              "dialogTitle": "Veldu HTTPS skilríkjaskrá"
+              "label": "Skilríkjaskrá (.crt/.pem)"
             },
             "key": {
-              "label": "Einkalykilskrá (.key/.pem)",
-              "dialogTitle": "Veldu HTTPS einkalykilskrá"
+              "label": "Einkalykilskrá (.key/.pem)"
             }
           }
         },
@@ -419,52 +397,58 @@
           "label": "MCP-þjónn",
           "description": "Þjónar v2 API sem MCP-verkfærum á /mcp. Notar sömu auðkenningu og restin af API."
         }
-      },
-      "name": "API-Netþjónn [Beta]",
-      "prompt": {
-        "hostname": {
-          "label": "Sláðu inn hýsitölvunafnið (eins og 0.0.0.0) fyrir API-netþjónninn:",
-          "title": "Hýsitölvunafn"
-        },
-        "port": {
-          "label": "Sláðu inn tengið fyrir API-netþjónninn:",
-          "title": "Tengi"
-        }
-      },
-      "settings": {
-        "choose-file": "Velja skrá…"
       }
     },
     "audio-compressor": {
       "description": "Notaðu þjöppun á hljóð (lækkar hljóðstyrk háværustu hluta merkis og hækkar hljóðstyrk í mýkstu hlutunum)",
       "name": "Hljóðþjöppu",
       "menu": {
-        "auto-track-gain": "Sjálfvirkur lagstyrkur (magnar hljóðlát lög)",
-        "maximum-gain": {
-          "label": "Hámarksstyrking"
+        "auto-track-gain": "Sjálfvirkur lagstyrkur (magnar hljóðlát lög)"
+      },
+      "settings": {
+        "threshold": {
+          "label": "Markgildi"
+        },
+        "ratio": {
+          "label": "Hlutfall"
+        },
+        "knee": {
+          "label": "Ogn"
+        },
+        "attack": {
+          "label": "Árás"
+        },
+        "release": {
+          "label": "Losun"
+        },
+        "autoTrackGain": {
+          "label": "Jafna hávaða laganna",
+          "description": "Hækka hljóðstyrk hljóðlátra laga um það gildi sem YTM skýrir fyrir þau eftir þjöppun."
+        },
+        "maxTrackGainDb": {
+          "label": "Hámarkshækking",
+          "description": "Hækka lag aldrei meira en þetta."
         }
       }
     },
     "blur-nav-bar": {
       "description": "Gerir leiðsögustikuna gagnsæja og óskýrt",
-      "name": "Þoka Leiðsagnarstika"
-    },
-    "bypass-age-restrictions": {
-      "description": "Framhjá aldursstaðfestingu Music Player",
-      "name": "Farið Framhjá Aldurstakmörkunum"
+      "name": "Þoka Leiðsagnarstika",
+      "settings": {
+        "blur": {
+          "label": "Óskýringarradíus"
+        },
+        "opacity": {
+          "label": "Gagnsæi bakgrunns"
+        }
+      }
     },
     "captions-selector": {
       "description": "Skjátextavali fyrir {{applicationName}} hljóðrásir",
-      "menu": {
-        "autoload": "Veldu sjálfkrafa síðast notaða myndatexta",
-        "disable-captions": "Engir skjátextar sjálfgefið"
-      },
       "name": "Yfirskriftarval",
       "prompt": {
         "selector": {
-          "label": "Núverandi tungumál skjátexta: {{language}}",
-          "none": "Enginn",
-          "title": "Veldu tungumál fyrir skjátexta"
+          "none": "Enginn"
         }
       },
       "templates": {
@@ -477,49 +461,55 @@
       },
       "settings": {
         "autoload": {
-          "label": "Veldu sjálfkrafa síðast notaða myndatexta"
+          "label": "Veldu sjálfkrafa síðast notaða myndatexta",
+          "description": "Virkjar valda tungumálið fyrir hvert hljóðspor sem hefur það."
         },
         "disableCaptions": {
           "label": "Engir skjátextar sjálfgefið"
+        },
+        "lastCaptionsCode": {
+          "label": "Valda tungumál",
+          "description": "Tungumálkóði, sem er geymdur þegar þú velur undirtexta.",
+          "placeholder": "en"
         }
-      }
-    },
-    "compact-sidebar": {
-      "description": "Stilltu hliðarstikuna alltaf í þétta stillingu",
-      "name": "Fyrirferðarlítillhliðarstika"
+      },
+      "menu": {
+        "settings": "Undirtextastillingar"
+      },
+      "heading": "Undirtextar"
     },
     "crossfade": {
       "description": "Krossfæra á milli lög",
-      "menu": {
-        "advanced": "Háþróaður"
-      },
       "name": "Krossfæra [Prófunarútgáfa]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "Dvína í lengd (ms)",
-            "fade-out-duration": "Dvína út lengd (ms)",
-            "fade-scaling": {
-              "label": "Fölunarskala",
-              "linear": "Línulegt",
-              "logarithmic": "Logaritmískt",
-              "equal-power": "Jafnt afl"
-            },
-            "seconds-before-end": "Krossfæra N sekúndum fyrir enda"
-          },
-          "title": "Krossfæravalkosti"
-        }
+      "menu": {
+        "options": "Valkostir fyrir þversleytingu"
       },
       "settings": {
-        "fade-in": "Innfelling",
-        "fade-out": "Útfelling",
-        "seconds-before-end": "Byrja fyrir enda",
-        "fade-scaling": "Skölun innfellingar",
-        "scaling": {
-          "linear": "Línuleg",
-          "logarithmic": "Lógaritmísk"
+        "fadeInDuration": {
+          "label": "Innsleyting"
         },
-        "seconds-before-end-description": "Sekúndur fyrir enda lags þegar krossfelling yfir í næsta lag hefst"
+        "fadeOutDuration": {
+          "label": "Útsleyting"
+        },
+        "secondsBeforeEnd": {
+          "label": "Stytta yfir á næsta lag",
+          "description": "Sekúndur fyrir endann; yfirfærslan á næsta lag fer fram þar."
+        },
+        "fadeScaling": {
+          "label": "Sleytingarkúrla",
+          "options": {
+            "linear": "Línuleg",
+            "logarithmic": "Logaritmsk (hljómar jafnt)",
+            "equalPower": "Jafn afl (engin lækkun milli laga)"
+          }
+        },
+        "dynamicRange": {
+          "label": "Logaritmskt bil"
+        },
+        "streamUrlOnly": {
+          "label": "Notaðu streymis-URL alltaf",
+          "description": "Sækir aldrei heilt lag niður í minni. Vafrinn streymir því í staðinn. Gildir um nýlega hlaðið lög."
+        }
       }
     },
     "disable-autoplay": {
@@ -530,27 +520,20 @@
       "name": "Slökkva á sjálfvirkri spilun",
       "settings": {
         "applyOnce": {
-          "label": "Á aðeins við ræsingu"
+          "label": "Á aðeins við ræsingu",
+          "description": "Hættir aðeins fyrsta laginu eftir að forritið hefst og spilar svo eðlilega."
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "Reyndi að tengja við virka tengingu",
         "connected": "Tengdur við Discord",
         "disconnected": "Aftengdur frá Discord"
       },
       "description": "Sýndu vinum þínum hvað þú hlustar á með Rík Nærvera",
       "menu": {
-        "auto-reconnect": "Sjálfvirk endurtengja",
         "clear-activity": "Hreinsa virkni",
-        "clear-activity-after-timeout": "Hreinsa virkni eftir tímamörk",
-        "connected": "Tengt",
-        "disconnected": "Aftengt",
-        "hide-duration-left": "Fela tímalengd til vinstri",
-        "hide-github-button": "Fela GitHub tengilhnapp",
         "play-on-application": "Spilaðu á {{applicationName}}",
-        "set-inactivity-timeout": "Stilltu tímamörk fyrir óvirkni",
         "set-status-display-type": {
           "label": "Stöðutexti",
           "submenu": {
@@ -561,12 +544,6 @@
         }
       },
       "name": "Discord Rík Nærvera",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "Sláðu inn óvirknitíma eftir sekúndur:",
-          "title": "Stilltu tímamörk fyrir óvirkni"
-        }
-      },
       "settings": {
         "auto-reconnect": "Sjálfvirk endurtenging",
         "activity-timeout-enabled": "Hreinsa viðveru þegar pásað er",
@@ -574,10 +551,12 @@
         "hide-github-button": "Fela hnappinn „Skoða á GitHub“",
         "hide-duration-left": "Fela tímann sem eftir er",
         "autoReconnect": {
-          "label": "Sjálfvirk endurtenging"
+          "label": "Sjálfvirk endurtenging",
+          "description": "Tengist sjálfkrafa þegar Discord hefst eða endurhefst."
         },
         "activityTimeoutEnabled": {
-          "label": "Hreinsa viðveru þegar pásað er"
+          "label": "Hreinsa viðveru þegar pásað er",
+          "description": "Fjarlægir virkni þegar upplegging er áfram í biðstöðu."
         },
         "activityTimeoutSeconds": {
           "label": "Hreinsa eftir"
@@ -597,91 +576,306 @@
             "name": "Hlustar á {{applicationName}}",
             "state": "Hlustar á {artist}",
             "details": "Hlustar á {song title}"
+          },
+          "description": "Hvað stöðan þinnar í meðlimalistanum sýnir eftir gerð virkni."
+        },
+        "activityType": {
+          "label": "Gerð virkni",
+          "options": {
+            "listening": "Að hlusta á",
+            "playing": "Að spila",
+            "watching": "Að horfa á"
           }
+        },
+        "hideWhenPaused": {
+          "label": "Fela þegar virkni er í biðstöðu"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "Hreinsa virkni"
+          "label": "Hreinsa virkni",
+          "description": "Fjarlægir virkni þar til næsta lag byrjar eða upplegging tekur aftur til."
+        },
+        "connect": {
+          "label": "Tengjast",
+          "description": "Tengist Discord núna í stað þess að bíða eftir næsta endurtilraun."
         }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "Í lagi"
-            },
-            "message": "Úff! Afsakið, niðurhal mistókst…",
-            "title": "Villa við niðurhal!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "Í lagi"
-            },
-            "detail": "({{playlistSize}} lög)",
-            "message": "Að sækja lagalista {{playlistTitle}}",
-            "title": "Niðurhal byrjað"
-          }
-        },
         "feedback": {
-          "conversion-progress": "Umbreyting: {{percent}}%",
-          "converting": "Er að umbreytir…",
-          "done": "Búið: {{filePath}}",
-          "download-info": "Er að niðurhal {{artist}} - {{title}} [{{videoId}}",
-          "download-progress": "Niðurhal: {{percent}}%",
-          "downloading": "Er að niðurhal…",
-          "downloading-counter": "Er að niðurhal {{current}}/{{total}}…",
-          "downloading-playlist": "Er að niðurhal spilunarlisti \"{{playlistTitle}}\" - {{playlistSize}} lög ({{playlistId}})",
-          "error-while-downloading": "Villa við niðurhal \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Mappan {{playlistFolder}} er þegar til",
-          "getting-playlist-info": "Sækir upplýsingar um spilunarlista…",
-          "loading": "Er að hlaða.…",
-          "playlist-has-only-one-song": "Spilunarlista hefur aðeins eitt atriði, það er verið að hlaða því niður beint",
-          "playlist-id-not-found": "Ekkert auðkenni spilunarlista fannst",
           "playlist-is-empty": "Spilunarlistinn er tómur",
-          "playlist-is-mix-or-private": "Villa við að fá upplýsingar um spilunarlista: Gakktu úr skugga um að þetta sé ekki einkaspilunarlisti eða \"Mixað fyrir þig\"\n\n{{error}}",
-          "preparing-file": "Er að undirbúa skrá…",
-          "saving": "Er að vista…",
-          "trying-to-get-playlist-id": "Er að reyna að fá auðkenni spilunarlista: {{playlistId}}",
-          "video-id-not-found": "Myndband fannst ekki",
-          "writing-id3": "Að skrifa ID3 tög…",
           "ffmpeg-missing": "FFmpeg fannst ekki. Settu FFmpeg upp og vertu viss um að `ffmpeg` sé á PATH til að sækja í þessu sniði."
         }
       },
       "description": "Niðurhalar MP3 / upprunahljóði beint úr viðmótinu",
       "menu": {
-        "choose-download-folder": "Veldu niðurhalsmöppu",
-        "download-finish-settings": {
-          "label": "Sækja þegar lokið",
-          "prompt": {
-            "last-percent": "Eftir x sekúndur",
-            "last-seconds": "Síðustu x sekúndur",
-            "title": "Stilla hvenær á að hlaða niður"
-          },
-          "submenu": {
-            "advanced": "Ítarlegri",
-            "enabled": "Virkt",
-            "mode": "Tímastilling",
-            "percent": "Hlutfall",
-            "seconds": "Sekúndur"
-          }
-        },
         "download-playlist": "Sækja spilunarlista",
-        "presets": "Forstillingar",
-        "skip-existing": "Slepptu núverandi skrám"
+        "download-album": "Sækja plötu"
       },
       "name": "Niðurhalari",
-      "renderer": {
-        "can-not-update-progress": "Ekki er hægt að uppfæra framvindu"
-      },
       "templates": {
         "button": "Sækja"
       },
       "settings": {
-        "finish-folder": "Mappa fyrir niðurhal sem er lokið",
-        "finish-folder-description": "Láttu autt til að nota niðurhalsmöppuna hér fyrir ofan."
+        "format": {
+          "label": "Snið",
+          "options": {
+            "mp3": "MP3 (best samrýmanlegt)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (best gæði miðað við stærð)",
+            "source": "Eins og streymt (engin umbreyting)",
+            "custom": "Sérsniðið"
+          }
+        },
+        "template": {
+          "label": "Skráarnafn",
+          "description": "yt-dlp-úttaksmynstur, t.d. %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "Settu plötur og spilunarlistana í eigin möppu"
+        },
+        "skipExisting": {
+          "label": "Sleppu lögum sem eru þegar sótt"
+        },
+        "squareCover": {
+          "label": "Skera umslagsmyndina í ferhyrning"
+        },
+        "autoDownload": {
+          "label": "Sækja allt sem ég hlusta á",
+          "description": "Safnar hverju lagi skömmu áður en það endar."
+        },
+        "autoDownloadSeconds": {
+          "label": "…svona lengi fyrir endann"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "Stig til yt-dlp-forritsins.",
+          "placeholder": "Fannst sjálfkrafa"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "Stig til ffmpeg eða mappar þess; yt-dlp þarf það til að umbreyta hljóði.",
+          "placeholder": "Fannst sjálfkrafa"
+        },
+        "downloadFolder": {
+          "label": "Niðurhalarmappa",
+          "description": "Skilðu þetta tómt til að nota niðurhalarmappuna þína, eins og pear-desktop.",
+          "placeholder": "Niðurhal"
+        },
+        "playlistMaxItems": {
+          "label": "Flest lög á spilaralista",
+          "description": "0 þýðir engin takmörkun."
+        },
+        "autoDownloadMode": {
+          "label": "Þegar",
+          "options": {
+            "seconds": "Nálægt lokum",
+            "percent": "Þegar hluti hefur verið spilaður"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…þegar svona mikið hefur verið spilað"
+        },
+        "autoDownloadFolder": {
+          "label": "Mappa fyrir þessi",
+          "description": "Skilðu þetta tómt til að nota niðurhalarmappuna.",
+          "placeholder": "Niðurhalarmappan"
+        },
+        "customArgs": {
+          "label": "ffmpeg-argument",
+          "description": "Send til ffmpeg við umbreytingu, t.d. -b:a 320k.",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "Viðbót",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis eða wav; ef reiturinn er tómur er streymisformið varðveitt.",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "Sækja með reikningnum mínum",
+          "description": "Gerir niðurhölum kleift að ná aðgangi að einkareknum spilalistum, lögum sem þér líkar og lögum með aldurstakmörkunum, rétt eins og pear-desktop gerði."
+        },
+        "engine": {
+          "label": "Sækja með",
+          "description": "Innbyggði niðurhalsforritið þarf ekkert annað forrit; yt-dlp tekur við lögum sem það getur ekki nálgast. Sérsniðna formið notar alltaf yt-dlp.",
+          "options": {
+            "auto": "Fyrst innbyggð, svo yt-dlp",
+            "yt-dlp": "Aðeins yt-dlp"
+          }
+        },
+        "lyrics": {
+          "label": "Bæta texta við skrárnar",
+          "description": "Notar raðfylgju veitenda synced-lyrics þegar hún er tiltæk, og síðan LRCLib. Aðeins innbyggða niðurhalsforritið bætir texta við."
+        },
+        "lyricsFile": {
+          "label": "Einnig vista samstilltan texta sem .lrc-skrá við hlið lagins"
+        },
+        "archive": {
+          "label": "…jafnvel þegar skrárnar hafa verið endurnafngreindar",
+          "description": "Mun hvað varðveitt var í möppu eftir lagum, í lista þar (niðurhalsgeymsla yt-dlp)."
+        },
+        "replayGain": {
+          "label": "Bæta ReplayGain-merkingum við",
+          "description": "Mælir hávaða hvers lags svo spilarar geti jafnað hann; hljóðið verður óbreytt. Fyrir MP3 og Opus með innbyggða niðurhalsforritinu."
+        },
+        "notifyWhenHidden": {
+          "label": "Ávarpa mig þegar niðurhali lýkur meðan glugginn er faldur"
+        },
+        "offline": {
+          "label": "Spila niðurhallað lög án nettengingar",
+          "description": "Niðurhalssíðan í bókasafninu þínu spilar niðurhallað lög án internetsambands (lög sem innbyggða niðurhalsforritið varðveitir). Eigin Premium-niðurhölur vefsins hættu að virka þegar þetta er virkt."
+        },
+        "exportFiles": {
+          "label": "Varðveita lög í niðurhalsmöppunni",
+          "description": "Þegar þetta er slökkt halda niðurladduðu lagin í appinu, þar sem Niðurhalssíðan spilar þau án nettengingar þar til þú flytur þau út úr Niðurhalslistanum. Lög sem aðeins yt-dlp getur nálgast eru alltaf vistað í möppunni."
+        },
+        "showButton": {
+          "label": "Sýnir Niðurhalsliðann í hliðarstikunni",
+          "description": "Slökktu á þessu til að halda hliðarstikunni hreinni; Ctrl/Cmd+J og valmynd appins opna enn Niðurhalið."
+        },
+        "showPlayerButton": {
+          "label": "Sýnir niðurhalshnappinn í spilarastikunni",
+          "description": "Slökktu á þessu til að fela hnappinn við stjórnunareiningar spilarans; niðurhöl virka samt frá valmynd appins."
+        }
+      },
+      "errors": {
+        "starting": "niðurhalsforritið er enn að hefjast",
+        "nothing-playing": "ekkert er að spila",
+        "yt-dlp-not-found": "yt-dlp fannst ekki á “{{path}}”. Réttaðu leiðina í stillingunum eða tóma hana svo yt-dlp sé niðurlað sjálfkrafa.",
+        "ffmpeg-broken": "yt-dlp getur ekki notað niðurladda ffmpeg.",
+        "unsupported": "{{tool}} getur ekki verið niðurlað sjálfkrafa á þessum tölvu. Settu það upp sjálfur og tilgreindu leiðina í stillingum niðurhalsforritsins.",
+        "install-failed": "Tókst ekki að niðurhala {{tool}} ({{error}}).",
+        "offline": "Kannaðu nettenginguna þína og reyndu aftur.",
+        "manual": "Reyndu aftur síðar eða settu {{tool}} upp sjálfur og tilgreindu leiðina í stillingum niðurhalsforritsins.",
+        "ffmpeg-not-usable": "yt-dlp getur ekki notað ffmpeg á “{{path}}”. Réttaðu leiðina í stillingunum eða tóma hana.",
+        "update-missing": "yt-dlp hefur ekki verið niðurlað enn; það gerist í fyrsta sinn sem það þarf á því að halda.",
+        "update-external": "Þetta yt-dlp er {{source}}; uppfærðu það með sama hætti og það var sett upp."
+      },
+      "setup": {
+        "extracting": "Pakkar {{tool}} út…",
+        "verifying": "Kannar {{tool}}…",
+        "downloading": "Niðurlæður {{tool}}… {{percent}}%",
+        "toast": "Niðurlæður {{tool}}, sem er nauðsynlegt til að vista lög. Þetta gerist aðeins einu sinni.",
+        "both-missing": "yt-dlp og ffmpeg eru ekki sett upp; þau verða sótt fyrst þegar þú sækir lag.",
+        "missing": "{{tool}} er ekki sett upp; það verður sótt fyrst þegar þú sækir lag.",
+        "source-configured": "stillt í stillingunum",
+        "source-system": "sett upp á þessum tölvu",
+        "source-managed": "sótt sjálfkrafa",
+        "ready": "Notar yt-dlp {{version}} ({{ytDlpSource}}) og ffmpeg ({{ffmpegSource}}).",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "innbyggða ffmpeg",
+        "fallback-ready": "yt-dlp ({{source}}) tekur við þegar það tekst ekki",
+        "fallback-missing": "yt-dlp er sótt þegar það tekst ekki",
+        "ready-built-in": "Sækir með innbyggða niðurhalsforritinu og breytir með {{converter}}; {{fallback}}."
+      },
+      "progress": {
+        "converting": "Breytir „{{title}}“ – {{percent}}%",
+        "starting": "Byrjar „{{title}}“",
+        "downloading": "Sækir „{{title}}“ – {{percent}}%",
+        "queued": "{{count}} fleiri á biðlistanum"
+      },
+      "toast": {
+        "queued": "„{{title}}“ er á biðlistanum",
+        "cannot-download": "Tekst ekki að sækja: {{error}}",
+        "nothing-playing": "Spilaðu eitthvað til að sækja það",
+        "cancelled": "Niðurhal afbókast",
+        "failed": "Niðurhal mistókst: {{error}}",
+        "saved-many": "Safnað {{count}} lögum frá “{{title}}”",
+        "saved": "Safnað “{{title}}”",
+        "show": "Sýna",
+        "downloads": "Niðurhöl",
+        "cannot-export": "Ekki hægt að vista í möppunni: {{error}}"
+      },
+      "labels": {
+        "album": "plata",
+        "playlist": "spilunarlisti"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "Opna niðurhalsmöppuna"
+        },
+        "updateYtDlp": {
+          "label": "Uppfæra yt-dlp",
+          "description": "Leitar nú að nýrri útgáfu af yt-dlp (þegar niðurhalsforritið hefur niðurhalað hana)."
+        },
+        "cancel": {
+          "label": "Hætta öllum niðurhölum"
+        },
+        "openDownloads": {
+          "label": "Sýna niðurhöl"
+        },
+        "chooseFolder": {
+          "label": "Velja niðurhalsmöppu",
+          "description": "Býður upp á að velja möppu í stað þess að slá inn leiðina."
+        },
+        "chooseFinishFolder": {
+          "label": "Velja möppu fyrir sjálfvirkar niðurhöl",
+          "description": "Býður upp á að velja möppuna þar sem sjálfvirkar niðurhöl eru vistaðar í stað þess að slá inn leiðina."
+        }
+      },
+      "downloads": "Niðurhöl",
+      "popover": {
+        "show": "Sýna í möppu",
+        "time": {
+          "seconds": "{{count}} s",
+          "minutes": "{{count}} mín",
+          "hours": "{{hours}} klst. {{minutes}} mín."
+        },
+        "exporting": "Eftir að vista í niðurhalsmöppuna…",
+        "export": "Vista í niðurhalsmöppuna"
+      },
+      "page": {
+        "queue": "Niðurhalsraða"
+      },
+      "queue": {
+        "count": "{{done}} af {{total}}",
+        "waiting": "Bíður",
+        "downloading": "Niðurhal í gangi",
+        "paused": "Hætt",
+        "cancelled": "Niðurhal aflýst",
+        "failed": "Niðurhal mistókst",
+        "all-done": "Öllum niðurhölum lokið",
+        "empty": "Ekkert hefur verið sótt enn",
+        "failed-count": "{{count}} mistókst",
+        "waiting-count": "{{count}} fleiri í biðraðanum",
+        "view-all": "Sjá allt",
+        "resume-all": "Hefja allt á ný",
+        "pause-all": "Hæða allt",
+        "resume": "Hefja á ný",
+        "pause": "Hæða",
+        "dismiss": "Hunta frá",
+        "collapse": "Fela niðurhölfin",
+        "expand": "Sýna niðurhölfin",
+        "open-folder": "Opna möppu",
+        "legend": {
+          "download": "Sækja",
+          "convert": "Eftirvinnsla"
+        },
+        "retry-failed": "Reyna aftur ef mistókst",
+        "resume-hint": "Hefja á ný til að halda áfram",
+        "saved-one": "1 lag vistað",
+        "saved-many": "{{count}} lög vistuð",
+        "starting": "Byrjar",
+        "converting": "Að umbreyta",
+        "left": "{{time}} eftir",
+        "cancelled-short": "Hætt",
+        "failed-short": "Tókst ekki",
+        "retry": "Reyna aftur",
+        "remove": "Fjarlægja",
+        "cancel": "Hætta",
+        "album": "Plata",
+        "playlist": "Spilunarlisti",
+        "finished": "{{count}} lokið",
+        "hide": "Fela",
+        "show-finished": "Sýna",
+        "clear": "Hreinsa",
+        "in-app": "Í appinu",
+        "cancel-list": "Hætta við “{{title}}”",
+        "downloading-title": "Sækir {{title}}"
       }
     },
     "exponential-volume": {
@@ -690,24 +884,26 @@
     },
     "in-app-menu": {
       "description": "Gefur valmyndastikum glæsilegt, dökkt eða albúmslitsjáðu",
+      "name": "Valmynd í forriti",
       "menu": {
-        "hide-dom-window-controls": "Fela DOM gluggastýringar"
+        "application-menu": "Forritamyni"
       },
-      "name": "Valmynd í forriti"
+      "settings": {
+        "windowControls": {
+          "label": "Sýndu hnappana í glugganum",
+          "description": "Minnkir, stækkar og lokar á Linux. Slökktu á þessu ef gluggastjórinn þinn býður upp á eigin útfærslu."
+        }
+      },
+      "window": {
+        "maximize": "Stækka",
+        "minimize": "Minnka",
+        "close": "Loka",
+        "restore": "Endurræsa"
+      }
     },
     "lumiastream": {
       "description": "Bætir við Lumia Stream stuðningi",
       "name": "Lumia Stream [Prófunarútgáfa]"
-    },
-    "lyrics-genius": {
-      "description": "Bætir stuðningi við texta fyrir flest lög",
-      "menu": {
-        "romanized-lyrics": "Rómaníseraðir Söngtexti"
-      },
-      "name": "Söngtexti Snilld",
-      "renderer": {
-        "fetched-lyrics": "Sótt söngtexti fyrir Snilld"
-      }
     },
     "music-together": {
       "description": "Deila spilunarlista með öðrum. Þegar gestgjafinn spilar lag munu allir aðrir heyra sama lagið",
@@ -734,7 +930,6 @@
         },
         "set-permission": "Breyta Stjórnunarheimild",
         "status": {
-          "disconnected": "Aftengt",
           "guest": "Tengdur sem Gestur",
           "host": "Tengdur sem Gestgjafi"
         },
@@ -779,7 +974,6 @@
       },
       "name": "Tónlist Saman [Prófunarútgáfa]",
       "toast": {
-        "add-song-failed": "Mistókst að bæta við lagi",
         "closed": "Tónlist Saman lokað",
         "disconnected": "Tónlist Saman aftengt",
         "host-failed": "Mistókst að hýsa Tónlist Saman",
@@ -788,12 +982,36 @@
         "join-failed": "Ekki tókst að taka þátt í Tónlist Saman",
         "joined": "Tengd Tónlist Saman",
         "permission-changed": "Tónlist Saman leyfi breytt í \"{{permission}}\"",
-        "remove-song-failed": "Tókst ekki að fjarlægja lag",
         "user-connected": "{{name}} tengd Tónlist Saman",
         "user-disconnected": "{{name}} fór frá Tónlist Saman",
         "diagnostics-copied": "Samantekt greiningar afrituð á klippiborð",
         "diagnostics-copy-failed": "Mistókst að afrita greiningarsamantekt",
         "diagnostics-running": "Bíddu eftir að tengiprófið klárist"
+      },
+      "settings": {
+        "displayName": {
+          "label": "Nafn þitt",
+          "description": "Sýnt öðrum í sessi þegar þú ert ekki skráður inn; þegar þú ert skráður inn er þetta nafn notandareikningsins þíns.",
+          "placeholder": "Gestur 1234"
+        },
+        "defaultPermission": {
+          "label": "Hvað gestir geta gert",
+          "description": "Sértæki gildi fyrir nýja sessi; breyta má því hvenær sem er meðan á gestgjafatíma stendur.",
+          "options": {
+            "host-only": "Aðeins hlusta",
+            "playlist": "Breyttu biðröðinni",
+            "all": "Fullstæð stjórn"
+          }
+        },
+        "iceServers": {
+          "label": "STUN- og TURN-netþjónar",
+          "description": "Einn á hverri línu: `stun:host:port`, eða `turn:host:port|username|credential` fyrir endursendingarþjón. Notað fyrir nýja sessi og tengingarprófunina."
+        }
+      },
+      "ui": {
+        "close": "Loka",
+        "join": "Komast í",
+        "cancel": "Hætta"
       }
     },
     "navigation": {
@@ -805,6 +1023,16 @@
         },
         "forward": {
           "title": "Fara á næstu síðu"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "Staðsetning",
+          "description": "Hvar aftur- og fram-hnapparnir eru. pear-desktop setti þá hægra megin á efri stikann.",
+          "options": {
+            "left": "Efri stika, vinstra megin",
+            "right": "Efri stika, hægra megin"
+          }
         }
       }
     },
@@ -827,34 +1055,75 @@
         },
         "priority": "Tilkynningaforgangur",
         "toast-style": "Ristað brauð stíl",
-        "unpause-notification": "Sýna tilkynningu þegar ekki er gert hlé"
+        "unpause-notification": "Sýna tilkynningu þegar ekki er gert hlé",
+        "title": "Tilkynningar…"
       },
-      "name": "Tilkynningar"
+      "name": "Tilkynningar",
+      "settings": {
+        "unpauseNotification": {
+          "label": "Tilkynna einnig þegar endurhafið er"
+        },
+        "urgency": {
+          "label": "Forgangur",
+          "description": "Aðeins fyrir Linux: hversu áberandi skjárinn sýnir þetta.",
+          "options": {
+            "low": "Lágur",
+            "normal": "Venjulegur",
+            "critical": "Hár"
+          }
+        },
+        "interactive": {
+          "label": "Spilunarhnappar",
+          "description": "Windows og macOS: fyrri, spila/stöðva og næsti hnappur í tilkynningunni."
+        },
+        "refreshOnPlayPause": {
+          "label": "Uppfæra eftir spilun/stöðvun frá tilkynningunni",
+          "description": "Sýna það aftur með gagnstæða hnappinum eftir að spilunar-/stöðvunarhnappurinn hefur verið notaður."
+        },
+        "toastStyle": {
+          "label": "Toast-stíll",
+          "description": "Hvernig tilkynningin með hnöppunum lítur út.",
+          "options": {
+            "logo": "Lógó",
+            "banner_centered_top": "Bann miðjuð efst",
+            "hero": "Hetja",
+            "banner_top_custom": "Sérsniðinn efri bannar",
+            "banner_centered_bottom": "Miðlægur neðri bannar",
+            "banner_bottom": "Neðri bannar",
+            "legacy": "Gamla útfærslan"
+          }
+        },
+        "trayControls": {
+          "label": "Opnaðu og lokaðu því úr kerfisbakinu",
+          "description": "Með því að smella á tákninu í kerfisbakinu sýnir eða feldurðu tilkynninguna; tvöfalda smellur sýnir eða feldur gluggann."
+        },
+        "hoverControls": {
+          "label": "Lítil spilari þegar farið er yfir kerfisbakinn",
+          "description": "Farðu yfir tákninu í kerfisbakinu til að sjá myndskreytinguna og stýringarnar fyrir fyrirtitil, spilun/stöðvun og næsta lag."
+        },
+        "hideButtonText": {
+          "label": "Fela texta hnappanna",
+          "description": "Windows: sýnir aðeins táknin á hnöppunum í tilkynningunni."
+        }
+      },
+      "playing": "Spilar",
+      "buttons": {
+        "previous": "Fyrirtitill",
+        "play": "Spila",
+        "pause": "Stöðva",
+        "next": "Næsti titill"
+      }
     },
     "picture-in-picture": {
       "description": "Gerir kleift að skipta forritinu yfir í mynd-í-mynd stillingu",
       "menu": {
         "always-on-top": "Alltaf á toppnum",
         "hotkey": {
-          "label": "Flýtilykil",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "Flýtilykil"
-            },
-            "label": "Veldu flýtilykil til að skipta mynd-í-mynd",
-            "title": "Mynd-í-mynd Flýtilykil"
-          }
+          "label": "Flýtilykil"
         },
         "save-window-position": "Vista gluggastöðu",
         "save-window-size": "Vista gluggastærð",
-        "use-native-pip": "Notaðu innbyggða PiP í vafra",
-        "prompt": {
-          "title": "Mynd í mynd",
-          "label": "Stilltu flýtilykil fyrir mynd í mynd",
-          "keybind-options": {
-            "hotkey": "Flýtilykill til að kveikja/slökkva á mynd í mynd"
-          }
-        }
+        "use-native-pip": "Notaðu innbyggða PiP í vafra"
       },
       "name": "Mynd-í-mynd",
       "templates": {
@@ -862,10 +1131,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "Flýtilykil"
+          "label": "Flýtilykil",
+          "description": "Virkar meðan glugginn er í fyrirrúmi."
         },
         "useNativePiP": {
-          "label": "Notaðu innbyggða PiP í vafra"
+          "label": "Notaðu innbyggða PiP í vafra",
+          "description": "Sýnir aðeins myndbandið. Slökktu á þessu til að minnka allan gluggann, þar á meðal stýringarnar."
         },
         "alwaysOnTop": {
           "label": "Alltaf á toppnum"
@@ -881,42 +1152,31 @@
     "playback-speed": {
       "description": "Hlustaðu hratt, hlustaðu hægt! Bætir við sleða sem stjórnar lagahraðanum",
       "name": "Spilunarhraði",
-      "templates": {
-        "button": "Hraði"
-      },
       "menu": {
         "no-preserves-pitch": "Slökkva á varðveislu tónhæðar"
-      }
+      },
+      "settings": {
+        "speed": {
+          "label": "Hraði"
+        },
+        "preservePitch": {
+          "label": "Varðveita tónhæð",
+          "description": "Off: hraðari hljóð eru hærri, eins og á plötu."
+        }
+      },
+      "title": "Spilunarhraði"
     },
     "precise-volume": {
       "description": "Stjórnaðu hljóðstyrknum nákvæmlega með músarhjóli/hraðtökkum, með sérsniðnum HUD og sérsniðnum hljóðstyrksþrepum",
       "menu": {
         "arrows-shortcuts": "Staðbundnar Örvatakkar Stjórna",
-        "custom-volume-steps": "Stilltu Sérsniðin Hljóðstyrksskref",
-        "global-shortcuts": "Alþjóðlegarflýtilyklar"
+        "open": "Hljóðstyrkstilltingar…"
       },
       "name": "Nákvæmshljóðstyrkur",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "Minnka Hljóðstyrk",
-            "increase": "Auka Hljóðstyrk"
-          },
-          "label": "Veldu Alþjóðleghljóðstyrklyklabindingar:",
-          "title": "Alþjóðleghljóðstyrklyklabindingar"
-        },
-        "volume-steps": {
-          "label": "Veldu Hljóðstyrksauka/Minnka Skref",
-          "title": "Hljóðstyrksskref"
-        }
-      },
       "settings": {
         "steps": {
           "label": "Skref hljóðstyrks"
         },
-        "arrows-shortcut": "Flýtileiðir á örvatökkum",
-        "shortcut-up": "Altæk flýtileið: hækka hljóð",
-        "shortcut-down": "Altæk flýtileið: lækka hljóð",
         "arrowsShortcut": {
           "label": "Flýtileiðir á örvatökkum"
         },
@@ -925,25 +1185,30 @@
         },
         "volumeDown": {
           "label": "Altæk flýtileið: lækka hljóð"
+        },
+        "wheel": {
+          "label": "Færðu yfir spilara til að breyta hljóðstyrk"
+        },
+        "showHud": {
+          "label": "Sýnir hljóðstyrkinn þegar hann er breyttur"
+        },
+        "savedVolume": {
+          "label": "Safnaður hljóðstyrkur"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "Núverandi Gæði: {{quality}}",
-            "message": "Veldu Myndbandsgæði:",
-            "title": "Veldu Myndbandsgæði"
-          }
-        }
-      },
       "description": "Leyfir að breyta myndbandgæðum með hnappi á myndbandsyfirlaginu",
       "name": "Myndbandgæðisbreyting",
       "renderer": {
         "quality-settings-button": {
           "label": "Opna gæðastillingar spilara"
         }
+      },
+      "popover": {
+        "heading": "Gæði",
+        "auto": "Sjálfvirkt",
+        "unavailable": "Ekki tiltækt fyrir þetta lag"
       }
     },
     "scrobbler": {
@@ -951,80 +1216,93 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "Mistókst að auðkenna með Last.fm\nFela sprettigluggann þar til næstu endurræsingu.",
             "title": "Auðkenning Mistókst"
+          },
+          "not-authorized": {
+            "message": "Pear Desktop var ekki heimilaður á Last.fm",
+            "detail": "Scrobbling til Last.fm er óvirkt þar til þú heimilar það. Slökktu og kveiktu aftur á Last.fm-valkostinum til að reyna aftur."
           }
-        },
-        "invalid-regex": {
-          "title": "Ógild regluleg segð",
-          "message": "Regluleg segð á línu {{line}} er ógild: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "Last.fm API Stillingar"
-        },
-        "listenbrainz": {
-          "token": "Sláðu inn ListenBrainz notandalykilinn",
-          "api-root": "ListenBrainz API-slóð"
-        },
         "scrobble-other-media": "Scrobble aðra fjölmiðla",
         "scrobble-alternative-title": "Nota aðra titla",
         "scrobble-alternative-artist": "Nota aðra listamenn",
         "regex-filters": "Síur með reglulegum segðum",
         "use-musicbrainz": "Nota MusicBrainz til að leiðrétta lýsigögn",
-        "musicbrainz-email": "Netfang tengiliðar hjá MusicBrainz"
+        "musicbrainz-email": "Netfang tengiliðar hjá MusicBrainz",
+        "toggle-lastfm": "Kveikja/slökktu á Last.fm",
+        "toggle-listenbrainz": "Kveikja/slökktu á ListenBrainz",
+        "open-settings": "Scrobbler-stillingar"
       },
       "name": "Scrobbler",
-      "prompt": {
-        "lastfm": {
-          "api-key": "Last.fm API lykill",
-          "api-secret": "Last.fm API leyndarmál"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "Sláðu inn ListenBrainz notandatáknið þitt:",
-            "title": "ListenBrainz tákn"
-          },
-          "api-root": {
-            "label": "Sláðu inn grunnslóð API:",
-            "title": "ListenBrainz API-slóð"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "Sláðu inn eina reglulega segð á hverri línu:"
-        },
-        "musicbrainz-email": {
-          "title": "Netfang tengiliðar hjá MusicBrainz",
-          "label": "Sláðu inn netfang fyrir MusicBrainz API:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "Last.fm API-slóð",
-        "musicbrainz-email-description": "Notað sem tengiliðaupplýsingar fyrir MusicBrainz API; nauðsynlegt til að leiðrétta lýsigögn með MusicBrainz"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "Með því að virkja opnarist Last.fm-gluggi til að heimila Pear Desktop."
+        },
+        "lastfmSessionKey": {
+          "label": "Last.fm-sessun",
+          "description": "Fyllist eftir að heimild hefur verið veitt. Tóma hana til að heimila aftur (t.d. með öðru reikningi)."
+        },
+        "lastfmApiKey": {
+          "label": "Last.fm API-lykill"
+        },
+        "lastfmSecret": {
+          "label": "Last.fm API-leyniorð"
+        },
+        "lastfmApiRoot": {
+          "label": "Last.fm API-roti"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "ListenBrainz-notandatoken",
+          "description": "Frá listenbrainz.org/settings."
+        },
+        "listenbrainzApiRoot": {
+          "label": "ListenBrainz API-roti",
+          "description": "Breyttu þessu í samræmanlegan sjálfhýsta netþjón."
+        },
+        "scrobbleOtherMedia": {
+          "label": "Scrobblaðu önnur myndbönd",
+          "description": "Scrobblaðu einnig hlaðvarp og upplöggur notenda, ekki aðeins lag og opinber tónlistarmyndbönd."
+        },
+        "alternativeTitles": {
+          "label": "Notaðu valkoststitla",
+          "description": "Veldu valkoststitil \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 þegar hann er til (t.d. titlar út frá upprunalega handritinu)."
+        },
+        "alternativeArtist": {
+          "label": "Notaðu upprunalega listamanninn",
+          "description": "Veldu fyrsta merkinguna á laginu sem listamann (t.d. „DECO*27“ í stað „DECO*27 & marasy“)."
+        },
+        "customRegexFilters": {
+          "label": "Sía fyrir titil og listamann",
+          "description": "Reglulegar segðir eru fjarlægðar bæði úr titlinum og listamanninum áður en laginu er skróbbað. Segð sem ekki er mögulegt að samsetja er sleppt."
+        },
+        "useMusicBrainz": {
+          "label": "Skráðu þetta inn á MusicBrainz",
+          "description": "Leitaðu að laginu á MusicBrainz og skróbbaðu titil þess og listamann. Niðurstöður eru geymdar í milligeytara; hægur netþjónur dregur aldrei úr skróbbun lengi."
+        },
+        "musicBrainzEmail": {
+          "label": "Tengiliðauppskrift MusicBrainz",
+          "description": "MusicBrainz biður API-notendur að sýna sig með tengiliðasemi.",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "Útvegaðu heimild fyrir Pear Desktop á Last.fm"
       }
     },
     "shortcuts": {
       "description": "Leyfir að stilla alþjóðlegaflýtilykla fyrir spilun (spila/gera hlé/næsta/fyrri) og slökkva á OSD miðla með því að hnekkja miðlunartökkum, kveikja á Ctrl/CMD + F til að leita, kveikja á Linux MPRIS stuðningi fyrir miðlunarlykla og sérsniðna flýtilykla fyrir lengra komna notendur",
       "menu": {
-        "override-media-keys": "Hneka Fjölmiðlalykla",
         "set-keybinds": "Stilltu Alþjóðlegslagastýringar"
       },
       "name": "Flýtileiðir (og MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "Næst",
-            "play-pause": "Spila / Hlé",
-            "previous": "Fyrri"
-          },
-          "label": "Veldu Alþjóðlegslyklabind fyrir Lagastýringu:",
-          "title": "Alþjóðlegslyklabindingar"
-        }
-      },
       "settings": {
-        "global-keybinds": "Altækir flýtilyklar (virkja í öllu forritinu)",
-        "local-keybinds": "Staðbundnir flýtilyklar (aðeins þegar glugginn hefur fókus)",
         "playPause": {
           "label": "Spila / Hlé"
         },
@@ -1044,19 +1322,39 @@
           "label": "Fyrri"
         },
         "overrideMediaKeys": {
-          "label": "Hneka Fjölmiðlalykla"
+          "label": "Hneka Fjölmiðlalykla",
+          "description": "Spila/hættu; næsta- og fyrri-takarnir stjórna þessari forriti jafnvel þegar annar spilarinn fengi þá."
+        },
+        "volumeUp": {
+          "label": "Hækka hljóðstyrk"
+        },
+        "volumeDown": {
+          "label": "Lækka hljóðstyrk"
+        },
+        "like": {
+          "label": "Líka við núverandi lag"
+        },
+        "showWindow": {
+          "label": "Sýna glugga"
+        },
+        "dislike": {
+          "label": "Ólíka við núverandi lag"
+        },
+        "localLike": {
+          "label": "Líka við núverandi lag"
+        },
+        "localDislike": {
+          "label": "Ólíka við núverandi lag"
         }
+      },
+      "status": {
+        "not-registered": "Tókst ekki að skrá {{keys}} (ógyldig eða notuð af öðru forriti)"
       }
-    },
-    "skip-disliked-songs": {
-      "description": "Sleppir mislíkaði lög",
-      "name": "Slepptu Mislíkaði Lög"
     },
     "skip-silences": {
       "description": "Slepptu sjálfkrafa þagnarköflum í lögum",
       "name": "Slepptu Þögnum",
       "settings": {
-        "only-skip-beginning": "Sleppa aðeins þögn í byrjun lags",
         "onlySkipBeginning": {
           "label": "Sleppa aðeins þögn í byrjun lags"
         }
@@ -1066,7 +1364,6 @@
       "description": "Sleppur sjálfkrafa hlutum sem ekki eru tónlist, eins og inngangur/lok eða hlutar af tónlistarmyndböndum þar sem lag er ekki að spila",
       "name": "Styrktarblokk",
       "settings": {
-        "categories": "Hlutar til að sleppa",
         "category": {
           "sponsor": "Styrktaraðili",
           "intro": "Inngangur",
@@ -1075,27 +1372,45 @@
           "selfpromo": "Sjálfsauglýsing",
           "music_offtopic": "Hluti án tónlistar"
         },
-        "api-url": "API-slóð",
         "sponsor": {
-          "label": "Styrktaraðili"
+          "label": "Styrktaraðili",
+          "description": "Gjaldgeng auglýsingar."
         },
         "intro": {
-          "label": "Inngangur"
+          "label": "Inngangur",
+          "description": "Millileikir og inngangsmyndbönd."
         },
         "outro": {
-          "label": "Útgangur"
+          "label": "Útgangur",
+          "description": "Lokaupptökur og eftirtextar."
         },
         "interaction": {
-          "label": "Áminning um þátttöku"
+          "label": "Áminning um þátttöku",
+          "description": "„Líkið og gerist áskrifandi.“"
         },
         "selfpromo": {
-          "label": "Sjálfsauglýsing"
+          "label": "Sjálfsauglýsing",
+          "description": "Vörur, gjafir og þakkir."
         },
         "music_offtopic": {
-          "label": "Hluti án tónlistar"
+          "label": "Hluti án tónlistar",
+          "description": "Ræður, brandari og inngangar í tónlistarmyndböndum."
         },
         "apiURL": {
-          "label": "API-slóð"
+          "label": "API-slóð",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "Forauglýsingar og endurtekningar",
+          "description": "Forauglýsingar á því sem kemur næst."
+        },
+        "filler": {
+          "label": "Aukaleiðir",
+          "description": "Skemmtilegar aukaleiðir og brandari utan efnisins."
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "Sýna kafla á framvindustikanum",
+          "description": "Málar hlutana sem fengnir eru á leitarstikunni, með lit eftir flokki."
         }
       }
     },
@@ -1106,217 +1421,6 @@
         "not-found": "⚠️ - Enginn texti fannst við þetta lag."
       },
       "menu": {
-        "default-text-string": {
-          "label": "Sjálfgefið tákn á milli texta",
-          "tooltip": "Veldu sjálfgefna tákn til að nota fyrir bilið á milli texta"
-        },
-        "line-effect": {
-          "label": "Línuafleiðing",
-          "submenu": {
-            "focus": {
-              "label": "Brennidepill",
-              "tooltip": "Gerðu aðeins núverandi línu hvíta"
-            },
-            "offset": {
-              "label": "Fararbyrjun",
-              "tooltip": "Fararbyrjun á hægri af núverandi línan"
-            },
-            "scale": {
-              "label": "Skali",
-              "tooltip": "Skala núverandi línu"
-            },
-            "fancy": {
-              "label": "Glæsilegt",
-              "tooltip": "Nota stór, forritslík áhrif á núverandi línu"
-            }
-          },
-          "tooltip": "Veldu áhrif til að nota á núverandi línu"
-        },
-        "precise-timing": {
-          "label": "Gera textana fullkomlega samstillta",
-          "tooltip": "Reikna upp á millisekúndu birtingu næstu línu (getur haft lítil áhrif á frammistöðu)"
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "Sýna texta, jafnvel þótt hann sé ónákvæmur",
-          "tooltip": "Ef lagið finnst ekki reynir tengiforritið aftur með annarri leitarfyrirspurn.\nNiðurstaðan úr annarri tilraun er kannski ekki nákvæm."
-        },
-        "show-time-codes": {
-          "label": "Sýna tímikóðar",
-          "tooltip": "Sýna tímakóðana við hliðina á textanum"
-        },
-        "preferred-provider": {
-          "label": "Valinn veitandi",
-          "tooltip": "Veldu sjálfgefinn veitanda til að nota",
-          "none": {
-            "label": "Enginn",
-            "tooltip": "Enginn valinn veitandi"
-          }
-        },
-        "lyrics-font-size": {
-          "label": "Leturstærð söngtexta",
-          "submenu": {
-            "small": {
-              "label": "Lítill",
-              "tooltip": "Notaðu þéttari söngtextastærð"
-            },
-            "medium": {
-              "label": "Miðlungs",
-              "tooltip": "Notaðu jafnvæga söngtextastærð"
-            },
-            "large": {
-              "label": "Stór",
-              "tooltip": "Notaðu upprunalegu stærri söngtextastærðina"
-            }
-          },
-          "tooltip": "Veldu hversu stór söngtextinn á að vera"
-        },
-        "romanization": {
-          "label": "Rómvæða söngtexta",
-          "tooltip": "Ef söngtextinn er á öðru tungumáli, reyndu að birta latneska útgáfu."
-        },
-        "convert-chinese-character": {
-          "label": "Umbreyta kínverskum stöfum",
-          "submenu": {
-            "disabled": {
-              "label": "Óvirkt",
-              "tooltip": "Slökkva á umbreytingu kínverskra stafa"
-            },
-            "simplified-to-traditional": {
-              "label": "Einfaldað í hefðbundið",
-              "tooltip": "Umbreyta einfölduðum kínverskum í hefðbundna kínversku"
-            },
-            "traditional-to-simplified": {
-              "label": "Hefðbundið í einfaldað",
-              "tooltip": "Umbreyta hefðbundinni kínversku í einfaldaða kínversku"
-            }
-          },
-          "tooltip": "Umbreyta kínverskum stöfum í hefðbundna eða einfaldaða"
-        },
-        "translation": {
-          "label": "Þýðing söngtexta",
-          "tooltip": "Þýddu söngtexta og sýndu þýddu niðurstöðuna línu fyrir línu.",
-          "enabled": {
-            "label": "Virkja þýðingu",
-            "tooltip": "Sýna þýdda línu undir hverri upprunalegri söngtextalínu."
-          },
-          "provider": {
-            "label": "Veitandi",
-            "tooltip": "Hvaða þjónustu á að nota við þýðingu."
-          },
-          "target-language": {
-            "label": "Marktungumál",
-            "tooltip": "Tungumálið sem á að þýða söngtexta yfir á.",
-            "options": {
-              "auto": "Follow app language",
-              "zh-CN": "简体中文",
-              "zh-TW": "繁體中文",
-              "en": "English",
-              "ja": "日本語",
-              "ko": "한국어",
-              "fr": "Français",
-              "de": "Deutsch",
-              "es": "Español",
-              "pt-BR": "Português (Brasil)",
-              "pt-PT": "Português (Portugal)",
-              "it": "Italiano",
-              "nl": "Nederlands",
-              "ru": "Русский",
-              "uk": "Українська",
-              "pl": "Polski",
-              "tr": "Türkçe",
-              "ar": "العربية",
-              "he": "עברית",
-              "fa": "فارسی",
-              "hi": "हिन्दी",
-              "bn": "বাংলা",
-              "ur": "اردو",
-              "ta": "தமிழ்",
-              "te": "తెలుగు",
-              "mr": "मराठी",
-              "id": "Bahasa Indonesia",
-              "ms": "Bahasa Melayu",
-              "vi": "Tiếng Việt",
-              "th": "ไทย",
-              "fil": "Filipino",
-              "sw": "Kiswahili",
-              "sv": "Svenska",
-              "no": "Norsk",
-              "da": "Dansk",
-              "fi": "Suomi",
-              "cs": "Čeština",
-              "ro": "Română",
-              "hu": "Magyar",
-              "el": "Ελληνικά",
-              "bg": "Български",
-              "sr": "Српски",
-              "hr": "Hrvatski",
-              "sk": "Slovenčina",
-              "lt": "Lietuvių"
-            }
-          },
-          "configure": {
-            "label": "Stilla API lykil og líkan...",
-            "tooltip": "Stilltu þýðingarvalkosti fyrir tiltekinn veitanda."
-          },
-          "clear-cache": {
-            "label": "Hreinsa þýðingarskyndiminni",
-            "tooltip": "Eyða öllum skyndiminnisþýðingum sem geymdar eru á diski."
-          },
-          "providers": {
-            "shared": {
-              "api-key": "API lykill",
-              "model": "Líkan"
-            },
-            "openai-compatible": {
-              "name": "OpenAI samhæft",
-              "prompt-title": "OpenAI samhæfðar stillingar",
-              "prompt-label": "Notaðu OpenAI-samhæfða miðlara, þar á meðal Ollama (grunnvistfang http://127.0.0.1:11434/v1, API hamur sjálfvirkur eða chat-completions).",
-              "base-url": "Grunnvistfang",
-              "api-mode": "API hamur (responses / sjálfvirkt / chat-completions)"
-            },
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-title": "Anthropic stillingar",
-              "prompt-label": "Notar innbyggða Anthropic Messages API."
-            },
-            "gemini": {
-              "name": "Google Gemini",
-              "prompt-title": "Gemini stillingar",
-              "prompt-label": "Notar Generative Language API Google (generateContent)."
-            },
-            "local-cli": {
-              "name": "Staðbundin CLI",
-              "prompt-title": "Staðbundnar CLI stillingar",
-              "prompt-label": "Notaðu staðbundið innskráð Claude Code, Codex eða Gemini CLI. Skipunin og líkanið eru sjálfvirk; CLI notar eigið sjálfgefið innskráningu.",
-              "engine": "Staðbundin CLI",
-              "engine-claude": "Claude Code",
-              "engine-codex": "Codex",
-              "engine-gemini": "Gemini CLI",
-              "command": "Skipun",
-              "timeout": "Tímamörk sekúndur (15-600)"
-            },
-            "google-translate": {
-              "name": "Google Translate",
-              "prompt-title": "Google Translate stillingar",
-              "prompt-label": "Notar óopinbera ókeypis Google Translate endapunktinn. Ekki þarf API lykil, en Google gæti takmarkað hraða.",
-              "host": "Hýsitölva"
-            }
-          }
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "Notaðu YTM texta án proxy",
-          "tooltip": "Sleppa YTM-leitarforritið og kallaðu beint á \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 með auðkenndri lotu appsins. Gagnlegt ef þú treystir netinu/svæðinu þínu til að leyfa beinar leitarbeiðnir."
-        },
-        "show-custom-search-button": {
-          "label": "Sýna sérsniðinn leitarhnapp",
-          "tooltip": "Sýna leitarhnapp í textavalara sem gerir þér kleift að breyta leitarfyrirspurn og flytjanda fyrir núverandi lag."
-        },
-        "provider-priority": {
-          "tooltip": "Veitendur eru prófaðir í þessari röð: sá fyrsti sem hefur texta fyrir núverandi lag vinnur. Notaðu örvarnar til að endurraða."
-        },
-        "prefer-synced": {
-          "tooltip": "Veldu fyrsta veitandann á listanum sem er með tímasettan texta í stað þess fyrsta sem hefur hvaða texta sem er."
-        },
         "previous-provider": {
           "tooltip": "Fyrri veitandi"
         },
@@ -1331,9 +1435,6 @@
         },
         "unstar-provider": {
           "tooltip": "Hætta að festa þennan veitanda við þetta lag."
-        },
-        "use-priority-list": {
-          "tooltip": "Prófaðu veitendurna í röðinni hér fyrir neðan. Slökktu á þessu til að láta textann ráða: sá veitandi sem hefur besta textann fyrir lagið vinnur."
         }
       },
       "name": "Samstilltur texti",
@@ -1341,31 +1442,385 @@
         "fetching": "Er að sækja",
         "normal": "Endursækja texta"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Textarnir gætu verið ekki samstilltir vegna tímalengdar.",
-        "inexact": "⚠️ - Textinn við þetta lag er kannski ekki nákvæmur",
-        "instrumental": "⚠️ - Þetta er hljóðfærilegt lag"
-      },
       "settings": {
-        "precise-timing": "Nákvæm tímasetning",
-        "show-inexact": "Sýna ónákvæman texta",
-        "show-time-codes": "Sýna tímakóða",
-        "romanization": "Umrita texta",
-        "line-effect": "Línuáhrif",
-        "effect": {
-          "fancy": "Skrautleg",
-          "scale": "Skölun",
-          "offset": "Hliðrun",
-          "focus": "Fókus"
+        "preferredProvider": {
+          "label": "Fyrirhugaður veitandi",
+          "description": "Leysir jafntefli milli veitenda með jafn ríkuleg texti; raðfylgja tegunda vinnur samt.",
+          "options": {
+            "auto": "Besti tiltæki",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "Hafa tímasettan texta í forgang",
-        "provider-priority": "Forgangsröð veitenda",
-        "use-priority-list": "Nota forgangslista"
-      }
+        "lineEffect": {
+          "label": "Núverandi línaáhrif",
+          "options": {
+            "fancy": "Glæsilegt (ljóma)",
+            "scale": "Stig",
+            "offset": "Forskrift",
+            "focus": "Í fyrirrúmi (dæmi aðrar)"
+          }
+        },
+        "gapText": {
+          "label": "Tónlistarhlé",
+          "options": {
+            "dots": "Hreyfingarfullir punktar",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "Sérsniðið"
+          }
+        },
+        "showTimeCodes": {
+          "label": "Sýna tímakóða"
+        },
+        "offsetMs": {
+          "label": "Tímahliðrun",
+          "description": "Jákvæð gildi sýna línur fyrr."
+        },
+        "romanization": {
+          "label": "Rómverska texta"
+        },
+        "convertChinese": {
+          "label": "Kínversk tákni",
+          "options": {
+            "off": "Haltu eins og er",
+            "s2t": "Einfaldað → hefðbundið",
+            "t2s": "Hefðbundið → einfaldað"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "Sýndu texta jafnvel þótt hann sé ónákvæmur",
+          "description": "Prófaðu líka lausari leitir; stundum kann þetta að finna aðra útgáfu laganna."
+        },
+        "usePriorityList": {
+          "label": "Fylgdu röð veitenda",
+          "description": "Notaðu listann hér að neðan í stað besta niðurstöðunnar: fyrsti veitandinn í röðinni sem býður upp á texta vinnur. Slökkt raðar veitendur eftir gæðum niðurstaðna (orðsamstilltur, tímasamstilltur, opinberar þýðingar) og valinn veitandi leysir jafntefli."
+        },
+        "providerPriority": {
+          "label": "Röð veitenda",
+          "description": "Prófaðir frá efst niður þegar röðinni er fylgt og notaður til að leysa jafntefli. Veitendur sem vanta á listann eru prófaðir síðastir.",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "Nákvæmur tímaskil milli lína",
+          "description": "Endaðu línu við eigin endatíma. Slökkt heldur henni áberandi þar til næsta lína byrjar, sem mjúkkaðir niðurstöður frá veitendum með skornar tímamerkingar."
+        },
+        "lyricsFontSize": {
+          "label": "Stærð texta",
+          "options": {
+            "small": "Lítil",
+            "medium": "Miðlungsstór",
+            "large": "Stór"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "Sýndu sérsniðna leit",
+          "description": "Knappur í textavalinum til að leita að núverandi lagi með eigin titli og listamanni; valkosturinn er vistaður sérstaklega fyrir hvert lag."
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063-texti án umboðsþjóns",
+          "description": "Sóttu texta \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 beint í stað þess að fara um opinbera flettingarumboðsþjóninn. Slökkt spyr fyrst umboðsþjóninn og beitir beina beiðni ef hún tekst ekki."
+        },
+        "translationEnabled": {
+          "label": "Þýddu texta",
+          "description": "Þýddu textann sem sýndur er á Texta-flötinum og leyfðu API forritsins að þýða hann þegar óskað er."
+        },
+        "translationProvider": {
+          "label": "Þýðingaveitandi",
+          "options": {
+            "openai-compatible": "OpenAI-samræmdur",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "Staðbundin CLI",
+            "google-translate": "Google Translate"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "Týdja í",
+          "description": "Tungumál forritsins að sjálfu valdi. Þegar texti sem er þegar á því tungumáli er týddur er hann endurheimtur óbreyttur.",
+          "options": {
+            "auto": "Tungumál forritsins",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "Opinn grunn-URL sem er samhæfur OpenAI",
+          "description": "Hvaða OpenAI-samhæfur netþjónur sem er; /responses og /chat/completions eru stytt."
+        },
+        "openaiApiKey": {
+          "label": "API-lykill"
+        },
+        "openaiModel": {
+          "label": "Líkan"
+        },
+        "openaiApiMode": {
+          "label": "API-hamur",
+          "options": {
+            "auto": "Sjálfvirkt",
+            "responses": "Responses API",
+            "chat-completions": "Chat-completions"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "Anthropic API-lykill"
+        },
+        "anthropicModel": {
+          "label": "Anthropic-líkan"
+        },
+        "geminiApiKey": {
+          "label": "Gemini API-lykill"
+        },
+        "geminiModel": {
+          "label": "Gemini-líkan"
+        },
+        "localCliEngine": {
+          "label": "Staðbundin CLI",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "Skipun",
+          "description": "Útfæranlegi forritið sem keyrt er (sjálfgefandi: skipun vélinnar)."
+        },
+        "localCliModel": {
+          "label": "Líkan",
+          "description": "Valfrjálst líkan sem sent er til CLI-skránnar."
+        },
+        "localCliTimeoutSeconds": {
+          "label": "Tímamörk"
+        },
+        "googleTranslateHost": {
+          "label": "Hýsill Google Translate",
+          "description": "Héruðshýsill á borð við translate.google.co.jp eða eigin spegilþjón Google Translate."
+        },
+        "lyricsTypePriority": {
+          "label": "Raðfylgja textategunda",
+          "description": "Texti er valinn eftir tegund í þessari röð: orð-fyrir-orð-úrkomu er gefin forgangsréttur fram yfir tímasamræmda útkomu, sem aftur er fram yfir einfaldan textablokk. Ef veitendur bjóða upp á sömu tegund texta er þeir valdir eftir raðfylgju veitenda.",
+          "options": {
+            "word": "Orð-fyrir-orð",
+            "synced": "Tímasamræmdur",
+            "plain": "Einfaldur"
+          }
+        },
+        "lyricsStyle": {
+          "label": "Stíll textans",
+          "description": "Apple Music tekur upp textann með eigin orð-fyrir-orð-karókaráritun forritsins. Línuáhrif og textastærð eiga aðeins við um staðlaða stílinn.",
+          "options": {
+            "standard": "Staðlaður",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "Sérsniðinn brottexti",
+          "description": "Sýnt í stað valkostarins hér að ofan þegar lína hefur engin texti; skilðu þetta tómt til að halda valkostinum.",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "Japanska"
+        },
+        "romanizeKorean": {
+          "label": "Kóreska"
+        },
+        "romanizeChinese": {
+          "label": "Kínverska"
+        },
+        "romanizeThai": {
+          "label": "Tæilenska"
+        },
+        "romanizeBengali": {
+          "label": "Bengalska"
+        },
+        "romanizeHindi": {
+          "label": "Hindí"
+        },
+        "romanizeArabic": {
+          "label": "Arabíska"
+        },
+        "romanizeHebrew": {
+          "label": "Hibrúsku"
+        },
+        "romanizeCyrillic": {
+          "label": "Kírillíska"
+        },
+        "romanizationMigrated": {
+          "label": "Rómverskar stafsetningarstillingar fluttar"
+        },
+        "romanizeTamil": {
+          "label": "Tamil"
+        },
+        "romanizeTelugu": {
+          "label": "Telugu"
+        },
+        "romanizeKannada": {
+          "label": "Kannada"
+        },
+        "romanizeMalayalam": {
+          "label": "Malayalam"
+        },
+        "romanizeGujarati": {
+          "label": "Gujarati"
+        },
+        "romanizePunjabi": {
+          "label": "Punjabi"
+        },
+        "romanizeOdia": {
+          "label": "Odia"
+        },
+        "romanizePersian": {
+          "label": "Persneska"
+        },
+        "romanizeUrdu": {
+          "label": "Urdu"
+        },
+        "romanizeGreek": {
+          "label": "Greska"
+        },
+        "romanizeArmenian": {
+          "label": "Armenska"
+        },
+        "romanizeGeorgian": {
+          "label": "Gjorgíska"
+        },
+        "romanizationScripts": {
+          "label": "Tungumál",
+          "description": "Textar sem skrifaðir eru í þessum ritkerfum fá rómverska útskrift undir upprunalega textann.",
+          "options": {
+            "ja": "Japanska",
+            "ko": "Kóreska",
+            "zh": "Kínverska",
+            "th": "Tajska",
+            "bn": "Bengalska",
+            "hi": "Hindí",
+            "ta": "Tamil",
+            "te": "Telugu",
+            "kn": "Kannada",
+            "ml": "Malayalam",
+            "gu": "Gujarati",
+            "pa": "Punjabi",
+            "or": "Odia",
+            "ar": "Arabíska",
+            "fa": "Persneska",
+            "ur": "Urdu",
+            "he": "Hebraíska",
+            "el": "Griðska",
+            "hy": "Armenska",
+            "ka": "Gjorgíska",
+            "ru": "Kírillíska"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "Rómversk mál hafa verið flutt"
+        },
+        "convertJapanese": {
+          "label": "Japanskir bókstafir",
+          "description": "Kuroshiro skiptir kanji út fyrir orðabókarslög. Nöfn og tvírætt orð geta verið ranglega lesin; japanska orðabókin (um 17 MB) er sótt við fyrstu notkun.",
+          "options": {
+            "off": "Haltu eins og er",
+            "hiragana": "Kanji → Hiragana",
+            "katakana": "Kanji → Katakana"
+          }
+        }
+      },
+      "nothing-playing": "Ekkert spilar",
+      "found": {
+        "words": "Texti samstilltur við orð",
+        "synced": "Samstilltur texti",
+        "plain": "Texti, ekki tímasamstilltur"
+      },
+      "picker": "Textaútbjóðandi",
+      "star": "Notaðu alltaf {{provider}} fyrir þetta lag",
+      "custom-search": {
+        "open": "Leitaðu með eigin titli og listamanni",
+        "title": "Titill",
+        "artist": "Listamaður",
+        "clear": "Hreinsa",
+        "cancel": "Hætta",
+        "submit": "Leita"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "Hreinsa þýðingarmiðstöðina",
+          "description": "Eyddu öllum þýðingum í miðstöðinni sem eru vistaðar á diskinum.",
+          "done": "Eyddu {{count}} þýðingum úr miðstöðinni"
+        }
+      },
+      "resume": "Aftur á núverandi línu",
+      "instrumental": "Útán texta"
     },
     "taskbar-mediacontrol": {
       "description": "Stjórnaðu spilun frá Windows verkefnastikunni þinni",
-      "name": "Miðlunarstýringarverkefnastikunnar"
+      "name": "Miðlunarstýringarverkefnastikunnar",
+      "pause": "Hættu",
+      "play": "Spila",
+      "dislike": "Ólíkar",
+      "like": "Líkar"
     },
     "touchbar": {
       "description": "Bætir við Snertistiku græju fyrir macOS notendur",
@@ -1373,33 +1828,21 @@
     },
     "tuna-obs": {
       "description": "Samþætting við OBS viðbót Tuna",
-      "name": "Tuna OBS"
+      "name": "Tuna OBS",
+      "settings": {
+        "port": {
+          "label": "Tuna-útgangur",
+          "description": "Útgangur vefþjónskóðans fyrir Tuna í OBS."
+        }
+      }
     },
     "video-toggle": {
       "description": "Bætir við hnappi til að skipta á milli myndbands/lagshams. Getur einnig valfrjálst fjarlægt allan myndbandsflipann",
-      "menu": {
-        "align": {
-          "label": "Jöfnun",
-          "submenu": {
-            "left": "Vinstri",
-            "middle": "Miðja",
-            "right": "Rétt"
-          }
-        },
-        "force-hide": "Þvingaðu fjarlægja myndbandsflipann",
-        "mode": {
-          "label": "Hamur",
-          "submenu": {
-            "custom": "Sérsniðinn rofi",
-            "disabled": "Fötluð",
-            "native": "Innfæddsrofi"
-          }
-        }
-      },
       "name": "Myndbandsrofi",
       "templates": {
         "button-song": "Lag",
-        "button-video": "Myndband"
+        "button-video": "Myndband",
+        "group": "Sýna"
       },
       "settings": {
         "mode": {
@@ -1419,36 +1862,154 @@
           }
         },
         "forceHide": {
-          "label": "Þvingaðu fjarlægja myndbandsflipann"
+          "label": "Þvingaðu fjarlægja myndbandsflipann",
+          "description": "Biðlinan og textinn taka alla spilarasíðuna."
+        },
+        "hideVideo": {
+          "label": "Sýna umslagsmynd í stað myndbands",
+          "description": "Munir þegar þú notar skiptirann."
         }
+      },
+      "menu": {
+        "open": "Vídeósýningarstillingar…"
       }
     },
     "visualizer": {
       "description": "Bætir sýndarstýringar við spilarann",
-      "menu": {
-        "visualizer-type": "Sýndarstýringartegund"
-      },
       "name": "Sýndarstýringar",
       "settings": {
         "preset": {
-          "label": "Forstilling"
+          "label": "Forstilling",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "Blendingartími",
-        "effect": "Áhrif",
-        "accuracy": "Nákvæmni",
-        "max-height": "Hámarkshæð",
-        "max-size": "Hámarksstærð",
-        "line-width": "Línubreidd",
-        "color": "Litur",
-        "shadow-blur": "Skuggadreifing",
-        "shadow-color": "Skuggalitur",
-        "fade-side": "Daufar hliðar",
-        "prettify": "Fegra",
-        "prettify-description": "Gera súlurnar mjóari út að jaðrinum",
-        "dottify": "Punktgera",
-        "dottify-description": "Teikna punkta í stað samfelldrar línu",
-        "horizontal-align": "Lárétt jöfnun",
-        "vertical-align": "Lóðrétt jöfnun",
         "blendTimeInSeconds": {
           "label": "Blendingartími"
         },
@@ -1462,13 +2023,15 @@
           "label": "Línubreidd"
         },
         "vudioColor": {
-          "label": "Litur"
+          "label": "Litur",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "Skuggadreifing"
         },
         "vudioShadowColor": {
-          "label": "Skuggalitur"
+          "label": "Skuggalitur",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "Daufar hliðar"
@@ -1482,11 +2045,112 @@
           "description": "Teikna punkta í stað samfelldrar línu"
         },
         "vudioHorizontalAlign": {
-          "label": "Lárétt jöfnun"
+          "label": "Lárétt jöfnun",
+          "options": {
+            "left": "Vinstri",
+            "center": "Miðja",
+            "right": "Hægri"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "Lóðrétt jöfnun"
+          "label": "Lóðrétt jöfnun",
+          "options": {
+            "top": "Ofan",
+            "middle": "Miðja",
+            "bottom": "Neðan"
+          }
+        },
+        "type": {
+          "label": "Sýndari",
+          "options": {
+            "butterchurn": "Milkdrop (smjörhræring)",
+            "bars": "Stafir",
+            "wave": "Bylgja",
+            "vudio": "Vudio",
+            "wavy": "Bylgjueyð",
+            "circles": "Hringir",
+            "experimental": "Tilraunakennt",
+            "spider-verse": "Spider-Verse",
+            "disco-ball": "Diskókúla",
+            "snowfall": "Snjókoma",
+            "retro-bars": "Rétro-stafir"
+          }
+        },
+        "songTitle": {
+          "label": "Sýnir heiti laganna þegar þau skiptast um"
+        },
+        "vudioEffect": {
+          "label": "Áhrif",
+          "options": {
+            "lighting": "Lýsing",
+            "waveform": "Bylgjuform",
+            "circlewave": "Hringbylgja",
+            "circlebar": "Hringlaga stönglar"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "Nákvæmni",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "Hreyfingar",
+          "description": "JSON-listi yfir Wave-hreyfingar ({ type, config }), eins og í pear-desktop: Kubbar, hringir, línur, Glob, bogar, blóma, ferhyrningur, snúningsborð, Wave, Shine."
+        },
+        "wavyLineWidth": {
+          "label": "Línubreidd"
+        },
+        "barsVariant": {
+          "label": "Útfærsla",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Búningur",
+            "palette": "Litaborð",
+            "dancing-palette": "Dansandi litaborð"
+          }
+        },
+        "barsBarWidth": {
+          "label": "Stönglubreidd"
+        },
+        "barsGap": {
+          "label": "Millirrúmi stöngla"
+        },
+        "circlesVariant": {
+          "label": "Útfærsla",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Búningur",
+            "palette": "Litaborð",
+            "party": "Veisla",
+            "bubbles": "Blossur",
+            "twice": "Tvisvar",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "Útfærsla",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "Næmi"
         }
+      },
+      "menu": {
+        "settings": "Sýndarstillingar"
       }
     },
     "amuse": {
@@ -1494,50 +2158,63 @@
       "name": "Amuse",
       "response": {
         "query": "Amuse API miðlarinn er í gangi. GET /query til að fá lagaupplýsingar."
+      },
+      "settings": {
+        "port": {
+          "label": "Hafn",
+          "description": "Amuse væntir 9863."
+        },
+        "hostname": {
+          "label": "Netfang til að hlusta á",
+          "description": "127.0.0.1 takmarkar þetta við þennan tölvu. Tómt eða 0.0.0.0 hlustar á öll netfang, rétt eins og pear-desktop gerði.",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "auth-proxy-adapter": {
       "description": "Stuðningur við notkun auðkenningar umboðsþjónustu",
-      "menu": {
-        "disable": "Slökkva á umboðs millistykki",
-        "enable": "Virkja umboðs millistykki",
-        "hostname": {
-          "label": "Hýsitölvunafn"
-        },
-        "port": {
-          "label": "Tengi"
-        }
-      },
       "name": "Auðkenningar umboðs millistykki",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "Umboðsnetfang",
+          "description": "http://, https://, socks4:// eða socks5://. Innskráningarupplýsingar geta einnig verið hluti af heimilisfanginu.",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "Notandanafn"
+        },
+        "password": {
+          "label": "Lykilorð"
+        },
+        "bypass": {
+          "label": "Úrtökulist",
+          "description": "Kómaskilin hýsli sem tengjast beint. <local> merkir venjuleg hýslinöfn á borð við localhost.",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "title": "Umboðs hýsitölvunafn",
-          "label": "Sláðu inn hýsitölvunafn fyrir staðbundinn umboðsmiðlara (krefst endurræsingar):"
+          "label": "Heimilisfang aðlögunareiningar",
+          "description": "Chromium getur ekki skráð sig inn í SOCKS-umleiðara, svo Pear Desktop keyrir staðbundna aðlögunareiningu sem gerir það. Hér hlustar hún á tengingar."
         },
         "port": {
-          "title": "Umboðs tengi",
-          "label": "Sláðu inn tengi fyrir staðbundinn umboðsmiðlara (krefst endurræsingar):"
+          "label": "Hafn aðlögunareiningar",
+          "description": "0 velur lausa hafn."
         }
       }
     },
     "clock": {
       "description": "Bæta klukku við leiðsögustikuna",
       "name": "Klukka",
-      "menu": {
-        "format": {
-          "label": "Snið",
-          "display-seconds": "Sýna sekúndur",
-          "24-hour-format": "24 klst snið"
-        }
-      },
       "settings": {
-        "hour-12": "Nota 12 klukkustunda snið",
         "displaySeconds": {
           "label": "Sýna sekúndur"
         },
         "hour12": {
           "label": "Nota 12 klukkustunda snið"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "Vekja/Slökkva sekúndur",
+        "toggle-24-hour-format": "Veltu 24 klukkustunda formáti"
       }
     },
     "custom-output-device": {
@@ -1548,8 +2225,25 @@
       "name": "Sérsniðið úttakstæki",
       "prompt": {
         "device-selector": {
-          "label": "Veldu úttaksmiðlunartækið sem á að nota",
           "title": "Veldu úttakstæki"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "Tækiúrtakari í spilarastikunni"
+        },
+        "output": {
+          "label": "Úttakstæki",
+          "description": "Nafn tækisins; veldu eitt með hátalarahnappinum í spilarastikunni. Ef ekkert er valið er sjálfgefna kerfistækið notað.",
+          "placeholder": "Sjálfgefna kerfistækið"
+        }
+      },
+      "system-default": "Sjálfgefna kerfistækið",
+      "unnamed-output": "Úttak {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "Veldu úttakstæki…",
+          "description": "Opnar tækjalistan frá spilarastikunni."
         }
       }
     },
@@ -1557,13 +2251,130 @@
       "description": "Bætir jafnara við spilarann",
       "menu": {
         "presets": {
-          "label": "Forstillingar",
           "list": {
             "bass-booster": "Bassa magnari"
           }
-        }
+        },
+        "bypass": "Komast hjá jafnara"
       },
-      "name": "Jafnari"
+      "name": "Jafnari",
+      "settings": {
+        "preset": {
+          "label": "Fyrirstilling"
+        },
+        "preamp": {
+          "label": "Fyriröflun (eldri útgáfa)"
+        },
+        "band32": {
+          "label": "32 Hz (eldri útgáfa)"
+        },
+        "band64": {
+          "label": "64 Hz (eldri útgáfa)"
+        },
+        "band125": {
+          "label": "125 Hz (eldri útgáfa)"
+        },
+        "band250": {
+          "label": "250 Hz (eldri útgáfa)"
+        },
+        "band500": {
+          "label": "500 Hz (eldri útgáfa)"
+        },
+        "band1000": {
+          "label": "1 kHz (eldri útgáfa)"
+        },
+        "band2000": {
+          "label": "2 kHz (eldri útgáfa)"
+        },
+        "band4000": {
+          "label": "4 kHz (eldri útgáfa)"
+        },
+        "band8000": {
+          "label": "8 kHz (eldri útgáfa)"
+        },
+        "band16000": {
+          "label": "16 kHz (eldri útgáfa)"
+        },
+        "filters": {
+          "label": "Aukasíur (fyrir þroskaða notendur)",
+          "description": "JSON-listi yfir tvíkvadratssíu sem bætast við samhliða bandunum, eins og pear-desktop gerði, t.d. [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "Beitt",
+        "band-reset": "Endurstilla band:",
+        "confirm-delete": "Ertu að eyða þessari fyrirstillingu?",
+        "confirm-replace": "Fyrirstilling með þessu nafni er þegar til. Ertu að skipta henni út?",
+        "curve-help": "Draga: tíðni / styrking · Drag með Shift: Q · Tvöfalt smell: endurstilla band",
+        "curve-label": "Forsýning á jafnaraferli",
+        "custom": "Sérsniðin",
+        "delete": "Eyða fyrirstillingu",
+        "deleted": "Fyrirstilling eydd:",
+        "export": "Flytja út",
+        "exported": "Fyrirstillingar fluttar út.",
+        "flat": "Flatur",
+        "frequency": "Tíðni",
+        "gain": "Styrking",
+        "gain-number": "Styrkingargildi",
+        "gains-reset": "Öll styrking bandanna endurstillt.",
+        "high-shelf": "Háttur hilli",
+        "import": "Flytja inn",
+        "import-empty": "Skráin innihélt enga gyldugar fyrirstillingar.",
+        "import-error": "Tókst ekki að lesa þetta forstillingarskrá.",
+        "imported": "Innfærðar forstillingar:",
+        "low-shelf": "Lágt hillulag",
+        "name-exists": "Forstilling með þessu nafni er þegar til.",
+        "name-required": "Sláðu inn nafn forstillingar.",
+        "output-gain": "Úttakshækkun",
+        "peaking": "Toppmyndun",
+        "preset-name": "Nafn forstillingar",
+        "preset-name-placeholder": "t.d. Heyrnartólin mín",
+        "q": "Q / bandbreidd",
+        "recent": "Nýlegar",
+        "rename": "Endurnefna",
+        "renamed": "Forstilling endurnefnd sem:",
+        "reset-band": "Stilltu bandið aftur",
+        "reset-done": "Jafnari stilltur aftur á Flata.",
+        "reset-eq": "Stilltu EQ aftur",
+        "reset-gains": "Stilltu hækkunina aftur",
+        "reserved-name": "Þetta nafn er fyrirhafið fyrir innbyggða forstillingu.",
+        "save-current": "Safna núverandi",
+        "saved": "Forstilling vistað sem:",
+        "select-user-preset": "Veldu fyrst eitt af vistaða forstillingunum þínum.",
+        "bypass": {
+          "label": "Bypass",
+          "description": "Sendir hljóðið óbreytt áfram en heldur stillingunum þínum óbreyttum."
+        },
+        "outputGainDb": {
+          "label": "Úttaksstyrkur",
+          "description": "Trimma eftir síunana, í dB. Lækkaðu það til að forðast klippan þegar þú eykur styrk bandanna."
+        },
+        "bands": {
+          "label": "Band"
+        },
+        "recentPresets": {
+          "label": "Nýlegar forstillingar"
+        },
+        "userPresets": {
+          "label": "Forstillingar notanda"
+        },
+        "output-gain-number": "Úttaksstyrkur í desibölum",
+        "close": "Loka jafnara",
+        "presets-full": "Þú getur vistað allt að {{max}} forstillingar.",
+        "export-empty": "Engar forstillingar eru enn til að flytja út.",
+        "import-full": "Enginn pláss fyrir fleiri forstillingar.",
+        "low-pass": "Lágþversíun",
+        "high-pass": "Háþversíun",
+        "band-pass": "Bandþversíun",
+        "notch": "Notch",
+        "all-pass": "Allpass",
+        "type": "Gerð"
+      },
+      "actions": {
+        "open": {
+          "label": "Opna jafnara",
+          "description": "Breyttu ferlinu og belturnar og stjórnaðar fyrirstillingum."
+        }
+      }
     },
     "performance-improvement": {
       "description": "Bæta afköst með því að virkja tilraunaskriftur",
@@ -1572,32 +2383,10 @@
     "transparent-player": {
       "description": "Gerir forritsgluggann gagnsæjan",
       "name": "Gagnsær spilari",
-      "menu": {
+      "settings": {
         "opacity": {
           "label": "Ógegnsæi",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
-        },
-        "type": {
-          "label": "Tegund",
-          "submenu": {
-            "acrylic": "Akryl",
-            "mica": "Míka",
-            "tabbed": "Flipar",
-            "none": "Enginn",
-            "content": "Efni",
-            "fullscreen-ui": "Skjáfyllt viðmót",
-            "under-page": "Undir síðu",
-            "under-window": "Undir glugga",
-            "window": "Gluggi"
-          }
-        }
-      },
-      "settings": {
-        "type-description": "Bakgrunnsefni sem notað er fyrir gegnsæi glugga",
-        "opacity": {
-          "label": "Ógegnsæi"
+          "description": "Hversu mikið af skrifborðinu sést í gegnum gluggann"
         },
         "type": {
           "label": "Tegund",
@@ -1614,6 +2403,9 @@
             "none": "Enginn"
           }
         }
+      },
+      "menu": {
+        "settings": "Gjøgnumskyldar spilarastillingar…"
       }
     },
     "unobtrusive-player": {
@@ -1631,10 +2423,17 @@
       },
       "name": "Spilunar endurheimt",
       "settings": {
-        "stall-timeout": "Tímamörk stöðnunar",
-        "stall-timeout-description": "Hversu lengi afspilun má vera án framfara áður en reynt er að endurheimta hana",
-        "max-retries": "Hámarksfjöldi endurtilrauna",
-        "max-retries-description": "Fjöldi endurheimtutilrauna áður en hoppað er yfir á næsta lag"
+        "stallTimeoutMs": {
+          "label": "Bíðitími fyrir stöðvun",
+          "description": "Hversu lengi má spilunin standa kyrr áður en hún er endurræst."
+        },
+        "maxRetries": {
+          "label": "Endurtilraunir áður en lag er yfirfarið",
+          "description": "Eftir þessa fjölda endurheimtutilrauna er laginu sleppt; hrein sekúnda af spilun endurræðir talninguna."
+        },
+        "logToConsole": {
+          "label": "Skráir í stjórnborðið"
+        }
       }
     },
     "playlist-search": {
@@ -1651,20 +2450,76 @@
     },
     "do-not-track": {
       "description": "Blokkar alla rakningu sjálfgefið",
-      "menu": {
-        "blocker": "Blokker"
-      },
       "name": "Ekki fylgjast með",
-      "settings": {
-        "cache": "Skyndiminni blokkunarlista",
-        "disable-default-lists": "Gera sjálfgefnar blokkunarlista óvirka"
-      },
       "dialog": {
         "reload": {
           "title": "Endurhlaða síðu",
           "message": "Stillingar fyrir „Ekki fylgjast með“ hafa breyst.",
           "detail": "Netreglur uppfærast án þess að endurræsa forritið. Endurhlaðaðu síðuna til að breytingar á síum síðunnar taki gildi að fullu. Spilun gæti rofnað. Þú getur endurhlaðið síðar.",
           "reload-now": "Endurhlaða síðu núna"
+        }
+      },
+      "menu": {
+        "title": "Ekki rekja…",
+        "custom-enabled": "Nota sérsniðna lista og reglur",
+        "no-files": "Engar skrár eru enn í möppunni fyrir svartalistana",
+        "open-folder": "Opna möppuna fyrir svartalistana"
+      },
+      "settings": {
+        "blocker": {
+          "label": "Profil",
+          "description": "Lite fjarlægir auglýsinga- og rekjastöður úr gögnum spilarans. Balanced bætir við persónuverndarlistunum sem fylgja forritinu; strict blokkar einnig uppleggingu og hegðunarupplýsingasöfnun.",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "Jafnvægt",
+            "Strict": "Strangt"
+          }
+        },
+        "cache": {
+          "label": "Geymdu svartlistana í milligeymslu",
+          "description": "Byrjar að blokkera strax við opnun; listarnir uppfærist í bakgrunni."
+        },
+        "additionalBlockLists": {
+          "label": "Aukalegir svartlistar",
+          "description": "URL-tenglar aðra lista í Adblock Plus / uBlock-syntaksí.",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "Óvirktu sjálfgefnu svartlistana",
+          "description": "Notaðu aðeins lista sem fylgja profilinum og þína eigin."
+        },
+        "skipAds": {
+          "label": "Sleppðu auglýsingum sem samt spila",
+          "description": "Þær fara í gegnum á augabragði, þögvaðar, án þess að trufla laginn."
+        },
+        "cosmeticFilters": {
+          "label": "Útlitsþættisöf",
+          "description": "Fjalning þátta í listunum; smáskrip geta skorið af byrjun laganna.",
+          "options": {
+            "off": "Óvirkt",
+            "styles": "Fjaldu þætti",
+            "all": "Fjaldu þætti og keyrðu smáskrip"
+          }
+        },
+        "customEnabled": {
+          "label": "Sérsniðnir listar og reglur",
+          "description": "Notaðu þína eigin fjarlista, reglur beint í kóðanum og staðbundna lista auk profilsins."
+        },
+        "additionalBlockListRules": {
+          "label": "Reglur beint í kóðanum",
+          "description": "Einir Adblock Plus / uBlock-reglur, ein fyrir hverja færslu.",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "Óvirkir staðbundnir svartlistar",
+          "description": "Nöfn skráa í blokkunarlistamöppunni sem eru ekki hlaðnar inn.",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "Staðbundnar blokkunarlistar…",
+          "description": "Veldu hvaða skrár í blokkunarlistamöppunni eru hlaðnar inn."
         }
       }
     },
@@ -1684,10 +2539,6 @@
       "description": "Skrifaðu / í leitarreitinn til að keyra skipanir, með sjálfvirkri klárun fyrir viðföng þeirra",
       "name": "Leitarskipanir",
       "settings": {
-        "open-keybind": "Flýtileið til að opna",
-        "open-keybind-description": "Hröðunarlykill í Electron-stíl, t.d. CmdOrCtrl+/ eða Alt+Space",
-        "open-shortcut": "Opna leitarreitinn hvaðan sem er",
-        "open-shortcut-description": "Kallar fram leitarreitinn í skipanamhami, eins og Spotlight. Ýting á hann aftur lokar honum.",
         "openShortcut": {
           "label": "Opna leitarreitinn hvaðan sem er",
           "description": "Kallar fram leitarreitinn í skipanamhami, eins og Spotlight. Ýting á hann aftur lokar honum."
@@ -1712,38 +2563,183 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "Hafa framburð með",
         "includePronunciation": {
-          "label": "Hafa framburð með"
+          "label": "Hafa framburð með",
+          "description": "Notaðu rómversku línu þegar textinn hefur slíka línu."
+        },
+        "maxLength": {
+          "label": "Hámarkslengd",
+          "description": "Tákn sem sýnd eru í valtakstafli; 0 felur titilinn."
         }
+      },
+      "name": "Texti á ástandstafli",
+      "description": "Sýnir núverandi samstillta textalínu í valtakstafli macOS. Krefst samstillts texta.",
+      "menu": {
+        "max-length": "Hámarkslengd"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "Loka fjöltækjaspjaldinu",
       "description": "Lokar sjálfkrafa \"Hlusta á þessu tæki\" spjaldinu sem birtist þegar afspilun hefst á öðru tæki."
     },
-    "memory-saver": {
-      "description": "Hreinsar skyndiminni auðlinda renderersins þegar glugginn er falinn og þau hafa vaxið yfir viðmiðunarmörk",
-      "name": "Minnisvari",
+    "media-controls": {
+      "name": "Miðlæga-stýringar",
+      "description": "Stýrðu uppleggingu með miðlæga-smáforritum og lyklum skrifborðsins (MPRIS)."
+    },
+    "tray": {
+      "name": "Ímynd í kerfisbakgrunni",
+      "description": "Spilunarstýringar og núverandi lag í kerfisbakka.",
       "settings": {
-        "threshold": "Viðmiðunarmörk skyndiminnis",
-        "threshold-description": "Hreinsa skyndiminnin þegar raunminni þeirra fer yfir þessi mörk meðan glugginn er falinn",
-        "thresholdMB": {
-          "label": "Viðmiðunarmörk skyndiminnis",
-          "description": "Hreinsa skyndiminnin þegar raunminni þeirra fer yfir þessi mörk meðan glugginn er falinn"
+        "closeToTray": {
+          "label": "Loka bakkanum",
+          "description": "Þegar glugginn er lokaður heldur tónlistin áfram að spila í bakgrunni."
+        },
+        "clickToToggle": {
+          "label": "Smelltur opnar eða lokar glugganum"
+        },
+        "clickPlayPause": {
+          "label": "Smelltur spilar eða setur á pásu"
+        },
+        "moveToCurrentDesktop": {
+          "label": "Sýnir gluggann á núverandi skrifborði"
+        },
+        "forceWhiteIcons": {
+          "label": "Þvingar hvít bakkamerki"
+        },
+        "clickAction": {
+          "label": "Smelltaraðgerð",
+          "description": "Hvað gerist þegar smellt er á bakkamerkið.",
+          "options": {
+            "toggle": "Opnar eða lokar glugganum",
+            "play-pause": "Spilar eða setur á pásu"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "Smelltaraðgerð flutt yfir"
+        },
+        "showAtStartup": {
+          "label": "Sýnir gluggann við uppstart",
+          "description": "Slökkt: byrjar falið í bakkanum (þarf bakkamerkisviðbótina; annars sýnist glugginn eins og venjulega)."
+        },
+        "startupMigrated": {
+          "label": "Uppstartstilling flutt yfir"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "Sleppu AI-óþrifum",
+      "description": "Sleppir og felur AI-myndaðar lagaskrár með lykilorðum, eigin listum og lista samfélagsins.",
+      "settings": {
+        "hideInPages": {
+          "label": "Fela á síðum",
+          "description": "Felur merktar lagaskrár í leit, heimasíðu, könnun, safni og spilunarlistum."
+        },
+        "reportFeedback": {
+          "label": "Sendu „Áhugi ekki“ fyrir mælingar",
+          "description": "Sendir varanlegar endurgreiningar fyrir merktar kort á heimasíðu og í könnun. Hæg, takmörkuð og óvirkt að sjálfu sér."
+        },
+        "communityList": {
+          "label": "Notaðu lista samfélagsins",
+          "description": "Samsvarar niðurlaða lista yfir merktar rásir og lagaskrár."
+        },
+        "keywords": {
+          "label": "Bannað lykilorð",
+          "description": "Sleppir lagaskrám sem innihalda eitt af þessum orðum sem heilt orð í titli eða nafni rásar (til dæmis „AI cover“).",
+          "placeholder": "AI cover"
+        },
+        "userBlock": {
+          "label": "Bannaðar rásir",
+          "description": "Rásar-ID (UC…), lagaskrá-ID eða nákvæm rásarnöfn sem eru alltaf síað út.",
+          "placeholder": "UC…, lagaskrá-ID eða rásarnafn"
+        },
+        "userAllow": {
+          "label": "Loftuð rásir",
+          "description": "Rásarauðkenni (UC…), lagauðkenni eða nákvæmar rásarnöfn sem eru aldrei síað. Þetta gengur alltaf fram yfir listana og lyklaorðin.",
+          "placeholder": "UC…, lagauðkenni eða rásarnafn"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "Sækja listann núna",
+          "description": "Hentar samfélagslistanum á ný."
+        },
+        "clearCache": {
+          "label": "Hreinsa vistaðar upplýsingar",
+          "description": "Eyðir vistaða listanum, nýlegum úrslitum og sögu um endurgjaf."
+        },
+        "showRecent": {
+          "label": "Sýna nýlega síaðar upplýsingar",
+          "description": "Setur nýjustu úrslitin, ásamt auðkennum þeirra, á ástandslínu þessa viðbótar."
+        },
+        "allowRecent": {
+          "label": "Lofta nýjustu nýlega úrslitinu",
+          "description": "Bætir nýjustu færslunni úr „Sýna nýlega síaðar upplýsingar“ við Loftuð rásir og gleymir henni."
+        },
+        "removeRecent": {
+          "label": "Gleyma nýjustu nýlega úrslitinu",
+          "description": "Eyðir nýjustu færslunni úr „Sýna nýlega síaðar upplýsingar“ án þess að lofta henni."
+        }
+      },
+      "status": {
+        "downloading": "Að sækja…",
+        "none": "Enginn listi er hlaðinn inn núna.",
+        "summary": "Hlaðið inn: {{channels}} rásir, {{tracks}} lög (listi frá {{date}}).",
+        "recent-none": "Ekkert hefur verið síað enn.",
+        "recent": "Nýlega síað ({{count}}): {{entries}}",
+        "recent-unknown": "„{{id}}“ er ekki á listanum yfir nýlega síaðar upplýsingar.",
+        "recent-allowed": "Loftað {{name}} ({{id}}); það verður ekki síað aftur.",
+        "recent-removed": "Gleymdu {{name}} ({{id}}) úr listanum sem var nýlega síaður.",
+        "downloaded": "Niðurlað. {{summary}}",
+        "download-failed": "Niðurlögun mistókst og gamli listinn var varðveittur (smáatriði í stjórnborðinu).",
+        "cache-cleared": "Milligeymslan tæmd. Samfélagslistinn er óvirkur þar til þú ýtir á „Sækja lista núna“ (eða endurrækir forritið)."
+      }
+    },
+    "audio-track": {
+      "name": "Hljóðspor",
+      "description": "Velur hvaða hljóðspor myndbandsins spilar og hvaða sporið er notað sem sjálfgefna valkostur.",
+      "settings": {
+        "preferOriginal": {
+          "label": "Veldu upprunalega hljóðið",
+          "description": "Þegar ekkert spor er valið er notað það sem er ekki sjálfvirkt talsetning."
+        },
+        "audioTrack": {
+          "label": "Hljóðspor"
+        }
+      },
+      "menu": {
+        "label": "Hljóðspor…",
+        "automatic": "Sjálfvirkt",
+        "message": "Hvaða hljóðspor ætti að spila?",
+        "prefer-original": "Veldu upprunalega hljóðið"
+      },
+      "toast": {
+        "no-tracks": "Þetta myndband hefur aðeins eitt hljóðspor."
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "Veldu hljóðspor…",
+          "description": "Veldu sporið fyrir núverandi myndband eða veldu Sjálfvirkt."
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "Haltu áfram með blöndun",
+      "description": "Blendar spilarafylginn á ný þegar síðasti lagurinn er tekinn upp aftur við uppstart.",
+      "settings": {
+        "shuffled": {
+          "label": "Spilarafylginn var blandaður"
+        }
+      }
+    },
+    "needs": {
+      "status": "Þarf á {{plugins}} að halda"
     }
   },
   "settings-ui": {
-    "name": "Stillingarviðmót",
-    "description": "Bætir við stillingarspjaldi í forritinu sem opnað er úr hliðarstikunni.",
     "title": "Stillingar",
     "settings": {
       "show-button": "Sýna færslu stillinga í hliðarstikunni",
-      "show-button-description": "Slökktu á þessu til að halda hliðarstikunni hreinni; Stillingar eru samt undir Leiðsögn → Opna stillingar.",
-      "separate-window": "Opna alltaf stillingar í sérstökum glugga",
-      "separate-window-description": "Opnar sjálfstæðan stillingaglugga, eins og færslan í kerfisbakkanum gerir, í stað spjaldsins í forritinu."
+      "separate-window": "Opna alltaf stillingar í sérstökum glugga"
     },
     "search-placeholder": "Leita í stillingum",
     "search-results": "Leitarniðurstöður",
@@ -1756,7 +2752,6 @@
     "later": "Seinna",
     "restart-pill": "endurræsa",
     "restart-pill-hint": "Krefst endurræsingar",
-    "refresh-options": "Endurnýja valkosti",
     "move-up": "Færa upp",
     "move-down": "Færa niður",
     "about": {
@@ -1800,23 +2795,62 @@
       },
       "about": {
         "label": "Um"
+      },
+      "performance": {
+        "label": "Afköst"
       }
     },
     "groups": {
-      "updates-session": "Uppfærslur og seta",
-      "startup-language": "Ræsing og tungumál",
       "interface": "Viðmót",
       "context-menu": "Samhengisvalmynd",
-      "window-title": "Gluggi",
       "window": "Gluggi",
       "system": "Kerfi",
       "network": "Net",
       "performance": "Afköst",
       "configuration": "Uppsetning",
-      "updates": "Uppfærslur"
+      "updates": "Uppfærslur",
+      "startup": "Uppstartur",
+      "language": "Tungumál",
+      "access": "Aðgangur",
+      "https": "HTTPS",
+      "blocklists": "Bannlistar",
+      "automatic-downloads": "Sjálfvirkar niðurhöl",
+      "programs": "Forrit",
+      "in-the-window": "Í glugganum",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "Sérsniðið snið",
+      "lyrics": "Textar",
+      "site-features": "Eiginleikar vefsíðunnar",
+      "equalizer": "Jafnari",
+      "advanced": "Framkominn",
+      "filters": "Sía",
+      "translation": "Þýðing",
+      "openai-compatible": "OpenAI-samræmilegt",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "Staðbundin CLI",
+      "google-translate": "Google Translate",
+      "wavy": "Wavy",
+      "bars": "Stafir",
+      "circles": "Hringir",
+      "experimental": "Tilraunakennd",
+      "disco-ball": "Discókúla",
+      "shared-links": "Sameiginlegir tenglar",
+      "mcp": "MCP",
+      "rendering": "Afritun",
+      "theme": "Tema og litir",
+      "general": "Almennt",
+      "ambilight": "Ambilight",
+      "romanization": "Rómænumyndun",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "Scrobbling",
+      "background": "Bakgrunnur",
+      "memory": "Minni"
     },
-    "stepper-decrement": "Minnka",
-    "stepper-increment": "Auka",
     "flags": {
       "warning": "Eiginleikaflögg eru innri rofar \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 sjálfs. Breytingar á þeim geta brotið afspilun, útlit eða reikningseiginleika og þau eru ekki studd af þjónustuveri. Yfirskrifanir eru aðeins geymdar fyrir flöggin sem þú breytir og er hægt að fjarlægja með Afturkalla.",
       "search-placeholder": "Leita í flöggum",
@@ -1863,11 +2897,229 @@
       "theme-preset": "Forsnið",
       "theme-variable-name": "Breyta",
       "theme-variable-value": "Gildi",
-      "theme-variable-add": "Bæta við breytu",
-      "performance-mode": "Afkastahamur",
-      "performance-mode-desc": "Skipta á móti hluta sjónrænna gæða fyrir hagkvæmari teikningu.",
-      "in-process-gpu": "Sameina GPU-ferlið forritsferlinu",
-      "in-process-gpu-desc": "Tilraunakennt: sparar eitt ferli, en færir GPU-minni inn í aðalferlið og getur fallið aftur á hugbúnaðarteikningu."
+      "theme-variable-add": "Bæta við breytu"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "Opnar lagið sem þú spilaðir síðast þegar forritið er byrjað."
+      },
+      "startingPage": {
+        "description": "Síðan sem sýnd er þegar forritið er byrjað, einnig með síðasta lagi sem var tekið upp aftur.",
+        "options": {
+          "Home": "Heimasíða",
+          "Explore": "Kannaðu",
+          "New Releases": "Nýjar útgáfur",
+          "Charts": "Listar",
+          "Moods & Genres": "Stemningar og tegundir",
+          "Library": "Bókasafn",
+          "Playlists": "Spilunarlistar",
+          "Songs": "Lög",
+          "Albums": "Plötur",
+          "Artists": "Listamenn",
+          "Subscribed Artists": "Aboðnir listamenn",
+          "Uploads": "Upphleðslur",
+          "Uploaded Playlists": "Upphleðdir spilunarlistar",
+          "Uploaded Songs": "Upphleðd lög",
+          "Uploaded Albums": "Upphleðdar plötur",
+          "Uploaded Artists": "Upphleddir listamenn",
+          "Mixed for you": "Blandað fyrir þig"
+        }
+      },
+      "autoUpdates": {
+        "description": "Segir þér þegar ný útgáfa kemur út."
+      },
+      "hideMenu": {
+        "description": "Ýttu á Alt til að sýna það."
+      },
+      "appVisible": {
+        "label": "Sýndu gluggann við uppstart",
+        "description": "Slökkt: byrjar falið í kerfisbakkanum (þarf Tray-ímyndarviðbótina; annars sýnist glugginn eins og venjulega)."
+      },
+      "disableHardwareAcceleration": {
+        "description": "Prófaðu þetta ef myndbönd eða hreyfimyndir flöktast eða glugginn helst svartur."
+      },
+      "proxy": {
+        "description": "Fyrir millimenn sem krefjast notandanamans og lykilorðs skaltu nota Proxy-viðbótina."
+      },
+      "enabled": {
+        "label": "Virkjaðu API-þjóninn",
+        "description": "Gerir öðrum forritum kleift að stjórna upplestri og lesa núverandi lag yfir HTTP og WebSocket."
+      },
+      "hostname": {
+        "description": "127.0.0.1 tekur aðeins við tengingum frá þessum tölvu; 0.0.0.0 einnig frá netinu þínu."
+      },
+      "authorizedClients": {
+        "label": "Auðvissaðir viðskiptavinir",
+        "description": "Viðskiptavinaskilríki sem mega nota API-ið. Fjarlægðu eitt til að afturkalla heimildina."
+      },
+      "secret": {
+        "label": "Token leyndarorð",
+        "description": "Skapar aðgangs-tokens; breyting á því skilar öllum viðskiptavinum út. Myndað þegar það er tómt."
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "Spilarastika",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 er að prófa nýja spilarastiku hjá sumum notendum. Sú sem hún valdi ekki fyrir þig virkar, en án líka-hnappanna: hún sendir þá aðeins fyrir valin spilara sína.",
+        "options": {
+          "": "Val vefsins",
+          "classic": "Klassísk",
+          "new": "Ný"
+        }
+      },
+      "siteFlags": {
+        "label": "Yfirritun eiginleikafánna",
+        "description": "Eitt flagga á hverja færslu, í forminu name=value. Gildi halda tegund sinni: true eða false, tala, texti eða JSON fyrir hluti og listur. Óþekkt nöfn hafa engin áhrif.",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "Beta-förgreiningin fær hlaufandi bygginguna frá master; stable-förgreiningin fær útgáfur með útgáfutölum."
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "Breytir tenglum á music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com aftur í venjulega tengla."
+      },
+      "stripSIFromSharedLinks": {
+        "description": "Eyðir YTM-spurðarmerkinu úr tenglum sem afritaðir eru með deilingarspjaldinu."
+      },
+      "forceSmtc": {
+        "description": "Býtur miðlunarsessión Chromium út fyrir innfæddu System Media Transport Controls-stýringuna."
+      },
+      "useYtmIcons": {
+        "description": "Glugginn, bakpallurinn og útlitsmyndin í Um-kaflanum nota logo YTM í stað þess frá Pear Desktop."
+      },
+      "hideDislikeButton": {
+        "description": "Aðeins gamla spilistafinn hefur eitthvað sem hægt er að fela."
+      },
+      "hideVideoCaptions": {
+        "description": "Felur undirteknuknappinn í spilinum; undirteknur sem eru þegar sýndar halda áfram að birtast."
+      },
+      "overrideUserAgent": {
+        "description": "Segir \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 að þetta sé Chrome en ekki Electron-forrit. Google-innskráningur sér forritið alltaf eins og það er."
+      },
+      "flags": {
+        "label": "Léttara \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063-notendaviðmót",
+        "description": "Slær frá þyngri útlitsmyndum, hreyfingum og listaskipan \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063. Eigin flagga-úrtökur þínar vinna samt yfir."
+      },
+      "css": {
+        "label": "Slökktu á hreyfingum og óskýrðu bakgrunni",
+        "description": "Setur inn stílblað sem dregur hreyfingar og umskipti saman og slær frá óskýrðu bakgrunni um allt notendaviðmótið."
+      },
+      "animations": {
+        "label": "Minkaðu um hreyfingarvinnuna á aðalþræðinum",
+        "description": "Stöðvar skipulagshreyfingar \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 á aðalþræðinum um leið og þær hefjast."
+      },
+      "plugins": {
+        "label": "Sleppðu þungum sjónrænum viðbótum",
+        "description": "Hefur ekki upp hleðsluhluta Ambient-ham, Blur-navigationsstafinn og Visualizer. Stillingar þeirra eru þó varðveittar."
+      },
+      "showButton": {
+        "description": "Slökktu á þessu til að halda hliðarstikunni hreinni; Settings er enn undir Options › Settings og með Ctrl/Cmd+,."
+      },
+      "separateWindow": {
+        "description": "Opnar sjálfstæða stillingagluggann í stað stillingaspjaldsins inni í forritinu."
+      },
+      "removeBackdropBlur": {
+        "label": "Fjarlægðu óskýrun á bakgrunni stillinganna",
+        "description": "Slær frá óskýrunni á bak við stillingapannann í forritinu meðan hann er opinn. Önnur óskýring í forritinu virkar áfram."
+      },
+      "restartOnConfigChanges": {
+        "description": "Tekur allar stillingabreytingar í notkun í einu með því að endurræsa forritið í stað þess að bíða eftir að þú gerir það."
+      },
+      "visualQuality": {
+        "label": "Takmarkaðu sjónrænar áhrif",
+        "description": "Takmarkar umhverfisljómið við 15 fps með minni úrtaki og myndgerðina við 30 fps. Myndin er áfram sýnd en með minni smáatriðum."
+      },
+      "lightAdblock": {
+        "label": "Létt auglýsingablokkun",
+        "description": "Heldur netblokkun „Ekki fylgjast með“ en sleppir fagurfræðilegri falningu þess sem fylgist með DOM-síðunni."
+      },
+      "disableHeavyObservers": {
+        "label": "Sleppu DOM-vökturum á bakgrunni",
+        "description": "Slær frá stöðugum vökturum sem tengjast hreinsun tengla í deilingarspjaldinu, virkniáminningunni, falnum valkostum í samhengisvalmyndinni, sjálfvirku lokun tosta og lokun sprettiglugga á mörgum tækjum; þessar eiginleikar hættu að virka þegar þetta er virkt. Bakgrunnsspilun heldur þó áfram að njóta verndarinnar."
+      },
+      "backgroundThrottle": {
+        "label": "Hægðu á virkni þegar falið er",
+        "description": "Hægir á tímaramum og hreyfimyndarrammum síðunnar þegar glugginn er falinn eða minnkaður. Bakgrunnstengingar uppfærast sjaldnar."
+      },
+      "ecoPolling": {
+        "label": "Slakaðu á spyrslutíðni",
+        "description": "Kann sjaldnar eftir hljóðlátleika, frávik í þverslitum, ástand spilunar og röðum á síðunni. Breytingar gætu tekið aðeins lengri tíma að taka gildi."
+      },
+      "noLiveThemeWatch": {
+        "label": "Hladdu aðeins inn þema við uppstart",
+        "description": "Hættir að fylgjast með breytingum í þemamöppunni; þemabreytingar taka gildi við næsta uppstart eða eftir að þema hefur verið valið."
+      },
+      "aggressiveMemoryRelease": {
+        "label": "Frigðu minni þegar minnkað er",
+        "description": "Losar afkóðaðar myndir og leturgerðarsafn síðunnar þegar glugginn er minnkaður, ekki aðeins þegar hann er falinn í kerfisbakgrunni."
+      },
+      "lowMemory": {
+        "label": "Þverslitið fyrir lítinn minni",
+        "description": "Geymir ekki næsta lag í minninu; í staðinn streymir þverslitið síðasta hluta þess. Getur hægð á við yfirskiptinguna."
+      }
+    },
+    "sections-label": "Stillingarsvið",
+    "show-config": "Sýna config.json",
+    "restart-plugin-hint": "Virkjun eða óvirkjun tekur gildi eftir endurræsing",
+    "error-pill": "villa",
+    "configure": "Stilla {{name}}",
+    "enable": "Virkja {{name}}",
+    "add": "Bæta við",
+    "remove": "Fjarlægja {{item}}",
+    "entry": "færsla {{number}}",
+    "decrease": "Lækka {{label}}",
+    "increase": "Hækka {{label}}",
+    "shortcut-recording": "Ýttu á lyklana…",
+    "shortcut-unset": "Ekki stillt",
+    "shortcut-hint": "Smelltu og ýttu síðan á lyklasamsetningu. Backspace hreinsar, Escape aflýsir.",
+    "open": "Stillingar Pear Desktop",
+    "open-hint": "Stillingar Pear Desktop (Ctrl+,)",
+    "api-server-status": "Hlustar á {{address}} · API-skjöl á {{address}}/swagger",
+    "blocks": {
+      "tray": "Töfluálf",
+      "title-bar": "Titlástika",
+      "api-server": "API-þjónn",
+      "updates": "Uppfærslur",
+      "configuration": "Stillingar",
+      "settings-menu": "Stillingamynstur"
+    },
+    "toggle-devtools": "Virkja þróunartæki",
+    "language-sync": {
+      "label": "Samræma tungumál",
+      "from": "Frá \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
+      "to": "Til \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
+    },
+    "themes": {
+      "description": "Þema eru möppur í þemamöppunni, hver með theme.json-skrá. Veldu eina hér eða undir Val › Þema.",
+      "empty": "Engar þemamöppur enn. Búðu til eina í þemamöppunni eða fluttu inn CSS-skrá.",
+      "js-blocked": "Kóði þessa þema er blokkur þar til þú leyfir honum. Þemakóði keyrir með fullum aðgangi að forritinu.",
+      "allow": "Leyfa kóða",
+      "declined": "Það var ekki leyft að keyra kóða þemans.",
+      "author": "af {{author}}",
+      "no-variables": "Litaborð þessa þema inniheldur engar breytilætur til að breyta."
+    },
+    "plugin-categories": {
+      "playback": "Spilun",
+      "audio": "Hljómur",
+      "interface": "Notendaviðmót",
+      "lyrics": "Texti",
+      "integrations": "Samþættingar",
+      "system": "Kerfi",
+      "other": "Annað"
+    },
+    "boot-failed": {
+      "title": "Tókst ekki að hlaða inn stillingum",
+      "message": "Stillingaglugginn gat ekki byrjað: {{error}}",
+      "reload": "Hlaððu inn á ný"
+    },
+    "audio-device": {
+      "system-default": "Sjálfgefna kerfisstilling",
+      "unnamed": "Úttak {{number}}",
+      "refresh": "Endurnýja tæki"
     }
   }
 }

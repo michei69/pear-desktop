@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "اجراى {{اسمزمىنه}}::{{اسمپلاگىن}} با خطا مواجه شد",
-        "executed-at-ms": "افزونه {{pluginName}}::{{contextName}} در {{ms}} میلی‌ثانیه اجرا شد",
-        "initialize-failed": "افزونه \"{{pluginName}}\" با خطا در حین مقداردهی اولیه مواجه شد",
-        "load-all": "در حال بارگذاری تمامی افزونه‌ها",
-        "load-failed": "افزونه \"{{pluginName}}\" بارگیری نشد",
-        "loaded": "افزونه \"{{pluginName}}\" بارگیری شد",
-        "unload-failed": "افزونه \"{{pluginName}}\" بارگذاری نشد",
-        "unloaded": "افزونه \"{{pluginName}}\" بارگذاری شد"
-      }
-    }
-  },
   "language": {
     "code": "fa",
     "local-name": "فارسی",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "بارگذاری کامل شد. DevTools باز شد"
-      },
-      "i18n": {
-        "loaded": "i18n بارگذاری شد"
-      },
-      "second-instance": {
-        "receive-command": "دریافت فرمان از طریق پروتکل: \"{{command}}\""
-      },
-      "theme": {
-        "css-file-not-found": "فایل CSS \"{{cssFile}}\" وجود ندارد، نادیده گرفته شد"
-      },
       "unresponsive": {
         "details": "خطای عدم پاسخگویی!\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "پاکسازی حافظه کش برنامه"
-      },
-      "window": {
-        "tried-to-render-offscreen": "پنجره تلاش کرد خارج از صفحه نمایش داده شود، اندازه پنجره={{windowSize}}، اندازه نمایشگر={{displaySize}}، موقعیت={{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "بعداً",
           "restart-now": "هم‌اکنون راه‌اندازی مجدد کنید"
-        },
-        "detail": "افزونه \"{{pluginName}}\" برای اعمال تغییرات نیاز به راه‌اندازی مجدد دارد",
-        "message": "\"{{pluginName}}\" نیاز به راه‌اندازی مجدد دارد",
-        "title": "نیاز به راه‌اندازی مجدد"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "از بابت این مشکل متأسفیم! لطفاً انتخاب کنید که چه کاری انجام دهید:",
         "message": "برنامه پاسخی نمی‌دهد",
-        "title": "پنجره بدون پاسخ",
-        "details": "دلیل: {{error}}"
+        "title": "پنجره بدون پاسخ"
       },
       "update-available": {
         "buttons": {
           "disable": "غیرفعال کردن به‌روزرسانی‌ها",
-          "download": "دانلود",
-          "ok": "تأیید"
+          "ok": "تأیید",
+          "install": "دانلود و نصب",
+          "release": "مشاهدهٔ انتشار"
         },
         "detail": "نسخه جدیدی در دسترس است و می‌توان آن را از {{downloadLink}} دانلود کرد",
         "message": "نسخه جدیدی در دسترس است",
@@ -98,6 +63,24 @@
         "detail": "برگشت می‌تواند برخی تنظیمات را بازنشانی کند: رفتن از نسخهٔ جدیدتر به قدیمی‌تر هیچ مهاجرتی اجرا نمی‌کند و می‌تواند تنظیمات جدیدتر را غیرقابل‌خواندن باقی بگذارد.",
         "confirm": "رفتن به نسخهٔ پایدار",
         "cancel": "لغو"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "اکنون راه‌اندازی مجدد کنید",
+          "later": "بعداً"
+        },
+        "title": "به‌روزرسانی دانلود شد",
+        "message": "نسخهٔ {{version}} دانلود شد.",
+        "detail": "برای نصب به‌روزرسانی، برنامه را راه‌اندازی مجدد کنید."
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "OK",
+          "release": "مشاهدهٔ انتشار"
+        },
+        "title": "دانلود به‌روزرسانی ناموفق بود",
+        "message": "نمی‌توان به‌روزرسانی را دانلود کرد.",
+        "detail": "می‌توانید به‌روزرسانی را به‌صورت دستی از صفحهٔ انتشار GitHub دانلود کنید."
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "صفحه قبل",
           "go-forward": "صفحه بعدی",
           "quit": "خروج از برنامه",
-          "restart": "راه‌اندازی مجدد برنامه",
-          "open-settings": "باز کردن تنظیمات"
+          "restart": "راه‌اندازی مجدد برنامه"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "تنظیم پراکسی",
                 "prompt": {
-                  "label": "آدرس پراکسی را وارد کنید: (برای غیرفعال کردن، خالی بگذارید)",
-                  "placeholder": "مثال: SOCKS5://127.0.0.1:9999",
-                  "title": "تنظیم پراکسی"
+                  "placeholder": "مثال: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "DevTools باز کردن",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "همیشه در بالا",
-          "auto-update": "به‌روزرسانی خودکار",
           "hide-menu": {
-            "dialog": {
-              "message": "منو در اجرای بعدی مخفی خواهد بود، از [Alt] برای نمایش استفاده کنید (یا [`] اگر از منوی داخل برنامه استفاده می‌کنید)",
-              "title": "پنهان‌سازی منو فعال شد"
-            },
             "label": "پنهان کردن منو"
           },
           "language": {
-            "dialog": {
-              "message": "زبان پس از راه‌اندازی مجدد تغییر خواهد کرد",
-              "title": "زبان تغییر کرد"
-            },
-            "label": "زبان",
-            "submenu": {
-              "to-help-translate": "می‌خواهید به ترجمه کمک کنید؟ اینجا کلیک کنید",
-              "sync": {
-                "label": "همگام‌سازی زبان",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "از \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "به \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "زبان تغییر نکرد",
-                    "message": "زبان یا منطقهٔ زبانی هنوز در برنامه وجود ندارد."
-                  }
-                }
-              }
-            }
+            "label": "زبان"
           },
           "resume-on-start": "ادامه آخرین آهنگ هنگام شروع برنامه",
           "single-instance-lock": "قفل تنها یک نمونه",
@@ -175,24 +130,11 @@
             "label": "صفحه شروع",
             "unset": "لغو تنظیم"
           },
-          "tray": {
-            "label": "نوار",
-            "submenu": {
-              "disabled": "غیرفعال",
-              "enabled-and-hide-app": "فعال و پنهان کردن برنامه",
-              "enabled-and-show-app": "فعال و نمایش برنامه",
-              "play-pause-on-click": "پخش/توقف با کلیک",
-              "move-to-current-desktop": "هنگام نمایش به میزکار مجازی فعلی منتقل شود",
-              "force-white-icons": "اجبار به استفاده از آیکون‌های سفید"
-            }
-          },
           "visual-tweaks": {
-            "label": "تغییرات ظاهری",
             "submenu": {
               "custom-window-title": {
                 "label": "عنوان پنجره سفارشى",
                 "prompt": {
-                  "label": "عنوان پنجره سفارشى را وارد کنىد: (خالى بزارىد تا غىرفعال شود)",
                   "placeholder": "مثال :{{applicationName}}"
                 }
               },
@@ -205,14 +147,6 @@
               },
               "remove-upgrade-button": "حذف دکمه ارتقا",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "لغو",
-                    "remove": "حذف"
-                  },
-                  "remove-theme": "آیا مطمئن هستید که می‌خواهید تم سفارشی را حذف کنید؟",
-                  "remove-theme-message": "این کار تم سفارشی را حذف خواهد کرد"
-                },
                 "label": "تم",
                 "submenu": {
                   "import-css-file": "سفارشی CSS وارد کردن فایل",
@@ -221,7 +155,6 @@
                     "label": "رنگ‌ها"
                   },
                   "presets": {
-                    "label": "پیش‌تنظیم‌ها",
                     "default": "پیش‌فرض",
                     "custom": "سفارشی"
                   },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "به‌روزرسانی‌ها",
-            "check": "بررسی به‌روزرسانی‌ها",
             "auto-update": "بررسی خودکار به‌روزرسانی‌ها",
             "channel": {
               "label": "کانال به‌روزرسانی",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "پیوندهای اشتراکی",
             "submenu": {
               "strip-music": "حذف 'music.'",
               "strip-si": "حذف '&si='"
             }
-          }
+          },
+          "keep-shuffle": "ادامهٔ شافل",
+          "settings": "تنظیمات"
         }
       },
       "plugins": {
-        "enabled": "فعال/غیرفعال کردن",
-        "label": "افزونه‌ها",
-        "new": "جدید"
+        "label": "افزونه‌ها"
       },
       "view": {
         "label": "مشاهده",
@@ -282,7 +212,8 @@
       "like": "پسندیدن",
       "dislike": "نپسندیدن",
       "unlike": "لغو پسندیدن",
-      "undislike": "لغو نپسندیدن"
+      "undislike": "لغو نپسندیدن",
+      "hide": "پنهان کردن پنجره"
     },
     "themes": {
       "consent": {
@@ -292,28 +223,26 @@
         "allow": "اجرای این پوسته",
         "cancel": "لغو"
       }
+    },
+    "error-page": {
+      "message": "نمی‌توان {{applicationName}} را بارگذاری کرد… آیا اینترنت قطع شده است؟",
+      "retry": "تکرار"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "اگر تبلیغ پخش شود، صدا را بی‌صدا کرده و سرعت پخش را به 16 برابر افزایش می‌دهد",
-      "name": "سرعت‌دهی به تبلیغ"
-    },
     "album-actions": {
       "description": "اضافه کردن دکمه‌های عدم پسندیدن، پسندیدن و لغو پسندیدن برای اعمال این تغییرات به تمامی آهنگ‌های یک فهرست پخش یا آلبوم",
-      "name": "عملیات آلبوم"
+      "name": "عملیات آلبوم",
+      "like": "لایک همه",
+      "unlike": "حذف همهٔ لایک‌ها",
+      "dislike": "دیس‌لایک همه",
+      "undislike": "حذف تمام ناپسندها",
+      "progress": "{{action}} ({{pending}} از {{total}})",
+      "loading": "در حال بارگذاری فهرست کامل… ({{loaded}} قطعه)",
+      "too-long": "فهرست بیش از حد طولانی است و نمی‌توان آن را کامل بارگذاری کرد. به انتهای آن بروید و دوباره امتحان کنید."
     },
     "album-color-theme": {
       "description": "اعمال یک تم پویا و جلوه‌های بصری بر اساس پالت رنگ آلبوم",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "نسبت ترکیب رنگ",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "فعال‌سازی پوسته‌پذیری نوار پیمایش"
-      },
       "name": "تم رنگ آلبوم",
       "settings": {
         "ratio": {
@@ -322,62 +251,124 @@
         "enableSeekbar": {
           "label": "فعال‌سازی پوسته‌پذیری نوار پیمایش"
         }
+      },
+      "menu": {
+        "open": "تم رنگی آلبوم…"
       }
     },
     "ambient-mode": {
       "description": "اعمال یک اثر نوری با پخش رنگ‌های ملایم از ویدئو به پس‌زمینه صفحه نمایش شما",
+      "name": "حالت محیطی",
       "menu": {
-        "blur-amount": {
-          "label": "میزان تاری",
-          "submenu": {
-            "pixels": "{{blurAmount}} پیکسل"
-          }
-        },
-        "buffer": {
-          "label": "بافر",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "شفافیت",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "تنظیمات حالت محیطی"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "صافی انتقال",
+          "description": "مدت زمانی که درخشش برای دنبال‌کردن ویدئو طول می‌کشد."
         },
         "quality": {
-          "label": "کیفیت",
-          "submenu": {
-            "pixels": "{{quality}} پیکسل"
-          }
+          "label": "کیفیت"
         },
         "size": {
-          "label": "اندازه",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "اندازه"
+        },
+        "buffer": {
+          "label": "نرخ فریم"
+        },
+        "opacity": {
+          "label": "شفافیت"
+        },
+        "blur": {
+          "label": "تاری"
+        },
+        "fullscreen": {
+          "label": "پُرکردن پنجره",
+          "description": "اجازه دهید درخشش ویدئو تمام صفحه پلیر را بپوشاند."
+        },
+        "extendSidebar": {
+          "label": "گسترش فراتر از نوار کناری",
+          "description": "اجازه دهید درخشش به‌جای قرارگرفتن در کنار نوار کناری، از زیر آن عبور کند و پس‌زمینه نوار کناری را حذف کند."
+        },
+        "style": {
+          "label": "سبک",
+          "description": "روش رسم نور محیطی را انتخاب کنید.",
+          "options": {
+            "standard": "استاندارد",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "انتقال نرمی",
-          "submenu": {
-            "during": "در طول {{interpolationTime}} ثانیه"
+        "barDetection": {
+          "label": "نادیده‌گرفتن نوارهای سیاه",
+          "description": "هنگام ترسیم امبی‌لایت، نوارهای سیاه لبه‌های افقی و عمودی را نادیده می‌گیرد."
+        },
+        "brightness": {
+          "label": "روشنی"
+        },
+        "contrast": {
+          "label": "کنتراست"
+        },
+        "saturation": {
+          "label": "اشباع رنگ"
+        },
+        "theme": {
+          "label": "تم",
+          "description": "رنگ زمینه‌ای که روی امبی‌لایت ترکیب می‌شود تا صفحه خوانا بماند.",
+          "options": {
+            "auto": "خودکار",
+            "light": "روشن",
+            "dark": "تاریک"
           }
         },
-        "use-fullscreen": {
-          "label": "استفاده از تمام‌صفحه"
+        "dimming": {
+          "label": "کاهش نور",
+          "description": "میزان تأثیر رنگ تم بر امبی‌لایت."
+        },
+        "fadeStart": {
+          "label": "شروع محو‌شدن",
+          "description": "جایی که امبی‌لایت به‌سوی لبه‌های صفحه محو می‌شود (100%: بدون محو‌شدن)."
+        },
+        "fadeCurve": {
+          "label": "منحنی محو‌شدن",
+          "description": "شکل محو‌شدن به‌سوی لبه‌های صفحه."
+        },
+        "fadeIn": {
+          "label": "مدت زمان روشن‌شدن"
+        },
+        "sync": {
+          "label": "همگام‌سازی",
+          "description": "رمزگشایی‌شده: یک تایمر. نمایش: به‌روزرسانی صفحه. ویدئو: فراخوان‌های فریم خود ویدئو.",
+          "options": {
+            "decoded": "رمزگشوده شد",
+            "display": "نمایش",
+            "video": "ویدئو"
+          }
+        },
+        "energySaver": {
+          "label": "در مصرف انرژی ویدئوهای ثابت صرفه‌جویی کنید",
+          "description": "در زمانی که فریم ویدئو تغییر نمی‌کند، از بازنقاشی خودداری می‌کند."
         }
-      },
-      "name": "حالت محیطی"
+      }
     },
     "amuse": {
       "description": "حالا ویجت Amuse از {{applicationName}} هم پشتیبانی می‌کنه! (توسط 6K Labs)",
       "name": "Amuse",
       "response": {
         "query": "سرور Amuse فعال است. برای دریافت اطلاعات آهنگ، از آدرس /query استفاده کنید."
+      },
+      "settings": {
+        "port": {
+          "label": "پورت",
+          "description": "Amuse انتظار پورت 9863 را دارد."
+        },
+        "hostname": {
+          "label": "نشانی برای گوش‌دادن",
+          "description": "127.0.0.1 آن را به همین کامپیوتر محدود می‌کند. خالی گذاشتن یا استفاده از 0.0.0.0 باعث گوش‌دادن به تمام نشانی‌ها می‌شود؛ همان کاری که pear-desktop انجام می‌داد.",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "api-server": {
-      "description": "برای کنترل پخش‌کننده API افزودن یک سرور",
       "dialog": {
         "request": {
           "buttons": {
@@ -385,7 +376,8 @@
             "deny": "رد کردن"
           },
           "message": "اجازه دادن به {{ID}} ({{origin}}) برای دسترسی به API؟",
-          "title": "درخواست مجوز API"
+          "title": "درخواست مجوز API",
+          "detail": "می‌توانید دسترسی را در تنظیمات سرور API لغو کنید."
         }
       },
       "menu": {
@@ -404,17 +396,14 @@
           "label": "نام میزبان"
         },
         "https": {
-          "label": "HTTPS و گواهینامه‌ها",
           "submenu": {
             "cert": {
-              "dialogTitle": "پرونده گواهینامه HTTPS را انتخاب کنید",
               "label": "پرونده گواهینامه (crt/.pem.)"
             },
             "enable-https": {
               "label": "فعال کردن HTTPS"
             },
             "key": {
-              "dialogTitle": "پرونده کلید خصوصی HTTPS را انتخاب کنید",
               "label": "پرونده کلید خصوصی (key/.pem)"
             }
           }
@@ -426,76 +415,88 @@
           "label": "سرور MCP",
           "description": "API نسخهٔ ۲ را به‌عنوان ابزارهای MCP در /mcp ارائه می‌دهد. از همان مجوزدهی بقیهٔ API استفاده می‌کند."
         }
-      },
-      "name": "[بتا]API سرور",
-      "prompt": {
-        "hostname": {
-          "label": "وارد کنید (مثل 0.0.0.0): API نام میزبان را برای سرور",
-          "title": "نام میزبان"
-        },
-        "port": {
-          "label": "وارد کنید: API پورت را برای سرور",
-          "title": "پورت"
-        }
-      },
-      "settings": {
-        "choose-file": "انتخاب فایل…"
       }
     },
     "audio-compressor": {
       "description": "اعمال فشرده‌سازی به صدا (کاهش حجم بلندترین بخش‌های سیگنال و افزایش حجم بخش‌های نرم‌تر)",
       "name": "فشرده‌ساز صدا",
       "menu": {
-        "auto-track-gain": "بهرهٔ خودکار ترک (تقویت ترک‌های کم‌صدا)",
-        "maximum-gain": {
-          "label": "حداکثر بهره"
+        "auto-track-gain": "بهرهٔ خودکار ترک (تقویت ترک‌های کم‌صدا)"
+      },
+      "settings": {
+        "threshold": {
+          "label": "آستانه"
+        },
+        "ratio": {
+          "label": "نسبت"
+        },
+        "knee": {
+          "label": "زانو"
+        },
+        "attack": {
+          "label": "حمله"
+        },
+        "release": {
+          "label": "رهایی"
+        },
+        "autoTrackGain": {
+          "label": "سطح صدای ترک‌ها را یکنواخت کنید",
+          "description": "پس از فشرده‌سازی، آهنگ‌های کم‌صدا را بر اساس سطح صدایی که YTM برای آن‌ها گزارش می‌دهد تقویت کنید."
+        },
+        "maxTrackGainDb": {
+          "label": "حداکثر تقویت",
+          "description": "هیچ‌گاه یک آهنگ را بیش از این مقدار تقویت نکنید."
         }
       }
     },
     "auth-proxy-adapter": {
       "description": "پشتیبانی برای استفاده از سرویس‌های پروکسی احراز هویت",
-      "menu": {
-        "disable": "غیرفعال کردن آداپتور پروکسی",
-        "enable": "فعال کردن آداپتور پروکسی",
-        "hostname": {
-          "label": "نام میزبان"
-        },
-        "port": {
-          "label": "پورت"
-        }
-      },
       "name": "آداپتور پروکسی احراز هویت",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "نشانی پروکسی",
+          "description": "http://, https://, socks4:// یا socks5://. اعتبارنامه‌ها نیز ممکن است بخشی از آدرس باشند.",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "نام کاربری"
+        },
+        "password": {
+          "label": "رمز عبور"
+        },
+        "bypass": {
+          "label": "لیست دورزدن",
+          "description": "میزبان‌های جداشده با ویرگول که مستقیماً اتصال برقرار می‌کنند. <local> به نام‌های میزبان ساده مانند localhost اشاره دارد.",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "label": "نام میزبان را برای سرور پروکسی محلی وارد کنید (نیاز به راه اندازی مجدد دارد):",
-          "title": "پروکسی نام میزبان"
+          "label": "آدرس آداپتور",
+          "description": "Chromium نمی‌تواند به پروکسی‌های SOCKS وارد شود، بنابراین Pear Desktop یک آداپتور محلی اجرا می‌کند که این کار را انجام می‌دهد. این جایی است که گوش می‌دهد."
         },
         "port": {
-          "label": "پورت مربوط به پروکسی سرور محلی را وارد کنید(نیاز به راه اندازی مجدد دارد):",
-          "title": "پورت پروکسی"
+          "label": "پورت آداپتور",
+          "description": "0 یک پورت آزاد را انتخاب می‌کند."
         }
       }
     },
     "blur-nav-bar": {
       "description": "شفاف و محو کردن نوار کنترل",
-      "name": "محو کردن نوار کنترل"
-    },
-    "bypass-age-restrictions": {
-      "description": "دور زدن تأیید سن مىوزىک پلىر",
-      "name": "دور زدن محدودیت‌های سنی"
+      "name": "محو کردن نوار کنترل",
+      "settings": {
+        "blur": {
+          "label": "شعاع تارکردن"
+        },
+        "opacity": {
+          "label": "شفافیت پس‌زمینه"
+        }
+      }
     },
     "captions-selector": {
       "description": "انتخاب زیرنویس برای آهنگ‌های پىر دسکتاپ",
-      "menu": {
-        "autoload": "به طور خودکار انتخاب آخرین زیرنویس استفاده شده",
-        "disable-captions": "بدون زیرنویس به صورت پیش‌فرض"
-      },
       "name": "انتخاب‌کننده زیرنویس",
       "prompt": {
         "selector": {
-          "label": "زبان زیرنویس فعلی: {{language}}",
-          "none": "هیچ‌کدام",
-          "title": "انتخاب زبان زیرنویس"
+          "none": "هیچ‌کدام"
         }
       },
       "templates": {
@@ -508,49 +509,55 @@
       },
       "settings": {
         "autoload": {
-          "label": "به طور خودکار انتخاب آخرین زیرنویس استفاده شده"
+          "label": "به طور خودکار انتخاب آخرین زیرنویس استفاده شده",
+          "description": "زبان ترجیحی را برای هرแทรکی که آن را داشته باشد فعال می‌کند."
         },
         "disableCaptions": {
           "label": "بدون زیرنویس به صورت پیش‌فرض"
+        },
+        "lastCaptionsCode": {
+          "label": "زبان ترجیحی",
+          "description": "کد زبان، هنگام انتخاب زیرنویس به خاطر سپرده می‌شود.",
+          "placeholder": "en"
         }
-      }
-    },
-    "compact-sidebar": {
-      "description": "همیشه نوار کناری را در حالت فشرده تنظیم کن",
-      "name": "نوار کناری فشرده"
+      },
+      "menu": {
+        "settings": "تنظیمات زیرنویس‌ها"
+      },
+      "heading": "زیرنویس‌ها"
     },
     "crossfade": {
       "description": "تداخل بین آهنگ‌ها",
-      "menu": {
-        "advanced": "پیشرفته"
-      },
       "name": "تداخل [بتا]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "مدت زمان ورود تدریجی (میلی‌ثانیه)",
-            "fade-out-duration": "مدت زمان خروج تدریجی (میلی‌ثانیه)",
-            "fade-scaling": {
-              "label": "مقیاس‌بندی ورود تدریجی",
-              "linear": "خطی",
-              "logarithmic": "لگاریتمی",
-              "equal-power": "توان برابر"
-            },
-            "seconds-before-end": "تداخل N ثانیه قبل از پایان"
-          },
-          "title": "گزینه‌های تداخل"
-        }
+      "menu": {
+        "options": "گزینه‌های انتقال تدریجی"
       },
       "settings": {
-        "fade-in": "ورود تدریجی",
-        "fade-out": "خروج تدریجی",
-        "seconds-before-end": "شروع قبل از پایان",
-        "fade-scaling": "مقیاس‌بندی محو",
-        "scaling": {
-          "linear": "خطی",
-          "logarithmic": "لگاریتمی"
+        "fadeInDuration": {
+          "label": "ورود تدریجی"
         },
-        "seconds-before-end-description": "ثانیه‌هایی قبل از پایان ترک که محو شدن به ترک بعدی شروع می‌شود"
+        "fadeOutDuration": {
+          "label": "خروج تدریجی"
+        },
+        "secondsBeforeEnd": {
+          "label": "پرش به قطعه بعدی",
+          "description": "ثانیه‌ها تا پایان؛ انتقال به قطعه بعدی در همین زمان رخ می‌دهد."
+        },
+        "fadeScaling": {
+          "label": "منحنی انتقال تدریجی",
+          "options": {
+            "linear": "خطی",
+            "logarithmic": "لگاریتمی (صدای یکنواخت)",
+            "equalPower": "توان برابر (بدون افت صدا بین قطعات)"
+          }
+        },
+        "dynamicRange": {
+          "label": "محدوده لگاریتمی"
+        },
+        "streamUrlOnly": {
+          "label": "همیشه از URL پخش استفاده کن",
+          "description": "هیچ‌وقت یک قطعه کامل را در حافظه دانلود نکن. به‌جای آن، مرورگر آن را به‌صورت پخش جریان‌یافته بار می‌کند. این گزینه برای قطعات تازه بارگذاری‌شده اعمال می‌شود."
+        }
       }
     },
     "custom-output-device": {
@@ -561,8 +568,25 @@
       "name": "اسپىکر دلخواه",
       "prompt": {
         "device-selector": {
-          "label": "اسپىکر دلخواه را انتخاب کنىد",
           "title": "اسپىکر دلخواهتان را انتخاب کنىد"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "انتخاب‌کننده دستگاه در نوار پخش"
+        },
+        "output": {
+          "label": "دستگاه خروجی",
+          "description": "نام دستگاه؛ یکی را از طریق دکمه بلندگو در نوار پخش انتخاب کن. اگر خالی باشد، تنظیم پیش‌فرض سیستم استفاده می‌شود.",
+          "placeholder": "پیش‌فرض سیستم"
+        }
+      },
+      "system-default": "پیش‌فرض سیستم",
+      "unnamed-output": "خروجی {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "دستگاه خروجی را انتخاب کن…",
+          "description": "لیست دستگاه‌ها را از نوار پخش‌کننده باز می‌کند."
         }
       }
     },
@@ -574,27 +598,20 @@
       "name": "غیرفعال کردن پخش خودکار",
       "settings": {
         "applyOnce": {
-          "label": "فقط در شروع اعمال می‌شود"
+          "label": "فقط در شروع اعمال می‌شود",
+          "description": "پس از راه‌اندازی برنامه، فقط اولین قطعه را متوقف کنید و سپس به‌طور عادی پخش را ادامه دهید."
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "تلاش برای برقراری ارتباط با اتصال فعال",
         "connected": "متصل به دیسکورد",
         "disconnected": "ارتباط با دیسکورد قطع شد"
       },
       "description": "Rich Presence نمایش آنچه گوش می‌دهید به دوستان با",
       "menu": {
-        "auto-reconnect": "اتصال خودکار",
         "clear-activity": "پاک کردن فعالیت",
-        "clear-activity-after-timeout": "حذف فعالیت پس از اتمام زمان تعیین‌شده",
-        "connected": "اتصال برقرار شد",
-        "disconnected": "اتصال قطع شد",
-        "hide-duration-left": "مخفی کردن مدت زمان باقی‌مانده",
-        "hide-github-button": "مخفی کردن دکمه لینک گیت هاب",
         "play-on-application": "پخش در یوتیوب موزیک",
-        "set-inactivity-timeout": "تنظیم زمان عدم فعالیت",
         "set-status-display-type": {
           "label": "متن وضعىت",
           "submenu": {
@@ -605,12 +622,6 @@
         }
       },
       "name": "Discord Rich Presence",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "محدودیت زمان عدم فعالیت را به ثانیه وارد کنید:",
-          "title": "تنظیم زمان عدم فعالیت"
-        }
-      },
       "settings": {
         "auto-reconnect": "اتصال مجدد خودکار",
         "activity-timeout-enabled": "پاک کردن وضعیت حضور هنگام مکث",
@@ -618,10 +629,12 @@
         "hide-github-button": "پنهان کردن دکمهٔ «مشاهده در GitHub»",
         "hide-duration-left": "پنهان کردن زمان باقی‌مانده",
         "autoReconnect": {
-          "label": "اتصال مجدد خودکار"
+          "label": "اتصال مجدد خودکار",
+          "description": "هنگام راه‌اندازی یا راه‌اندازی مجدد Discord، به‌طور خودکار دوباره اتصال برقرار کن."
         },
         "activityTimeoutEnabled": {
-          "label": "پاک کردن وضعیت حضور هنگام مکث"
+          "label": "پاک کردن وضعیت حضور هنگام مکث",
+          "description": "وقتی پخش متوقف باقی بماند، فعالیت را حذف کن."
         },
         "activityTimeoutSeconds": {
           "label": "پاک کردن پس از"
@@ -641,104 +654,436 @@
             "name": "به پىر دسکتاپ گوش مىکند",
             "state": "به {artist} گوش مىکند",
             "details": "به {song title} گوش مىکند"
+          },
+          "description": "وضعیت لیست اعضای شما پس از انتخاب نوع فعالیت نمایش داده می‌شود."
+        },
+        "activityType": {
+          "label": "نوع فعالیت",
+          "options": {
+            "listening": "در حال گوش دادن به",
+            "playing": "در حال پخش",
+            "watching": "در حال تماشای"
           }
+        },
+        "hideWhenPaused": {
+          "label": "در زمان متوقف بودن پنهان کن"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "پاک کردن فعالیت"
+          "label": "پاک کردن فعالیت",
+          "description": "فعالیت را تا شروع قطعه بعدی یا از سرگیری پخش حذف کن."
+        },
+        "connect": {
+          "label": "اتصال برقرار کن",
+          "description": "به‌جای انتظار برای تلاش بعدی، همین حالا به Discord متصل شو."
         }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "تأیید"
-            },
-            "message": "اوه! متاسفیم، دانلود شکست خورد…",
-            "title": "خطا در دانلود!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "تأیید"
-            },
-            "detail": "({{playlistSize}} آهنگ)",
-            "message": "دانلود فهرست پخش {{playlistTitle}}",
-            "title": "دانلود شروع شد"
-          }
-        },
         "feedback": {
-          "conversion-progress": "تبدیل: {{percent}}%",
-          "converting": "در حال تبدیل…",
-          "done": "انجام شد: {{filePath}}",
-          "download-info": "در حال دانلود {{artist}} - {{title}} [{{videoId}}",
-          "download-progress": "دانلود: {{percent}}%",
-          "downloading": "در حال دانلود…",
-          "downloading-counter": "در حال دانلود {{current}}/{{total}}…",
-          "downloading-playlist": "در حال دانلود فهرست پخش \"{{playlistTitle}}\" - {{playlistSize}} آهنگ ({{playlistId}})",
-          "error-while-downloading": "خطا در دانلود \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "پوشه {{playlistFolder}} از قبل وجود دارد",
-          "getting-playlist-info": "در حال دریافت اطلاعات فهرست پخش…",
-          "loading": "در حال بارگذاری…",
-          "playlist-has-only-one-song": "فهرست پخش فقط یک آیتم دارد، به طور مستقیم دانلود می‌شود",
-          "playlist-id-not-found": "شناسه فهرست پخش یافت نشد",
           "playlist-is-empty": "فهرست پخش خالی است",
-          "playlist-is-mix-or-private": "خطا در دریافت اطلاعات فهرست پخش: اطمینان حاصل کنید که فهرست پخش خصوصی یا \"مختص شما\" نباشد\n\n{{error}}",
-          "preparing-file": "در حال آماده‌سازی فایل…",
-          "saving": "در حال ذخیره‌سازی…",
-          "trying-to-get-playlist-id": "تلاش برای دریافت شناسه فهرست پخش: {{playlistId}}",
-          "video-id-not-found": "ویدئو یافت نشد",
-          "writing-id3": "در حال نوشتن تگ‌های ID3…",
           "ffmpeg-missing": "FFmpeg یافت نشد. برای دانلود با این قالب، FFmpeg را نصب کنید و مطمئن شوید که `ffmpeg` در PATH شماست."
         }
       },
       "description": "دانلود MP3 / صدای منبع به طور مستقیم از رابط",
       "menu": {
-        "choose-download-folder": "انتخاب پوشه دانلود",
-        "download-finish-settings": {
-          "label": "دانلود پس از پایان",
-          "prompt": {
-            "last-percent": "پس از x درصد",
-            "last-seconds": "آخرین x ثانیه",
-            "title": "پیکربندی زمان دانلود"
-          },
-          "submenu": {
-            "advanced": "پیشرفته",
-            "enabled": "فعال",
-            "mode": "حالت زمان",
-            "percent": "درصد",
-            "seconds": "ثانیه"
-          }
-        },
         "download-playlist": "دانلود فهرست پخش",
-        "presets": "پیش‌تنظیم‌ها",
-        "skip-existing": "رد کردن فایل‌های موجود"
+        "download-album": "بارگیری آلبوم"
       },
       "name": "دانلودر",
-      "renderer": {
-        "can-not-update-progress": "امکان به‌روزرسانی پیشرفت نیست"
-      },
       "templates": {
         "button": "دانلود"
       },
       "settings": {
-        "finish-folder": "پوشهٔ دانلودهای تکمیل‌شده",
-        "finish-folder-description": "برای استفاده از پوشهٔ دانلود بالا، خالی بگذارید."
+        "format": {
+          "label": "فرمت",
+          "options": {
+            "mp3": "MP3 (با سازگاری بیشتر)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (بهترین کیفیت نسبت به حجم)",
+            "source": "همان‌طور که پخش می‌شود (بدون تبدیل)",
+            "custom": "سفارشی"
+          }
+        },
+        "template": {
+          "label": "نام فایل",
+          "description": "یک الگوی خروجی yt-dlp، مثلاً %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "قرار دادن آلبوم‌ها و لیست‌های پخش در پوشهٔ riêng خودشان"
+        },
+        "skipExisting": {
+          "label": "نادیده گرفتن آهنگ‌هایی که قبلاً بارگیری شده‌اند"
+        },
+        "squareCover": {
+          "label": "برش دادن تصویر جلد به شکل مربع"
+        },
+        "autoDownload": {
+          "label": "بارگیری همهٔ چیزهایی که گوش می‌دهم",
+          "description": "هر آهنگ را کمی قبل از پایان ذخیره می‌کند."
+        },
+        "autoDownloadSeconds": {
+          "label": "…این مدت طولانی قبل از پایان"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "مسیر برنامهٔ yt-dlp.",
+          "placeholder": "به‌طور خودکار یافت شد"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "مسیر ffmpeg یا پوشهٔ آن؛ yt-dlp برای تبدیل صدا به آن نیاز دارد.",
+          "placeholder": "به‌طور خودکار یافت شد"
+        },
+        "downloadFolder": {
+          "label": "پوشهٔ دانلود",
+          "description": "برای استفاده از پوشهٔ Downloads خود، مانند pear-desktop، آن را خالی بگذارید.",
+          "placeholder": "Downloads"
+        },
+        "playlistMaxItems": {
+          "label": "حداکثر تعداد آهنگ در هر فهرست پخش",
+          "description": "0 به معنای عدم وجود محدودیت است."
+        },
+        "autoDownloadMode": {
+          "label": "وقتی",
+          "options": {
+            "seconds": "نزدیک به پایان",
+            "percent": "پس از پخش بخشی از آن"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…پس از پخش این مقدار از آن"
+        },
+        "autoDownloadFolder": {
+          "label": "پوشهٔ این فایل‌ها",
+          "description": "برای استفاده از پوشهٔ دانلود، آن را خالی بگذارید.",
+          "placeholder": "پوشهٔ دانلود"
+        },
+        "customArgs": {
+          "label": "آرگومان‌های ffmpeg",
+          "description": "در هنگام تبدیل به ffmpeg منتقل می‌شوند، مثلاً -b:a 320k.",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "افزونه",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis یا wav؛ خالی گذاشتن آن فرمت پخش جریانی را حفظ می‌کند.",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "بارگیری با حساب من",
+          "description": "اجازه می‌دهد بارگیری‌ها به لیست‌های پخش خصوصی، آهنگ‌های موردعلاقه و آهنگ‌های دارای محدودیت سنی دسترسی پیدا کنند، همان‌طور که pear-desktop انجام می‌داد."
+        },
+        "engine": {
+          "label": "بارگیری با",
+          "description": "بارگیرندهٔ داخلی به هیچ برنامهٔ دیگری نیاز ندارد؛ yt-dlp برای آهنگ‌هایی که نمی‌تواند دریافت کند، جایگزین می‌شود. فرمت سفارشی همیشه از yt-dlp استفاده می‌کند.",
+          "options": {
+            "auto": "دریافت داخلی، سپس yt-dlp",
+            "yt-dlp": "فقط yt-dlp"
+          }
+        },
+        "lyrics": {
+          "label": "افزودن متن آهنگ به فایل‌ها",
+          "description": "در صورت در دسترس بودن، از ترتیب ارائه‌دهندگان synced-lyrics استفاده می‌کند و سپس از LRCLib. فقط بارگیرندهٔ داخلی آن‌ها را اضافه می‌کند."
+        },
+        "lyricsFile": {
+          "label": "همچنین متن آهنگ همگام‌شده را به‌عنوان فایل .lrc در کنار آهنگ ذخیره کنید"
+        },
+        "archive": {
+          "label": "…حتی زمانی که فایل‌هایشان تغییر نام یافته باشد",
+          "description": "یادآوری می‌کند که چه چیزی برای هر آهنگ در یک پوشه بارگیری شده است، در قالب فهرستی در همان‌جا (بایگانی بارگیری‌های yt-dlp)."
+        },
+        "replayGain": {
+          "label": "افزودن تگ‌های ReplayGain",
+          "description": "شدت صدای هر آهنگ را اندازه‌گیری می‌کند تا پخش‌کننده‌ها بتوانند آن را یکدست کنند؛ فایل صوتی بدون تغییر باقی می‌ماند. برای MP3 و Opus، با بارگیرندهٔ داخلی."
+        },
+        "notifyWhenHidden": {
+          "label": "وقتی بارگیری در حالی که پنجره پنهان است تمام شد، به من اطلاع بدهید"
+        },
+        "offline": {
+          "label": "پخش آهنگ‌های بارگیری‌شده به‌صورت آفلاین",
+          "description": "صفحهٔ بارگیری‌ها در کتابخانه‌تان آهنگ‌های بارگیری‌شده را بدون اینترنت پخش می‌کند (آهنگ‌هایی که بارگیرندهٔ داخلی ذخیره می‌کند). بارگیری‌های Premium خود سایت زمانی که این گزینه فعال است، دیگر کار نمی‌کنند."
+        },
+        "exportFiles": {
+          "label": "ذخیرهٔ آهنگ‌ها در پوشهٔ بارگیری",
+          "description": "خاموش: آهنگ‌های دانلودشده در برنامه باقی می‌مانند و صفحهٔ Downloads آن‌ها را به‌صورت آفلاین پخش می‌کند، تا زمانی که آن‌ها را از لیست Downloads صادر کنید. آهنگ‌هایی که فقط yt-dlp می‌تواند دریافت کند، همیشه در پوشه ذخیره می‌شوند."
+        },
+        "showButton": {
+          "label": "مورد Downloads را در نوار کناری نشان دهید",
+          "description": "این گزینه را خاموش کنید تا نوار کناری مرتب بماند؛ با Ctrl/Cmd+J و منوی برنامه همچنان می‌توانید Downloads را باز کنید."
+        },
+        "showPlayerButton": {
+          "label": "دکمهٔ دانلود را در نوار پخش‌کننده نشان دهید",
+          "description": "این گزینه را خاموش کنید تا دکمه کنار کنترل‌های پخش‌کننده پنهان شود؛ دانلودها همچنان از طریق منوی برنامه کار می‌کنند."
+        }
+      },
+      "errors": {
+        "starting": "دانلودکننده هنوز در حال راه‌اندازی است",
+        "nothing-playing": "هیچ چیزی در حال پخش نیست",
+        "yt-dlp-not-found": "yt-dlp در مسیر “{{path}}” یافت نشد. مسیر آن را در تنظیمات درست کنید یا آن را پاک کنید تا yt-dlp به‌طور خودکار دانلود شود.",
+        "ffmpeg-broken": "yt-dlp نمی‌تواند از ffmpeg دانلودشده استفاده کند.",
+        "unsupported": "{{tool}} را نمی‌توان روی این رایانه به‌طور خودکار دانلود کرد. آن را خودتان نصب کنید و مسیرش را در تنظیمات دانلودکننده وارد کنید.",
+        "install-failed": "نمی‌توان {{tool}} را دانلود کرد ({{error}}).",
+        "offline": "اتصال اینترنت خود را بررسی کنید و دوباره امتحان کنید.",
+        "manual": "دیرتر دوباره امتحان کنید، یا خودتان {{tool}} را نصب کنید و مسیرش را در تنظیمات دانلودکننده وارد کنید.",
+        "ffmpeg-not-usable": "yt-dlp نمی‌تواند از ffmpeg موجود در “{{path}}” استفاده کند. مسیر آن را در تنظیمات درست کنید یا آن را پاک کنید.",
+        "update-missing": "yt-dlp هنوز دانلود نشده است؛ این اتفاق در اولین بار استفاده از آن رخ می‌دهد.",
+        "update-external": "این yt-dlp از {{source}} است؛ آن را به همان روشی که نصب شده بود به‌روز کنید."
+      },
+      "setup": {
+        "extracting": "در حال استخراج محتوای {{tool}}…",
+        "verifying": "در حال بررسی {{tool}}…",
+        "downloading": "در حال دانلود {{tool}}… {{percent}}%",
+        "toast": "در حال دانلود {{tool}} که برای ذخیره آهنگ‌ها لازم است. این کار فقط یک بار انجام می‌شود.",
+        "both-missing": "yt-dlp و ffmpeg نصب نشده‌اند؛ در اولین بار دانلود یک آهنگ، دانلود خواهند شد.",
+        "missing": "{{tool}} نصب نشده است؛ در اولین بار دانلود یک آهنگ، دانلود خواهد شد.",
+        "source-configured": "در تنظیمات تعیین شده است",
+        "source-system": "در این کامپیوتر نصب شده است",
+        "source-managed": "به‌طور خودکار دانلود شد",
+        "ready": "استفاده از yt-dlp {{version}} ({{ytDlpSource}}) و ffmpeg ({{ffmpegSource}}).",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "ffmpeg داخلی",
+        "fallback-ready": "در صورت شکست، yt-dlp ({{source}}) جایگزین می‌شود",
+        "fallback-missing": "در صورت شکست، yt-dlp دانلود می‌شود",
+        "ready-built-in": "دانلود با ابزار دانلود داخلی و تبدیل با {{converter}}؛ {{fallback}}."
+      },
+      "progress": {
+        "converting": "در حال تبدیل «{{title}}» – {{percent}}%",
+        "starting": "شروع «{{title}}»",
+        "downloading": "در حال دانلود «{{title}}» – {{percent}}%",
+        "queued": "{{count}} مورد دیگر در صف هستند"
+      },
+      "toast": {
+        "queued": "«{{title}}» در صف قرار گرفت",
+        "cannot-download": "نمی‌توان دانلود کرد: {{error}}",
+        "nothing-playing": "چیزی را پخش کنید تا دانلود شود",
+        "cancelled": "دانلود لغو شد",
+        "failed": "دانلود ناموفق بود: {{error}}",
+        "saved-many": "{{count}} آهنگ از «{{title}}» ذخیره شد",
+        "saved": "«{{title}}» ذخیره شد",
+        "show": "نمایش",
+        "downloads": "دانلودها",
+        "cannot-export": "نمی‌توان آن را در پوشهٔ {{error}} ذخیره کرد"
+      },
+      "labels": {
+        "album": "آلبوم",
+        "playlist": "لیست پخش"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "پوشهٔ دانلود را باز کنید"
+        },
+        "updateYtDlp": {
+          "label": "yt-dlp را به‌روز کنید",
+          "description": "اکنون به‌دنبال نسخهٔ جدیدتر yt-dlp می‌گردد (وقتی که دانلودکننده آن را دانلود کرده است)."
+        },
+        "cancel": {
+          "label": "انصراف از تمام دانلودها"
+        },
+        "openDownloads": {
+          "label": "نمایش دانلودها"
+        },
+        "chooseFolder": {
+          "label": "پوشهٔ دانلود را انتخاب کنید",
+          "description": "به‌جای تایپ کردن مسیر، پوشه را انتخاب می‌کند."
+        },
+        "chooseFinishFolder": {
+          "label": "پوشهٔ دانلود خودکار را انتخاب کنید",
+          "description": "به‌جای تایپ کردن مسیر، پوشه‌ای را که دانلودهای خودکار در آن ذخیره می‌شوند انتخاب می‌کند."
+        }
+      },
+      "downloads": "دانلودها",
+      "popover": {
+        "show": "نمایش در پوشه",
+        "time": {
+          "seconds": "{{count}} ثانیه",
+          "minutes": "{{count}} دقیقه",
+          "hours": "{{hours}} ساعت {{minutes}} دقیقه"
+        },
+        "exporting": "در حال ذخیره‌سازی در پوشهٔ دانلود…",
+        "export": "در پوشهٔ دانلود ذخیره کن"
+      },
+      "page": {
+        "queue": "صف دانلود"
+      },
+      "queue": {
+        "count": "{{done}} از {{total}}",
+        "waiting": "در انتظار",
+        "downloading": "در حال دانلود",
+        "paused": "متوقف شده",
+        "cancelled": "دانلود لغو شد",
+        "failed": "دانلود ناموفق بود",
+        "all-done": "تمامی دانلودها به پایان رسید",
+        "empty": "هنوز هیچ‌چیز دانلود نشده است",
+        "failed-count": "{{count}} ناموفق بود",
+        "waiting-count": "{{count}} مورد دیگر در صف هستند",
+        "view-all": "مشاهدهٔ همه",
+        "resume-all": "ادامهٔ همه",
+        "pause-all": "متوقف کردن همه",
+        "resume": "ادامه",
+        "pause": "متوقف کردن",
+        "dismiss": "بستن",
+        "collapse": "پنهان کردن فایل‌های دانلودشده",
+        "expand": "نمایش فایل‌های دانلودشده",
+        "open-folder": "باز کردن پوشه",
+        "legend": {
+          "download": "دانلود",
+          "convert": "پس‌پردازش"
+        },
+        "retry-failed": "تکرار بارگذاری ناموفق",
+        "resume-hint": "از سرگیری برای ادامه",
+        "saved-one": "۱ آهنگ ذخیره شد",
+        "saved-many": "{{count}} آهنگ ذخیره شد",
+        "starting": "در حال شروع",
+        "converting": "در حال تبدیل‌شدن",
+        "left": "{{time}} باقی مانده",
+        "cancelled-short": "لغو شد",
+        "failed-short": "ناموفق بود",
+        "retry": "تکرار کنید",
+        "remove": "حذف کنید",
+        "cancel": "لغو",
+        "album": "آلبوم",
+        "playlist": "لیست پخش",
+        "finished": "{{count}} به پایان رسید",
+        "hide": "پنهان کن",
+        "show-finished": "نمایش",
+        "clear": "پاک کن",
+        "in-app": "در برنامه",
+        "cancel-list": "لغو «{{title}}»",
+        "downloading-title": "در حال دانلود {{title}}"
       }
     },
     "equalizer": {
       "description": "اضافه کردن یک اکولایزر به پخش‌کننده",
       "menu": {
         "presets": {
-          "label": "تنظیمات از پیش تعیین شده",
           "list": {
             "bass-booster": "تقویت‌کننده باس صدا"
           }
-        }
+        },
+        "bypass": "غلبه بر اکولایزر"
       },
-      "name": "اکولایزر"
+      "name": "اکولایزر",
+      "settings": {
+        "preset": {
+          "label": "پیش‌تنظیم"
+        },
+        "preamp": {
+          "label": "پیش‌آمپلیفایر (قدیمی)"
+        },
+        "band32": {
+          "label": "32 Hz (قدیمی)"
+        },
+        "band64": {
+          "label": "64 Hz (قدیمی)"
+        },
+        "band125": {
+          "label": "125 Hz (قدیمی)"
+        },
+        "band250": {
+          "label": "250 Hz (قدیمی)"
+        },
+        "band500": {
+          "label": "500 Hz (قدیمی)"
+        },
+        "band1000": {
+          "label": "1 kHz (قدیمی)"
+        },
+        "band2000": {
+          "label": "2 kHz (قدیمی)"
+        },
+        "band4000": {
+          "label": "4 kHz (قدیمی)"
+        },
+        "band8000": {
+          "label": "8 kHz (قدیمی)"
+        },
+        "band16000": {
+          "label": "16 kHz (قدیمی)"
+        },
+        "filters": {
+          "label": "فیلترهای اضافی (پیشرفته)",
+          "description": "یک لیست JSON از فیلترهای بی‌کواد که به‌صورت موازی به باندها اضافه شده‌اند، همان‌طور که pear-desktop انجام داد، مثلاً [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "اعمال شد",
+        "band-reset": "ریست باندها:",
+        "confirm-delete": "آیا این پیش‌تنظیم را حذف کنید؟",
+        "confirm-replace": "پیش‌تنظیمی با این نام وجود دارد. آیا آن را جایگزین کنید؟",
+        "curve-help": "کشیدن: فرکانس / گین · کشیدن با Shift: Q · کلیک دوتایی: ریست باندها",
+        "curve-label": "پیش‌نمایش منحنی اکولایزر",
+        "custom": "سفارشی",
+        "delete": "حذف پیش‌تنظیم",
+        "deleted": "پیش‌تنظیم حذف‌شده:",
+        "export": "صادر کردن",
+        "exported": "پیش‌تنظیم‌ها صادر شدند.",
+        "flat": "صاف",
+        "frequency": "فرکانس",
+        "gain": "گین",
+        "gain-number": "مقدار گین",
+        "gains-reset": "گین تمام باندها ریست شد.",
+        "high-shelf": "شلف بالا",
+        "import": "وارد کردن",
+        "import-empty": "این فایل هیچ پیش‌تنظیم معتبری نداشت.",
+        "import-error": "نمی‌توان این فایل پیش‌تنظیم را خواند.",
+        "imported": "پیش‌تنظیم‌های واردشده:",
+        "low-shelf": "قفسه پایین",
+        "name-exists": "پیش‌تنظیمی با این نام قبلاً وجود دارد.",
+        "name-required": "نام یک پیش‌تنظیم را وارد کنید.",
+        "output-gain": "تقویت خروجی",
+        "peaking": "پیک‌سازی",
+        "preset-name": "نام پیش‌تنظیم",
+        "preset-name-placeholder": "مثلاً هدفون من",
+        "q": "Q / پهنای باند",
+        "recent": "اخیر",
+        "rename": "تغییر نام",
+        "renamed": "پیش‌تنظیم تغییرنام‌یافته:",
+        "reset-band": "بازنشانی باند",
+        "reset-done": "برگرداندن اکولایزر به حالت صاف.",
+        "reset-eq": "بازنشانی EQ",
+        "reset-gains": "بازنشانی گین‌ها",
+        "reserved-name": "این نام برای یک پیش‌تنظیم داخلی رزرو شده است.",
+        "save-current": "ذخیره‌کردن حالت فعلی",
+        "saved": "پیش‌تنظیم ذخیره‌شده:",
+        "select-user-preset": "اول یکی از تنظیمات ازپیش‌ذخیره‌شده‌تان را انتخاب کنید.",
+        "bypass": {
+          "label": "غیرفعال‌سازی",
+          "description": "صدای ورودی را بدون تغییر عبور دهد، درحالی‌که تنظیماتتان حفظ می‌شود."
+        },
+        "outputGainDb": {
+          "label": "تقویت خروجی",
+          "description": "پس از فیلترها، برحسب دسی‌بل تنظیم کنید. برای جلوگیری از برش صدا هنگام تقویت باندها، آن را کاهش دهید."
+        },
+        "bands": {
+          "label": "باند ها"
+        },
+        "recentPresets": {
+          "label": "تنظیمات اخیر"
+        },
+        "userPresets": {
+          "label": "تنظیمات کاربر"
+        },
+        "output-gain-number": "تقویت خروجی برحسب دسی‌بل",
+        "close": "بستن اکولایزر",
+        "presets-full": "می‌توانید تا {{max}} تنظیمات ازپیش‌ذخیره‌شده نگه دارید.",
+        "export-empty": "هنوز هیچ تنظیم ازپیش‌ذخیره‌شده‌ای برای صادرات وجود ندارد.",
+        "import-full": "جای کافی برای تنظیمات بیشتری وجود ندارد.",
+        "low-pass": "فیلتر پایین‌گذر",
+        "high-pass": "فیلتر بالاگذر",
+        "band-pass": "فیلتر باندگذر",
+        "notch": "ناتچ",
+        "all-pass": "همه‌گذر",
+        "type": "نوع"
+      },
+      "actions": {
+        "open": {
+          "label": "گشودن اکولایزر",
+          "description": "منحنی و باند‌ها را ویرایش کنید و تنظیمات از پیش تعیین‌شده را مدیریت کنید."
+        }
+      }
     },
     "exponential-volume": {
       "description": "نوار لغزنده حجم را به صورت نمایی می‌سازد تا انتخاب حجم‌های پایین‌تر آسان‌تر شود.",
@@ -746,24 +1091,26 @@
     },
     "in-app-menu": {
       "description": "منوها را به صورت جذاب، تاریک یا با رنگ آلبوم نمایش می‌دهد",
+      "name": "منوی داخل برنامه",
       "menu": {
-        "hide-dom-window-controls": "کنترل‌های پنجره DOM را مخفی کن"
+        "application-menu": "منوی برنامه"
       },
-      "name": "منوی داخل برنامه"
+      "settings": {
+        "windowControls": {
+          "label": "نمایش دکمه‌های پنجره",
+          "description": "در لینوکس برای کوچک‌کردن، بزرگ‌کردن و بستن پنجره استفاده می‌شود. اگر مدیر پنجره شما این قابلیت را به‌طور جداگانه ارائه می‌دهد، آن را غیرفعال کنید."
+        }
+      },
+      "window": {
+        "maximize": "بزرگ‌کردن",
+        "minimize": "کوچک‌کردن",
+        "close": "بستن",
+        "restore": "بازیابی"
+      }
     },
     "lumiastream": {
       "description": "Lumia Stream افزودن پشتیبانی از",
       "name": "Lumia Stream [بتا]"
-    },
-    "lyrics-genius": {
-      "description": "افزودن متن ترانه پشتیبان برای اکثر ترانه ها",
-      "menu": {
-        "romanized-lyrics": "الفبای لاتین برای آهنگ‌هایی با الفبای شرقی (فینگلیش)"
-      },
-      "name": "Genius متن آهنگ",
-      "renderer": {
-        "fetched-lyrics": "بازیابی شد Genius متن ترانه توسط"
-      }
     },
     "music-together": {
       "description": "اشتراک‌گذاری فهرست پخش با دیگران. وقتی میزبان آهنگی را پخش می‌کند، همه بقیه همان آهنگ را می‌شنوند",
@@ -790,7 +1137,6 @@
         },
         "set-permission": "تغییر مجوز کنترل",
         "status": {
-          "disconnected": "قطع اتصال",
           "guest": "متصل به عنوان مهمان",
           "host": "متصل به عنوان میزبان"
         },
@@ -835,7 +1181,6 @@
       },
       "name": "Music Together [بتا]",
       "toast": {
-        "add-song-failed": "افزودن آهنگ با شکست مواجه شد",
         "closed": "بسته شد Music Together",
         "disconnected": "Music Together قطع اتصال",
         "host-failed": "با شکست مواجه شد Music Together میزبانی",
@@ -844,12 +1189,36 @@
         "join-failed": "با شکست مواجه شد Music Together پیوستن به",
         "joined": "پیوست Music Together به",
         "permission-changed": "مجوز Music Together به \"{{permission}}\" تغییر یافت",
-        "remove-song-failed": "حذف آهنگ با شکست مواجه شد",
         "user-connected": "{{name}} به Music Together پیوست",
         "user-disconnected": "{{name}} Music Together را ترک کرد",
         "diagnostics-copied": "خلاصه عیب‌یابی در کلیپ‌بورد کپی شد",
         "diagnostics-copy-failed": "کپی خلاصه عیب‌یابی ناموفق بود",
         "diagnostics-running": "منتظر بمانید تا آزمایش اتصال تمام شود"
+      },
+      "settings": {
+        "displayName": {
+          "label": "نام شما",
+          "description": "هنگامی که وارد حساب نشده‌اید، در جلسه برای دیگران نمایش داده می‌شود؛ پس از ورود، نام حساب شما نمایش داده می‌شود.",
+          "placeholder": "مهمان 1234"
+        },
+        "defaultPermission": {
+          "label": "امکانات در دسترس مهمانان",
+          "description": "تنظیم پیش‌فرض برای جلسات جدید است؛ هنگام میزبانی می‌توانید هر زمان آن را تغییر دهید.",
+          "options": {
+            "host-only": "فقط گوش‌دادن",
+            "playlist": "تغییر صف انتظار",
+            "all": "کنترل کامل"
+          }
+        },
+        "iceServers": {
+          "label": "سرورهای STUN و TURN",
+          "description": "هر کدام در یک سطر: `stun:host:port`، یا `turn:host:port|username|credential` برای یک رله. برای جلسات جدید و آزمایش اتصال استفاده می‌شود."
+        }
+      },
+      "ui": {
+        "close": "بستن",
+        "join": "پیوستن",
+        "cancel": "لغو"
       }
     },
     "navigation": {
@@ -861,6 +1230,16 @@
         },
         "forward": {
           "title": "برو به صفحه بعد"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "جایگاه",
+          "description": "جایی که دکمه‌های عقب و جلو قرار دارند. pear-desktop آن‌ها را در سمت راست نوار بالایی قرار داد.",
+          "options": {
+            "left": "نوار بالایی، چپ",
+            "right": "نوار بالایی، راست"
+          }
         }
       }
     },
@@ -883,9 +1262,64 @@
         },
         "priority": "اولویت اعلان",
         "toast-style": "Toast سبک",
-        "unpause-notification": "نمایش اعلان هنگام از سرگیری پخش"
+        "unpause-notification": "نمایش اعلان هنگام از سرگیری پخش",
+        "title": "اطلاعیه‌ها…"
       },
-      "name": "اعلان‌ها"
+      "name": "اعلان‌ها",
+      "settings": {
+        "unpauseNotification": {
+          "label": "هنگام ازسرگیری نیز اطلاع بده"
+        },
+        "urgency": {
+          "label": "اولویت",
+          "description": "فقط برای Linux: میزان برجستگی نمایش آن روی دسکتاپ.",
+          "options": {
+            "low": "پایین",
+            "normal": "عادی",
+            "critical": "بالا"
+          }
+        },
+        "interactive": {
+          "label": "دکمه‌های پخش",
+          "description": "Windows و macOS: دکمه‌های قبلی، پخش/متوقف‌کردن و بعدی در اطلاعیه."
+        },
+        "refreshOnPlayPause": {
+          "label": "پس از پخش/متوقف‌کردن از طریق اطلاعیه به‌روزرسانی کن",
+          "description": "پس از استفاده از دکمه پخش/متوقف‌کردن آن، دوباره با دکمه مخالف نمایش بده."
+        },
+        "toastStyle": {
+          "label": "سبک توست",
+          "description": "شکل اطلاعیه دارای دکمه‌ها.",
+          "options": {
+            "logo": "لوگو",
+            "banner_centered_top": "بنر در بالای صفحه، در مرکز",
+            "hero": "قهرمان",
+            "banner_top_custom": "بنر سفارشی بالایی",
+            "banner_centered_bottom": "بنر وسطی پایینی",
+            "banner_bottom": "بنر پایینی",
+            "legacy": "نسخهٔ قدیمی"
+          }
+        },
+        "trayControls": {
+          "label": "از سینی باز و بسته‌اش کنید",
+          "description": "کلیک بر آیکون سینی اعلان را نشان می‌دهد یا پنهان می‌کند؛ کلیک دوتایی پنجره را نشان می‌دهد یا پنهان می‌کند."
+        },
+        "hoverControls": {
+          "label": "پخش‌کنندهٔ کوچک هنگام حرکت ماوس روی سینی",
+          "description": "ماوس را روی آیکون سینی ببرید تا تصویر آرت‌ورک و کنترل‌های قبلی، پخش/توقف و بعدی را ببینید."
+        },
+        "hideButtonText": {
+          "label": "پنهان کردن متن دکمه‌ها",
+          "description": "ویندوز: فقط آیکون‌های روی دکمه‌های اعلان را نشان دهید."
+        }
+      },
+      "playing": "در حال پخش",
+      "buttons": {
+        "previous": "قبلی",
+        "play": "پخش",
+        "pause": "توقف",
+        "next": "بعدی"
+      }
     },
     "performance-improvement": {
       "description": "بهبود عملکرد با فعال کردن اسکریپت‌های آزمایشی",
@@ -896,25 +1330,11 @@
       "menu": {
         "always-on-top": "همیشه در بالا",
         "hotkey": {
-          "label": "کلید میانبر",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "کلید میانبر"
-            },
-            "label": "یک کلید میانبر انتخاب کنید برای فعال/غیرفعال کردن حالت تصویر در تصویر",
-            "title": "کلید میانبر برای حالت تصویر در تصویر"
-          }
+          "label": "کلید میانبر"
         },
         "save-window-position": "ذخیره موقعیت پنجره",
         "save-window-size": "ذخیره اندازه پنجره",
-        "use-native-pip": "استفاده از حالت تصویر در تصویر اصلی مرورگر",
-        "prompt": {
-          "title": "تصویر در تصویر",
-          "label": "کلید میانبر تصویر در تصویر را پیکربندی کنید",
-          "keybind-options": {
-            "hotkey": "کلید میانبر برای روشن/خاموش کردن تصویر در تصویر"
-          }
-        }
+        "use-native-pip": "استفاده از حالت تصویر در تصویر اصلی مرورگر"
       },
       "name": "تصویر در تصویر",
       "templates": {
@@ -922,10 +1342,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "کلید میانبر"
+          "label": "کلید میانبر",
+          "description": "در حالی که پنجره در کانون توجه است، کار می‌کند."
         },
         "useNativePiP": {
-          "label": "استفاده از حالت تصویر در تصویر اصلی مرورگر"
+          "label": "استفاده از حالت تصویر در تصویر اصلی مرورگر",
+          "description": "فقط ویدئو را نمایش می‌دهد. برای کوچک‌کردن کل پنجره، از جمله کنترل‌ها، آن را خاموش کنید."
         },
         "alwaysOnTop": {
           "label": "همیشه در بالا"
@@ -941,42 +1363,31 @@
     "playback-speed": {
       "description": "به سرعت گوش بده، به آرامی گوش بده! یک دکمه کشویی برای تنظیم سرعت آهنگ اضافه شد",
       "name": "سرعت پخش",
-      "templates": {
-        "button": "سرعت"
-      },
       "menu": {
         "no-preserves-pitch": "غیرفعال کردن حفظ زیروبمی"
-      }
+      },
+      "settings": {
+        "speed": {
+          "label": "سرعت"
+        },
+        "preservePitch": {
+          "label": "حفظ لحن صدا",
+          "description": "خاموش: هرچه سرعت بیشتر باشد، صدا بلندتر است، مثل یک صفحه‌ی گرامافون."
+        }
+      },
+      "title": "سرعت پخش"
     },
     "precise-volume": {
       "description": "کنترل دقیق صدا با استفاده از چرخ موس/میانبرها، همراه با HUD سفارشی و مراحل تنظیم حجم قابل تنظیم",
       "menu": {
         "arrows-shortcuts": "میانبرهای کلیدهای فلشی",
-        "custom-volume-steps": "مراحل تنظیم صدای دلخواه",
-        "global-shortcuts": "کلید های میانبر جهانی"
+        "open": "تنظیمات صدا…"
       },
       "name": "صدای دقیق",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "کاهش صدا",
-            "increase": "افزایش صدا"
-          },
-          "label": "انتخاب کلیدهای میانبر سراسری صدا:",
-          "title": "میانبرهای کلید سراسری صدا"
-        },
-        "volume-steps": {
-          "label": "مراحل انتخاب افزایش/کاهش صدا",
-          "title": "سطح صدا"
-        }
-      },
       "settings": {
         "steps": {
           "label": "گام صدا"
         },
-        "arrows-shortcut": "میانبرهای کلیدهای جهت",
-        "shortcut-up": "میانبر سراسری: افزایش صدا",
-        "shortcut-down": "میانبر سراسری: کاهش صدا",
         "arrowsShortcut": {
           "label": "میانبرهای کلیدهای جهت"
         },
@@ -985,25 +1396,30 @@
         },
         "volumeDown": {
           "label": "میانبر سراسری: کاهش صدا"
+        },
+        "wheel": {
+          "label": "برای تغییر صدا، روی پخش‌کننده اسکرول کنید"
+        },
+        "showHud": {
+          "label": "در حین تغییر صدا، مقدار آن را نمایش دهید"
+        },
+        "savedVolume": {
+          "label": "مقدار ذخیره‌شده‌ی صدا"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "کیفیت کنونی: {{quality}}",
-            "message": "انتخاب کیفیت ویدیو:",
-            "title": "انتخاب کیفیت ویدیو"
-          }
-        }
-      },
       "description": "امکان تغییر کیفیت ویدیو با استفاده از دکمه در رابط پخش ویدیو",
       "name": "تغییر دهنده کیفیت ویدیو",
       "renderer": {
         "quality-settings-button": {
           "label": "باز کردن تغییر دهنده کیفیت پخش کننده"
         }
+      },
+      "popover": {
+        "heading": "کیفیت",
+        "auto": "خودکار",
+        "unavailable": "برای این قطعه در دسترس نیست"
       }
     },
     "scrobbler": {
@@ -1011,80 +1427,93 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "احراز هویت با Last.fm ناموفق بود\nپنجره شناور را تا راه‌اندازی مجدد بعدی مخفی کن.",
             "title": "احراز هویت ناموفق بود"
+          },
+          "not-authorized": {
+            "message": "Pear Desktop در Last.fm مجاز نشده است",
+            "detail": "اسکراب به Last.fm تا زمانی که مجوز ندهید، خاموش باقی می‌ماند. گزینه‌ی Last.fm را خاموش و دوباره روشن کنید تا مجدد امتحان کنید."
           }
-        },
-        "invalid-regex": {
-          "title": "عبارت باقاعده نامعتبر",
-          "message": "عبارت باقاعده در خط {{line}} نامعتبر است: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "تنظیمات \"Last.fm \"API"
-        },
-        "listenbrainz": {
-          "token": "توکن کاربری ListenBrainz را وارد کنید",
-          "api-root": "نشانی API ListenBrainz"
-        },
         "scrobble-alternative-artist": "از هنرمند دىگرى استفاده کنىد",
         "scrobble-alternative-title": "از عناوین جایگزین استفاده کنید",
         "scrobble-other-media": "ردیابی رسانه‌های دیگر",
         "regex-filters": "فیلترهای عبارت باقاعده",
         "use-musicbrainz": "استفاده از MusicBrainz برای اصلاح فراداده",
-        "musicbrainz-email": "ایمیل تماس MusicBrainz"
+        "musicbrainz-email": "ایمیل تماس MusicBrainz",
+        "toggle-lastfm": "فعال/خاموش کردن Last.fm",
+        "toggle-listenbrainz": "فعال/خاموش کردن ListenBrainz",
+        "open-settings": "تنظیمات اسکرابر"
       },
       "name": "ابزار ثبت‌کننده‌ی آهنگ",
-      "prompt": {
-        "lastfm": {
-          "api-key": "کلید Last.fm API",
-          "api-secret": "API مخفی Last.fm"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "توکن کاربری ListenBrainz خود را وارد کنید:",
-            "title": "توکن ListenBrainz"
-          },
-          "api-root": {
-            "label": "نشانی پایه API را وارد کنید:",
-            "title": "نشانی API ListenBrainz"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "در هر خط یک عبارت باقاعده وارد کنید:"
-        },
-        "musicbrainz-email": {
-          "title": "ایمیل تماس MusicBrainz",
-          "label": "یک ایمیل برای API MusicBrainz وارد کنید:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "نشانی API Last.fm",
-        "musicbrainz-email-description": "به‌عنوان اطلاعات تماس برای API MusicBrainz استفاده می‌شود؛ برای اصلاح فراداده MusicBrainz لازم است"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "فعال‌سازی آن یک پنجره‌ی Last.fm را برای مجاز کردن Pear Desktop باز می‌کند."
+        },
+        "lastfmSessionKey": {
+          "label": "جلسه‌ی Last.fm",
+          "description": "پس از اعطای مجوز پر می‌شود. برای اعطای مجوز دوباره، آن را پاک کنید (مثلاً با یک حساب دیگر)."
+        },
+        "lastfmApiKey": {
+          "label": "کلید API Last.fm"
+        },
+        "lastfmSecret": {
+          "label": "رمز API Last.fm"
+        },
+        "lastfmApiRoot": {
+          "label": "ریشهٔ API Last.fm"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "توکن کاربر ListenBrainz",
+          "description": "از listenbrainz.org/settings."
+        },
+        "listenbrainzApiRoot": {
+          "label": "ریشهٔ API ListenBrainz",
+          "description": "آن را به یک سرور خودمیزبان سازگار تغییر دهید."
+        },
+        "scrobbleOtherMedia": {
+          "label": "اسکرابل کردن ویدیوهای دیگر",
+          "description": "پادکست‌ها و بارگذاری‌های کاربران را نیز اسکرابل کنید، نه فقط آهنگ‌ها و ویدیوهای موسیقی رسمی."
+        },
+        "alternativeTitles": {
+          "label": "استفاده از عنوان‌های جایگزین",
+          "description": "در صورت وجود، از عنوان جایگزین \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 استفاده کنید (مثلاً عنوان‌های مبتنی بر متن اصلی)."
+        },
+        "alternativeArtist": {
+          "label": "استفاده از هنرمند کانونی",
+          "description": "اولین تگ آهنگ را به‌عنوان هنرمند انتخاب کنید (مثلاً «DECO*27» به‌جای «DECO*27 & marasy»)."
+        },
+        "customRegexFilters": {
+          "label": "فیلترهای عنوان و هنرمند",
+          "description": "قبل از اسکرابل‌کردن، عبارت‌های منظم از عنوان و هنرمند حذف می‌شوند. هر عبارتی که کامپایل نشود، نادیده گرفته می‌شود."
+        },
+        "useMusicBrainz": {
+          "label": "بررسی با MusicBrainz",
+          "description": "آهنگ را در MusicBrainz جست‌وجو کنید و عنوان و هنرمند آن را اسکرابل کنید. نتایج در کش ذخیره می‌شوند؛ یک سرور کند هرگز یک اسکرابل را برای مدت طولانی متوقف نمی‌کند."
+        },
+        "musicBrainzEmail": {
+          "label": "پست الکترونیکی تماس MusicBrainz",
+          "description": "MusicBrainz از کاربران API می‌خواهد با یک آدرس تماس هویت خود را تأیید کنند.",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "مجاز دانستن Pear Desktop در Last.fm"
       }
     },
     "shortcuts": {
       "description": "امکان تنظیم میانبرهای سراسری برای کنترل (پخش/توقف/بعدی/قبلی) و خاموش کردن OSD رسانه با بازنویسی کلیدهای رسانه‌ای، فعال‌سازی Ctrl/CMD + F برای جستجو، فعال‌سازی پشتیبانی MPRIS در لینوکس برای کلیدهای رسانه‌ای، و میانبرهای سفارشی برای کاربران پیشرفته",
       "menu": {
-        "override-media-keys": "تغییر عملکرد کلیدهای رسانه‌",
         "set-keybinds": "تنظیم کنترل‌های سراسری آهنگ"
       },
       "name": "میانبرها (& MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "بعدی",
-            "play-pause": "پخش / توقف",
-            "previous": "قبلی"
-          },
-          "label": "انتخاب میانبرهای سراسری برای کنترل آهنگ‌ها:",
-          "title": "میانبرهای کلیدی سراسری"
-        }
-      },
       "settings": {
-        "global-keybinds": "میانبرهای سراسری (در کل برنامه کار می‌کنند)",
-        "local-keybinds": "میانبرهای محلی (فقط وقتی پنجره فعال است)",
         "playPause": {
           "label": "پخش / توقف"
         },
@@ -1104,19 +1533,39 @@
           "label": "قبلی"
         },
         "overrideMediaKeys": {
-          "label": "تغییر عملکرد کلیدهای رسانه‌"
+          "label": "تغییر عملکرد کلیدهای رسانه‌",
+          "description": "پخش/متوقف‌کردن؛ کلیدهای قطعه بعدی و قبلی حتی زمانی که پخش‌کننده دیگری آن‌ها را دریافت می‌کند، این برنامه را کنترل می‌کنند."
+        },
+        "volumeUp": {
+          "label": "افزایش صدا"
+        },
+        "volumeDown": {
+          "label": "کاهش صدا"
+        },
+        "like": {
+          "label": "علاقه‌مندی به قطعه فعلی"
+        },
+        "showWindow": {
+          "label": "نمایش پنجره"
+        },
+        "dislike": {
+          "label": "بی‌علاقه‌مندی به قطعه فعلی"
+        },
+        "localLike": {
+          "label": "علاقه‌مندی به قطعه فعلی"
+        },
+        "localDislike": {
+          "label": "بی‌علاقه‌مندی به قطعه فعلی"
         }
+      },
+      "status": {
+        "not-registered": "نمی‌توان {{keys}} را ثبت کرد (نامعتبر است یا توسط برنامه دیگری استفاده می‌شود)"
       }
-    },
-    "skip-disliked-songs": {
-      "description": "خودکار آهنگ های غیر موردعلاقه رد میشن",
-      "name": "رد آهنگ‌های غیر مورد علاقه"
     },
     "skip-silences": {
       "description": "رد خودکار بخش‌های بی صدا آهنگ ها",
       "name": "رد بخش‌های بی‌صدا",
       "settings": {
-        "only-skip-beginning": "فقط سکوت ابتدای آهنگ را رد کن",
         "onlySkipBeginning": {
           "label": "فقط سکوت ابتدای آهنگ را رد کن"
         }
@@ -1126,7 +1575,6 @@
       "description": "به‌طور خودکار بخش‌های غیرموسیقی مانند مقدمه/پایان یا قسمت‌هایی از ویدیوهای موسیقی که آهنگ در آن پخش نمی‌شود را رد می‌کند",
       "name": "مسدودکننده اسپانسر",
       "settings": {
-        "categories": "بخش‌هایی برای رد کردن",
         "category": {
           "sponsor": "حامی",
           "intro": "مقدمه",
@@ -1135,27 +1583,45 @@
           "selfpromo": "خودتبلیغی",
           "music_offtopic": "بخش غیرموسیقی"
         },
-        "api-url": "نشانی API",
         "sponsor": {
-          "label": "حامی"
+          "label": "حامی",
+          "description": "تبلیغات پولی."
         },
         "intro": {
-          "label": "مقدمه"
+          "label": "مقدمه",
+          "description": "فواصل و انیمیشن‌های مقدمه."
         },
         "outro": {
-          "label": "پایان"
+          "label": "پایان",
+          "description": "کارت‌های پایانی و تیتراژ."
         },
         "interaction": {
-          "label": "یادآوری تعامل"
+          "label": "یادآوری تعامل",
+          "description": "«علاقه‌مند شوید و مشترک شوید»."
         },
         "selfpromo": {
-          "label": "خودتبلیغی"
+          "label": "خودتبلیغی",
+          "description": "کالاهای جانبی، کمک‌های مالی و یادآوری‌ها."
         },
         "music_offtopic": {
-          "label": "بخش غیرموسیقی"
+          "label": "بخش غیرموسیقی",
+          "description": "گفت‌وگو، صحنه‌های کوتاه و مقدمه‌ها در ویدئوهای موسیقی."
         },
         "apiURL": {
-          "label": "نشانی API"
+          "label": "نشانی API",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "پیش‌نمایش‌ها و خلاصه‌ها",
+          "description": "پیش‌نمایش‌های محتوای آینده."
+        },
+        "filler": {
+          "label": "حرکت‌های جانبی اضافی",
+          "description": "شوخی‌ها و حرکت‌های جانبی خارج از موضوع."
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "نمایش بخش‌ها روی نوار پیشرفت",
+          "description": "بخش‌های بارگیری‌شده را روی نوار جست‌وجو رنگ‌آمیزی می‌کند؛ رنگ هر بخش بر اساس دسته‌بندی است."
         }
       }
     },
@@ -1166,170 +1632,6 @@
         "not-found": "⚠️ متنی برای این ترانه پیدا نشد."
       },
       "menu": {
-        "default-text-string": {
-          "label": "حرف/کاراکتر پیش‌فرض بین متن‌های ترانه",
-          "tooltip": "حرف/کاراکتر پیش‌فرض را برای فاصله بین متن‌های ترانه انتخاب کنید"
-        },
-        "line-effect": {
-          "label": "افکت خط متن",
-          "submenu": {
-            "fancy": {
-              "label": "شیک",
-              "tooltip": "استفاده از افکت‌های بزرگ و شبیه به اپلیکیشن‌ها برای خط فعلی"
-            },
-            "focus": {
-              "label": "تمرکز",
-              "tooltip": "فقط خط فعلی رو سفید کن"
-            },
-            "offset": {
-              "label": "جابجایی",
-              "tooltip": "جابجایی خط فعلی به سمت راست"
-            },
-            "scale": {
-              "label": "مقیاس",
-              "tooltip": "تغییر اندازه خط فعلی"
-            }
-          },
-          "tooltip": "افکت مورد نظر را برای خط فعلی انتخاب کنید"
-        },
-        "precise-timing": {
-          "label": "هماهنگ‌سازی کامل متن ترانه‌",
-          "tooltip": "محاسبه دقیق نمایش خط بعدی تا میلی‌ثانیه (ممکن است تاثیر کمی بر عملکرد داشته باشد)"
-        },
-        "preferred-provider": {
-          "label": "منبع دلخواه",
-          "none": {
-            "label": "هىچکدام",
-            "tooltip": "منبح دلخواهى انتخاب نشده"
-          },
-          "tooltip": "منبع دلخواهتان را انتخاب کنىد"
-        },
-        "romanization": {
-          "label": "اشعار رومی شده",
-          "tooltip": "اگر اشعار به زبانی متفاوت هستند، سعی کنید نسخه لاتین را نمایش دهید."
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "نمایش متن ترانه ها حتی اگر دقیق نباشد",
-          "tooltip": "اگر آهنگ پیدا نشد، افزونه دوباره با یک جستجوی متفاوت امتحان می‌کند.\nنتیجه‌ی این تلاش ممکن است دقیق نباشد."
-        },
-        "show-time-codes": {
-          "label": "نمایش زمان‌بندی‌ها",
-          "tooltip": "نمایش زمان‌بندی‌ها کنار متن ترانه‌"
-        },
-        "lyrics-font-size": {
-          "label": "اندازه قلم متن ترانه",
-          "submenu": {
-            "small": {
-              "label": "کوچک",
-              "tooltip": "از اندازه فشرده‌تر برای ترانه استفاده کنید"
-            },
-            "medium": {
-              "label": "متوسط",
-              "tooltip": "از اندازه متعادل برای ترانه استفاده کنید"
-            },
-            "large": {
-              "label": "بزرگ",
-              "tooltip": "از اندازه بزرگ‌تر اصلی برای ترانه استفاده کنید"
-            }
-          },
-          "tooltip": "انتخاب کنید متن ترانه چقدر بزرگ باشد"
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "استفاده از ترانه‌های YTM بدون پروکسی",
-          "tooltip": "از پروکسی مرور YTM رد شوید و با استفاده از نشست احراز هویت‌شده برنامه، مستقیماً \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 را فراخوانی کنید. اگر به شبکه/منطقه خود برای اجازه دادن به فراخوانی‌های مستقیم مرور اعتماد دارید، مفید است."
-        },
-        "convert-chinese-character": {
-          "label": "تبدیل نویسه چینی",
-          "submenu": {
-            "disabled": {
-              "label": "غیرفعال",
-              "tooltip": "تبدیل نویسه چینی را غیرفعال کنید"
-            },
-            "simplified-to-traditional": {
-              "label": "ساده‌شده به سنتی",
-              "tooltip": "چینی ساده‌شده را به چینی سنتی تبدیل کنید"
-            },
-            "traditional-to-simplified": {
-              "label": "سنتی به ساده‌شده",
-              "tooltip": "چینی سنتی را به چینی ساده‌شده تبدیل کنید"
-            }
-          },
-          "tooltip": "نویسه چینی را به سنتی یا ساده‌شده تبدیل کنید"
-        },
-        "translation": {
-          "label": "ترجمه ترانه",
-          "tooltip": "ترانه را ترجمه کنید و نتیجه ترجمه‌شده را خط‌به‌خط برای نمایش نشان دهید.",
-          "enabled": {
-            "label": "فعال کردن ترجمه",
-            "tooltip": "زیر هر خط اصلی ترانه، خط ترجمه‌شده را نشان بده."
-          },
-          "provider": {
-            "label": "ارائه‌دهنده",
-            "tooltip": "از کدام سرویس برای ترجمه استفاده شود."
-          },
-          "target-language": {
-            "label": "زبان مقصد",
-            "tooltip": "زبانی که اشعار به آن ترجمه می‌شوند."
-          },
-          "configure": {
-            "label": "پیکربندی کلید API و مدل…",
-            "tooltip": "گزینه‌های ترجمه مخصوص ارائه‌دهنده را تنظیم کنید."
-          },
-          "clear-cache": {
-            "label": "پاک کردن حافظه نهان ترجمه",
-            "tooltip": "همه ترجمه‌های ذخیره‌شده در حافظه نهان روی دیسک را حذف می‌کند."
-          },
-          "providers": {
-            "shared": {
-              "api-key": "کلید API",
-              "model": "مدل"
-            },
-            "openai-compatible": {
-              "name": "سازگار با OpenAI",
-              "prompt-title": "تنظیمات سازگار با OpenAI",
-              "prompt-label": "از سرورهای سازگار با OpenAI استفاده کنید، از جمله Ollama (نشانی پایه http://127.0.0.1:11434/v1، حالت API auto یا chat-completions).",
-              "base-url": "نشانی پایه",
-              "api-mode": "حالت API (responses / auto / chat-completions)"
-            },
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-title": "تنظیمات Anthropic",
-              "prompt-label": "از API بومی Anthropic Messages استفاده می‌کند."
-            },
-            "gemini": {
-              "name": "Google Gemini",
-              "prompt-title": "تنظیمات Gemini",
-              "prompt-label": "از API زبان مولد Google (generateContent) استفاده می‌کند."
-            },
-            "local-cli": {
-              "name": "CLI محلی",
-              "prompt-title": "تنظیمات CLI محلی",
-              "prompt-label": "از CLI محلیِ واردشده Claude Code، Codex یا Gemini استفاده کنید. فرمان و مدل خودکار هستند؛ CLI از پیش‌فرض واردشده خودش استفاده می‌کند.",
-              "engine": "CLI محلی",
-              "engine-claude": "Claude Code",
-              "engine-codex": "Codex",
-              "engine-gemini": "Gemini CLI",
-              "command": "فرمان",
-              "timeout": "مهلت به ثانیه (15-600)"
-            },
-            "google-translate": {
-              "name": "مترجم Google",
-              "prompt-title": "تنظیمات Google Translate",
-              "prompt-label": "از نقطه پایانی رایگان و غیررسمی Google Translate استفاده می‌کند. کلید API لازم نیست، اما Google ممکن است محدودیت نرخ اعمال کند.",
-              "host": "میزبان"
-            }
-          }
-        },
-        "show-custom-search-button": {
-          "label": "نمایش دکمه جستجوی سفارشی",
-          "tooltip": "یک دکمه جستجو در انتخابگر اشعار نمایش می‌دهد که به شما اجازه می‌دهد پرس‌وجو و هنرمند جستجو را برای آهنگ فعلی بازنویسی کنید."
-        },
-        "provider-priority": {
-          "tooltip": "ارائه‌دهنده‌ها به این ترتیب امتحان می‌شوند: اولین ارائه‌دهنده‌ای که برای آهنگ فعلی شعر دارد برنده است. برای تغییر ترتیب از فلش‌ها استفاده کنید."
-        },
-        "prefer-synced": {
-          "tooltip": "اولین ارائه‌دهنده در فهرست را که شعر هم‌زمان‌شده دارد انتخاب کن، نه اولین ارائه‌دهنده‌ای را که هر شعری دارد."
-        },
         "previous-provider": {
           "tooltip": "ارائه‌دهنده قبلی"
         },
@@ -1344,9 +1646,6 @@
         },
         "unstar-provider": {
           "tooltip": "این ارائه‌دهنده را دیگر به این آهنگ سنجاق نکن."
-        },
-        "use-priority-list": {
-          "tooltip": "ارائه‌دهنده‌ها را به ترتیب زیر امتحان کن. این را خاموش کن تا خود اشعار تصمیم بگیرند: هر ارائه‌دهنده‌ای که بهترین شعر را برای آهنگ دارد برنده است."
         }
       },
       "name": "متن ترانه هماهنگ شد",
@@ -1354,31 +1653,385 @@
         "fetching": "در حال بارگذاری...",
         "normal": "دریافت مجدد متن ترانه"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - ممکن است متن ترانه به دلیل عدم تطابق زمان با مشکل هماهنگی مواجه شود.",
-        "inexact": "⚠️ - ممکن است متن ترانه برای این آهنگ دقیق نباشد",
-        "instrumental": "⚠️ - این آهنگ بی کلام است"
-      },
       "settings": {
-        "precise-timing": "زمان‌بندی دقیق",
-        "show-inexact": "نمایش اشعار غیردقیق",
-        "show-time-codes": "نمایش کدهای زمانی",
-        "romanization": "رومی‌سازی اشعار",
-        "line-effect": "جلوه خط",
-        "effect": {
-          "fancy": "شیک",
-          "scale": "مقیاس",
-          "offset": "افست",
-          "focus": "تمرکز"
+        "preferredProvider": {
+          "label": "ارائه‌دهندهٔ ترجیحی",
+          "description": "در صورت برابری غنای متن‌های آهنگ بین ارائه‌دهندگان، شکست را حل می‌کند؛ با این حال، ترتیب نوع همچنان اولویت دارد.",
+          "options": {
+            "auto": "بهترین گزینهٔ موجود",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "ترجیح اشعار هم‌زمان‌شده",
-        "provider-priority": "اولویت ارائه‌دهنده",
-        "use-priority-list": "استفاده از فهرست اولویت"
-      }
+        "lineEffect": {
+          "label": "اثر خط فعلی",
+          "options": {
+            "fancy": "زیبا (درخشش)",
+            "scale": "مقیاس",
+            "offset": "جابه‌جایی",
+            "focus": "تمرکز (تاریک‌کردن بقیه)"
+          }
+        },
+        "gapText": {
+          "label": "وقفه‌های ساز",
+          "options": {
+            "dots": "نقطه‌های متحرک",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "سفارشی"
+          }
+        },
+        "showTimeCodes": {
+          "label": "نمایش کدهای زمانی"
+        },
+        "offsetMs": {
+          "label": "جابه‌جایی زمان‌بندی",
+          "description": "مقادیر مثبت خطوط را زودتر نشان می‌دهند."
+        },
+        "romanization": {
+          "label": "رومانی‌سازی متن آهنگ"
+        },
+        "convertChinese": {
+          "label": "نمادهای چینی",
+          "options": {
+            "off": "همان‌طور که هست حفظ کن",
+            "s2t": "ساده‌شده → سنتی",
+            "t2s": "سنتی → ساده‌شده"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "نمایش متن آهنگ حتی در صورت عدم تطابق کامل",
+          "description": "همچنین جست‌وجوهای شل‌تر را امتحان کنید؛ گاهی ممکن است با نسخه‌ای متفاوت از آهنگ تطابق یابد."
+        },
+        "usePriorityList": {
+          "label": "پیروی از ترتیب ارائه‌دهندگان",
+          "description": "به‌جای استفاده از غنی‌ترین نتیجه، از لیست زیر استفاده کنید: اولین ارائه‌دهنده در ترتیب که متن آهنگ داشته باشد، انتخاب می‌شود. این گزینه ارائه‌دهندگان را بر اساس کیفیت نتیجه (همگام‌سازی با کلمات، همگام‌سازی با زمان، ترجمه‌های رسمی) مرتب می‌کند و ارائه‌دهنده ترجیحی در صورت تساوی انتخاب می‌شود."
+        },
+        "providerPriority": {
+          "label": "ترتیب ارائه‌دهندگان",
+          "description": "در صورت پیروی از ترتیب، از بالا به پایین امتحان می‌شوند و در غیر این صورت برای شکستن تساوی استفاده می‌شوند. ارائه‌دهندگانی که در لیست نیستند، در آخر امتحان می‌شوند.",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "زمان‌بندی دقیق خطوط",
+          "description": "هر خط را در زمان پایان خود به پایان برسانید. گزینه غیرفعال آن را تا شروع خط بعدی برجسته نگه می‌دارد و این کار برای ارائه‌دهندگانی با زمان‌بندی‌های کوتاه‌شده، نمایش را روان‌تر می‌کند."
+        },
+        "lyricsFontSize": {
+          "label": "اندازه متن آهنگ",
+          "options": {
+            "small": "کوچک",
+            "medium": "متوسط",
+            "large": "بزرگ"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "نمایش جست‌وجوی سفارشی",
+          "description": "دکمه‌ای در انتخاب‌کننده متن آهنگ برای جست‌وجو با عنوان و هنرمند دلخواه برای آهنگ فعلی؛ این تنظیمات برای هر آهنگ به خاطر سپرده می‌شود."
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "متن آهنگ \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 بدون پروکسی",
+          "description": "متن آهنگ خود \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 را به‌جای دریافت از طریق پروکسی عمومی مرور، مستقیماً دریافت کنید. گزینه غیرفعال ابتدا از پروکسی پرسیده و در صورت عدم موفقیت، به درخواست مستقیم روی می‌آورد."
+        },
+        "translationEnabled": {
+          "label": "ترجمه متن آهنگ",
+          "description": "متن آهنگ نمایش‌داده‌شده در زبانه متن آهنگ را ترجمه کنید و اجازه دهید API برنامه آن را به درخواست شما ترجمه کند."
+        },
+        "translationProvider": {
+          "label": "ارائه‌دهنده ترجمه",
+          "options": {
+            "openai-compatible": "سازگار با OpenAI",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "CLI محلی",
+            "google-translate": "Google Translate"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "ترجمه به",
+          "description": "زبان پیش‌فرض برنامه است. ترجمهٔ متن‌های آهنگی که از قبل به همان زبان نوشته شده‌اند، بدون تغییر باقی می‌ماند.",
+          "options": {
+            "auto": "زبان برنامه",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "نشانی URL پایهٔ سازگار با OpenAI",
+          "description": "هر سروری سازگار با OpenAI؛ /responses و /chat/completions پشتیبانی می‌شوند."
+        },
+        "openaiApiKey": {
+          "label": "کلید API"
+        },
+        "openaiModel": {
+          "label": "مدل"
+        },
+        "openaiApiMode": {
+          "label": "حالت API",
+          "options": {
+            "auto": "خودکار",
+            "responses": "API پاسخ‌ها",
+            "chat-completions": "تکمیل‌های چت"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "کلید API Anthropic"
+        },
+        "anthropicModel": {
+          "label": "مدل Anthropic"
+        },
+        "geminiApiKey": {
+          "label": "کلید API Gemini"
+        },
+        "geminiModel": {
+          "label": "مدل Gemini"
+        },
+        "localCliEngine": {
+          "label": "CLI محلی",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "دستور",
+          "description": "برنامهٔ قابل اجرا برای اجرا (پیش‌فرض: دستور موتور)."
+        },
+        "localCliModel": {
+          "label": "مدل",
+          "description": "مدل اختیاری که به CLI منتقل می‌شود."
+        },
+        "localCliTimeoutSeconds": {
+          "label": "مهلت زمانی"
+        },
+        "googleTranslateHost": {
+          "label": "میزبان Google Translate",
+          "description": "یک میزبان منطقه‌ای مانند translate.google.co.jp، یا آینهٔ شخصی خودتان از Google Translate."
+        },
+        "lyricsTypePriority": {
+          "label": "ترتیب نوع متن ترانه",
+          "description": "متن ترانه بر اساس نوع و با این ترتیب انتخاب می‌شود: نتیجهٔ کلمه‌به‌کلمه بر نتیجهٔ هم‌زمان‌شده با زمان و آن هم بر بلوک متن ساده برتری دارد. ارائه‌دهندگانی که نوع متن ترانه یکسانی دارند، بر اساس ترتیب ارائه‌دهندگان انتخاب می‌شوند.",
+          "options": {
+            "word": "کلمه‌به‌کلمه",
+            "synced": "هم‌زمان‌شده با زمان",
+            "plain": "ساده"
+          }
+        },
+        "lyricsStyle": {
+          "label": "سبک متن ترانه",
+          "description": "Apple Music متن ترانه را با رندرکنندهٔ کارائوکهٔ کلمه‌به‌کلمهٔ خود برنامه نمایش می‌دهد. جلوه‌های خطی و اندازهٔ متن ترانه فقط برای سبک استاندارد اعمال می‌شوند.",
+          "options": {
+            "standard": "استاندارد",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "متن جداکنندهٔ سفارشی",
+          "description": "در صورتی که یک خط متن آواز نداشته باشد، به‌جای گزینهٔ بالا نمایش داده می‌شود؛ برای حفظ گزینه، آن را خالی bırakید.",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "ژاپنی"
+        },
+        "romanizeKorean": {
+          "label": "کره‌ای"
+        },
+        "romanizeChinese": {
+          "label": "چینی"
+        },
+        "romanizeThai": {
+          "label": "تایلندی"
+        },
+        "romanizeBengali": {
+          "label": "بنگالی"
+        },
+        "romanizeHindi": {
+          "label": "هندی"
+        },
+        "romanizeArabic": {
+          "label": "عربی"
+        },
+        "romanizeHebrew": {
+          "label": "عبری"
+        },
+        "romanizeCyrillic": {
+          "label": "سیریلیک"
+        },
+        "romanizationMigrated": {
+          "label": "تنظیمات رومانی‌سازی مهاجرت شدند"
+        },
+        "romanizeTamil": {
+          "label": "تامیلی"
+        },
+        "romanizeTelugu": {
+          "label": "تلوگو"
+        },
+        "romanizeKannada": {
+          "label": "کانادا"
+        },
+        "romanizeMalayalam": {
+          "label": "مالایالم"
+        },
+        "romanizeGujarati": {
+          "label": "گوجراتی"
+        },
+        "romanizePunjabi": {
+          "label": "پنجابی"
+        },
+        "romanizeOdia": {
+          "label": "اُدی"
+        },
+        "romanizePersian": {
+          "label": "فارسی"
+        },
+        "romanizeUrdu": {
+          "label": "اردو"
+        },
+        "romanizeGreek": {
+          "label": "یونانی"
+        },
+        "romanizeArmenian": {
+          "label": "ارمنی"
+        },
+        "romanizeGeorgian": {
+          "label": "گرجی"
+        },
+        "romanizationScripts": {
+          "label": "زبان‌ها",
+          "description": "متن‌های آهنگی که با این الف‌بای‌ها نوشته شده‌اند، یک سطر رومی‌شده زیر متن اصلی دارند.",
+          "options": {
+            "ja": "ژاپنی",
+            "ko": "کره‌ای",
+            "zh": "چینی",
+            "th": "تایلندی",
+            "bn": "بنگالی",
+            "hi": "هندی",
+            "ta": "تامیلی",
+            "te": "تلوگو",
+            "kn": "کنادا",
+            "ml": "مالایالم",
+            "gu": "گوجراتی",
+            "pa": "پنجابی",
+            "or": "اُدی",
+            "ar": "عربی",
+            "fa": "فارسی",
+            "ur": "اردو",
+            "he": "عبری",
+            "el": "یونانی",
+            "hy": "ارمنی",
+            "ka": "گرجی",
+            "ru": "سیریلیک"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "زبان‌های رومی‌نویسی مهاجرت‌یافته"
+        },
+        "convertJapanese": {
+          "label": "حروف ژاپنی",
+          "description": "کورو شیرو خوانش‌های دیکشنری را به‌جای کانجی قرار می‌دهد. ممکن است نام‌ها و کلمات مبهم نادرست خوانده شوند؛ دیکشنری ژاپنی (حدود ۱۷ مگابایت) در اولین استفاده دانلود می‌شود.",
+          "options": {
+            "off": "همان‌طور که هست حفظ کن",
+            "hiragana": "کانجی → هیراگانا",
+            "katakana": "کانجی → کاتاکانا"
+          }
+        }
+      },
+      "nothing-playing": "هیچ‌چیز در حال پخش نیست",
+      "found": {
+        "words": "متن آهنگ هم‌زمان با کلمات",
+        "synced": "متن آهنگ هم‌زمان‌شده",
+        "plain": "متن آهنگ، بدون هم‌زمانی زمانی"
+      },
+      "picker": "ارائه‌دهنده متن آهنگ",
+      "star": "همیشه برای این آهنگ از {{provider}} استفاده کن",
+      "custom-search": {
+        "open": "با عنوان و هنرمند خودت جست‌وجو کن",
+        "title": "عنوان",
+        "artist": "هنرمند",
+        "clear": "پاک‌کن",
+        "cancel": "لغو",
+        "submit": "جست‌وجو"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "پاک‌کردن کش ترجمه",
+          "description": "تمام ترجمه‌های کش‌شده ذخیره‌شده روی دیسک حذف می‌شوند.",
+          "done": "{{count}} ترجمهٔ کش‌شده حذف شد"
+        }
+      },
+      "resume": "بازگشت به خط فعلی",
+      "instrumental": "آهنگ سازهای موسیقی"
     },
     "taskbar-mediacontrol": {
       "description": "کنترل پخش از نوار وظیفه ویندوز(taskbar)",
-      "name": "کنترل رسانه از نوار وظیفه (taskbar)"
+      "name": "کنترل رسانه از نوار وظیفه (taskbar)",
+      "pause": "متوقف‌کردن موقت",
+      "play": "پخش",
+      "dislike": "نپسندیدن",
+      "like": "پسندیدن"
     },
     "touchbar": {
       "description": "افزودن ویجت TouchBar برای کاربران macOS",
@@ -1386,33 +2039,11 @@
     },
     "transparent-player": {
       "description": "پنجره برنامه را شفاف مىکند",
-      "menu": {
-        "opacity": {
-          "label": "تارى",
-          "submenu": {
-            "percent": "%{{تارى}}"
-          }
-        },
-        "type": {
-          "label": "نوع",
-          "submenu": {
-            "acrylic": "اکرىلىک",
-            "mica": "مىکا",
-            "none": "هىچکدام",
-            "tabbed": "نوار دار",
-            "content": "محتوا",
-            "fullscreen-ui": "رابط کاربری تمام‌صفحه",
-            "under-page": "زیر صفحه",
-            "under-window": "زیر پنجره",
-            "window": "پنجره"
-          }
-        }
-      },
       "name": "پلىر شفاف",
       "settings": {
-        "type-description": "ماده پس‌زمینه استفاده‌شده برای شفافیت پنجره",
         "opacity": {
-          "label": "تارى"
+          "label": "تارى",
+          "description": "میزان دسکتاپی که از پنجره دیده می‌شود"
         },
         "type": {
           "label": "نوع",
@@ -1429,11 +2060,20 @@
             "none": "هىچکدام"
           }
         }
+      },
+      "menu": {
+        "settings": "تنظیمات شفاف پخش‌کننده…"
       }
     },
     "tuna-obs": {
       "description": "ادغام با پلاگین Tuna در OBS",
-      "name": "Tuna OBS"
+      "name": "Tuna OBS",
+      "settings": {
+        "port": {
+          "label": "پورت Tuna",
+          "description": "پورت منبع سرور وب Tuna در OBS."
+        }
+      }
     },
     "unobtrusive-player": {
       "description": "هنگام پخش یک آهنگ از پخش کننده جلوگیری می کند",
@@ -1441,29 +2081,11 @@
     },
     "video-toggle": {
       "description": "دکمه‌ای اضافه می‌کند برای جابجایی بین حالت ویدیو/آهنگ. همچنین به صورت اختیاری می‌تواند تب ویدیو را حذف کند",
-      "menu": {
-        "align": {
-          "label": "چینش",
-          "submenu": {
-            "left": "چپ",
-            "middle": "میانه",
-            "right": "راست"
-          }
-        },
-        "force-hide": "حذف اجباری تب ویدیو",
-        "mode": {
-          "label": "حالت",
-          "submenu": {
-            "custom": "حالت شخصی‌سازی شده",
-            "disabled": "غیرفعال",
-            "native": "حالت پیشفرض"
-          }
-        }
-      },
       "name": "ویدیو به آهنگ",
       "templates": {
         "button-song": "ترانه",
-        "button-video": "ویدیو"
+        "button-video": "ویدیو",
+        "group": "نمایش"
       },
       "settings": {
         "mode": {
@@ -1483,36 +2105,154 @@
           }
         },
         "forceHide": {
-          "label": "حذف اجباری تب ویدیو"
+          "label": "حذف اجباری تب ویدیو",
+          "description": "صف انتظار و متن آهنگ تمام صفحه پخش‌کننده را اشغال می‌کنند."
+        },
+        "hideVideo": {
+          "label": "نمایش تصویر جلد به‌جای ویدئو",
+          "description": "با استفاده از سوئیچ به خاطر سپرده می‌شود."
         }
+      },
+      "menu": {
+        "open": "تنظیمات فعال/غیرفعال‌کردن ویدئو…"
       }
     },
     "visualizer": {
       "description": "اضافه کردن نمایش‌دهنده تصویری به پخش‌کننده",
-      "menu": {
-        "visualizer-type": "نوع نمایش‌دهنده تصویری"
-      },
       "name": "نمایش‌دهنده تصویری",
       "settings": {
         "preset": {
-          "label": "پیش‌تنظیم"
+          "label": "پیش‌تنظیم",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "زمان ترکیب",
-        "effect": "جلوه",
-        "accuracy": "دقت",
-        "max-height": "حداکثر ارتفاع",
-        "max-size": "حداکثر اندازه",
-        "line-width": "عرض خط",
-        "color": "رنگ",
-        "shadow-blur": "محو سایه",
-        "shadow-color": "رنگ سایه",
-        "fade-side": "محو شدن کناره‌ها",
-        "prettify": "زیباسازی",
-        "prettify-description": "میله‌ها را به سمت لبه‌ها باریک می‌کند",
-        "dottify": "نقطه‌سازی",
-        "dottify-description": "به‌جای خط پیوسته، نقطه رسم می‌کند",
-        "horizontal-align": "تراز افقی",
-        "vertical-align": "تراز عمودی",
         "blendTimeInSeconds": {
           "label": "زمان ترکیب"
         },
@@ -1526,13 +2266,15 @@
           "label": "عرض خط"
         },
         "vudioColor": {
-          "label": "رنگ"
+          "label": "رنگ",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "محو سایه"
         },
         "vudioShadowColor": {
-          "label": "رنگ سایه"
+          "label": "رنگ سایه",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "محو شدن کناره‌ها"
@@ -1546,11 +2288,112 @@
           "description": "به‌جای خط پیوسته، نقطه رسم می‌کند"
         },
         "vudioHorizontalAlign": {
-          "label": "تراز افقی"
+          "label": "تراز افقی",
+          "options": {
+            "left": "چپ",
+            "center": "مرکز",
+            "right": "راست"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "تراز عمودی"
+          "label": "تراز عمودی",
+          "options": {
+            "top": "بالا",
+            "middle": "میانه",
+            "bottom": "پایین"
+          }
+        },
+        "type": {
+          "label": "بصریساز",
+          "options": {
+            "butterchurn": "Milkdrop (butterchurn)",
+            "bars": "میله‌ها",
+            "wave": "موج",
+            "vudio": "Vudio",
+            "wavy": "موجی",
+            "circles": "دایره‌ها",
+            "experimental": "آزمایشی",
+            "spider-verse": "Spider-Verse",
+            "disco-ball": "توپ دیسکو",
+            "snowfall": "بارش برف",
+            "retro-bars": "میله‌های رترو"
+          }
+        },
+        "songTitle": {
+          "label": "در صورت تغییر، عنوان قطعه را نمایش دهید"
+        },
+        "vudioEffect": {
+          "label": "اثر",
+          "options": {
+            "lighting": "نورپردازی",
+            "waveform": "شکل موج",
+            "circlewave": "موج دایره‌ای",
+            "circlebar": "میله‌های دایره‌ای"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "دقت",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "انیمیشن‌ها",
+          "description": "لیست JSON از انیمیشن‌های Wave ({ type, config })، مانند pear-desktop: مکعب‌ها، دایره‌ها، خطوط، Glob، قوس‌ها، گل، مربع، چرخ‌دیسک، Wave، Shine."
+        },
+        "wavyLineWidth": {
+          "label": "پهنای خط"
+        },
+        "barsVariant": {
+          "label": "نوع",
+          "options": {
+            "rgb": "RGB",
+            "accent": "رنگ تأکید",
+            "palette": "پالت",
+            "dancing-palette": "پالت رقصنده"
+          }
+        },
+        "barsBarWidth": {
+          "label": "پهنای میله"
+        },
+        "barsGap": {
+          "label": "فاصله میله‌ها"
+        },
+        "circlesVariant": {
+          "label": "Variant",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Accent",
+            "palette": "Palette",
+            "party": "Party",
+            "bubbles": "Bubbles",
+            "twice": "Twice",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "Variant",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "حساسیت"
         }
+      },
+      "menu": {
+        "settings": "تنظیمات بصریساز"
       }
     },
     "audio-only": {
@@ -1564,39 +2407,91 @@
     "clock": {
       "description": "افزودن ساعت به نوار ناوبری",
       "name": "ساعت",
-      "menu": {
-        "format": {
-          "label": "قالب",
-          "display-seconds": "نمایش ثانیه‌ها",
-          "24-hour-format": "قالب ۲۴ ساعته"
-        }
-      },
       "settings": {
-        "hour-12": "استفاده از قالب ۱۲ ساعته",
         "displaySeconds": {
           "label": "نمایش ثانیه‌ها"
         },
         "hour12": {
           "label": "استفاده از قالب ۱۲ ساعته"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "ثانیه‌ها را جابه‌جا کن",
+        "toggle-24-hour-format": "فعال/غیرفعال کردن قالب ۲۴ساعته"
       }
     },
     "do-not-track": {
       "description": "مسدود کردن همهٔ ردیابی‌ها به‌صورت پیش‌فرض",
-      "menu": {
-        "blocker": "مسدودکننده"
-      },
       "name": "ردیابی نکن",
-      "settings": {
-        "cache": "ذخیرهٔ فهرست‌های مسدودسازی در حافظهٔ نهان",
-        "disable-default-lists": "غیرفعال کردن فهرست‌های مسدودسازی پیش‌فرض"
-      },
       "dialog": {
         "reload": {
           "title": "بارگذاری مجدد صفحه",
           "message": "تنظیمات Do Not Track تغییر کرده‌اند.",
           "detail": "قواعد شبکه بدون راه‌اندازی مجدد برنامه به‌روزرسانی می‌شوند. برای اعمال کامل تغییرات در فیلترهای صفحه، صفحه را دوباره بارگذاری کنید. پخش ممکن است قطع شود. می‌توانید بعداً بارگذاری مجدد کنید.",
           "reload-now": "همین حالا صفحه را دوباره بارگذاری کنید"
+        }
+      },
+      "menu": {
+        "title": "ردیابی نکن…",
+        "custom-enabled": "از لیست‌ها و قوانین سفارشی استفاده کن",
+        "no-files": "هنوز هیچ فایل‌ای در پوشه لیست‌های مسدودکننده وجود ندارد",
+        "open-folder": "پوشه لیست‌های مسدودکننده را باز کن"
+      },
+      "settings": {
+        "blocker": {
+          "label": "پروفایل",
+          "description": "Lite جایگاه‌های تبلیغات و ردیابی را از داده‌های پخش‌کننده حذف می‌کند. Balanced لیست‌های حریم خصوصی همراه را اضافه می‌کند؛ strict همچنین پخش و اندازه‌گیری از راه دور رفتار را مسدود می‌کند.",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "متعادل",
+            "Strict": "سختگیرانه"
+          }
+        },
+        "cache": {
+          "label": "لیست‌های مسدودسازی را در کش ذخیره کنید",
+          "description": "در زمان راه‌اندازی بلافاصله مسدودسازی را آغاز می‌کند؛ لیست‌ها در پس‌زمینه به‌روزرسانی می‌شوند."
+        },
+        "additionalBlockLists": {
+          "label": "لیست‌های مسدودسازی اضافی",
+          "description": "نشانی‌های اینترنتی لیست‌های اضافی با نحو Adblock Plus / uBlock.",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "غیرفعال کردن لیست‌های مسدودسازی پیش‌فرض",
+          "description": "فقط از لیست‌های همراه پروفایل و لیست‌های خودتان استفاده کنید."
+        },
+        "skipAds": {
+          "label": "غفلت از تبلیغاتی که همچنان پخش می‌شوند",
+          "description": "در یک چشم‌برهم‌زدن آن‌ها را عبور می‌دهد، با صدا قطع‌شده و بدون اینکه پخش قطعه را مختل کند."
+        },
+        "cosmeticFilters": {
+          "label": "فیلترهای ظاهری",
+          "description": "پنهان‌کردن عناصر در لیست‌ها؛ اسکریپلت‌ها ممکن است ابتدای قطعه را قطع کنند.",
+          "options": {
+            "off": "غیرفعال",
+            "styles": "پنهان‌کردن عناصر",
+            "all": "پنهان‌کردن عناصر و اجرای اسکریپلت‌ها"
+          }
+        },
+        "customEnabled": {
+          "label": "لیست‌ها و قوانین سفارشی",
+          "description": "از لیست‌های دوربرد شخصی، قوانین درون‌خطی و لیست‌های محلی خودتان در کنار پروفایل استفاده کنید."
+        },
+        "additionalBlockListRules": {
+          "label": "قوانین درون‌خطی",
+          "description": "قوانین منفرد Adblock Plus / uBlock، هر ورودی یک قانون.",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "لیست‌های مسدودسازی محلی غیرفعال‌شده",
+          "description": "نام فایل‌های موجود در پوشهٔ لیست‌های مسدودسازی که بارگذاری نشده‌اند.",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "لیست‌های مسدودسازی محلی…",
+          "description": "انتخاب کنید کدام فایل‌های موجود در پوشهٔ لیست‌های مسدودسازی بارگذاری شوند."
         }
       }
     },
@@ -1611,10 +2506,17 @@
       },
       "name": "بازیابی پخش",
       "settings": {
-        "stall-timeout": "مهلت توقف",
-        "stall-timeout-description": "چه مدت پخش می‌تواند بدون پیشرفت بماند پیش از تلاش برای بازیابی",
-        "max-retries": "حداکثر تلاش‌های مجدد",
-        "max-retries-description": "تعداد تلاش‌های بازیابی پیش از پرش به آهنگ بعدی"
+        "stallTimeoutMs": {
+          "label": "مهلت توقف موقت پخش",
+          "description": "مدت زمانی که پخش ممکن است بدون پیشرفت بماند، قبل از اینکه دوباره راه‌اندازی شود."
+        },
+        "maxRetries": {
+          "label": "تعداد تلاش‌ها قبل از پرش به بعدی",
+          "description": "پس از این تعداد تلاش بازیابی، آهنگ پرش داده می‌شود؛ یک ثانیه پخش بدون خطا شمارش را بازنشانی می‌کند."
+        },
+        "logToConsole": {
+          "label": "ثبت در کنسول"
+        }
       }
     },
     "playlist-search": {
@@ -1637,10 +2539,6 @@
       "description": "در جعبه جستجو / را تایپ کنید تا فرمان‌ها اجرا شوند، با تکمیل خودکار برای آرگومان‌هایشان",
       "name": "فرمان‌های جستجو",
       "settings": {
-        "open-keybind": "میانبر باز کردن",
-        "open-keybind-description": "کلید ترکیبی به سبک Electron، مثلاً CmdOrCtrl+/ یا Alt+Space",
-        "open-shortcut": "باز کردن جعبه جستجو از هر جا",
-        "open-shortcut-description": "جعبه جستجو را مستقیماً در حالت فرمان فرا می‌خواند، مانند Spotlight. فشردن دوباره آن را می‌بندد.",
         "openShortcut": {
           "label": "باز کردن جعبه جستجو از هر جا",
           "description": "جعبه جستجو را مستقیماً در حالت فرمان فرا می‌خواند، مانند Spotlight. فشردن دوباره آن را می‌بندد."
@@ -1665,38 +2563,183 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "شامل تلفظ",
         "includePronunciation": {
-          "label": "شامل تلفظ"
+          "label": "شامل تلفظ",
+          "description": "وقتی متن آهنگ شامل رونمایی باشد، از خط رونمایی‌شده استفاده کنید."
+        },
+        "maxLength": {
+          "label": "حداکثر طول",
+          "description": "تعداد کاراکترهای نمایش‌داده‌شده در نوار منو؛ ۰ عنوان را پنهان می‌کند."
         }
+      },
+      "name": "متن آهنگ در نوار وضعیت",
+      "description": "خط فعلی متن آهنگ هم‌زمان‌سازی‌شده را در نوار منوی macOS نمایش می‌دهد. به متن آهنگ هم‌زمان‌سازی‌شده نیاز دارد.",
+      "menu": {
+        "max-length": "حداکثر طول"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "بستن پاپ‌آپ چنددستگاهی",
       "description": "به‌طور خودکار پاپ‌آپ «در این دستگاه گوش کنید» را که هنگام شروع پخش در دستگاه دیگر ظاهر می‌شود می‌بندد."
     },
-    "memory-saver": {
-      "description": "وقتی پنجره پنهان است، اگر حجم حافظه نهان منابع رندرر از آستانه‌ای بیشتر شود، آن را پاک می‌کند",
-      "name": "صرفه‌جوی حافظه",
+    "media-controls": {
+      "name": "کنترل‌های رسانه‌ای",
+      "description": "پخش را از طریق ویجت‌های رسانه‌ای و کلیدهای دسکتاپ خود کنترل کنید (MPRIS)."
+    },
+    "tray": {
+      "name": "آیکون سینی سیستم",
+      "description": "کنترل‌های پخش و آهنگ فعلی در سینی سیستم.",
       "settings": {
-        "threshold": "آستانه حافظه نهان",
-        "threshold-description": "وقتی پنجره پنهان است، هرگاه حافظه زنده حافظه‌های نهان از این مقدار بیشتر شد، آن‌ها را پاک کنید.",
-        "thresholdMB": {
-          "label": "آستانه حافظه نهان",
-          "description": "وقتی پنجره پنهان است، هرگاه حافظه زنده حافظه‌های نهان از این مقدار بیشتر شد، آن‌ها را پاک کنید."
+        "closeToTray": {
+          "label": "نزدیک به سینی",
+          "description": "با بستن پنجره، موسیقی همچنان در پس‌زمینه پخش می‌شود."
+        },
+        "clickToToggle": {
+          "label": "کلیک پنجره را باز و بسته می‌کند"
+        },
+        "clickPlayPause": {
+          "label": "کلیک پخش را شروع یا متوقف می‌کند"
+        },
+        "moveToCurrentDesktop": {
+          "label": "پنجره را روی دسکتاپ فعلی نشان دهید"
+        },
+        "forceWhiteIcons": {
+          "label": "آیکون‌های سفید سینی را اجباری کنید"
+        },
+        "clickAction": {
+          "label": "عملکرد کلیک",
+          "description": "عملکرد کلیک روی آیکون سینی.",
+          "options": {
+            "toggle": "باز و بسته کردن پنجره",
+            "play-pause": "پخش یا متوقف کردن موقت"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "عملکرد کلیک مهاجرت‌یافته"
+        },
+        "showAtStartup": {
+          "label": "پنجره را هنگام راه‌اندازی نشان دهید",
+          "description": "خاموش: در هنگام راه‌اندازی، پنجره در سینی پنهان می‌شود (به افزونه آیکون سینی نیاز دارد؛ در غیر این صورت، پنجره به‌طور معمول نمایش داده می‌شود)."
+        },
+        "startupMigrated": {
+          "label": "تنظیم راه‌اندازی مهاجرت‌یافته"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "درباره‌های اضافی AI را کنار بزنید",
+      "description": "آهنگ‌های تولیدشده با AI را با استفاده از کلمات کلیدی، لیست‌های شخصی شما و یک لیست جمعی کنار می‌زند و پنهان می‌کند.",
+      "settings": {
+        "hideInPages": {
+          "label": "در صفحات پنهان کن",
+          "description": "آهنگ‌های برچسب‌خورده را در جست‌وجو، صفحه اصلی، بخش کاوش، کتابخانه و لیست‌های پخش پنهان می‌کند."
+        },
+        "reportFeedback": {
+          "label": "برای توصیه‌ها \"علاقه‌مند نیستم\" را بفرستید",
+          "description": "برای کارت‌های برچسب‌خورده در صفحه اصلی و بخش کاوش، بازخوردی دائمی می‌فرستد. کند، محدود و به‌طور پیش‌فرض غیرفعال است."
+        },
+        "communityList": {
+          "label": "از لیست جمعی استفاده کنید",
+          "description": "با لیست دانلودشده از کانال‌ها و آهنگ‌های برچسب‌خورده مطابقت دارد."
+        },
+        "keywords": {
+          "label": "کلمات کلیدی مسدودشده",
+          "description": "آهنگ‌هایی را که عنوان یا نام کانالشان یکی از این کلمات را به‌صورت یک کلمه کامل شامل می‌شود (مثلاً «AI cover») کنار می‌زند.",
+          "placeholder": "AI cover"
+        },
+        "userBlock": {
+          "label": "کانال‌های مسدودشده",
+          "description": "شناسه‌های کانال (UC…)، شناسه‌های آهنگ یا نام‌های دقیق کانال که همیشه فیلتر می‌شوند.",
+          "placeholder": "UC…، شناسه آهنگ یا نام کانال"
+        },
+        "userAllow": {
+          "label": "کانال‌های مجاز",
+          "description": "شناسه‌های کانال (UC…)، شناسه یک ترک یا نام‌های دقیق کانال‌هایی که هرگز فیلتر نمی‌شوند. این گزینه همیشه بر لیست‌ها و کلمات کلیدی اولویت دارد.",
+          "placeholder": "UC…، شناسه ترک یا نام کانال"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "لیست را اکنون دانلود کنید",
+          "description": "لیست جامعه را دوباره دریافت می‌کند."
+        },
+        "clearCache": {
+          "label": "داده‌های ذخیره‌شده را پاک کنید",
+          "description": "لیست ذخیره‌شده، تطبیق‌های اخیر و تاریخچه بازخورد را حذف می‌کند."
+        },
+        "showRecent": {
+          "label": "تطبیق‌های اخیر فیلترشده را نشان دهید",
+          "description": "جدیدترین تطبیق‌ها را همراه با شناسه‌هایشان در خط وضعیت این افزونه نمایش می‌دهد."
+        },
+        "allowRecent": {
+          "label": "اجازه دسترسی به جدیدترین تطبیق اخیر را بدهید",
+          "description": "جدیدترین ورودی از «تطبیق‌های اخیر فیلترشده را نشان دهید» را به کانال‌های مجاز اضافه می‌کند و آن را فراموش می‌کند."
+        },
+        "removeRecent": {
+          "label": "جدیدترین تطبیق اخیر را فراموش کنید",
+          "description": "جدیدترین ورودی از «تطبیق‌های اخیر فیلترشده را نشان دهید» را بدون اجازه دسترسی به آن حذف می‌کند."
+        }
+      },
+      "status": {
+        "downloading": "در حال دانلود…",
+        "none": "در حال حاضر هیچ لیستی بارگذاری نشده است.",
+        "summary": "بارگذاری‌شده: {{channels}} کانال، {{tracks}} ترک (لیست با تاریخ {{date}}).",
+        "recent-none": "هنوز هیچ چیزی فیلتر نشده است.",
+        "recent": "تطبیق‌های اخیر فیلترشده ({{count}}): {{entries}}",
+        "recent-unknown": "«{{id}}» در لیست تطبیق‌های اخیر فیلترشده وجود ندارد.",
+        "recent-allowed": "{{name}} مجاز است ({{id}})؛ دیگر فیلتر نخواهد شد.",
+        "recent-removed": "{{name}} ({{id}}) را از فهرست اخیراً فیلترشده فراموش کردم.",
+        "downloaded": "بارگیری شد. {{summary}}",
+        "download-failed": "بارگیری ناموفق بود؛ فهرست قدیمی حفظ شد (جزئیات در کنسول).",
+        "cache-cleared": "کش پاک شد. فهرست جامعه غیرفعال است تا زمانی که روی «اکنون فهرست را بارگیری کن» کلیک کنید (یا برنامه را دوباره راه‌اندازی کنید)."
+      }
+    },
+    "audio-track": {
+      "name": "ردیف صوتی",
+      "description": "ردیف صوتی ویدیو را که پخش می‌شود و ردیفی که به‌طور پیش‌فرض ترجیح داده می‌شود، انتخاب می‌کند.",
+      "settings": {
+        "preferOriginal": {
+          "label": "صوت اصلی را ترجیح بدهید",
+          "description": "وقتی هیچ ردیفی انتخاب نشده باشد، ردیفی را انتخاب کنید که دوبله خودکار نباشد."
+        },
+        "audioTrack": {
+          "label": "ردیف صوتی"
+        }
+      },
+      "menu": {
+        "label": "ردیف صوتی…",
+        "automatic": "خودکار",
+        "message": "کدام ردیف صوتی باید پخش شود؟",
+        "prefer-original": "صوت اصلی را ترجیح بدهید"
+      },
+      "toast": {
+        "no-tracks": "این ویدیو فقط یک ردیف صوتی دارد."
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "ردیف صوتی را انتخاب کنید…",
+          "description": "ردیف مربوط به ویدیوی فعلی را انتخاب کنید، یا گزینه خودکار را."
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "ادامه‌دادن تاس‌بازی‌سازی صف",
+      "description": "وقتی آخرین آهنگ در زمان راه‌اندازی از سر گرفته می‌شود، صف دوباره تاس‌بازی‌سازی می‌شود.",
+      "settings": {
+        "shuffled": {
+          "label": "صف تاس‌بازی‌سازی شد"
+        }
+      }
+    },
+    "needs": {
+      "status": "به {{plugins}} نیاز دارد"
     }
   },
   "settings-ui": {
-    "name": "رابط کاربری تنظیمات",
-    "description": "یک پنل تنظیمات درون‌برنامه‌ای اضافه می‌کند که از نوار کناری باز می‌شود",
     "title": "تنظیمات",
     "settings": {
       "show-button": "نمایش ورودی تنظیمات در نوار کناری",
-      "show-button-description": "برای تمیز ماندن نوار کناری این را خاموش کنید؛ تنظیمات همچنان در مسیر پیمایش → باز کردن تنظیمات در دسترس است.",
-      "separate-window": "همیشه تنظیمات را در پنجره جداگانه باز کن",
-      "separate-window-description": "پنجره مستقل تنظیمات را مانند گزینه سینی سیستم باز می‌کند، نه پنل درون‌برنامه‌ای."
+      "separate-window": "همیشه تنظیمات را در پنجره جداگانه باز کن"
     },
     "search-placeholder": "جستجوی تنظیمات",
     "search-results": "نتایج جستجو",
@@ -1709,7 +2752,6 @@
     "later": "بعداً",
     "restart-pill": "راه‌اندازی مجدد",
     "restart-pill-hint": "نیازمند راه‌اندازی مجدد",
-    "refresh-options": "تازه‌سازی گزینه‌ها",
     "move-up": "انتقال به بالا",
     "move-down": "انتقال به پایین",
     "about": {
@@ -1753,23 +2795,62 @@
       },
       "about": {
         "label": "درباره"
+      },
+      "performance": {
+        "label": "عملکرد"
       }
     },
     "groups": {
-      "updates-session": "به‌روزرسانی‌ها و نشست",
-      "startup-language": "راه‌اندازی و زبان",
       "interface": "رابط کاربری",
       "context-menu": "منوی زمینه",
-      "window-title": "پنجره",
       "window": "پنجره",
       "system": "سیستم",
       "network": "شبکه",
       "performance": "کارایی",
       "configuration": "پیکربندی",
-      "updates": "به‌روزرسانی‌ها"
+      "updates": "به‌روزرسانی‌ها",
+      "startup": "راه‌اندازی",
+      "language": "زبان",
+      "access": "دسترسی",
+      "https": "HTTPS",
+      "blocklists": "لیست‌های مسدودسازی",
+      "automatic-downloads": "دانلود خودکار",
+      "programs": "برنامه‌ها",
+      "in-the-window": "در پنجره",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "فرمت سفارشی",
+      "lyrics": "متن آهنگ",
+      "site-features": "ویژگی‌های سایت",
+      "equalizer": "ایکولایزر",
+      "advanced": "پیشرفته",
+      "filters": "فیلترها",
+      "translation": "ترجمه",
+      "openai-compatible": "سازگار با OpenAI",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "CLI محلی",
+      "google-translate": "ترجمه گوگل",
+      "wavy": "Wavy",
+      "bars": "میله‌ها",
+      "circles": "دایره‌ها",
+      "experimental": "آزمایشی",
+      "disco-ball": "توپ دیسکو",
+      "shared-links": "پیوندهای به‌اشتراک‌گذاشته‌شده",
+      "mcp": "MCP",
+      "rendering": "رندرینگ",
+      "theme": "تم و رنگ‌ها",
+      "general": "عمومی",
+      "ambilight": "Ambilight",
+      "romanization": "رومایی‌سازی",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "اسکرابینگ",
+      "background": "پس‌زمینه",
+      "memory": "حافظه"
     },
-    "stepper-decrement": "کاهش",
-    "stepper-increment": "افزایش",
     "flags": {
       "warning": "فلگ‌های ویژگی، کلیدهای داخلی خود یوتیوب موزیک هستند. تغییر آن‌ها می‌تواند پخش، چیدمان یا ویژگی‌های حساب را مختل کند و تحت پشتیبانی قرار نمی‌گیرند. بازنویسی‌ها فقط برای فلگ‌هایی که تغییر می‌دهید نگه داشته می‌شوند و با واگرد قابل حذف هستند.",
       "search-placeholder": "جستجوی فلگ‌ها",
@@ -1816,11 +2897,229 @@
       "theme-preset": "پیش‌تنظیم",
       "theme-variable-name": "متغیر",
       "theme-variable-value": "مقدار",
-      "theme-variable-add": "افزودن متغیر",
-      "performance-mode": "حالت کارایی",
-      "performance-mode-desc": "کمی از کیفیت بصری را برای رندر سبک‌تر فدا کنید.",
-      "in-process-gpu": "ادغام فرایند GPU در فرایند برنامه",
-      "in-process-gpu-desc": "آزمایشی: یک فرایند را ذخیره می‌کند، اما حافظه GPU را به فرایند اصلی منتقل می‌کند و ممکن است به رندر نرم‌افزاری بازگردد."
+      "theme-variable-add": "افزودن متغیر"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "وقتی برنامه شروع می‌شود، آهنگی را که آخرین بار پخش کرده‌اید باز می‌کند."
+      },
+      "startingPage": {
+        "description": "صفحه‌ای که هنگام شروع برنامه نمایش داده می‌شود و آخرین آهنگ از همان جایی که متوقف شده بود ادامه پیدا می‌کند.",
+        "options": {
+          "Home": "صفحه اصلی",
+          "Explore": "کاوش",
+          "New Releases": "رهایی‌های جدید",
+          "Charts": "جدول‌ها",
+          "Moods & Genres": "حال‌وهوаها و سبک‌ها",
+          "Library": "کتابخانه",
+          "Playlists": "لیست‌های پخش",
+          "Songs": "آهنگ‌ها",
+          "Albums": "آلبوم‌ها",
+          "Artists": "هنرمندان",
+          "Subscribed Artists": "هنرمندان مشترک‌شده",
+          "Uploads": "بارگذاری‌ها",
+          "Uploaded Playlists": "لیست‌های پخش بارگذاری‌شده",
+          "Uploaded Songs": "آهنگ‌های بارگذاری‌شده",
+          "Uploaded Albums": "آلبوم‌های بارگذاری‌شده",
+          "Uploaded Artists": "هنرمندان بارگذاری‌شده",
+          "Mixed for you": "برای شما ترکیب‌شده"
+        }
+      },
+      "autoUpdates": {
+        "description": "هنگام انتشار نسخه‌ای جدید به شما اطلاع می‌دهد."
+      },
+      "hideMenu": {
+        "description": "Alt را فشار دهید تا نمایش داده شود."
+      },
+      "appVisible": {
+        "label": "پنجره را هنگام راه‌اندازی نمایش دهید",
+        "description": "خاموش: به‌طور پنهان در سینی راه‌اندازی می‌شود (به افزونه آیکون سینی نیاز دارد؛ در غیر این صورت، پنجره مثل همیشه نمایش داده می‌شود)."
+      },
+      "disableHardwareAcceleration": {
+        "description": "اگر ویدئو یا انیمیشن‌ها چشمک می‌زنند یا پنجره سیاه می‌ماند، این گزینه را امتحان کنید."
+      },
+      "proxy": {
+        "description": "برای پروکسی‌هایی که به نام کاربری و رمزعبور نیاز دارند، از افزونه Proxy استفاده کنید."
+      },
+      "enabled": {
+        "label": "سرور API را فعال کنید",
+        "description": "اجازه می‌دهد برنامه‌های دیگر از طریق HTTP و WebSocket پخش را کنترل کنند و آهنگ فعلی را بخوانند."
+      },
+      "hostname": {
+        "description": "127.0.0.1 فقط اتصالات از همین رایانه را می‌پذیرد؛ 0.0.0.0 اتصالات از شبکه شما را نیز می‌پذیرد."
+      },
+      "authorizedClients": {
+        "label": "مشتریان مجاز",
+        "description": "شناسه‌های مشتریانی که می‌توانند از API استفاده کنند. برای لغو مجوز، یکی را حذف کنید."
+      },
+      "secret": {
+        "label": "راز توکن",
+        "description": "توکن‌های دسترسی را امضا می‌کند؛ تغییر آن تمام مشتریان را از سیستم خارج می‌کند. هنگام خالی بودن ایجاد می‌شود."
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "نوار پخش‌کننده",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 در حال آزمایش یک نوار پخش‌کننده جدید برای برخی کاربران است. گزینه‌ای که برای شما انتخاب نکرده است کار می‌کند، اما بدون دکمه‌های لایک: این نوار فقط برای گزینه انتخاب‌شده خود آن‌ها را ارسال می‌کند.",
+        "options": {
+          "": "انتخاب سایت",
+          "classic": "کلاسیک",
+          "new": "جدید"
+        }
+      },
+      "siteFlags": {
+        "label": "افزایش‌دهنده‌های پرچم ویژگی",
+        "description": "هر ورودی یک پرچم به‌شکل name=value دارد. مقادیر نوع خود را حفظ می‌کنند: true یا false، یک عدد، متن، یا JSON برای اشیاء و لیست‌ها. نام‌های ناشناخته هیچ کاری انجام نمی‌دهند.",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "نسخهٔ Beta ساخت‌های در حال پیشرفت از master را دریافت می‌کند؛ نسخهٔ stable انتشارهای نسخه‌بندی‌شده را دریافت می‌کند."
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "لینک‌های music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com را دوباره به لینک‌های معمولی تبدیل می‌کند."
+      },
+      "stripSIFromSharedLinks": {
+        "description": "پارامتر ردیابی YTM را از لینک‌هایی که با پنجرهٔ اشتراک‌گذاری کپی می‌شوند حذف می‌کند."
+      },
+      "forceSmtc": {
+        "description": "جلسهٔ رسانهٔ Chromium را با کنترل‌های بومی System Media Transport جایگزین می‌کند."
+      },
+      "useYtmIcons": {
+        "description": "پنجره، آیکون سینی و تصویر About به‌جای لوگوی Pear Desktop از لوگوی YTM استفاده می‌کنند."
+      },
+      "hideDislikeButton": {
+        "description": "فقط نوار پخش قدیمی گزینه‌ای برای پنهان‌کردن دارد."
+      },
+      "hideVideoCaptions": {
+        "description": "دکمهٔ زیرنویس‌های پخش‌کننده را پنهان می‌کند؛ زیرنویس‌هایی که قبلاً فعال‌اند همچنان نمایش داده می‌شوند."
+      },
+      "overrideUserAgent": {
+        "description": "به \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 بگویید که این یک برنامهٔ Chrome است، نه یک برنامهٔ Electron. ورود با حساب Google همیشه برنامه را همان‌گونه که هست نشان می‌دهد."
+      },
+      "flags": {
+        "label": "رابط سبک‌تر \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+        "description": "ویژگی‌های سنگین‌تر مربوط به تصویر، حرکت و رندر لیست در \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 را غیرفعال می‌کند. بااین‌حال، پرچم‌های سفارشی شما همچنان اولویت دارند."
+      },
+      "css": {
+        "label": "انیمیشن‌ها و تارشدن پس‌زمینه را غیرفعال کنید",
+        "description": "یک برگهٔ سبک تزریق می‌کند که انیمیشن‌ها و گذارها را جمع می‌کند و تارشدن پس‌زمینه را در سراسر رابط غیرفعال می‌کند."
+      },
+      "animations": {
+        "label": "کار انیمیشن روی رشتهٔ اصلی را کاهش دهید",
+        "description": "به‌محض شروع، انیمیشن‌های چیدمانی که \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 روی رشتهٔ اصلی اجرا می‌کند را متوقف می‌کند."
+      },
+      "plugins": {
+        "label": "افزونه‌های بصری سنگین را نادیده بگیرید",
+        "description": "نیمهٔ رندرکنندهٔ حالت Ambient، نوار ناوبری تار و Visualizer را راه‌اندازی نمی‌کند. تنظیمات آن‌ها حفظ می‌شوند."
+      },
+      "showButton": {
+        "description": "این گزینه را غیرفعال کنید تا نوار کناری تمیز بماند؛ Settings همچنان در Options › Settings و با Ctrl/Cmd+, در دسترس است."
+      },
+      "separateWindow": {
+        "description": "به‌جای پنل داخل برنامه، پنجرهٔ مستقل تنظیمات را باز می‌کند."
+      },
+      "removeBackdropBlur": {
+        "label": "پشت‌زمینه‌ی تارِ تنظیمات را حذف کن",
+        "description": "تاری‌شدن پشت پنل تنظیمات درون برنامه را هنگام باز بودن آن غیرفعال می‌کند. سایر افکت‌های تاری در برنامه همچنان کار می‌کنند."
+      },
+      "restartOnConfigChanges": {
+        "description": "تمام تغییرات تنظیمات را با راه‌اندازی مجدد برنامه به‌طور هم‌زمان اعمال می‌کند، به‌جای اینکه منتظر بماند تا خودتان این کار را انجام دهید."
+      },
+      "visualQuality": {
+        "label": "محدود کردن افکت‌های بصری",
+        "description": "درخشش محیطی را با نمونه‌برداری کم‌تر به ۱۵ فریم بر ثانیه و ویژوالایزر را به ۳۰ فریم بر ثانیه محدود می‌کند. عناصر بصری باقی می‌مانند، اما با جزئیات کمتر."
+      },
+      "lightAdblock": {
+        "label": "مسدودسازی سبک تبلیغات",
+        "description": "مسدودسازی شبکه‌ایِ گزینه‌ی «ردیابی نکن» را حفظ می‌کند، اما پنهان‌کردن عناصر تزئینی آن را که DOM صفحه را زیر نظر می‌گیرد، کنار می‌گذارد."
+      },
+      "disableHeavyObservers": {
+        "label": "غیرفعال کردن ناظران پس‌زمینه‌ی DOM",
+        "description": "ناظران همواره فعال را که برای پاک‌سازی لینک‌ها در پنجره‌ی اشتراک‌گذاری، فعال نگه‌داشتن اعلان بی‌حرکتی، گزینه‌های پنهان منوی زمینه، بستن خودکار توست و بستن پنجره‌ی پاپ‌آپ چنددستگاهه استفاده می‌شوند، غیرفعال می‌کند؛ این قابلیت‌ها هنگام فعال بودن این گزینه دیگر کار نمی‌کنند. پخش پس‌زمینه در هر دو حالت از محافظت خود برخوردار می‌ماند."
+      },
+      "backgroundThrottle": {
+        "label": "کندکردن هنگام پنهان بودن",
+        "description": "هنگام پنهان یا کوچک‌شدن پنجره، تایمرها و فریم‌های انیمیشن صفحه را کندتر می‌کند. یکپارچه‌سازی‌های پس‌زمینه نیز کمتر به‌روز می‌شوند."
+      },
+      "ecoPolling": {
+        "label": "پالینگ شل‌تر",
+        "description": "حالت سکوت، انحراف کراس‌فید، وضعیت پخش و صف‌های صفحه را کمتر بررسی می‌کند. ممکن است واکنش به تغییرات کمی طول بکشد."
+      },
+      "noLiveThemeWatch": {
+        "label": "تنها در زمان راه‌اندازی بارگذاری تم‌ها",
+        "description": "نظارت بر پوشه‌ی تم‌ها برای تشخیص تغییرات را متوقف می‌کند؛ تغییرات تم در راه‌اندازی بعدی یا پس از انتخاب یک تم اعمال می‌شوند."
+      },
+      "aggressiveMemoryRelease": {
+        "label": "آزادکردن حافظه هنگام کوچک‌شدن",
+        "description": "هنگام کوچک‌شدن پنجره، کش‌های تصاویر و فونت‌های رمزگشایی‌شده‌ی صفحه را آزاد می‌کند، نه فقط هنگام پنهان‌شدن آن در سینی سیستم."
+      },
+      "lowMemory": {
+        "label": "کراس‌فید با مصرف حافظه‌ی کم",
+        "description": "آهنگ بعدی را در حافظه بافر نمی‌کند؛ به‌جای آن، بخش پایانی آهنگ را به‌صورت استریم پخش می‌کند. ممکن است هنگام انتقال بین آهنگ‌ها مکث یا لکنت ایجاد شود."
+      }
+    },
+    "sections-label": "بخش‌های تنظیمات",
+    "show-config": "نمایش config.json",
+    "restart-plugin-hint": "فعال یا غیرفعال‌کردن پس از راه‌اندازی مجدد اعمال می‌شود",
+    "error-pill": "خطا",
+    "configure": "تنظیم {{name}}",
+    "enable": "فعال‌کردن {{name}}",
+    "add": "افزودن",
+    "remove": "حذف {{item}}",
+    "entry": "ردیف {{number}}",
+    "decrease": "کاهش {{label}}",
+    "increase": "افزایش {{label}}",
+    "shortcut-recording": "کلیدها را فشار دهید…",
+    "shortcut-unset": "تنظیم نشده است",
+    "shortcut-hint": "کلیک کنید، سپس ترکیبی از کلیدها را فشار دهید. Backspace پاک‌کننده است و Escape عملیات را لغو می‌کند.",
+    "open": "تنظیمات Pear Desktop",
+    "open-hint": "تنظیمات Pear Desktop (Ctrl+,)",
+    "api-server-status": "گوش‌دادن روی {{address}} · مستندات API در {{address}}/swagger",
+    "blocks": {
+      "tray": "نوار سینی",
+      "title-bar": "نوار عنوان",
+      "api-server": "سرور API",
+      "updates": "به‌روزرسانی‌ها",
+      "configuration": "پیکربندی",
+      "settings-menu": "منوی تنظیمات"
+    },
+    "toggle-devtools": "فعال/غیرفعال کردن ابزارهای توسعه‌دهنده",
+    "language-sync": {
+      "label": "همگام‌سازی زبان",
+      "from": "از \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
+      "to": "به \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
+    },
+    "themes": {
+      "description": "تم‌ها پوشه‌هایی در دایرکتوری تم‌ها هستند که هرکدام یک فایل توضیحی theme.json دارند. یکی را از اینجا یا در Options › Theme انتخاب کنید.",
+      "empty": "هنوز پوشه تمی وجود ندارد. یکی در پوشه themes ایجاد کنید یا یک فایل CSS وارد کنید.",
+      "js-blocked": "اجرای اسکریپت این تم تا زمانی که اجازه ندهید مسدود است. اسکریپت‌های تم با دسترسی کامل به برنامه اجرا می‌شوند.",
+      "allow": "اجازه اجرای اسکریپت",
+      "declined": "اجازه اجرای اسکریپت تم داده نشده است.",
+      "author": "توسط {{author}}",
+      "no-variables": "پالت این تم هیچ متغیری برای ویرایش ندارد."
+    },
+    "plugin-categories": {
+      "playback": "پخش",
+      "audio": "صدا",
+      "interface": "رابط",
+      "lyrics": "متن آهنگ",
+      "integrations": "یکپارچه‌سازی‌ها",
+      "system": "سیستم",
+      "other": "دیگر"
+    },
+    "boot-failed": {
+      "title": "بارگذاری تنظیمات ناموفق بود",
+      "message": "پنجرهٔ تنظیمات نتوانست راه‌اندازی شود: {{error}}",
+      "reload": "دوباره بارگذاری کن"
+    },
+    "audio-device": {
+      "system-default": "پیش‌فرض سیستم",
+      "unnamed": "خروجی {{number}}",
+      "refresh": "دستگاه‌ها را تازه‌سازی کن"
     }
   }
 }

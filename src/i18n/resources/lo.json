@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "ບໍ່ສາມາດເປີດໃຊ້ປລັກອິນ {{pluginName}}::{{contextName}}",
-        "executed-at-ms": "ປລັກອິນ {{pluginName}}::{{contextName}} ຖືກເປີດໃຊ້ງານທີ່ {{ms}}ms",
-        "initialize-failed": "ບໍ່ສາມາດເລີ່ມຕົ້ນປລັກອິນ \"{{pluginName}}\"",
-        "load-all": "ກຳລັງໂຫລດປລັກອິນທັງໝົດ",
-        "load-failed": "ບໍ່ສາມາດໂຫລດປລັກອິນ \"{{pluginName}}\"",
-        "loaded": "ໂຫລດປລັກອິນ \"{{pluginName}}\" ແລ້ວ",
-        "unload-failed": "ບໍ່ສາມາດຖອນການໂຫລດປລັກອິນ \"{{pluginName}}\"",
-        "unloaded": "ຖອນການໂຫລດປລັກອິນ \"{{pluginName}}\" ແລ້ວ"
-      }
-    }
-  },
   "language": {
     "code": "lo",
     "local-name": "ລາວ",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "ໂຫລດສຳເລັດແລ້ວ. ເປີດ DevTools ແລ້ວ"
-      },
-      "i18n": {
-        "loaded": "ໂຫລດ i18n ແລ້ວ"
-      },
-      "second-instance": {
-        "receive-command": "ໄດ້ຮັບຄຳສັ່ງຜ່ານໂປຣໂຕຄໍ: \"{{command}}\""
-      },
-      "theme": {
-        "css-file-not-found": "ບໍ່ພົບໄຟລ໌ CSS \"{{cssFile}}\", ກຳລັງຂ້າມໄປ"
-      },
       "unresponsive": {
         "details": "ຂໍ້ຜິດພາດການບໍ່ຕອບສະໜອງ!\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "ກຳລັງລຶບແຄຊ໌ຂອງແອັບ"
-      },
-      "window": {
-        "tried-to-render-offscreen": "ໜ້າຕ່າງພະຍາຍາມສະແດງຜົນນອກໜ້າຈໍ, windowSize={{windowSize}}, displaySize={{displaySize}}, position={{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "ໄວ້ທີຫຼັງ",
           "restart-now": "ເລີ່ມລະບົບໃໝ່ດຽວນີ້"
-        },
-        "detail": "ປລັກອິນ \"{{pluginName}}\" ຕ້ອງໄດ້ເລີ່ມລະບົບໃໝ່ເພື່ອໃຫ້ມີຜົນ",
-        "message": "\"{{pluginName}}\" ຕ້ອງໄດ້ເລີ່ມລະບົບໃໝ່",
-        "title": "ຈຳເປັນຕ້ອງເລີ່ມລະບົບໃໝ່"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "ຂໍອະໄພໃນຄວາມບໍ່ສະດວກ! ກະລຸນາເລືອກສິ່ງທີ່ທ່ານຕ້ອງການເຮັດ:",
         "message": "ແອັບພລິເຄຊັນບໍ່ຕອບສະໜອງ",
-        "title": "ໜ້າຕ່າງບໍ່ຕອບສະໜອງ",
-        "details": "ເຫດຜົນ: {{error}}"
+        "title": "ໜ້າຕ່າງບໍ່ຕອບສະໜອງ"
       },
       "update-available": {
         "buttons": {
           "disable": "ປິດການອັບເດດ",
-          "download": "ດາວໂຫລດ",
-          "ok": "ຕົກລົງ"
+          "ok": "ຕົກລົງ",
+          "install": "ດາວໂຫຼດ ແລະ ຕິດຕັ້ງ",
+          "release": "ເບິ່ງສະບັບປ່ຽນແປງ"
         },
         "detail": "ມີເວີຊັນໃໝ່ໃຫ້ບໍລິການແລ້ວ ແລະ ສາມາດດາວໂຫລດໄດ້ທີ່ {{downloadLink}}",
         "message": "ມີເວີຊັນໃໝ່ໃຫ້ບໍລິການແລ້ວ",
@@ -98,6 +63,24 @@
         "detail": "ການກັບໄປອາດຣີເຊັດການຕັ້ງຄ່າບາງຢ່າງ: ການໄປຈາກເວີຊັນໃໝ່ກວ່າໄປຫາເວີຊັນເກົ່າກວ່າຈະບໍ່ຮັນການຍົກຍ້າຍຂໍ້ມູນ ແລະ ອາດເຮັດໃຫ້ການຕັ້ງຄ່າໃໝ່ກວ່າອ່ານບໍ່ໄດ້.",
         "confirm": "ສະຫຼັບໄປສະຖຽນ",
         "cancel": "ຍົກເລີກ"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "ເລີ່ມເຄື່ອງໃໝ່ຕອນນີ້",
+          "later": "ຕອນຫຼັງ"
+        },
+        "title": "ໄດ້ດາວໂຫຼດການອັບເດດແລ້ວ",
+        "message": "ສະບັບ {{version}} ໄດ້ຖືກດາວໂຫຼດແລ້ວ.",
+        "detail": "ເລີ່ມແອັບພລິເຄຊັນໃໝ່ເພື່ອຕິດຕັ້ງການອັບເດດ."
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "ໂອເຄ",
+          "release": "ເບິ່ງສະບັບປ່ຽນແປງ"
+        },
+        "title": "ດາວໂຫຼດການອັບເດດລົ້ມເຫຼວ",
+        "message": "ບໍ່ສາມາດດາວໂຫຼດການອັບເດດໄດ້.",
+        "detail": "ທ່ານສາມາດດາວໂຫຼດການອັບເດດດ້ວຍຕົນເອງຈາກໜ້າສະບັບປ່ຽນແປງຂອງ GitHub."
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "ກັບຄືນ",
           "go-forward": "ໄປໜ້າ",
           "quit": "ອອກ",
-          "restart": "ເລີ່ມແອັບໃໝ່",
-          "open-settings": "ເປີດການຕັ້ງຄ່າ"
+          "restart": "ເລີ່ມແອັບໃໝ່"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "ຕັ້ງຄ່າພຣັອກຊີ",
                 "prompt": {
-                  "label": "ປ້ອນທີ່ຢູ່ພຣັອກຊີ: (ປະຫວ່າງໄວ້ເພື່ອປິດ)",
-                  "placeholder": "ຕົວຢ່າງ: SOCKS5://127.0.0.1:9999",
-                  "title": "ຕັ້ງຄ່າພຣັອກຊີ"
+                  "placeholder": "ຕົວຢ່າງ: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "ເປີດ/ປິດ DevTools",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "ຢູ່ເທິງສຸດສະເໝີ",
-          "auto-update": "ອັບເດດອັດຕະໂນມັດ",
           "hide-menu": {
-            "dialog": {
-              "message": "ເມນູຈະຖືກເຊື່ອງໄວ້ໃນການເປີດໃຊ້ຄັ້ງຕໍ່ໄປ, ໃຊ້ [Alt] ເພື່ອສະແດງ (ຫຼື backtick [`] ຖ້າໃຊ້ in-app-menu)",
-              "title": "ເປີດໃຊ້ການເຊື່ອງເມນູແລ້ວ"
-            },
             "label": "ເຊື່ອງເມນູ"
           },
           "language": {
-            "dialog": {
-              "message": "ພາສາຈະຖືກປ່ຽນແປງຫຼັງຈາກເລີ່ມລະບົບໃໝ່",
-              "title": "ປ່ຽນພາສາແລ້ວ"
-            },
-            "label": "ພາສາ",
-            "submenu": {
-              "to-help-translate": "ຕ້ອງການຊ່ວຍແປພາສາບໍ? ຄລິກບ່ອນນີ້",
-              "sync": {
-                "label": "ຊິງພາສາ",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "ຈາກ \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "ໄປຍັງ \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "ບໍ່ໄດ້ປ່ຽນພາສາ",
-                    "message": "ພາສາ ຫຼື ໂລເຄລ ຍັງບໍ່ມີໃນແອັບເທື່ອ."
-                  }
-                }
-              }
-            }
+            "label": "ພາສາ"
           },
           "resume-on-start": "ຫຼິ້ນເພງຫຼ້າສຸດຕໍ່ເມື່ອເລີ່ມແອັບ",
           "single-instance-lock": "ລັອກການເປີດແອັບດຽວ",
@@ -175,24 +130,11 @@
             "label": "ໜ້າເລີ່ມຕົ້ນ",
             "unset": "ບໍ່ໄດ້ຕັ້ງຄ່າ"
           },
-          "tray": {
-            "label": "ຖາດລະບົບ",
-            "submenu": {
-              "disabled": "ປິດໃຊ້ງານ",
-              "enabled-and-hide-app": "ເປີດໃຊ້ງານ ແລະ ເຊື່ອງແອັບ",
-              "enabled-and-show-app": "ເປີດໃຊ້ງານ ແລະ ສະແດງແອັບ",
-              "play-pause-on-click": "ຫຼິ້ນ/ຢຸດຊົ່ວຄາວ ເມື່ອຄລິກ",
-              "move-to-current-desktop": "ຍ້າຍໄປດີສະທັອບສະເໝືອນປັດຈຸບັນເມື່ອສະແດງ",
-              "force-white-icons": "ບັງຄັບໃຊ້ໄອຄອນສີຂາວ"
-            }
-          },
           "visual-tweaks": {
-            "label": "ການປັບແຕ່ງການເບິ່ງເຫັນ",
             "submenu": {
               "custom-window-title": {
                 "label": "ຫົວຂໍ້ໜ້າຕ່າງແບບກຳນົດເອງ",
                 "prompt": {
-                  "label": "ປ້ອນຫົວຂໍ້ໜ້າຕ່າງແບບກຳນົດເອງ: (ປະຫວ່າງໄວ້ເພື່ອປິດ)",
                   "placeholder": "ຕົວຢ່າງ: {{applicationName}}"
                 }
               },
@@ -205,14 +147,6 @@
               },
               "remove-upgrade-button": "ເອົາປຸ່ມອັບເກຣດອອກ",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "ຍົກເລີກ",
-                    "remove": "ເອົາອອກ"
-                  },
-                  "remove-theme": "ທ່ານແນ່ໃຈບໍວ່າຕ້ອງການເອົາຮູບແບບສີສັນທີ່ກຳນົດເອງອອກ?",
-                  "remove-theme-message": "ນີ້ຈະເອົາຮູບແບບສີສັນທີ່ກຳນົດເອງອອກ"
-                },
                 "label": "ຮູບແບບສີສັນ",
                 "submenu": {
                   "import-css-file": "ນຳເຂົ້າໄຟລ໌ CSS ທີ່ກຳນົດເອງ",
@@ -221,7 +155,6 @@
                     "label": "ສີ"
                   },
                   "presets": {
-                    "label": "ພຣີເຊັດ",
                     "default": "ຄ່າເລີ່ມຕົ້ນ",
                     "custom": "ກຳນົດເອງ"
                   },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "ອັບເດດ",
-            "check": "ກວດຫາອັບເດດ",
             "auto-update": "ກວດຫາອັບເດດອັດຕະໂນມັດ",
             "channel": {
               "label": "ຊ່ອງທາງອັບເດດ",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "ລິ້ງທີ່ແບ່ງປັນ",
             "submenu": {
               "strip-music": "ຕັດ 'music.' ອອກ",
               "strip-si": "ຕັດ '&si=' ອອກ"
             }
-          }
+          },
+          "keep-shuffle": "ຮັກສາການສຽບເລືອກ",
+          "settings": "ການຕັ້ງຄ່າ"
         }
       },
       "plugins": {
-        "enabled": "ເປີດໃຊ້ງານ",
-        "label": "ປລັກອິນ",
-        "new": "ໃໝ່"
+        "label": "ປລັກອິນ"
       },
       "view": {
         "label": "ມຸມເບິ່ງ",
@@ -282,7 +212,8 @@
       "like": "ມັກ",
       "dislike": "ບໍ່ມັກ",
       "unlike": "ຍົກເລີກມັກ",
-      "undislike": "ຍົກເລີກບໍ່ມັກ"
+      "undislike": "ຍົກເລີກບໍ່ມັກ",
+      "hide": "ຊ້າງປ່ອງຢ້ຽມ"
     },
     "themes": {
       "consent": {
@@ -292,28 +223,26 @@
         "allow": "ຮັນທີມນີ້",
         "cancel": "ຍົກເລີກ"
       }
+    },
+    "error-page": {
+      "message": "ບໍ່ສາມາດໂຫຼດ {{applicationName}} ໄດ້… ຕັດການເຊື່ອມຕໍ່ອິນເຕີເນັດຫຼືບໍ່?",
+      "retry": "ລອງໃໝ່"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "ຖ້າຫາກມີໂຄສະນາຫຼິ້ນ ມັນຈະປິດສຽງ ແລະ ຕັ້ງຄ່າຄວາມໄວໃນການຫຼິ້ນເປັນ 16 ເທົ່າ",
-      "name": "ເລັ່ງໂຄສະນາ"
-    },
     "album-actions": {
       "description": "ເພີ່ມປຸ່ມ ຍົກເລີກການບໍ່ຖືກໃຈ, ບໍ່ຖືກໃຈ, ຖືກໃຈ ແລະ ຍົກເລີກການຖືກໃຈ ເພື່ອໃຊ້ກັບທຸກເພງໃນເພລຍ໌ລິດສ໌ ຫຼື ອັລບັ້ມ",
-      "name": "ການຈັດການອັລບັ້ມ"
+      "name": "ການຈັດການອັລບັ້ມ",
+      "like": "ມັກທັງໝົດ",
+      "unlike": "ຖອນການມັກທັງໝົດ",
+      "dislike": "ບໍ່ມັກທັງໝົດ",
+      "undislike": "ລຶກການບໍ່ມັກທັງໝົດ",
+      "progress": "{{action}} ({{pending}} ຈາກ {{total}})",
+      "loading": "ກຳລັງໂຫຼດລາຍການທັງໝົດ… ({{loaded}} ເພງ)",
+      "too-long": "ລາຍການຍາວເກີນໄປ ຈຶ່ງບໍ່ສາມາດໂຫຼດໄດ້ທັງໝົດ. ລູກໄປທີ່ທ້າຍແລ້ວລອງໃໝ່."
     },
     "album-color-theme": {
       "description": "ໃຊ້ຮູບແບບສີສັນແບບໄດນາມິກ ແລະ ເອັບເຟັກພາບຕາມສີຂອງປົກອັລບັ້ມ",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "ອັດຕາສ່ວນການປະສົມສີ",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "ເປີດໃຊ້ຮູບແບບສີສັນສຳລັບແຖບຄົ້ນຫາ (seekbar)"
-      },
       "name": "ຮູບແບບສີສັນຕາມສີອັລບັ້ມ",
       "settings": {
         "ratio": {
@@ -322,62 +251,124 @@
         "enableSeekbar": {
           "label": "ເປີດໃຊ້ຮູບແບບສີສັນສຳລັບແຖບຄົ້ນຫາ (seekbar)"
         }
+      },
+      "menu": {
+        "open": "ຫົວຂໍ້ສີຂອງອັນບັມ…"
       }
     },
     "ambient-mode": {
       "description": "ໃຊ້ເອັບເຟັກແສງສີໂດຍການປ່ອຍສີທີ່ອ່ອນໂຍນຈາກວິດີໂອ ລົງໄປໃນພື້ນຫຼັງຂອງໜ້າຈໍທ່ານ",
+      "name": "ໂໝດແສງສີຮອບຂ້າງ",
       "menu": {
-        "blur-amount": {
-          "label": "ປະລິມານຄວາມມົວ",
-          "submenu": {
-            "pixels": "{{blurAmount}} ພິກເຊວ"
-          }
-        },
-        "buffer": {
-          "label": "ບັບເຟີ",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "ຄວາມໂປ່ງແສງ",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "ການຕັ້ງຄ່າໂໝດສະພາບແວດລ້ອມ"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "ຄວາມລື່ນໄຫຼຂອງການປ່ຽນຜ່ານ",
+          "description": "ເວລາທີ່ແສງສະຫວ່າງໃຊ້ໃນການຕິດຕາມວິດີໂອ."
         },
         "quality": {
-          "label": "ຄຸນນະພາບ",
-          "submenu": {
-            "pixels": "{{quality}} ພິກເຊວ"
-          }
+          "label": "ຄຸນນະພາບ"
         },
         "size": {
-          "label": "ຂະໜາດ",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "ຂະໜາດ"
+        },
+        "buffer": {
+          "label": "ອັດຕາເຟຣມ"
+        },
+        "opacity": {
+          "label": "ຄວາມທະລຸ"
+        },
+        "blur": {
+          "label": "ການລູມ"
+        },
+        "fullscreen": {
+          "label": "ເຕັມປ່ອງຢ້ຽມ",
+          "description": "ໃຫ້ແສງສະຫວ່າງຂອງວິດີໂອຄອບຄຸມໜ້າເຄື່ອງຫຼິ້ນທັງໝົດ."
+        },
+        "extendSidebar": {
+          "label": "ຂະຫຍາຍເລື່ອນຜ່ານແຖບຂ້າງ",
+          "description": "ໃຫ້ແສງສະຫວ່າງແຜ່ຜ່ານຢູ່ໃຕ້ແຖບຂ້າງ ແທນທີ່ຢູ່ຂ້າງ ແລະ ເຮັດໃຫ້ພື້ນຫຼັງຂອງແຖບຂ້າງມືດລົງ."
+        },
+        "style": {
+          "label": "ຮູບແບບ",
+          "description": "ເລືອກວິທີການສ້າງແສງສະພາບແວດລ້ອມ.",
+          "options": {
+            "standard": "ມາດຕະຖານ",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "ການປ່ຽນຜ່ານແບບນຸ່ມນວນ",
-          "submenu": {
-            "during": "ໃນຊ່ວງ {{interpolationTime}} ວິນາທີ"
+        "barDetection": {
+          "label": "ບໍ່ສົນໃຈແຖບສີດຳ",
+          "description": "ຂ້າມແຖບສີດຳແບບ letterbox ແລະ pillarbox ເມື່ອແຕ້ມ ambilight."
+        },
+        "brightness": {
+          "label": "ຄວາມສະຫວ່າງ"
+        },
+        "contrast": {
+          "label": "ຄວາມຕ່າງຂອງສີ"
+        },
+        "saturation": {
+          "label": "ຄວາມອຸດົມສົມບູນຂອງສີ"
+        },
+        "theme": {
+          "label": "ຫົວຂໍ້",
+          "description": "ສີທີ່ປະສົມເຂົ້າກັບ ambilight ເພື່ອໃຫ້ເບິ່ງເນື້ອຫາໃນໜ້າໄດ້ຢ່າງຊັດເຈນ.",
+          "options": {
+            "auto": "ອັດຕະໂນມັດ",
+            "light": "ສະຫວ່າງ",
+            "dark": "ມືດ"
           }
         },
-        "use-fullscreen": {
-          "label": "ໃຊ້ແບບເຕັມຈໍ"
+        "dimming": {
+          "label": "ການຫຼຸດຄວາມສະຫວ່າງ",
+          "description": "ລະດັບທີ່ສີຫົວຂໍ້ຄອບຄຸມ ambilight."
+        },
+        "fadeStart": {
+          "label": "ຈຸດເລີ່ມຫຼຸດຄວາມສະຫວ່າງ",
+          "description": "ຈຸດທີ່ ambilight ເລີ່ມຫຼຸດຄວາມສະຫວ່າງໄປສູ່ຂອບໜ້າ (100%: ບໍ່ຫຼຸດຄວາມສະຫວ່າງ)."
+        },
+        "fadeCurve": {
+          "label": "ເສັ້ນໂຄ້ງການຫຼຸດຄວາມສະຫວ່າງ",
+          "description": "ຮູບຮ່າງຂອງການຫຼຸດຄວາມສະຫວ່າງໄປສູ່ຂອບໜ້າ."
+        },
+        "fadeIn": {
+          "label": "ໄລຍະເວລາເລີ່ມສະຫວ່າງຂຶ້ນ"
+        },
+        "sync": {
+          "label": "ການປະສານເວລາ",
+          "description": "ທີ່ຖືກຜ່ອນຄວາມ: ໜຶ່ງຕີເມີ. ການສະແດງ: ການຟຣີຊໜ້າຈໍ. ວິດີໂອ: ການເອີ້ນຄືນຂອງເຟຣມໃນວິດີໂອເອງ.",
+          "options": {
+            "decoded": "ຖືກຜ່ອນລະຫັດແລ້ວ",
+            "display": "ສະແດງ",
+            "video": "ວິດີໂອ"
+          }
+        },
+        "energySaver": {
+          "label": "ປະຢັດພະລັງງານສຳລັບວິດີໂອທີ່ບໍ່ມີການເຄື່ອນໄຫວ",
+          "description": "ຂ້າມການແຕ້ມຮູບຄືນໃໝ່ໃນຂະນະທີ່ຮອບວິດີໂອບໍ່ມີການປ່ຽນແປງ."
         }
-      },
-      "name": "ໂໝດແສງສີຮອບຂ້າງ"
+      }
     },
     "amuse": {
       "description": "ເພີ່ມການຮອງຮັບ {{applicationName}} ສຳລັບວິດເຈັດກຳລັງຫຼິ້ນຂອງ Amuse ໂດຍ 6K Labs",
       "name": "Amuse",
       "response": {
         "query": "ເຊີເວີ Amuse API ກຳລັງເຮັດວຽກ. GET /query ເພື່ອຮັບຂໍ້ມູນເພງ."
+      },
+      "settings": {
+        "port": {
+          "label": "ພອດ",
+          "description": "Amuse ລໍຖ້າພອດ 9863."
+        },
+        "hostname": {
+          "label": "ທີ່ຢູ່ທີ່ຈະຮັບສຽງ",
+          "description": "127.0.0.1 ຈະຈຳກັດໃຫ້ຢູ່ພຽງເຄື່ອງນີ້. ຖ້າປະໝາດ ຫຼື ໃຊ້ 0.0.0.0 ຈະຮັບສຽງໃນທຸກທີ່ຢູ່, ເຊິ່ງເປັນວິທີທີ່ pear-desktop ໄດ້ເຮັດ.",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "api-server": {
-      "description": "ເພີ່ມເຊີເວີ API ເພື່ອຄວບຄຸມເຄື່ອງຫຼິ້ນ",
       "dialog": {
         "request": {
           "buttons": {
@@ -385,7 +376,8 @@
             "deny": "ປະຕິເສດ"
           },
           "message": "ອະນຸຍາດໃຫ້ {{ID}} ({{origin}}) ເຂົ້າເຖິງ API ບໍ?",
-          "title": "ຄຳຮ້ອງຂໍການອະນຸຍາດ API"
+          "title": "ຄຳຮ້ອງຂໍການອະນຸຍາດ API",
+          "detail": "ທ່ານສາມາດຖອນສິດການເຂົ້າເຖິງໄດ້ໃນການຕັ້ງຄ່າເຊີບເວີ API."
         }
       },
       "menu": {
@@ -404,17 +396,14 @@
           "label": "Hostname"
         },
         "https": {
-          "label": "HTTPS & ໃບຢັ້ງຢືນ",
           "submenu": {
             "cert": {
-              "dialogTitle": "ເລືອກໄຟລ໌ໃບຢັ້ງຢືນ HTTPS",
               "label": "ໄຟລ໌ໃບຢັ້ງຢືນ (.crt/.pem)"
             },
             "enable-https": {
               "label": "ເປີດໃຊ້ HTTPS"
             },
             "key": {
-              "dialogTitle": "ເລືອກໄຟລ໌ຄີສ່ວນຕົວ HTTPS",
               "label": "ໄຟລ໌ຄີສ່ວນຕົວ (.key/.pem)"
             }
           }
@@ -426,76 +415,88 @@
           "label": "ເຊີບເວີ MCP",
           "description": "ໃຫ້ບໍລິການ API v2 ເປັນເຄື່ອງມື MCP ທີ່ /mcp. ໃຊ້ການອະນຸຍາດດຽວກັນກັບ API ສ່ວນທີ່ເຫຼືອ."
         }
-      },
-      "name": "ເຊີເວີ API [Beta]",
-      "prompt": {
-        "hostname": {
-          "label": "ປ້ອນ hostname (ເຊັ່ນ 0.0.0.0) ສຳລັບເຊີເວີ API:",
-          "title": "Hostname"
-        },
-        "port": {
-          "label": "ປ້ອນ port ສຳລັບເຊີເວີ API:",
-          "title": "Port"
-        }
-      },
-      "settings": {
-        "choose-file": "ເລືອກໄຟລ໌…"
       }
     },
     "audio-compressor": {
       "description": "ໃຊ້ການບີບອັດກັບສຽງ (ຫຼຸດລະດັບສຽງຂອງສ່ວນທີ່ດັງທີ່ສຸດ ແລະ ເພີ່ມລະດັບສຽງຂອງສ່ວນທີ່ຄ່ອຍທີ່ສຸດ)",
       "name": "ເຄື່ອງບີບອັດສຽງ",
       "menu": {
-        "auto-track-gain": "ປັບລະດັບສຽງແຕ່ລະແທຣັກອັດຕະໂນມັດ (ເພີ່ມສຽງແທຣັກທີ່ດັງເບົາ)",
-        "maximum-gain": {
-          "label": "ລະດັບເພີ່ມສູງສຸດ"
+        "auto-track-gain": "ປັບລະດັບສຽງແຕ່ລະແທຣັກອັດຕະໂນມັດ (ເພີ່ມສຽງແທຣັກທີ່ດັງເບົາ)"
+      },
+      "settings": {
+        "threshold": {
+          "label": "ຄ່າຂີດຈຳກັດ"
+        },
+        "ratio": {
+          "label": "ອັດຕາສ່ວນ"
+        },
+        "knee": {
+          "label": "ຈຸດຄົນຂວັນ"
+        },
+        "attack": {
+          "label": "ການໂຈມຕີ"
+        },
+        "release": {
+          "label": "ການປ່ອຍ"
+        },
+        "autoTrackGain": {
+          "label": "ເຮັດໃຫ້ລະດັບສຽງຂອງເທຣັກສະໝ່ຳສະເໝີ",
+          "description": "ເພີ່ມສຽງເພງທີ່ບໍ່ດັງໂດຍອີງຕາມລະດັບສຽງທີ່ YTM ລາຍງານໄວ້ສຳລັບເພງນັ້ນ ຫຼັງຈາກການບີບອັດ."
+        },
+        "maxTrackGainDb": {
+          "label": "ການເພີ່ມສຽງສູງສຸດ",
+          "description": "ບໍ່ເຄີຍເພີ່ມສຽງເພງໃຫ້ສູງກວ່າຄ່ານີ້."
         }
       }
     },
     "auth-proxy-adapter": {
       "description": "ຮອງຮັບການໃຊ້ບໍລິການພຣັອກຊີສຳລັບການຢືນຢັນຕົວຕົນ",
-      "menu": {
-        "disable": "ປິດໃຊ້ງານຕົວປັບພຣັອກຊີ",
-        "enable": "ເປີດໃຊ້ງານຕົວປັບພຣັອກຊີ",
-        "hostname": {
-          "label": "Hostname"
-        },
-        "port": {
-          "label": "Port"
-        }
-      },
       "name": "ຕົວປັບພຣັອກຊີການຢືນຢັນຕົວຕົນ",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "ທີ່ຢູ່ Proxy",
+          "description": "http://, https://, socks4:// ຫຼື socks5://. ຊື່ຜູ້ໃຊ້ ແລະ ລະຫັດຜ່ານອາດເປັນສ່ວນໜຶ່ງຂອງທີ່ຢູ່ເຊັ່ນກັນ.",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "ຊື່ຜູ້ໃຊ້"
+        },
+        "password": {
+          "label": "ລະຫັດຜ່ານ"
+        },
+        "bypass": {
+          "label": "ລາຍການບໍ່ໃຫ້ຜ່ານ",
+          "description": "ຮອສທີ່ແຍກດ້ວຍເຄຣມາ ແລະ ເຊື່ອມຕໍ່ໂດຍກົງ. <local> ໝາຍເຖິງຊື່ຮອສທຳມະດາ ເຊັ່ນ localhost.",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "label": "ປ້ອນ hostname ສຳລັບເຊີເວີພຣັອກຊີທ້ອງຖິ່ນ (ຕ້ອງໄດ້ເລີ່ມລະບົບໃໝ່):",
-          "title": "Proxy Hostname"
+          "label": "ທີ່ຢູ່ແອັດແອັບເຕີ",
+          "description": "Chromium ບໍ່ສາມາດລອກອິນເຂົ້າ SOCKS proxy ໄດ້, ດັ່ງນັ້ນ Pear Desktop ຈຶ່ງແລ່ນແອັດແອັບເຕີທ້ອງຖິ່ນເພື່ອເຮັດວຽກນີ້. ບ່ອນນີ້ແມ່ນບ່ອນທີ່ມັນຮັບສັນຍານ."
         },
         "port": {
-          "label": "ປ້ອນ port ສຳລັບເຊີເວີພຣັອກຊີທ້ອງຖິ່ນ (ຕ້ອງໄດ້ເລີ່ມລະບົບໃໝ່):",
-          "title": "Proxy Port"
+          "label": "ພອດແອັດແອັບເຕີ",
+          "description": "0 ຈະເລືອກພອດທີ່ວ່າງເປົ່າ."
         }
       }
     },
     "blur-nav-bar": {
       "description": "ເຮັດໃຫ້ແຖບນຳທາງໂປ່ງໃສ ແລະ ມົວ",
-      "name": "ແຖບນຳທາງແບບມົວ"
-    },
-    "bypass-age-restrictions": {
-      "description": "ຂ້າມການຢືນຢັນອາຍຸຂອງເຄື່ອງຫຼິ້ນເພງ",
-      "name": "ຂ້າມການຈຳກັດອາຍຸ"
+      "name": "ແຖບນຳທາງແບບມົວ",
+      "settings": {
+        "blur": {
+          "label": "ລັດສະໝີການລົມມົວ"
+        },
+        "opacity": {
+          "label": "ຄວາມທະລຸຂອງພື້ນຫຼັງ"
+        }
+      }
     },
     "captions-selector": {
       "description": "ຕົວເລືອກຄຳບັນຍາຍສຳລັບແທຣັກສຽງຂອງ {{applicationName}}",
-      "menu": {
-        "autoload": "ເລືອກຄຳບັນຍາຍຫຼ້າສຸດທີ່ໃຊ້ໂດຍອັດຕະໂນມັດ",
-        "disable-captions": "ບໍ່ມີຄຳບັນຍາຍເປັນຄ່າເລີ່ມຕົ້ນ"
-      },
       "name": "ຕົວເລືອກຄຳບັນຍາຍ",
       "prompt": {
         "selector": {
-          "label": "ພາສາຄຳບັນຍາຍປັດຈຸບັນ: {{language}}",
-          "none": "ບໍ່ມີ",
-          "title": "ເລືອກພາສາຄຳບັນຍາຍ"
+          "none": "ບໍ່ມີ"
         }
       },
       "templates": {
@@ -508,69 +509,71 @@
       },
       "settings": {
         "autoload": {
-          "label": "ເລືອກຄຳບັນຍາຍຫຼ້າສຸດທີ່ໃຊ້ໂດຍອັດຕະໂນມັດ"
+          "label": "ເລືອກຄຳບັນຍາຍຫຼ້າສຸດທີ່ໃຊ້ໂດຍອັດຕະໂນມັດ",
+          "description": "ເປີດໃຊ້ພາສາທີ່ເລືອກໄວ້ສຳລັບທຸກເທຣັກທີ່ມີຄາບຊັນ."
         },
         "disableCaptions": {
           "label": "ບໍ່ມີຄຳບັນຍາຍເປັນຄ່າເລີ່ມຕົ້ນ"
+        },
+        "lastCaptionsCode": {
+          "label": "ພາສາທີ່ເລືອກໄວ້",
+          "description": "ລະຫັດພາສາ, ຈະຖືກຈື່ໄວ້ເມື່ອທ່ານເລືອກຄາບຊັນ.",
+          "placeholder": "en"
         }
-      }
+      },
+      "menu": {
+        "settings": "ການຕັ້ງຄ່າຄາບຊັນ"
+      },
+      "heading": "ຄາບຊັນ"
     },
     "clock": {
       "description": "ເພີ່ມໂມງໃສ່ແຖບນຳທາງ",
-      "menu": {
-        "format": {
-          "24-hour-format": "ຮູບແບບ 24 ຊົ່ວໂມງ",
-          "display-seconds": "ສະແດງວິນາທີ",
-          "label": "ຮູບແບບ"
-        }
-      },
       "name": "ໂມງ",
       "settings": {
-        "hour-12": "ໃຊ້ຮູບແບບ 12 ຊົ່ວໂມງ",
         "displaySeconds": {
           "label": "ສະແດງວິນາທີ"
         },
         "hour12": {
           "label": "ໃຊ້ຮູບແບບ 12 ຊົ່ວໂມງ"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "ປ່ຽນວິນາທີ",
+        "toggle-24-hour-format": "ປ່ຽນຮູບແບບ 24 ຊົ່ວໂມງ"
       }
-    },
-    "compact-sidebar": {
-      "description": "ຕັ້ງແຖບຂ້າງໃຫ້ເປັນໂໝດກະທັດຮັດສະເໝີ",
-      "name": "ແຖບຂ້າງແບບກະທັດຮັດ"
     },
     "crossfade": {
       "description": "ຫຼິ້ນສຽງເຊື່ອມຕໍ່ລະຫວ່າງເພງ",
-      "menu": {
-        "advanced": "ຂັ້ນສູງ"
-      },
       "name": "Crossfade [Beta]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "ໄລຍະເວລາສຽງຄ່ອຍໆດັງຂຶ້ນ (ms)",
-            "fade-out-duration": "ໄລຍະເວລາສຽງຄ່ອຍໆເບົາລົງ (ms)",
-            "fade-scaling": {
-              "label": "ການປັບລະດັບສຽງ",
-              "linear": "ແບບເສັ້ນຊື່",
-              "logarithmic": "ແບບລໍກາຣິດ",
-              "equal-power": "ພະລັງເທົ່າກັນ"
-            },
-            "seconds-before-end": "ເລີ່ມ Crossfade N ວິນາທີກ່ອນຈົບເພງ"
-          },
-          "title": "ຕົວເລືອກ Crossfade"
-        }
+      "menu": {
+        "options": "ຕົວເລືອກການລະລາຍຄ່າສຽງຂ້າມກັນ"
       },
       "settings": {
-        "fade-in": "ເຟດເຂົ້າ",
-        "fade-out": "ເຟດອອກ",
-        "seconds-before-end": "ເລີ່ມກ່ອນຈົບ",
-        "fade-scaling": "ການປັບຂະໜາດເຟດ",
-        "scaling": {
-          "linear": "ເສັ້ນຊື່",
-          "logarithmic": "ໂລກາລິດທຶມ"
+        "fadeInDuration": {
+          "label": "ລະລາຍຄ່າສຽງເຂົ້າ"
         },
-        "seconds-before-end-description": "ຈຳນວນວິນາທີກ່ອນຈົບແທຣັກ ທີ່ການຄອສເຟດໄປຫາແທຣັກຕໍ່ໄປຈະເລີ່ມ"
+        "fadeOutDuration": {
+          "label": "ລະລາຍຄ່າສຽງອອກ"
+        },
+        "secondsBeforeEnd": {
+          "label": "ຂ້າມໄປຫາເພງຕໍ່ໄປ",
+          "description": "ຈຳນວນວິນາທີກ່ອນຈົບ; ການປ່ຽນໄປຫາເພງຕໍ່ໄປຈະເກີດຂຶ້ນຢູ່ບ່ອນນັ້ນ."
+        },
+        "fadeScaling": {
+          "label": "ເສັ້ນໂຄ້ງການລະລາຍຄ່າສຽງ",
+          "options": {
+            "linear": "ເສັ້ນຊື່",
+            "logarithmic": "ລໍກາຣິທຶມ (ສຽງສະໝ່ຳສະເໝີ)",
+            "equalPower": "ກຳລັງສຽງເທົ່າກັນ (ບໍ່ມີການຫຼຸດລົງລະຫວ່າງເພງ)"
+          }
+        },
+        "dynamicRange": {
+          "label": "ຊ່ວງລໍກາຣິທຶມ"
+        },
+        "streamUrlOnly": {
+          "label": "ໃຊ້ URL ຂອງສະຕຣີມສະເໝີ",
+          "description": "ບໍ່ເຄີຍດາວໂຫຼດເພງທັງເພງເຂົ້າໄປໃນຄວາມຊົງຈຳ. ແທນທີ່ນັ້ນ ບຣາວເຊີຈະສາຍສົ່ງເພງ. ມີຜົນກັບເພງທີ່ຫາກໍໂຫຼດໃໝ່."
+        }
       }
     },
     "custom-output-device": {
@@ -581,8 +584,25 @@
       "name": "ອຸປະກອນສຽງອອກແບບກຳນົດເອງ",
       "prompt": {
         "device-selector": {
-          "label": "ເລືອກອຸປະກອນສຽງອອກທີ່ຕ້ອງການໃຊ້",
           "title": "ເລືອກອຸປະກອນສຽງອອກ"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "ຕົວເລືອກອຸປະກອນໃນແຖບເພງ"
+        },
+        "output": {
+          "label": "ອຸປະກອນອອບພູດ",
+          "description": "ຊື່ຂອງອຸປະກອນ; ເລືອກໜຶ່ງຈາກປຸ່ມສຽງໃນແຖບເພງ. ຖ້າປະໝາດ ຈະໃຊ້ຄ່າປົກກະຕິຂອງລະບົບ.",
+          "placeholder": "ຄ່າປົກກະຕິຂອງລະບົບ"
+        }
+      },
+      "system-default": "ຄ່າປົກກະຕິຂອງລະບົບ",
+      "unnamed-output": "ອອບພູດ {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "ເລືອກອຸປະກອນອອບພູດ…",
+          "description": "ເປີດລາຍການອຸປະກອນຈາກແຖບຜູ້ຫຼິ້ນ."
         }
       }
     },
@@ -594,27 +614,20 @@
       "name": "ປິດການຫຼິ້ນອັດຕະໂນມັດ",
       "settings": {
         "applyOnce": {
-          "label": "ໃຊ້ສະເພາະຕອນເລີ່ມຕົ້ນເທົ່ານັ້ນ"
+          "label": "ໃຊ້ສະເພາະຕອນເລີ່ມຕົ້ນເທົ່ານັ້ນ",
+          "description": "ຢຸດຊົ່ວຄາວພຽງເພງທຳອິດຫຼັງຈາກແອັບເລີ່ມເຮັດວຽກ, ແລ້ວຫຼິ້ນຕາມປົກກະຕິ."
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "ພະຍາຍາມເຊື່ອມຕໍ່ໃນຂະນະທີ່ມີການເຊື່ອມຕໍ່ຢູ່ແລ້ວ",
         "connected": "ເຊື່ອມຕໍ່ກັບ Discord ແລ້ວ",
         "disconnected": "ຕັດການເຊື່ອມຕໍ່ຈາກ Discord ແລ້ວ"
       },
       "description": "ສະແດງໃຫ້ໝູ່ຂອງທ່ານເຫັນວ່າທ່ານກຳລັງຟັງຫຍັງຢູ່ດ້ວຍ Rich Presence",
       "menu": {
-        "auto-reconnect": "ເຊື່ອມຕໍ່ຄືນໃໝ່ອັດຕະໂນມັດ",
         "clear-activity": "ລ້າງກິດຈະກຳ",
-        "clear-activity-after-timeout": "ລ້າງກິດຈະກຳຫຼັງຈາກໝົດເວລາ",
-        "connected": "ເຊື່ອມຕໍ່ແລ້ວ",
-        "disconnected": "ຕັດການເຊື່ອມຕໍ່ແລ້ວ",
-        "hide-duration-left": "ເຊື່ອງເວລາທີ່ເຫຼືອ",
-        "hide-github-button": "ເຊື່ອງປຸ່ມລິ້ງ GitHub",
         "play-on-application": "ຫຼິ້ນໃນ {{applicationName}}",
-        "set-inactivity-timeout": "ຕັ້ງເວລາໝົດເມື່ອບໍ່ມີການເຄື່ອນໄຫວ",
         "set-status-display-type": {
           "label": "ຂໍ້ຄວາມສະຖານະ",
           "submenu": {
@@ -625,12 +638,6 @@
         }
       },
       "name": "Discord Rich Presence",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "ປ້ອນເວລາໝົດເມື່ອບໍ່ມີການເຄື່ອນໄຫວ (ວິນາທີ):",
-          "title": "ຕັ້ງເວລາໝົດເມື່ອບໍ່ມີການເຄື່ອນໄຫວ"
-        }
-      },
       "settings": {
         "auto-reconnect": "ເຊື່ອມຕໍ່ຄືນອັດຕະໂນມັດ",
         "activity-timeout-enabled": "ລຶບສະຖານະການສະແດງຜົນເມື່ອພັກ",
@@ -638,10 +645,12 @@
         "hide-github-button": "ເຊື່ອງປຸ່ມ “ເບິ່ງໃນ GitHub”",
         "hide-duration-left": "ເຊື່ອງເວລາທີ່ເຫຼືອ",
         "autoReconnect": {
-          "label": "ເຊື່ອມຕໍ່ຄືນອັດຕະໂນມັດ"
+          "label": "ເຊື່ອມຕໍ່ຄືນອັດຕະໂນມັດ",
+          "description": "ເຊື່ອມຕໍ່ຄືນໂດຍອັດຕະໂນມັດເມື່ອ Discord ເລີ່ມເຮັດວຽກ ຫຼື ເລີ່ມເຮັດວຽກຄືນໃໝ່."
         },
         "activityTimeoutEnabled": {
-          "label": "ລຶບສະຖານະການສະແດງຜົນເມື່ອພັກ"
+          "label": "ລຶບສະຖານະການສະແດງຜົນເມື່ອພັກ",
+          "description": "ລຶບກິດຈະກຳອອກເມື່ອການຫຼິ້ນຢຸດຊົ່ວຄາວຕໍ່ເນື່ອງ."
         },
         "activityTimeoutSeconds": {
           "label": "ລຶບຫຼັງຈາກ"
@@ -661,25 +670,35 @@
             "name": "ກຳລັງຟັງ {{applicationName}}",
             "state": "ກຳລັງຟັງ {artist}",
             "details": "ກຳລັງຟັງ {song title}"
+          },
+          "description": "ສະຖານະໃນລາຍການສະມາຊິກຂອງທ່ານຫຼັງຈາກລະບຸປະເພດກິດຈະກຳ."
+        },
+        "activityType": {
+          "label": "ປະເພດກິດຈະກຳ",
+          "options": {
+            "listening": "ກຳລັງຟັງ",
+            "playing": "ກຳລັງຫຼິ້ນ",
+            "watching": "ກຳລັງເບິ່ງ"
           }
+        },
+        "hideWhenPaused": {
+          "label": "ປິດບັງໃນຂະນະທີ່ຢຸດຊົ່ວຄາວ"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "ລ້າງກິດຈະກຳ"
+          "label": "ລ້າງກິດຈະກຳ",
+          "description": "ຖອນການເຄື່ອນໄຫວອອກຈົນຮອດເພງຕໍ່ໄປ ຫຼື ຈົນການຫຼິ້ນເລີ່ມຂຶ້ນອີກຄັ້ງ."
+        },
+        "connect": {
+          "label": "ເຊື່ອມຕໍ່",
+          "description": "ເຊື່ອມຕໍ່ Discord ຕອນນີ້ແທນທີ່ຈະລໍຖ້າການລອງຄືນໃນຄັ້ງຕໍ່ໄປ."
         }
       }
     },
     "do-not-track": {
       "description": "ບລັອກການຕິດຕາມທັງໝົດທັນທີ",
-      "menu": {
-        "blocker": "ຕົວບລັອກ"
-      },
       "name": "ບໍ່ໃຫ້ຕິດຕາມ",
-      "settings": {
-        "cache": "ແຄຊລາຍຊື່ບລັອກ",
-        "disable-default-lists": "ປິດລາຍຊື່ບລັອກເລີ່ມຕົ້ນ"
-      },
       "dialog": {
         "reload": {
           "title": "ໂຫຼດໜ້າຄືນໃໝ່",
@@ -687,97 +706,475 @@
           "detail": "ກົດລະບຽບເຄືອຂ່າຍຈະອັບເດດໂດຍບໍ່ຕ້ອງຣີສະຕາດແອັບ. ໂຫຼດໜ້າຄືນໃໝ່ເພື່ອນຳໃຊ້ການປ່ຽນແປງກັບຕົວກອງໜ້າໃຫ້ສົມບູນ. ການຫຼິ້ນອາດຖືກຂັດຂວາງ. ທ່ານສາມາດໂຫຼດຄືນໃໝ່ພາຍຫຼັງໄດ້.",
           "reload-now": "ໂຫຼດໜ້າຄືນໃໝ່ດຽວນີ້"
         }
+      },
+      "menu": {
+        "title": "ບໍ່ຕິດຕາມ…",
+        "custom-enabled": "ໃຊ້ລາຍການ ແລະ ກົດລະບຽບທີ່ຕັ້ງຄ່າເອງ",
+        "no-files": "ຍັງບໍ່ມີໄຟລໃນໂຟນເດີລາຍການບລັອກ",
+        "open-folder": "ເປີດໂຟນເດີລາຍການບລັອກ"
+      },
+      "settings": {
+        "blocker": {
+          "label": "ໂປຣໄຟລ໌",
+          "description": "Lite ຈະຖອນຕຳແໜ່ງໂຄສະນາ ແລະ ການຕິດຕາມອອກຈາກຂໍ້ມູນຂອງເຄື່ອງຫຼິ້ນ. Balanced ຈະເພີ່ມລາຍການຄວາມເປັນສ່ວນຕົວທີ່ມາພ້ອມກັນ; strict ຍັງຈະບລັອກການຫຼິ້ນ ແລະ ການເກັບຂໍ້ມູນການພົກພານອີກດ້ວຍ.",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "ສົມດຸນ",
+            "Strict": "ເຂັ້ມງວດ"
+          }
+        },
+        "cache": {
+          "label": "ເກັບບັນຊີຍາດຕິຖານໄວ້ໃນຄາຊ",
+          "description": "ເລີ່ມບລັອກທັນທີເມື່ອເປີດໃຊ້ງານ; ບັນຊີຍາດຕິຖານຈະຖືກອັບເດດໃນພື້ນຫຼັງ."
+        },
+        "additionalBlockLists": {
+          "label": "ບັນຊີຍາດຕິຖານເພີ່ມເຕີມ",
+          "description": "URL ຂອງລາຍການເພີ່ມເຕີມໃນຮູບແບບຂອງ Adblock Plus / uBlock.",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "ປິດການໃຊ້ລາຍການບລັອກຄ່າເລີ່ມຕົ້ນ",
+          "description": "ໃຊ້ພຽງແຕ່ລາຍການທີ່ມາພ້ອມກັບໂປຣໄຟລ໌ ແລະ ລາຍການຂອງທ່ານເອງ."
+        },
+        "skipAds": {
+          "label": "ຂ້າມໂຄສະນາທີ່ຍັງຄົງຫຼິ້ນ",
+          "description": "ຜ່ານໄປໄດ້ໃນພິບຕາດຽວ, ໃນສະພາບປິດສຽງ, ໂດຍບໍ່ຂັດຈັງຫວະເພງ."
+        },
+        "cosmeticFilters": {
+          "label": "ຕົວຢັ່ງແຕ່ງໜ້າ",
+          "description": "ການຊ້າງອົງປະກອບຂອງລາຍການ; scriptlet ອາດຕັດສ່ວນຕົ້ນຂອງເພງອອກ.",
+          "options": {
+            "off": "ປິດ",
+            "styles": "ຊ້າງອົງປະກອບ",
+            "all": "ຊ້າງອົງປະກອບ ແລະ ບັນຊາ scriptlet"
+          }
+        },
+        "customEnabled": {
+          "label": "ລາຍການ ແລະ ກົດລະບຽບທີ່ຕັ້ງຄ່າເອງ",
+          "description": "ໃຊ້ລາຍການໄລຍະໄກ, ກົດລະບຽບໃນເນື້ອໃນ ແລະ ລາຍການທ້ອງຖິ່ນຂອງທ່ານເພີ່ມເທິງໂປຣໄຟລ໌."
+        },
+        "additionalBlockListRules": {
+          "label": "ກົດລະບຽບໃນເນື້ອໃນ",
+          "description": "ກົດລະບຽບ Adblock Plus / uBlock ແຕ່ລະອັນ, ໜຶ່ງອັນຕໍ່ໜຶ່ງບັນທຶກ.",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "ລາຍການບລັອກທ້ອງຖິ່ນທີ່ຖືກປິດ",
+          "description": "ຊື່ໄຟລ໌ໃນໂຟລເດີ blocklists ທີ່ບໍ່ໄດ້ຖືກໂຫຼດ.",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "ລາຍການບລັອກໃນຄອມພິວເຕີ…",
+          "description": "ເລືອກວ່າຈະໂຫຼດໄຟລ໌ໃດໃນໂຟລເດີ blocklists."
+        }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "ຕົກລົງ"
-            },
-            "message": "ໂອ້! ຂໍອະໄພ, ການດາວໂຫລດຫຼົ້ມເຫຼວ…",
-            "title": "ເກີດຂໍ້ຜິດພາດໃນການດາວໂຫລດ!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "ຕົກລົງ"
-            },
-            "detail": "({{playlistSize}} ເພງ)",
-            "message": "ກຳລັງດາວໂຫລດເພລຍ໌ລິດສ໌ {{playlistTitle}}",
-            "title": "ເລີ່ມການດາວໂຫລດແລ້ວ"
-          }
-        },
         "feedback": {
-          "conversion-progress": "ການແປງໄຟລ໌: {{percent}}%",
-          "converting": "ກຳລັງແປງໄຟລ໌…",
-          "done": "ສຳເລັດ: {{filePath}}",
-          "download-info": "ກຳລັງດາວໂຫລດ {{artist}} - {{title}} [{{videoId}}",
-          "download-progress": "ດາວໂຫລດ: {{percent}}%",
-          "downloading": "ກຳລັງດາວໂຫລດ…",
-          "downloading-counter": "ກຳລັງດາວໂຫລດ {{current}}/{{total}}…",
-          "downloading-playlist": "ກຳລັງດາວໂຫລດເພລຍ໌ລິດສ໌ \"{{playlistTitle}}\" - {{playlistSize}} ເພງ ({{playlistId}})",
-          "error-while-downloading": "ເກີດຂໍ້ຜິດພາດໃນການດາວໂຫລດ \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "ໂຟນເດີ {{playlistFolder}} ມີຢູ່ແລ້ວ",
-          "getting-playlist-info": "ກຳລັງດຶງຂໍ້ມູນເພລຍ໌ລິດສ໌…",
-          "loading": "ກຳລັງໂຫລດ…",
-          "playlist-has-only-one-song": "ເພລຍ໌ລິດສ໌ມີພຽງລາຍການດຽວ, ກຳລັງດາວໂຫລດໂດຍກົງ",
-          "playlist-id-not-found": "ບໍ່ພົບ ID ເພລຍ໌ລິດສ໌",
           "playlist-is-empty": "ເພລຍ໌ລິດສ໌ວ່າງເປົ່າ",
-          "playlist-is-mix-or-private": "ເກີດຂໍ້ຜິດພາດໃນການດຶງຂໍ້ມູນເພລຍ໌ລິດສ໌: ກະລຸນາກວດສອບວ່າ ມັນບໍ່ແມ່ນເພລຍ໌ລິດສ໌ສ່ວນຕົວ ຫຼື \"Mixed for you\"\n\n{{error}}",
-          "preparing-file": "ກຳລັງກຽມໄຟລ໌…",
-          "saving": "ກຳລັງບັນທຶກ…",
-          "trying-to-get-playlist-id": "ກຳລັງພະຍາຍາມດຶງ ID ເພລຍ໌ລິດສ໌: {{playlistId}}",
-          "video-id-not-found": "ບໍ່ພົບວິດີໂອ",
-          "writing-id3": "ກຳລັງຂຽນແທັກ ID3…",
           "ffmpeg-missing": "ບໍ່ພົບ FFmpeg. ກະລຸນາຕິດຕັ້ງ FFmpeg ແລະກວດສອບວ່າ `ffmpeg` ຢູ່ໃນ PATH ຂອງທ່ານ ເພື່ອດາວໂຫຼດໃນຮູບແບບນີ້."
         }
       },
       "description": "ດາວໂຫລດ MP3 / ສຽງຕົ້ນສະບັບໂດຍກົງຈາກໜ້າຕ່າງແອັບ",
       "menu": {
-        "choose-download-folder": "ເລືອກໂຟນເດີດາວໂຫລດ",
-        "download-finish-settings": {
-          "label": "ດາວໂຫລດເມື່ອຈົບ",
-          "prompt": {
-            "last-percent": "ຫຼັງຈາກ x ເປີເຊັນ",
-            "last-seconds": "x ວິນາທີສຸດທ້າຍ",
-            "title": "ຕັ້ງຄ່າວ່າຈະດາວໂຫລດຕອນໃດ"
-          },
-          "submenu": {
-            "advanced": "ຂັ້ນສູງ",
-            "enabled": "ເປີດໃຊ້ງານ",
-            "mode": "ໂໝດເວລາ",
-            "percent": "ເປີເຊັນ",
-            "seconds": "ວິນາທີ"
-          }
-        },
         "download-playlist": "ດາວໂຫລດເພລຍ໌ລິດສ໌",
-        "presets": "ຄ່າທີ່ຕັ້ງໄວ້ກ່ອນ",
-        "skip-existing": "ຂ້າມໄຟລ໌ທີ່ມີຢູ່ແລ້ວ"
+        "download-album": "ດາວໂຫຼດອັນຊຳ"
       },
       "name": "ຕົວດາວໂຫລດ",
-      "renderer": {
-        "can-not-update-progress": "ບໍ່ສາມາດອັບເດດຄວາມຄືບໜ້າໄດ້"
-      },
       "templates": {
         "button": "ດາວໂຫລດ"
       },
       "settings": {
-        "finish-folder": "ໂຟນເດີສຳລັບການດາວໂຫຼດທີ່ສຳເລັດ",
-        "finish-folder-description": "ປະໄວ້ບໍ່ຕັ້ງ ເພື່ອໃຊ້ໂຟນເດີດາວໂຫຼດຂ້າງເທິງ."
+        "format": {
+          "label": "ຮູບແບບ",
+          "options": {
+            "mp3": "MP3 (ສາມາດໃຊ້ງານໄດ້ດີທີ່ສຸດ)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (ຄຸນນະພາບດີທີ່ສຸດເມື່ອທຽບກັບຂະໜາດ)",
+            "source": "ຕາມທີ່ສະທືມ (ບໍ່ມີການປ່ຽນແປງ)",
+            "custom": "ຕັ້ງຄ່າເອງ"
+          }
+        },
+        "template": {
+          "label": "ຊື່ໄຟລ໌",
+          "description": "ແບບແຜນຜົນລັບຂອງ yt-dlp, ຕົວຢ່າງ: %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "ເອົາອັນຊຳ ແລະ ລາຍການຫຼິ້ນໄປວາງໃນໂຟລເດີຂອງຕົນເອງ"
+        },
+        "skipExisting": {
+          "label": "ຂ້າມເພງທີ່ໄດ້ດາວໂຫຼດແລ້ວ"
+        },
+        "squareCover": {
+          "label": "ຕັດຮູບປົກໃຫ້ເປັນຮູບສີ່ຫຼ່ຽມ"
+        },
+        "autoDownload": {
+          "label": "ດາວໂຫຼດທຸກຢ່າງທີ່ຂ້ອຍຟັງ",
+          "description": "ບັນທຶກແຕ່ລະເພງກ່ອນທີ່ມັນຈະຈົບໄລຍະສັ້ນໆ."
+        },
+        "autoDownloadSeconds": {
+          "label": "…ກ່ອນຈະຈົບດົນປານນີ້"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "ເສັ້ນທາງໄປຫາໂປຣແກຣມ yt-dlp.",
+          "placeholder": "ຊອກພົບໂດຍອັດຕະໂນມັດ"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "ເສັ້ນທາງໄປຫາ ffmpeg ຫຼື ກອງໄຟລ໌ຂອງມັນ; yt-dlp ຈຳເປັນຕ້ອງໃຊ້ເພື່ອປ່ຽນຮູບແບບສຽງ.",
+          "placeholder": "ຊອກພົບໂດຍອັດຕະໂນມັດ"
+        },
+        "downloadFolder": {
+          "label": "ກອງໄຟລ໌ດາວໂຫຼດ",
+          "description": "ປະໄວ້ວ່າເປົ່າເພື່ອໃຊ້ກອງໄຟລ໌ Downloads ຂອງທ່ານ, ເຊັ່ນ pear-desktop.",
+          "placeholder": "Downloads"
+        },
+        "playlistMaxItems": {
+          "label": "ເພງສູງສຸດຕໍ່ລາຍການຫຼິ້ນ",
+          "description": "0 ໝາຍຄວາມວ່າບໍ່ມີການຈຳກັດ."
+        },
+        "autoDownloadMode": {
+          "label": "ເມື່ອໃດ",
+          "options": {
+            "seconds": "ໃກ້ຈະຈົບ",
+            "percent": "ຫຼັງຈາກຫຼິ້ນໄປແລ້ວສ່ວນໜຶ່ງ"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…ຫຼັງຈາກຫຼິ້ນໄດ້ຫຼາຍປານນີ້ແລ້ວ"
+        },
+        "autoDownloadFolder": {
+          "label": "ກອງໄຟລ໌ສຳລັບໄຟລ໌ເຫຼົ່ານີ້",
+          "description": "ປະໄວ້ວ່າເປົ່າເພື່ອໃຊ້ກອງໄຟລ໌ດາວໂຫຼດ.",
+          "placeholder": "ກອງໄຟລ໌ດາວໂຫຼດ"
+        },
+        "customArgs": {
+          "label": "ອາກູເມັນຕ໌ຂອງ ffmpeg",
+          "description": "ຖືກສົ່ງຕໍ່ໄປໃຫ້ ffmpeg ເມື່ອປ່ຽນຮູບແບບ, ເຊັ່ນ -b:a 320k.",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "ສ່ວນຕໍ່ເນື່ອງ",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis ຫຼື wav; ຖ້າປະໄວ້ວ່າຫວ່າງຈະຮັກສາຮູບແບບທີ່ສາຍໂດຍກົງ.",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "ດາວໂຫຼດດ້ວຍບັນຊີຂອງຂ້ອຍ",
+          "description": "ຊ່ວຍໃຫ້ການດາວໂຫຼດເຂົ້າເຖິງລາຍການເພງສ່ວນຕົວ, ເພງທີ່ມັກ ແລະ ເພງທີ່ຈຳກັດຕາມອາຍຸ ໄດ້ຄືກັບ pear-desktop."
+        },
+        "engine": {
+          "label": "ດາວໂຫຼດດ້ວຍ",
+          "description": "ຕົວດາວໂຫຼດທີ່ຖືກຕິດຕັ້ງພາຍໃນບໍ່ຈຳເປັນຕ້ອງມີໂປຣແກຣມອື່ນ; yt-dlp ຈະເຂົ້າມາແທນສຳລັບເພງທີ່ມັນບໍ່ສາມາດດາວໂຫຼດໄດ້. ຮູບແບບທີ່ກຳນົດເອງຈະໃຊ້ yt-dlp ສະເໝີ.",
+          "options": {
+            "auto": "ຕິດຕັ້ງພາຍໃນ, ຈາກນັ້ນ yt-dlp",
+            "yt-dlp": "ມີແຕ່ yt-dlp"
+          }
+        },
+        "lyrics": {
+          "label": "ເພີ່ມເນື້ອເພງໃສ່ໄຟລ໌",
+          "description": "ໃຊ້ລຳດັບຜູ້ສະໜອງຂອງ synced-lyrics ຖ້າມີ, ຈາກນັ້ນຈຶ່ງໃຊ້ LRCLib. ມີພຽງຕົວດາວໂຫຼດທີ່ມາພ້ອມເທົ່ານັ້ນທີ່ຈະເພີ່ມພວກມັນ."
+        },
+        "lyricsFile": {
+          "label": "ອື່ນໆ ຍັງບັນທຶກຊຸດຄຳຮ້ອງທີ່ຮັບສົ່ງເຊິ່ງກັນແລະກັນເປັນໄຟລ໌ .lrc ຢູ່ຂ້າງເພງ"
+        },
+        "archive": {
+          "label": "…ເຖິງແມ່ນວ່າໄຟລ໌ຂອງພວກມັນຈະຖືກປ່ຽນຊື່ກໍຕາມ",
+          "description": "ຈື່ໄວ້ວ່າໄດ້ດາວໂຫຼດຫຍັງລົງໃນໂຟນເດີ້ຕາມເພງ, ໃນລາຍການຢູ່ບ່ອນນັ້ນ (ຊຸດບັນທຶກການດາວໂຫຼດຂອງ yt-dlp)."
+        },
+        "replayGain": {
+          "label": "ເພີ່ມແທັກ ReplayGain",
+          "description": "ວັດແທກຄວາມດັງຂອງແຕ່ລະເພງເພື່ອໃຫ້ຜູ້ຫຼິ້ນສາມາດປັບໃຫ້ສົມດຸນກັນໄດ້; ສຽງຍັງຄົງຄືເດີມ. ຮອງຮັບ MP3 ແລະ Opus, ພ້ອມໂປຣແກຣມດາວໂຫຼດໃນຕົວ."
+        },
+        "notifyWhenHidden": {
+          "label": "ແຈ້ງເຕືອນຂ້ອຍເມື່ອການດາວໂຫຼດສຳເລັດໃນຂະນະທີ່ປ່ອງຢ້ຽມຖືກປິດໄວ້"
+        },
+        "offline": {
+          "label": "ຫຼິ້ນເພງທີ່ດາວໂຫຼດໄວ້ໂດຍບໍ່ຕ້ອງເຊື່ອມຕໍ່ອິນເຕີເນັດ",
+          "description": "ໜ້າ Downloads ໃນ Library ຂອງທ່ານສາມາດຫຼິ້ນເພງທີ່ດາວໂຫຼດໄວ້ໄດ້ໂດຍບໍ່ຕ້ອງມີອິນເຕີເນັດ (ເພງທີ່ໂປຣແກຣມດາວໂຫຼດໃນຕົວໄດ້ບັນທຶກໄວ້). ການດາວໂຫຼດ Premium ຂອງເວັບໄຊດົນຈະຢຸດເຮັດວຽກໃນຂະນະທີ່ຕັ້ງຄ່ານີ້ເປັນໂອນ."
+        },
+        "exportFiles": {
+          "label": "ບັນທຶກເພງໄວ້ໃນໄຟລ໌ດາວໂຫຼດ",
+          "description": "ເມື່ອປິດ, ປຽງເພງທີ່ດາວໂຫຼດຈະຢູ່ໃນແອັບ, ເຊິ່ງໜ້າ Downloads ຈະຫຼິ້ນພວກມັນໄດ້ໂດຍບໍ່ຕ້ອງເຊື່ອມຕໍ່ອິນເຕີເນັດ, ຈົນກວ່າທ່ານຈະສົ່ງອອກພວກມັນອອກຈາກລາຍການ Downloads. ປຽງເພງທີ່ມີພຽງ yt-dlp ເທົ່ານັ້ນທີ່ສາມາດດາວໂຫຼດໄດ້ຈະຖືກບັນທຶກໄວ້ໃນໂຟນເດີ້ສະເໝີ."
+        },
+        "showButton": {
+          "label": "ສະແດງຕົວເລືອກ Downloads ໃນແຖບຂ້າງ",
+          "description": "ປິດຕົວເລືອກນີ້ເພື່ອຮັກສາໃຫ້ແຖບຂ້າງເບິ່ງສະອາດ; Ctrl/Cmd+J ແລະ ເມນູແອັບຍັງສາມາດເປີດ Downloads ໄດ້."
+        },
+        "showPlayerButton": {
+          "label": "ສະແດງປຸ່ມດາວໂຫຼດໃນແຖບຕົວຫຼິ້ນ",
+          "description": "ປິດຕົວເລືອກນີ້ເພື່ອຊ້ອນປຸ່ມທີ່ຢູ່ຂ້າງຄວາມຄວບຄຸມຕົວຫຼິ້ນ; ການດາວໂຫຼດຍັງສາມາດເຮັດໄດ້ຈາກເມນູແອັບ."
+        }
+      },
+      "errors": {
+        "starting": "ຕົວດາວໂຫຼດຍັງຄົງຢູ່ໃນຂັ້ນຕອນເລີ່ມຕົ້ນ",
+        "nothing-playing": "ບໍ່ມີຫຍັງກຳລັງຫຼິ້ນ",
+        "yt-dlp-not-found": "ບໍ່ພົບ yt-dlp ທີ່ “{{path}}”. ກວດສອບເສັ້ນທາງໃນການຕັ້ງຄ່າ, ຫຼື ລຶບເສັ້ນທາງນັ້ນອອກເພື່ອໃຫ້ດາວໂຫຼດ yt-dlp ໂດຍອັດຕະໂນມັດ.",
+        "ffmpeg-broken": "yt-dlp ບໍ່ສາມາດໃຊ້ ffmpeg ທີ່ດາວໂຫຼດມາໄດ້.",
+        "unsupported": "{{tool}} ບໍ່ສາມາດດາວໂຫຼດໂດຍອັດຕະໂນມັດເທິງຄອມພິວເຕີນີ້ໄດ້. ຈົ່ງຕິດຕັ້ງເອງ ແລະ ຕັ້ງເສັ້ນທາງຂອງມັນໃນການຕັ້ງຄ່າຂອງຕົວດາວໂຫຼດ.",
+        "install-failed": "ບໍ່ສາມາດດາວໂຫຼດ {{tool}} ({{error}}) ໄດ້.",
+        "offline": "ກວດສອບການເຊື່ອມຕໍ່ອິນເຕີເນັດຂອງທ່ານແລ້ວລອງໃໝ່.",
+        "manual": "ລອງໃໝ່ໃນພາຍຫຼັງ, ຫຼືຕິດຕັ້ງ {{tool}} ໂດຍຕົນເອງ ແລະກຳນົດເສັ້ນທາງຂອງມັນໃນການຕັ້ງຄ່າຂອງຕົວດາວໂຫຼດ.",
+        "ffmpeg-not-usable": "yt-dlp ບໍ່ສາມາດໃຊ້ ffmpeg ທີ່ “{{path}}” ໄດ້. ແກ້ໄຂເສັ້ນທາງຂອງມັນໃນການຕັ້ງຄ່າ, ຫຼືລຶບມັນອອກ.",
+        "update-missing": "yt-dlp ຍັງບໍ່ທັນໄດ້ຖືກດາວໂຫຼດ; ສິ່ງນີ້ຈະເກີດຂຶ້ນໃນຄັ້ງທຳອິດທີ່ຕ້ອງການໃຊ້.",
+        "update-external": "yt-dlp ນີ້ແມ່ນ {{source}}; ປັບປຸງມັນຕາມວິທີທີ່ໄດ້ຕິດຕັ້ງໄວ້."
+      },
+      "setup": {
+        "extracting": "ກຳລັງຖອດບັນຈຸ {{tool}}…",
+        "verifying": "ກຳລັງກວດສອບ {{tool}}…",
+        "downloading": "ກຳລັງດາວໂຫຼດ {{tool}}… {{percent}}%",
+        "toast": "ກຳລັງດາວໂຫຼດ {{tool}}, ເຊິ່ງຈຳເປັນສຳລັບການບັນທຶກເພງ. ສິ່ງນີ້ຈະເກີດຂຶ້ນພຽງຄັ້ງດຽວເທົ່ານັ້ນ.",
+        "both-missing": "yt-dlp ແລະ ffmpeg ຍັງບໍ່ໄດ້ຕິດຕັ້ງ; ພວກມັນຈະຖືກດາວໂຫຼດໃນຄັ້ງທຳອິດທີ່ທ່ານດາວໂຫຼດເພງ.",
+        "missing": "{{tool}} ຍັງບໍ່ໄດ້ຕິດຕັ້ງ; ມັນຈະຖືກດາວໂຫຼດໃນຄັ້ງທຳອິດທີ່ທ່ານດາວໂຫຼດເພງ.",
+        "source-configured": "ຕັ້ງໃນການຕັ້ງຄ່າ",
+        "source-system": "ຕິດຕັ້ງຢູ່ເທິງຄອມພິວເຕີນີ້",
+        "source-managed": "ດາວໂຫຼດໂດຍອັດຕະໂນມັດ",
+        "ready": "ກຳລັງໃຊ້ yt-dlp {{version}} ({{ytDlpSource}}) ແລະ ffmpeg ({{ffmpegSource}}).",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "ffmpeg ທີ່ຖືກສ້າງເຂົ້າມາພ້ອມ",
+        "fallback-ready": "yt-dlp ({{source}}) ຈະເຂົ້າທົດແທນເມື່ອວິທີນັ້ນລົ້ມເຫຼວ",
+        "fallback-missing": "yt-dlp ຈະຖືກດາວໂຫຼດເມື່ອວິທີນັ້ນລົ້ມເຫຼວ",
+        "ready-built-in": "ກຳລັງດາວໂຫຼດດ້ວຍຕົວດາວໂຫຼດທີ່ມາພ້ອມ, ປ່ຽນຮູບດ້ວຍ {{converter}}; {{fallback}}."
+      },
+      "progress": {
+        "converting": "ກຳລັງປ່ຽນຮູບ “{{title}}” – {{percent}}%",
+        "starting": "ເລີ່ມ “{{title}}”",
+        "downloading": "ກຳລັງດາວໂຫຼດ “{{title}}” – {{percent}}%",
+        "queued": "ຍັງມີອີກ {{count}} ທີ່ຖືກວາງໃນຄຳສັ່ງ"
+      },
+      "toast": {
+        "queued": "ວາງ “{{title}}” ໃນຄຳສັ່ງ",
+        "cannot-download": "ບໍ່ສາມາດດາວໂຫຼດໄດ້: {{error}}",
+        "nothing-playing": "ຫຼິ້ນບາງຢ່າງເພື່ອດາວໂຫຼດມັນ",
+        "cancelled": "ຍົກເລີກການດາວໂຫຼດແລ້ວ",
+        "failed": "ການດາວໂຫຼດລົ້ມເຫຼວ: {{error}}",
+        "saved-many": "ບັນທຶກເພງ {{count}} ຈາກ “{{title}}”",
+        "saved": "ບັນທຶກ “{{title}}”",
+        "show": "ສະແດງ",
+        "downloads": "ການດາວໂຫຼດ",
+        "cannot-export": "ບໍ່ສາມາດບັນທຶກໄປໃນໂຟນເດີ: {{error}}"
+      },
+      "labels": {
+        "album": "ອັນຊຸມ",
+        "playlist": "ລາຍການຫຼິ້ນ"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "ເປີດໂຟນເດີດາວໂຫຼດ"
+        },
+        "updateYtDlp": {
+          "label": "ອັບເດດ yt-dlp",
+          "description": "ກວດຫາ yt-dlp ເວີຊັນໃໝ່ໃນຕອນນີ້ (ເມື່ອຕົວດາວໂຫຼດໄດ້ດາວໂຫຼດມັນແລ້ວ)."
+        },
+        "cancel": {
+          "label": "ຍົກເລີກການດາວໂຫຼດທັງໝົດ"
+        },
+        "openDownloads": {
+          "label": "ສະແດງການດາວໂຫຼດ"
+        },
+        "chooseFolder": {
+          "label": "ເລືອກໂຟນເດີດາວໂຫຼດ",
+          "description": "ຖາມເອົາໂຟນເດີແທນການພິມທາງເດີນຂອງມັນ."
+        },
+        "chooseFinishFolder": {
+          "label": "ເລືອກໂຟນເດີສຳລັບການດາວໂຫຼດອັດຕະໂນມັດ",
+          "description": "ຖາມເອົາໂຟນເດີທີ່ຈະບັນທຶກການດາວໂຫຼດອັດຕະໂນມັດແທນການພິມທາງເດີນຂອງມັນ."
+        }
+      },
+      "downloads": "ການດາວໂຫຼດ",
+      "popover": {
+        "show": "ສະແດງໃນໂຟນເດີ",
+        "time": {
+          "seconds": "{{count}} s",
+          "minutes": "{{count}} min",
+          "hours": "{{hours}} ຊົ່ວໂມງ {{minutes}} ນາທີ"
+        },
+        "exporting": "ກຳລັງບັນທຶກໄປໃນໄຟລ໌ດາວໂຫຼດ…",
+        "export": "ບັນທຶກໄປໃນໄຟລ໌ດາວໂຫຼດ"
+      },
+      "page": {
+        "queue": "ຄຳສັ່ງດາວໂຫຼດທີ່ລໍຖ້າ"
+      },
+      "queue": {
+        "count": "{{done}} ຈາກ {{total}}",
+        "waiting": "ກຳລັງລໍຖ້າ",
+        "downloading": "ກຳລັງດາວໂຫຼດ",
+        "paused": "ຢຸດຊົ່ວຄາວ",
+        "cancelled": "ຍົກເລີກການດາວໂຫຼດ",
+        "failed": "ການດາວໂຫຼດລົ້ມເຫຼວ",
+        "all-done": "ການດາວໂຫຼດທັງໝົດສຳເລັດແລ້ວ",
+        "empty": "ຍັງບໍ່ມີຫຍັງຖືກດາວໂຫຼດ",
+        "failed-count": "{{count}} ລົ້ມເຫຼວ",
+        "waiting-count": "ຍັງມີອີກ {{count}} ທີ່ຢູ່ໃນຄຳສັ່ງລໍຖ້າ",
+        "view-all": "ເບິ່ງທັງໝົດ",
+        "resume-all": "ເລີ່ມຕົ້ນໃໝ່ທັງໝົດ",
+        "pause-all": "ຢຸດຊົ່ວຄາວທັງໝົດ",
+        "resume": "ເລີ່ມຕົ້ນໃໝ່",
+        "pause": "ຢຸດຊົ່ວຄາວ",
+        "dismiss": "ປິດ",
+        "collapse": "ຊ້າຍການດາວໂຫຼດ",
+        "expand": "ສະແດງການດາວໂຫຼດ",
+        "open-folder": "ເປີດໂຟນເດີ",
+        "legend": {
+          "download": "ດາວໂຫຼດ",
+          "convert": "ການປຸງແຕ່ງຫຼັງການດາວໂຫຼດ"
+        },
+        "retry-failed": "ລອງໃໝ່ສຳລັບການດາວໂຫຼດທີ່ລົ້ມເຫຼວ",
+        "resume-hint": "ເລີ່ມຕໍ່ເພື່ອດາວໂຫຼດ",
+        "saved-one": "ບັນທຶກເພງແລ້ວ 1 ເພງ",
+        "saved-many": "ບັນທຶກເພງແລ້ວ {{count}} ເພງ",
+        "starting": "ກຳລັງເລີ່ມຕົ້ນ",
+        "converting": "ກຳລັງປ່ຽນຮູບແບບ",
+        "left": "ເຫຼືອ {{time}}",
+        "cancelled-short": "ຍົກເລີກແລ້ວ",
+        "failed-short": "ລົ້ມເຫຼວ",
+        "retry": "ລອງໃໝ່",
+        "remove": "ລຶບ",
+        "cancel": "ຍົກເລີກ",
+        "album": "ອັນຊຳ",
+        "playlist": "ລາຍການເພງ",
+        "finished": "ສຳເລັດແລ້ວ {{count}}",
+        "hide": "ຊຸກເຊົາ",
+        "show-finished": "ສະແດງ",
+        "clear": "ລຶບ",
+        "in-app": "ໃນແອັບ",
+        "cancel-list": "ຍົກເລີກ “{{title}}”",
+        "downloading-title": "ກຳລັງດາວໂຫຼດ {{title}}"
       }
     },
     "equalizer": {
       "description": "ເພີ່ມອີຄວໍໄລເຊີໃສ່ເຄື່ອງຫຼິ້ນ",
       "menu": {
         "presets": {
-          "label": "ຄ່າທີ່ຕັ້ງໄວ້ກ່ອນ",
           "list": {
             "bass-booster": "ເພີ່ມສຽງເບສ"
           }
-        }
+        },
+        "bypass": "ລື່ນເລືອກເອກວາລາຍເຊີ"
       },
-      "name": "ອີຄວໍໄລເຊີ"
+      "name": "ອີຄວໍໄລເຊີ",
+      "settings": {
+        "preset": {
+          "label": "ການຕັ້ງຄ່າລ່ວງໜ້າ"
+        },
+        "preamp": {
+          "label": "Preamp (ແບບເກົ່າ)"
+        },
+        "band32": {
+          "label": "32 Hz (ແບບເກົ່າ)"
+        },
+        "band64": {
+          "label": "64 Hz (ແບບເກົ່າ)"
+        },
+        "band125": {
+          "label": "125 Hz (ແບບເກົ່າ)"
+        },
+        "band250": {
+          "label": "250 Hz (ແບບເກົ່າ)"
+        },
+        "band500": {
+          "label": "500 Hz (ແບບເກົ່າ)"
+        },
+        "band1000": {
+          "label": "1 kHz (ແບບເກົ່າ)"
+        },
+        "band2000": {
+          "label": "2 kHz (ແບບເກົ່າ)"
+        },
+        "band4000": {
+          "label": "4 kHz (ແບບເກົ່າ)"
+        },
+        "band8000": {
+          "label": "8 kHz (ແບບເກົ່າ)"
+        },
+        "band16000": {
+          "label": "16 kHz (ແບບເກົ່າ)"
+        },
+        "filters": {
+          "label": "ຕົວຢັ່ງເພີ່ມເຕີມ (ຂັ້ນສູງ)",
+          "description": "ລາຍການ JSON ຂອງຕົວກອງ biquad ທີ່ຖືກເພີ່ມເຂົ້າໄປພ້ອມກັນໃນແຕ່ລະຊ່ວງຄືທີ່ pear-desktop ໄດ້ເຮັດ, ຕົວຢ່າງ: [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "ນຳໃຊ້ແລ້ວ",
+        "band-reset": "ຕັ້ງຄ່າຊ່ວງຄືນໃໝ່:",
+        "confirm-delete": "ລຶບການຕັ້ງຄ່າລ່ວງໜ້ານີ້ບໍ່?",
+        "confirm-replace": "ມີການຕັ້ງຄ່າລ່ວງໜ້າທີ່ມີຊື່ນີ້ຢູ່ແລ້ວ. ຈະແທນທີ່ບໍ່?",
+        "curve-help": "ລາກ: ຄວາມຖີ່ / ການເພີ່ມສຽງ · Shift-ລາກ: Q · ກົດສອງຄັ້ງ: ຕັ້ງຄ່າຊ່ວງຄືນໃໝ່",
+        "curve-label": "ຕົວຢ່າງເສັ້ນໂຄ້ງ Equalizer",
+        "custom": "ຕັ້ງຄ່າຕາມໃຈຕົນ",
+        "delete": "ລຶບການຕັ້ງຄ່າລ່ວງໜ້າ",
+        "deleted": "ການຕັ້ງຄ່າລ່ວງໜ້າທີ່ຖືກລຶບ:",
+        "export": "ສົ່ງອອກ",
+        "exported": "ສົ່ງການຕັ້ງຄ່າລ່ວງໜ້າອອກແລ້ວ.",
+        "flat": "ຮາບພຽງ",
+        "frequency": "ຄວາມຖີ່",
+        "gain": "ການເພີ່ມສຽງ",
+        "gain-number": "ຄ່າການເພີ່ມສຽງ",
+        "gains-reset": "ການເພີ່ມສຽງຂອງທຸກຊ່ວງຖືກຕັ້ງຄືນໃໝ່ແລ້ວ.",
+        "high-shelf": "High shelf",
+        "import": "ນຳເຂົ້າ",
+        "import-empty": "ໄຟລ໌ນີ້ບໍ່ມີການຕັ້ງຄ່າລ່ວງໜ້າທີ່ຖືກຕ້ອງເລີຍ.",
+        "import-error": "ບໍ່ສາມາດອ່ານໄຟລ໌ການຕັ້ງຄ່າລ່ວງໜ້ານັ້ນໄດ້.",
+        "imported": "ການຕັ້ງຄ່າລ່ວງໜ້າທີ່ນຳເຂົ້າ:",
+        "low-shelf": "ຊັ້ນຕ່ຳ",
+        "name-exists": "ມີການຕັ້ງຄ່າລ່ວງໜ້າທີ່ມີຊື່ນັ້ນຢູ່ແລ້ວ.",
+        "name-required": "ລົງຊື່ການຕັ້ງຄ່າລ່ວງໜ້າ.",
+        "output-gain": "ການເພີ່ມສຽງຜົນລັບ",
+        "peaking": "ການເພີ່ມສຽງສູງສຸດ",
+        "preset-name": "ຊື່ການຕັ້ງຄ່າລ່ວງໜ້າ",
+        "preset-name-placeholder": "ຕົວຢ່າງ: ເຄັບຟອນຂອງຂ້ອຍ",
+        "q": "Q / ຄວາມກວ້າງຂອງແຖບຄື້ນ",
+        "recent": "ຫຼ້າສຸດ",
+        "rename": "ປ່ຽນຊື່",
+        "renamed": "ຊື່ທີ່ຕັ້ງໄວ້ກ່ອນໜ້ານີ້:",
+        "reset-band": "ຕັ້ງຄ່າແບນໃໝ່",
+        "reset-done": "ຕັ້ງຄ່າ Equalizer ກັບຄືນສູ່ Flat.",
+        "reset-eq": "ຕັ້ງຄ່າ EQ ໃໝ່",
+        "reset-gains": "ຕັ້ງຄ່າ gain ໃໝ່",
+        "reserved-name": "ຊື່ນັ້ນຖືກປັດໄຈໄວ້ສຳລັບຄ່າທີ່ຕັ້ງໄວ້ກ່ອນໜ້າທີ່ມາພ້ອມໂປຣແກຣມ.",
+        "save-current": "ບັນທຶກຄ່າປັດຈຸບັນ",
+        "saved": "ຄ່າທີ່ຕັ້ງໄວ້ກ່ອນໜ້ານີ້ທີ່ບັນທຶກແລ້ວ:",
+        "select-user-preset": "ກະລຸນາເລືອກໜຶ່ງໃນການຕັ້ງຄ່າທີ່ບັນທຶກໄວ້ຂອງທ່ານກ່ອນ.",
+        "bypass": {
+          "label": "ບໍ່ຜ່ານຕົວປັບ",
+          "description": "ສົ່ງສຽງຜ່ານໂດຍບໍ່ປ່ຽນແປງ ໂດຍຍັງຮັກສາການຕັ້ງຄ່າຂອງທ່ານໄວ້."
+        },
+        "outputGainDb": {
+          "label": "ລະດັບສຽງອອກ",
+          "description": "ປັບຫຼັງຕົວຝັ່ງ, ໃນ dB. ຫຼຸດລົງເພື່ອຫຼີກລ້ຽງການຕັດສຽງເມື່ອເພີ່ມລະດັບແຖບສຽງ."
+        },
+        "bands": {
+          "label": "ແຖບສຽງ"
+        },
+        "recentPresets": {
+          "label": "ການຕັ້ງຄ່າຫຼ້າສຸດ"
+        },
+        "userPresets": {
+          "label": "ການຕັ້ງຄ່າຂອງຜູ້ໃຊ້"
+        },
+        "output-gain-number": "ລະດັບສຽງອອກໃນເດຊິເບວ",
+        "close": "ປິດຕົວປັບສຽງ",
+        "presets-full": "ທ່ານສາມາດເກັບການຕັ້ງຄ່າໄດ້ຫຼາຍສຸດ {{max}} ອັນ.",
+        "export-empty": "ຍັງບໍ່ມີການຕັ້ງຄ່າໃດໆທີ່ສາມາດສົ່ງອອກໄດ້.",
+        "import-full": "ບໍ່ມີພື້ນທີ່ສຳລັບການຕັ້ງຄ່າເພີ່ມເຕີມ.",
+        "low-pass": "ຜ່ານຄື້ນຕ່ຳ",
+        "high-pass": "ຜ່ານຄື້ນສູງ",
+        "band-pass": "ຜ່ານແຖບສຽງ",
+        "notch": "ຕັດຄື້ນ",
+        "all-pass": "ຜ່ານທັງໝົດ",
+        "type": "ປະເພດ"
+      },
+      "actions": {
+        "open": {
+          "label": "ເປີດຕົວປັບສຽງ",
+          "description": "ແກ້ໄຂເສັ້ນໂຄ້ງ ແລະ ແຖບສີ, ແລະ ຈັດການການຕັ້ງຄ່າລ່ວງໜ້າ."
+        }
+      }
     },
     "exponential-volume": {
       "description": "ເຮັດໃຫ້ແຖບປັບລະດັບສຽງເປັນແບບເອັກສ໌ໂປເນນຊຽວ ເພື່ອໃຫ້ເລືອກລະດັບສຽງທີ່ເບົາໄດ້ງ່າຍຂຶ້ນ.",
@@ -785,24 +1182,26 @@
     },
     "in-app-menu": {
       "description": "ເຮັດໃຫ້ແຖບເມນູເບິ່ງສວຍງາມ, ເປັນໂໝດມືດ ຫຼື ຕາມສີອັລບັ້ມ",
+      "name": "ເມນູພາຍໃນແອັບ",
       "menu": {
-        "hide-dom-window-controls": "ເຊື່ອງປຸ່ມຄວບຄຸມໜ້າຕ່າງ DOM"
+        "application-menu": "ເມນູແອັບພລິເຄຊັນ"
       },
-      "name": "ເມນູພາຍໃນແອັບ"
+      "settings": {
+        "windowControls": {
+          "label": "ສະແດງປຸ່ມປ່ອງຢ້ຽມ",
+          "description": "ຫົດຂະໜາດ, ເຮັດໃຫ້ໃຫຍ່ສຸດ ແລະ ປິດໃນ Linux. ປິດການຕັ້ງຄ່ານີ້ຖ້າຜູ້ຈັດການປ່ອງຢ້ຽມຂອງທ່ານມີການຕັ້ງຄ່າເອງ."
+        }
+      },
+      "window": {
+        "maximize": "ເຮັດໃຫ້ໃຫຍ່ສຸດ",
+        "minimize": "ຫົດຂະໜາດ",
+        "close": "ປິດ",
+        "restore": "ຟື້ນຄືນ"
+      }
     },
     "lumiastream": {
       "description": "ເພີ່ມການຮອງຮັບ Lumia Stream",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "ເພີ່ມການຮອງຮັບເນື້ອເພງສຳລັບເພງສ່ວນໃຫຍ່",
-      "menu": {
-        "romanized-lyrics": "ເນື້ອເພງແບບໂຣມັນໄນຊ໌ (Romanized)"
-      },
-      "name": "Lyrics Genius",
-      "renderer": {
-        "fetched-lyrics": "ດຶງເນື້ອເພງຈາກ Genius ແລ້ວ"
-      }
     },
     "music-together": {
       "description": "ແບ່ງປັນເພລຍ໌ລິດສ໌ກັບຜູ້ອື່ນ. ເມື່ອເຈົ້າຂອງຫ້ອງຫຼິ້ນເພງ, ທຸກຄົນຈະໄດ້ຍິນເພງດຽວກັນ",
@@ -829,7 +1228,6 @@
         },
         "set-permission": "ປ່ຽນສິດການຄວບຄຸມ",
         "status": {
-          "disconnected": "ຕັດການເຊື່ອມຕໍ່ແລ້ວ",
           "guest": "ເຊື່ອມຕໍ່ໃນຖານະແຂກ",
           "host": "ເຊື່ອມຕໍ່ໃນຖານະເຈົ້າຂອງຫ້ອງ"
         },
@@ -874,7 +1272,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "ເພີ່ມເພງບໍ່ສຳເລັດ",
         "closed": "ປິດ Music Together ແລ້ວ",
         "disconnected": "ຕັດການເຊື່ອມຕໍ່ Music Together ແລ້ວ",
         "host-failed": "ບໍ່ສາມາດສ້າງຫ້ອງ Music Together ໄດ້",
@@ -883,12 +1280,36 @@
         "join-failed": "ເຂົ້າຮ່ວມ Music Together ບໍ່ສຳເລັດ",
         "joined": "ເຂົ້າຮ່ວມ Music Together ແລ້ວ",
         "permission-changed": "ປ່ຽນສິດ Music Together ເປັນ \"{{permission}}\" ແລ້ວ",
-        "remove-song-failed": "ເອົາເພງອອກບໍ່ສຳເລັດ",
         "user-connected": "{{name}} ເຂົ້າຮ່ວມ Music Together ແລ້ວ",
         "user-disconnected": "{{name}} ອອກຈາກ Music Together ແລ້ວ",
         "diagnostics-copied": "ສຳເນົາສະຫຼຸບການກວດວິນິດໄສໄປຄລິບບອດແລ້ວ",
         "diagnostics-copy-failed": "ບໍ່ສຳເລັດໃນການສຳເນົາສະຫຼຸບການກວດວິນິດໄສ",
         "diagnostics-running": "ລໍຖ້າໃຫ້ການທົດສອບການເຊື່ອມຕໍ່ສຳເລັດ"
+      },
+      "settings": {
+        "displayName": {
+          "label": "ຊື່ຂອງທ່ານ",
+          "description": "ຈະຖືກສະແດງໃຫ້ຜູ້ອື່ນເຫັນໃນຊຸມເຊື່ອຍເມື່ອທ່ານບໍ່ໄດ້ລົງຊື່ເຂົ້າ; ຖ້າລົງຊື່ເຂົ້າແລ້ວ, ມັນຈະເປັນຊື່ບັນຊີຂອງທ່ານ.",
+          "placeholder": "ແຂກ 1234"
+        },
+        "defaultPermission": {
+          "label": "ສິ່ງທີ່ແຂກສາມາດເຮັດໄດ້",
+          "description": "ຄ່າຕັ້ງເລີ່ມຕົ້ນສຳລັບການເຊື່ອມຕໍ່ໃໝ່; ສາມາດປ່ຽນໄດ້ທຸກເວລາໃນຂະນະທີ່ເປັນເຈົ້າພາບ.",
+          "options": {
+            "host-only": "ຟັງເທົ່ານັ້ນ",
+            "playlist": "ປ່ຽນຄຳສັ່ງລຽງ",
+            "all": "ຄວບຄຸມເຕັມຮູບ"
+          }
+        },
+        "iceServers": {
+          "label": "ເຊີບເວີ STUN ແລະ TURN",
+          "description": "ໜຶ່ງຕໍ່ໜຶ່ງແຖວ: `stun:host:port`, ຫຼື `turn:host:port|username|credential` ສຳລັບເຣລເຢ. ໃຊ້ສຳລັບການເຊື່ອມຕໍ່ໃໝ່ ແລະ ການທົດສອບການເຊື່ອມຕໍ່."
+        }
+      },
+      "ui": {
+        "close": "ປິດ",
+        "join": "ເຂົ້າຮ່ວມ",
+        "cancel": "ຍົກເລີກ"
       }
     },
     "navigation": {
@@ -900,6 +1321,16 @@
         },
         "forward": {
           "title": "ໄປໜ້າຕໍ່ໄປ"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "ການວາງຕຳແໜ່ງ",
+          "description": "ບ່ອນທີ່ປຸ່ມຍ້ອນກັບ ແລະ ຍ້ອນໜ້າຢູ່. pear-desktop ໄດ້ວາງມັນໄວ້ທາງຂວາຂອງແຖບເທິງ.",
+          "options": {
+            "left": "ແຖບເທິງ, ທາງຊ້າຍ",
+            "right": "ແຖບເທິງ, ທາງຂວາ"
+          }
         }
       }
     },
@@ -922,9 +1353,64 @@
         },
         "priority": "ລຳດັບຄວາມສຳຄັນຂອງການແຈ້ງເຕືອນ",
         "toast-style": "ຮູບແບບ Toast",
-        "unpause-notification": "ສະແດງການແຈ້ງເຕືອນເມື່ອກັບມາຫຼິ້ນຕໍ່"
+        "unpause-notification": "ສະແດງການແຈ້ງເຕືອນເມື່ອກັບມາຫຼິ້ນຕໍ່",
+        "title": "ການແຈ້ງເຕືອນ…"
       },
-      "name": "ການແຈ້ງເຕືອນ"
+      "name": "ການແຈ້ງເຕືອນ",
+      "settings": {
+        "unpauseNotification": {
+          "label": "ແຈ້ງເຕືອນເມື່ອເລີ່ມໃຊ້ງານຄືນເຊັ່ນກັນ"
+        },
+        "urgency": {
+          "label": "ຄວາມສຳຄັນ",
+          "description": "ສະເພາະ Linux: ລະດັບຄວາມເດັ່ນທີ່ໜ້າເດັສທັອບສະແດງອອກ.",
+          "options": {
+            "low": "ຕ່ຳ",
+            "normal": "ປົກກະຕິ",
+            "critical": "ສູງ"
+          }
+        },
+        "interactive": {
+          "label": "ປຸ່ມຫຼິ້ນສື່",
+          "description": "Windows ແລະ macOS: ປຸ່ມກ່ອນໜ້າ, ຫຼິ້ນ/ຢຸດຊົ່ວຄາວ ແລະ ຕໍ່ໄປໃນການແຈ້ງເຕືອນ."
+        },
+        "refreshOnPlayPause": {
+          "label": "ອັບເດດຫຼັງຈາກຫຼິ້ນ/ຢຸດຊົ່ວຄາວຈາກການແຈ້ງເຕືອນ",
+          "description": "ສະແດງມັນອີກຄັ້ງດ້ວຍປຸ່ມທີ່ກົງກັນຂ້າມຫຼັງຈາກໃຊ້ປຸ່ມຫຼິ້ນ/ຢຸດຊົ່ວຄາວຂອງມັນ."
+        },
+        "toastStyle": {
+          "label": "ຮູບແບບ Toast",
+          "description": "ຮູບຮ່າງຂອງການແຈ້ງເຕືອນທີ່ມີປຸ່ມ.",
+          "options": {
+            "logo": "ລໂກ",
+            "banner_centered_top": "ແບນເນີໃນສູນກາງດ້ານເທິງ",
+            "hero": "Hero",
+            "banner_top_custom": "Banner ທາງເທິງແບບສັ່ງສ້າງ",
+            "banner_centered_bottom": "Banner ຢູ່ກາງດ້ານລຸ່ມ",
+            "banner_bottom": "Banner ດ້ານລຸ່ມ",
+            "legacy": "Legacy"
+          }
+        },
+        "trayControls": {
+          "label": "ເປີດ ແລະ ປິດມັນຈາກ tray",
+          "description": "ການຄລິກທີ່ໄອຄອນ tray ຈະສະແດງ ຫຼື ຊ້າສຽງແຈ້ງການ; ການຄລິກສອງຄັ້ງຈະສະແດງ ຫຼື ຊ້າສຽງປ່ອງຢ້ຽມ."
+        },
+        "hoverControls": {
+          "label": "ຕົວຫຼິ້ນຂະໜາດນ້ອຍເມື່ອເນັ້ນໄອຄອນ tray",
+          "description": "ເນັ້ນໄອຄອນ tray ເພື່ອເບິ່ງຮູບປະກອບ ແລະ ປຸ່ມຄວບຄຸມເພງກ່ອນໜ້າ, ຫຼິ້ນ/ຢຸດຊົ່ວຄາວ ແລະ ເພງຕໍ່ໄປ."
+        },
+        "hideButtonText": {
+          "label": "ຊ້າສຽງຂໍ້ຄວາມປຸ່ມ",
+          "description": "Windows: ສະແດງພຽງແຕ່ໄອຄອນເທິງປຸ່ມຂອງແຈ້ງການ."
+        }
+      },
+      "playing": "ກຳລັງຫຼິ້ນ",
+      "buttons": {
+        "previous": "ເພງກ່ອນໜ້າ",
+        "play": "ຫຼິ້ນ",
+        "pause": "ຢຸດຊົ່ວຄາວ",
+        "next": "ເພງຕໍ່ໄປ"
+      }
     },
     "performance-improvement": {
       "description": "ປັບປຸງປະສິດທິພາບໂດຍການເປີດໃຊ້ງານສະຄຣິບທົດລອງ",
@@ -935,25 +1421,11 @@
       "menu": {
         "always-on-top": "ຢູ່ເທິງສຸດສະເໝີ",
         "hotkey": {
-          "label": "ຄີລັດ",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "ຄີລັດ"
-            },
-            "label": "ເລືອກຄີລັດເພື່ອເປີດ/ປິດ ຮູບຊ້ອນຮູບ",
-            "title": "ຄີລັດຮູບຊ້ອນຮູບ"
-          }
+          "label": "ຄີລັດ"
         },
         "save-window-position": "ບັນທຶກຕຳແໜ່ງໜ້າຕ່າງ",
         "save-window-size": "ບັນທຶກຂະໜາດໜ້າຕ່າງ",
-        "use-native-pip": "ໃຊ້ PiP ມາດຕະຖານຂອງບຣາວເຊີ",
-        "prompt": {
-          "title": "ພາບຊ້ອນພາບ",
-          "label": "ຕັ້ງຄ່າປຸ່ມລັດສຳລັບພາບຊ້ອນພາບ",
-          "keybind-options": {
-            "hotkey": "ປຸ່ມລັດເພື່ອເປີດ/ປິດພາບຊ້ອນພາບ"
-          }
-        }
+        "use-native-pip": "ໃຊ້ PiP ມາດຕະຖານຂອງບຣາວເຊີ"
       },
       "name": "ຮູບຊ້ອນຮູບ (PiP)",
       "templates": {
@@ -961,10 +1433,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "ຄີລັດ"
+          "label": "ຄີລັດ",
+          "description": "ໃຊ້ງານໄດ້ໃນຂະນະທີ່ປ່ອງຢ້ຽມຖືກເນັ້ນ."
         },
         "useNativePiP": {
-          "label": "ໃຊ້ PiP ມາດຕະຖານຂອງບຣາວເຊີ"
+          "label": "ໃຊ້ PiP ມາດຕະຖານຂອງບຣາວເຊີ",
+          "description": "ສະແດງພຽງແຕ່ວິດີໂອອອກມາ. ປິດຕົວເລືອກນີ້ເພື່ອຫົດປ່ອງຢ້ຽມທັງໝົດ, ລວມທັງປຸ່ມຄວບຄຸມ."
         },
         "alwaysOnTop": {
           "label": "ຢູ່ເທິງສຸດສະເໝີ"
@@ -980,42 +1454,31 @@
     "playback-speed": {
       "description": "ຟັງໄວ, ຟັງຊ້າ! ເພີ່ມແຖບເລື່ອນທີ່ຄວບຄຸມຄວາມໄວຂອງເພງ",
       "name": "ຄວາມໄວໃນການຫຼິ້ນ",
-      "templates": {
-        "button": "ຄວາມໄວ"
-      },
       "menu": {
         "no-preserves-pitch": "ປິດການຮັກສາ pitch"
-      }
+      },
+      "settings": {
+        "speed": {
+          "label": "ຄວາມໄວ"
+        },
+        "preservePitch": {
+          "label": "ຮັກສາສຽງດັງຄືເດີມ",
+          "description": "ປິດ: ສຽງທີ່ໄວກວ່າຈະສູງຂຶ້ນ, ຄືກັບແຜ່ນດິນ."
+        }
+      },
+      "title": "ຄວາມໄວການຫຼິ້ນ"
     },
     "precise-volume": {
       "description": "ຄວບຄຸມລະດັບສຽງໃຫ້ຊັດເຈນດ້ວຍລູກກິ້ງເມົາສ໌/ຄີລັດ, ພ້ອມ HUD ແລະ ຂັ້ນຕອນການປັບສຽງທີ່ກຳນົດເອງໄດ້",
       "menu": {
         "arrows-shortcuts": "ການຄວບຄຸມດ້ວຍປຸ່ມລູກສອນພາຍໃນ",
-        "custom-volume-steps": "ຕັ້ງຄ່າຂັ້ນຕອນການປັບສຽງແບບກຳນົດເອງ",
-        "global-shortcuts": "ຄີລັດທົ່ວໂລກ"
+        "open": "ການຕັ້ງລະດັບສຽງ…"
       },
       "name": "ລະດັບສຽງທີ່ຊັດເຈນ",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "ຫຼຸດລະດັບສຽງ",
-            "increase": "ເພີ່ມລະດັບສຽງ"
-          },
-          "label": "ເລືອກຄີລັດທົ່ວໂລກສຳລັບລະດັບສຽງ:",
-          "title": "ຄີລັດລະດັບສຽງທົ່ວໂລກ"
-        },
-        "volume-steps": {
-          "label": "ເລືອກຂັ້ນຕອນການເພີ່ມ/ຫຼຸດ ລະດັບສຽງ",
-          "title": "ຂັ້ນຕອນລະດັບສຽງ"
-        }
-      },
       "settings": {
         "steps": {
           "label": "ຂັ້ນຕອນລະດັບສຽງ"
         },
-        "arrows-shortcut": "ປຸ່ມລັດລູກສອນ",
-        "shortcut-up": "ປຸ່ມລັດທົ່ວໄປ: ເພີ່ມສຽງ",
-        "shortcut-down": "ປຸ່ມລັດທົ່ວໄປ: ຫຼຸດສຽງ",
         "arrowsShortcut": {
           "label": "ປຸ່ມລັດລູກສອນ"
         },
@@ -1024,25 +1487,30 @@
         },
         "volumeDown": {
           "label": "ປຸ່ມລັດທົ່ວໄປ: ຫຼຸດສຽງ"
+        },
+        "wheel": {
+          "label": "ເລື່ອນເທິງຕົວຫຼິ້ນເພື່ອປ່ຽນລະດັບສຽງ"
+        },
+        "showHud": {
+          "label": "ສະແດງລະດັບສຽງໃນຂະນະທີ່ປ່ຽນ"
+        },
+        "savedVolume": {
+          "label": "ລະດັບສຽງທີ່ບັນທຶກໄວ້"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "ຄຸນນະພາບປັດຈຸບັນ: {{quality}}",
-            "message": "ເລືອກຄຸນນະພາບວິດີໂອ:",
-            "title": "ເລືອກຄຸນນະພາບວິດີໂອ"
-          }
-        }
-      },
       "description": "ອະນຸຍາດໃຫ້ປ່ຽນຄຸນນະພາບວິດີໂອດ້ວຍປຸ່ມເທິງໜ້າວິດີໂອ",
       "name": "ຕົວປ່ຽນຄວາມລະອຽດວິດີໂອ",
       "renderer": {
         "quality-settings-button": {
           "label": "ເປີດຕົວປ່ຽນຄຸນນະພາບເຄື່ອງຫຼິ້ນ"
         }
+      },
+      "popover": {
+        "heading": "ຄຸນນະພາບ",
+        "auto": "ອັດຕະໂນມັດ",
+        "unavailable": "ບໍ່ມີໃຫ້ໃຊ້ສຳລັບເພງນີ້"
       }
     },
     "scrobbler": {
@@ -1050,80 +1518,93 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "ຢືນຢັນຕົວຕົນກັບ Last.fm ບໍ່ສຳເລັດ\nເຊື່ອງປັອບອັບຈົນກວ່າຈະເລີ່ມລະບົບໃໝ່.",
             "title": "ການຢືນຢັນຕົວຕົນຫຼົ້ມເຫຼວ"
+          },
+          "not-authorized": {
+            "message": "Pear Desktop ບໍ່ໄດ້ຮັບການອະນຸຍາດໃນ Last.fm",
+            "detail": "ການສົ່ງຂໍ້ມູນການຟັງໄປຫາ Last.fm ຈະຍັງປິດຢູ່ຈົນກວ່າທ່ານອະນຸຍາດ. ປິດແລ້ວເປີດຕົວເລືອກ Last.fm ເພື່ອລອງໃໝ່."
           }
-        },
-        "invalid-regex": {
-          "title": "regular expression ບໍ່ຖືກຕ້ອງ",
-          "message": "regular expression ໃນແຖວ {{line}} ບໍ່ຖືກຕ້ອງ: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "ການຕັ້ງຄ່າ Last.fm API"
-        },
-        "listenbrainz": {
-          "token": "ປ້ອນໂທເຄັນຜູ້ໃຊ້ ListenBrainz",
-          "api-root": "ListenBrainz API URL"
-        },
         "scrobble-alternative-artist": "ໃຊ້ສິລະປິນທາງເລືອກ",
         "scrobble-alternative-title": "ໃຊ້ຫົວຂໍ້ທາງເລືອກ",
         "scrobble-other-media": "ບັນທຶກປະຫວັດສື່ທາງເລືອກອື່ນ",
         "regex-filters": "ຕົວກັ່ນຕອງ regular expression",
         "use-musicbrainz": "ໃຊ້ MusicBrainz ເພື່ອແກ້ໄຂ metadata",
-        "musicbrainz-email": "ອີເມວຕິດຕໍ່ MusicBrainz"
+        "musicbrainz-email": "ອີເມວຕິດຕໍ່ MusicBrainz",
+        "toggle-lastfm": "ປ່ຽນ Last.fm",
+        "toggle-listenbrainz": "ປ່ຽນ ListenBrainz",
+        "open-settings": "ການຕັ້ງ Scrobbler"
       },
       "name": "ຕົວບັນທຶກປະຫວັດການຟັງ (Scrobbler)",
-      "prompt": {
-        "lastfm": {
-          "api-key": "Last.fm API key",
-          "api-secret": "Last.fm API secret"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "ປ້ອນໂທເຄັນຜູ້ໃຊ້ ListenBrainz ຂອງທ່ານ:",
-            "title": "ListenBrainz token"
-          },
-          "api-root": {
-            "label": "ໃສ່ URL ພື້ນຖານຂອງ API:",
-            "title": "ListenBrainz API URL"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "ໃສ່ regex ໜຶ່ງອັນຕໍ່ແຖວ:"
-        },
-        "musicbrainz-email": {
-          "title": "ອີເມວຕິດຕໍ່ MusicBrainz",
-          "label": "ໃສ່ອີເມວສຳລັບ MusicBrainz API:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "Last.fm API URL",
-        "musicbrainz-email-description": "ໃຊ້ເປັນຂໍ້ມູນຕິດຕໍ່ສຳລັບ MusicBrainz API; ຈຳເປັນສຳລັບການແກ້ໄຂ metadata ຂອງ MusicBrainz"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "ການເປີດໃຊ້ຈະເປີດປ່ອງຢ້ຽມ Last.fm ເພື່ອອະນຸຍາດ Pear Desktop."
+        },
+        "lastfmSessionKey": {
+          "label": "ຊຸດການເຊື່ອມຕໍ່ Last.fm",
+          "description": "ຖືກຕື່ມເຂົ້າຫຼັງຈາກອະນຸຍາດແລ້ວ. ລຶບເພື່ອອະນຸຍາດຄືນໃໝ່ (ຕົວຢ່າງ: ບັນຊີອື່ນ)."
+        },
+        "lastfmApiKey": {
+          "label": "ກຸນຊີ່ API ຂອງ Last.fm"
+        },
+        "lastfmSecret": {
+          "label": "ລະຫັດລັບ API ຂອງ Last.fm"
+        },
+        "lastfmApiRoot": {
+          "label": "ຮູດ API ຂອງ Last.fm"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "ໂທເຄັນຜູ້ໃຊ້ ListenBrainz",
+          "description": "ຈາກ listenbrainz.org/settings."
+        },
+        "listenbrainzApiRoot": {
+          "label": "ຮູດ API ຂອງ ListenBrainz",
+          "description": "ປ່ຽນເປັນເຊີບເວີທີ່ຕັ້ງຂຶ້ນເອງທີ່ສາມາດໃຊ້ງານໄດ້."
+        },
+        "scrobbleOtherMedia": {
+          "label": "ບັນທຶກການຟັງວິດີໂອອື່ນໆ",
+          "description": "ຍັງບັນທຶກການຟັງພອດຄາສະ ແລະ ໄຟລ໌ທີ່ຜູ້ໃຊ້ອັບໂຫຼດ, ບໍ່ພຽງແຕ່ເພງ ແລະ ວິດີໂອເພງທາງການເທົ່ານັ້ນ."
+        },
+        "alternativeTitles": {
+          "label": "ໃຊ້ຊື່ທາງເລືອກ",
+          "description": "ເລືອກໃຊ້ຊື່ທາງເລືອກຂອງ \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 ຖ້າມີ (ຕົວຢ່າງ: ຊື່ຕາມບົດເດີມ)."
+        },
+        "alternativeArtist": {
+          "label": "ໃຊ້ຊື່ນັກສະແດງທີ່ເປັນມາດຕະຖານ",
+          "description": "ເລືອກໃຊ້ແທັກທຳອິດຂອງເພງເປັນຊື່ນັກສະແດງ (ຕົວຢ່າງ: “DECO*27” ແທນທີ່ “DECO*27 & marasy”)."
+        },
+        "customRegexFilters": {
+          "label": "ຕົວກອງຊື່ເພງ ແລະ ຊື່ນັກສະແດງ",
+          "description": "ສຳນວນປົກກະຕິຈະຖືກຖອນອອກຈາກທັງຊື່ເພງ ແລະ ຊື່ນັກສະແດງກ່ອນການສະກຣອບເບິນ. ສຳນວນທີ່ບໍ່ສາມາດປະກອບໄດ້ຈະຖືກຂ້າມ."
+        },
+        "useMusicBrainz": {
+          "label": "ກວດສອບກັບ MusicBrainz",
+          "description": "ຊອກຫາເພງໃນ MusicBrainz ແລະ ສະກຣອບເບິນຊື່ເພງ ແລະ ຊື່ນັກສະແດງຂອງມັນ. ຜົນລັບຈະຖືກເກັບໄວ້ໃນຄາຊ; ເຊີບເວີທີ່ຊ້າຈະບໍ່ເຮັດໃຫ້ການສະກຣອບເບິນຖືກຖືກຢຸດເດີມນານ."
+        },
+        "musicBrainzEmail": {
+          "label": "ອີເມວຕິດຕໍ່ຂອງ MusicBrainz",
+          "description": "MusicBrainz ຂໍໃຫ້ຜູ້ໃຊ້ API ຊັບຮ້ອຍຕົນເອງດ້ວຍທີ່ຢູ່ຕິດຕໍ່.",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "ອະນຸຍາດ Pear Desktop ໃນ Last.fm"
       }
     },
     "shortcuts": {
       "description": "ອະນຸຍາດໃຫ້ຕັ້ງຄ່າຄີລັດທົ່ວໂລກສຳລັບການຫຼິ້ນ (ຫຼິ້ນ/ຢຸດ/ຕໍ່ໄປ/ກ່ອນໜ້າ) ແລະ ປິດການໃຊ້ງານ media OSD ໂດຍການຂຽນທັບປຸ່ມສື່, ເປີດໃຊ້ Ctrl/CMD + F ເພື່ອຄົ້ນຫາ, ເປີດໃຊ້ການຮອງຮັບ Linux MPRIS ສຳລັບປຸ່ມສື່ ແລະ ຄີລັດແບບກຳນົດເອງສຳລັບຜູ້ໃຊ້ຂັ້ນສູງ",
       "menu": {
-        "override-media-keys": "ຂຽນທັບປຸ່ມສື່",
         "set-keybinds": "ຕັ້ງຄ່າການຄວບຄຸມເພງທົ່ວໂລກ"
       },
       "name": "ຄີລັດ (& MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "ຕໍ່ໄປ",
-            "play-pause": "ຫຼິ້ນ / ຢຸດຊົ່ວຄາວ",
-            "previous": "ກ່ອນໜ້າ"
-          },
-          "label": "ເລືອກຄີລັດທົ່ວໂລກສຳລັບຄວບຄຸມເພງ:",
-          "title": "ຄີລັດທົ່ວໂລກ"
-        }
-      },
       "settings": {
-        "global-keybinds": "ປຸ່ມລັດທົ່ວໄປ (ໃຊ້ໄດ້ທົ່ວແອັບ)",
-        "local-keybinds": "ປຸ່ມລັດພາຍໃນ (ໃຊ້ໄດ້ສະເພາະເມື່ອໜ້າຕ່າງຢູ່ໃນໂຟກັສ)",
         "playPause": {
           "label": "ຫຼິ້ນ / ຢຸດຊົ່ວຄາວ"
         },
@@ -1143,19 +1624,39 @@
           "label": "ກ່ອນໜ້າ"
         },
         "overrideMediaKeys": {
-          "label": "ຂຽນທັບປຸ່ມສື່"
+          "label": "ຂຽນທັບປຸ່ມສື່",
+          "description": "ຫຼິ້ນ/ຢຸດຊົ່ວຄາວ; ກຸນປຸ່ມເພງຕໍ່ໄປ ແລະ ເພງກ່ອນໜ້າ ຈະຄວບຄຸມແອັບນີ້ໄດ້ເຖິງແມ່ນວ່າມີເຄື່ອງຫຼິ້ນອື່ນໄດ້ຮັບກຸນປຸ່ມເຫຼົ່ານັ້ນກໍຕາມ."
+        },
+        "volumeUp": {
+          "label": "ເພີ່ມລະດັບສຽງ"
+        },
+        "volumeDown": {
+          "label": "ຫຼຸດລະດັບສຽງ"
+        },
+        "like": {
+          "label": "ມັກເພງປັດຈຸບັນ"
+        },
+        "showWindow": {
+          "label": "ສະແດງປ່ອງຢ້ຽມ"
+        },
+        "dislike": {
+          "label": "ບໍ່ມັກເພງປັດຈຸບັນ"
+        },
+        "localLike": {
+          "label": "ມັກເພງປັດຈຸບັນ"
+        },
+        "localDislike": {
+          "label": "ບໍ່ມັກເພງປັດຈຸບັນ"
         }
+      },
+      "status": {
+        "not-registered": "ບໍ່ສາມາດລົງທະບຽນ {{keys}} ໄດ້ (ບໍ່ຖືກຕ້ອງ ຫຼື ຖືກໃຊ້ໂດຍແອັບອື່ນ)"
       }
-    },
-    "skip-disliked-songs": {
-      "description": "ຂ້າມເພງທີ່ບໍ່ຖືກໃຈ",
-      "name": "ຂ້າມເພງທີ່ບໍ່ຖືກໃຈ"
     },
     "skip-silences": {
       "description": "ຂ້າມຊ່ວງທີ່ບໍ່ມີສຽງໃນເພງໂດຍອັດຕະໂນມັດ",
       "name": "ຂ້າມຊ່ວງທີ່ບໍ່ມີສຽງ",
       "settings": {
-        "only-skip-beginning": "ຂ້າມຄວາມງຽບສະເພາະຕອນເລີ່ມຕົ້ນເພງ",
         "onlySkipBeginning": {
           "label": "ຂ້າມຄວາມງຽບສະເພາະຕອນເລີ່ມຕົ້ນເພງ"
         }
@@ -1165,7 +1666,6 @@
       "description": "ຂ້າມສ່ວນທີ່ບໍ່ແມ່ນເພງໂດຍອັດຕະໂນມັດ ເັຊ່ນ ອິນໂທຣ/ເອົາໂທຣ ຫຼື ສ່ວນຂອງມິວສິກວິດີໂອທີ່ບໍ່ມີການຫຼິ້ນເພງ",
       "name": "SponsorBlock",
       "settings": {
-        "categories": "ສ່ວນທີ່ຈະຂ້າມ",
         "category": {
           "sponsor": "ສະປອນເຊີ",
           "intro": "ຕອນເລີ່ມ",
@@ -1174,27 +1674,45 @@
           "selfpromo": "ໂຄສະນາຕົນເອງ",
           "music_offtopic": "ສ່ວນທີ່ບໍ່ແມ່ນເພງ"
         },
-        "api-url": "URL API",
         "sponsor": {
-          "label": "ສະປອນເຊີ"
+          "label": "ສະປອນເຊີ",
+          "description": "ການໂຄສະນາທີ່ຈ່າຍເງິນ."
         },
         "intro": {
-          "label": "ຕອນເລີ່ມ"
+          "label": "ຕອນເລີ່ມ",
+          "description": "ພາບເຄື່ອນໄຫວໃນຊ່ວງພັກ ແລະ ພາບເປີດຕົວ."
         },
         "outro": {
-          "label": "ຕອນຈົບ"
+          "label": "ຕອນຈົບ",
+          "description": "ໜ້າສະໝັກສິດ ແລະ ຊື່ຄະນະງານ."
         },
         "interaction": {
-          "label": "ເຕືອນໃຫ້ປະຕິສຳພັນ"
+          "label": "ເຕືອນໃຫ້ປະຕິສຳພັນ",
+          "description": "“ກົດມັກ ແລະ ກົດຕິດຕາມ”."
         },
         "selfpromo": {
-          "label": "ໂຄສະນາຕົນເອງ"
+          "label": "ໂຄສະນາຕົນເອງ",
+          "description": "ສິນຄ້າ, ການບໍລິຈາກ ແລະ ການກ່າວຂຶ້ນຮອງຮັບ."
         },
         "music_offtopic": {
-          "label": "ສ່ວນທີ່ບໍ່ແມ່ນເພງ"
+          "label": "ສ່ວນທີ່ບໍ່ແມ່ນເພງ",
+          "description": "ສຽງເວົ້າ, ສາກສັ້ນ ແລະ ສຽງເປີດໃນວິດີໂອເພງ."
         },
         "apiURL": {
-          "label": "URL API"
+          "label": "URL API",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "ຕົວຢ່າງລ່ວງໜ້າ ແລະ ສະຫຼຸບ",
+          "description": "ຕົວຢ່າງຂອງສິ່ງທີ່ຈະມາເຖິງ."
+        },
+        "filler": {
+          "label": "ເລື່ອງເລັ່ງທີ່ບໍ່ກ່ຽວຂ້ອງ",
+          "description": "ເລື່ອງຕະຫຼົກ ແລະ ເລື່ອງເລັ່ງທີ່ຜິດຫົວຂໍ້."
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "ສ່ວນຕ່າງໆໃນໂປຣແກຣມທີ່ສະແດງເທິງແຖບຄວາມຄືບໜ້າ",
+          "description": "ທາສີໃສ່ສ່ວນທີ່ໂຫຼດມາເທິງແຖບຊອກຫາ, ໂດຍໃຊ້ສີຕາມແຕ່ລະປະເພດ."
         }
       }
     },
@@ -1205,170 +1723,6 @@
         "not-found": "⚠️ ບໍ່ພົບເນື້ອເພງສຳລັບເພງນີ້."
       },
       "menu": {
-        "convert-chinese-character": {
-          "label": "ແປງຕົວອັກສອນຈີນ",
-          "submenu": {
-            "disabled": {
-              "label": "ປິດໃຊ້ງານ",
-              "tooltip": "ປິດການແປງຕົວອັກສອນຈີນ"
-            },
-            "simplified-to-traditional": {
-              "label": "ຕົວຫຍໍ້ເປັນຕົວເຕັມ",
-              "tooltip": "ແປງຕົວອັກສອນຈີນຕົວຫຍໍ້ເປັນຕົວອັກສອນຈີນຕົວເຕັມ"
-            },
-            "traditional-to-simplified": {
-              "label": "ຕົວເຕັມເປັນຕົວຫຍໍ້",
-              "tooltip": "ແປງຕົວອັກສອນຈີນຕົວເຕັມເປັນຕົວອັກສອນຈີນຕົວຫຍໍ້"
-            }
-          },
-          "tooltip": "ແປງຕົວອັກສອນຈີນເປັນແບບຕົວເຕັມ ຫຼື ຕົວຫຍໍ້"
-        },
-        "default-text-string": {
-          "label": "ຕົວອັກສອນເລີ່ມຕົ້ນລະຫວ່າງເນື້ອເພງ",
-          "tooltip": "ເລືອກຕົວອັກສອນເລີ່ມຕົ້ນເພື່ອໃຊ້ສຳລັບຊ່ອງຫວ່າງລະຫວ່າງເນື້ອເພງ"
-        },
-        "line-effect": {
-          "label": "ເອັບເຟັກແຖວ",
-          "submenu": {
-            "fancy": {
-              "label": "ສວຍງາມ",
-              "tooltip": "ໃຊ້ເອັບເຟັກຂະໜາດໃຫຍ່ແບບແອັບໃນແຖວປັດຈຸບັນ"
-            },
-            "focus": {
-              "label": "ໂຟກັສ",
-              "tooltip": "ເຮັດໃຫ້ສະເພາະແຖວປັດຈຸບັນເປັນສີຂາວ"
-            },
-            "offset": {
-              "label": "ເຍື້ອງ",
-              "tooltip": "ເຍື້ອງແຖວປັດຈຸບັນໄປທາງຂວາ"
-            },
-            "scale": {
-              "label": "ປັບຂະໜາດ",
-              "tooltip": "ປັບຂະໜາດແຖວປັດຈຸບັນ"
-            }
-          },
-          "tooltip": "ເລືອກເອັບເຟັກທີ່ຈະໃຊ້ກັບແຖວປັດຈຸບັນ"
-        },
-        "precise-timing": {
-          "label": "ເຮັດໃຫ້ເນື້ອເພງກົງກັບສຽງຢ່າງສົມບູນ",
-          "tooltip": "ຄຳນວນການສະແດງຜົນຂອງແຖບຕໍ່ໄປເປັນມິລລິວິນາທີ (ອາດຈະມີຜົນກະທົບຕໍ່ປະສິດທິພາບເລັກໜ້ອຍ)"
-        },
-        "preferred-provider": {
-          "label": "ຜູ້ໃຫ້ບໍລິການທີ່ຕ້ອງການ",
-          "none": {
-            "label": "ບໍ່ມີ",
-            "tooltip": "ບໍ່ມີຜູ້ໃຫ້ບໍລິການທີ່ຕ້ອງການ"
-          },
-          "tooltip": "ເລືອກຜູ້ໃຫ້ບໍລິການເລີ່ມຕົ້ນທີ່ຕ້ອງການໃຊ້"
-        },
-        "romanization": {
-          "label": "ແປງເນື້ອເພງເປັນພາສາລາຕິນ (Romanize)",
-          "tooltip": "ຖ້າເນື້ອເພງເປັນພາສາອື່ນ, ພະຍາຍາມສະແດງເປັນເວີຊັນພາສາລາຕິນ."
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "ສະແດງເນື້ອເພງເຖິງແມ່ນວ່າຈະບໍ່ຊັດເຈນ",
-          "tooltip": "ຖ້າບໍ່ພົບເພງ, ປລັກອິນຈະລອງໃໝ່ດ້ວຍຄຳຄົ້ນຫາອື່ນ.\nຜົນໄດ້ຮັບຈາກຄວາມພະຍາຍາມຄັ້ງທີສອງອາດຈະບໍ່ຊັດເຈນ."
-        },
-        "show-time-codes": {
-          "label": "ສະແດງລະຫັດເວລາ",
-          "tooltip": "ສະແດງລະຫັດເວລາຢູ່ຂ້າງເນື້ອເພງ"
-        },
-        "lyrics-font-size": {
-          "label": "ຂະໜາດຟອນເນື້ອເພງ",
-          "submenu": {
-            "small": {
-              "label": "ນ້ອຍ",
-              "tooltip": "ໃຊ້ຂະໜາດເນື້ອເພງທີ່ກະທັດຮັດກວ່າ"
-            },
-            "medium": {
-              "label": "ກາງ",
-              "tooltip": "ໃຊ້ຂະໜາດເນື້ອເພງທີ່ສົມດຸນ"
-            },
-            "large": {
-              "label": "ໃຫຍ່",
-              "tooltip": "ໃຊ້ຂະໜາດເນື້ອເພງໃຫຍ່ແບບເດີມ"
-            }
-          },
-          "tooltip": "ເລືອກວ່າຂໍ້ຄວາມເນື້ອເພງຄວນມີຂະໜາດໃຫຍ່ປານໃດ"
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "ໃຊ້ເນື້ອເພງ YTM ໂດຍບໍ່ຜ່ານ proxy",
-          "tooltip": "ຂ້າມ proxy ການທ່ອງ YTM ແລະ ເອີ້ນ \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 ໂດຍກົງໂດຍໃຊ້ເຊສຊັນທີ່ຢືນຢັນແລ້ວຂອງແອັບ. ເປັນປະໂຫຍດຖ້າທ່ານໄວ້ໃຈເຄືອຂ່າຍ/ພາກພື້ນຂອງທ່ານທີ່ອະນຸຍາດໃຫ້ເອີ້ນທ່ອງໂດຍກົງ."
-        },
-        "translation": {
-          "label": "ການແປເນື້ອເພງ",
-          "tooltip": "ແປເນື້ອເພງ ແລະ ສະແດງຜົນການແປເປັນແຕ່ລະແຖວເພື່ອສະແດງ.",
-          "enabled": {
-            "label": "ເປີດໃຊ້ການແປ",
-            "tooltip": "ສະແດງແຖວທີ່ແປແລ້ວຢູ່ກ້ອງແຕ່ລະແຖວເນື້ອເພງຕົ້ນສະບັບ."
-          },
-          "provider": {
-            "label": "ຜູ້ໃຫ້ບໍລິການ",
-            "tooltip": "ບໍລິການທີ່ຈະໃຊ້ສຳລັບການແປ."
-          },
-          "target-language": {
-            "label": "ພາສາເປົ້າໝາຍ",
-            "tooltip": "ພາສາທີ່ຈະແປເນື້ອເພງໄປເປັນ."
-          },
-          "configure": {
-            "label": "ຕັ້ງຄ່າ API key ແລະ model…",
-            "tooltip": "ຕັ້ງຄ່າຕົວເລືອກການແປສະເພາະຜູ້ໃຫ້ບໍລິການ."
-          },
-          "clear-cache": {
-            "label": "ລຶບແຄຊການແປ",
-            "tooltip": "ລຶບການແປທີ່ເກັບໃນແຄຊທັງໝົດທີ່ເກັບໄວ້ໃນດິສ."
-          },
-          "providers": {
-            "shared": {
-              "api-key": "ກະແຈ API",
-              "model": "ໂມເດລ"
-            },
-            "openai-compatible": {
-              "name": "OpenAI ທີ່ເຂົ້າກັນໄດ້",
-              "prompt-title": "ການຕັ້ງຄ່າທີ່ເຂົ້າກັນໄດ້ກັບ OpenAI",
-              "prompt-label": "ໃຊ້ເຊີບເວີທີ່ເຂົ້າກັນໄດ້ກັບ OpenAI, ລວມທັງ Ollama (base URL http://127.0.0.1:11434/v1, API mode auto ຫຼື chat-completions).",
-              "base-url": "URL ພື້ນຖານ",
-              "api-mode": "ໂໝດ API (responses / auto / chat-completions)"
-            },
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-title": "ການຕັ້ງຄ່າ Anthropic",
-              "prompt-label": "ໃຊ້ Anthropic Messages API ແບບພື້ນເມືອງ."
-            },
-            "gemini": {
-              "name": "Google Gemini",
-              "prompt-title": "ການຕັ້ງຄ່າ Gemini",
-              "prompt-label": "ໃຊ້ Generative Language API ຂອງ Google (generateContent)."
-            },
-            "local-cli": {
-              "name": "CLI ທ້ອງຖິ່ນ",
-              "prompt-title": "ການຕັ້ງຄ່າ CLI ທ້ອງຖິ່ນ",
-              "prompt-label": "ໃຊ້ Claude Code, Codex ຫຼື Gemini CLI ທີ່ເຂົ້າສູ່ລະບົບໃນເຄື່ອງແລ້ວ. ຄຳສັ່ງແລະໂມເດລຈະເປັນອັດຕະໂນມັດ; CLI ຈະໃຊ້ຄ່າເລີ່ມຕົ້ນທີ່ເຂົ້າສູ່ລະບົບຂອງຕົນເອງ.",
-              "engine": "CLI ທ້ອງຖິ່ນ",
-              "engine-claude": "Claude Code",
-              "engine-codex": "Codex",
-              "engine-gemini": "Gemini CLI",
-              "command": "ຄຳສັ່ງ",
-              "timeout": "ວິນາທີການໝົດເວລາ (15-600)"
-            },
-            "google-translate": {
-              "name": "Google Translate",
-              "prompt-title": "ການຕັ້ງຄ່າ Google Translate",
-              "prompt-label": "ໃຊ້ປາຍທາງ Google Translate ຟຣີທີ່ບໍ່ເປັນທາງການ. ບໍ່ຈຳເປັນຕ້ອງມີ API key, ແຕ່ Google ອາດຈຳກັດອັດຕາການໃຊ້.",
-              "host": "ໂຮສ"
-            }
-          }
-        },
-        "show-custom-search-button": {
-          "label": "ສະແດງປຸ່ມຄົ້ນຫາກຳນົດເອງ",
-          "tooltip": "ສະແດງປຸ່ມຄົ້ນຫາໃນຕົວເລືອກເນື້ອເພງ ທີ່ຊ່ວຍໃຫ້ທ່ານປ່ຽນຄຳຄົ້ນຫາ ແລະ ສິລະປິນສຳລັບເພງປັດຈຸບັນ."
-        },
-        "provider-priority": {
-          "tooltip": "ຜູ້ໃຫ້ບໍລິການຈະຖືກລອງຕາມລຳດັບນີ້: ຜູ້ໃຫ້ບໍລິການທຳອິດທີ່ມີເນື້ອເພງສຳລັບເພງປັດຈຸບັນຈະຖືກເລືອກ. ໃຊ້ລູກສອນເພື່ອຈັດລຳດັບໃໝ່."
-        },
-        "prefer-synced": {
-          "tooltip": "ເລືອກຜູ້ໃຫ້ບໍລິການທຳອິດໃນລາຍການທີ່ມີເນື້ອເພງຊິງເວລາ ແທນທີ່ຈະເລືອກຜູ້ທຳອິດທີ່ມີເນື້ອເພງໃດໆ."
-        },
         "previous-provider": {
           "tooltip": "ຜູ້ໃຫ້ບໍລິການກ່ອນໜ້າ"
         },
@@ -1383,9 +1737,6 @@
         },
         "unstar-provider": {
           "tooltip": "ຢຸດປັກໝຸດຜູ້ໃຫ້ບໍລິການນີ້ໃສ່ເພງນີ້."
-        },
-        "use-priority-list": {
-          "tooltip": "ລອງຜູ້ໃຫ້ບໍລິການຕາມລຳດັບຂ້າງລຸ່ມ. ປິດຕົວນີ້ເພື່ອໃຫ້ເນື້ອເພງເປັນຕົວຕັດສິນແທນ: ຜູ້ໃຫ້ບໍລິການໃດທີ່ມີເນື້ອເພງດີທີ່ສຸດສຳລັບເພງຈະຖືກເລືອກ."
         }
       },
       "name": "ເນື້ອເພງທີ່ກົງກັບສຽງ",
@@ -1393,31 +1744,385 @@
         "fetching": "ກຳລັງດຶງຂໍ້ມູນ...",
         "normal": "ດຶງເນື້ອເພງຄືນໃໝ່"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - ເນື້ອເພງອາດຈະບໍ່ກົງກັນເນື່ອງຈາກໄລຍະເວລາບໍ່ກົງກັນ.",
-        "inexact": "⚠️ - ເນື້ອເພງສຳລັບເພງນີ້ອາດຈະບໍ່ຊັດເຈນ",
-        "instrumental": "⚠️ - ນີ້ແມ່ນເພງບັນເລງ"
-      },
       "settings": {
-        "precise-timing": "ການກຳນົດເວລາທີ່ແມ່ນຍຳ",
-        "show-inexact": "ສະແດງເນື້ອເພງທີ່ບໍ່ແມ່ນຍຳ",
-        "show-time-codes": "ສະແດງລະຫັດເວລາ",
-        "romanization": "ຖອດສຽງເນື້ອເພງເປັນໂຣມັນ",
-        "line-effect": "ຜົນກະທົບແຖວ",
-        "effect": {
-          "fancy": "ສວຍງາມ",
-          "scale": "ຂະໜາດ",
-          "offset": "ອອບເຊັດ",
-          "focus": "ໂຟກັສ"
+        "preferredProvider": {
+          "label": "ຜູ້ສະໜອງທີ່ມັກ",
+          "description": "ແກ້ໄຂການຕໍ່ສູ້ລະຫວ່າງຜູ້ສະໜອງທີ່ມີເນື້ອເພງລະອຽດເທົ່າກັນ; ອັນດັບປະເພດຍັງຄົງມີຜົນກ່ອນ.",
+          "options": {
+            "auto": "ທີ່ດີທີ່ສຸດທີ່ມີ",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "ມັກເນື້ອເພງຊິງເວລາ",
-        "provider-priority": "ລຳດັບຄວາມສຳຄັນຂອງຜູ້ໃຫ້ບໍລິການ",
-        "use-priority-list": "ໃຊ້ລາຍການລຳດັບຄວາມສຳຄັນ"
-      }
+        "lineEffect": {
+          "label": "ຜົນສະທ້ອນຂອງເສັ້ນປັດຈຸບັນ",
+          "options": {
+            "fancy": "ສະຫງ່າງາມ (ສ່ອງແສງ)",
+            "scale": "ສະເກລ",
+            "offset": "ການເລື່ອນ",
+            "focus": "ສຸມໃສ່ (ເຮັດໃຫ້ອັນອື່ນໆມົວ)"
+          }
+        },
+        "gapText": {
+          "label": "ຊ່ວງເພງດົນຕີພຽງເອງ",
+          "options": {
+            "dots": "ຈຸດເຄື່ອນໄຫວ",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "ຕັ້ງຄ່າຕາມໃຈ"
+          }
+        },
+        "showTimeCodes": {
+          "label": "ສະແດງລະຫັດເວລາ"
+        },
+        "offsetMs": {
+          "label": "ການເລື່ອນເວລາ",
+          "description": "ຄ່າບວກຈະສະແດງເສັ້ນກ່ອນໜ້າ."
+        },
+        "romanization": {
+          "label": "ຂຽນເນື້ອເພງເປັນພາສາລາຕິນ"
+        },
+        "convertChinese": {
+          "label": "ຕົວອັກສອນຈີນ",
+          "options": {
+            "off": "ຮັກສາຕາມເດີມ",
+            "s2t": "ຮູບແບບງ່າຍ → ຮູບແບບດັ້ງເດີມ",
+            "t2s": "ຮູບແບບດັ້ງເດີມ → ຮູບແບບງ່າຍ"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "ສະແດງເນື້ອເພງເຖິງແມ່ນວ່າຈະບໍ່ແມ່ນຕາມທີ່ຄົ້ນຫາ",
+          "description": "ລອງໃຊ້ການຄົ້ນຫາທີ່ຜ່ອນຜັນກວ່ານີ້ເບິ່ງ; ບາງຄັ້ງອາດຈະພົບກັບເພງໃນສະບັບອື່ນ."
+        },
+        "usePriorityList": {
+          "label": "ປະຕິບັດຕາມລຳດັບຜູ້ສະໜອງ",
+          "description": "ໃຊ້ລາຍການດ້ານລຸ່ມນີ້ແທນຜົນການຄົ້ນຫາທີ່ດີທີ່ສຸດ: ຜູ້ສະໜອງທຳອິດໃນລຳດັບທີ່ມີເນື້ອເພງຈະຖືກເລືອກ. ລຳດັບຜູ້ສະໜອງຈະຖືກຈັດຕາມຄຸນນະພາບຂອງຜົນການຄົ້ນຫາ (ເນື້ອເພງທີ່ຮຽບຮ້ອຍກັບຄຳ, ຮຽບຮ້ອຍກັບເວລາ, ບົດແປທາງການ) ແລະຜູ້ສະໜອງທີ່ຖືກເລືອກໄວ້ກ່ອນຈະຖືກໃຊ້ເພື່ອຕັດສິນໃນກໍລະນີທີ່ມີຄຸນນະພາບເທົ່າກັນ."
+        },
+        "providerPriority": {
+          "label": "ລຳດັບຜູ້ສະໜອງ",
+          "description": "ຈະລອງຕັ້ງແຕ່ເທິງລົງລຸ່ມຕາມລຳດັບ, ແລະ ຈະໃຊ້ເພື່ອຕັດສິນໃນກໍລະນີທີ່ມີຄະແນນເທົ່າກັນ. ຜູ້ໃຫ້ບໍລິການທີ່ບໍ່ມີຢູ່ໃນລາຍການຈະຖືກລອງຫຼັງສຸດ.",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "ການຕັ້ງໄລຍະເວລາແນວທີ່ແນ່ນອນ",
+          "description": "ສິ້ນສຸດແນວໜຶ່ງທີ່ເວລາສິ້ນສຸດຂອງມັນເອງ. ຖ້າປິດຢູ່, ມັນຈະຍັງຄົງເນັ້ນສີຈົນກວ່າແນວຕໍ່ໄປເລີ່ມ, ເຊິ່ງຊ່ວຍໃຫ້ຜູ້ໃຫ້ບໍລິການທີ່ມີການຕັ້ງໄລຍະເວລາຖືກຕັດສັ້ນມີຄວາມລື່ນລື່ນ."
+        },
+        "lyricsFontSize": {
+          "label": "ຂະໜາດຕົວອັກສອນເພງ",
+          "options": {
+            "small": "ນ້ອຍ",
+            "medium": "ກາງ",
+            "large": "ໃຫຍ່"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "ສະແດງການຄົ້ນຫາຕາມຄວາມຕ້ອງການ",
+          "description": "ປຸ່ມໃນຕົວເລືອກເນື້ອເພງເພື່ອຄົ້ນຫາດ້ວຍຊື່ເພງ ແລະ ຊື່ນັກຮ້ອງຂອງເພງປັດຈຸບັນຕາມທີ່ທ່ານຕ້ອງການ, ໂດຍຈະຈື່ຄ່າສຳລັບແຕ່ລະເພງ."
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "ເນື້ອເພງ \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 ໂດຍບໍ່ຜ່ານ proxy",
+          "description": "ດຶງເອົາເນື້ອເພງຂອງ \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 ໂດຍກົງ ແທນທີ່ຈະຜ່ານ proxy ສາທາລະນະສຳລັບການລອງເບິ່ງ. ຖ້າປິດຢູ່, ມັນຈະຖາມ proxy ກ່ອນ ແລະ ຈຶ່ງຫັນໄປໃຊ້ການຮ້ອງຂໍໂດຍກົງ."
+        },
+        "translationEnabled": {
+          "label": "ແປເນື້ອເພງ",
+          "description": "ແປເນື້ອເພງທີ່ສະແດງຢູ່ໃນໜ້າ Lyrics ແລະ ໃຫ້ API ຂອງແອັບແປຕາມຄຳຮ້ອງຂໍ."
+        },
+        "translationProvider": {
+          "label": "ຜູ້ໃຫ້ບໍລິການການແປ",
+          "options": {
+            "openai-compatible": "ສາມາດໃຊ້ງານໄດ້ຄືກັນກັບ OpenAI",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "Local CLI",
+            "google-translate": "Google Translate"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "ແປເປັນ",
+          "description": "ພາສາຂອງແອັບໂດຍປົກກະຕິ. ການແປເນື້ອເພງທີ່ຢູ່ໃນພາສານັ້ນແລ້ວຈະບໍ່ມີການປ່ຽນແປງ.",
+          "options": {
+            "auto": "ພາສາແອັບ",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "OpenAI-compatible base URL",
+          "description": "ເຊີບເວີໃດໆທີ່ສາມາດໃຊ້ກັບ OpenAI ໄດ້; ສະໜັບສະໜູນ /responses ແລະ /chat/completions."
+        },
+        "openaiApiKey": {
+          "label": "ລະຫັດ API"
+        },
+        "openaiModel": {
+          "label": "ແບບຈຳລອງ"
+        },
+        "openaiApiMode": {
+          "label": "ໂໝດ API",
+          "options": {
+            "auto": "ອັດຕະໂນມັດ",
+            "responses": "Responses API",
+            "chat-completions": "Chat completions"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "ລະຫັດ API Anthropic"
+        },
+        "anthropicModel": {
+          "label": "ແບບຈຳລອງ Anthropic"
+        },
+        "geminiApiKey": {
+          "label": "ລະຫັດ API Gemini"
+        },
+        "geminiModel": {
+          "label": "ແບບຈຳລອງ Gemini"
+        },
+        "localCliEngine": {
+          "label": "Local CLI",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "ຄຳສັ່ງ",
+          "description": "ໄຟລ໌ທີ່ສາມາດດຳເນີນການໄດ້ (ຄ່າເລີ່ມຕົ້ນ: ຄຳສັ່ງຂອງເຄື່ອງຈັກ)."
+        },
+        "localCliModel": {
+          "label": "ແບບຈຳລອງ",
+          "description": "ແບບຈຳລອງທີ່ເລືອກໃຊ້ ແລະ ສົ່ງໃຫ້ CLI."
+        },
+        "localCliTimeoutSeconds": {
+          "label": "ເວລາຈຳກັດ"
+        },
+        "googleTranslateHost": {
+          "label": "ເຮັດຕົວ Google Translate",
+          "description": "ເຮັດຕົວຕາມພາກພື້ນ ເຊັ່ນ translate.google.co.jp, ຫຼື ເຮັດຕົວສະທ້ອນ Google Translate ຂອງທ່ານເອງ."
+        },
+        "lyricsTypePriority": {
+          "label": "ລຳດັບປະເພດເນື້ອເພງ",
+          "description": "ເນື້ອເພງຈະຖືກເລືອກຕາມປະເພດໃນລຳດັບນີ້: ຜົນລັບແບບຄຳຕໍ່ຄຳຈະຖືກເລືອກກ່ອນຜົນລັບທີ່ຮັດຕາມເວລາ, ແລະຜົນລັບນັ້ນກໍຈະຖືກເລືອກກ່ອນບລັອກຂໍ້ຄວາມທຳມະດາ. ສຳລັບຜູ້ສະໜອງທີ່ມີເນື້ອເພງປະເພດດຽວກັນ, ຈະຖືກເລືອກຕາມລຳດັບຂອງຜູ້ສະໜອງ.",
+          "options": {
+            "word": "ຄຳຕໍ່ຄຳ",
+            "synced": "ຮັດຕາມເວລາ",
+            "plain": "ທຳມະດາ"
+          }
+        },
+        "lyricsStyle": {
+          "label": "ຮູບແບບເນື້ອເພງ",
+          "description": "Apple Music ຈະສະແດງເນື້ອເພງດ້ວຍຕົວສະແດງຄາຣາໂອເກະແບບຄຳຕໍ່ຄຳຂອງແອັບເອງ. ປະສິດທິຜົນຂອງແຖວ ແລະ ຂະໜາດຂອງເນື້ອເພງຈະໃຊ້ໄດ້ສະເພາະກັບຮູບແບບມາດຕະຖານເທົ່ານັ້ນ.",
+          "options": {
+            "standard": "ມາດຕະຖານ",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "ຂໍ້ຄວາມແຍກພິເສດ",
+          "description": "ສະແດງແທນທີ່ຕົວເລືອກຂ້າງເທິງເມື່ອແນວເພງບໍ່ມີເນື້ອຮ້ອງ; ປະໄວ້ເປັນໂຫງວນຖ້າຕ້ອງການຮັກສາຕົວເລືອກເດີມ.",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "ພາສາຍີ່ປຸ່ນ"
+        },
+        "romanizeKorean": {
+          "label": "ພາສາເກົາຫຼີ"
+        },
+        "romanizeChinese": {
+          "label": "ພາສາຈີນ"
+        },
+        "romanizeThai": {
+          "label": "ພາສາໄທ"
+        },
+        "romanizeBengali": {
+          "label": "ພາສາເບັງກາລີ"
+        },
+        "romanizeHindi": {
+          "label": "ພາສາຮິນດີ"
+        },
+        "romanizeArabic": {
+          "label": "ພາສາອາຣັບ"
+        },
+        "romanizeHebrew": {
+          "label": "ພາສາຮີບຣູ"
+        },
+        "romanizeCyrillic": {
+          "label": "ພາສາຊີຣິລິກ"
+        },
+        "romanizationMigrated": {
+          "label": "ການຕັ້ງຄ່າການຂຽນແບບໂຣມານໄດ້ຖືກຍ້າຍມາແລ້ວ"
+        },
+        "romanizeTamil": {
+          "label": "ພາສາທາມິລ"
+        },
+        "romanizeTelugu": {
+          "label": "ພາສາເທລູກູ"
+        },
+        "romanizeKannada": {
+          "label": "ພາສາຄັນນາດ"
+        },
+        "romanizeMalayalam": {
+          "label": "ພາສາມາລາຢາມ"
+        },
+        "romanizeGujarati": {
+          "label": "ພາສາກູຈາຣາຕີ"
+        },
+        "romanizePunjabi": {
+          "label": "ພາສາພຸນຈາບີ"
+        },
+        "romanizeOdia": {
+          "label": "ພາສາໂອດີຍ"
+        },
+        "romanizePersian": {
+          "label": "ພາສາເປີຣຊຽນ"
+        },
+        "romanizeUrdu": {
+          "label": "ພາສາອູຣ໌ດູ"
+        },
+        "romanizeGreek": {
+          "label": "ພາສາກຣີກ"
+        },
+        "romanizeArmenian": {
+          "label": "ພາສາອາເມນຍາ"
+        },
+        "romanizeGeorgian": {
+          "label": "ພາສາຈໍຈິຍາ"
+        },
+        "romanizationScripts": {
+          "label": "ພາສາຕ່າງໆ",
+          "description": "ເນື້ອເພງທີ່ຂຽນດ້ວຍຕົວອັກສອນເຫຼົ່ານີ້ຈະມີແຖວລິພຍະນາມຢູ່ລຸ່ມເນື້ອເພງດັ້ງເດີມ.",
+          "options": {
+            "ja": "ພາສາຍີ່ປຸ່ນ",
+            "ko": "ພາສາກໍຣຽ",
+            "zh": "ພາສາຈີນ",
+            "th": "ພາສາໄທ",
+            "bn": "ພາສາເບັງກາລີ",
+            "hi": "ພາສາຮິນດີ",
+            "ta": "ພາສາທາມິລ",
+            "te": "ພາສາເທລູກູ",
+            "kn": "ພາສາຄັນນາດ",
+            "ml": "ພາສາມາລາຢາລັມ",
+            "gu": "ພາສາກູຈາຣາຕີ",
+            "pa": "ພາສາພຸນຈາບີ",
+            "or": "ພາສາອໂດຍາ",
+            "ar": "ພາສາອາຣັບ",
+            "fa": "ພາສາເປີຣຊຽນ",
+            "ur": "ອູຣ໌ດູ",
+            "he": "ຮີບຣູ",
+            "el": "ກຣີກ",
+            "hy": "ອາເມນຍາ",
+            "ka": "ຈໍຣເຈຍ",
+            "ru": "ອັກສອນຊີຣິລລິກ"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "ພາສາທີ່ປ່ຽນເປັນລະບົບອັກສອນໂຣມັນໄດ້ຖືກຍ້າຍ"
+        },
+        "convertJapanese": {
+          "label": "ຕົວອັກສອນຍີ່ປຸ່ນ",
+          "description": "Kuroshiro ຈະແທນຕົວອັກສອນຄັນຈິດ້ວຍການອ່ານຕາມຄຳສອນ. ຊື່ ແລະ ຄຳທີ່ມີຄວາມໝາຍຫຼາຍຢ່າງອາດຖືກອ່ານຜິດ; ຄຳສອນພາສາຍີ່ປຸ່ນ (ປະມານ 17 MB) ຈະຖືກດາວໂຫຼດໃນຄັ້ງທຳອິດທີ່ໃຊ້.",
+          "options": {
+            "off": "ຮັກສາຕາມເດີມ",
+            "hiragana": "ຄັນຈິ → ຮິຣາກະນະ",
+            "katakana": "ຄັນຈິ → ຄາຕາຄະນະ"
+          }
+        }
+      },
+      "nothing-playing": "ບໍ່ມີຫຍັງກຳລັງຫຼິ້ນ",
+      "found": {
+        "words": "ເນື້ອເພງທີ່ຮັກສາໄລຍະເວລາກັບຄຳ",
+        "synced": "ເນື້ອເພງທີ່ຮັກສາໄລຍະເວລາ",
+        "plain": "ເນື້ອເພງທີ່ບໍ່ໄດ້ຮັກສາໄລຍະເວລາ"
+      },
+      "picker": "ຜູ້ສະໜອງເນື້ອເພງ",
+      "star": "ໃຊ້ {{provider}} ສຳລັບເພງນີ້ສະເໝີ",
+      "custom-search": {
+        "open": "ຄົ້ນຫາດ້ວຍຊື່ເພງ ແລະ ຊື່ນັກຮ້ອງຂອງທ່ານເອງ",
+        "title": "ຊື່ເພງ",
+        "artist": "ຊື່ສິລະປິນ",
+        "clear": "ລຶບ",
+        "cancel": "ຍົກເລີກ",
+        "submit": "ຄົ້ນຫາ"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "ລຶບຄາຊການແປ",
+          "description": "ລຶບການແປທີ່ເກັບໄວ້ໃນຄາຊທັງໝົດທີ່ຢູ່ໃນດິສກ.",
+          "done": "ໄດ້ລຶບການແປທີ່ເກັບໄວ້ໃນຄາຊ {{count}} ແບບ"
+        }
+      },
+      "resume": "ກັບໄປຫາແນວປັດຈຸບັນ",
+      "instrumental": "ເພງປະກອບ"
     },
     "taskbar-mediacontrol": {
       "description": "ຄວບຄຸມການຫຼິ້ນຈາກແຖບງານ (taskbar) ຂອງ Windows",
-      "name": "ການຄວບຄຸມສື່ທີ່ແຖບງານ"
+      "name": "ການຄວບຄຸມສື່ທີ່ແຖບງານ",
+      "pause": "ຢຸດຊົ່ວຄາວ",
+      "play": "ຫຼິ້ນ",
+      "dislike": "ບໍ່ມັກ",
+      "like": "ມັກ"
     },
     "touchbar": {
       "description": "ເພີ່ມວິດເຈັດ TouchBar ສຳລັບຜູ້ໃຊ້ macOS",
@@ -1425,33 +2130,11 @@
     },
     "transparent-player": {
       "description": "ເຮັດໃຫ້ໜ້າຕ່າງແອັບໂປ່ງໃສ",
-      "menu": {
-        "opacity": {
-          "label": "ຄວາມໂປ່ງແສງ",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
-        },
-        "type": {
-          "label": "ປະເພດ",
-          "submenu": {
-            "acrylic": "Acrylic",
-            "content": "ເນື້ອຫາ",
-            "fullscreen-ui": "Fullscreen UI",
-            "mica": "Mica",
-            "none": "ບໍ່ມີ",
-            "tabbed": "ແຖບ",
-            "under-page": "ໃຕ້ໜ້າ",
-            "under-window": "ໃຕ້ໜ້າຕ່າງ",
-            "window": "ໜ້າຕ່າງ"
-          }
-        }
-      },
       "name": "ເຄື່ອງຫຼິ້ນແບບໂປ່ງໃສ",
       "settings": {
-        "type-description": "ວັດສະດຸພື້ນຫຼັງທີ່ໃຊ້ສຳລັບຄວາມໂປ່ງໃສຂອງໜ້າຕ່າງ",
         "opacity": {
-          "label": "ຄວາມໂປ່ງແສງ"
+          "label": "ຄວາມໂປ່ງແສງ",
+          "description": "ພື້ນທີ່ເດັສໂທບທີ່ເຫັນຜ່ານປ່ອງຢ້ຽມມີຫຼາຍປານໃດ"
         },
         "type": {
           "label": "ປະເພດ",
@@ -1468,11 +2151,20 @@
             "none": "ບໍ່ມີ"
           }
         }
+      },
+      "menu": {
+        "settings": "ການຕັ້ງຄ່າເຄື່ອງຫຼິ້ນທີ່ເຫັນຜ່ານ…"
       }
     },
     "tuna-obs": {
       "description": "ການເຊື່ອມໂຍງກັບປລັກອິນ Tuna ຂອງ OBS",
-      "name": "Tuna OBS"
+      "name": "Tuna OBS",
+      "settings": {
+        "port": {
+          "label": "ທ່າທູນາ",
+          "description": "ທ່າຂອງແຫຼ່ງເຊີບເວີເວັບຂອງ Tuna ໃນ OBS."
+        }
+      }
     },
     "unobtrusive-player": {
       "description": "ປ້ອງກັນບໍ່ໃຫ້ເຄື່ອງຫຼິ້ນປັອບອັບຂຶ້ນມາເມື່ອຫຼິ້ນເພງ",
@@ -1480,29 +2172,11 @@
     },
     "video-toggle": {
       "description": "ເພີ່ມປຸ່ມເພື່ອສະລັບລະຫວ່າງໂໝດວິດີໂອ/ເພງ ແລະ ສາມາດເລືອກເອົາແຖບວິດີໂອທັງໝົດອອກໄດ້",
-      "menu": {
-        "align": {
-          "label": "ການຈັດວາງ",
-          "submenu": {
-            "left": "ຊ້າຍ",
-            "middle": "ກາງ",
-            "right": "ຂວາ"
-          }
-        },
-        "force-hide": "ບັງຄັບເອົາແຖບວິດີໂອອກ",
-        "mode": {
-          "label": "ໂໝດ",
-          "submenu": {
-            "custom": "ປຸ່ມສະລັບແບບກຳນົດເອງ",
-            "disabled": "ປິດໃຊ້ງານ",
-            "native": "ປຸ່ມສະລັບມາດຕະຖານ"
-          }
-        }
-      },
       "name": "ປຸ່ມສະລັບວິດີໂອ",
       "templates": {
         "button-song": "ເພງ",
-        "button-video": "ວິດີໂອ"
+        "button-video": "ວິດີໂອ",
+        "group": "ສະແດງ"
       },
       "settings": {
         "mode": {
@@ -1522,36 +2196,154 @@
           }
         },
         "forceHide": {
-          "label": "ບັງຄັບເອົາແຖບວິດີໂອອກ"
+          "label": "ບັງຄັບເອົາແຖບວິດີໂອອກ",
+          "description": "ຄຳສັ່ງລຽງ ແລະ ເນື້ອເພງຈະກິນພື້ນທີ່ທັງໝົດຂອງໜ້າເຄື່ອງຫຼິ້ນ."
+        },
+        "hideVideo": {
+          "label": "ສະແດງຮູບປົກແທນວິດີໂອ",
+          "description": "ຈື່ໄວ້ເມື່ອທ່ານໃຊ້ສວິດ."
         }
+      },
+      "menu": {
+        "open": "ການຕັ້ງຄ່າການປ່ຽນວິດີໂອ…"
       }
     },
     "visualizer": {
       "description": "ເພີ່ມເຄື່ອງສະແດງຄື້ນສຽງ (visualizer) ໃສ່ເຄື່ອງຫຼິ້ນ",
-      "menu": {
-        "visualizer-type": "ປະເພດເຄື່ອງສະແດງຄື້ນສຽງ"
-      },
       "name": "ເຄື່ອງສະແດງຄື້ນສຽງ (Visualizer)",
       "settings": {
         "preset": {
-          "label": "ພຣີເຊັດ"
+          "label": "ພຣີເຊັດ",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "ເວລາປະສົມ",
-        "effect": "ຜົນກະທົບ",
-        "accuracy": "ຄວາມແມ່ນຍຳ",
-        "max-height": "ຄວາມສູງສູງສຸດ",
-        "max-size": "ຂະໜາດສູງສຸດ",
-        "line-width": "ຄວາມກວ້າງເສັ້ນ",
-        "color": "ສີ",
-        "shadow-blur": "ຄວາມມົວຂອງເງົາ",
-        "shadow-color": "ສີເງົາ",
-        "fade-side": "ດ້ານທີ່ຈາງລົງ",
-        "prettify": "ເຮັດໃຫ້ສວຍງາມ",
-        "prettify-description": "ເຮັດໃຫ້ແທ່ງສຽງຮຽວລົງໄປທາງຂອບ",
-        "dottify": "ເຮັດເປັນຈຸດ",
-        "dottify-description": "ແຕ້ມເປັນຈຸດແທນເສັ້ນຕໍ່ເນື່ອງ",
-        "horizontal-align": "ການຈັດລຽງແນວນອນ",
-        "vertical-align": "ການຈັດລຽງແນວຕັ້ງ",
         "blendTimeInSeconds": {
           "label": "ເວລາປະສົມ"
         },
@@ -1565,13 +2357,15 @@
           "label": "ຄວາມກວ້າງເສັ້ນ"
         },
         "vudioColor": {
-          "label": "ສີ"
+          "label": "ສີ",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "ຄວາມມົວຂອງເງົາ"
         },
         "vudioShadowColor": {
-          "label": "ສີເງົາ"
+          "label": "ສີເງົາ",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "ດ້ານທີ່ຈາງລົງ"
@@ -1585,11 +2379,112 @@
           "description": "ແຕ້ມເປັນຈຸດແທນເສັ້ນຕໍ່ເນື່ອງ"
         },
         "vudioHorizontalAlign": {
-          "label": "ການຈັດລຽງແນວນອນ"
+          "label": "ການຈັດລຽງແນວນອນ",
+          "options": {
+            "left": "ຊ້າຍ",
+            "center": "ກາງ",
+            "right": "ຂວາ"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "ການຈັດລຽງແນວຕັ້ງ"
+          "label": "ການຈັດລຽງແນວຕັ້ງ",
+          "options": {
+            "top": "ເທິງ",
+            "middle": "ກາງຕາມລວງສູງ",
+            "bottom": "ລຸ່ມ"
+          }
+        },
+        "type": {
+          "label": "Visualizer",
+          "options": {
+            "butterchurn": "Milkdrop (butterchurn)",
+            "bars": "Bars",
+            "wave": "Wave",
+            "vudio": "Vudio",
+            "wavy": "Wavy",
+            "circles": "Circles",
+            "experimental": "Experimental",
+            "spider-verse": "Spider-Verse",
+            "disco-ball": "Disco ball",
+            "snowfall": "Snowfall",
+            "retro-bars": "Retro bars"
+          }
+        },
+        "songTitle": {
+          "label": "ສະແດງຊື່ເພງເມື່ອມີການປ່ຽນແປງ"
+        },
+        "vudioEffect": {
+          "label": "Effect",
+          "options": {
+            "lighting": "Lighting",
+            "waveform": "Waveform",
+            "circlewave": "Circle wave",
+            "circlebar": "ສາຍວົງມົນ"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "ຄວາມຖືກຕ້ອງ",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "ການເຄື່ອນໄຫວ",
+          "description": "ລາຍການ JSON ຂອງການເຄື່ອນໄຫວ Wave ({ type, config }), ດັ່ງທີ່ມີໃນ pear-desktop: Cubes, Circles, Lines, Glob, Arcs, Flower, Square, Turntable, Wave, Shine."
+        },
+        "wavyLineWidth": {
+          "label": "ຄວາມກວ້າງຂອງເສັ້ນ"
+        },
+        "barsVariant": {
+          "label": "ຮູບແບບ",
+          "options": {
+            "rgb": "RGB",
+            "accent": "ສີເນັ້ນ",
+            "palette": "ຊຸດສີ",
+            "dancing-palette": "ຊຸດສີເຕັ້ນ"
+          }
+        },
+        "barsBarWidth": {
+          "label": "ຄວາມກວ້າງຂອງສາຍວາງ"
+        },
+        "barsGap": {
+          "label": "ຊ່ອງຫວ່າງລະຫວ່າງສາຍວາງ"
+        },
+        "circlesVariant": {
+          "label": "ແບບແປງ",
+          "options": {
+            "rgb": "RGB",
+            "accent": "ສີເນັ້ນ",
+            "palette": "ແຜງສີ",
+            "party": "ພາກຕີ",
+            "bubbles": "ຟອງນ້ຳ",
+            "twice": "ສອງເທື່ອ",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "ແບບແປງ",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "ຄວາມຮູ້ສຶກຕໍ່ສິ່ງກະຕຸ້ນ"
         }
+      },
+      "menu": {
+        "settings": "ການຕັ້ງຄ່າ Visualizer"
       }
     },
     "audio-only": {
@@ -1611,10 +2506,17 @@
       },
       "name": "ການຟື້ນຟູການຫຼິ້ນ",
       "settings": {
-        "stall-timeout": "ເວລາໝົດກຳນົດການຄ້າງ",
-        "stall-timeout-description": "ການຫຼິ້ນອາດບໍ່ມີຄວາມຄືບໜ້າດົນປານໃດກ່ອນຈະພະຍາຍາມກູ້ຄືນ",
-        "max-retries": "ຈຳນວນລອງຄືນສູງສຸດ",
-        "max-retries-description": "ຈຳນວນຄັ້ງທີ່ພະຍາຍາມກູ້ຄືນກ່ອນຂ້າມໄປເພງຕໍ່ໄປ"
+        "stallTimeoutMs": {
+          "label": "ເວລາຊົດໝາຍເມື່ອຢຸດຊົ່ວຄາວ",
+          "description": "ເວລາທີ່ການຫຼິ້ນອາດບໍ່ມີຄວາມຄືບໜ້າກ່ອນທີ່ຈະຖືກເລີ່ມໃໝ່."
+        },
+        "maxRetries": {
+          "label": "ຈຳນວນຄັ້ງທີ່ລອງຄືນກ່ອນຂ້າມ",
+          "description": "ຫຼັງຈາກລອງຟື້ນຟູເຖິງຈຳນວນນີ້ ເພງຈະຖືກຂ້າມ; ການຫຼິ້ນໄດ້ໜຶ່ງວິນາທີຢ່າງສົມບູນຈະຕັ້ງຄ່ານັບໃໝ່."
+        },
+        "logToConsole": {
+          "label": "ບັນທຶກໄປຍັງຄອນໂຊນ"
+        }
       }
     },
     "playlist-search": {
@@ -1637,10 +2539,6 @@
       "description": "ພິມ / ໃນຊ່ອງຄົ້ນຫາເພື່ອຮັນຄຳສັ່ງ, ພ້ອມການເຕີມຄຳອັດຕະໂນມັດສຳລັບອາກິວເມັນ",
       "name": "ຄຳສັ່ງຄົ້ນຫາ",
       "settings": {
-        "open-keybind": "ປຸ່ມລັດເປີດ",
-        "open-keybind-description": "accelerator ແບບ Electron, ເຊັ່ນ CmdOrCtrl+/ ຫຼື Alt+Space",
-        "open-shortcut": "ເປີດຊ່ອງຄົ້ນຫາຈາກທຸກບ່ອນ",
-        "open-shortcut-description": "ເອີ້ນຊ່ອງຄົ້ນຫາໃຫ້ຢູ່ໃນໂໝດຄຳສັ່ງແລ້ວ, ຄືກັບ Spotlight. ກົດອີກຄັ້ງເພື່ອປິດ.",
         "openShortcut": {
           "label": "ເປີດຊ່ອງຄົ້ນຫາຈາກທຸກບ່ອນ",
           "description": "ເອີ້ນຊ່ອງຄົ້ນຫາໃຫ້ຢູ່ໃນໂໝດຄຳສັ່ງແລ້ວ, ຄືກັບ Spotlight. ກົດອີກຄັ້ງເພື່ອປິດ."
@@ -1665,38 +2563,183 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "ລວມການອອກສຽງ",
         "includePronunciation": {
-          "label": "ລວມການອອກສຽງ"
+          "label": "ລວມການອອກສຽງ",
+          "description": "ໃຊ້ແຖວທີ່ຂຽນເປັນພາສາລາຕິນເມື່ອເນື້ອເພງມີ."
+        },
+        "maxLength": {
+          "label": "ຄວາມຍາວສູງສຸດ",
+          "description": "ຕົວອັກສອນທີ່ສະແດງໃນແຖບເມນູ; 0 ຈະເຊື່ອງຊື່ຫົວຂໍ້."
         }
+      },
+      "name": "ເນື້ອເພງໃນແຖບສະຖານະ",
+      "description": "ສະແດງແຖວເນື້ອເພງທີ່ຊິງຄຣອນໃນປັດຈຸບັນຢູ່ໃນແຖບເມນູຂອງ macOS. ຕ້ອງການເນື້ອເພງທີ່ຊິງຄຣອນ.",
+      "menu": {
+        "max-length": "ຄວາມຍາວສູງສຸດ"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "ປິດປັອບອັບຫຼາຍອຸປະກອນ",
       "description": "ປິດປັອບອັບ \"ຟັງໃນອຸປະກອນນີ້\" ທີ່ປາກົດຂຶ້ນເມື່ອການຫຼິ້ນເລີ່ມຕົ້ນໃນອຸປະກອນອື່ນອັດຕະໂນມັດ."
     },
-    "memory-saver": {
-      "description": "ລຶບແຄຊຊັບຊັບພະຍາກອນຂອງ renderer ເມື່ອໜ້າຕ່າງຖືກເຊື່ອງ ແລະແຄຊເຫຼົ່ານັ້ນເພີ່ມຂຶ້ນເກີນຄ່າກຳນົດ",
-      "name": "ຕົວປະຢັດຄວາມຈຳ",
+    "media-controls": {
+      "name": "ການຄວບຄຸມສື່ມວນຊົນ",
+      "description": "ຄວບຄຸມການຫຼິ້ນສື່ມວນຊົນຈາກວິເດັດເຈັດສື່ມວນຊົນ ແລະ ກຸນປຸ່ມເທິງໜ້າໜັງສືອຼິດຂອງທ່ານ (MPRIS)."
+    },
+    "tray": {
+      "name": "ຮູບສັນຍາລັກໃນແຖວໜ້າໜັງສືອ",
+      "description": "ປຸ່ມຄວບຄຸມການຫຼິ້ນ ແລະ ເພງປັດຈຸບັນໃນຊ່ອງແບນລະບົບ.",
       "settings": {
-        "threshold": "ຄ່າກຳນົດແຄຊ",
-        "threshold-description": "ລຶບແຄຊເມື່ອຫນ່ວຍຄວາມຈຳທີ່ໃຊ້ງານຂອງພວກມັນເກີນຄ່ານີ້ ໃນຂະນະທີ່ໜ້າຕ່າງຖືກເຊື່ອງ",
-        "thresholdMB": {
-          "label": "ຄ່າກຳນົດແຄຊ",
-          "description": "ລຶບແຄຊເມື່ອຫນ່ວຍຄວາມຈຳທີ່ໃຊ້ງານຂອງພວກມັນເກີນຄ່ານີ້ ໃນຂະນະທີ່ໜ້າຕ່າງຖືກເຊື່ອງ"
+        "closeToTray": {
+          "label": "ປິດໃສ່ຊ່ອງແບນ",
+          "description": "ການປິດປ່ອງຢ້ຽມຈະຍັງຄົງເຮັດໃຫ້ເພງຫຼິ້ນຢູ່ໃນພື້ນຫຼັງ."
+        },
+        "clickToToggle": {
+          "label": "ການຄລິກຈະປ່ຽນການເປີດປິດປ່ອງຢ້ຽມ"
+        },
+        "clickPlayPause": {
+          "label": "ການຄລິກຈະເລີ່ມຫຼິ້ນ ແລະ ຢຸດຊົ່ວຄາວ"
+        },
+        "moveToCurrentDesktop": {
+          "label": "ສະແດງປ່ອງຢ້ຽມເທິງໜ້າໂຕະປັດຈຸບັນ"
+        },
+        "forceWhiteIcons": {
+          "label": "ບັງຄັບໃຫ້ໄອຄອນໃນຊ່ອງແບນເປັນສີຂາວ"
+        },
+        "clickAction": {
+          "label": "ການກະທຳເມື່ອຄລິກ",
+          "description": "ສິ່ງທີ່ຈະເກີດຂຶ້ນເມື່ອຄລິກໄອຄອນໃນຊ່ອງແບນ.",
+          "options": {
+            "toggle": "ປ່ຽນການເປີດປິດປ່ອງຢ້ຽມ",
+            "play-pause": "ຫຼິ້ນ ຫຼື ຢຸດຊົ່ວຄາວ"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "ການກະທຳທີ່ຄລິກໄດ້ຖືກຍ້າຍແລ້ວ"
+        },
+        "showAtStartup": {
+          "label": "ສະແດງປ່ອງຢ້ຽມເມື່ອເລີ່ມຕົ້ນ",
+          "description": "ປິດ: ເລີ່ມຕົ້ນແບບລັບຢູ່ໃນແທຣ (ຕ້ອງມີປລັກອິນໄອຄອນແທຣ; ຖ້າບໍ່ດັ່ງນັ້ນ ປ່ອງຢ້ຽມຈະສະແດງເປັນປົກກະຕິ)."
+        },
+        "startupMigrated": {
+          "label": "ການຕັ້ງຄ່າເລີ່ມຕົ້ນຖືກຍ້າຍແລ້ວ"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "ຂ້າມສ່ວນທີ່ AI ສ້າງບໍ່ດີ",
+      "description": "ຂ້າມ ແລະ ເຊື່ອງເພງທີ່ສ້າງໂດຍ AI, ໂດຍໃຊ້ຄຳສຳຄັນ, ລາຍການຂອງທ່ານເອງ ແລະ ລາຍການຂອງຊຸມຊົນ.",
+      "settings": {
+        "hideInPages": {
+          "label": "ເຊື່ອງໃນໜ້າຕ່າງໆ",
+          "description": "ເຊື່ອງເພງທີ່ຖືກໝາຍໄວ້ໃນການຄົ້ນຫາ, ໜ້າຫຼັກ, ໜ້າຄົ້ນຫາ, ຫ້ອງສະໝຸດ ແລະ ລາຍການເພງ."
+        },
+        "reportFeedback": {
+          "label": "ສົ່ງ \"ບໍ່ສົນໃຈ\" ເພື່ອຮັບຄຳແນະນຳ",
+          "description": "ສົ່ງຄຳຕິຊົມຢ່າງຖາວອນສຳລັບບັດໜ້າຫຼັກ ແລະ ບັດຄົ້ນຫາທີ່ຖືກໝາຍໄວ້. ປຸກລຳບາກ, ມີຂໍ້ຈຳກັດ ແລະ ຖືກປິດໂດຍປົກກະຕິ."
+        },
+        "communityList": {
+          "label": "ໃຊ້ລາຍການຂອງຊຸມຊົນ",
+          "description": "ປຽບທຽບກັບລາຍການຊ່ອງ ແລະ ເພງທີ່ຖືກໝາຍໄວ້ທີ່ໄດ້ດາວໂຫຼດລົງມາ."
+        },
+        "keywords": {
+          "label": "ຄຳສຳຄັນທີ່ຖືກບລັອກ",
+          "description": "ຂ້າມເພງທີ່ຊື່ ຫຼື ຊື່ຊ່ອງມີຄຳໃດໜຶ່ງນີ້ເປັນຄຳເຕັມ (ຕົວຢ່າງ, “AI cover”).",
+          "placeholder": "AI cover"
+        },
+        "userBlock": {
+          "label": "ຊ່ອງທີ່ຖືກບລັອກ",
+          "description": "ID ຊ່ອງ (UC…), ID ເພງ ຫຼື ຊື່ຊ່ອງທີ່ແນ່ນອນທີ່ຖືກກອງອອກສະເໝີ.",
+          "placeholder": "UC…, ID ເພງ ຫຼື ຊື່ຊ່ອງ"
+        },
+        "userAllow": {
+          "label": "ຊ່ອງທີ່ໄດ້ຮັບອະນຸຍາດ",
+          "description": "ລະຫັດຊ່ອງ (UC…), ລະຫັດເພງ ຫຼື ຊື່ຊ່ອງທີ່ແນ່ນອນທີ່ຈະບໍ່ຖືກກອງເລີຍ. ອັນນີ້ຈະມີສິດກ່ອນລາຍການ ແລະ ຄຳສຳຄັນສະເໝີ.",
+          "placeholder": "UC…, ລະຫັດເພງ ຫຼື ຊື່ຊ່ອງ"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "ດາວໂຫຼດລາຍການຕອນນີ້",
+          "description": "ດຶງລາຍການຊຸມຊົນອີກຄັ້ງ."
+        },
+        "clearCache": {
+          "label": "ລຶບຂໍ້ມູນທີ່ບັນທຶກໄວ້",
+          "description": "ລຶບລາຍການທີ່ບັນທຶກໄວ້, ຜົນຄົ້ນຫາຫຼ້າສຸດ ແລະ ປະຫວັດຄຳຕິຊົມ."
+        },
+        "showRecent": {
+          "label": "ສະແດງຜົນຄົ້ນຫາຫຼ້າສຸດທີ່ຖືກກອງ",
+          "description": "ສະແດງຜົນຄົ້ນຫາຫຼ້າສຸດ ພ້ອມກັບລະຫັດຂອງມັນ ເທິງແຖບສະຖານະຂອງປລັກອິນນີ້."
+        },
+        "allowRecent": {
+          "label": "ອະນຸຍາດຜົນຄົ້ນຫາຫຼ້າສຸດໃໝ່ທີ່ສຸດ",
+          "description": "ເພີ່ມບັນທຶກໃໝ່ສຸດຂອງ “ສະແດງສິ່ງທີ່ຖືກກອງເມື່ອບໍ່ດົນນີ້” ເຂົ້າໃນຊ່ອງທາງທີ່ໄດ້ຮັບອະນຸຍາດ ແລະ ລືມມັນ."
+        },
+        "removeRecent": {
+          "label": "ລືມການຈັບຄູ່ໃໝ່ສຸດທີ່ຫາໄດ້ເມື່ອບໍ່ດົນນີ້",
+          "description": "ລຶບບັນທຶກໃໝ່ສຸດຂອງ “ສະແດງສິ່ງທີ່ຖືກກອງເມື່ອບໍ່ດົນນີ້” ໂດຍບໍ່ອະນຸຍາດມັນ."
+        }
+      },
+      "status": {
+        "downloading": "ກຳລັງດາວໂຫຼດ…",
+        "none": "ບໍ່ມີລາຍການທີ່ໂຫຼດໃນຕອນນີ້.",
+        "summary": "ໂຫຼດແລ້ວ: ຊ່ອງທາງ {{channels}}, ເພງ {{tracks}} (ລາຍການວັນທີ {{date}}).",
+        "recent-none": "ຍັງບໍ່ມີສິ່ງໃດຖືກກອງເທື່ອ.",
+        "recent": "ສິ່ງທີ່ຖືກກອງເມື່ອບໍ່ດົນນີ້ ({{count}}): {{entries}}",
+        "recent-unknown": "“{{id}}” ບໍ່ໄດ້ຢູ່ໃນລາຍການທີ່ຖືກກອງເມື່ອບໍ່ດົນນີ້.",
+        "recent-allowed": "{{name}} ທີ່ໄດ້ຮັບອະນຸຍາດ ({{id}}); ມັນຈະບໍ່ຖືກກອງອີກແລ້ວ.",
+        "recent-removed": "ລຶບ {{name}} ({{id}}) ອອກຈາກລາຍການທີ່ຖືກກອງເລືອກເມື່ອບໍ່ດົນນີ້.",
+        "downloaded": "ດາວໂຫຼດສຳເລັດ. {{summary}}",
+        "download-failed": "ການດາວໂຫຼດລົ້ມເຫຼວ, ລາຍການເກົ່າຍັງຖືກຮັກສາໄວ້ (ລາຍລະອຽດຢູ່ໃນຄອນໂຊນ).",
+        "cache-cleared": "ລຶບຄາຊອອກແລ້ວ. ລາຍການຂອງຊຸມຊົນຈະຢຸດຢູ່ຈົນກວ່າທ່ານກົດ \"ດາວໂຫຼດລາຍການດຽວນີ້\" (ຫຼື ເລີ່ມແອັບໃໝ່)."
+      }
+    },
+    "audio-track": {
+      "name": "ເສັ້ນສຽງ",
+      "description": "ເລືອກວ່າເສັ້ນສຽງໃດຂອງວິດີໂອທີ່ຈະຫຼິ້ນ, ແລະ ເສັ້ນໃດທີ່ຖືກເລືອກເປັນຄ່າເລີ່ມຕົ້ນ.",
+      "settings": {
+        "preferOriginal": {
+          "label": "ເລືອກສຽງດັ້ງເດີມ",
+          "description": "ເມື່ອບໍ່ໄດ້ເລືອກເສັ້ນສຽງໃດໆ, ໃຫ້ໃຊ້ເສັ້ນທີ່ບໍ່ແມ່ນສຽງດັບອັດຕະໂນມັດ."
+        },
+        "audioTrack": {
+          "label": "ເສັ້ນສຽງ"
+        }
+      },
+      "menu": {
+        "label": "ເສັ້ນສຽງ…",
+        "automatic": "ອັດຕະໂນມັດ",
+        "message": "ຄວນຫຼິ້ນເທຣັກສຽງໃດ?",
+        "prefer-original": "ເລືອກສຽງດັ້ງເດີມ"
+      },
+      "toast": {
+        "no-tracks": "ວິດີໂອນີ້ມີເທຣັກສຽງພຽງໜຶ່ງເທຣັກ."
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "ເລືອກເທຣັກສຽງ…",
+          "description": "ເລືອກເທຣັກສຳລັບວິດີໂອປັດຈຸບັນ, ຫຼື ເລືອກອັດຕະໂນມັດ."
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "ເລີ່ມການສຽບສືບຕໍ່",
+      "description": "ຈະສຽບຄືນໃໝ່ເມື່ອເພງສຸດທ້າຍຖືກເລີ່ມຫຼິ້ນຕໍ່ໃນເວລາເປີດໂປຣແກຣມ.",
+      "settings": {
+        "shuffled": {
+          "label": "ໄດ້ສຽບຄືນໃໝ່ແລ້ວ"
+        }
+      }
+    },
+    "needs": {
+      "status": "ຕ້ອງການ {{plugins}}"
     }
   },
   "settings-ui": {
-    "name": "UI ການຕັ້ງຄ່າ",
-    "description": "ເພີ່ມແຜງການຕັ້ງຄ່າໃນແອັບ ທີ່ເປີດຈາກແຖບຂ້າງ",
     "title": "ການຕັ້ງຄ່າ",
     "settings": {
       "show-button": "ສະແດງລາຍການການຕັ້ງຄ່າໃນແຖບຂ້າງ",
-      "show-button-description": "ປິດຕົວນີ້ເພື່ອໃຫ້ແຖບຂ້າງສະອາດ; ການຕັ້ງຄ່າຍັງຢູ່ໃນ ການນຳທາງ → ເປີດການຕັ້ງຄ່າ.",
-      "separate-window": "ເປີດການຕັ້ງຄ່າໃນໜ້າຕ່າງແຍກສະເໝີ",
-      "separate-window-description": "ເປີດໜ້າຕ່າງການຕັ້ງຄ່າແບບຢືນດ່ຽວ ເໝືອນກັບລາຍການໃນຖາດລະບົບ ແທນທີ່ຈະເປັນແຜງໃນແອັບ."
+      "separate-window": "ເປີດການຕັ້ງຄ່າໃນໜ້າຕ່າງແຍກສະເໝີ"
     },
     "search-placeholder": "ຄົ້ນຫາການຕັ້ງຄ່າ",
     "search-results": "ຜົນການຄົ້ນຫາ",
@@ -1709,7 +2752,6 @@
     "later": "ພາຍຫຼັງ",
     "restart-pill": "ຣີສະຕາດ",
     "restart-pill-hint": "ຕ້ອງຣີສະຕາດ",
-    "refresh-options": "ໂຫຼດຕົວເລືອກຄືນໃໝ່",
     "move-up": "ຍ້າຍຂຶ້ນ",
     "move-down": "ຍ້າຍລົງ",
     "about": {
@@ -1753,23 +2795,62 @@
       },
       "about": {
         "label": "ກ່ຽວກັບ"
+      },
+      "performance": {
+        "label": "ປະສິດທິພາບ"
       }
     },
     "groups": {
-      "updates-session": "ອັບເດດ ແລະ ເຊສຊັນ",
-      "startup-language": "ການເລີ່ມຕົ້ນ ແລະ ພາສາ",
       "interface": "ອິນເຕີເຟສ",
       "context-menu": "ເມນູຄລິກຂວາ",
-      "window-title": "ໜ້າຕ່າງ",
       "window": "ໜ້າຕ່າງ",
       "system": "ລະບົບ",
       "network": "ເຄືອຂ່າຍ",
       "performance": "ປະສິດທິພາບ",
       "configuration": "ການຕັ້ງຄ່າ",
-      "updates": "ອັບເດດ"
+      "updates": "ອັບເດດ",
+      "startup": "ເລີ່ມຕົ້ນ",
+      "language": "ພາສາ",
+      "access": "ການເຂົ້າເຖິງ",
+      "https": "HTTPS",
+      "blocklists": "ລາຍການບລັອກ",
+      "automatic-downloads": "ການດາວໂຫຼດອັດຕະໂນມັດ",
+      "programs": "ໂປຣແກຣມ",
+      "in-the-window": "ໃນປ່ອງຢ້ຽມ",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "ຮູບແບບທີ່ກຳນົດເອງ",
+      "lyrics": "ເນື້ອເພງ",
+      "site-features": "ຄຸນສົມບັດຂອງໜ້າເວັບ",
+      "equalizer": "ເອຄວອລໄຊເຊີ",
+      "advanced": "ຂັ້ນສູງ",
+      "filters": "ຕົວຢັ່ງ",
+      "translation": "ການແປພາສາ",
+      "openai-compatible": "ສອດຄ່ອງກັບ OpenAI",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "CLI ທ້ອງຖິ່ນ",
+      "google-translate": "Google Translate",
+      "wavy": "Wavy",
+      "bars": "ແຖບ",
+      "circles": "ວົງກົມ",
+      "experimental": "ການທົດລອງ",
+      "disco-ball": "ບານດິສໂກ້",
+      "shared-links": "ລິ້ງທີ່ແບ່ງປັນ",
+      "mcp": "MCP",
+      "rendering": "ການສ້າງພາບ",
+      "theme": "ຫົວຂໍ້ ແລະ ສີ",
+      "general": "ທົ່ວໄປ",
+      "ambilight": "Ambilight",
+      "romanization": "ການຂຽນຕາມແບບໂຣມັນ",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "ການບັນທຶກການຟັງ",
+      "background": "ພື້ນຫຼັງ",
+      "memory": "ຄວາມຈຳ"
     },
-    "stepper-decrement": "ຫຼຸດລົງ",
-    "stepper-increment": "ເພີ່ມຂຶ້ນ",
     "flags": {
       "warning": "ທຸງຄຸນສົມບັດແມ່ນສະວິດພາຍໃນຂອງ \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 ເອງ. ການປ່ຽນແປງອາດເຮັດໃຫ້ການຫຼິ້ນ, ການຈັດວາງ ຫຼື ຄຸນສົມບັດບັນຊີເສຍຫາຍ ແລະ ບໍ່ໄດ້ຮັບການສະໜັບສະໜູນ. ການກຳນົດທັບຈະຖືກເກັບໄວ້ສະເພາະທຸງທີ່ທ່ານປ່ຽນ ແລະ ສາມາດລຶບອອກໄດ້ດ້ວຍ ຍົກເລີກ.",
       "search-placeholder": "ຄົ້ນຫາທຸງ",
@@ -1816,11 +2897,229 @@
       "theme-preset": "ຄ່າຕັ້ງສຳເລັດ",
       "theme-variable-name": "ຕົວແປ",
       "theme-variable-value": "ຄ່າ",
-      "theme-variable-add": "ເພີ່ມຕົວແປ",
-      "performance-mode": "ໂໝດປະສິດທິພາບ",
-      "performance-mode-desc": "ສະຫຼະຄວາມຄົມຊັດທາງພາບບາງສ່ວນ ເພື່ອໃຫ້ການສະແດງຜົນປະຫຍັດກວ່າ.",
-      "in-process-gpu": "ລວມຂະບວນການ GPU ເຂົ້າກັບຂະບວນການຂອງແອັບ",
-      "in-process-gpu-desc": "ທົດລອງ: ປະຫຍັດໜຶ່ງຂະບວນການ ແຕ່ຍ້າຍຫນ່ວຍຄວາມຈຳ GPU ໄປຍັງຂະບວນການຫຼັກ ແລະອາດຈະກັບໄປໃຊ້ການສະແດງຜົນແບບຊອບແວ."
+      "theme-variable-add": "ເພີ່ມຕົວແປ"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "ເປີດເພງທີ່ທ່ານຫຼິ້ນຄັ້ງສຸດທ້າຍເມື່ອແອັບເລີ່ມເຮັດວຽກ."
+      },
+      "startingPage": {
+        "description": "ໜ້າທີ່ສະແດງເມື່ອແອັບເລີ່ມເຮັດວຽກ, ພ້ອມທັງເພງສຸດທ້າຍທີ່ຫຼິ້ນຕໍ່.",
+        "options": {
+          "Home": "ໜ້າຫຼັກ",
+          "Explore": "ຄົ້ນຫາ",
+          "New Releases": "ເພງອອກໃໝ່",
+          "Charts": "ຕາຕະລາງຊັ້ນ",
+          "Moods & Genres": "ອາລົມ ແລະ ຊະນິດເພງ",
+          "Library": "ຫ້ອງສະໝຸດ",
+          "Playlists": "ລາຍການຫຼິ້ນ",
+          "Songs": "ເພງ",
+          "Albums": "ອັນຊຸມ",
+          "Artists": "ນັກຮ້ອງ",
+          "Subscribed Artists": "ນັກຮ້ອງທີ່ສະໝັກສະໝັກ",
+          "Uploads": "ຟ້າວອັບໂຫຼດ",
+          "Uploaded Playlists": "ລາຍການຫຼິ້ນທີ່ອັບໂຫຼດ",
+          "Uploaded Songs": "ເພງທີ່ອັບໂຫຼດ",
+          "Uploaded Albums": "ອັນຊຸມທີ່ອັບໂຫຼດ",
+          "Uploaded Artists": "ນັກຮ້ອງທີ່ອັບໂຫຼດ",
+          "Mixed for you": "ປະສົມໃຫ້ທ່ານ"
+        }
+      },
+      "autoUpdates": {
+        "description": "ແຈ້ງເມື່ອມີເວີຊັນໃໝ່ອອກມາ."
+      },
+      "hideMenu": {
+        "description": "ກົດ Alt ເພື່ອສະແດງມັນ."
+      },
+      "appVisible": {
+        "label": "ສະແດງປ່ອງຢ້ຽມເມື່ອເລີ່ມຕົ້ນ",
+        "description": "ປິດ: ເລີ່ມຕົ້ນແບບລັບຢູ່ໃນ tray (ຕ້ອງໃຊ້ Tray icon plugin; ຖ້າບໍ່ດັ່ງນັ້ນ ປ່ອງຢ້ຽມຈະສະແດງເປັນປົກກະຕິ)."
+      },
+      "disableHardwareAcceleration": {
+        "description": "ລອງວິທີນີ້ຖ້າວິດີໂອ ຫຼື ອານິເມຊັນເຫຼືອບ ຫຼື ປ່ອງຢ້ຽມຍັງຄົງເປັນສີດຳ."
+      },
+      "proxy": {
+        "description": "ສຳລັບ proxy ທີ່ຕ້ອງການຊື່ຜູ້ໃຊ້ ແລະ ລະຫັດຜ່ານ, ໃຊ້ Proxy plugin."
+      },
+      "enabled": {
+        "label": "ເປີດໃຊ້ API server",
+        "description": "ຊ່ວຍໃຫ້ແອັບອື່ນໆສາມາດຄວບຄຸມການຫຼິ້ນ ແລະ ອ່ານເພງປັດຈຸບັນຜ່ານ HTTP ແລະ WebSocket."
+      },
+      "hostname": {
+        "description": "127.0.0.1 ຮັບການເຊື່ອມຕໍ່ຈາກຄອມພິວເຕີນີ້ເທົ່ານັ້ນ; 0.0.0.0 ຍັງຮັບຈາກເຄືອຂ່າຍຂອງທ່ານເຊັ່ນກັນ."
+      },
+      "authorizedClients": {
+        "label": "ລູກຄ້າທີ່ໄດ້ຮັບອະນຸຍາດ",
+        "description": "Client ID ທີ່ສາມາດໃຊ້ API ໄດ້. ລຶບໜຶ່ງອັນເພື່ອຖອນອະນຸຍາດ."
+      },
+      "secret": {
+        "label": "ຄຳລັບຝັງທັອກເກັນ",
+        "description": "ໃຊ້ເຊັນທັອກເກັນການເຂົ້າເຖິງ; ການປ່ຽນຄຳລັບຝັງນີ້ຈະປິດການເຂົ້າເຖິງຂອງລູກຄ້າທຸກຄົນ. ຈະຖືກສ້າງຂຶ້ນເມື່ອເປັນຄ່າວ່າງ."
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "ແຖບຜູ້ຫຼິ້ນ",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 ກຳລັງທົດລອງໃຊ້ແຖບຜູ້ຫຼິ້ນແບບໃໝ່ກັບຜູ້ໃຊ້ບາງຄົນ. ແຖບທີ່ມັນບໍ່ໄດ້ເລືອກໃຫ້ທ່ານຍັງໃຊ້ງານໄດ້, ແຕ່ບໍ່ມີປຸ່ມມັກ: ມັນຈະສົ່ງປຸ່ມມັກສຳລັບເລືອກຂອງມັນເທົ່ານັ້ນ.",
+        "options": {
+          "": "ເລືອກຂອງເວັບໄຊ",
+          "classic": "ແບບຄລາສສິກ",
+          "new": "ແບບໃໝ່"
+        }
+      },
+      "siteFlags": {
+        "label": "ການຂຽນທັບຟລາກຄຸນລັກສະນະ",
+        "description": "ແຕ່ລະບັນທຶກມີໜຶ່ງ flag, ໃນຮູບແບບ name=value. ຄ່າຕ່າງໆຍັງຄົງຮັກສາປະເພດຂອງມັນໄວ້: true ຫຼື false, ຕົວເລກ, ຕົວອັກສອນ, ຫຼື JSON ສຳລັບວັດຖຸ ແລະ ລາຍການ. ຊື່ທີ່ບໍ່ຮູ້ຈັກຈະບໍ່ມີການປະຕິບັດຫຍັງ.",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "Beta ຈະໄດ້ຮັບການ build ທີ່ກຳລັງພັດທະນາຈາກ master; stable ຈະໄດ້ຮັບການປ່ອຍສະບັບທີ່ມີເວີຊັນ."
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "ປ່ຽນລິ້ງ music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com ໃຫ້ກັບລິ້ງປົກກະຕິອີກຄັ້ງ."
+      },
+      "stripSIFromSharedLinks": {
+        "description": "ຖອດພາລາມິເຕີການຕິດຕາມຂອງ YTM ອອກຈາກລິ້ງທີ່ຄັດລອກໂດຍປ່ອງໂຕ້ຕອບແບ່ງປັນ."
+      },
+      "forceSmtc": {
+        "description": "ແທນ media session ຂອງ Chromium ດ້ວຍ System Media Transport Controls ທີ່ມາພ້ອມລະບົບ."
+      },
+      "useYtmIcons": {
+        "description": "ປ່ອງຢ້ຽມ, ຕູ້ໂທດ ແລະ ຮູບພາບໃນ About ຈະໃຊ້ໂລໂກ້ຂອງ YTM ແທນຂອງ Pear Desktop."
+      },
+      "hideDislikeButton": {
+        "description": "ມີພຽງແຕ່ແຖບເພງເກົ່າເທົ່ານັ້ນທີ່ມີຕົວເລືອກໃຫ້ຊ້າງ."
+      },
+      "hideVideoCaptions": {
+        "description": "ຊ້າງປຸ່ມຄາບຊັນຂອງຕົວຫຼິ້ນ; ຄາບຊັນທີ່ເປີດຢູ່ແລ້ວຈະຍັງຄົງສະແດງຕໍ່ໄປ."
+      },
+      "overrideUserAgent": {
+        "description": "ແຈ້ງໃຫ້ \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 ຮູ້ວ່ານີ້ແມ່ນ Chrome ແທນທີ່ຈະເປັນແອັບ Electron. ການລົງທະບຽນ Google ຈະເຫັນແອັບນີ້ໃນຮູບແບບທີ່ມັນເປັນຢູ່ສະເໝີ."
+      },
+      "flags": {
+        "label": "ໜ້າສຳຜັດ \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 ທີ່ເບົາກວ່າ",
+        "description": "ປິດຟີຊຸນຮູບພາບ, ການເຄື່ອນໄຫວ ແລະ ການສະແດງລາຍການທີ່ໃຊ້ຊັບພະຍາກອນຫຼາຍຂອງ \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063. ການຕັ້ງຄ່າທີ່ທ່ານກຳນົດໄວ້ເອງຍັງຄົງມີຜົນສູງສຸດ."
+      },
+      "css": {
+        "label": "ປິດອານິເມຊັນ ແລະ ການເຊື່ອມພາບພື້ນຫຼັງ",
+        "description": "ໃສ່ສະຕາຍລີດທີ່ຫຼຸດອານິເມຊັນ ແລະ ການປ່ຽນໜ້າ ພ້ອມທັງປິດການເຊື່ອມພາບພື້ນຫຼັງທົ່ວທັງໜ້າສຳຜັດ."
+      },
+      "animations": {
+        "label": "ຫຼຸດການເຮັດວຽກອານິເມຊັນໃນເສັ້ນສາຍຫຼັກ",
+        "description": "ຢຸດອານິເມຊັນການຈັດໜ້າທີ່ \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 ທີ່ແລ່ນຢູ່ເທິງເສັ້ນສາຍຫຼັກທັນທີທີ່ມັນເລີ່ມຕົ້ນ."
+      },
+      "plugins": {
+        "label": "ຂ້າມພລັກອິນພາບທີ່ໃຊ້ຊັບພະຍາກອນຫຼາຍ",
+        "description": "ບໍ່ເລີ່ມສ່ວນຮີນເດີຂອງ Ambient mode, Blur navigation bar ແລະ Visualizer. ຄ່າຕັ້ງຂອງພວກມັນຍັງຄົງຖືກຮັກສາໄວ້."
+      },
+      "showButton": {
+        "description": "ປິດອັນນີ້ເພື່ອຮັກສາແຖບຂ້າງໃຫ້ສະອາດ; ສ່ວນການຕັ້ງຄ່າຍັງຢູ່ໃຕ້ Options › Settings ແລະ ທີ່ Ctrl/Cmd+,."
+      },
+      "separateWindow": {
+        "description": "ເປີດປ່ອງການຕັ້ງຄ່າແຍກຕ່າງຫາກແທນທີ່ແຜງການຕັ້ງຄ່າພາຍໃນແອັບ."
+      },
+      "removeBackdropBlur": {
+        "label": "ເອົາການເຮັດໃຫ້ພາຍຫຼັງການຕັ້ງຄ່າເບິ່ງມົວອອກ",
+        "description": "ປິດການເຮັດໃຫ້ພາຍຫຼັງແຜງການຕັ້ງຄ່າພາຍໃນແອັບເບິ່ງມົວໃນຂະນະທີ່ມັນເປີດຢູ່. ການເຮັດໃຫ້ເບິ່ງມົວອື່ນໆໃນແອັບຍັງຄົງເຮັດວຽກຕາມເດີມ."
+      },
+      "restartOnConfigChanges": {
+        "description": "ນຳການປ່ຽນແປງການຕັ້ງຄ່າທັງໝົດມາໃຊ້ທັນທີໂດຍການເລີ່ມແອັບໃໝ່ ແທນທີ່ຈະລໍຖ້າໃຫ້ທ່ານເຮັດ."
+      },
+      "visualQuality": {
+        "label": "ຈຳກັດຜົນສະທ້ອນທາງພາບ",
+        "description": "ຈຳກັດແສງສະຫວ່າງອ້ອມຂ້າງຢູ່ທີ່ 15 fps ໂດຍໃຊ້ຕົວຢ່າງທີ່ນ້ອຍລົງ, ແລະ ໂປຣແກຣມສະແດງພາບຢູ່ທີ່ 30 fps. ພາບຍັງຄົງຢູ່, ແຕ່ມີລາຍລະອຽດໜ້ອຍລົງ."
+      },
+      "lightAdblock": {
+        "label": "ການບລັອກໂຄສະນາແບບເບົາ",
+        "description": "ຍັງຄົງບລັອກເຄືອຂ່າຍຕາມການຕັ້ງ Do Not Track ແຕ່ຈະບໍ່ປິດບັງອົງປະກອບເພື່ອຄວາມງາມທີ່ຕິດຕາມ DOM ຂອງໜ້າເວັບ."
+      },
+      "disableHeavyObservers": {
+        "label": "ຂ້າມຕົວຕິດຕາມ DOM ໃນພື້ນຫຼັງ",
+        "description": "ປິດຕົວຕິດຕາມທີ່ເປີດຢູ່ຕະຫຼອດເວລາ ເຊິ່ງໃຊ້ໃນການລ້າງລິ້ງຂອງປ່ອງໂຕ້ຕອບແບ່ງປັນ, ການຮັກສາສະຖານະຕອບສະໜອງຂອງການແຈ້ງເຕືອນບໍ່ມີການເຄື່ອນໄຫວ, ແຖວເລືອກບໍລິບົດທີ່ຖືກປິດບັງ, ການປິດໂຕແຈ້ງເຕືອນອັດຕະໂນມັດ ແລະ ການປິດປ່ອງໂຕ້ຕອບຫຼາຍອຸປະກອນ; ຈຸງປຸ່ງເຫຼົ່ານີ້ຈະຢຸດເຮັດວຽກເມື່ອຕັ້ງຄ່ານີ້ເປັນໂອນ. ການຫຼິ້ນສຽງໃນພື້ນຫຼັງຍັງຄົງໄດ້ຮັບການປ້ອງກັນເຊັ່ນດຽວກັນ."
+      },
+      "backgroundThrottle": {
+        "label": "ຫຼຸດຄວາມໄວເມື່ອຖືກປິດບັງ",
+        "description": "ຫຼຸດຄວາມໄວຂອງຕົວນັບເວລາ ແລະ ເຟຣມອານິເມຊັນຂອງໜ້າເວັບໃນຂະນະທີ່ປ່ອງຢ້ຽມຖືກປິດບັງ ຫຼື ຫົດຂະໜາດ. ການປັບປຸງສ່ວນຫຼັງຈະເກີດຂຶ້ນໜ້ອຍລົງ."
+      },
+      "ecoPolling": {
+        "label": "ການກວດສອບແບບຜ່ອນຄາຍ",
+        "description": "ກວດສອບສະພາບງຽບ, ການເລື່ອນຂອງການປ່ຽນສຽງຄ່ອຍໆ, ສະພາບການຫຼິ້ນ ແລະ ຄຳສັ່ງລຽງຂອງໜ້າເວັບໜ້ອຍລົງ. ການປ່ຽນແປງອາດໃຊ້ເວລາຕອບສະໜອງດົນຂຶ້ນໜ້ອຍໜຶ່ງ."
+      },
+      "noLiveThemeWatch": {
+        "label": "ໂຫຼດພຽງແຕ່ຫົວຂໍ້ເມື່ອເລີ່ມຕົ້ນ",
+        "description": "ຢຸດການຕິດຕາມໂຟນເດີຣີຫົວຂໍ້ເພື່ອກວດການແກ້ໄຂ; ການປ່ຽນແປງຫົວຂໍ້ຈະມີຜົນໃນການເປີດໃຊ້ງານຄັ້ງຕໍ່ໄປ ຫຼື ຫຼັງຈາກເລືອກຫົວຂໍ້ແລ້ວ."
+      },
+      "aggressiveMemoryRelease": {
+        "label": "ປ່ອຍພື້ນທີ່ຄວາມຊົງຈຳເມື່ອຫົດຂະໜາດ",
+        "description": "ປົດຮູບພາບທີ່ຖືກຜ່ອນໂຄດ ແລະ ເຄື່ອງເກັບຄາຊ໌ຟອນຂອງໜ້າເມື່ອປ່ອງຢ້ຽມຖືກຫົດຂະໜາດ, ບໍ່ພຽງແຕ່ເມື່ອຖືກຊ້າບໄປທີ່ໂຕຢູ່ໃນໂຕຢ້ຽມ."
+      },
+      "lowMemory": {
+        "label": "ການປ່ຽນສຽງແບບຄ່ອຍໆໃນສະພາບພື້ນທີ່ຄວາມຊົງຈຳຕ່ຳ",
+        "description": "ບໍ່ເກັບເພງຕໍ່ໄປໄວ້ໃນພື້ນທີ່ຄວາມຊົງຈຳ; ແຕ່ຈະສາຍສຽງສ່ວນທ້າຍຂອງເພງປ່ຽນແທນ. ອາດມີການຕັດຕັ້ງໃນຕອນປ່ຽນເພງ."
+      }
+    },
+    "sections-label": "ພາກການຕັ້ງຄ່າ",
+    "show-config": "ສະແດງ config.json",
+    "restart-plugin-hint": "ການເປີດ ຫຼື ປິດຈະມີຜົນຫຼັງຈາກເລີ່ມເຄື່ອງໃໝ່",
+    "error-pill": "ຂໍ້ຜິດພາດ",
+    "configure": "ຕັ້ງຄ່າ {{name}}",
+    "enable": "ເປີດ {{name}}",
+    "add": "ເພີ່ມ",
+    "remove": "ລຶບ {{item}}",
+    "entry": "ໄອທຶມ {{number}}",
+    "decrease": "ຫຼຸດ {{label}}",
+    "increase": "ເພີ່ມ {{label}}",
+    "shortcut-recording": "ກົດປຸ່ມ…",
+    "shortcut-unset": "ຍັງບໍ່ໄດ້ຕັ້ງ",
+    "shortcut-hint": "ຄລິກ, ແລ້ວກົດປຸ່ມປະກອບ. Backspace ຈະລຶບ, Escape ຈະຍົກເລີກ.",
+    "open": "ການຕັ້ງຄ່າ Pear Desktop",
+    "open-hint": "ການຕັ້ງຄ່າ Pear Desktop (Ctrl+,)",
+    "api-server-status": "ຮັບສຽງຢູ່ທີ່ {{address}} · ຕຳລາ API ຢູ່ທີ່ {{address}}/swagger",
+    "blocks": {
+      "tray": "ແຖວໂທລະສັບ",
+      "title-bar": "ແຖວຫົວຂໍ້",
+      "api-server": "ເຊີບເວີ API",
+      "updates": "ການອັບເດດ",
+      "configuration": "ການຕັ້ງຄ່າ",
+      "settings-menu": "ເມນູການຕັ້ງຄ່າ"
+    },
+    "toggle-devtools": "ປິດເປີດເຄື່ອງມືນັກພັດທະນາ",
+    "language-sync": {
+      "label": "ຮັບສົ່ງພາສາ",
+      "from": "ຈາກ \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
+      "to": "ໄປຫາ \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
+    },
+    "themes": {
+      "description": "ຮີມແມ່ນໄຟລ໌ໂຟນເດີໃນໂຟນເດີຣີທໍຣີ, ແຕ່ລະໂຟນເດີມີຟາຍລ໌ theme.json. ເລືອກໜຶ່ງຢູ່ບ່ອນນີ້ ຫຼື ພາຍໃຕ້ Options › Theme.",
+      "empty": "ຍັງບໍ່ມີໂຟນເດີຣີທໍຣີ. ສ້າງໜຶ່ງໃນໂຟນເດີຣີທໍຣີ, ຫຼື ອິມພອດຟາຍລ໌ CSS.",
+      "js-blocked": "ສະກິບຂອງຮີມນີ້ຖືກປິດບັງຈົນກວ່າທ່ານອະນຸຍາດ. ສະກິບຂອງຮີມສາມາດເຂົ້າເຖິງແອັບໄດ້ຢ່າງເຕັມທີ່.",
+      "allow": "ອະນຸຍາດສະກິບ",
+      "declined": "ບໍ່ໄດ້ອະນຸຍາດສະກິບຂອງຮີມ.",
+      "author": "ໂດຍ {{author}}",
+      "no-variables": "ແປລເດຂອງຮີມນີ້ບໍ່ມີຕົວປ່ຽນໃຫ້ແກ້ໄຂ."
+    },
+    "plugin-categories": {
+      "playback": "ການຫຼິ້ນ",
+      "audio": "ສຽງ",
+      "interface": "ໜ້າຈໍ",
+      "lyrics": "ເນື້ອເພງ",
+      "integrations": "ການເຊື່ອມຕໍ່",
+      "system": "ລະບົບ",
+      "other": "ອື່ນໆ"
+    },
+    "boot-failed": {
+      "title": "ບໍ່ສາມາດໂຫຼດການຕັ້ງຄ່າໄດ້",
+      "message": "ປ່ອງຢ້ຽມການຕັ້ງຄ່າບໍ່ສາມາດເລີ່ມຕົ້ນໄດ້: {{error}}",
+      "reload": "ໂຫຼດຄືນໃໝ່"
+    },
+    "audio-device": {
+      "system-default": "ຄ່າປົກກະຕິຂອງລະບົບ",
+      "unnamed": "ຜົນລັບ {{number}}",
+      "refresh": "ອັບເດດອຸປະກອນ"
     }
   }
 }

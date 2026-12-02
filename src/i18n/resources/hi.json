@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "{{pluginName}}::{{contextName}} प्लगइन निष्पादित करने में विफल",
-        "executed-at-ms": "{{pluginName}}::{{contextName}} प्लगिन {{ms}} में निष्पाशित हुआ",
-        "initialize-failed": "\"{{pluginName}}\" प्लगिन इनिशियलाइज़ होने में असफल रहा",
-        "load-all": "सारे प्लगिन लोड हो चुके हैं",
-        "load-failed": "\"{{pluginName}}\" प्लगिन लोड होने में असफल रहा",
-        "loaded": "प्लगिन \"{{pluginName}}\" लोड हो चुका है",
-        "unload-failed": "\"{{pluginName}}\" अनलोड होने में असफल रहा",
-        "unloaded": "प्लगिन \"{{pluginName}}\" अनलोड हो गया है"
-      }
-    }
-  },
   "language": {
     "code": "hi",
     "local-name": "हिंदी",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "लोडिंग समाप्त हुई । डेवटूल्स खोले गए हैं"
-      },
-      "i18n": {
-        "loaded": "i18n लोड हो गया है"
-      },
-      "second-instance": {
-        "receive-command": "प्रोटोकॉल पर आदेश प्राप्त हुआ \"{{command}}\""
-      },
-      "theme": {
-        "css-file-not-found": "सीएसएस फाइल \"{{cssFile}}\" मौजूद नही है, अनदेखा किया जा रहा है"
-      },
       "unresponsive": {
         "details": "अनरेस्पॉन्सिव एरर\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "एप कैश साफ़ किया जा रहा है"
-      },
-      "window": {
-        "tried-to-render-offscreen": "विंडो ने ऑफस्क्रीन रेंडर करने का प्रयास किया, विंडो साइज={{windowSize}}, डिस्प्ले साइज={{displaySize}}, पोजिशन={{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "बाद में",
           "restart-now": "पुनः आरंभ करें"
-        },
-        "detail": "\"{{pluginName}}\" प्रभाव लेने के लिए प्लगिन को पुनः शुरू करें",
-        "message": "\"{{pluginName}}\" पुनः आरंभ करने की आवश्यकता है",
-        "title": "पुनः आरंभ करने की आवश्यकता है"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "असुविधाए के लिए खेद हैं! कृपया चुनें कि क्या करना है:",
         "message": "एप्लीकेशन अनुत्तरदायी है",
-        "title": "विंडो अनुत्तरदायी है",
-        "details": "कारण: {{error}}"
+        "title": "विंडो अनुत्तरदायी है"
       },
       "update-available": {
         "buttons": {
           "disable": "अपडेट्स बंद करें",
-          "download": "डाउनलोड",
-          "ok": "ठीक है"
+          "ok": "ठीक है",
+          "install": "डाउनलोड और इंस्टॉल करें",
+          "release": "रिलीज़ देखें"
         },
         "detail": "एक नया वर्जन उपलब्ध है, {{downloadLink}} से डाउनलोड किया जा सकता है",
         "message": "एक नया वर्जन उपलब्ध है",
@@ -98,6 +63,24 @@
         "detail": "वापस जाने पर कुछ सेटिंग्स रीसेट हो सकती हैं: नए संस्करण से पुराने संस्करण पर जाने पर कोई माइग्रेशन नहीं चलता और नई सेटिंग्स अपठनीय रह सकती हैं।",
         "confirm": "स्थिर पर स्विच करें",
         "cancel": "रद्द करें"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "अभी पुनरारंभ करें",
+          "later": "बाद में"
+        },
+        "title": "अपडेट डाउनलोड हो गया है",
+        "message": "संस्करण {{version}} डाउनलोड हो गया है।",
+        "detail": "अपडेट इंस्टॉल करने के लिए एप्लिकेशन को पुनरारंभ करें।"
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "ठीक है",
+          "release": "रिलीज़ देखें"
+        },
+        "title": "अपडेट डाउनलोड में विफल",
+        "message": "अपडेट डाउनलोड नहीं हो सका।",
+        "detail": "आप GitHub रिलीज़ पेज से अपडेट को मैन्युअल रूप से डाउनलोड कर सकते हैं।"
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "पीछे जाएं",
           "go-forward": "आगे जाएं",
           "quit": "निकास",
-          "restart": "एप को पुनः शुरू करें",
-          "open-settings": "सेटिंग्स खोलें"
+          "restart": "एप को पुनः शुरू करें"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "प्रॉक्सी तय करें",
                 "prompt": {
-                  "label": "प्प्रॉक्सी पता डालें: (बंद करने के लिए खाली छोड़ें)",
-                  "placeholder": "उदाहरण: SOCKS5://127.0.0.1:9999",
-                  "title": "प्रॉक्सी तय करें"
+                  "placeholder": "उदाहरण: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "डेवटूल्स को टॉगल करें",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "हमेशा ऊपर",
-          "auto-update": "ऑटो अपडेट",
           "hide-menu": {
-            "dialog": {
-              "message": "अगले लॉन्च पे मेनू छुपा दिया जायेगा, देखने के लिए [Alt] का प्रयोग करें (या बैकटिक [`] अगर आप इन एप मेनू का प्रयोग कर रहे हैं)",
-              "title": "मेनू छुपाना सक्रिय है"
-            },
             "label": "मेनू छुपाएं"
           },
           "language": {
-            "dialog": {
-              "message": "पुनः शुरू करने के बाद भाषा बदल दी जाएगी",
-              "title": "भाषा बदल दी गई है"
-            },
-            "label": "भाषा",
-            "submenu": {
-              "to-help-translate": "अनुवाद करने में सहायता करना चाहते हैं? यहां दबाएं",
-              "sync": {
-                "label": "भाषा सिंक करें",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065 से",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065 पर"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "भाषा नहीं बदली",
-                    "message": "भाषा या लोकेल अभी ऐप में मौजूद नहीं है।"
-                  }
-                }
-              }
-            }
+            "label": "भाषा"
           },
           "resume-on-start": "एप शुरू होने पर आखरी गाना फिर शुरू करें",
           "single-instance-lock": "सिंगल इंस्टेंस लॉक",
@@ -175,24 +130,11 @@
             "label": "स्टार्टिंग पेज",
             "unset": "अनसेट"
           },
-          "tray": {
-            "label": "ट्रे",
-            "submenu": {
-              "disabled": "बंद किया गया है",
-              "enabled-and-hide-app": "सक्रिय है और एप छुपाएं",
-              "enabled-and-show-app": "सक्रिय है और एप दिखाएं",
-              "play-pause-on-click": "क्लिक पर प्ले/पोज",
-              "move-to-current-desktop": "दिखाने पर वर्तमान वर्चुअल डेस्कटॉप पर ले जाएँ",
-              "force-white-icons": "सफेद आइकनों का उपयोग अनिवार्य करें"
-            }
-          },
           "visual-tweaks": {
-            "label": "दृश्य परिवर्तन",
             "submenu": {
               "custom-window-title": {
                 "label": "कस्टम विंडो टाइटल",
                 "prompt": {
-                  "label": "कस्टम विंडो टाइटल डालें: (डिसएबल करने के लिए खाली छोड़ें)",
                   "placeholder": "उदाहरण: {{applicationName}}"
                 }
               },
@@ -205,14 +147,6 @@
               },
               "remove-upgrade-button": "अपग्रेड बटन हटाएं",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "रद्द करें",
-                    "remove": "हटाएं"
-                  },
-                  "remove-theme": "क्या आप निश्चित है आपको कस्टम थीम हटानी है?",
-                  "remove-theme-message": "यह कस्टम थीम को हटा देगा"
-                },
                 "label": "थीम",
                 "submenu": {
                   "import-css-file": "कस्टम सीएसएस फाइल को आयात करें",
@@ -221,7 +155,6 @@
                     "label": "रंग"
                   },
                   "presets": {
-                    "label": "प्रीसेट",
                     "default": "डिफ़ॉल्ट",
                     "custom": "कस्टम"
                   },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "अपडेट",
-            "check": "अपडेट जाँचें",
             "auto-update": "स्वचालित रूप से अपडेट जाँचें",
             "channel": {
               "label": "अपडेट चैनल",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "साझा लिंक",
             "submenu": {
               "strip-music": "'music.' हटाएँ",
               "strip-si": "'&si=' हटाएँ"
             }
-          }
+          },
+          "keep-shuffle": "शफ़ल जारी रखें",
+          "settings": "सेटिंग्स"
         }
       },
       "plugins": {
-        "enabled": "सक्रिय",
-        "label": "प्लगिंस",
-        "new": "नया"
+        "label": "प्लगिंस"
       },
       "view": {
         "label": "देखें",
@@ -282,7 +212,8 @@
       "like": "पसंद",
       "dislike": "नापसंद",
       "unlike": "के विपरीत",
-      "undislike": "अनपसंद हटाएं"
+      "undislike": "अनपसंद हटाएं",
+      "hide": "विंडो छिपाएँ"
     },
     "themes": {
       "consent": {
@@ -292,28 +223,26 @@
         "allow": "यह थीम चलाएँ",
         "cancel": "रद्द करें"
       }
+    },
+    "error-page": {
+      "message": "{{applicationName}} लोड नहीं हो सका… इंटरनेट डिस्कनेक्ट हो गया है?",
+      "retry": "पुनः प्रयास करें"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "यदि कोई विज्ञापन चलता है तो यह ऑडियो को म्यूट कर देता है और प्लेबैक गति 16x पर सेट कर देता है",
-      "name": "विज्ञापन की गति बढ़ाना"
-    },
     "album-actions": {
       "description": "प्लेलिस्ट या एल्बम के सभी गानों पर लागू करने के लिए \"अंडिसलाइक,\" \"डिसलाइक,\" \"लाइक,\" और \"अनलाइक\" बटन जोड़ता है",
-      "name": "एल्बम एक्शन"
+      "name": "एल्बम एक्शन",
+      "like": "सभी को पसंद करें",
+      "unlike": "सभी पसंद हटाएँ",
+      "dislike": "सभी को नापसंद करें",
+      "undislike": "सभी डिसलाइक हटाएँ",
+      "progress": "{{action}} ({{total}} में से {{pending}})",
+      "loading": "पूरी सूची लोड हो रही है… ({{loaded}} ट्रैक्स)",
+      "too-long": "सूची पूरी तरह से लोड करने के लिए बहुत लंबी है। अंत तक स्क्रॉल करें और फिर से प्रयास करें।"
     },
     "album-color-theme": {
       "description": "एल्बम रंग पैलेट के आधार पर एक गतिशील थीम और दृश्य प्रभाव लागू करता है",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "रंग मिश्रण अनुपात",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "सीकबार थीमिंग सक्षम करें"
-      },
       "name": "एल्बम रंग थीम",
       "settings": {
         "ratio": {
@@ -322,62 +251,124 @@
         "enableSeekbar": {
           "label": "सीकबार थीमिंग सक्षम करें"
         }
+      },
+      "menu": {
+        "open": "एल्बम का रंग थीम…"
       }
     },
     "ambient-mode": {
       "description": "वीडियो से हल्के रंगों को आपकी स्क्रीन की पृष्ठभूमि में डालकर एक प्रकाश प्रभाव लागू करता है",
+      "name": "अम्बिएन्ट मोड्",
       "menu": {
-        "blur-amount": {
-          "label": "धुंधलापन मात्रा",
-          "submenu": {
-            "pixels": "{{blurAmount}} पिक्सल"
-          }
-        },
-        "buffer": {
-          "label": "बफर",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "अस्पष्टता",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "एम्बिएंट मोड सेटिंग्स"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "ट्रांज़िशन की सहजता",
+          "description": "वीडियो का अनुसरण करने में चमक को कितना समय लगता है।"
         },
         "quality": {
-          "label": "स्पष्टता",
-          "submenu": {
-            "pixels": "{{quality}} पिक्सल"
-          }
+          "label": "गुणवत्ता"
         },
         "size": {
-          "label": "माप",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "आकार"
+        },
+        "buffer": {
+          "label": "फ्रेम दर"
+        },
+        "opacity": {
+          "label": "अपारदर्शिता"
+        },
+        "blur": {
+          "label": "धुंधलापन"
+        },
+        "fullscreen": {
+          "label": "विंडो भरें",
+          "description": "वीडियो की चमक को पूरे प्लेयर पेज को कवर करने दें।"
+        },
+        "extendSidebar": {
+          "label": "साइडबार से आगे बढ़ाएँ",
+          "description": "चमक को साइडबार के बगल में रहने के बजाय उसके नीचे चलने दें, जिससे साइडबार की पृष्ठभूमि छिप जाएगी।"
+        },
+        "style": {
+          "label": "शैली",
+          "description": "चुनें कि एम्बिएंट लाइट कैसे बनाई जाए।",
+          "options": {
+            "standard": "मानक",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "चिकनाई संक्रमण",
-          "submenu": {
-            "during": "दौरान {{interpolationTime}}"
+        "barDetection": {
+          "label": "काली पट्टियों को अनदेखा करें",
+          "description": "Ambilight बनाते समय काली लेटरबॉक्स और पिलरबॉक्स पट्टियों को छोड़ देता है।"
+        },
+        "brightness": {
+          "label": "चमक"
+        },
+        "contrast": {
+          "label": "कंट्रास्ट"
+        },
+        "saturation": {
+          "label": "सैचुरेशन"
+        },
+        "theme": {
+          "label": "थीम",
+          "description": "पेज को पढ़ने योग्य बनाए रखने के लिए Ambilight पर मिलाया गया टोन।",
+          "options": {
+            "auto": "ऑटो",
+            "light": "हल्का",
+            "dark": "गहरा"
           }
         },
-        "use-fullscreen": {
-          "label": "पूर्णस्क्रीन का उपयोग"
+        "dimming": {
+          "label": "डिमिंग",
+          "description": "थीम टोन Ambilight को कितनी प्रबलता से ढकता है।"
+        },
+        "fadeStart": {
+          "label": "फेड आउट शुरू",
+          "description": "जहाँ से Ambilight पेज के किनारों की ओर फेड होना शुरू होता है (100%: कोई फेड नहीं)।"
+        },
+        "fadeCurve": {
+          "label": "फेड आउट कर्व",
+          "description": "पेज के किनारों की ओर फेड का आकार।"
+        },
+        "fadeIn": {
+          "label": "फेड इन अवधि"
+        },
+        "sync": {
+          "label": "समकालिकता",
+          "description": "डिकोडेड: एक टाइमर। डिस्प्ले: स्क्रीन रिफ्रेश। वीडियो: वीडियो के अपने फ्रेम कॉलबैक।",
+          "options": {
+            "decoded": "डिकोड किया गया",
+            "display": "प्रदर्शित करें",
+            "video": "वीडियो"
+          }
+        },
+        "energySaver": {
+          "label": "स्थिर वीडियो पर ऊर्जा बचाएँ",
+          "description": "जब तक वीडियो फ़्रेम नहीं बदलता, तब तक रीड्रॉ से बचता है।"
         }
-      },
-      "name": "अम्बिएन्ट मोड्"
+      }
     },
     "amuse": {
       "description": "{{applicationName}}6K लैब्स द्वारा Amuse now playing विजेट के लिए Music Player म्यूजिक समर्थन जोड़ा गया",
       "name": "मन बहलाना",
       "response": {
         "query": "अमयूस ए.पि.ऐ. चल रहा है। गाने की जान्कारि होने के लिये GET /query कीजिये।"
+      },
+      "settings": {
+        "port": {
+          "label": "पोर्ट",
+          "description": "Amuse को 9863 की अपेक्षा है।"
+        },
+        "hostname": {
+          "label": "सुनने का पता",
+          "description": "127.0.0.1 इसे इसी कंप्यूटर तक सीमित रखता है। खाली या 0.0.0.0 हर पते पर सुनता है, जैसा कि pear-desktop करता था।",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "api-server": {
-      "description": "प्लेयर को नियंत्रित करने के लिए एक API सर्वर जोड़ता है",
       "dialog": {
         "request": {
           "buttons": {
@@ -385,7 +376,8 @@
             "deny": "मना करना"
           },
           "message": "{{ID}} ({{origin}}) को ए.पि.ऐ. ऐकसेस करने की अनुमति दे?",
-          "title": "एपीआई अनुमोदन अनुरोध"
+          "title": "एपीआई अनुमोदन अनुरोध",
+          "detail": "आप API सर्वर सेटिंग्स में एक्सेस रद्द कर सकते हैं।"
         }
       },
       "menu": {
@@ -404,17 +396,14 @@
           "label": "होस्टनेम"
         },
         "https": {
-          "label": "HTTPS और प्रमाणपत्र",
           "submenu": {
             "cert": {
-              "dialogTitle": "HTTPS प्रमाणपत्र फ़ाइल चुनें",
               "label": "प्रमाणपत्र फ़ाइल (.crt/.pem)"
             },
             "enable-https": {
               "label": "HTTPS सक्षम करें"
             },
             "key": {
-              "dialogTitle": "HTTPS निजी कुंजी फ़ाइल चुनें",
               "label": "निजी कुंजी फ़ाइल (.key/.pem)"
             }
           }
@@ -426,76 +415,88 @@
           "label": "MCP सर्वर",
           "description": "v2 API को /mcp पर MCP टूल्स के रूप में उपलब्ध कराएँ। API के बाकी हिस्सों जैसा ही प्राधिकरण उपयोग करता है।"
         }
-      },
-      "name": "एपीआई सर्वर [बीटा]",
-      "prompt": {
-        "hostname": {
-          "label": "एपीआई सर्वर के लिए होस्ट नाम (जैसे 0.0.0.0) दर्ज करें:",
-          "title": "होस्टनेम"
-        },
-        "port": {
-          "label": "एपीआई सर्वर के लिए पोर्ट दर्ज करें:",
-          "title": "पोर्ट"
-        }
-      },
-      "settings": {
-        "choose-file": "फ़ाइल चुनें…"
       }
     },
     "audio-compressor": {
       "description": "ऑडियो पर कम्प्रेशन लागू करें (सिग्नल के सबसे ऊँचे हिस्सों की आवाज़ को कम करता है और सबसे नर्म हिस्सों की आवाज़ को बढ़ाता है)",
       "name": "ऑडियो कंप्रेसर",
       "menu": {
-        "auto-track-gain": "स्वचालित ट्रैक गेन (धीमे ट्रैक बढ़ाएँ)",
-        "maximum-gain": {
-          "label": "अधिकतम गेन"
+        "auto-track-gain": "स्वचालित ट्रैक गेन (धीमे ट्रैक बढ़ाएँ)"
+      },
+      "settings": {
+        "threshold": {
+          "label": "सीमा"
+        },
+        "ratio": {
+          "label": "अनुपात"
+        },
+        "knee": {
+          "label": "नी"
+        },
+        "attack": {
+          "label": "अटैक"
+        },
+        "release": {
+          "label": "रिलीज़"
+        },
+        "autoTrackGain": {
+          "label": "ट्रैक की आवाज़ को समान बनाएँ",
+          "description": "संपीड़न के बाद, YTM द्वारा रिपोर्ट की गई आवाज़ के अनुसार धीमे गानों को बढ़ाएँ।"
+        },
+        "maxTrackGainDb": {
+          "label": "अधिकतम बूस्ट",
+          "description": "किसी गाने को इससे ज़्यादा कभी न बढ़ाएँ।"
         }
       }
     },
     "auth-proxy-adapter": {
       "description": "ऑथेंटिकेशन प्रॉक्सी सेवाओं के उपयोग के लिए सपोर्ट",
-      "menu": {
-        "disable": "प्रॉक्सी एडाप्टर बंद करें",
-        "enable": "प्रॉक्सी एडाप्टर शुरू करें",
-        "hostname": {
-          "label": "होस्ट का नाम"
-        },
-        "port": {
-          "label": "पोर्ट"
-        }
-      },
       "name": "ऑथ प्रॉक्सी एडाप्टर",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "प्रॉक्सी पता",
+          "description": "http://, https://, socks4:// या socks5://। क्रेडेंशियल्स भी पते का हिस्सा हो सकते हैं।",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "यूज़रनेम"
+        },
+        "password": {
+          "label": "पासवर्ड"
+        },
+        "bypass": {
+          "label": "बाईपास सूची",
+          "description": "कॉमा-सेपरेटेड होस्ट जो सीधे कनेक्ट होते हैं। <local> का मतलब साधारण होस्टनेम जैसे कि localhost है।",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "label": "स्थानीय प्रॉक्सी सर्वर के लिए होस्ट का नाम लिखें (पुनः आरंभ ज़रूरी है):",
-          "title": "प्रॉक्सी होस्ट का नाम"
+          "label": "एडाप्टर पता",
+          "description": "Chromium SOCKS प्रॉक्सी में लॉग इन नहीं कर सकता, इसलिए Pear Desktop एक स्थानीय एडाप्टर चलाता है जो यह काम करता है। यह वह जगह है जहाँ यह सुनता है।"
         },
         "port": {
-          "label": "स्थानीय प्रॉक्सी सर्वर के लिए पोर्ट लिखें (पुनः प्रारंभ जरूरी है):",
-          "title": "प्रॉक्सी का पोर्ट"
+          "label": "एडाप्टर पोर्ट",
+          "description": "0 एक खाली पोर्ट चुनता है।"
         }
       }
     },
     "blur-nav-bar": {
       "description": "नेविगेशन बार को पारदर्शी और धुंधला बनाता है",
-      "name": "नेविगेशन बार को ब्लर करें"
-    },
-    "bypass-age-restrictions": {
-      "description": "Music Player आयु की जांच को बायपास करें",
-      "name": "आयु प्रतिबंध को बायपास करें"
+      "name": "नेविगेशन बार को ब्लर करें",
+      "settings": {
+        "blur": {
+          "label": "ब्लर रेडियस"
+        },
+        "opacity": {
+          "label": "बैकग्राउंड ओपेसिटी"
+        }
+      }
     },
     "captions-selector": {
       "description": "{{applicationName}} म्यूज़िक ऑडियो ट्रैक के लिए कैप्शन चयनकर्ता",
-      "menu": {
-        "autoload": "अंतिम बार उपयोग किए गए कैप्शन का ऑटोमैटिक रूप से चयन करें",
-        "disable-captions": "डिफ़ॉल्ट रूप में कोई कैप्शन नहीं"
-      },
       "name": "कैप्शन चयनकर्ता",
       "prompt": {
         "selector": {
-          "label": "वर्तमान कैप्शन भाषा: {{language}}",
-          "none": "कुछ नहीं",
-          "title": "कैप्शन भाषा चुनें"
+          "none": "कुछ नहीं"
         }
       },
       "templates": {
@@ -508,69 +509,71 @@
       },
       "settings": {
         "autoload": {
-          "label": "अंतिम बार उपयोग किए गए कैप्शन का ऑटोमैटिक रूप से चयन करें"
+          "label": "अंतिम बार उपयोग किए गए कैप्शन का ऑटोमैटिक रूप से चयन करें",
+          "description": "इससे हर उस ट्रैक के लिए पसंदीदा भाषा चालू हो जाती है जिसमें यह उपलब्ध है।"
         },
         "disableCaptions": {
           "label": "डिफ़ॉल्ट रूप में कोई कैप्शन नहीं"
+        },
+        "lastCaptionsCode": {
+          "label": "पसंदीदा भाषा",
+          "description": "भाषा कोड, जिसे आप कैप्शन चुनते समय याद रखा जाता है।",
+          "placeholder": "en"
         }
-      }
+      },
+      "menu": {
+        "settings": "कैप्शन सेटिंग्स"
+      },
+      "heading": "कैप्शन"
     },
     "clock": {
       "description": "नेविगेशन बार में घड़ी जोड़ें",
-      "menu": {
-        "format": {
-          "24-hour-format": "24-घंटे का प्रारूप",
-          "display-seconds": "सेकंड दिखाएं",
-          "label": "प्रारूप"
-        }
-      },
       "name": "घड़ी",
       "settings": {
-        "hour-12": "12-घंटे का प्रारूप उपयोग करें",
         "displaySeconds": {
           "label": "सेकंड दिखाएं"
         },
         "hour12": {
           "label": "12-घंटे का प्रारूप उपयोग करें"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "सेकंड टॉगल करें",
+        "toggle-24-hour-format": "24-घंटे का प्रारूप टॉगल करें"
       }
-    },
-    "compact-sidebar": {
-      "description": "साइडबार को हमेशा कॉम्पैक्ट मोड में सेट करें",
-      "name": "कॉम्पैक्ट साइडबार"
     },
     "crossfade": {
       "description": "गानों के बीच क्रॉसफ़ेड करें",
-      "menu": {
-        "advanced": "आधुनिक"
-      },
       "name": "क्रॉसफ़ेड [बीटा]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "फ़ेड इन अवधि (मिलीसेकंड)",
-            "fade-out-duration": "फ़ेड आउट अवधि (मिलीसेकंड)",
-            "fade-scaling": {
-              "label": "फेड स्केलिंग",
-              "linear": "रेखिक",
-              "logarithmic": "लघुगणक",
-              "equal-power": "समान पावर"
-            },
-            "seconds-before-end": "अंत से पहले N सेकंड तक क्रॉसफ़ेड करें"
-          },
-          "title": "क्रॉसफ़ेड विकल्प"
-        }
+      "menu": {
+        "options": "क्रॉसफ़ेड विकल्प"
       },
       "settings": {
-        "fade-in": "फ़ेड इन",
-        "fade-out": "फ़ेड आउट",
-        "seconds-before-end": "समाप्ति से पहले शुरू करें",
-        "fade-scaling": "फ़ेड स्केलिंग",
-        "scaling": {
-          "linear": "रैखिक",
-          "logarithmic": "लघुगणकीय"
+        "fadeInDuration": {
+          "label": "फ़ेड-इन"
         },
-        "seconds-before-end-description": "ट्रैक समाप्त होने से कितने सेकंड पहले अगले ट्रैक पर क्रॉसफ़ेड शुरू हो"
+        "fadeOutDuration": {
+          "label": "फ़ेड-आउट"
+        },
+        "secondsBeforeEnd": {
+          "label": "अगले ट्रैक पर जाएँ",
+          "description": "अंत से पहले सेकंड; अगले ट्रैक पर स्विच वहीं होता है।"
+        },
+        "fadeScaling": {
+          "label": "फ़ेड कर्व",
+          "options": {
+            "linear": "रैखिक",
+            "logarithmic": "लॉगरिदमिक (समान सुनाई देता है)",
+            "equalPower": "समान शक्ति (ट्रैक के बीच कोई गिरावट नहीं)"
+          }
+        },
+        "dynamicRange": {
+          "label": "लॉगरिदमिक रेंज"
+        },
+        "streamUrlOnly": {
+          "label": "हमेशा स्ट्रीम URL का उपयोग करें",
+          "description": "कभी भी पूरे ट्रैक को मेमोरी में डाउनलोड न करें। इसके बजाय ब्राउज़र इसे स्ट्रीम करता है। यह नए लोड किए गए ट्रैक पर लागू होता है।"
+        }
       }
     },
     "custom-output-device": {
@@ -581,8 +584,25 @@
       "name": "अपनी पसंद का आउटपुट डिवाइस",
       "prompt": {
         "device-selector": {
-          "label": "उपयोग किए जाने वाला आउटपुट मीडिया चुने",
           "title": "आउटपुट डिवाइस चुनें"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "प्लेयर बार में डिवाइस पिकर"
+        },
+        "output": {
+          "label": "आउटपुट डिवाइस",
+          "description": "डिवाइस का नाम; प्लेयर बार में स्पीकर बटन से एक चुनें। खाली रहने पर सिस्टम डिफ़ॉल्ट का उपयोग होता है।",
+          "placeholder": "सिस्टम डिफ़ॉल्ट"
+        }
+      },
+      "system-default": "सिस्टम डिफ़ॉल्ट",
+      "unnamed-output": "आउटपुट {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "आउटपुट डिवाइस चुनें…",
+          "description": "प्लेयर बार से डिवाइस सूची खोलता है।"
         }
       }
     },
@@ -594,27 +614,20 @@
       "name": "ऑटोप्ले अयोग्य करें",
       "settings": {
         "applyOnce": {
-          "label": "केवल प्रारम्भ पर लागू होता है"
+          "label": "केवल प्रारम्भ पर लागू होता है",
+          "description": "ऐप शुरू होने के बाद केवल पहले ट्रैक को रोकें, फिर सामान्य रूप से चलाएँ।"
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "सक्रिय कनेक्शन से जुड़ने का प्रयास किया गया",
         "connected": "डिस्कॉर्ड से कनेक्टेड है",
         "disconnected": "डिस्कॉर्ड से कनेक्टेड नहीं है"
       },
       "description": "Rich Presence के साथ अपने दोस्तों के साथ बाटें कि आप क्या सुनते हैं",
       "menu": {
-        "auto-reconnect": "स्वतः पुनः कनेक्ट करें",
         "clear-activity": "Activity साफ़ करें",
-        "clear-activity-after-timeout": "समय समाप्त होने के बाद एक्टिविटी साफ़ करें",
-        "connected": "स्थापित",
-        "disconnected": "डिस्कनेक्ट किया गया",
-        "hide-duration-left": "शेष अवधि छिपाएँ",
-        "hide-github-button": "GitHub लिंक के बटन को छिपाएँ",
         "play-on-application": "{{applicationName}} म्यूज़िक पर चलाएँ",
-        "set-inactivity-timeout": "निष्क्रियता समय समाप्ति सेट करें",
         "set-status-display-type": {
           "label": "स्टेटस टेक्स्ट",
           "submenu": {
@@ -625,12 +638,6 @@
         }
       },
       "name": "डिस्कॉर्ड रिच प्रेजेंस",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "निष्क्रियता समय समाप्ति सेकंड में दर्ज करें:",
-          "title": "निष्क्रियता समय समाप्ति सेट करें"
-        }
-      },
       "settings": {
         "auto-reconnect": "स्वतः पुनः कनेक्ट",
         "activity-timeout-enabled": "पॉज़ होने पर उपस्थिति साफ़ करें",
@@ -638,10 +645,12 @@
         "hide-github-button": "“GitHub पर देखें” बटन छिपाएँ",
         "hide-duration-left": "शेष समय छिपाएँ",
         "autoReconnect": {
-          "label": "स्वतः पुनः कनेक्ट"
+          "label": "स्वतः पुनः कनेक्ट",
+          "description": "जब Discord शुरू या पुनरारंभ हो तो स्वचालित रूप से फिर से कनेक्ट करें।"
         },
         "activityTimeoutEnabled": {
-          "label": "पॉज़ होने पर उपस्थिति साफ़ करें"
+          "label": "पॉज़ होने पर उपस्थिति साफ़ करें",
+          "description": "जब प्लेबैक रुका रहे तो गतिविधि हटा दें।"
         },
         "activityTimeoutSeconds": {
           "label": "इतने समय बाद साफ़ करें"
@@ -661,25 +670,35 @@
             "name": "{{applicationName}} सुन रहे है",
             "state": "{artist} को सुन रहे है",
             "details": "{song title} सुन रहे है"
+          },
+          "description": "गतिविधि के प्रकार के बाद आपकी सदस्य-सूची स्थिति में क्या दिखता है।"
+        },
+        "activityType": {
+          "label": "गतिविधि का प्रकार",
+          "options": {
+            "listening": "सुन रहे हैं",
+            "playing": "चला रहे हैं",
+            "watching": "देख रहे हैं"
           }
+        },
+        "hideWhenPaused": {
+          "label": "रुकने पर छिपाएँ"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "Activity साफ़ करें"
+          "label": "Activity साफ़ करें",
+          "description": "अगले ट्रैक या प्लेबैक फिर से शुरू होने तक गतिविधि हटा दें।"
+        },
+        "connect": {
+          "label": "कनेक्ट करें",
+          "description": "अगली पुनः प्रयास की प्रतीक्षा करने के बजाय अभी Discord से कनेक्ट करें।"
         }
       }
     },
     "do-not-track": {
       "description": "डिफ़ॉल्ट रूप से सभी ट्रैकिंग को ब्लॉक करें",
-      "menu": {
-        "blocker": "ब्लॉकर"
-      },
       "name": "मुझे ट्रैक न करें",
-      "settings": {
-        "cache": "ब्लॉकलिस्ट कैश करें",
-        "disable-default-lists": "डिफ़ॉल्ट ब्लॉकलिस्ट अक्षम करें"
-      },
       "dialog": {
         "reload": {
           "title": "पृष्ठ फिर से लोड करें",
@@ -687,97 +706,475 @@
           "detail": "ऐप को पुनः आरंभ किए बिना नेटवर्क नियम अपडेट हो जाते हैं। पृष्ठ फ़िल्टर में बदलाव पूरी तरह लागू करने के लिए पृष्ठ फिर से लोड करें। प्लेबैक बाधित हो सकता है। आप बाद में फिर से लोड कर सकते हैं।",
           "reload-now": "अभी पृष्ठ फिर से लोड करें"
         }
+      },
+      "menu": {
+        "title": "ट्रैक न करें…",
+        "custom-enabled": "कस्टम सूचियों और नियमों का उपयोग करें",
+        "no-files": "ब्लॉकलिस्ट फ़ोल्डर में अभी तक कोई फ़ाइल नहीं है",
+        "open-folder": "ब्लॉकलिस्ट फ़ोल्डर खोलें"
+      },
+      "settings": {
+        "blocker": {
+          "label": "प्रोफ़ाइल",
+          "description": "Lite प्लेयर के डेटा से विज्ञापन और ट्रैकिंग प्लेसमेंट हटाता है। Balanced साथ में दी गई गोपनीयता सूचियों को जोड़ता है; strict प्लेबैक और व्यवहार संबंधी टेलीमेट्री को भी ब्लॉक करता है।",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "संतुलित",
+            "Strict": "सख्त"
+          }
+        },
+        "cache": {
+          "label": "ब्लॉकलिस्ट को कैश करें",
+          "description": "लॉन्च होते ही ब्लॉकिंग शुरू हो जाती है; लिस्ट बैकग्राउंड में रिफ्रेश होती हैं।"
+        },
+        "additionalBlockLists": {
+          "label": "अतिरिक्त ब्लॉकलिस्ट",
+          "description": "Adblock Plus / uBlock सिंटैक्स में अतिरिक्त लिस्ट के URL।",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "डिफ़ॉल्ट ब्लॉकलिस्ट को अक्षम करें",
+          "description": "केवल प्रोफ़ाइल की बंडल की गई लिस्ट और अपनी लिस्ट का उपयोग करें।"
+        },
+        "skipAds": {
+          "label": "जो विज्ञापन अभी भी चलते हैं, उन्हें छोड़ दें",
+          "description": "उन्हें पलक झपकते ही पार कर जाता है, म्यूट पर, ट्रैक में बाधा डाले बिना।"
+        },
+        "cosmeticFilters": {
+          "label": "कॉस्मेटिक फ़िल्टर",
+          "description": "लिस्ट का एलिमेंट हिडिंग; स्क्रिप्टलेट्स ट्रैक की शुरुआत को काट सकते हैं।",
+          "options": {
+            "off": "बंद",
+            "styles": "एलिमेंट छिपाएँ",
+            "all": "एलिमेंट छिपाएँ और स्क्रिप्टलेट्स चलाएँ"
+          }
+        },
+        "customEnabled": {
+          "label": "कस्टम लिस्ट और नियम",
+          "description": "प्रोफ़ाइल के ऊपर अपनी रिमोट लिस्ट, इनलाइन नियम और स्थानीय लिस्ट का उपयोग करें।"
+        },
+        "additionalBlockListRules": {
+          "label": "इनलाइन नियम",
+          "description": "एकल Adblock Plus / uBlock नियम, प्रत्येक एंट्री में एक।",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "अक्षम स्थानीय ब्लॉकलिस्ट",
+          "description": "ब्लॉकलिस्ट फ़ोल्डर में उन फ़ाइलों के नाम जो लोड नहीं हुई हैं।",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "स्थानीय ब्लॉकलिस्ट…",
+          "description": "चुनें कि ब्लॉकलिस्ट फ़ोल्डर में कौन सी फ़ाइलें लोड हैं।"
+        }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "ठीक है"
-            },
-            "message": "आह! क्षमा करें, डाउनलोड विफल हो गया…",
-            "title": "डाउनलोड में दिक्कत है !"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "ठीक है"
-            },
-            "detail": "({{playlistSize}} गाने)",
-            "message": "प्लेलिस्ट {{playlistTitle}} डाउनलोड हो रही है",
-            "title": "डाउनलोड शुरू"
-          }
-        },
         "feedback": {
-          "conversion-progress": "कन्वर्ज़न: {{percent}}%",
-          "converting": "परिवर्तित हो रहा है…",
-          "done": "हो गया: {{filePath}}",
-          "download-info": "{{artist}} - {{title}} डाउनलोड हो रहा है [{{videoId}}",
-          "download-progress": "डाउनलोड करें: {{percent}}%",
-          "downloading": "डाउनलोड हो रहा है…",
-          "downloading-counter": "{{current}}/{{total}} डाउनलोड हो रहा है…",
-          "downloading-playlist": "प्लेलिस्ट \"{{playlistTitle}}\" - {{playlistSize}} गाने ({{playlistId}}) डाउनलोड हो रहे हैं",
-          "error-while-downloading": "\"{{author}} - {{title}}\" डाउनलोड करते समय दिक्कत: {{error}}",
           "folder-already-exists": "फ़ोल्डर {{playlistFolder}} पहले से मौजूद है",
-          "getting-playlist-info": "प्लेलिस्ट की जानकारी प्राप्त हो रही है…",
-          "loading": "लोड हो रहा है…",
-          "playlist-has-only-one-song": "प्लेलिस्ट में केवल एक आइटम है, इसे सीधे डाउनलोड करें",
-          "playlist-id-not-found": "कोई प्लेलिस्ट आईडी नहीं मिली",
           "playlist-is-empty": "प्लेलिस्ट ख़ाली है",
-          "playlist-is-mix-or-private": "प्लेलिस्ट जानकारी प्राप्त करने में दिक्कत: सुनिश्चित करें कि यह निजी या \"आपके लिए मिश्रित\" प्लेलिस्ट नहीं है\n\n{{error}}",
-          "preparing-file": "फ़ाइल तैयार की जा रही है…",
-          "saving": "सेव जा रहा है…",
-          "trying-to-get-playlist-id": "प्लेलिस्ट आईडी प्राप्त करने का प्रयास किया जा रहा है: {{playlistId}}",
-          "video-id-not-found": "वीडियो नहीं मिला",
-          "writing-id3": "ID3 टैग लिख रहे हैं…",
           "ffmpeg-missing": "FFmpeg नहीं मिला। इस प्रारूप में डाउनलोड करने के लिए FFmpeg इंस्टॉल करें और सुनिश्चित करें कि `ffmpeg` आपके PATH पर है।"
         }
       },
       "description": "इंटरफ़ेस से सीधे MP3 / स्रोत ऑडियो डाउनलोड करता है",
       "menu": {
-        "choose-download-folder": "डाउनलोड फ़ोल्डर चुनें",
-        "download-finish-settings": {
-          "label": "समाप्त होने पर डाउनलोड करें",
-          "prompt": {
-            "last-percent": "x प्रतिशत के बाद",
-            "last-seconds": "अंतिम x सेकंड",
-            "title": "डाउनलोड करने का समय कॉन्फ़िगर करें"
-          },
-          "submenu": {
-            "advanced": "विकसित",
-            "enabled": "सक्रिय",
-            "mode": "टाइम मोड",
-            "percent": "प्रतिशत",
-            "seconds": "सेकंड"
-          }
-        },
         "download-playlist": "प्लेलिस्ट डाउनलोड करें",
-        "presets": "प्रीसेट",
-        "skip-existing": "मौजूदा फ़ाइलें छोड़ें"
+        "download-album": "एल्बम डाउनलोड करें"
       },
       "name": "डाउनलोडर",
-      "renderer": {
-        "can-not-update-progress": "प्रगति अपडेट नहीं की जा सकती"
-      },
       "templates": {
         "button": "डाउनलोड"
       },
       "settings": {
-        "finish-folder": "पूर्ण डाउनलोड के लिए फ़ोल्डर",
-        "finish-folder-description": "ऊपर दिया डाउनलोड फ़ोल्डर उपयोग करने के लिए इसे खाली छोड़ें।"
+        "format": {
+          "label": "फ़ॉर्मेट",
+          "options": {
+            "mp3": "MP3 (सबसे ज़्यादा संगत)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (आकार के हिसाब से सबसे अच्छी गुणवत्ता)",
+            "source": "जैसा स्ट्रीम होता है (कोई रूपांतरण नहीं)",
+            "custom": "कस्टम"
+          }
+        },
+        "template": {
+          "label": "फ़ाइल का नाम",
+          "description": "एक yt-dlp आउटपुट टेम्पलेट, जैसे %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "एल्बम और प्लेलिस्ट को उनके अपने फ़ोल्डर में रखें"
+        },
+        "skipExisting": {
+          "label": "उन गानों को छोड़ दें जो पहले से डाउनलोड हो चुके हैं"
+        },
+        "squareCover": {
+          "label": "कवर आर्ट को चौकोर में क्रॉप करें"
+        },
+        "autoDownload": {
+          "label": "मैं जो कुछ भी सुनता हूँ, उसे डाउनलोड करें",
+          "description": "प्रत्येक गाने को उसके खत्म होने से थोड़ी देर पहले सहेजता है।"
+        },
+        "autoDownloadSeconds": {
+          "label": "…अंत से इतनी देर पहले"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "yt-dlp प्रोग्राम का पथ।",
+          "placeholder": "स्वचालित रूप से मिला"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "ffmpeg या उसके फ़ोल्डर का पथ; ऑडियो को बदलने के लिए yt-dlp को इसकी आवश्यकता होती है।",
+          "placeholder": "स्वचालित रूप से मिला"
+        },
+        "downloadFolder": {
+          "label": "डाउनलोड फ़ोल्डर",
+          "description": "अपने डाउनलोड फ़ोल्डर के लिए खाली छोड़ दें, जैसे pear-desktop।",
+          "placeholder": "डाउनलोड्स"
+        },
+        "playlistMaxItems": {
+          "label": "प्रति प्लेलिस्ट अधिकतम गाने",
+          "description": "0 का अर्थ है कोई सीमा नहीं।"
+        },
+        "autoDownloadMode": {
+          "label": "जब",
+          "options": {
+            "seconds": "अंत के पास",
+            "percent": "आंशिक रूप से चलने के बाद"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…जब यह इतना चल जाए"
+        },
+        "autoDownloadFolder": {
+          "label": "इनके लिए फ़ोल्डर",
+          "description": "डाउनलोड फ़ोल्डर का उपयोग करने के लिए खाली छोड़ दें।",
+          "placeholder": "डाउनलोड फ़ोल्डर"
+        },
+        "customArgs": {
+          "label": "ffmpeg आर्ग्युमेंट्स",
+          "description": "रूपांतरण के दौरान ffmpeg को पास किए जाते हैं, जैसे -b:a 320k।",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "एक्सटेंशन",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis या wav; खाली छोड़ने पर स्ट्रीम किया गया फ़ॉर्मेट बना रहता है।",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "मेरे अकाउंट से डाउनलोड करें",
+          "description": "इससे डाउनलोड निजी प्लेलिस्ट, पसंद किए गए गाने और उम्र-प्रतिबंधित गानों तक पहुँच सकते हैं, जैसा pear-desktop करता था।"
+        },
+        "engine": {
+          "label": "के साथ डाउनलोड करें",
+          "description": "बिल्ट-इन डाउनलोडर को किसी और प्रोग्राम की ज़रूरत नहीं है; जिन गानों को यह नहीं प्राप्त कर सकता, उनके लिए yt-dlp काम संभाल लेता है। कस्टम फ़ॉर्मेट हमेशा yt-dlp का उपयोग करता है।",
+          "options": {
+            "auto": "पहले बिल्ट-इन, फिर yt-dlp",
+            "yt-dlp": "केवल yt-dlp"
+          }
+        },
+        "lyrics": {
+          "label": "फ़ाइलों में लिरिक्स जोड़ें",
+          "description": "उपलब्ध होने पर synced-lyrics के प्रोवाइडर ऑर्डर का उपयोग करता है, फिर LRCLib। केवल बिल्ट-इन डाउनलोडर ही उन्हें जोड़ता है।"
+        },
+        "lyricsFile": {
+          "label": "सिंक किए गए लिरिक्स को गाने के बगल में एक .lrc फ़ाइल के रूप में भी सहेजें"
+        },
+        "archive": {
+          "label": "…तब भी जब उनकी फ़ाइलों का नाम बदल दिया गया हो",
+          "description": "यह याद रखता है कि किसी फ़ोल्डर में गाने के अनुसार क्या डाउनलोड किया गया था, वहाँ एक सूची में (yt-dlp का डाउनलोड आर्काइव)।"
+        },
+        "replayGain": {
+          "label": "ReplayGain टैग जोड़ें",
+          "description": "यह प्रत्येक गाने की आवाज़ की तीव्रता मापता है ताकि प्लेयर इसे समान कर सकें; ऑडियो वैसा ही रहता है। MP3 और Opus के लिए, बिल्ट-इन डाउनलोडर के साथ।"
+        },
+        "notifyWhenHidden": {
+          "label": "जब विंडो छिपी हो तब डाउनलोड पूरा होने पर मुझे सूचित करें"
+        },
+        "offline": {
+          "label": "डाउनलोड किए गए गाने ऑफ़लाइन चलाएँ",
+          "description": "आपकी लाइब्रेरी में डाउनलोड पेज बिना इंटरनेट के डाउनलोड किए गए गाने चलाता है (वे गाने जिन्हें बिल्ट-इन डाउनलोडर सहेजता है)। जब यह चालू होता है, तो साइट के अपने प्रीमियम डाउनलोड काम करना बंद कर देते हैं।"
+        },
+        "exportFiles": {
+          "label": "गानों को डाउनलोड फ़ोल्डर में सहेजें",
+          "description": "बंद, डाउनलोड किए गए गाने ऐप में ही रहते हैं, जहाँ डाउनलोड्स पेज उन्हें ऑफ़लाइन चलाता है, जब तक आप उन्हें डाउनलोड्स सूची से एक्सपोर्ट नहीं करते। केवल yt-dlp से मिल सकने वाले गाने हमेशा फ़ोल्डर में सहेजे जाते हैं।"
+        },
+        "showButton": {
+          "label": "साइडबार में डाउनलोड्स एंट्री दिखाएँ",
+          "description": "साइडबार को साफ़ रखने के लिए इसे बंद करें; Ctrl/Cmd+J और ऐप मेनू अभी भी डाउनलोड्स खोलते हैं।"
+        },
+        "showPlayerButton": {
+          "label": "प्लेयर बार में डाउनलोड बटन दिखाएँ",
+          "description": "प्लेयर कंट्रोल के बगल में बटन को छिपाने के लिए इसे बंद करें; डाउनलोड अभी भी ऐप मेनू से काम करते हैं।"
+        }
+      },
+      "errors": {
+        "starting": "डाउनलोडर अभी भी शुरू हो रहा है",
+        "nothing-playing": "कुछ भी नहीं चल रहा है",
+        "yt-dlp-not-found": "yt-dlp “{{path}}” पर नहीं मिला। सेटिंग्स में इसका पाथ सही करें, या इसे साफ़ करें ताकि yt-dlp अपने आप डाउनलोड हो जाए।",
+        "ffmpeg-broken": "yt-dlp डाउनलोड किए गए ffmpeg का उपयोग नहीं कर सकता।",
+        "unsupported": "{{tool}} इस कंप्यूटर पर अपने आप डाउनलोड नहीं हो सकता। इसे खुद इंस्टॉल करें और डाउनलोडर की सेटिंग्स में इसका पाथ सेट करें।",
+        "install-failed": "{{tool}} डाउनलोड नहीं हो सका ({{error}})।",
+        "offline": "अपना इंटरनेट कनेक्शन जाँचें और फिर से प्रयास करें।",
+        "manual": "बाद में फिर से प्रयास करें, या {{tool}} को खुद इंस्टॉल करें और डाउनलोडर की सेटिंग्स में इसका पाथ सेट करें।",
+        "ffmpeg-not-usable": "yt-dlp “{{path}}” पर मौजूद ffmpeg का उपयोग नहीं कर सकता। सेटिंग्स में इसका पाथ सही करें, या इसे साफ़ करें।",
+        "update-missing": "yt-dlp अभी तक डाउनलोड नहीं हुआ है; यह पहली बार ज़रूरत पड़ने पर होता है।",
+        "update-external": "यह yt-dlp {{source}} है; इसे उसी तरह अपडेट करें जैसे इसे इंस्टॉल किया गया था।"
+      },
+      "setup": {
+        "extracting": "{{tool}} अनपैक हो रहा है…",
+        "verifying": "{{tool}} की जाँच हो रही है…",
+        "downloading": "{{tool}} डाउनलोड हो रहा है… {{percent}}%",
+        "toast": "{{tool}} डाउनलोड हो रहा है, जिसकी गाने सहेजने के लिए ज़रूरत है। यह केवल एक बार होता है।",
+        "both-missing": "yt-dlp और ffmpeg इंस्टॉल नहीं हैं; जब आप पहली बार कोई गाना डाउनलोड करेंगे, तो वे डाउनलोड हो जाएँगे।",
+        "missing": "{{tool}} इंस्टॉल नहीं है; जब आप पहली बार कोई गाना डाउनलोड करेंगे, तो यह डाउनलोड हो जाएगा।",
+        "source-configured": "सेटिंग्स में सेट किया गया",
+        "source-system": "इस कंप्यूटर पर इंस्टॉल किया गया",
+        "source-managed": "स्वचालित रूप से डाउनलोड किया गया",
+        "ready": "yt-dlp {{version}} ({{ytDlpSource}}) और ffmpeg ({{ffmpegSource}}) का उपयोग किया जा रहा है।",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "बिल्ट-इन ffmpeg",
+        "fallback-ready": "जब वह विफल हो जाता है, तो yt-dlp ({{source}}) काम संभाल लेता है",
+        "fallback-missing": "जब वह विफल हो जाता है, तो yt-dlp डाउनलोड हो जाता है",
+        "ready-built-in": "बिल्ट-इन डाउनलोडर से डाउनलोड हो रहा है, {{converter}} से रूपांतरित हो रहा है; {{fallback}}।"
+      },
+      "progress": {
+        "converting": "“{{title}}” रूपांतरित हो रहा है – {{percent}}%",
+        "starting": "“{{title}}” शुरू हो रहा है",
+        "downloading": "“{{title}}” डाउनलोड हो रहा है – {{percent}}%",
+        "queued": "{{count}} और क्यू में हैं"
+      },
+      "toast": {
+        "queued": "“{{title}}” क्यू में है",
+        "cannot-download": "डाउनलोड नहीं हो सकता: {{error}}",
+        "nothing-playing": "इसे डाउनलोड करने के लिए कुछ भी चलाएँ",
+        "cancelled": "डाउनलोड रद्द कर दिया गया",
+        "failed": "डाउनलोड विफल हो गया: {{error}}",
+        "saved-many": "“{{title}}” से {{count}} गाने सहेजे गए",
+        "saved": "“{{title}}” सहेजा गया",
+        "show": "दिखाएँ",
+        "downloads": "डाउनलोड",
+        "cannot-export": "इसे फ़ोल्डर में सहेजा नहीं जा सकता: {{error}}"
+      },
+      "labels": {
+        "album": "एल्बम",
+        "playlist": "प्लेलिस्ट"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "डाउनलोड फ़ोल्डर खोलें"
+        },
+        "updateYtDlp": {
+          "label": "yt-dlp अपडेट करें",
+          "description": "अब एक नए yt-dlp की जाँच करता है (जब डाउनलोडर ने इसे डाउनलोड किया हो)।"
+        },
+        "cancel": {
+          "label": "सभी डाउनलोड रद्द करें"
+        },
+        "openDownloads": {
+          "label": "डाउनलोड दिखाएँ"
+        },
+        "chooseFolder": {
+          "label": "डाउनलोड फ़ोल्डर चुनें",
+          "description": "पथ टाइप करने के बजाय एक फ़ोल्डर माँगता है।"
+        },
+        "chooseFinishFolder": {
+          "label": "स्वचालित डाउनलोड के लिए फ़ोल्डर चुनें",
+          "description": "पथ टाइप करने के बजाय वह फ़ोल्डर माँगता है जिसमें स्वचालित डाउनलोड सहेजे जाते हैं।"
+        }
+      },
+      "downloads": "डाउनलोड",
+      "popover": {
+        "show": "फ़ोल्डर में दिखाएँ",
+        "time": {
+          "seconds": "{{count}} s",
+          "minutes": "{{count}} min",
+          "hours": "{{hours}} h {{minutes}} min"
+        },
+        "exporting": "डाउनलोड फ़ोल्डर में सहेजा जा रहा है…",
+        "export": "डाउनलोड फ़ोल्डर में सहेजें"
+      },
+      "page": {
+        "queue": "डाउनलोड क्यू"
+      },
+      "queue": {
+        "count": "{{total}} में से {{done}}",
+        "waiting": "प्रतीक्षा कर रहा है",
+        "downloading": "डाउनलोड हो रहा है",
+        "paused": "रोक दिया गया",
+        "cancelled": "डाउनलोड रद्द कर दिया गया",
+        "failed": "डाउनलोड विफल हो गया",
+        "all-done": "सभी डाउनलोड पूरे हो गए",
+        "empty": "अभी तक कुछ भी डाउनलोड नहीं हुआ है",
+        "failed-count": "{{count}} विफल हुए",
+        "waiting-count": "{{count}} और क्यू में हैं",
+        "view-all": "सभी देखें",
+        "resume-all": "सभी फिर से शुरू करें",
+        "pause-all": "सभी रोकें",
+        "resume": "फिर से शुरू करें",
+        "pause": "रोकें",
+        "dismiss": "बंद करें",
+        "collapse": "डाउनलोड छिपाएँ",
+        "expand": "डाउनलोड दिखाएँ",
+        "open-folder": "फ़ोल्डर खोलें",
+        "legend": {
+          "download": "डाउनलोड करें",
+          "convert": "पोस्ट-प्रोसेसिंग"
+        },
+        "retry-failed": "विफल होने पर फिर से प्रयास करें",
+        "resume-hint": "जारी रखने के लिए फिर से शुरू करें",
+        "saved-one": "1 गाना सहेजा गया",
+        "saved-many": "{{count}} गाने सहेजे गए",
+        "starting": "शुरू हो रहा है",
+        "converting": "रूपांतरित हो रहा है",
+        "left": "{{time}} बचा है",
+        "cancelled-short": "रद्द कर दिया गया",
+        "failed-short": "विफल रहा",
+        "retry": "फिर से प्रयास करें",
+        "remove": "हटाएँ",
+        "cancel": "रद्द करें",
+        "album": "एल्बम",
+        "playlist": "प्लेलिस्ट",
+        "finished": "{{count}} पूरा हुआ",
+        "hide": "छिपाएँ",
+        "show-finished": "दिखाएँ",
+        "clear": "साफ़ करें",
+        "in-app": "ऐप में",
+        "cancel-list": "“{{title}}” रद्द करें",
+        "downloading-title": "{{title}} डाउनलोड हो रहा है"
       }
     },
     "equalizer": {
       "description": "प्लेयर में एक एक्विलाइज़र जोड़ता है",
       "menu": {
         "presets": {
-          "label": "प्रीसेट",
           "list": {
             "bass-booster": "bass वर्धक"
           }
-        }
+        },
+        "bypass": "बाईपास इक्वलाइज़र"
       },
-      "name": "एक्विलाइज़र"
+      "name": "एक्विलाइज़र",
+      "settings": {
+        "preset": {
+          "label": "प्रीसेट"
+        },
+        "preamp": {
+          "label": "प्रीएम्प (पुराना)"
+        },
+        "band32": {
+          "label": "32 Hz (पुराना)"
+        },
+        "band64": {
+          "label": "64 Hz (पुराना)"
+        },
+        "band125": {
+          "label": "125 Hz (पुराना)"
+        },
+        "band250": {
+          "label": "250 Hz (पुराना)"
+        },
+        "band500": {
+          "label": "500 Hz (पुराना)"
+        },
+        "band1000": {
+          "label": "1 kHz (पुराना)"
+        },
+        "band2000": {
+          "label": "2 kHz (पुराना)"
+        },
+        "band4000": {
+          "label": "4 kHz (पुराना)"
+        },
+        "band8000": {
+          "label": "8 kHz (पुराना)"
+        },
+        "band16000": {
+          "label": "16 kHz (पुराना)"
+        },
+        "filters": {
+          "label": "अतिरिक्त फ़िल्टर (उन्नत)",
+          "description": "बैंड्स में समानांतर रूप से जोड़े गए बाइक्वाड फ़िल्टर्स की एक JSON सूची, जैसा कि pear-desktop ने किया था, उदाहरण के लिए [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "लागू किया गया",
+        "band-reset": "बैंड रीसेट:",
+        "confirm-delete": "क्या इस प्रीसेट को हटा दें?",
+        "confirm-replace": "इस नाम से एक प्रीसेट पहले से मौजूद है। क्या इसे बदल दें?",
+        "curve-help": "ड्रैग करें: फ़्रीक्वेंसी / गेन · शिफ्ट-ड्रैग: Q · डबल-क्लिक: बैंड रीसेट करें",
+        "curve-label": "इक्वलाइज़र कर्व प्रीव्यू",
+        "custom": "कस्टम",
+        "delete": "प्रीसेट हटाएँ",
+        "deleted": "हटाया गया प्रीसेट:",
+        "export": "एक्सपोर्ट करें",
+        "exported": "प्रीसेट्स एक्सपोर्ट कर दिए गए।",
+        "flat": "सपाट",
+        "frequency": "फ़्रीक्वेंसी",
+        "gain": "गेन",
+        "gain-number": "गेन मान",
+        "gains-reset": "सभी बैंड गेन रीसेट हो गए।",
+        "high-shelf": "हाई शेल्फ",
+        "import": "इम्पोर्ट करें",
+        "import-empty": "फ़ाइल में कोई वैध प्रीसेट नहीं था।",
+        "import-error": "उस प्रीसेट फ़ाइल को पढ़ा नहीं जा सका।",
+        "imported": "आयातित प्रीसेट्स:",
+        "low-shelf": "लो शेल्फ",
+        "name-exists": "उस नाम से एक प्रीसेट पहले से मौजूद है।",
+        "name-required": "एक प्रीसेट नाम दर्ज करें।",
+        "output-gain": "आउटपुट गेन",
+        "peaking": "पीकिंग",
+        "preset-name": "प्रीसेट नाम",
+        "preset-name-placeholder": "जैसे, मेरे हेडफ़ोन",
+        "q": "Q / बैंडविड्थ",
+        "recent": "हाल के",
+        "rename": "नाम बदलें",
+        "renamed": "प्रीसेट का नाम बदला गया:",
+        "reset-band": "बैंड रीसेट करें",
+        "reset-done": "इक्वलाइज़र को फ़्लैट पर रीसेट करें।",
+        "reset-eq": "EQ रीसेट करें",
+        "reset-gains": "गेन्स रीसेट करें",
+        "reserved-name": "यह नाम एक बिल्ट-इन प्रीसेट के लिए आरक्षित है।",
+        "save-current": "वर्तमान को सहेजें",
+        "saved": "प्रीसेट सहेजा गया:",
+        "select-user-preset": "पहले अपने सहेजे गए प्रीसेट्स में से कोई एक चुनें।",
+        "bypass": {
+          "label": "बायपास",
+          "description": "अपनी सेटिंग्स बनाए रखते हुए ऑडियो को बिना बदले पास करें।"
+        },
+        "outputGainDb": {
+          "label": "आउटपुट गेन",
+          "description": "फ़िल्टर्स के बाद, dB में ट्रिम करें। बैंड्स को बूस्ट करते समय क्लिपिंग से बचने के लिए इसे कम करें।"
+        },
+        "bands": {
+          "label": "बैंड्स"
+        },
+        "recentPresets": {
+          "label": "हाल के प्रीसेट्स"
+        },
+        "userPresets": {
+          "label": "यूज़र प्रीसेट्स"
+        },
+        "output-gain-number": "डेसिबल में आउटपुट गेन",
+        "close": "इक्वलाइज़र बंद करें",
+        "presets-full": "आप अधिकतम {{max}} प्रीसेट्स रख सकते हैं।",
+        "export-empty": "अभी निर्यात करने के लिए कोई प्रीसेट नहीं हैं।",
+        "import-full": "अधिक प्रीसेट्स के लिए जगह नहीं है।",
+        "low-pass": "लो पास",
+        "high-pass": "हाई पास",
+        "band-pass": "बैंड पास",
+        "notch": "नॉच",
+        "all-pass": "ऑल पास",
+        "type": "प्रकार"
+      },
+      "actions": {
+        "open": {
+          "label": "इक्वलाइज़र खोलें",
+          "description": "कर्व और बैंड्स को एडिट करें, और प्रीसेट्स को मैनेज करें।"
+        }
+      }
     },
     "exponential-volume": {
       "description": "वॉल्यूम स्लाइडर को घातांकीय बनाता है ताकि कम वॉल्यूम का चयन करना आसान हो।",
@@ -785,24 +1182,26 @@
     },
     "in-app-menu": {
       "description": "मेनू-बार को फैंसी, गहरा या एल्बम-रंग का रूप दें",
+      "name": "इन-ऐप मेनू",
       "menu": {
-        "hide-dom-window-controls": "DOM विंडो कंट्रोल को छिपाएँ"
+        "application-menu": "एप्लिकेशन मेन्यू"
       },
-      "name": "इन-ऐप मेनू"
+      "settings": {
+        "windowControls": {
+          "label": "विंडो बटन दिखाएँ",
+          "description": "लिनक्स पर मिनिमाइज़, मैक्सिमाइज़ और क्लोज़ करें। अगर आपका विंडो मैनेजर अपने बटन देता है, तो इसे बंद कर दें।"
+        }
+      },
+      "window": {
+        "maximize": "मैक्सिमाइज़",
+        "minimize": "मिनिमाइज़",
+        "close": "क्लोज़",
+        "restore": "रिस्टोर करें"
+      }
     },
     "lumiastream": {
       "description": "लूमिया स्ट्रीम सपोर्ट जोड़ा गया",
       "name": "लूमिया स्ट्रीम [बीटा]"
-    },
-    "lyrics-genius": {
-      "description": "अधिकांश गानों के लिए गीत के लिरिक्स को जोड़ता है",
-      "menu": {
-        "romanized-lyrics": "रोमनकृत लिरिक्स"
-      },
-      "name": "लिरिक्स जीनियस",
-      "renderer": {
-        "fetched-lyrics": "जीनियस के लिए प्राप्त किये गए लिरिक्स"
-      }
     },
     "music-together": {
       "description": "दूसरों के साथ प्लेलिस्ट साझा करें। जब होस्ट कोई गाना बजाता है, तो बाकी सभी लोग वही गाना सुनेंगे",
@@ -829,7 +1228,6 @@
         },
         "set-permission": "नियंत्रण अनुमति बदलें",
         "status": {
-          "disconnected": "डिस्कनेक्ट किया गया",
           "guest": "अतिथि के रूप में जुड़े हुए",
           "host": "मेज़बान के रूप में जुड़े हुए"
         },
@@ -874,7 +1272,6 @@
       },
       "name": "संगीत टुगेदर [बीटा]",
       "toast": {
-        "add-song-failed": "गाना जोड़ने में असफलता",
         "closed": "म्यूजिक टुगेदर बंद हुआ",
         "disconnected": "म्यूजिक टुगेदर डिस्कनेक्ट हुआ",
         "host-failed": "म्यूज़िक टुगेदर होस्ट करने में असफल",
@@ -883,12 +1280,36 @@
         "join-failed": "म्यूजिक टुगेदर में शामिल होने में विफल",
         "joined": "म्यूजिक टुगेदर में शामिल होने में सफल",
         "permission-changed": "म्यूजिक टुगेदर की अनुमति बदलकर \"{{permission}}\" कर दी गई है",
-        "remove-song-failed": "गाना हटाने में विफल",
         "user-connected": "{{name}} म्यूजिक टुगेदर में शामिल हुए",
         "user-disconnected": "{{name}} ने म्यूजिक टुगेदर छोड़ा",
         "diagnostics-copied": "निदान सारांश क्लिपबोर्ड पर कॉपी किया गया",
         "diagnostics-copy-failed": "निदान सारांश कॉपी करने में विफल",
         "diagnostics-running": "कनेक्शन परीक्षण पूरा होने की प्रतीक्षा करें"
+      },
+      "settings": {
+        "displayName": {
+          "label": "आपका नाम",
+          "description": "जब आप साइन-इन न हों, तो सेशन में दूसरों को दिखाया जाता है; साइन-इन होने पर, यह आपके अकाउंट का नाम होता है।",
+          "placeholder": "गेस्ट 1234"
+        },
+        "defaultPermission": {
+          "label": "गेस्ट क्या कर सकते हैं",
+          "description": "नए सेशन्स के लिए डिफ़ॉल्ट; होस्टिंग के दौरान इसे किसी भी समय बदलें।",
+          "options": {
+            "host-only": "केवल सुनें",
+            "playlist": "क्यू बदलें",
+            "all": "पूरा नियंत्रण"
+          }
+        },
+        "iceServers": {
+          "label": "STUN और TURN सर्वर",
+          "description": "प्रति लाइन एक: `stun:host:port`, या रिले के लिए `turn:host:port|username|credential`। नए सेशन्स और कनेक्शन टेस्ट के लिए इस्तेमाल होता है।"
+        }
+      },
+      "ui": {
+        "close": "क्लोज़",
+        "join": "जॉइन करें",
+        "cancel": "रद्द करें"
       }
     },
     "navigation": {
@@ -900,6 +1321,16 @@
         },
         "forward": {
           "title": "अगले पेज पर जाएं"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "प्लेसमेंट",
+          "description": "बैक और फॉरवर्ड बटन कहाँ रहते हैं। pear-desktop ने उन्हें टॉप बार के दाईं ओर रखा है।",
+          "options": {
+            "left": "टॉप बार, बाईं ओर",
+            "right": "टॉप बार, दाईं ओर"
+          }
         }
       }
     },
@@ -922,9 +1353,64 @@
         },
         "priority": "नोटिफ़िकेशन प्राथमिकता",
         "toast-style": "टोस्ट स्टाइल",
-        "unpause-notification": "पॉज हटने पर नोटिफ़िकेशन दिखाएं"
+        "unpause-notification": "पॉज हटने पर नोटिफ़िकेशन दिखाएं",
+        "title": "सूचनाएँ…"
       },
-      "name": "नोटिफ़िकेशन्स"
+      "name": "नोटिफ़िकेशन्स",
+      "settings": {
+        "unpauseNotification": {
+          "label": "फिर से शुरू करने पर भी सूचित करें"
+        },
+        "urgency": {
+          "label": "प्राथमिकता",
+          "description": "केवल Linux: डेस्कटॉप इसे कितनी प्रमुखता से दिखाता है।",
+          "options": {
+            "low": "कम",
+            "normal": "सामान्य",
+            "critical": "उच्च"
+          }
+        },
+        "interactive": {
+          "label": "प्लेबैक बटन",
+          "description": "Windows और macOS: सूचना में पिछला, प्ले/पॉज़ और अगला बटन।"
+        },
+        "refreshOnPlayPause": {
+          "label": "सूचना से प्ले/पॉज़ के बाद अपडेट करें",
+          "description": "इसके प्ले/पॉज़ बटन का उपयोग करने के बाद विपरीत बटन के साथ इसे फिर से दिखाएँ।"
+        },
+        "toastStyle": {
+          "label": "टोस्ट शैली",
+          "description": "बटनों वाली सूचना कैसी दिखती है।",
+          "options": {
+            "logo": "लोगो",
+            "banner_centered_top": "बैनर ऊपर बीच में",
+            "hero": "हीरो",
+            "banner_top_custom": "बैनर टॉप कस्टम",
+            "banner_centered_bottom": "बैनर सेंटर्ड बॉटम",
+            "banner_bottom": "बैनर बॉटम",
+            "legacy": "लेगेसी"
+          }
+        },
+        "trayControls": {
+          "label": "ट्रे से इसे खोलें और बंद करें",
+          "description": "ट्रे आइकन पर क्लिक करने से नोटिफ़िकेशन दिखता या छिपता है; डबल-क्लिक करने से विंडो दिखती या छिपती है।"
+        },
+        "hoverControls": {
+          "label": "ट्रे पर होवर करने पर मिनी प्लेयर",
+          "description": "आर्टवर्क और पिछला, प्ले/पॉज़ और अगला कंट्रोल देखने के लिए ट्रे आइकन पर होवर करें।"
+        },
+        "hideButtonText": {
+          "label": "बटन टेक्स्ट छिपाएँ",
+          "description": "विंडोज: नोटिफ़िकेशन के बटनों पर केवल आइकन दिखाएँ।"
+        }
+      },
+      "playing": "प्ले हो रहा है",
+      "buttons": {
+        "previous": "पिछला",
+        "play": "प्ले",
+        "pause": "पॉज़",
+        "next": "अगला"
+      }
     },
     "performance-improvement": {
       "description": "प्रयोगात्मक स्क्रिप्ट सक्षम करके प्रदर्शन में सुधार करें",
@@ -935,25 +1421,11 @@
       "menu": {
         "always-on-top": "हमेशा ऊपर",
         "hotkey": {
-          "label": "हॉट की",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "हॉट की"
-            },
-            "label": "पिक्चर-इन-पिक्चर टॉगल करने के लिए हॉट की चुनें",
-            "title": "पिक्चर-इन-पिक्चर हॉट की"
-          }
+          "label": "हॉट की"
         },
         "save-window-position": "विंडो पोज़ीशन सेव करें",
         "save-window-size": "विंडो के आकार को सेव करें",
-        "use-native-pip": "ब्राउज़र के नेटिव PiP का उपयोग करें",
-        "prompt": {
-          "title": "पिक्चर-इन-पिक्चर",
-          "label": "पिक्चर-इन-पिक्चर हॉटकी कॉन्फ़िगर करें",
-          "keybind-options": {
-            "hotkey": "पिक्चर-इन-पिक्चर टॉगल करने की हॉटकी"
-          }
-        }
+        "use-native-pip": "ब्राउज़र के नेटिव PiP का उपयोग करें"
       },
       "name": "पिक्चर-इन-पिक्चर",
       "templates": {
@@ -961,10 +1433,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "हॉट की"
+          "label": "हॉट की",
+          "description": "जब विंडो फ़ोकस में हो तब भी काम करता है।"
         },
         "useNativePiP": {
-          "label": "ब्राउज़र के नेटिव PiP का उपयोग करें"
+          "label": "ब्राउज़र के नेटिव PiP का उपयोग करें",
+          "description": "केवल वीडियो ही बाहर आता है। पूरी विंडो को छोटा करने के लिए इसे बंद करें, जिसमें कंट्रोल भी शामिल हैं।"
         },
         "alwaysOnTop": {
           "label": "हमेशा ऊपर"
@@ -980,42 +1454,31 @@
     "playback-speed": {
       "description": "तेज़ सुनो, धीरे सुनो! गाने की गति को नियंत्रित करने वाला स्लाइडर जोडें",
       "name": "प्लेबैक गति",
-      "templates": {
-        "button": "गति"
-      },
       "menu": {
         "no-preserves-pitch": "पिच संरक्षण अक्षम करें"
-      }
+      },
+      "settings": {
+        "speed": {
+          "label": "स्पीड"
+        },
+        "preservePitch": {
+          "label": "पिच बनाए रखें",
+          "description": "बंद: तेज़ आवाज़ ऊँची होती है, जैसे किसी रिकॉर्ड की।"
+        }
+      },
+      "title": "प्लेबैक गति"
     },
     "precise-volume": {
       "description": "कस्टम HUD और कस्टोमिज़ाबले वॉल्यूम चरणों के साथ, माउसव्हील/हॉट कीज़ का उपयोग करके वॉल्यूम को सटीक रूप से नियंत्रित करें",
       "menu": {
         "arrows-shortcuts": "लोकल एरो-की नियंत्रण",
-        "custom-volume-steps": "कस्टम वॉल्यूम चरण सेट करें",
-        "global-shortcuts": "वैश्विक हॉट कीज़"
+        "open": "वॉल्यूम सेटिंग्स…"
       },
       "name": "सटीक वॉल्यूम",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "वॉल्यूम घटाएँ",
-            "increase": "वॉल्यूम बढ़ाएँ"
-          },
-          "label": "ग्लोबल वॉल्यूम कीबाइंड्स चुनें:",
-          "title": "ग्लोबल वॉल्यूम कीबाइंड्स"
-        },
-        "volume-steps": {
-          "label": "वॉल्यूम बढ़ाने/घटाने के चरण चुनें",
-          "title": "वॉल्यूम चरण"
-        }
-      },
       "settings": {
         "steps": {
           "label": "वॉल्यूम स्टेप"
         },
-        "arrows-shortcut": "तीर कुंजी शॉर्टकट",
-        "shortcut-up": "ग्लोबल शॉर्टकट: वॉल्यूम बढ़ाएँ",
-        "shortcut-down": "ग्लोबल शॉर्टकट: वॉल्यूम घटाएँ",
         "arrowsShortcut": {
           "label": "तीर कुंजी शॉर्टकट"
         },
@@ -1024,25 +1487,30 @@
         },
         "volumeDown": {
           "label": "ग्लोबल शॉर्टकट: वॉल्यूम घटाएँ"
+        },
+        "wheel": {
+          "label": "वॉल्यूम बदलने के लिए प्लेयर पर स्क्रॉल करें"
+        },
+        "showHud": {
+          "label": "बदलते समय वॉल्यूम दिखाएँ"
+        },
+        "savedVolume": {
+          "label": "सेव किया गया वॉल्यूम"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "वर्तमान गुणवत्ता: {{quality}}",
-            "message": "वीडियो गुणवत्ता चुनें:",
-            "title": "वीडियो गुणवत्ता चुनें"
-          }
-        }
-      },
       "description": "वीडियो ओवरले पर एक बटन के साथ वीडियो की गुणवत्ता बदलने की अनुमति देता है",
       "name": "वीडियो गुणवत्ता परिवर्तक",
       "renderer": {
         "quality-settings-button": {
           "label": "प्लेयर क्वालिटी सेटिंग खोलें"
         }
+      },
+      "popover": {
+        "heading": "गुणवत्ता",
+        "auto": "ऑटो",
+        "unavailable": "इस ट्रैक के लिए उपलब्ध नहीं है"
       }
     },
     "scrobbler": {
@@ -1050,80 +1518,93 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "Last.fm के साथ प्रमाणीकरण विफल\nअगले पुनरारंभ तक पॉपअप छिपाएँ।",
             "title": "प्रमाणीकरण विफल"
+          },
+          "not-authorized": {
+            "message": "Pear Desktop को Last.fm पर अधिकृत नहीं किया गया था",
+            "detail": "Last.fm पर स्क्रॉबलिंग तब तक बंद रहेगी जब तक आप इसे अधिकृत नहीं करते। फिर से कोशिश करने के लिए Last.fm विकल्प को बंद और फिर से चालू करें।"
           }
-        },
-        "invalid-regex": {
-          "title": "अमान्य रेगुलर एक्सप्रेशन",
-          "message": "पंक्ति {{line}} पर रेगुलर एक्सप्रेशन अमान्य है: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "Last.fm API सेटिंग्स"
-        },
-        "listenbrainz": {
-          "token": "listenbrainz उपयोगकर्ता टोकन दर्ज करें",
-          "api-root": "ListenBrainz API URL"
-        },
         "scrobble-alternative-artist": "वैकल्पिक आर्टिस्ट का उपयोग करें",
         "scrobble-alternative-title": "वैकल्पिक शीर्षक का उपयोग करें",
         "scrobble-other-media": "अन्य मीडिया स्क्रोबल करें",
         "regex-filters": "रेगुलर एक्सप्रेशन फ़िल्टर",
         "use-musicbrainz": "मेटाडेटा सुधारने के लिए MusicBrainz का उपयोग करें",
-        "musicbrainz-email": "MusicBrainz संपर्क ईमेल"
+        "musicbrainz-email": "MusicBrainz संपर्क ईमेल",
+        "toggle-lastfm": "Last.fm टॉगल करें",
+        "toggle-listenbrainz": "ListenBrainz टॉगल करें",
+        "open-settings": "स्क्रॉबलर सेटिंग्स"
       },
       "name": "स्क्रोब्लर",
-      "prompt": {
-        "lastfm": {
-          "api-key": "Last.fm API की",
-          "api-secret": "Last.fm गुप्त API"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "अपना ListenBrainz उपयोगकर्ता टोकन दर्ज करें:",
-            "title": "ListenBrainz टोकन"
-          },
-          "api-root": {
-            "label": "बेस API URL दर्ज करें:",
-            "title": "ListenBrainz API URL"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "प्रति पंक्ति एक रेगुलर एक्सप्रेशन दर्ज करें:"
-        },
-        "musicbrainz-email": {
-          "title": "MusicBrainz संपर्क ईमेल",
-          "label": "MusicBrainz API के लिए ईमेल दर्ज करें:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "Last.fm API URL",
-        "musicbrainz-email-description": "MusicBrainz API के लिए संपर्क जानकारी के रूप में उपयोग होता है; MusicBrainz मेटाडेटा सुधार के लिए आवश्यक"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "सक्षम करने पर Pear Desktop को अधिकृत करने के लिए एक Last.fm विंडो खुलेगी।"
+        },
+        "lastfmSessionKey": {
+          "label": "Last.fm सेशन",
+          "description": "अधिकृत करने के बाद भरा जाएगा। फिर से अधिकृत करने के लिए इसे साफ़ करें (जैसे, कोई अन्य अकाउंट)।"
+        },
+        "lastfmApiKey": {
+          "label": "Last.fm API कुंजी"
+        },
+        "lastfmSecret": {
+          "label": "Last.fm API सीक्रेट"
+        },
+        "lastfmApiRoot": {
+          "label": "Last.fm API रूट"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "ListenBrainz यूज़र टोकन",
+          "description": "listenbrainz.org/settings से।"
+        },
+        "listenbrainzApiRoot": {
+          "label": "ListenBrainz API रूट",
+          "description": "इसे किसी संगत सेल्फ़-होस्टेड सर्वर के लिए बदलें।"
+        },
+        "scrobbleOtherMedia": {
+          "label": "अन्य वीडियो को स्क्रॉबल करें",
+          "description": "सिर्फ़ गानों और आधिकारिक म्यूज़िक वीडियो के अलावा, पॉडकास्ट और यूज़र अपलोड को भी स्क्रॉबल करें।"
+        },
+        "alternativeTitles": {
+          "label": "वैकल्पिक शीर्षकों का उपयोग करें",
+          "description": "जब \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 में कोई वैकल्पिक शीर्षक हो (जैसे, मूल-स्क्रिप्ट शीर्षक), तो उसे प्राथमिकता दें।"
+        },
+        "alternativeArtist": {
+          "label": "कैनोनिकल कलाकार का उपयोग करें",
+          "description": "कलाकार के रूप में ट्रैक के पहले टैग को प्राथमिकता दें (जैसे, “DECO*27 & marasy” के बजाय “DECO*27”)।"
+        },
+        "customRegexFilters": {
+          "label": "शीर्षक और कलाकार फ़िल्टर",
+          "description": "स्क्रॉबल करने से पहले शीर्षक और कलाकार दोनों से रेगुलर एक्सप्रेशन हटा दिए जाते हैं। जो एक्सप्रेशन कंपाइल नहीं होता, उसे छोड़ दिया जाता है।"
+        },
+        "useMusicBrainz": {
+          "label": "MusicBrainz के साथ सत्यापित करें",
+          "description": "MusicBrainz में गाने को खोजें और उसके शीर्षक और कलाकार को स्क्रॉबल करें। परिणाम कैश किए जाते हैं; एक धीमा सर्वर कभी भी स्क्रॉबल को ज़्यादा देर तक रोके नहीं रखता।"
+        },
+        "musicBrainzEmail": {
+          "label": "MusicBrainz संपर्क ईमेल",
+          "description": "MusicBrainz API यूज़र्स से एक संपर्क पते के साथ अपनी पहचान बताने के लिए कहता है।",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "Last.fm पर Pear Desktop को प्राधिकृत करें"
       }
     },
     "shortcuts": {
       "description": "प्लेबैक (प्ले/पॉज़/नेक्स्ट/प्रीवियस) के लिए ग्लोबल हॉटकी सेट करने की सुविधा देता है, मीडिया कुंजियों को ओवरराइड करके मीडिया OSD बंद करता है, Ctrl/CMD + F से खोज चालू करता है, Linux में मीडिया कुंजियों के लिए MPRIS सपोर्ट चालू करता है, और उन्नत उपयोगकर्ताओं के लिए कस्टम हॉटकी की अनुमति देता है",
       "menu": {
-        "override-media-keys": "मीडिया कुंजियों पर नियंत्रण प्राप्त करें",
         "set-keybinds": "वैश्विक गीत नियंत्रण सेट करें"
       },
       "name": "शॉर्टकट कुंजियाँ (और MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "अगला",
-            "play-pause": "चलाएं / विराम दें",
-            "previous": "पिछला"
-          },
-          "label": "गाने कंट्रोल करने के लिए ग्लोबल कीबाइंड का चयन करें:",
-          "title": "ग्लोबल कीबाइंडस"
-        }
-      },
       "settings": {
-        "global-keybinds": "ग्लोबल कीबाइंड (पूरे ऐप में काम करते हैं)",
-        "local-keybinds": "लोकल कीबाइंड (केवल जब विंडो फ़ोकस में हो)",
         "playPause": {
           "label": "चलाएं / विराम दें"
         },
@@ -1143,19 +1624,39 @@
           "label": "पिछला"
         },
         "overrideMediaKeys": {
-          "label": "मीडिया कुंजियों पर नियंत्रण प्राप्त करें"
+          "label": "मीडिया कुंजियों पर नियंत्रण प्राप्त करें",
+          "description": "प्ले/पॉज़, अगला और पिछला की इस ऐप को तब भी नियंत्रित करते हैं जब कोई दूसरा प्लेयर उन्हें प्राप्त कर सकता है।"
+        },
+        "volumeUp": {
+          "label": "वॉल्यूम बढ़ाएँ"
+        },
+        "volumeDown": {
+          "label": "वॉल्यूम घटाएँ"
+        },
+        "like": {
+          "label": "वर्तमान ट्रैक को पसंद करें"
+        },
+        "showWindow": {
+          "label": "विंडो दिखाएँ"
+        },
+        "dislike": {
+          "label": "वर्तमान ट्रैक को नापसंद करें"
+        },
+        "localLike": {
+          "label": "वर्तमान ट्रैक को पसंद करें"
+        },
+        "localDislike": {
+          "label": "वर्तमान ट्रैक को नापसंद करें"
         }
+      },
+      "status": {
+        "not-registered": "{{keys}} को रजिस्टर नहीं किया जा सका (अमान्य या किसी अन्य ऐप द्वारा उपयोग में है)"
       }
-    },
-    "skip-disliked-songs": {
-      "description": "डिसलाइकड गानो को स्किप करता है",
-      "name": "डिसलाइकड गानो को स्किप करें"
     },
     "skip-silences": {
       "description": "साइलेंट सेक्शन को ऑटोमेटिकली स्किप करें",
       "name": "साइलेंस स्किप करें",
       "settings": {
-        "only-skip-beginning": "केवल ट्रैक की शुरुआत में सन्नाटा छोड़ें",
         "onlySkipBeginning": {
           "label": "केवल ट्रैक की शुरुआत में सन्नाटा छोड़ें"
         }
@@ -1165,7 +1666,6 @@
       "description": "गाने के वीडियो में जहाँ म्यूजिक नहीं चलता, जैसे शुरुआत या अंत के हिस्से, उन्हें अपने आप स्किप कर देता है",
       "name": "SponsorBlock",
       "settings": {
-        "categories": "छोड़े जाने वाले सेगमेंट",
         "category": {
           "sponsor": "स्पॉन्सर",
           "intro": "इंट्रो",
@@ -1174,27 +1674,45 @@
           "selfpromo": "स्वयं का प्रचार",
           "music_offtopic": "गैर-संगीत अनुभाग"
         },
-        "api-url": "API URL",
         "sponsor": {
-          "label": "स्पॉन्सर"
+          "label": "स्पॉन्सर",
+          "description": "सशुल्क प्रचार।"
         },
         "intro": {
-          "label": "इंट्रो"
+          "label": "इंट्रो",
+          "description": "बीच के अंतराल और इंट्रो एनिमेशन।"
         },
         "outro": {
-          "label": "आउट्रो"
+          "label": "आउट्रो",
+          "description": "एंड कार्ड और क्रेडिट।"
         },
         "interaction": {
-          "label": "इंटरैक्शन रिमाइंडर"
+          "label": "इंटरैक्शन रिमाइंडर",
+          "description": "“पसंद करें और सब्सक्राइब करें”।"
         },
         "selfpromo": {
-          "label": "स्वयं का प्रचार"
+          "label": "स्वयं का प्रचार",
+          "description": "मर्च, दान और शाउट-आउट।"
         },
         "music_offtopic": {
-          "label": "गैर-संगीत अनुभाग"
+          "label": "गैर-संगीत अनुभाग",
+          "description": "म्यूज़िक वीडियो में बातचीत, स्किट और इंट्रो।"
         },
         "apiURL": {
-          "label": "API URL"
+          "label": "API URL",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "प्रीव्यू और रीकैप",
+          "description": "आगे क्या आने वाला है, उसके प्रीव्यू।"
+        },
+        "filler": {
+          "label": "अनावश्यक विषय-परिवर्तन",
+          "description": "विषय से हटकर चुटकुले और विचलन।"
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "प्रोग्रेस बार पर सेगमेंट दिखाएँ",
+          "description": "प्राप्त सेगमेंट्स को सीक बार पर रंगता है, प्रत्येक श्रेणी के अनुसार रंगीन।"
         }
       }
     },
@@ -1205,217 +1723,6 @@
         "fetch": "⚠️\tलिरिक्स प्राप्त करने में त्रुटि हुई।\n\tकृपया बाद में पुनः प्रयास करें।"
       },
       "menu": {
-        "default-text-string": {
-          "label": "गीत पंक्तियों के बीच डिफ़ॉल्ट वर्ण",
-          "tooltip": "लिरिक्स के बीच अंतर दिखाने के लिए डिफ़ॉल्ट वर्ण चुनें"
-        },
-        "line-effect": {
-          "label": "लाइन इफ़ेक्ट",
-          "submenu": {
-            "fancy": {
-              "label": "आकर्षक",
-              "tooltip": "मौजूदा लाइन पर बड़े, ऐप-जैसे इफ़ेक्ट लगाएँ"
-            },
-            "focus": {
-              "tooltip": "केवल वर्तमान लाइन सफेद बनाओ",
-              "label": "फोकस"
-            },
-            "offset": {
-              "label": "ऑफसेट",
-              "tooltip": "सही वर्तमान लाइन पर ऑफसेट"
-            },
-            "scale": {
-              "label": "स्केल",
-              "tooltip": "वर्तमान पंक्ति का आकार बदलें"
-            }
-          },
-          "tooltip": "वर्तमान लाइन पर लागू करने के लिए प्रभाव चुनें"
-        },
-        "precise-timing": {
-          "label": "पूरी तरह से सिंक किए गए गीत बनाएं",
-          "tooltip": "अगली पंक्ति के प्रदर्शन की मिलीसेकंड तक गणना करें (प्रदर्शन पर थोड़ा प्रभाव पड़ सकता है)"
-        },
-        "preferred-provider": {
-          "label": "पसंदीदा प्रदाता",
-          "none": {
-            "label": "कोई नहीं",
-            "tooltip": "कोई पसंदीदा प्रदाता नहीं"
-          },
-          "tooltip": "उपयोग करने के लिए डिफ़ॉल्ट प्रदाता चुनें"
-        },
-        "show-time-codes": {
-          "label": "समय कोड दिखाएं",
-          "tooltip": "गीत के बगल में टाइम कोड दिखाएं"
-        },
-        "convert-chinese-character": {
-          "label": "चीनी अक्षर परिवर्तित करें",
-          "submenu": {
-            "disabled": {
-              "label": "अक्षम",
-              "tooltip": "चीनी अक्षर रूपांतरण अक्षम करें"
-            },
-            "simplified-to-traditional": {
-              "label": "सरलीकृत से पारंपरिक",
-              "tooltip": "सरलीकृत चीनी को पारंपरिक चीनी में बदलें"
-            },
-            "traditional-to-simplified": {
-              "label": "पारंपरिक से सरलीकृत",
-              "tooltip": "पारंपरिक चीनी को सरलीकृत चीनी में बदलें"
-            }
-          },
-          "tooltip": "चीनी अक्षरों को पारंपरिक या सरलीकृत में बदलें"
-        },
-        "lyrics-font-size": {
-          "label": "लिरिक्स फ़ॉन्ट आकार",
-          "submenu": {
-            "large": {
-              "label": "बड़ा",
-              "tooltip": "मूल बड़े लिरिक्स आकार का उपयोग करें"
-            },
-            "medium": {
-              "label": "मध्यम",
-              "tooltip": "संतुलित लिरिक्स आकार का उपयोग करें"
-            },
-            "small": {
-              "label": "छोटा",
-              "tooltip": "अधिक कॉम्पैक्ट लिरिक्स आकार का उपयोग करें"
-            }
-          },
-          "tooltip": "चुनें कि लिरिक्स टेक्स्ट कितना बड़ा होना चाहिए"
-        },
-        "romanization": {
-          "label": "लिरिक्स को रोमन में बदलें",
-          "tooltip": "यदि लिरिक्स किसी अन्य भाषा में हैं, तो लैटिन संस्करण प्रदर्शित करने का प्रयास करें।"
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "अशुद्ध होने पर भी लिरिक्स दिखाएं",
-          "tooltip": "यदि गाना नहीं मिलता है, तो प्लगइन एक अलग खोज क्वेरी के साथ पुनः प्रयास करता है।\nदूसरे प्रयास का परिणाम सटीक नहीं हो सकता है।"
-        },
-        "translation": {
-          "clear-cache": {
-            "label": "अनुवाद कैश साफ़ करें",
-            "tooltip": "डिस्क पर संग्रहीत सभी कैश्ड अनुवाद हटाएं।"
-          },
-          "configure": {
-            "label": "API कुंजी और मॉडल कॉन्फ़िगर करें…",
-            "tooltip": "प्रदाता-विशिष्ट अनुवाद विकल्प सेट करें।"
-          },
-          "enabled": {
-            "label": "अनुवाद सक्षम करें",
-            "tooltip": "प्रत्येक मूल लिरिक्स पंक्ति के नीचे एक अनुवादित पंक्ति दिखाएं।"
-          },
-          "label": "लिरिक्स अनुवाद",
-          "provider": {
-            "label": "प्रदाता",
-            "tooltip": "अनुवाद के लिए कौन सी सेवा का उपयोग करें।"
-          },
-          "providers": {
-            "anthropic": {
-              "name": "एंथ्रोपिक क्लॉड",
-              "prompt-label": "मूल Anthropic Messages API का उपयोग करता है।",
-              "prompt-title": "एंथ्रोपिक सेटिंग्स"
-            },
-            "gemini": {
-              "name": "गूगल जेमिनी",
-              "prompt-label": "Google के जनरेटिव लैंग्वेज API (generateContent) का उपयोग करता है।",
-              "prompt-title": "जेमिनी सेटिंग्स"
-            },
-            "google-translate": {
-              "host": "मेज़बान",
-              "name": "Google अनुवाद",
-              "prompt-label": "अनाधिकृत मुफ्त Google Translate एंडपॉइंट का उपयोग करता है। कोई API कुंजी आवश्यक नहीं है, लेकिन Google इसे रेट-लिमिट कर सकता है।",
-              "prompt-title": "गूगल अनुवाद सेटिंग्स"
-            },
-            "local-cli": {
-              "command": "आदेश",
-              "engine": "स्थानीय CLI",
-              "engine-claude": "क्लॉड कोड",
-              "engine-codex": "कोडेक्स",
-              "engine-gemini": "जेमिनी सीएलआई",
-              "name": "स्थानीय CLI",
-              "prompt-label": "स्थानीय रूप से लॉग-इन किए गए Claude Code, Codex या Gemini CLI का उपयोग करें। कमांड और मॉडल स्वचालित हैं; CLI अपने स्वयं के लॉग-इन किए गए डिफ़ॉल्ट का उपयोग करता है।",
-              "prompt-title": "स्थानीय CLI सेटिंग्स",
-              "timeout": "टाइमआउट सेकंड (15-600)"
-            },
-            "openai-compatible": {
-              "api-mode": "एपीआई मोड (प्रतिक्रियाएं / ऑटो / चैट-पूर्णताएं)",
-              "base-url": "बेस URL",
-              "name": "OpenAI संगत",
-              "prompt-label": "OpenAI-संगत सर्वरों का उपयोग करें, जिसमें Ollama (बेस URL http://127.0.0.1:11434/v1, API मोड ऑटो या चैट-कम्प्लीशन) शामिल है।",
-              "prompt-title": "OpenAI-संगत सेटिंग्स"
-            },
-            "shared": {
-              "api-key": "API कुंजी",
-              "model": "मॉडल"
-            }
-          },
-          "target-language": {
-            "label": "लक्ष्य भाषा",
-            "options": {
-              "ar": "العربية",
-              "auto": "Follow app language",
-              "bg": "Български",
-              "bn": "বাংলা",
-              "cs": "Čeština",
-              "da": "Dansk",
-              "de": "Deutsch",
-              "el": "Ελληνικά",
-              "en": "English",
-              "es": "Español",
-              "fa": "فارسی",
-              "fi": "Suomi",
-              "fil": "Filipino",
-              "fr": "Français",
-              "he": "עברית",
-              "hi": "हिन्दी",
-              "hr": "Hrvatski",
-              "hu": "Magyar",
-              "id": "Bahasa Indonesia",
-              "it": "Italiano",
-              "ja": "日本語",
-              "ko": "한국어",
-              "lt": "Lietuvių",
-              "mr": "मराठी",
-              "ms": "Bahasa Melayu",
-              "nl": "Nederlands",
-              "no": "Norsk",
-              "pl": "Polski",
-              "pt-BR": "Português (Brasil)",
-              "pt-PT": "Português (Portugal)",
-              "ro": "Română",
-              "ru": "Русский",
-              "sk": "Slovenčina",
-              "sr": "Српски",
-              "sv": "Svenska",
-              "sw": "Kiswahili",
-              "ta": "தமிழ்",
-              "te": "తెలుగు",
-              "th": "ไทย",
-              "tr": "Türkçe",
-              "uk": "Українська",
-              "ur": "اردو",
-              "vi": "Tiếng Việt",
-              "zh-CN": "简体中文",
-              "zh-TW": "繁體中文"
-            },
-            "tooltip": "लिरिक्स का अनुवाद किस भाषा में करें।"
-          },
-          "tooltip": "लिरिक्स का अनुवाद करें और अनुवादित परिणाम को पंक्ति-दर-पंक्ति प्रदर्शित करें।"
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "बिना प्रॉक्सी के YTM लिरिक्स का उपयोग करें",
-          "tooltip": "YTM ब्राउज़ प्रॉक्सी को छोड़ें और ऐप के प्रमाणित सत्र का उपयोग करके सीधे \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 पर कॉल करें। यह उपयोगी है यदि आप अपने नेटवर्क/क्षेत्र पर भरोसा करते हैं कि वह सीधे ब्राउज़ कॉल की अनुमति देता है।"
-        },
-        "show-custom-search-button": {
-          "label": "कस्टम खोज बटन दिखाएं",
-          "tooltip": "गीत चयनकर्ता में एक खोज बटन दिखाएं जो आपको वर्तमान गीत के लिए खोज क्वेरी और कलाकार को ओवरराइड करने देता है।"
-        },
-        "provider-priority": {
-          "tooltip": "प्रोवाइडर इस क्रम में आज़माए जाते हैं: वर्तमान गाने के लिए लिरिक्स वाला पहला प्रोवाइडर जीतता है। क्रम बदलने के लिए तीरों का उपयोग करें।"
-        },
-        "prefer-synced": {
-          "tooltip": "किसी भी लिरिक्स वाले पहले प्रोवाइडर के बजाय सूची में समय-सिंक लिरिक्स वाले पहले प्रोवाइडर को चुनें।"
-        },
         "previous-provider": {
           "tooltip": "पिछला प्रोवाइडर"
         },
@@ -1430,9 +1737,6 @@
         },
         "unstar-provider": {
           "tooltip": "इस प्रोवाइडर को इस गाने से पिन करना बंद करें।"
-        },
-        "use-priority-list": {
-          "tooltip": "नीचे दिए क्रम में प्रोवाइडर आज़माएँ। इसे बंद करने पर लिरिक्स फ़ैसला करेंगे: गाने के लिए जिस प्रोवाइडर के सबसे अच्छे लिरिक्स होंगे, वही जीतेगा।"
         }
       },
       "name": "सिंक्ड लिरिक्स",
@@ -1440,61 +1744,393 @@
         "fetching": "प्राप्त कर रहा है...",
         "normal": "लिरिक्स पुनः प्राप्त करें"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - अवधि बेमेल होने के कारण लिरिक्स सिंक से बाहर हो सकते हैं।",
-        "inexact": "⚠️ - इस गाने के लिरिक्स सटीक नहीं हो सकते हैं",
-        "instrumental": "⚠️ - यह एक वाद्य गीत है"
-      },
       "settings": {
-        "precise-timing": "सटीक समय",
-        "show-inexact": "असटीक लिरिक्स दिखाएँ",
-        "show-time-codes": "टाइम कोड दिखाएँ",
-        "romanization": "लिरिक्स का रोमनकरण करें",
-        "line-effect": "लाइन इफ़ेक्ट",
-        "effect": {
-          "fancy": "फ़ैंसी",
-          "scale": "स्केल",
-          "offset": "ऑफ़सेट",
-          "focus": "फ़ोकस"
+        "preferredProvider": {
+          "label": "पसंदीदा प्रदाता",
+          "description": "समान रूप से समृद्ध गीतों वाले प्रदाताओं के बीच बराबरी तोड़ता है; प्रकार का क्रम अभी भी प्राथमिकता रखता है।",
+          "options": {
+            "auto": "सर्वोत्तम उपलब्ध",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "सिंक्ड लिरिक्स को प्राथमिकता दें",
-        "provider-priority": "प्रोवाइडर प्राथमिकता",
-        "use-priority-list": "प्राथमिकता सूची का उपयोग करें"
-      }
-    },
-    "taskbar-mediacontrol": {
-      "name": "कार्यबार मीडिया नियंत्रण",
-      "description": "अपने Windows टास्कबार से प्लेबैक नियंत्रित करें"
-    },
-    "transparent-player": {
-      "menu": {
-        "type": {
-          "submenu": {
-            "content": "सामग्री",
-            "none": "कुछ नहीं",
-            "window": "विंडो",
-            "acrylic": "एक्रिलिक",
-            "mica": "माइका",
-            "tabbed": "टैबयुक्त",
-            "fullscreen-ui": "फ़ुलस्क्रीन UI",
-            "under-page": "पेज के नीचे",
-            "under-window": "विंडो के नीचे"
-          },
-          "label": "प्रकार"
+        "lineEffect": {
+          "label": "वर्तमान लाइन प्रभाव",
+          "options": {
+            "fancy": "फैंसी (चमक)",
+            "scale": "स्केल",
+            "offset": "ऑफ़सेट",
+            "focus": "फ़ोकस (अन्य को धुंधला करें)"
+          }
         },
-        "opacity": {
-          "label": "अस्पष्टता",
-          "submenu": {
-            "percent": "{{opacity}}%"
+        "gapText": {
+          "label": "इंस्ट्रूमेंटल ब्रेक्स",
+          "options": {
+            "dots": "एनिमेटेड डॉट्स",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "कस्टम"
+          }
+        },
+        "showTimeCodes": {
+          "label": "टाइम कोड दिखाएँ"
+        },
+        "offsetMs": {
+          "label": "टाइमिंग ऑफ़सेट",
+          "description": "धनात्मक मान लाइनों को पहले दिखाते हैं।"
+        },
+        "romanization": {
+          "label": "गीतों का रोमनीकरण करें"
+        },
+        "convertChinese": {
+          "label": "चीनी अक्षर",
+          "options": {
+            "off": "जैसा है वैसा ही रखें",
+            "s2t": "सरलीकृत → पारंपरिक",
+            "t2s": "पारंपरिक → सरलीकृत"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "असटीक होने पर भी बोल दिखाएँ",
+          "description": "कम सख्त खोज भी आज़माएँ; कभी-कभी यह गाने के किसी अलग संस्करण से मेल खा सकता है।"
+        },
+        "usePriorityList": {
+          "label": "प्रदाता का क्रम फॉलो करें",
+          "description": "सबसे बेहतरीन परिणाम के बजाय नीचे दी गई सूची का उपयोग करें: क्रम में जिस पहले प्रदाता के पास बोल होंगे, वह जीतेगा। यह परिणाम की गुणवत्ता (शब्द-सिंक, समय-सिंक, आधिकारिक अनुवाद) के आधार पर प्रदाताओं को रैंक करता है, और पसंदीदा प्रदाता बराबरी तोड़ता है।"
+        },
+        "providerPriority": {
+          "label": "प्रदाता का क्रम",
+          "description": "क्रम फॉलो करने पर ऊपर से नीचे तक आज़माया जाता है, और अन्यथा बराबरी तोड़ने के लिए उपयोग किया जाता है। सूची में अनुपस्थित प्रदाताओं को अंत में आज़माया जाता है।",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "सटीक पंक्ति समय",
+          "description": "पंक्ति को उसके अपने अंतिम समय पर समाप्त करें। बंद होने पर यह अगली पंक्ति शुरू होने तक हाइलाइट रहती है, जिससे कटे हुए समय वाले प्रदाता सुचारू हो जाते हैं।"
+        },
+        "lyricsFontSize": {
+          "label": "बोल का आकार",
+          "options": {
+            "small": "छोटा",
+            "medium": "मध्यम",
+            "large": "बड़ा"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "कस्टम खोज दिखाएँ",
+          "description": "बोल चुनने वाले में एक बटन, जिससे वर्तमान गाने के लिए अपने स्वयं के शीर्षक और कलाकार से खोज की जा सकती है; यह प्रत्येक गाने के लिए याद रखा जाता है।"
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "प्रॉक्सी के बिना \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 बोल",
+          "description": "सार्वजनिक ब्राउज़ प्रॉक्सी के बजाय सीधे \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 के अपने बोल प्राप्त करें। बंद होने पर यह पहले प्रॉक्सी से पूछता है और फिर सीधे अनुरोध पर वापस जाता है।"
+        },
+        "translationEnabled": {
+          "label": "बोल अनुवादित करें",
+          "description": "बोल टैब में दिखाए गए बोलों का अनुवाद करें, और अनुरोध पर ऐप के API से अनुवाद करने दें।"
+        },
+        "translationProvider": {
+          "label": "अनुवाद प्रदाता",
+          "options": {
+            "openai-compatible": "OpenAI-संगत",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "लोकल CLI",
+            "google-translate": "Google Translate"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "इसमें अनुवाद करें",
+          "description": "डिफ़ॉल्ट रूप से ऐप की भाषा। उस भाषा में पहले से मौजूद गीतों का अनुवाद करने पर वे बिना बदले ही लौट आएँगे।",
+          "options": {
+            "auto": "ऐप की भाषा",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "OpenAI-संगत बेस URL",
+          "description": "कोई भी OpenAI-संगत सर्वर; /responses और /chat/completions समर्थित हैं।"
+        },
+        "openaiApiKey": {
+          "label": "API कुंजी"
+        },
+        "openaiModel": {
+          "label": "मॉडल"
+        },
+        "openaiApiMode": {
+          "label": "API मोड",
+          "options": {
+            "auto": "ऑटो",
+            "responses": "Responses API",
+            "chat-completions": "Chat completions"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "Anthropic API कुंजी"
+        },
+        "anthropicModel": {
+          "label": "Anthropic मॉडल"
+        },
+        "geminiApiKey": {
+          "label": "Gemini API कुंजी"
+        },
+        "geminiModel": {
+          "label": "Gemini मॉडल"
+        },
+        "localCliEngine": {
+          "label": "लोकल CLI",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "कमांड",
+          "description": "चलाने के लिए निष्पादन योग्य फ़ाइल (डिफ़ॉल्ट: इंजन का कमांड)।"
+        },
+        "localCliModel": {
+          "label": "मॉडल",
+          "description": "CLI को पास किया गया वैकल्पिक मॉडल।"
+        },
+        "localCliTimeoutSeconds": {
+          "label": "टाइमआउट"
+        },
+        "googleTranslateHost": {
+          "label": "Google Translate होस्ट",
+          "description": "एक क्षेत्रीय होस्ट जैसे कि translate.google.co.jp, या आपका अपना Google Translate मिरर।"
+        },
+        "lyricsTypePriority": {
+          "label": "गीत-पाठ प्रकार का क्रम",
+          "description": "गीत-पाठ इस क्रम में प्रकार के अनुसार चुने जाते हैं: शब्द-दर-शब्द परिणाम समय-सिंक किए गए परिणाम पर, और सादे टेक्स्ट ब्लॉक पर प्राथमिकता रखता है। एक ही प्रकार के गीत-पाठ वाले प्रदाता प्रदाता के क्रम के अनुसार चुने जाते हैं।",
+          "options": {
+            "word": "शब्द-दर-शब्द",
+            "synced": "समय-सिंक किया गया",
+            "plain": "सादा"
+          }
+        },
+        "lyricsStyle": {
+          "label": "गीत-पाठ शैली",
+          "description": "Apple Music गीत-पाठ को ऐप के अपने शब्द-दर-शब्द कराओके रेंडरर से प्रदर्शित करता है। लाइन इफ़ेक्ट्स और गीत-पाठ का आकार केवल मानक शैली पर लागू होता है।",
+          "options": {
+            "standard": "मानक",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "कस्टम ब्रेक टेक्स्ट",
+          "description": "जब किसी पंक्ति में बोल न हों तो ऊपर दिए गए विकल्प के बजाय यह दिखाया जाता है; विकल्प को बनाए रखने के लिए इसे खाली छोड़ दें।",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "जापानी"
+        },
+        "romanizeKorean": {
+          "label": "कोरियाई"
+        },
+        "romanizeChinese": {
+          "label": "चीनी"
+        },
+        "romanizeThai": {
+          "label": "थाई"
+        },
+        "romanizeBengali": {
+          "label": "बंगाली"
+        },
+        "romanizeHindi": {
+          "label": "हिंदी"
+        },
+        "romanizeArabic": {
+          "label": "अरबी"
+        },
+        "romanizeHebrew": {
+          "label": "हिब्रू"
+        },
+        "romanizeCyrillic": {
+          "label": "सिरिलिक"
+        },
+        "romanizationMigrated": {
+          "label": "रोमनीकरण सेटिंग्स माइग्रेट हो गईं"
+        },
+        "romanizeTamil": {
+          "label": "तमिल"
+        },
+        "romanizeTelugu": {
+          "label": "तेलुगु"
+        },
+        "romanizeKannada": {
+          "label": "कन्नड़"
+        },
+        "romanizeMalayalam": {
+          "label": "मलयालम"
+        },
+        "romanizeGujarati": {
+          "label": "गुजराती"
+        },
+        "romanizePunjabi": {
+          "label": "पंजाबी"
+        },
+        "romanizeOdia": {
+          "label": "ओडिया"
+        },
+        "romanizePersian": {
+          "label": "फारसी"
+        },
+        "romanizeUrdu": {
+          "label": "उर्दू"
+        },
+        "romanizeGreek": {
+          "label": "ग्रीक"
+        },
+        "romanizeArmenian": {
+          "label": "आर्मेनियाई"
+        },
+        "romanizeGeorgian": {
+          "label": "जॉर्जियाई"
+        },
+        "romanizationScripts": {
+          "label": "भाषाएँ",
+          "description": "इन लिपियों में लिखे गए गीतों के मूल पाठ के नीचे एक रोमनीकृत पंक्ति दिखाई देती है।",
+          "options": {
+            "ja": "जापानी",
+            "ko": "कोरियाई",
+            "zh": "चीनी",
+            "th": "थाई",
+            "bn": "बंगाली",
+            "hi": "हिंदी",
+            "ta": "तमिल",
+            "te": "तेलुगु",
+            "kn": "कन्नड़",
+            "ml": "मलयालम",
+            "gu": "गुजराती",
+            "pa": "पंजाबी",
+            "or": "ओड़िया",
+            "ar": "अरबी",
+            "fa": "फ़ारसी",
+            "ur": "उर्दू",
+            "he": "हिब्रू",
+            "el": "ग्रीक",
+            "hy": "आर्मेनियाई",
+            "ka": "जॉर्जियाई",
+            "ru": "सिरिलिक"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "रोमनीकरण भाषाएँ स्थानांतरित हो गईं"
+        },
+        "convertJapanese": {
+          "label": "जापानी अक्षर",
+          "description": "कुरोशिरो कंजी को शब्दकोश पठन से बदल देता है। नाम और अस्पष्ट शब्द गलत पढ़े जा सकते हैं; जापानी शब्दकोश (लगभग 17 MB) पहली बार उपयोग करने पर डाउनलोड होता है।",
+          "options": {
+            "off": "जैसा है वैसा ही रखें",
+            "hiragana": "कंजी → हिरागाना",
+            "katakana": "कंजी → काताकाना"
           }
         }
       },
+      "nothing-playing": "कुछ भी नहीं चल रहा है",
+      "found": {
+        "words": "शब्द-समकालित गीत-पाठ",
+        "synced": "समकालित गीत-पाठ",
+        "plain": "गीत-पाठ, समय-समकालित नहीं"
+      },
+      "picker": "गीत-पाठ प्रदाता",
+      "star": "इस गीत के लिए हमेशा {{provider}} का उपयोग करें",
+      "custom-search": {
+        "open": "अपने स्वयं के शीर्षक और कलाकार के साथ खोजें",
+        "title": "शीर्षक",
+        "artist": "कलाकार",
+        "clear": "साफ़ करें",
+        "cancel": "रद्द करें",
+        "submit": "खोजें"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "अनुवाद कैश साफ़ करें",
+          "description": "डिस्क पर संग्रहीत सभी कैश किए गए अनुवादों को हटा दें।",
+          "done": "{{count}} कैश किए गए अनुवाद हटा दिए गए"
+        }
+      },
+      "resume": "वर्तमान पंक्ति पर वापस जाएँ",
+      "instrumental": "इंस्ट्रूमेंटल"
+    },
+    "taskbar-mediacontrol": {
+      "name": "कार्यबार मीडिया नियंत्रण",
+      "description": "अपने Windows टास्कबार से प्लेबैक नियंत्रित करें",
+      "pause": "रोकें",
+      "play": "चलाएँ",
+      "dislike": "पसंद नहीं",
+      "like": "पसंद"
+    },
+    "transparent-player": {
       "description": "एप विंडो को पारदर्शी बनाता है",
       "name": "पारदर्शी प्लेयर",
       "settings": {
-        "type-description": "विंडो पारदर्शिता के लिए उपयोग होने वाली बैकग्राउंड सामग्री",
         "opacity": {
-          "label": "अस्पष्टता"
+          "label": "अस्पष्टता",
+          "description": "विंडो के माध्यम से डेस्कटॉप कितना दिखाई देता है"
         },
         "type": {
           "label": "प्रकार",
@@ -1511,37 +2147,28 @@
             "none": "कुछ नहीं"
           }
         }
+      },
+      "menu": {
+        "settings": "पारदर्शी प्लेयर सेटिंग्स…"
       }
     },
     "tuna-obs": {
       "description": "OBS के प्लगइन Tuna के साथ एकीकरण",
-      "name": "Tuna OBS"
+      "name": "Tuna OBS",
+      "settings": {
+        "port": {
+          "label": "Tuna पोर्ट",
+          "description": "OBS में Tuna के वेब सर्वर स्रोत का पोर्ट।"
+        }
+      }
     },
     "video-toggle": {
-      "menu": {
-        "align": {
-          "label": "संरेखण",
-          "submenu": {
-            "left": "बाएं",
-            "middle": "मध्य",
-            "right": "दाहिने"
-          }
-        },
-        "force-hide": "वीडियो टैब को बलपूर्वक हटाएं",
-        "mode": {
-          "label": "तरीका",
-          "submenu": {
-            "custom": "कस्टम टॉगल",
-            "disabled": "अक्षम",
-            "native": "नेटिव टॉगल"
-          }
-        }
-      },
       "description": "वीडियो/गाना मोड के बीच स्विच करने के लिए एक बटन जोड़ता है। वैकल्पिक रूप से पूरे वीडियो टैब को भी हटा सकता है",
       "name": "वीडियो टॉगल",
       "templates": {
         "button-song": "गाना",
-        "button-video": "वीडियो"
+        "button-video": "वीडियो",
+        "group": "दिखाएँ"
       },
       "settings": {
         "mode": {
@@ -1561,8 +2188,16 @@
           }
         },
         "forceHide": {
-          "label": "वीडियो टैब को बलपूर्वक हटाएं"
+          "label": "वीडियो टैब को बलपूर्वक हटाएं",
+          "description": "क्यू और गीत पूरे प्लेयर पेज को ले लेते हैं।"
+        },
+        "hideVideo": {
+          "label": "वीडियो के बजाय कवर आर्ट दिखाएँ",
+          "description": "स्विच का उपयोग करने पर याद रखा गया।"
         }
+      },
+      "menu": {
+        "open": "वीडियो टॉगल सेटिंग्स…"
       }
     },
     "touchbar": {
@@ -1575,30 +2210,140 @@
     },
     "visualizer": {
       "description": "प्लेयर में एक विज़ुअलाइज़र जोड़ता है",
-      "menu": {
-        "visualizer-type": "विज़ुअलाइज़र प्रकार"
-      },
       "name": "विज़ुअलाइज़र",
       "settings": {
         "preset": {
-          "label": "प्रीसेट"
+          "label": "प्रीसेट",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "ब्लेंड समय",
-        "effect": "इफ़ेक्ट",
-        "accuracy": "सटीकता",
-        "max-height": "अधिकतम ऊँचाई",
-        "max-size": "अधिकतम आकार",
-        "line-width": "लाइन चौड़ाई",
-        "color": "रंग",
-        "shadow-blur": "शैडो ब्लर",
-        "shadow-color": "शैडो रंग",
-        "fade-side": "किनारों को फ़ेड करें",
-        "prettify": "सुंदर बनाएँ",
-        "prettify-description": "किनारों की ओर बार्स को पतला करें",
-        "dottify": "डॉटिफ़ाई",
-        "dottify-description": "निरंतर लाइन के बजाय डॉट्स बनाएँ",
-        "horizontal-align": "क्षैतिज संरेखण",
-        "vertical-align": "लंबवत संरेखण",
         "blendTimeInSeconds": {
           "label": "ब्लेंड समय"
         },
@@ -1612,13 +2357,15 @@
           "label": "लाइन चौड़ाई"
         },
         "vudioColor": {
-          "label": "रंग"
+          "label": "रंग",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "शैडो ब्लर"
         },
         "vudioShadowColor": {
-          "label": "शैडो रंग"
+          "label": "शैडो रंग",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "किनारों को फ़ेड करें"
@@ -1632,11 +2379,112 @@
           "description": "निरंतर लाइन के बजाय डॉट्स बनाएँ"
         },
         "vudioHorizontalAlign": {
-          "label": "क्षैतिज संरेखण"
+          "label": "क्षैतिज संरेखण",
+          "options": {
+            "left": "बायाँ",
+            "center": "केंद्र",
+            "right": "दायाँ"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "लंबवत संरेखण"
+          "label": "लंबवत संरेखण",
+          "options": {
+            "top": "ऊपर",
+            "middle": "मध्य",
+            "bottom": "नीचे"
+          }
+        },
+        "type": {
+          "label": "विज़ुअलाइज़र",
+          "options": {
+            "butterchurn": "मिल्कड्रॉप (बटरचर्न)",
+            "bars": "बार्स",
+            "wave": "वेव",
+            "vudio": "वीडियो",
+            "wavy": "वेवी",
+            "circles": "सर्कल्स",
+            "experimental": "एक्सपेरिमेंटल",
+            "spider-verse": "स्पाइडर-वर्स",
+            "disco-ball": "डिस्को बॉल",
+            "snowfall": "स्नोफॉल",
+            "retro-bars": "रेट्रो बार्स"
+          }
+        },
+        "songTitle": {
+          "label": "बदलने पर ट्रैक शीर्षक दिखाएँ"
+        },
+        "vudioEffect": {
+          "label": "इफ़ेक्ट",
+          "options": {
+            "lighting": "लाइटिंग",
+            "waveform": "वेवफॉर्म",
+            "circlewave": "सर्कल वेव",
+            "circlebar": "सर्कल बार्स"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "सटीकता",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "एनिमेशन्स",
+          "description": "वेव एनिमेशन्स की JSON सूची ({ type, config }), जैसा कि pear-desktop में है: क्यूब्स, सर्कल्स, लाइन्स, ग्लोब, आर्क्स, फ्लावर, स्क्वायर, टर्नटेबल, वेव, शाइन।"
+        },
+        "wavyLineWidth": {
+          "label": "लाइन की चौड़ाई"
+        },
+        "barsVariant": {
+          "label": "वेरिएंट",
+          "options": {
+            "rgb": "RGB",
+            "accent": "एक्सेंट",
+            "palette": "पैलेट",
+            "dancing-palette": "डांसिंग पैलेट"
+          }
+        },
+        "barsBarWidth": {
+          "label": "बार की चौड़ाई"
+        },
+        "barsGap": {
+          "label": "बार का अंतराल"
+        },
+        "circlesVariant": {
+          "label": "Variant",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Accent",
+            "palette": "Palette",
+            "party": "Party",
+            "bubbles": "Bubbles",
+            "twice": "Twice",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "Variant",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "Sensitivity"
         }
+      },
+      "menu": {
+        "settings": "विज़ुअलाइज़र सेटिंग्स"
       }
     },
     "audio-only": {
@@ -1650,10 +2498,17 @@
       },
       "name": "प्लेबैक रिकवरी",
       "settings": {
-        "stall-timeout": "स्टॉल टाइमआउट",
-        "stall-timeout-description": "रिकवरी का प्रयास करने से पहले प्लेबैक कितनी देर तक बिना प्रगति के रह सकता है",
-        "max-retries": "अधिकतम पुनः प्रयास",
-        "max-retries-description": "अगले ट्रैक पर जाने से पहले रिकवरी प्रयासों की संख्या"
+        "stallTimeoutMs": {
+          "label": "स्टॉल टाइमआउट",
+          "description": "पुनः शुरू होने से पहले प्लेबैक कितनी देर तक बिना प्रगति के रह सकता है।"
+        },
+        "maxRetries": {
+          "label": "स्किप करने से पहले पुनः प्रयास",
+          "description": "इतने सारे रिकवरी प्रयासों के बाद ट्रैक स्किप हो जाता है; प्लेबैक का एक साफ़ सेकंड गिनती को रीसेट कर देता है।"
+        },
+        "logToConsole": {
+          "label": "कंसोल में लॉग करें"
+        }
       }
     },
     "playlist-search": {
@@ -1684,10 +2539,6 @@
       "description": "कमांड चलाने के लिए सर्च बॉक्स में / टाइप करें; उनके आर्ग्युमेंट के लिए ऑटोकम्प्लीट उपलब्ध है",
       "name": "सर्च कमांड",
       "settings": {
-        "open-keybind": "खोलने का शॉर्टकट",
-        "open-keybind-description": "Electron-शैली एक्सेलरेटर, जैसे CmdOrCtrl+/ या Alt+Space",
-        "open-shortcut": "कहीं से भी सर्च बॉक्स खोलें",
-        "open-shortcut-description": "सर्च बॉक्स को सीधे कमांड मोड में खोलता है, Spotlight की तरह। दोबारा दबाने पर यह बंद हो जाता है।",
         "openShortcut": {
           "label": "कहीं से भी सर्च बॉक्स खोलें",
           "description": "सर्च बॉक्स को सीधे कमांड मोड में खोलता है, Spotlight की तरह। दोबारा दबाने पर यह बंद हो जाता है।"
@@ -1712,38 +2563,183 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "उच्चारण शामिल करें",
         "includePronunciation": {
-          "label": "उच्चारण शामिल करें"
+          "label": "उच्चारण शामिल करें",
+          "description": "जब गीत में रोमनीकृत पंक्ति हो, तो उसका उपयोग करें।"
+        },
+        "maxLength": {
+          "label": "अधिकतम लंबाई",
+          "description": "मेनू बार में दिखाए जाने वाले वर्ण; 0 से शीर्षक छिप जाता है।"
         }
+      },
+      "name": "स्टेटस बार में गीत",
+      "description": "macOS मेनू बार में वर्तमान सिंक की गई गीत पंक्ति दिखाता है। इसके लिए सिंक किए गए गीतों की आवश्यकता होती है।",
+      "menu": {
+        "max-length": "अधिकतम लंबाई"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "मल्टीडिवाइस पॉपअप खारिज करें",
       "description": "जब किसी अन्य डिवाइस पर प्लेबैक शुरू होता है तब दिखने वाला \"इस डिवाइस पर सुनें\" पॉपअप स्वतः बंद कर देता है।"
     },
-    "memory-saver": {
-      "description": "विंडो छिपे होने पर कैशे एक सीमा से अधिक बढ़ने पर रेंडरर के संसाधन कैशे साफ़ करता है",
-      "name": "मेमोरी सेवर",
+    "media-controls": {
+      "name": "मीडिया कंट्रोल्स",
+      "description": "अपने डेस्कटॉप के मीडिया विजेट्स और कीज़ (MPRIS) से प्लेबैक को कंट्रोल करें।"
+    },
+    "tray": {
+      "name": "ट्रे आइकन",
+      "description": "प्लेबैक कंट्रोल और सिस्टम ट्रे में वर्तमान ट्रैक।",
       "settings": {
-        "threshold": "कैश सीमा",
-        "threshold-description": "विंडो छिपे होने पर कैशे की लाइव मेमोरी इससे अधिक होने पर कैशे साफ़ करें",
-        "thresholdMB": {
-          "label": "कैश सीमा",
-          "description": "विंडो छिपे होने पर कैशे की लाइव मेमोरी इससे अधिक होने पर कैशे साफ़ करें"
+        "closeToTray": {
+          "label": "ट्रे के पास",
+          "description": "विंडो बंद करने पर संगीत पृष्ठभूमि में बजता रहता है।"
+        },
+        "clickToToggle": {
+          "label": "क्लिक करने से विंडो टॉगल होती है"
+        },
+        "clickPlayPause": {
+          "label": "क्लिक करने से प्ले और पॉज़ होता है"
+        },
+        "moveToCurrentDesktop": {
+          "label": "वर्तमान डेस्कटॉप पर विंडो दिखाएँ"
+        },
+        "forceWhiteIcons": {
+          "label": "सफ़ेद ट्रे आइकन लागू करें"
+        },
+        "clickAction": {
+          "label": "क्लिक एक्शन",
+          "description": "ट्रे आइकन पर क्लिक करने से क्या होता है।",
+          "options": {
+            "toggle": "विंडो टॉगल करें",
+            "play-pause": "प्ले या पॉज़ करें"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "क्लिक एक्शन माइग्रेट हो गया है"
+        },
+        "showAtStartup": {
+          "label": "स्टार्टअप पर विंडो दिखाएँ",
+          "description": "बंद: ट्रे में छिपी हुई शुरू करें (इसके लिए ट्रे आइकन प्लगइन की आवश्यकता है; अन्यथा विंडो सामान्य रूप से दिखाई देगी)।"
+        },
+        "startupMigrated": {
+          "label": "स्टार्टअप सेटिंग माइग्रेट हो गई है"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "AI स्लॉप छोड़ें",
+      "description": "कीवर्ड्स, आपकी अपनी सूचियों और एक सामुदायिक सूची का उपयोग करके AI-जनित ट्रैक्स को छोड़ता और छिपाता है।",
+      "settings": {
+        "hideInPages": {
+          "label": "पेजों में छिपाएँ",
+          "description": "सर्च, होम, एक्सप्लोर, लाइब्रेरी और प्लेलिस्ट में चिह्नित ट्रैक्स को छिपाता है।"
+        },
+        "reportFeedback": {
+          "label": "सिफ़ारिशों के लिए \"रुचि नहीं\" भेजें",
+          "description": "चिह्नित होम और एक्सप्लोर कार्ड्स के लिए स्थायी फ़ीडबैक भेजता है। धीमा, सीमित और डिफ़ॉल्ट रूप से बंद रहता है।"
+        },
+        "communityList": {
+          "label": "सामुदायिक सूची का उपयोग करें",
+          "description": "चिह्नित चैनलों और ट्रैक्स की डाउनलोड की गई सूची से मेल खाता है।"
+        },
+        "keywords": {
+          "label": "ब्लॉक किए गए कीवर्ड्स",
+          "description": "उन ट्रैक्स को छोड़ता है जिनके शीर्षक या चैनल नाम में इनमें से कोई एक पूरे शब्द के रूप में होता है (उदाहरण के लिए, “AI कवर”)।",
+          "placeholder": "AI कवर"
+        },
+        "userBlock": {
+          "label": "ब्लॉक किए गए चैनल",
+          "description": "चैनल आईडी (UC…), ट्रैक आईडी या सटीक चैनल नाम जिन्हें हमेशा फ़िल्टर किया जाता है।",
+          "placeholder": "UC…, ट्रैक आईडी या चैनल नाम"
+        },
+        "userAllow": {
+          "label": "अनुमत चैनल",
+          "description": "चैनल आईडी (UC…), एक ट्रैक आईडी या सटीक चैनल नाम जिन्हें कभी फ़िल्टर नहीं किया जाता। यह हमेशा सूचियों और कीवर्ड्स पर प्राथमिकता रखता है।",
+          "placeholder": "UC…, ट्रैक आईडी या चैनल नाम"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "अब डाउनलोड सूची डाउनलोड करें",
+          "description": "समुदाय सूची को फिर से प्राप्त करता है।"
+        },
+        "clearCache": {
+          "label": "सहेजा गया डेटा साफ़ करें",
+          "description": "सहेजी गई सूची, हाल के मैच और फ़ीडबैक इतिहास को हटाता है।"
+        },
+        "showRecent": {
+          "label": "हाल ही में फ़िल्टर किए गए दिखाएँ",
+          "description": "नवीनतम मैचों को, उनकी आईडी के साथ, इस प्लगइन की स्टेटस लाइन पर डालता है।"
+        },
+        "allowRecent": {
+          "label": "नवीनतम हालिया मैच की अनुमति दें",
+          "description": "“हाल ही में फ़िल्टर किए गए दिखाएँ” की नवीनतम प्रविष्टि को अनुमत चैनलों में जोड़ता है और उसे भूल जाता है।"
+        },
+        "removeRecent": {
+          "label": "नवीनतम हालिया मैच को भूल जाएँ",
+          "description": "“हाल ही में फ़िल्टर किए गए दिखाएँ” की नवीनतम प्रविष्टि को अनुमति दिए बिना हटाता है।"
+        }
+      },
+      "status": {
+        "downloading": "डाउनलोड हो रहा है…",
+        "none": "अभी कोई सूची लोड नहीं हुई है।",
+        "summary": "लोड हुआ: {{channels}} चैनल, {{tracks}} ट्रैक (सूची की तारीख {{date}})।",
+        "recent-none": "अभी तक कुछ भी फ़िल्टर नहीं किया गया है।",
+        "recent": "हाल ही में फ़िल्टर किए गए ({{count}}): {{entries}}",
+        "recent-unknown": "“{{id}}” हाल ही में फ़िल्टर की गई सूची में नहीं है।",
+        "recent-allowed": "{{name}} को अनुमति दी गई है ({{id}}); इसे फिर से फ़िल्टर नहीं किया जाएगा।",
+        "recent-removed": "हाल ही में फ़िल्टर की गई सूची से {{name}} ({{id}}) को हटा दिया गया।",
+        "downloaded": "डाउनलोड हो गया। {{summary}}",
+        "download-failed": "डाउनलोड विफल रहा, पुरानी सूची को बनाए रखा गया (विवरण कंसोल में हैं)।",
+        "cache-cleared": "कैश साफ़ कर दिया गया। जब तक आप \"अब सूची डाउनलोड करें\" दबाते नहीं हैं (या ऐप को फिर से शुरू नहीं करते), तब तक कम्युनिटी सूची बंद रहेगी।"
+      }
+    },
+    "audio-track": {
+      "name": "ऑडियो ट्रैक",
+      "description": "यह चुनता है कि वीडियो का कौन सा ऑडियो ट्रैक चलेगा, और डिफ़ॉल्ट रूप से किसे प्राथमिकता दी जाएगी।",
+      "settings": {
+        "preferOriginal": {
+          "label": "मूल ऑडियो को प्राथमिकता दें",
+          "description": "जब कोई ट्रैक न चुना जाए, तो उसे चुनें जो ऑटो-डब न हो।"
+        },
+        "audioTrack": {
+          "label": "ऑडियो ट्रैक"
+        }
+      },
+      "menu": {
+        "label": "ऑडियो ट्रैक…",
+        "automatic": "स्वचालित",
+        "message": "कौन सा ऑडियो ट्रैक चलना चाहिए?",
+        "prefer-original": "मूल ऑडियो को प्राथमिकता दें"
+      },
+      "toast": {
+        "no-tracks": "इस वीडियो में केवल एक ही ऑडियो ट्रैक है।"
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "ऑडियो ट्रैक चुनें…",
+          "description": "वर्तमान वीडियो के लिए ट्रैक चुनें, या स्वचालित चुनें।"
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "शफ़ल फिर से शुरू करें",
+      "description": "जब शुरुआत में अंतिम गाना फिर से शुरू होता है, तो यह क्यू को फिर से शफ़ल करता है।",
+      "settings": {
+        "shuffled": {
+          "label": "क्यू को शफ़ल कर दिया गया"
+        }
+      }
+    },
+    "needs": {
+      "status": "{{plugins}} की आवश्यकता है"
     }
   },
   "settings-ui": {
-    "name": "सेटिंग्स UI",
-    "description": "साइडबार से खुलने वाला इन-ऐप सेटिंग्स पैनल जोड़ता है",
     "title": "सेटिंग्स",
     "settings": {
       "show-button": "साइडबार में सेटिंग्स प्रविष्टि दिखाएँ",
-      "show-button-description": "साइडबार साफ़ रखने के लिए इसे बंद करें; सेटिंग्स अभी भी नेविगेशन → सेटिंग्स खोलें के अंतर्गत उपलब्ध है।",
-      "separate-window": "सेटिंग्स को हमेशा एक अलग विंडो में खोलें",
-      "separate-window-description": "इन-ऐप पैनल के बजाय, ट्रे प्रविष्टि की तरह स्टैंडअलोन सेटिंग्स विंडो खोलता है।"
+      "separate-window": "सेटिंग्स को हमेशा एक अलग विंडो में खोलें"
     },
     "search-placeholder": "सेटिंग्स खोजें",
     "search-results": "खोज परिणाम",
@@ -1756,7 +2752,6 @@
     "later": "बाद में",
     "restart-pill": "पुनः आरंभ",
     "restart-pill-hint": "पुनः आरंभ आवश्यक",
-    "refresh-options": "विकल्प रीफ़्रेश करें",
     "move-up": "ऊपर ले जाएँ",
     "move-down": "नीचे ले जाएँ",
     "about": {
@@ -1800,23 +2795,62 @@
       },
       "about": {
         "label": "बारे में"
+      },
+      "performance": {
+        "label": "परफॉर्मेंस"
       }
     },
     "groups": {
-      "updates-session": "अपडेट और सत्र",
-      "startup-language": "स्टार्टअप और भाषा",
       "interface": "इंटरफ़ेस",
       "context-menu": "कॉन्टेक्स्ट मेनू",
-      "window-title": "विंडो",
       "window": "विंडो",
       "system": "सिस्टम",
       "network": "नेटवर्क",
       "performance": "प्रदर्शन",
       "configuration": "कॉन्फ़िगरेशन",
-      "updates": "अपडेट"
+      "updates": "अपडेट",
+      "startup": "स्टार्टअप",
+      "language": "भाषा",
+      "access": "एक्सेस",
+      "https": "HTTPS",
+      "blocklists": "ब्लॉकलिस्ट",
+      "automatic-downloads": "स्वचालित डाउनलोड",
+      "programs": "प्रोग्राम",
+      "in-the-window": "विंडो में",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "कस्टम फॉर्मेट",
+      "lyrics": "गीत",
+      "site-features": "साइट सुविधाएँ",
+      "equalizer": "इक्वलाइज़र",
+      "advanced": "उन्नत",
+      "filters": "फ़िल्टर",
+      "translation": "अनुवाद",
+      "openai-compatible": "OpenAI-संगत",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "स्थानीय CLI",
+      "google-translate": "Google Translate",
+      "wavy": "Wavy",
+      "bars": "बार्स",
+      "circles": "सर्कल्स",
+      "experimental": "प्रायोगिक",
+      "disco-ball": "डिस्को बॉल",
+      "shared-links": "साझा लिंक्स",
+      "mcp": "MCP",
+      "rendering": "रेंडरिंग",
+      "theme": "थीम और रंग",
+      "general": "सामान्य",
+      "ambilight": "Ambilight",
+      "romanization": "रोमनाइज़ेशन",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "स्क्रॉबलिंग",
+      "background": "बैकग्राउंड",
+      "memory": "मेमोरी"
     },
-    "stepper-decrement": "घटाएँ",
-    "stepper-increment": "बढ़ाएँ",
     "flags": {
       "warning": "फ़ीचर फ़्लैग \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 के अपने आंतरिक स्विच हैं। इन्हें बदलने से प्लेबैक, लेआउट या खाता सुविधाएँ बिगड़ सकती हैं, और इन्हें सहायता कवरेज में शामिल नहीं किया जाता। ओवरराइड केवल उन फ़्लैग के लिए रखे जाते हैं जिन्हें आप बदलते हैं, और पूर्ववत करें से हटाए जा सकते हैं।",
       "search-placeholder": "फ़्लैग खोजें",
@@ -1863,11 +2897,229 @@
       "theme-preset": "प्रीसेट",
       "theme-variable-name": "वेरिएबल",
       "theme-variable-value": "मान",
-      "theme-variable-add": "वेरिएबल जोड़ें",
-      "performance-mode": "प्रदर्शन मोड",
-      "performance-mode-desc": "थोड़ी दृश्य निष्ठा के बदले हल्के रेंडरिंग का उपयोग करें।",
-      "in-process-gpu": "GPU प्रक्रिया को ऐप प्रक्रिया में मिलाएँ",
-      "in-process-gpu-desc": "प्रयोगात्मक: एक प्रक्रिया बचाता है, लेकिन GPU मेमोरी को मुख्य प्रक्रिया में ले जाता है और सॉफ़्टवेयर रेंडरिंग पर लौट सकता है।"
+      "theme-variable-add": "वेरिएबल जोड़ें"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "ऐप शुरू होने पर आपके द्वारा पिछली बार चलाए गए गाने को खोलता है।"
+      },
+      "startingPage": {
+        "description": "ऐप शुरू होने पर दिखाई देने वाला पेज, जिसमें पिछला गाना भी फिर से चलने लगता है।",
+        "options": {
+          "Home": "होम",
+          "Explore": "खोजें",
+          "New Releases": "नई रिलीज़",
+          "Charts": "चार्ट्स",
+          "Moods & Genres": "मूड्स और जॉनर्स",
+          "Library": "लाइब्रेरी",
+          "Playlists": "प्लेलिस्ट्स",
+          "Songs": "गाने",
+          "Albums": "एल्बम्स",
+          "Artists": "कलाकार",
+          "Subscribed Artists": "सब्सक्राइब किए गए कलाकार",
+          "Uploads": "अपलोड्स",
+          "Uploaded Playlists": "अपलोड की गई प्लेलिस्ट्स",
+          "Uploaded Songs": "अपलोड किए गए गाने",
+          "Uploaded Albums": "अपलोड किए गए एल्बम्स",
+          "Uploaded Artists": "अपलोड किए गए कलाकार",
+          "Mixed for you": "आपके लिए मिक्स किया गया"
+        }
+      },
+      "autoUpdates": {
+        "description": "जब कोई नया संस्करण उपलब्ध होता है तो आपको बताता है।"
+      },
+      "hideMenu": {
+        "description": "इसे दिखाने के लिए Alt दबाएँ।"
+      },
+      "appVisible": {
+        "label": "स्टार्टअप पर विंडो दिखाएँ",
+        "description": "बंद: ट्रे में छिपकर शुरू होता है (इसके लिए ट्रे आइकन प्लगइन चाहिए; अन्यथा विंडो हमेशा की तरह दिखेगी)।"
+      },
+      "disableHardwareAcceleration": {
+        "description": "अगर वीडियो या एनिमेशन टिमटिमाते हैं या विंडो काली रहती है, तो इसे आज़माएँ।"
+      },
+      "proxy": {
+        "description": "जिन प्रॉक्सी के लिए यूज़रनेम और पासवर्ड की ज़रूरत होती है, उनके लिए प्रॉक्सी प्लगइन का उपयोग करें।"
+      },
+      "enabled": {
+        "label": "API सर्वर सक्षम करें",
+        "description": "इससे दूसरे ऐप्स HTTP और WebSocket के ज़रिए प्लेबैक को नियंत्रित कर सकते हैं और मौजूदा गाना पढ़ सकते हैं।"
+      },
+      "hostname": {
+        "description": "127.0.0.1 केवल इस कंप्यूटर से कनेक्शन स्वीकार करता है; 0.0.0.0 आपके नेटवर्क से भी स्वीकार करता है।"
+      },
+      "authorizedClients": {
+        "label": "अनुमत क्लाइंट्स",
+        "description": "वे क्लाइंट ID जो API का उपयोग कर सकते हैं। अनुमति रद्द करने के लिए एक को हटाएँ।"
+      },
+      "secret": {
+        "label": "टोकन सीक्रेट",
+        "description": "एक्सेस टोकन पर हस्ताक्षर करता है; इसे बदलने से सभी क्लाइंट्स लॉग आउट हो जाएँगे। खाली होने पर यह स्वतः बन जाता है।"
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "प्लेयर बार",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 कुछ यूज़र्स पर एक नया प्लेयर बार आज़मा रहा है। जो आपके लिए नहीं चुना गया था, वह काम करता है, लेकिन उसमें लाइक बटन नहीं हैं: यह उन्हें केवल अपनी पसंद के लिए भेजता है।",
+        "options": {
+          "": "साइट की पसंद",
+          "classic": "क्लासिक",
+          "new": "नया"
+        }
+      },
+      "siteFlags": {
+        "label": "फ़ीचर फ़्लैग ओवरराइड्स",
+        "description": "प्रत्येक एंट्री में एक फ़्लैग, name=value के रूप में। मान अपना प्रकार बनाए रखते हैं: true या false, एक संख्या, टेक्स्ट, या ऑब्जेक्ट्स और लिस्ट्स के लिए JSON। अज्ञात नामों का कोई प्रभाव नहीं पड़ता।",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "बीटा को मास्टर से रोलिंग बिल्ड मिलता है; स्टेबल को वर्ज़न वाले रिलीज़ मिलते हैं।"
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com लिंक्स को वापस सामान्य लिंक्स में बदल देता है।"
+      },
+      "stripSIFromSharedLinks": {
+        "description": "शेयर डायलॉग द्वारा कॉपी किए गए लिंक्स से YTM का ट्रैकिंग पैरामीटर हटा देता है।"
+      },
+      "forceSmtc": {
+        "description": "Chromium के मीडिया सेशन को नेटिव System Media Transport Controls से बदल देता है।"
+      },
+      "useYtmIcons": {
+        "description": "विंडो, ट्रे और About आर्टवर्क में Pear Desktop के बजाय YTM का लोगो इस्तेमाल होता है।"
+      },
+      "hideDislikeButton": {
+        "description": "केवल पुराने प्लेयर बार में ही इसे छिपाने का विकल्प है।"
+      },
+      "hideVideoCaptions": {
+        "description": "प्लेयर के कैप्शन बटन को छिपाता है; पहले से चालू कैप्शन दिखाते रहते हैं।"
+      },
+      "overrideUserAgent": {
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 को बताता है कि यह एक इलेक्ट्रॉन ऐप के बजाय Chrome है। Google साइन-इन हमेशा ऐप को वैसा ही देखता है जैसा वह है।"
+      },
+      "flags": {
+        "label": "हल्का \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 इंटरफ़ेस",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 की भारी आर्टवर्क, मोशन और लिस्ट-रेंडरिंग सुविधाओं को बंद करता है। आपके अपने फ़्लैग ओवरराइड अभी भी प्रभावी रहते हैं।"
+      },
+      "css": {
+        "label": "एनिमेशन और बैकड्रॉप ब्लर को अक्षम करें",
+        "description": "एक स्टाइलशीट इंजेक्ट करता है जो एनिमेशन और ट्रांज़िशन को संक्षिप्त करती है और पूरे इंटरफ़ेस में बैकड्रॉप ब्लर को बंद कर देती है।"
+      },
+      "animations": {
+        "label": "मेन-थ्रेड एनिमेशन कार्य कम करें",
+        "description": "जैसे ही \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 द्वारा मेन थ्रेड पर चलाए जाने वाले लेआउट एनिमेशन शुरू होते हैं, उन्हें समाप्त कर देता है।"
+      },
+      "plugins": {
+        "label": "भारी विज़ुअल प्लगइन्स को छोड़ें",
+        "description": "Ambient मोड, Blur नेविगेशन बार और Visualizer के रेंडरर हिस्से को शुरू नहीं करता। उनकी सेटिंग्स बनी रहती हैं।"
+      },
+      "showButton": {
+        "description": "साइडबार को साफ़ रखने के लिए इसे बंद करें; Settings अभी भी Options › Settings के तहत और Ctrl/Cmd+, पर उपलब्ध है।"
+      },
+      "separateWindow": {
+        "description": "इन-ऐप पैनल के बजाय स्टैंडअलोन सेटिंग्स विंडो खोलता है।"
+      },
+      "removeBackdropBlur": {
+        "label": "सेटिंग्स बैकड्रॉप ब्लर हटाएँ",
+        "description": "ऐप के अंदर सेटिंग्स पैनल खुले रहने के दौरान उसके पीछे का ब्लर बंद कर देता है। ऐप के अन्य ब्लर सामान्य रूप से काम करते रहेंगे।"
+      },
+      "restartOnConfigChanges": {
+        "description": "आपके प्रतीक्षा करने के बजाय ऐप को फिर से शुरू करके सेटिंग्स में हर बदलाव एक साथ लागू करता है।"
+      },
+      "visualQuality": {
+        "label": "विज़ुअल इफ़ेक्ट्स सीमित करें",
+        "description": "एक छोटे सैंपल के साथ एम्बिएंट ग्लो को 15 fps पर और विज़ुअलाइज़र को 30 fps पर सीमित करता है। विज़ुअल्स बने रहते हैं, लेकिन कम विवरण के साथ।"
+      },
+      "lightAdblock": {
+        "label": "हल्का विज्ञापन ब्लॉकिंग",
+        "description": "Do Not Track का नेटवर्क ब्लॉकिंग बनाए रखता है, लेकिन इसके कॉस्मेटिक एलिमेंट हिडिंग को छोड़ देता है, जो पेज DOM की निगरानी करता है।"
+      },
+      "disableHeavyObservers": {
+        "label": "बैकग्राउंड DOM वॉचर्स छोड़ें",
+        "description": "शेयर डायलॉग की लिंक क्लीनिंग, इनएक्टिविटी प्रॉम्प्ट के कीप-अलाइव, छिपी हुई कॉन्टेक्स्ट-मेनू एंट्रीज़, टोस्ट ऑटो-क्लोज़ और मल्टी-डिवाइस पॉपअप डिस्मिसल द्वारा इस्तेमाल किए जाने वाले हमेशा सक्रिय वॉचर्स को बंद कर देता है; जब यह चालू हो तो ये सुविधाएँ काम करना बंद कर देती हैं। बैकग्राउंड प्लेबैक की सुरक्षा दोनों ही स्थितियों में बनी रहती है।"
+      },
+      "backgroundThrottle": {
+        "label": "छिपे होने पर थ्रॉटल करें",
+        "description": "जब विंडो छिपी या मिनिमाइज़ हो, तो पेज के टाइमर और एनिमेशन फ्रेम धीमे हो जाते हैं। बैकग्राउंड इंटीग्रेशन कम बार अपडेट होते हैं।"
+      },
+      "ecoPolling": {
+        "label": "शिथिल पोलिंग",
+        "description": "साइलेंस, क्रॉसफ़ेड ड्रिफ़्ट, प्लेबैक हेल्थ और पेज क्यूज़ की जाँच कम बार होती है। बदलावों पर प्रतिक्रिया देने में थोड़ा अधिक समय लग सकता है।"
+      },
+      "noLiveThemeWatch": {
+        "label": "केवल स्टार्टअप पर थीम लोड करें",
+        "description": "संपादन के लिए थीम फ़ोल्डर पर नज़र रखना बंद कर देता है; थीम में बदलाव अगली लॉन्च पर या थीम चुनने के बाद लागू होते हैं।"
+      },
+      "aggressiveMemoryRelease": {
+        "label": "मिनिमाइज़ होने पर मेमोरी छोड़ दें",
+        "description": "जब विंडो मिनिमाइज़ होती है, तो पेज के डिकोड किए गए इमेज और फ़ॉन्ट कैश को हटा देता है, न कि केवल जब इसे ट्रे में छिपाया जाता है।"
+      },
+      "lowMemory": {
+        "label": "कम-मेमोरी वाला क्रॉसफ़ेड",
+        "description": "अगले ट्रैक को मेमोरी में बफ़र नहीं करता; इसके बजाय क्रॉसफ़ेड उसके अंतिम हिस्से को स्ट्रीम करता है। हैंडओवर के दौरान अटक सकता है।"
+      }
+    },
+    "sections-label": "सेटिंग्स सेक्शन",
+    "show-config": "config.json दिखाएँ",
+    "restart-plugin-hint": "सक्षम या निष्क्रिय करना रीस्टार्ट के बाद लागू होगा",
+    "error-pill": "त्रुटि",
+    "configure": "{{name}} को कॉन्फ़िगर करें",
+    "enable": "{{name}} को सक्षम करें",
+    "add": "जोड़ें",
+    "remove": "{{item}} हटाएँ",
+    "entry": "प्रविष्टि {{number}}",
+    "decrease": "{{label}} घटाएँ",
+    "increase": "{{label}} बढ़ाएँ",
+    "shortcut-recording": "कीज़ दबाएँ…",
+    "shortcut-unset": "सेट नहीं है",
+    "shortcut-hint": "क्लिक करें, फिर कीज़ का संयोजन दबाएँ। Backspace साफ़ करता है, Escape रद्द करता है।",
+    "open": "Pear Desktop सेटिंग्स",
+    "open-hint": "Pear Desktop सेटिंग्स (Ctrl+,)",
+    "api-server-status": "{{address}} पर सुन रहा है · API दस्तावेज़ {{address}}/swagger पर",
+    "blocks": {
+      "tray": "ट्रे",
+      "title-bar": "टाइटल बार",
+      "api-server": "API सर्वर",
+      "updates": "अपडेट्स",
+      "configuration": "कॉन्फ़िगरेशन",
+      "settings-menu": "सेटिंग्स मेन्यू"
+    },
+    "toggle-devtools": "डेवलपर टूल्स टॉगल करें",
+    "language-sync": {
+      "label": "भाषा सिंक करें",
+      "from": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065 से",
+      "to": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065 पर"
+    },
+    "themes": {
+      "description": "थीम्स, थीम्स डायरेक्टरी में फ़ोल्डर्स हैं, जिनमें से प्रत्येक में एक theme.json मैनिफ़ेस्ट होता है। यहाँ से या Options › Theme के तहत एक चुनें।",
+      "empty": "अभी तक कोई थीम फ़ोल्डर नहीं है। थीम्स फ़ोल्डर में एक बनाएँ, या एक CSS फ़ाइल इम्पोर्ट करें।",
+      "js-blocked": "जब तक आप अनुमति नहीं देते, इस थीम का स्क्रिप्ट ब्लॉक है। थीम स्क्रिप्ट्स को ऐप तक पूरी पहुँच मिलती है।",
+      "allow": "स्क्रिप्ट की अनुमति दें",
+      "declined": "थीम के स्क्रिप्ट को अनुमति नहीं दी गई थी।",
+      "author": "{{author}} द्वारा",
+      "no-variables": "इस थीम के पैलेट में संपादित करने के लिए कोई वेरिएबल नहीं हैं।"
+    },
+    "plugin-categories": {
+      "playback": "प्लेबैक",
+      "audio": "ऑडियो",
+      "interface": "इंटरफ़ेस",
+      "lyrics": "लिरिक्स",
+      "integrations": "इंटीग्रेशन्स",
+      "system": "सिस्टम",
+      "other": "अन्य"
+    },
+    "boot-failed": {
+      "title": "सेटिंग्स लोड करने में विफल रहीं",
+      "message": "सेटिंग्स विंडो शुरू नहीं हो सकी: {{error}}",
+      "reload": "फिर से लोड करें"
+    },
+    "audio-device": {
+      "system-default": "सिस्टम डिफ़ॉल्ट",
+      "unnamed": "आउटपुट {{number}}",
+      "refresh": "डिवाइस रिफ्रेश करें"
     }
   }
 }

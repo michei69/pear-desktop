@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "Pamyłka padčas vykanannia dadatku {{pluginName}}::{{contextName}}",
-        "executed-at-ms": "Dadatak {{pluginName}}::{{contextName}} byŭ vykanany za {{ms}}ms",
-        "initialize-failed": "Pamyłka padčas inicyjalizacyi dadatku \"{{pluginName}}\"",
-        "load-all": "Zahružajucca ŭsie płahiny",
-        "load-failed": "Nie ŭdałosia zahruzić płahin \"{{pluginName}}\"",
-        "loaded": "Płahin \"{{pluginName}}\" zahružany",
-        "unload-failed": "Nie ŭdałosia vyhruzić płahin \"{{pluginName}}\"",
-        "unloaded": "Płahin \"{{pluginName}}\" vyhružany"
-      }
-    }
-  },
   "language": {
     "code": "be-Latn",
     "local-name": "Biełaruskaja (łacinka)",
@@ -20,23 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "Zahruzka zaversana. DevTools adkrytyja"
-      },
-      "i18n": {
-        "loaded": "i18n zahružana"
-      },
-      "second-instance": {
-        "receive-command": "Atrymana komanda pa protakole: \"{{command}}\""
-      },
       "unresponsive": {
         "details": "Pamyłka: prahrama nie adkazvaje!\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "Ačyščaju keš prahramy"
-      },
-      "window": {
-        "tried-to-render-offscreen": "Akno pasprabavała maliacca za ekranam, windowSize={{windowSize}}, displaySize={{displaySize}}, position={{position}}"
       }
     },
     "dialog": {
@@ -49,10 +20,7 @@
         "buttons": {
           "later": "Paźniej",
           "restart-now": "Pierazapuscić zaraz"
-        },
-        "detail": "Płahin \"{{pluginName}}\" patrabuje pierazapusku, kab ustupić u siłu",
-        "message": "\"{{pluginName}}\" patrabuje pierazapusku",
-        "title": "Patrabujecca pierazapusk"
+        }
       },
       "restart-summary": {
         "detail": "Pierazapuscie prahramu, kab prymianić: {{changes}}",
@@ -67,14 +35,14 @@
         },
         "detail": "Prabačajcie za niezručnasci! Kali laska, vybierycie, što zrabić:",
         "message": "Prahrama nie adkazvaje",
-        "title": "Akno nie adkazvaje",
-        "details": "Pryčyna: {{error}}"
+        "title": "Akno nie adkazvaje"
       },
       "update-available": {
         "buttons": {
           "disable": "Adklučyć abnaŭleńni",
-          "download": "Spampavać",
-          "ok": "OK"
+          "ok": "OK",
+          "install": "Спампаваць і ўсталяваць",
+          "release": "Паглядзець выпуск"
         },
         "detail": "Dastupna novaja versija, jaje možna spampavać na {{downloadLink}}",
         "message": "Dastupna novaja versija",
@@ -95,6 +63,24 @@
         "detail": "Viartannie nazad moža skinuli niekatoryja nastrojki: pierachod ad naviejšaj versii da staršaj nie vykonvaje mihracyj i moža pakinuć naviejšyja nastrojki nečytalnymi.",
         "confirm": "Pierajści da stabilnaj",
         "cancel": "Anulavać"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "Перазапусціць цяпер",
+          "later": "Пазней"
+        },
+        "title": "Абнаўленне спампавана",
+        "message": "Версія {{version}} спампавана.",
+        "detail": "Перазапусціце праграму, каб усталяваць абнаўленне."
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "Добра",
+          "release": "Паглядзець выпуск"
+        },
+        "title": "Не ўдалося спампаваць абнаўленне",
+        "message": "Абнаўленне немагчыма спампаваць.",
+        "detail": "Вы можаце спампаваць абнаўленне ўручную са старонкі выпускаў GitHub."
       }
     },
     "menu": {
@@ -105,7 +91,6 @@
           "copy-current-url": "Skapijavać biadučy URL",
           "go-back": "Nazad",
           "go-forward": "Napierad",
-          "open-settings": "Adkryć nastrojki",
           "quit": "Vyjści",
           "restart": "Pierazapuscić prahramu"
         }
@@ -124,9 +109,7 @@
               "set-proxy": {
                 "label": "Nastavić proxy",
                 "prompt": {
-                  "label": "Uviadzicie adras proxy: (pakinćcie pustym, kab adklučyć)",
-                  "placeholder": "Prykład: SOCKS5://127.0.0.1:9999",
-                  "title": "Nastavić proxy"
+                  "placeholder": "Prykład: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "Pieraklučyć DevTools",
@@ -135,8 +118,6 @@
           },
           "always-on-top": "Zaŭždy zvierchu",
           "updates": {
-            "label": "Abnaŭleńni",
-            "check": "Pravaryć abnaŭleńni",
             "auto-update": "Aŭtamatyčna praviaryć abnaŭleńni",
             "channel": {
               "label": "Kanal abnaŭleńniaŭ",
@@ -145,34 +126,10 @@
             }
           },
           "hide-menu": {
-            "dialog": {
-              "message": "Mieniu budzie schavanaje pry nastupnym zapusku, vykarystajcie [Alt], kab jaho pakazać (abo zvarotny apostrof [`], kali vykarystojvajecca ŭbudavanaje mieniu)",
-              "title": "Schavannie mieniu ŭklučana"
-            },
             "label": "Schavać mieniu"
           },
           "language": {
-            "dialog": {
-              "message": "Mova budzie zmieniena paśla pierazapusku",
-              "title": "Mova zmieniena"
-            },
-            "label": "Mova",
-            "submenu": {
-              "to-help-translate": "Chocacie dapamahčy pierakłaści? Nacisnicie tut",
-              "sync": {
-                "label": "Sinhranizavać movu",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Z \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "U \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "Mova nie zmieniena",
-                    "message": "Mova abo lakal pakul nie isnuje ŭ prahramie."
-                  }
-                }
-              }
-            }
+            "label": "Mova"
           },
           "resume-on-start": "Pradaužać apošniuju pieśniu pry zapusku prahramy",
           "single-instance-lock": "Blakiroŭka adzinočnaha ekzemplara",
@@ -182,25 +139,12 @@
             "unset": "Nie vyznačana"
           },
           "shared-links": {
-            "label": "Ahulnyja spasyłki",
             "submenu": {
               "strip-music": "Prybrać 'music.'",
               "strip-si": "Prybrać '&si='"
             }
           },
-          "tray": {
-            "label": "Łatak",
-            "submenu": {
-              "disabled": "Adklučana",
-              "enabled-and-hide-app": "Uklučana i schavać prahramu",
-              "enabled-and-show-app": "Uklučana i pakazać prahramu",
-              "move-to-current-desktop": "Pieramianie na biadzjučy virtualny stoł pry pakazie",
-              "play-pause-on-click": "Plaŭ/Paŭza pa kliku",
-              "force-white-icons": "Prymusova vykarystoŭvać bielyja ikony"
-            }
-          },
           "visual-tweaks": {
-            "label": "Vizualnyja zmeny",
             "submenu": {
               "like-buttons": {
                 "default": "Pradefaĺtny",
@@ -212,7 +156,6 @@
               "custom-window-title": {
                 "label": "Ułasny zahaloŭak akna",
                 "prompt": {
-                  "label": "Uviadzicie ułasny zahaloŭak akna: (pakińcie pustym, kab vykliučyć)",
                   "placeholder": "Prykład: {{applicationName}}"
                 }
               },
@@ -227,7 +170,6 @@
                     "label": "Kolery"
                   },
                   "presets": {
-                    "label": "Pryšety",
                     "default": "Pradefaĺtny",
                     "custom": "Ułasny"
                   },
@@ -236,13 +178,13 @@
                 }
               }
             }
-          }
+          },
+          "keep-shuffle": "Захаваць перамяшванне",
+          "settings": "Налады"
         }
       },
       "plugins": {
-        "enabled": "Uklučany",
-        "label": "Plahiny",
-        "new": "Novaje"
+        "label": "Plahiny"
       },
       "view": {
         "label": "Vyhlad",
@@ -270,7 +212,8 @@
       "tooltip": {
         "default": "{{applicationName}}",
         "with-song-info": "{{applicationName}}: {{artist}} - {{title}}"
-      }
+      },
+      "hide": "Схаваць акно"
     },
     "themes": {
       "consent": {
@@ -280,28 +223,26 @@
         "allow": "Zapuscić hetu temu",
         "cancel": "Skasavać"
       }
+    },
+    "error-page": {
+      "message": "Не ўдаецца загрузіць {{applicationName}}… Інтэрнэт адключаны?",
+      "retry": "Паспрабаваць зноў"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Kali hraje reklama, jon pryhlušaje audio i ustalioŭvaje chutkaść vialičyni 16x",
-      "name": "Paskarennie reklamy"
-    },
     "album-actions": {
       "description": "Dadae knopki «Anulavać niepadabajenńnie», «Nie padabajecca», «Padabajecca» i «Anulavać padabajenńnie», kab prymianić heta da ŭsich piesień u plejlistzie abo albomie.",
-      "name": "Dziejańni z albomam"
+      "name": "Dziejańni z albomam",
+      "like": "Падобна ўсёму",
+      "unlike": "Выдаліць усе палікаванні",
+      "dislike": "Не падабаецца ўсёму",
+      "undislike": "Выдаліць усе нелайкі",
+      "progress": "{{action}} ({{pending}} з {{total}})",
+      "loading": "Загрузка поўнага спісу… ({{loaded}} трэкаў)",
+      "too-long": "Спіс занадта доўгі, каб загрузіць яго цалкам. Прагарнуце да канца і паспрабуйце зноў."
     },
     "album-color-theme": {
       "description": "Užyvaje dynamičnuju temu i vizualnyja efekty na asnove palitry koleraŭ alboma.",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "Praporcyja zmiašannia koleraŭ",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "Uklučyć aformlennie pasku peramotki"
-      },
       "name": "Tema koleraŭ alboma",
       "settings": {
         "ratio": {
@@ -310,6 +251,9 @@
         "enableSeekbar": {
           "label": "Uklučyć aformlennie pasku peramotki"
         }
+      },
+      "menu": {
+        "open": "Колерная тэма альбома…"
       }
     },
     "audio-only": {
@@ -322,58 +266,117 @@
     },
     "ambient-mode": {
       "description": "Dadae efekt asviatlennia, praekcujučy miakija kolery z videa na fon ekrana.",
+      "name": "Ambientny režym",
       "menu": {
-        "blur-amount": {
-          "label": "Stupień razmyccia",
-          "submenu": {
-            "pixels": "{{blurAmount}} pikselaŭ"
-          }
-        },
-        "buffer": {
-          "label": "Bufer",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "Neprazrystaść",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "Налады амбіентнага рэжыму"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "Гладкасць пераходу",
+          "description": "Колькі часу патрабуецца, каб святло пайшло ўслед за відэа."
         },
         "quality": {
-          "label": "Jakaść",
-          "submenu": {
-            "pixels": "{{quality}} pikselaŭ"
-          }
+          "label": "Якасць"
         },
         "size": {
-          "label": "Pamier",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "Памер"
+        },
+        "buffer": {
+          "label": "Частата кадраў"
+        },
+        "opacity": {
+          "label": "Праўздрыстасць"
+        },
+        "blur": {
+          "label": "Размыццё"
+        },
+        "fullscreen": {
+          "label": "Запоўніць акно",
+          "description": "Дазволіць святлу відэа пакрыць усю старонку прайгравальніка."
+        },
+        "extendSidebar": {
+          "label": "Працягнуць за межы бакавай панэлі",
+          "description": "Дазволіць святлу праходзіць пад бакавай панэлім замест таго, каб ісці побач з ёй, прычым замяняючы яе фон."
+        },
+        "style": {
+          "label": "Стыль",
+          "description": "Выберыце, як будзе адлюстроўвацца амбіентнае святло.",
+          "options": {
+            "standard": "Стандартны",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "Plaŭnaść pierachodu",
-          "submenu": {
-            "during": "Praciahom {{interpolationTime}} s"
+        "barDetection": {
+          "label": "Ігнараваць чорныя палосы",
+          "description": "Пры адлюстраванні Ambilight прапускае чорныя палосы letterbox і pillarbox."
+        },
+        "brightness": {
+          "label": "Яскравасць"
+        },
+        "contrast": {
+          "label": "Кантраст"
+        },
+        "saturation": {
+          "label": "Насычанасць"
+        },
+        "theme": {
+          "label": "Тэма",
+          "description": "Тон, які дадаецца да Ambilight, каб тэкст на старонцы заставаўся чытальным.",
+          "options": {
+            "auto": "Аўтаматычна",
+            "light": "Святло",
+            "dark": "Цёмны"
           }
         },
-        "use-fullscreen": {
-          "label": "Vykarystoŭvać poŭny ekran"
+        "dimming": {
+          "label": "Прыглушэнне",
+          "description": "Наколькі моцна тэматычны тон перакрывае амбаліт."
+        },
+        "fadeStart": {
+          "label": "Пачатак згасання",
+          "description": "Дзе амбаліт пачынае згасаць да краёў старонкі (100%: без згасання)."
+        },
+        "fadeCurve": {
+          "label": "Крывая згасання",
+          "description": "Форма згасання да краёў старонкі."
+        },
+        "fadeIn": {
+          "label": "Працягласць з'яўлення"
+        },
+        "sync": {
+          "label": "Сінхранізацыя",
+          "description": "Дэкадавана: адзін таймер. Адыск: абнаўленне экрана. Відэа: уласныя вяртальныя выклікі кадраў відэа.",
+          "options": {
+            "decoded": "Дэкадавана",
+            "display": "Адлюстраваць",
+            "video": "Відэа"
+          }
+        },
+        "energySaver": {
+          "label": "Эканомце энергію на статычных відэа",
+          "description": "Прыпыняе перакрашванне, пакуль кадр відэа не змяняецца."
         }
-      },
-      "name": "Ambientny režym"
+      }
     },
     "amuse": {
       "description": "Dadae padtrymku {{applicationName}} dla vidžeta «Amuse now playing» ad 6K Labs.",
       "name": "Amuse",
       "response": {
         "query": "Server Amuse API zapuščany. Vykarystajcie GET /query, kab atrymać infarmacyju pra piesniu."
+      },
+      "settings": {
+        "port": {
+          "label": "Порт",
+          "description": "Amuse чакае 9863."
+        },
+        "hostname": {
+          "label": "Адрас, на якім слухаць",
+          "description": "127.0.0.1 абмяжоўвае гэта гэтым камп’ютарам. Пустое значэнне або 0.0.0.0 слухае на ўсіх адрасах, як гэта рабіў pear-desktop.",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "api-server": {
-      "description": "Dadae API-server dlia keravannia plejeram.",
       "dialog": {
         "request": {
           "buttons": {
@@ -381,7 +384,8 @@
             "deny": "Admović"
           },
           "message": "Dazvolić {{ID}} ({{origin}}) dostup da API?",
-          "title": "Zapyt na aŭtaryzacyju API"
+          "title": "Zapyt na aŭtaryzacyju API",
+          "detail": "Вы можаце адклікаць доступ у наладах API-сервера."
         }
       },
       "menu": {
@@ -407,91 +411,100 @@
           "description": "Pradastaŭlaje v2 API jak instrumenty MCP pa /mcp. Vykarystoŭvaje tuju ž aŭtaryzacyju, što i rešta API."
         },
         "https": {
-          "label": "HTTPS i sertyfikaty",
           "submenu": {
             "enable-https": {
               "label": "Uklučyć HTTPS"
             },
             "cert": {
-              "label": "Fajł sertyfikata (.crt/.pem)",
-              "dialogTitle": "Vybrać fajł sertyfikata HTTPS"
+              "label": "Fajł sertyfikata (.crt/.pem)"
             },
             "key": {
-              "label": "Fajł pryvatnaha kluča (.key/.pem)",
-              "dialogTitle": "Vybrać fajł pryvatnaha kluča HTTPS"
+              "label": "Fajł pryvatnaha kluča (.key/.pem)"
             }
           }
         }
-      },
-      "name": "API-server [Beta]",
-      "prompt": {
-        "hostname": {
-          "label": "Uviadzicie imia hosta (naprykład 0.0.0.0) dla API-serwera:",
-          "title": "Imia hosta"
-        },
-        "port": {
-          "label": "Uviadzicie port dla API-serwera:",
-          "title": "Port"
-        }
-      },
-      "settings": {
-        "choose-file": "Vybierycie fajł…"
       }
     },
     "audio-compressor": {
       "description": "Prymiańać kampresiju da audio (znižaje hučnaść najhučniejšych častak syhnału i padvyšvaje hučnaść najcišejšych častak)",
       "menu": {
-        "auto-track-gain": "Aŭtamatyčnaje uzmacniennie treka (uzmacniaje cišyja treki)",
-        "maximum-gain": {
-          "label": "Maksymalnaje uzmacniennie"
-        }
+        "auto-track-gain": "Aŭtamatyčnaje uzmacniennie treka (uzmacniaje cišyja treki)"
       },
-      "name": "Aŭdyjakampresar"
+      "name": "Aŭdyjakampresar",
+      "settings": {
+        "threshold": {
+          "label": "Парог"
+        },
+        "ratio": {
+          "label": "Суадносіны"
+        },
+        "knee": {
+          "label": "Колена"
+        },
+        "attack": {
+          "label": "Атака"
+        },
+        "release": {
+          "label": "Знікненне"
+        },
+        "autoTrackGain": {
+          "label": "Выраўнаваць гучнасць трэкаў",
+          "description": "Павялічыць гучнасць ціхіх песень да ўзроўню, які YTM адзначае для іх пасля сціскання."
+        },
+        "maxTrackGainDb": {
+          "label": "Максімальнае павелічэнне",
+          "description": "Ніколі не павышайце гучнасць песні больш чым на гэтую велічыню."
+        }
+      }
     },
     "auth-proxy-adapter": {
       "description": "Padtrymka vykarystannia pasłuhaŭ autentyfikacyjnaha proksi",
-      "menu": {
-        "disable": "Adklučyć adaptar proksi",
-        "enable": "Uklučyć adaptar proksi",
-        "hostname": {
-          "label": "Imia hosta"
-        },
-        "port": {
-          "label": "Port"
-        }
-      },
       "name": "Adaptar proksi autentyfikacyi",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "Адрас проксі",
+          "description": "http://, https://, socks4:// або socks5://. Крэдыянталы таксама могуць уваходзіць у адрас.",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "Імя карыстальніка"
+        },
+        "password": {
+          "label": "Пароль"
+        },
+        "bypass": {
+          "label": "Спіс абыходу",
+          "description": "Гасцёўні, падзеленыя запятой, якія злучаюцца непасрэдна. <local> азначае звычайныя імя гасцёўняў, напрыклад localhost.",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "title": "Imia hosta proksi",
-          "label": "Uviadzicie imia hosta dla lakalnaha proksi-serwera (patrabuje pierazapusku):"
+          "label": "Адрас адаптара",
+          "description": "Chromium не можа ўваходзіць у SOCKS-праксі, таму Pear Desktop запускае лакальны адаптар, які гэта робіць. Тут ён слухае злучэнні."
         },
         "port": {
-          "title": "Port proksi",
-          "label": "Uviadzicie port dla lakalnaha proksi-serwera (patrabuje pierazapusku):"
+          "label": "Порт адаптара",
+          "description": "0 выбірае вольны порт."
         }
       }
     },
     "blur-nav-bar": {
       "description": "Robić panel navihacyi prazrystym i razmytym",
-      "name": "Razmyty panel navihacyi"
-    },
-    "bypass-age-restrictions": {
-      "description": "Abchodzić prawierku ŭzrostu Music Player",
-      "name": "Abchod abmiežavanniaŭ pa ŭzroście"
+      "name": "Razmyty panel navihacyi",
+      "settings": {
+        "blur": {
+          "label": "Радыус размыцця"
+        },
+        "opacity": {
+          "label": "Праўдзістасць фону"
+        }
+      }
     },
     "captions-selector": {
       "description": "Vybar subtytraŭ dla aŭdyjadorožak {{applicationName}}",
-      "menu": {
-        "autoload": "Aŭtamatyčna vybirać apošni vykarystany subtytr",
-        "disable-captions": "Praz zmaučannie biez subtytraŭ"
-      },
       "name": "Vybar subtytraŭ",
       "prompt": {
         "selector": {
-          "label": "Patočnaja mova subtytraŭ: {{language}}",
-          "none": "Niama",
-          "title": "Vybierycie movu subtytraŭ"
+          "none": "Niama"
         }
       },
       "templates": {
@@ -504,69 +517,71 @@
       },
       "settings": {
         "autoload": {
-          "label": "Aŭtamatyčna vybirać apošni vykarystany subtytr"
+          "label": "Aŭtamatyčna vybirać apošni vykarystany subtytr",
+          "description": "Уключае пераважную мову для кожнага трэку, дзе яна даступная."
         },
         "disableCaptions": {
           "label": "Praz zmaučannie biez subtytraŭ"
+        },
+        "lastCaptionsCode": {
+          "label": "Пераважная мова",
+          "description": "Код мовы, які запомніцца пасля выбару субтытраў.",
+          "placeholder": "en"
         }
-      }
+      },
+      "menu": {
+        "settings": "Налады субтытраў"
+      },
+      "heading": "Субтытры"
     },
     "clock": {
       "description": "Dadać hadzinnik u panel navihacyi",
       "name": "Hadzinnik",
-      "menu": {
-        "format": {
-          "label": "Farmat",
-          "display-seconds": "Pakazvać sekundy",
-          "24-hour-format": "24-hadzinny farmat"
-        }
-      },
       "settings": {
-        "hour-12": "Vykarystavać 12-hadzinny farmat",
         "displaySeconds": {
           "label": "Pakazvać sekundy"
         },
         "hour12": {
           "label": "Vykarystavać 12-hadzinny farmat"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "Пераключаць секунды",
+        "toggle-24-hour-format": "Уключыць/выключыць 24-гадзінны фармат"
       }
-    },
-    "compact-sidebar": {
-      "description": "Zaŭždy ŭstaliovać kampaktny režym bačnaha panelu",
-      "name": "Kampaktny bačny panel"
     },
     "crossfade": {
       "description": "Krosfejd pamiž pieśniami",
-      "menu": {
-        "advanced": "Dadatkovyja"
-      },
       "name": "Krosfejd [Beta]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "Tryvałaść płaŭnaha ŭzmocniennia (ms)",
-            "fade-out-duration": "Tryvałaść płaŭnaha zatušennia (ms)",
-            "fade-scaling": {
-              "equal-power": "Roŭnaja mahutnaść",
-              "label": "Mahštaby pierachodu",
-              "linear": "Linejna",
-              "logarithmic": "Łaharyfmičnaja"
-            },
-            "seconds-before-end": "Krosfejd za N sekund da kanca"
-          },
-          "title": "Parametry krosfejdu"
-        }
+      "menu": {
+        "options": "Параметры плаўнага пераходу"
       },
       "settings": {
-        "fade-in": "Płaŭnaje ŭzmocniennie",
-        "fade-out": "Płaŭnaje zatušennie",
-        "seconds-before-end": "Pačynać da kanca",
-        "fade-scaling": "Mahštaby pierachodu",
-        "scaling": {
-          "linear": "Linejna",
-          "logarithmic": "Łaharyfmičnaja"
+        "fadeInDuration": {
+          "label": "Паступовае ўключэнне"
         },
-        "seconds-before-end-description": "Sekundy da kanca treka, za jakija pačynajecca krosfejd da nastupnaha"
+        "fadeOutDuration": {
+          "label": "Паступовае выключэнне"
+        },
+        "secondsBeforeEnd": {
+          "label": "Перайсці да наступнага трэку",
+          "description": "Колькасць секунд да канца; пераход да наступнага трэку адбудзецца менавіта ў гэты момант."
+        },
+        "fadeScaling": {
+          "label": "Крывая плаўнага пераходу",
+          "options": {
+            "linear": "Лінейная",
+            "logarithmic": "Лагарыфмічная (звучыць раўнамерна)",
+            "equalPower": "Раўная магутнасць (без просадку паміж трэкамі)"
+          }
+        },
+        "dynamicRange": {
+          "label": "Лагарыфмічны дыяпазон"
+        },
+        "streamUrlOnly": {
+          "label": "Заўсёды выкарыстоўваць URL стрыму",
+          "description": "Ніколі не спампоўваць увесь трэк у памяць. Замест гэтага браўзер будзе стрыміць яго. Дзейнічае на новыя загрузеныя трэкі."
+        }
       }
     },
     "custom-output-device": {
@@ -577,8 +592,25 @@
       "name": "Asabisty pryład vyvadu",
       "prompt": {
         "device-selector": {
-          "label": "Vybierycie pryład vyvadu huku, jaki budzie vykarystany",
           "title": "Vybierycie pryład vyvadu"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "Выбар прылады ў панэлі прайгравальніка"
+        },
+        "output": {
+          "label": "Выхадная прылада",
+          "description": "Назва прылады; выберыце яе з кнопкі дынаміка ў панэлі прайгравальніка. Пры пустым значэнні выкарыстоўваецца стандартная сістэмная прылада.",
+          "placeholder": "Стандартная сістэмная прылада"
+        }
+      },
+      "system-default": "Стандартная сістэмная прылада",
+      "unnamed-output": "Выхад {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "Выберыце выхадную прыладу…",
+          "description": "Адкрывае спіс прылад з панэлі відэапраігравальніка."
         }
       }
     },
@@ -590,27 +622,20 @@
       "name": "Adklučyć aŭtapraihranne",
       "settings": {
         "applyOnce": {
-          "label": "Prymianajecca tolki pry zapusku"
+          "label": "Prymianajecca tolki pry zapusku",
+          "description": "Перапыняйце толькі першую трэк пасля запуску праграмы, а потым праігравайце як звычайна."
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "Sproba padłučycca pry aktyŭnym padłučenni",
         "connected": "Padłučana da Discord",
         "disconnected": "Adłučana ad Discord"
       },
       "description": "Pakazvajcie siabram, što vy słuchajecie, z Rich Presence",
       "menu": {
-        "auto-reconnect": "Aŭtapierapadłučenne",
         "clear-activity": "Ačyścić aktyŭnaść",
-        "clear-activity-after-timeout": "Ačyścić aktyŭnaść paśla tajm-autu",
-        "connected": "Padłučana",
-        "disconnected": "Adłučana",
-        "hide-duration-left": "Chavać astatak tryvałaści",
-        "hide-github-button": "Chavać knopku spasyłki na GitHub",
         "play-on-application": "Prahrać u {{applicationName}}",
-        "set-inactivity-timeout": "Nastavić tajm-aut biazdziejnaści",
         "set-status-display-type": {
           "label": "Tekst statusu",
           "submenu": {
@@ -621,12 +646,6 @@
         }
       },
       "name": "Discord Rich Presence",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "Uviadzicie tajm-aut biazdziejnaści ŭ sekundach:",
-          "title": "Nastavić tajm-aut biazdziejnaści"
-        }
-      },
       "settings": {
         "auto-reconnect": "Aŭtapierapadłučenne",
         "activity-timeout-enabled": "Ačyščać status pry pauzie",
@@ -634,10 +653,12 @@
         "hide-github-button": "Chavać knopku “Pahladzieć na GitHub”",
         "hide-duration-left": "Chavać astatak času",
         "autoReconnect": {
-          "label": "Aŭtapierapadłučenne"
+          "label": "Aŭtapierapadłučenne",
+          "description": "Аўтаматычна зноў падключацца, калі Discord пачынае працаваць або перазапускаецца."
         },
         "activityTimeoutEnabled": {
-          "label": "Ačyščać status pry pauzie"
+          "label": "Ačyščać status pry pauzie",
+          "description": "Выдаліць актыўнасць, калі праіграванне застаецца на паўзе."
         },
         "activityTimeoutSeconds": {
           "label": "Ačyščać praz"
@@ -657,25 +678,35 @@
             "name": "Słuchaju {{applicationName}}",
             "state": "Słuchaju {artist}",
             "details": "Słuchaju {song title}"
+          },
+          "description": "Што паказвае ваш статус у спісе ўдзельнікаў пасля тыпу актыўнасці."
+        },
+        "activityType": {
+          "label": "Тып актыўнасці",
+          "options": {
+            "listening": "Слухаю",
+            "playing": "Праіграваецца",
+            "watching": "Гляджу"
           }
+        },
+        "hideWhenPaused": {
+          "label": "Схаваць на час паўзы"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "Ačyścić aktyŭnaść"
+          "label": "Ačyścić aktyŭnaść",
+          "description": "Выдаліць актыўнасць да наступнай трэку або да аднаўлення праігравання."
+        },
+        "connect": {
+          "label": "Падключыцца",
+          "description": "Падключыцца да Discord цяпер замест таго, каб чакаць наступнай паспрабавак."
         }
       }
     },
     "do-not-track": {
       "description": "Blakavać usio adsočvannie pa zmaučanniu",
-      "menu": {
-        "blocker": "Blakiroŭnik"
-      },
       "name": "Nie adsočvaj",
-      "settings": {
-        "cache": "Kešavać spisy blakiroŭki",
-        "disable-default-lists": "Adklučyć standartnyja spisy blakiroŭki"
-      },
       "dialog": {
         "reload": {
           "title": "Pierahruzić staronku",
@@ -683,97 +714,475 @@
           "detail": "Sietkavyja pravily abnaŭliajucca bez pierazapusku dadatku. Pierahruzić staronku, kab poŭna prymianić zmeny da filtraŭ staronki. Prajhravanie moža być pierarvanaje. Vy možacie pierahruzić paźniej.",
           "reload-now": "Pierahruzić staronku zaraz"
         }
+      },
+      "menu": {
+        "title": "Не адсочваць…",
+        "custom-enabled": "Выкарыстоўваць карыстальніцкія спісы і правілы",
+        "no-files": "У папцы чорных спісаў пакуль няма файлаў",
+        "open-folder": "Адкрыць папку чорных спісаў"
+      },
+      "settings": {
+        "blocker": {
+          "label": "Прафіль",
+          "description": "Lite выдаляе рэкламныя элементы і элементы адсочвання з даных відэапраігравальніка. Balanced дадае ўбудаваныя спісы прыватнасці; strict таксама блакуе праіграванне і паводніцкую тэлеметрыю.",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "Збалансавана",
+            "Strict": "Строга"
+          }
+        },
+        "cache": {
+          "label": "Кэшыраваць чорныя спісы",
+          "description": "Пачынае блакаванне адразу пасля запуску; спісы абнаўляюцца ў фоновым рэжыме."
+        },
+        "additionalBlockLists": {
+          "label": "Дадатковыя чорныя спісы",
+          "description": "URL-адрасы дадатковых спісаў у сінтаксісе Adblock Plus / uBlock.",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "Адключыць стандартныя чорныя спісы",
+          "description": "Выкарыстоўваць толькі ўбудаваныя ў профіль спісы і ўласныя."
+        },
+        "skipAds": {
+          "label": "Прапускаць рэкламу, якая ўсё роўна відэаўтварыцца",
+          "description": "Прапускае яе імгненна, у ціхамерным рэжыме, не перапыняючы трэк."
+        },
+        "cosmeticFilters": {
+          "label": "Казметычныя фільтры",
+          "description": "Схаванне элементаў спісаў; скрыпцілеты могуць абразаць пачатак трэкаў.",
+          "options": {
+            "off": "Выключана",
+            "styles": "Схаваць элементы",
+            "all": "Схаваць элементы і запусціць скрыпцілеты"
+          }
+        },
+        "customEnabled": {
+          "label": "Карыстальніцкія спісы і правілы",
+          "description": "Выкарыстоўвайце ўласныя аддаленыя спісы, убудаваныя правілы і лакальныя спісы дадаткова да профілю."
+        },
+        "additionalBlockListRules": {
+          "label": "Убудаваныя правілы",
+          "description": "Асобныя правілы Adblock Plus / uBlock — па адным на кожны запіс.",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "Адключаныя лакальныя спісы блакіроўкі",
+          "description": "Імёны файлаў у папцы спісаў блакіроўкі, якія не загрузіліся.",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "Мясцовыя спісы блакіроўкі…",
+          "description": "Выберыце, якія файлы ў папцы спісаў блакіроўкі загрузіць."
+        }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "message": "Ach! Prabačcie, zahruzka nie ŭdałasia…",
-            "title": "Pamylka pry spampoŭvanni!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "detail": "({{playlistSize}} piesniaŭ)",
-            "message": "Spampoŭvajem plejlist {{playlistTitle}}",
-            "title": "Spampoŭvannie pačałosia"
-          }
-        },
         "feedback": {
-          "conversion-progress": "Kanvertacyja: {{percent}}%",
-          "converting": "Kanvertujem…",
-          "done": "Hatova: {{filePath}}",
-          "download-info": "Spampoŭvajem {{artist}} - {{title}} [{{videoId}}",
-          "download-progress": "Spampoŭvannie: {{percent}}%",
-          "downloading": "Spampoŭvajem…",
-          "downloading-counter": "Spampoŭvajem {{current}}/{{total}}…",
-          "downloading-playlist": "Spampoŭvajem plejlist \"{{playlistTitle}}\" - {{playlistSize}} piesniaŭ ({{playlistId}})",
-          "error-while-downloading": "Pamylka pry spampoŭvanni \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Papka {{playlistFolder}} užo isnuje",
-          "getting-playlist-info": "Atrymlivajem infarmacyju pra plejlist…",
-          "loading": "Zahružajem…",
-          "playlist-has-only-one-song": "U plejlisce tolki adzin element, spampoŭvajem jaho naprosta",
-          "playlist-id-not-found": "ID plejlista nie znojdzieny",
           "playlist-is-empty": "Plejlist pusty",
-          "playlist-is-mix-or-private": "Pamylka pry atrymanni infarmacyi pra plejlist: perakanajciesia, što jon nie pryvatny i nie \"Mixed for you\"\n\n{{error}}",
-          "preparing-file": "Prychtujem fajł…",
-          "saving": "Zapisvajem…",
-          "trying-to-get-playlist-id": "Prabujem atrymać ID plejlista: {{playlistId}}",
-          "video-id-not-found": "Videa nie znojdziena",
-          "writing-id3": "Zapisvajem metaznaki ID3…",
           "ffmpeg-missing": "FFmpeg nie znojdzieny. Ustanavicie FFmpeg i pierakanajciesia, što `ffmpeg` znachodzicca ŭ vašym PATH, kab zahružać u hetym farmacie."
         }
       },
       "description": "Spampoŭvaje MP3 / aŭdyja z krynicy naprosta z interfejsu",
       "menu": {
-        "choose-download-folder": "Vybrać papku dla spampoŭvannia",
-        "download-finish-settings": {
-          "label": "Spampoŭvać pa zakančenni",
-          "prompt": {
-            "last-percent": "Paśla x pracentaŭ",
-            "last-seconds": "Apošnija x sekund",
-            "title": "Naladzić, kali spampoŭvać"
-          },
-          "submenu": {
-            "advanced": "Pradvinutyja",
-            "enabled": "Uklučana",
-            "mode": "Režym času",
-            "percent": "Pracenty",
-            "seconds": "Sekundy"
-          }
-        },
         "download-playlist": "Spampoŭvać plejlist",
-        "presets": "Pradvyznačanyja",
-        "skip-existing": "Prapuskać isnujučyja fajły"
+        "download-album": "Спампаваць альбом"
       },
       "name": "Spampoŭnik",
-      "renderer": {
-        "can-not-update-progress": "Nie možna abnavić prahres"
-      },
       "templates": {
         "button": "Spampoŭvać"
       },
       "settings": {
-        "finish-folder": "Papka dla skončanych spampoŭvanniaŭ",
-        "finish-folder-description": "Pakinuć nie zadzienaj, kab vykarystoŭvać papku dla spampoŭvannia vyšej."
+        "format": {
+          "label": "Фармат",
+          "options": {
+            "mp3": "MP3 (максімальная сумяшчальнасць)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (найлепшая якасць пры дадзеным аб’ёме)",
+            "source": "Як у стрыме (без пераўтварэння)",
+            "custom": "Карыстальніцкі"
+          }
+        },
+        "template": {
+          "label": "Імя файла",
+          "description": "Шаблон вываду yt-dlp, напрыклад %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "Размяшчаць альбомы і плэйлісты ў асобнай папцы"
+        },
+        "skipExisting": {
+          "label": "Прапускаць песні, якія ўжо спампаваныя"
+        },
+        "squareCover": {
+          "label": "Прыразаць вокладку да квадрата"
+        },
+        "autoDownload": {
+          "label": "Спамповаць усё, што я слухаю",
+          "description": "Збярогвае кожную песню крыху да яе канца."
+        },
+        "autoDownloadSeconds": {
+          "label": "…на такую адлегласць да канца"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "Шлях да праграмы yt-dlp.",
+          "placeholder": "Знойдзена аўтаматычна"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "Шлях да ffmpeg або яе папкі; yt-dlp патрэбны ён для канвертацыі аўдыя.",
+          "placeholder": "Знойдзена аўтаматычна"
+        },
+        "downloadFolder": {
+          "label": "Папка для спампоўвання",
+          "description": "Закіньце пустым, каб выкарыстоўваць папку «Спампована», як у pear-desktop.",
+          "placeholder": "Спампована"
+        },
+        "playlistMaxItems": {
+          "label": "Максімальная колькасць песень у плэйлісце",
+          "description": "0 азначае адсутнасць абмежавання."
+        },
+        "autoDownloadMode": {
+          "label": "Калі",
+          "options": {
+            "seconds": "Перад канцом",
+            "percent": "Пасля частковага прайгравання"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…калі прайграецца столькі"
+        },
+        "autoDownloadFolder": {
+          "label": "Папка для іх захоўвання",
+          "description": "Закіньце пустым, каб выкарыстоўваць папку для спампоўвання.",
+          "placeholder": "Папка для спампоўвання"
+        },
+        "customArgs": {
+          "label": "Аргументы ffmpeg",
+          "description": "Перадаюцца ў ffmpeg пры канвертацыі, напрыклад -b:a 320k.",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "Пашырэнне",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis або wav; пустое значэнне захоўвае фармат стрымінгу.",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "Спампаваць з майго рахунку",
+          "description": "Дазваляе спампоўваць у прыватныя спісы, дададзеныя ў любімыя песні і песні з узроставым абмежаваннем, як гэта рабіў pear-desktop."
+        },
+        "engine": {
+          "label": "Спампаваць з дапамогай",
+          "description": "Убудаваны спампоўшчык не патрабуе іншых праграм; yt-dlp бярэ на сябе песні, якія ён не можа атрымаць. Карыстальніцкі фармат заўсёды выкарыстоўвае yt-dlp.",
+          "options": {
+            "auto": "Спачатку ўбудаваны, потым yt-dlp",
+            "yt-dlp": "Толькі yt-dlp"
+          }
+        },
+        "lyrics": {
+          "label": "Дадаваць тэксты песень да файлаў",
+          "description": "Калі гэта магчыма, выкарыстоўвае парадак прадаўцоў synced-lyrics, а потым LRCLib. Іх дадае толькі ўбудаваны спампоўшчык."
+        },
+        "lyricsFile": {
+          "label": "Таксама захоўваць сінхранізаваны тэкст песні як файл .lrc побач з песняй"
+        },
+        "archive": {
+          "label": "…нават калі іх файлы былі перайменаваныя",
+          "description": "Запамінае, што было спампавана ў папку па кожнай песні, у спісе там (архіў спампоўванняў yt-dlp)."
+        },
+        "replayGain": {
+          "label": "Дадаваць тэгі ReplayGain",
+          "description": "Вымярае гучнасць кожнай песні, каб прайгравальнікі маглі яе ўраўнаважыць; аўдыя застаецца такім, як ёсць. Для MP3 і Opus з убудаваным спампоўшчыкам."
+        },
+        "notifyWhenHidden": {
+          "label": "Паведамляць мне, калі спампоўванне скончыцца, пакуль акно схавана"
+        },
+        "offline": {
+          "label": "Праграваць спампаваныя песні без інтэрнэту",
+          "description": "Старонка «Спампоўкі» ў вашай бібліятэцы прайгравае спампаваныя песні без інтэрнэту (песні, якія захоўвае ўбудаваны спампоўшчык). Уласныя спампоўкі Premium сайта перастаюць працаваць, калі гэта ўключана."
+        },
+        "exportFiles": {
+          "label": "Захоўваць песні ў папцы спампоўванняў",
+          "description": "Калі гэта выключана, спампаваныя песні застаюцца ў праграме, дзе старонка «Замантаваныя» адгульвае іх у афлайн-рэжыме, пакуль вы не экспартуеце іх са спісу «Замантаваныя». Песні, якія можа атрымаць толькі yt-dlp, заўсёды захоўваюцца ў гэтай папцы."
+        },
+        "showButton": {
+          "label": "Паказваць пункт «Замантаваныя» ў бакавай панэлі",
+          "description": "Выключыце гэта, каб трымаць бакавую панэль чыстай; Ctrl/Cmd+J і меню праграмы па-ранейшаму адкрываюць «Замантаваныя»."
+        },
+        "showPlayerButton": {
+          "label": "Паказваць кнопку загрузкі ў панэлі прайгравальніка",
+          "description": "Выключыце гэта, каб схаваць кнопку побач з элементамі кіравання прайгравальнікам; загрузка па-ранейшаму працуе праз меню праграмы."
+        }
+      },
+      "errors": {
+        "starting": "загрузчык усё яшчэ пачынае працу",
+        "nothing-playing": "нічога не адгульваецца",
+        "yt-dlp-not-found": "yt-dlp не знайдзены па шляху “{{path}}”. Папраўце яго шлях у наладах або ачысціце яго, каб yt-dlp спампаваўся аўтаматычна.",
+        "ffmpeg-broken": "yt-dlp не можа выкарыстоўваць спампаваны ffmpeg.",
+        "unsupported": "{{tool}} нельга спампаваць аўтаматычна на гэтым камп’ютары. Усталявайце яго самі і задайце яго шлях у наладах загрузчыка.",
+        "install-failed": "Не ўдалося спампаваць {{tool}} ({{error}}).",
+        "offline": "Праверце інтэрнэт-злучэнне і паспрабуйце яшчэ раз.",
+        "manual": "Паспрабуйце пазней або ўсталявайце {{tool}} самі і задайце яго шлях у наладах загрузчыка.",
+        "ffmpeg-not-usable": "yt-dlp не можа выкарыстоўваць ffmpeg па шляху “{{path}}”. Папраўце яго шлях у наладах або ачысціце яго.",
+        "update-missing": "yt-dlp яшчэ не спампаваны; гэта адбываецца пры першым выкарыстанні.",
+        "update-external": "Гэты yt-dlp узяты з {{source}}; абнаўляйце яго тым жа спосабам, якім ён быў усталяваны."
+      },
+      "setup": {
+        "extracting": "Распакоўка {{tool}}…",
+        "verifying": "Праверка {{tool}}…",
+        "downloading": "Загрузка {{tool}}… {{percent}}%",
+        "toast": "Загрузка {{tool}}, неабходнага для захавання песень. Гэта адбываецца толькі адзін раз.",
+        "both-missing": "yt-dlp і ffmpeg не ўсталяваныя; яны будуць спампаваныя пры першым спампоўванні песні.",
+        "missing": "{{tool}} не ўсталяваны; ён будзе спампаваны пры першым спампоўванні песні.",
+        "source-configured": "устаноўлена ў наладах",
+        "source-system": "ўсталявана на гэтым камп’ютары",
+        "source-managed": "спампавана аўтаматычна",
+        "ready": "Выкарыстоўваюцца yt-dlp {{version}} ({{ytDlpSource}}) і ffmpeg ({{ffmpegSource}}).",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "убудаваны ffmpeg",
+        "fallback-ready": "yt-dlp ({{source}}) перахоплівае кіраванне ў выпадку няўдачы",
+        "fallback-missing": "yt-dlp спампоўваецца ў выпадку няўдачы",
+        "ready-built-in": "Спампоўванне з дапамогай убудаванага спамперу, канверсія з дапамогай {{converter}}; {{fallback}}."
+      },
+      "progress": {
+        "converting": "Канверсія “{{title}}” – {{percent}}%",
+        "starting": "Пачатак “{{title}}”",
+        "downloading": "Спампоўванне “{{title}}” – {{percent}}%",
+        "queued": "{{count}} яшчэ ў чарзе"
+      },
+      "toast": {
+        "queued": "“{{title}}” дададзена ў чаргу",
+        "cannot-download": "Нельга спампаваць: {{error}}",
+        "nothing-playing": "Адтворце нешта, каб спампаваць яго",
+        "cancelled": "Спампоўванне адменена",
+        "failed": "Спампоўванне няўдала: {{error}}",
+        "saved-many": "Захавана {{count}} песень з “{{title}}”",
+        "saved": "Захавана “{{title}}”",
+        "show": "Паказаць",
+        "downloads": "Замкі",
+        "cannot-export": "Нельга захавать у папцы: {{error}}"
+      },
+      "labels": {
+        "album": "альбом",
+        "playlist": "спіс песень"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "Адкрыць папку з загрузкамі"
+        },
+        "updateYtDlp": {
+          "label": "Абнавіць yt-dlp",
+          "description": "Цяпер праверыць наяўнасць больш новай версіі yt-dlp (калі загрузчык ужо загрузіў яе)."
+        },
+        "cancel": {
+          "label": "Скончыць усе загрузкі"
+        },
+        "openDownloads": {
+          "label": "Паказаць загрузкі"
+        },
+        "chooseFolder": {
+          "label": "Выбраць папку для загрузкаў",
+          "description": "Прапануе выбраць папку замест таго, каб уводзіць яе шлях."
+        },
+        "chooseFinishFolder": {
+          "label": "Выбраць папку для аўтаматычных загрузкаў",
+          "description": "Прапануе выбраць папку, у якую захоўваюцца аўтаматычныя загрузкі, замест таго, каб уводзіць яе шлях."
+        }
+      },
+      "downloads": "Замкі",
+      "popover": {
+        "show": "Паказаць у папцы",
+        "time": {
+          "seconds": "{{count}} с",
+          "minutes": "{{count}} хв",
+          "hours": "{{hours}} г {{minutes}} хв"
+        },
+        "exporting": "Зapisваецца ў папку спампоўвання…",
+        "export": "Зapisаць у папку спампоўвання"
+      },
+      "page": {
+        "queue": "Чарга спампоўвання"
+      },
+      "queue": {
+        "count": "{{done}} з {{total}}",
+        "waiting": "Чакае",
+        "downloading": "Спампоўваецца",
+        "paused": "Перапынена",
+        "cancelled": "Спампоўванне адменена",
+        "failed": "Спампоўванне няўдалае",
+        "all-done": "Усе спампоўванні завершаны",
+        "empty": "Пакуль нічога не спампавана",
+        "failed-count": "{{count}} няўдала",
+        "waiting-count": "{{count}} яшчэ ў чарзе",
+        "view-all": "Паказаць усё",
+        "resume-all": "Працягнуць усё",
+        "pause-all": "Перапыніць усё",
+        "resume": "Працягнуць",
+        "pause": "Перапыніць",
+        "dismiss": "Закрыць",
+        "collapse": "Схаваць спампаваныя файлы",
+        "expand": "Паказаць спампаваныя файлы",
+        "open-folder": "Адкрыць папку",
+        "legend": {
+          "download": "Спампаваць",
+          "convert": "Пасляапрацоўка"
+        },
+        "retry-failed": "Пабарацца зноў",
+        "resume-hint": "Працягнуць",
+        "saved-one": "1 песня захавана",
+        "saved-many": "{{count}} песень захавана",
+        "starting": "Пачынаецца",
+        "converting": "Канверсія",
+        "left": "{{time}} засталося",
+        "cancelled-short": "Адменена",
+        "failed-short": "Не ўдалося",
+        "retry": "Паспрабаваць зноў",
+        "remove": "Выдаліць",
+        "cancel": "Адмяніць",
+        "album": "Альбом",
+        "playlist": "Спіс трэкаў",
+        "finished": "{{count}} завершана",
+        "hide": "Схаваць",
+        "show-finished": "Паказаць",
+        "clear": "Ачысціць",
+        "in-app": "У дадатку",
+        "cancel-list": "Адмяніць “{{title}}”",
+        "downloading-title": "Загрузка {{title}}"
       }
     },
     "equalizer": {
       "description": "Dadaje ekvalajzer da prajhralnika",
       "menu": {
         "presets": {
-          "label": "Pradvyznačanyja",
           "list": {
             "bass-booster": "Uzmacnialnik basoŭ"
           }
-        }
+        },
+        "bypass": "Абмінуць эквалайзер"
       },
-      "name": "Ekvalajzer"
+      "name": "Ekvalajzer",
+      "settings": {
+        "preset": {
+          "label": "Папярэдні ўстаноўка"
+        },
+        "preamp": {
+          "label": "Папярэдні ўзмацняльнік (старая версія)"
+        },
+        "band32": {
+          "label": "32 Гц (старая версія)"
+        },
+        "band64": {
+          "label": "64 Гц (старая версія)"
+        },
+        "band125": {
+          "label": "125 Гц (старая версія)"
+        },
+        "band250": {
+          "label": "250 Гц (старая версія)"
+        },
+        "band500": {
+          "label": "500 Гц (старая версія)"
+        },
+        "band1000": {
+          "label": "1 кГц (старая версія)"
+        },
+        "band2000": {
+          "label": "2 кГц (старая версія)"
+        },
+        "band4000": {
+          "label": "4 кГц (старая версія)"
+        },
+        "band8000": {
+          "label": "8 кГц (старая версія)"
+        },
+        "band16000": {
+          "label": "16 кГц (старая версія)"
+        },
+        "filters": {
+          "label": "Дадатковыя фільтры (пашыраныя)",
+          "description": "JSON-спіс біквадных фільтраў, дададзеных паралельна да палос, як у pear-desktop, напрыклад: [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "Прымянена",
+        "band-reset": "Сетрынг палосы:",
+        "confirm-delete": "Выдаліць гэты прэсет?",
+        "confirm-replace": "Прэсет з такім іменем ужо існуе. Замяніць яго?",
+        "curve-help": "Правядзіце: частата / узмацненне · Shift + правядзенне: Q · Двойны клік: сетрынг палосы",
+        "curve-label": "Папярэдне прагляд крывой эквалайзера",
+        "custom": "Карыстальніцкі",
+        "delete": "Выдаліць прэсет",
+        "deleted": "Выдалены прэсет:",
+        "export": "Экспарт",
+        "exported": "Прэсеты экспартаваныя.",
+        "flat": "Пляцкі",
+        "frequency": "Частата",
+        "gain": "Узмацненне",
+        "gain-number": "Значэнне ўзмацнення",
+        "gains-reset": "Усе ўзмацненні палос сетыраваныя.",
+        "high-shelf": "Высокі палік",
+        "import": "Імпорт",
+        "import-empty": "Файл не змяшчаў ніводнага сапраўднага прэсета.",
+        "import-error": "Не ўдалося прачытаць гэты файл прэсета.",
+        "imported": "Імпартаваныя прэсеты:",
+        "low-shelf": "Ніжняя палічка",
+        "name-exists": "Прэсет з такім іменем ужо існуе.",
+        "name-required": "Увядзіце імя прэсета.",
+        "output-gain": "Узмацненне выхаду",
+        "peaking": "Пік",
+        "preset-name": "Імя прэсета",
+        "preset-name-placeholder": "напрыклад, мае навушнікі",
+        "q": "Q / паласа прапускання",
+        "recent": "Апошнія",
+        "rename": "Перайменаваць",
+        "renamed": "Перайменаваны прэсет:",
+        "reset-band": "Ачысціць паласу",
+        "reset-done": "Эквалайзер вярнуўся ў стан «Плоскі».",
+        "reset-eq": "Ачысціць EQ",
+        "reset-gains": "Ачысціць узмацненні",
+        "reserved-name": "Гэта імя зарэзервана для ўбудаванага прэсета.",
+        "save-current": "Забяспечыць бягучы",
+        "saved": "Забяспечаны прэсет:",
+        "select-user-preset": "Спачатку выберыце адну са зберажonych прэсетаў.",
+        "bypass": {
+          "label": "Абайсці",
+          "description": "Прапускае аўдыё без змен, захоўваючы вашыя налады."
+        },
+        "outputGainDb": {
+          "label": "Узмацненне выхаду",
+          "description": "Карэкцыя пасля фільтраў у дБ. Знізьце яе, каб пазбегнуць перасячэння пры павышэнні ўзроўню палос."
+        },
+        "bands": {
+          "label": "Палосы"
+        },
+        "recentPresets": {
+          "label": "Апошнія прэсеты"
+        },
+        "userPresets": {
+          "label": "Карыстальніцкія прэсеты"
+        },
+        "output-gain-number": "Узмацненне выхаду ў дэцыбелах",
+        "close": "Закрыць эквалайзер",
+        "presets-full": "Вы можаце захоўваць да {{max}} прэсетаў.",
+        "export-empty": "Пакуль няма прэсетаў для экспарту.",
+        "import-full": "Месца для дадатковых прэсетаў скончылася.",
+        "low-pass": "Нізкапрапускальны",
+        "high-pass": "Высокапрапускальны",
+        "band-pass": "Палосны прапускальны",
+        "notch": "Прадольны фільтр",
+        "all-pass": "Усепрапускальны",
+        "type": "Тып"
+      },
+      "actions": {
+        "open": {
+          "label": "Адкрыць эквалайзер",
+          "description": "Рэдактуйце крывую і палосы, а таксама кіруйце папярэднімі наладамі."
+        }
+      }
     },
     "exponential-volume": {
       "description": "Robić paŭzunok hramkasci ekspatencyjalnym, kab lahčej vybirać nižejšyja hramkasci.",
@@ -785,24 +1194,26 @@
     },
     "in-app-menu": {
       "description": "Daje paneliam menu stylovy, ciomny abo koloru albuma vyhlad",
+      "name": "Menu ŭ pragramie",
       "menu": {
-        "hide-dom-window-controls": "Chavać elementy kiravannia vakna DOM"
+        "application-menu": "Меню праграмы"
       },
-      "name": "Menu ŭ pragramie"
+      "settings": {
+        "windowControls": {
+          "label": "Паказваць кнопкі акна",
+          "description": "Змяніць памер да мінімуму, максімуму і закрыць у Linux. Выключыце, калі ваш кіраўнік акнаў прадастаўляе ўласныя кнопкі."
+        }
+      },
+      "window": {
+        "maximize": "Максімізаваць",
+        "minimize": "Мінімізаваць",
+        "close": "Закрыць",
+        "restore": "Аднавіць"
+      }
     },
     "lumiastream": {
       "description": "Dadaje padtrymku Lumia Stream",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Dadaje padtrymku tekstaŭ pesniaŭ dla bolšasci pesniaŭ",
-      "menu": {
-        "romanized-lyrics": "Ramanizavanyja teksty"
-      },
-      "name": "Lyrics Genius",
-      "renderer": {
-        "fetched-lyrics": "Atrymanyja teksty z Genius"
-      }
     },
     "music-together": {
       "description": "Padzialicca plejlistam z inšymi. Kali host prahryvaje pesniu, usie inšyja čujuć tuju ž pesniu",
@@ -867,14 +1278,12 @@
         },
         "set-permission": "Zminić pravy kantrolu",
         "status": {
-          "disconnected": "Adklučana",
           "guest": "Padklučana jak hosć",
           "host": "Padklučana jak chost"
         }
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Nie ŭdałasia dadać pieśniu",
         "closed": "Music Together zakryta",
         "diagnostics-copied": "Zvodka dyjahnnostyki skapijavana ŭ bufer abmienu",
         "diagnostics-copy-failed": "Nie ŭdałasia skapijavać zvodku dyjahnnostyki",
@@ -886,9 +1295,33 @@
         "join-failed": "Nie ŭdałasia dalučycca da Music Together",
         "joined": "Dalučana da Music Together",
         "permission-changed": "Pravy Music Together zminieny na \"{{permission}}\"",
-        "remove-song-failed": "Nie ŭdałasia vydalici pieśniu",
         "user-connected": "{{name}} dalučyŭsia da Music Together",
         "user-disconnected": "{{name}} adklučyŭsia ad Music Together"
+      },
+      "settings": {
+        "displayName": {
+          "label": "Ваша імя",
+          "description": "Паказваецца іншым удзельнікам сесіі, калі вы не ўвайшлі; пасля ўваходу паказваецца імя вашага рахунку.",
+          "placeholder": "Госць 1234"
+        },
+        "defaultPermission": {
+          "label": "Што могуць рабіць госці",
+          "description": "Значэнне па змаўчанні для новых сесій; змяніце яго ў любы час падчас гасцёўства.",
+          "options": {
+            "host-only": "Толькі слухаць",
+            "playlist": "Змяніць чаргу",
+            "all": "Поўны кантроль"
+          }
+        },
+        "iceServers": {
+          "label": "STUN- і TURN-серверы",
+          "description": "Па адным на радок: `stun:host:port` або `turn:host:port|username|credential` для рэлейнага сервера. Выкарыстоўваецца для новых сесій і тэсту злучэння."
+        }
+      },
+      "ui": {
+        "close": "Закрыць",
+        "join": "Прылучыцца",
+        "cancel": "Адмяніць"
       }
     },
     "navigation": {
@@ -900,6 +1333,16 @@
         },
         "forward": {
           "title": "Pierajści na nastupnuju staronku"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "Размяшчэнне",
+          "description": "Дзе знаходзяцца кнопкі «Назад» і «Наперад». pear-desktop размясціў іх справа ад верхняй панэлі.",
+          "options": {
+            "left": "Верхняя панэль, злева",
+            "right": "Верхняя панэль, справа"
+          }
         }
       }
     },
@@ -916,14 +1359,70 @@
           "submenu": {
             "hide-button-text": "Chavaci tekst knopki",
             "hover-controls": "Pakažy mini-plejer pry naviadzenni na trej",
-            "refresh-on-play-pause": "Abnaŭlaj pry Play/Pause"
+            "refresh-on-play-pause": "Abnaŭlaj pry Play/Pause",
+            "tray-controls": "Адкрываць/закрываць пры націсканні на значок у трэі"
           }
         },
         "priority": "Pryjarytet apaviashčenniaŭ",
         "toast-style": "Styl uspylyvych paviedamleńniaŭ",
-        "unpause-notification": "Pakažy apaviashčennie pry zdymanni z pauzy"
+        "unpause-notification": "Pakažy apaviashčennie pry zdymanni z pauzy",
+        "title": "Уведамленні…"
       },
-      "name": "Apaviashčenni"
+      "name": "Apaviashčenni",
+      "settings": {
+        "unpauseNotification": {
+          "label": "Таксама паведамляць пры аднаўленні працы"
+        },
+        "urgency": {
+          "label": "Прыярытэт",
+          "description": "Толькі для Linux: наколькі выразна праграма паказваецца на працоўным стале.",
+          "options": {
+            "low": "Нізкі",
+            "normal": "Нармальны",
+            "critical": "Высокі"
+          }
+        },
+        "interactive": {
+          "label": "Кнопкі адтворэння",
+          "description": "Windows і macOS: кнопкі «Папярэдні», «Адтворыць/Прыпыніць» і «Наступны» ва ўведамленні."
+        },
+        "refreshOnPlayPause": {
+          "label": "Абнавіць пасля адтворэння/прыпынення праз уведамленне",
+          "description": "Паказаць яго зноў з супрацьлеглай кнопкай пасля выкарыстання яе кнопкі адтворэння/прыпынення."
+        },
+        "toastStyle": {
+          "label": "Стыль апавяшчэнняў",
+          "description": "Як выглядае ўведамленне з кнопкамі.",
+          "options": {
+            "logo": "Лагатып",
+            "banner_centered_top": "Банер, цэнтралізаваны ўверсе",
+            "hero": "Герой",
+            "banner_top_custom": "Індывідуальны верхні банер",
+            "banner_centered_bottom": "Банер, цэнтралізаваны ўнізе",
+            "banner_bottom": "Банер унізе",
+            "legacy": "Старая версія"
+          }
+        },
+        "trayControls": {
+          "label": "Адкрывайце і закрывайце яго з панэлі сістэмных значкаў",
+          "description": "Націсканне на значок у панэлі сістэмных значкаў паказвае або хавае апавяшчэнне; падвойнае націсканне паказвае або хавае акно."
+        },
+        "hoverControls": {
+          "label": "Міні-праігравальнік пры наводзенні на значок у панэлі сістэмных значкаў",
+          "description": "Навядзіце курсор на значок у панэлі сістэмных значкаў, каб убачыць вокладку, а таксама элементы кіравання «Папярэдні», «Праіграць/Прыпыніць» і «Наступны»."
+        },
+        "hideButtonText": {
+          "label": "Схаваць тэкст кнопак",
+          "description": "Windows: паказваць толькі значкі на кнопках апавяшчэння."
+        }
+      },
+      "playing": "Праіграваецца",
+      "buttons": {
+        "previous": "Папярэдні",
+        "play": "Праіграць",
+        "pause": "Прыпыніць",
+        "next": "Наступны"
+      }
     },
     "performance-improvement": {
       "description": "Padvyšyć pradukcyjnaść, uklučyŭšy eksperymentalnyja skrypty",
@@ -936,10 +1435,17 @@
       },
       "name": "Aŭnaŭleńnie prahranńnia",
       "settings": {
-        "stall-timeout": "Tajm-aut prypynki",
-        "stall-timeout-description": "Jak doŭha prahranńnie moža nie pradvihacca pierad sprobaj aŭnaŭleńnia",
-        "max-retries": "Maks. sprobaŭ",
-        "max-retries-description": "Kolkaść sprobaŭ aŭnaŭleńnia pierad pieraskokam na nastupny trek"
+        "stallTimeoutMs": {
+          "label": "Тэрмін чакання пры затрымцы",
+          "description": "Колькі часу відыгул можа не прагрэсаваць, перш чым будзе перазапущаны."
+        },
+        "maxRetries": {
+          "label": "Паспрабуе перад пераскокваннем трэка",
+          "description": "Пасля такой колькасці спроб аднаўлення трэк пераскочыцца; адзін цэлая секунда бесперашкоднага відыгулу ачысціць лічыльнік."
+        },
+        "logToConsole": {
+          "label": "Вывесіць у кансоль"
+        }
       }
     },
     "picture-in-picture": {
@@ -947,25 +1453,11 @@
       "menu": {
         "always-on-top": "Zaŭsiody zverchu",
         "hotkey": {
-          "label": "Haračaja klaviša",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "Haračaja klaviša"
-            },
-            "label": "Vybiarycie haračuju klavišu dlia pieraklučennia «kartinki ŭ kartincy»",
-            "title": "Haračaja klaviša dlia «kartinki ŭ kartincy»"
-          }
+          "label": "Haračaja klaviša"
         },
         "save-window-position": "Zachavać pałożanńie akna",
         "save-window-size": "Zachavać pamier akna",
-        "use-native-pip": "Vykarystoŭvać ułasny PiP braŭzera",
-        "prompt": {
-          "title": "Kartinka ŭ kartincy",
-          "label": "Naladzić haračuju klavišu dlia «kartinki ŭ kartincy»",
-          "keybind-options": {
-            "hotkey": "Haračaja klaviša dlia pieraklučennia «kartinki ŭ kartincy»"
-          }
-        }
+        "use-native-pip": "Vykarystoŭvać ułasny PiP braŭzera"
       },
       "name": "Kartinka ŭ kartincy",
       "templates": {
@@ -973,10 +1465,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "Haračaja klaviša"
+          "label": "Haračaja klaviša",
+          "description": "Працуе, пакуль акно мае фокус."
         },
         "useNativePiP": {
-          "label": "Vykarystoŭvać ułasny PiP braŭzera"
+          "label": "Vykarystoŭvać ułasny PiP braŭzera",
+          "description": "Адкрываецца толькі відэа. Выключыце, каб скараціць усё акно, уключаючы элементы кіравання."
         },
         "alwaysOnTop": {
           "label": "Zaŭsiody zverchu"
@@ -995,9 +1489,16 @@
         "no-preserves-pitch": "Adklučyć zachavańnie vyshyni"
       },
       "name": "Chutkaść prahranńnia",
-      "templates": {
-        "button": "Chutkaść"
-      }
+      "settings": {
+        "speed": {
+          "label": "Хуткасць"
+        },
+        "preservePitch": {
+          "label": "Захаваць вышыню тону",
+          "description": "Выключана: хутчэйшыя гукі больш высокія, як на грамафоне."
+        }
+      },
+      "title": "Хуткасць прайгравання"
     },
     "playlist-search": {
       "description": "Dadaje pole pošuku dlia filtracyi plejlistaŭ u bakavoj paneli i ŭ dyjalohu «Dadać u plejlist»",
@@ -1011,31 +1512,13 @@
       "description": "Dakładna keruj huchnaściu z dapamohaj kolca myšy/haračych klavišaŭ, z ułasnym HUD i naladžvalnymi krokami huchnaści",
       "menu": {
         "arrows-shortcuts": "Lakalnaje kiravańnie strelkami",
-        "custom-volume-steps": "Nastrajić ułasnyja kroki huchnaści",
-        "global-shortcuts": "Hlabalnyja haračyja klavišy"
+        "open": "Налады гучнасці…"
       },
       "name": "Dakładnaja huchnaść",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "Pamienšyć huchnaść",
-            "increase": "Pavialičyć huchnaść"
-          },
-          "label": "Vybiarycie hlabalnyja klavišy huchnaści:",
-          "title": "Hlabalnyja klavišy huchnaści"
-        },
-        "volume-steps": {
-          "label": "Vybiarycie kroki pavialičeńnia/pamienšeńnia huchnaści",
-          "title": "Kroki huchnaści"
-        }
-      },
       "settings": {
         "steps": {
           "label": "Krok huchnaści"
         },
-        "arrows-shortcut": "Haračyja klavišy-strełki",
-        "shortcut-up": "Hlabalnaja haračaja klaviša: huchnaść uvierch",
-        "shortcut-down": "Hlabalnaja haračaja klaviša: huchnaść uniz",
         "arrowsShortcut": {
           "label": "Haračyja klavišy-strełki"
         },
@@ -1044,6 +1527,15 @@
         },
         "volumeDown": {
           "label": "Hlabalnaja haračaja klaviša: huchnaść uniz"
+        },
+        "wheel": {
+          "label": "Парухайце па прайгравальніку, каб змяніць гучнасць"
+        },
+        "showHud": {
+          "label": "Паказваць гучнасць падчас яе змянення"
+        },
+        "savedVolume": {
+          "label": "З захаванай гучнасцю"
         }
       }
     },
@@ -1052,21 +1544,17 @@
       "name": "Pieravaha pieśni"
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "Patučnaja jakasć: {{quality}}",
-            "message": "Vybiarycie jakasć videa:",
-            "title": "Vybar jakasći videa"
-          }
-        }
-      },
       "description": "Dazvalaje zminiać jakasć videa knopkaj na nakładcy videa",
       "name": "Zminialnik jakasći videa",
       "renderer": {
         "quality-settings-button": {
           "label": "Adkryć zminialnik jakasći plejera"
         }
+      },
+      "popover": {
+        "heading": "Якасць",
+        "auto": "Аўтаматычна",
+        "unavailable": "Не даступна для гэтага трэку"
       }
     },
     "scrobbler": {
@@ -1074,57 +1562,84 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "Nie ŭdałasia aŭtentyfikacyja ŭ Last.fm\nChavajcie akno da nastupnaha pierazapusku.",
             "title": "Aŭtentyfikacyja nie ŭdałasia"
+          },
+          "not-authorized": {
+            "message": "Pear Desktop не быў аўтарызаваны на Last.fm",
+            "detail": "Скраблінг на Last.fm застаецца выключаным, пакуль вы не аўтарызуеце. Выключыце і ўключыце опцыю Last.fm, каб паспрабаваць зноў."
           }
-        },
-        "invalid-regex": {
-          "title": "Niapravilny rehuliamy vyraz",
-          "message": "Rehuliamy vyraz u radku {{line}} niapravilny: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "Nalady API Last.fm"
-        },
-        "listenbrainz": {
-          "token": "Uviadzicie karystalnicki token ListenBrainz",
-          "api-root": "URL API ListenBrainz"
-        },
         "scrobble-alternative-title": "Vykarystovac alternatyŭnyja nazvy",
         "scrobble-alternative-artist": "Vykarystovac alternatyŭnych vykaŭnaŭcoŭ",
         "scrobble-other-media": "Skroblać inshyja media",
         "regex-filters": "Filtry rehuliarnych vyrazaŭ",
         "use-musicbrainz": "Vykarystovac MusicBrainz dlia karekcyi metadanych",
-        "musicbrainz-email": "Email kantaktu MusicBrainz"
+        "musicbrainz-email": "Email kantaktu MusicBrainz",
+        "toggle-lastfm": "Уключыць/выключыць Last.fm",
+        "toggle-listenbrainz": "Уключыць/выключыць ListenBrainz",
+        "open-settings": "Налады скраблера"
       },
       "name": "Skroblar",
-      "prompt": {
-        "lastfm": {
-          "api-key": "Kliuč API Last.fm",
-          "api-secret": "Sakret API Last.fm"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "Uviadzicie vaš karystalnicki token ListenBrainz:",
-            "title": "Token ListenBrainz"
-          },
-          "api-root": {
-            "label": "Uviadzicie bazavy URL API:",
-            "title": "URL API ListenBrainz"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "Uviadzicie adzin rehuliarny vyraz na radok:"
-        },
-        "musicbrainz-email": {
-          "title": "Email kantaktu MusicBrainz",
-          "label": "Uviadzicie email dlia API MusicBrainz:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "URL API Last.fm",
-        "musicbrainz-email-description": "Vykarystovajecca jak kantaktnaia infarmacyja dlia API MusicBrainz; patrabujecca dlia karekcyi metadanych MusicBrainz"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "Уключэнне адкрывае акно Last.fm для аўтарызацыі Pear Desktop."
+        },
+        "lastfmSessionKey": {
+          "label": "Сесія Last.fm",
+          "description": "Запаўняецца пасля аўтарызацыі. Ачысціце яе, каб аўтарызавацца зноў (напрыклад, з іншым уліковым запісам)."
+        },
+        "lastfmApiKey": {
+          "label": "Ключ API Last.fm"
+        },
+        "lastfmSecret": {
+          "label": "Сакрэтны ключ API Last.fm"
+        },
+        "lastfmApiRoot": {
+          "label": "Карэнь API Last.fm"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "Токен карыстальніка ListenBrainz",
+          "description": "З listenbrainz.org/settings."
+        },
+        "listenbrainzApiRoot": {
+          "label": "Карэнь API ListenBrainz",
+          "description": "Замяніце яго на сумяшчальны сервер, разгорнуты самастойна."
+        },
+        "scrobbleOtherMedia": {
+          "label": "Скробліць іншыя відэа",
+          "description": "Таксама скробліць падкасты і відэа, загружаныя карыстальнікамі, а не толькі песні і афіцыйныя музычныя відэа."
+        },
+        "alternativeTitles": {
+          "label": "Выкарыстоўваць альтэрнатыўныя назвы",
+          "description": "Аддаваць перавагу альтэрнатыўнай назве ў \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063, калі яна ёсць (напрыклад, назве з арыгінальнага сцэнарыя)."
+        },
+        "alternativeArtist": {
+          "label": "Выкарыстоўваць кананічнага выканаўцу",
+          "description": "Аддаваць перавагу першаму тэгу трэку як назве выканаўцы (напрыклад, “DECO*27” замест “DECO*27 & marasy”)."
+        },
+        "customRegexFilters": {
+          "label": "Фільтры назвы і выканаўцы",
+          "description": "Перад скроблінгам з назвы і выканаўцы выдаляюцца рэгулярныя выразы. Выраз, які не можа быць скомпіляваны, прапускаецца."
+        },
+        "useMusicBrainz": {
+          "label": "Праверыць праз MusicBrainz",
+          "description": "Пашукаць песню ў MusicBrainz і скробліць яе назву і выканаўцу. Вынікі захоўваюцца ў кэшы; павольны сервер ніколі не затрымлівае скроблінг на доўгі час."
+        },
+        "musicBrainzEmail": {
+          "label": "Электронная пошта для сувязі з MusicBrainz",
+          "description": "MusicBrainz просіць карыстальнікаў API ідэнтыфікаваць сябе з дапамогай адраса для сувязі.",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "Аўтарызаваць Pear Desktop на Last.fm"
       }
     },
     "search-commands": {
@@ -1135,10 +1650,6 @@
       "description": "Napisycie / u poli poshuku, kab vykonavac kamandy, z aŭtapaŭnieniem ich arhumentaŭ",
       "name": "Kamandy poshuku",
       "settings": {
-        "open-keybind": "Klaviša adkryccia",
-        "open-keybind-description": "Aksełeratar u stylu Electron, napr. CmdOrCtrl+/ abo Alt+Space",
-        "open-shortcut": "Adkryć pole poshuku z luboha mesca",
-        "open-shortcut-description": "Vyklykae pole poshuku adrazu u režyme kamand, jak Spotlight. Paŭtornaje naciaskannie zakryvaje jaho.",
         "openShortcut": {
           "label": "Adkryć pole poshuku z luboha mesca",
           "description": "Vyklykae pole poshuku adrazu u režyme kamand, jak Spotlight. Paŭtornaje naciaskannie zakryvaje jaho."
@@ -1160,24 +1671,10 @@
     "shortcuts": {
       "description": "Dazvalaje nastavlivać hlabalnyja haryčyja klavišy dlia prahrania (prahranie/pauza/dalej/nazad) i vykliučać media OSD pierachoplivajučy media klavišy, uklučać Ctrl/CMD + F dlia poshuku, uklučać padtrymku Linux MPRIS dlia media klavišaŭ, a taksama karystalnickija haryčyja klavišy dlia dosviedčanych karystalnikaŭ",
       "menu": {
-        "override-media-keys": "Pierachoplivac media klavišy",
         "set-keybinds": "Naladzić hlabalnyja klavišy kiravannia pieśniaj"
       },
       "name": "Spasyłki (& MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "Dalej",
-            "play-pause": "Prahranie / Pauza",
-            "previous": "Nazad"
-          },
-          "label": "Vybierycie hlabalnyja klavišy dlia kiravannia pieśniami:",
-          "title": "Hlabalnyja klavišy"
-        }
-      },
       "settings": {
-        "global-keybinds": "Hlabalnyja klavišy (pracujuć uva ŭsim pryładdzi)",
-        "local-keybinds": "Lakalnyja klavišy (tolki kali akno ŭ fokusie)",
         "playPause": {
           "label": "Prahranie / Pauza"
         },
@@ -1197,15 +1694,39 @@
           "label": "Nazad"
         },
         "overrideMediaKeys": {
-          "label": "Pierachoplivac media klavišy"
+          "label": "Pierachoplivac media klavišy",
+          "description": "Уключыць/паўзіраць; клавішы наступнага і папярэдняга трэку кіруюць гэтай праграмай нават тады, калі іх атрымлівае іншы прайгравальнік."
+        },
+        "volumeUp": {
+          "label": "Павысіць гучнасць"
+        },
+        "volumeDown": {
+          "label": "Знізіць гучнасць"
+        },
+        "like": {
+          "label": "Паставіць лайк цяперашняму трэку"
+        },
+        "showWindow": {
+          "label": "Паказаць акно"
+        },
+        "dislike": {
+          "label": "Паставіць дыслайк цяперашняму трэку"
+        },
+        "localLike": {
+          "label": "Паставіць лайк цяперашняму трэку"
+        },
+        "localDislike": {
+          "label": "Паставіць дыслайк цяперашняму трэку"
         }
+      },
+      "status": {
+        "not-registered": "Не ўдалося зарэгістраваць {{keys}} (несапраўдныя або ўжо выкарыстоўваюцца іншай праграмай)"
       }
     },
     "skip-silences": {
       "description": "Aŭtamatyčna praskakać častki cišyni ŭ pieśniach",
       "name": "Praskakanne cišyni",
       "settings": {
-        "only-skip-beginning": "Praskakać cišyniu tolki ŭ pačatku treka",
         "onlySkipBeginning": {
           "label": "Praskakać cišyniu tolki ŭ pačatku treka"
         }
@@ -1215,7 +1736,6 @@
       "description": "Aŭtamatyčna praskakae niemuzyčnyja častki, takija jak intro/outro abo častki muzyčnych videa, dzie pieśnia nie hraje.",
       "name": "SponsorBlock",
       "settings": {
-        "categories": "Sekcyi dlia praskaku",
         "category": {
           "sponsor": "Sponsar",
           "intro": "Uvod",
@@ -1224,27 +1744,45 @@
           "selfpromo": "Sama-promacyja",
           "music_offtopic": "Niemuzyčnaia sekcyja"
         },
-        "api-url": "URL API",
         "sponsor": {
-          "label": "Sponsar"
+          "label": "Sponsar",
+          "description": "Платныя рэкламныя матэрыялы."
         },
         "intro": {
-          "label": "Uvod"
+          "label": "Uvod",
+          "description": "Перапыненні і ўступныя анімацыі."
         },
         "outro": {
-          "label": "Kancoŭka"
+          "label": "Kancoŭka",
+          "description": "Заключныя карткі і титры."
         },
         "interaction": {
-          "label": "Nahadka pra ŭzajemadziejannie"
+          "label": "Nahadka pra ŭzajemadziejannie",
+          "description": "«Пастаўце лайк і падпішыцеся»."
         },
         "selfpromo": {
-          "label": "Sama-promacyja"
+          "label": "Sama-promacyja",
+          "description": "Тавары, дацыі і згадкі."
         },
         "music_offtopic": {
-          "label": "Niemuzyčnaia sekcyja"
+          "label": "Niemuzyčnaia sekcyja",
+          "description": "Размовы, сцэнічныя сцэнікі і ўступы ў музычных відэа."
         },
         "apiURL": {
-          "label": "URL API"
+          "label": "URL API",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "Прагляды і падсумаванні",
+          "description": "Прагляды таго, што будзе далей."
+        },
+        "filler": {
+          "label": "Лішнія адхіленні ад тэмы",
+          "description": "Непатэматычныя жарты і адхіленні ад тэмы."
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "Паказваць сегменты на панэлі прагрэсу",
+          "description": "Падкрэслівае атрыманыя сегменты на панэлі перамоткі, фарбуючы іх паводле катэгорыі."
         }
       }
     },
@@ -1255,162 +1793,6 @@
         "not-found": "⚠️ Tekst pieśni dlia hetaj pieśni nie znojdzieny."
       },
       "menu": {
-        "default-text-string": {
-          "label": "Pradvoleny znak pamiž tekstam pieśni",
-          "tooltip": "Vybierycie pradvoleny znak dlia prahału pamiž tekstam pieśni"
-        },
-        "line-effect": {
-          "label": "Efekt radka",
-          "submenu": {
-            "fancy": {
-              "label": "Efektny",
-              "tooltip": "Vykarystovacʹ vialikija efekty, padobnyja da dadatku, na potešnym radku"
-            },
-            "focus": {
-              "label": "Fokus",
-              "tooltip": "Rabić bielym tolki potešny radok"
-            },
-            "offset": {
-              "label": "Zsuŭ",
-              "tooltip": "Zsuvać potešny radok uprava"
-            },
-            "scale": {
-              "label": "Masštab",
-              "tooltip": "Masštabavacʹ potešny radok"
-            }
-          },
-          "tooltip": "Vybierycie efekt dlia potešnaha radka"
-        },
-        "lyrics-font-size": {
-          "label": "Pamier šryftu tekstu pieśni",
-          "submenu": {
-            "small": {
-              "label": "Maly",
-              "tooltip": "Vykarystovacʹ bolš kampaktny pamier tekstu"
-            },
-            "medium": {
-              "label": "Siaredni",
-              "tooltip": "Vykarystovacʹ zbalansavany pamier tekstu"
-            },
-            "large": {
-              "label": "Vialiki",
-              "tooltip": "Vykarystovacʹ pradpačatkovy bolšy pamier tekstu"
-            }
-          },
-          "tooltip": "Vybierycie, jakim vialikim pavinien być tekst pieśni"
-        },
-        "precise-timing": {
-          "label": "Zrabić tekst pieśni idealna synchronizavanym",
-          "tooltip": "Vyličvać da milisekundy pakaź nastupnaha radka (moža mieć niaznаčny ŭplyŭ na pradukcyjnaść)"
-        },
-        "romanization": {
-          "label": "Ramanizavacʹ tekst pieśni",
-          "tooltip": "Kali tekst pieśni na inšaj movie, pasprabujcie pakaźvać łacinski variant."
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "Pakaźvać tekst pieśni, navat kali jon nietočny",
-          "tooltip": "Kali pieśnia nie znojdziena, płahin prabuje znoŭ z inšym zapytam poshuku.\nVynik druhoj sproby moža być nietočnym."
-        },
-        "show-time-codes": {
-          "label": "Pakaźvać časavyja kody",
-          "tooltip": "Pakaźvać časavyja kody poruč z tekstam pieśni"
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "Vykarystovacʹ tekst YTM biez proxy",
-          "tooltip": "Praskakać proxy YTM browse i vyklykać \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 napramu, vykarystovajučy autentyfikavanuju sesiju dadatku. Karysna, kali vy daviaraecie svajoj sietcy/regionu, što jany dazvalajucʹ napramyja vykliki browse."
-        },
-        "convert-chinese-character": {
-          "label": "Kanvertavacʹ kitajskija ierohłyfy",
-          "submenu": {
-            "disabled": {
-              "label": "Adklučana",
-              "tooltip": "Adklučyć kanvertacyju kitajskich ierohłifau"
-            },
-            "simplified-to-traditional": {
-              "label": "Sproščanyja da tradycyjnych",
-              "tooltip": "Kanvertavacʹ sproščanuju kitajskuju movu ŭ tradycyjnuju"
-            },
-            "traditional-to-simplified": {
-              "label": "Tradycyjnyja da sproščanych",
-              "tooltip": "Kanvertavacʹ tradycyjnuju kitajskuju movu ŭ sproščanuju"
-            }
-          },
-          "tooltip": "Kanvertavacʹ kitajskija ierohłyfy ŭ tradycyjnyja abo sproščanyja"
-        },
-        "translation": {
-          "label": "Pierakład tekstu pieśni",
-          "tooltip": "Pierakładacʹ tekst pieśni i pakaźvać pierakład pa radkach.",
-          "enabled": {
-            "label": "Uklučyć pierakład",
-            "tooltip": "Pokažyvać pierakładzieny radok pad kožnym radkom aryhinalnaha tekstu."
-          },
-          "provider": {
-            "label": "Prastaŭnik",
-            "tooltip": "Jaki servis vykarystoŭvać dla pierakładu."
-          },
-          "target-language": {
-            "label": "Mova pierakładu",
-            "tooltip": "Mova, na jakuju pierakładajecca tekst."
-          },
-          "configure": {
-            "label": "Naladzić API-kliuč i madel…",
-            "tooltip": "Nastavić parametry pierakładu dla prastaŭnika."
-          },
-          "clear-cache": {
-            "label": "Ačyścić keš pierakładu",
-            "tooltip": "Vydalić usie zakiešavanyja pierakłady, zachavanyja na dysku."
-          },
-          "providers": {
-            "shared": {
-              "api-key": "API-kliuč",
-              "model": "Madel"
-            },
-            "openai-compatible": {
-              "name": "OpenAI-sumiaščalny",
-              "prompt-title": "Nalady OpenAI-sumiaščalnaha",
-              "prompt-label": "Vykarystoŭvać OpenAI-sumiaščalnyja servery, u tym liku Ollama (bazavy URL http://127.0.0.1:11434/v1, režym API auto abo chat-completions).",
-              "base-url": "Bazavy URL",
-              "api-mode": "Režym API (responses / auto / chat-completions)"
-            },
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-title": "Nalady Anthropic",
-              "prompt-label": "Vykarystoŭvaje natyŭny API Anthropic Messages."
-            },
-            "gemini": {
-              "name": "Google Gemini",
-              "prompt-title": "Nalady Gemini",
-              "prompt-label": "Vykarystoŭvaje API Generative Language ad Google (generateContent)."
-            },
-            "local-cli": {
-              "name": "Lakalny CLI",
-              "prompt-title": "Nalady lakalnaha CLI",
-              "prompt-label": "Vykarystoŭvać lakalna aŭtaryzavany Claude Code, Codex abo Gemini CLI. Kamanda i madel vyznačajucca aŭtamatyčna; CLI vykarystoŭvaje svajho aŭtaryzavanaha standartnaha vybaru.",
-              "engine": "Lakalny CLI",
-              "engine-claude": "Claude Code",
-              "engine-codex": "Codex",
-              "engine-gemini": "Gemini CLI",
-              "command": "Kamanda",
-              "timeout": "Čas čakannia ŭ sekundach (15-600)"
-            },
-            "google-translate": {
-              "name": "Google Translate",
-              "prompt-title": "Nalady Google Translate",
-              "prompt-label": "Vykarystoŭvaje nieaficyjny biašplatny endpoint Google Translate. API-kliuč nie patrabujecca, ale Google moža abmiažavać častatu zapytau.",
-              "host": "Chost"
-            }
-          }
-        },
-        "show-custom-search-button": {
-          "label": "Pokažyvać knopku ŭlasnaha pošuku",
-          "tooltip": "Pokažyvać knopku pošuku ŭ vybary tekstu, jakaja dazvalaje zminiać zapyt pošuku i vykaŭcu dla biahučaj pjesni."
-        },
-        "provider-priority": {
-          "tooltip": "Prastaŭniki probujucca ŭ hetakim paradku: pieršy, u jakoha jość tekst dla biahučaj pjesni, pieramahaje. Vykarystojcie strelki, kab zmianić paradak."
-        },
-        "prefer-synced": {
-          "tooltip": "Vybrać pieršaha prastaŭnika ŭ spisie z tekstam, sinhranizavanym pa času, zamiest pieršaha z lubym tekstam."
-        },
         "previous-provider": {
           "tooltip": "Papapiaredni prastaŭnik"
         },
@@ -1425,9 +1807,6 @@
         },
         "unstar-provider": {
           "tooltip": "Pierastać prymacoŭvać hetaha prastaŭnika da hetaj pjesni."
-        },
-        "use-priority-list": {
-          "tooltip": "Probavać prastaŭnikaŭ u paradku nižej. Vyklučycie heta, kab tekst vyrašaŭ sam: pieramahaje toj prastaŭnik, u jakoha najlepšy tekst dla pjesni."
         }
       },
       "name": "Sinhranizavanyja teksty",
@@ -1435,31 +1814,385 @@
         "fetching": "Zahruzka...",
         "normal": "Pieranavieści tekst"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Tekst moža być nie sinhranizavany z-za roznaj pracciahlasci.",
-        "inexact": "⚠️ - Tekst dla hetaj pjesni moža być niedakladnym",
-        "instrumental": "⚠️ - Heta instrumentalnaja pjesnia"
-      },
       "settings": {
-        "precise-timing": "Dakladny čas",
-        "show-inexact": "Pokažyvać niedakladnyja teksty",
-        "show-time-codes": "Pokažyvać časavyja kody",
-        "romanization": "Ramanizavać tekst",
-        "line-effect": "Efekt radka",
-        "effect": {
-          "fancy": "Efektny",
-          "scale": "Masštab",
-          "offset": "Zruch",
-          "focus": "Fokus"
+        "preferredProvider": {
+          "label": "Пераважны прадавец",
+          "description": "Разразае роўнасць сярод прадаўцоў з аднолькава багатымі тэкстамі песень; парадак тыпаў усё роўна мае прыярытэт.",
+          "options": {
+            "auto": "Найлепшы даступны варыянт",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "Addać pieravažu sinhranizavanym tekstam",
-        "provider-priority": "Pryjarytet prastaŭnikaŭ",
-        "use-priority-list": "Vykarystoŭvać spis pryjarytetau"
-      }
+        "lineEffect": {
+          "label": "Эфект бягучай радкавай лініі",
+          "options": {
+            "fancy": "Эфектнае (з святленнем)",
+            "scale": "Маштаб",
+            "offset": "Зрушэнне",
+            "focus": "Акцэнт (размыць астатнія)"
+          }
+        },
+        "gapText": {
+          "label": "Інструментальныя паўзы",
+          "options": {
+            "dots": "Анімаваныя кропкі",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "Індывідуальнае"
+          }
+        },
+        "showTimeCodes": {
+          "label": "Паказваць часовыя коды"
+        },
+        "offsetMs": {
+          "label": "Зрушэнне тымпаў",
+          "description": "Дадатныя значэнні паказваюць радкі раней."
+        },
+        "romanization": {
+          "label": "Раманізаваць тэкст песні"
+        },
+        "convertChinese": {
+          "label": "Кітайскія іерогліфы",
+          "options": {
+            "off": "Заставіць як ёсць",
+            "s2t": "Скарачаныя → Традыцыйныя",
+            "t2s": "Традыцыйныя → спрашчаныя"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "Паказваць тэкст нават пры недакладным супадзенні",
+          "description": "Таксама паспрабуйце больш свабодныя пошукі; часам яны могуць супадаць з іншай версіяй песні."
+        },
+        "usePriorityList": {
+          "label": "Следаваць парадку прадаўцоў",
+          "description": "Выкарыстоўвайце спіс ніжэй замест найлепшага выніку: першы ў парадку прадавец, у якога ёсць тэкст, выйгравае. Выключэнне ранжуе прадаўцоў паводле якасці выніку (сінхранізацыя па словах, паводле часу, афіцыйныя пераклады), а пераважны прадавец вырашае роўнасць."
+        },
+        "providerPriority": {
+          "label": "Парадак прадаўцоў",
+          "description": "Пры выкарыстанні парадку пошук праводзіцца зверху ўніз; інакш гэты параметр выкарыстоўваецца для вырашэння роўнасці. Прадаўцы, якіх няма ў спісе, спрабуюцца апошнімі.",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "Дакладны часавы інтэрвал радкаў",
+          "description": "Заканчваць радок у яго ўласным канцавым часе. Выключэнне захоўвае яго падсветку да пачатку наступнага радка, што згладжвае адрозненні ў абрэзаных часовых інтэрвалах розных прадаўцоў."
+        },
+        "lyricsFontSize": {
+          "label": "Памер тэксту",
+          "options": {
+            "small": "Малы",
+            "medium": "Сярэдні",
+            "large": "Вялікі"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "Паказаць карыстальніцкі пошук",
+          "description": "Кнопка ў выбарніку тэкстаў для пошуку тэксту бягучай песні паводле ўласнай назвы і выканаўцы; параметры захоўваюцца асобна для кожнай песні."
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "Тэксты \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 без проксі",
+          "description": "Атрымліваць уласныя тэксты \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 непасрэдна, а не праз публічнае проксі для прагляду. Выключэнне спачатку звяртаецца да проксі, а толькі потым выкарыстоўвае непасрэдны запыт."
+        },
+        "translationEnabled": {
+          "label": "Перакласці тэкст",
+          "description": "Перакласці тэкст, які паказваецца на ўкладцы «Тэкст», і дазволіць API праграмы выконваць пераклад па запыце."
+        },
+        "translationProvider": {
+          "label": "Прадавец перакладу",
+          "options": {
+            "openai-compatible": "Сумяшчальны з OpenAI",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "Лакальны CLI",
+            "google-translate": "Google Translate"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "Перавесці на",
+          "description": "Мова праграмы па змаўчанні. Перавод тэкстаў песень, ужо напісаных на гэтай мове, не змяняе іх.",
+          "options": {
+            "auto": "Мова праграмы",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "Базавы URL, сумяшчальны з OpenAI",
+          "description": "Любы сервер, сумяшчальны з OpenAI; падтрымліваюцца /responses і /chat/completions."
+        },
+        "openaiApiKey": {
+          "label": "Ключ API"
+        },
+        "openaiModel": {
+          "label": "Мадэль"
+        },
+        "openaiApiMode": {
+          "label": "Рэжым API",
+          "options": {
+            "auto": "Аўтаматычна",
+            "responses": "API адказаў",
+            "chat-completions": "Поўныя адказы чата"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "Ключ API Anthropic"
+        },
+        "anthropicModel": {
+          "label": "Мадэль Anthropic"
+        },
+        "geminiApiKey": {
+          "label": "Ключ API Gemini"
+        },
+        "geminiModel": {
+          "label": "Мадэль Gemini"
+        },
+        "localCliEngine": {
+          "label": "Лакальны CLI",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "Каманда",
+          "description": "Выконвальная каманда (па змаўчанні: каманда рухавіка)."
+        },
+        "localCliModel": {
+          "label": "Мадэль",
+          "description": "Неабавязковая мадэль, якая перадаецца ў CLI."
+        },
+        "localCliTimeoutSeconds": {
+          "label": "Тэрмін выканання"
+        },
+        "googleTranslateHost": {
+          "label": "Хост Google Translate",
+          "description": "Рэгіянальны хост, такі як translate.google.co.jp, або ўласнае люстэрка Google Translate."
+        },
+        "lyricsTypePriority": {
+          "label": "Парадак тыпаў тэкстаў песень",
+          "description": "Тэксты песень выбіраюцца паводле тыпу ў такім парадку: вынік па словах пераўзыходзіць вынік з сінхронізацыяй па часе, а той, у сваю чаргу, — звычайны блок тэксту. Пастаўшчыкі з аднолькавым тыпам тэкстаў выбіраюцца паводле іх парадку.",
+          "options": {
+            "word": "Па словах",
+            "synced": "З сінхронізацыяй па часе",
+            "plain": "Звычайны"
+          }
+        },
+        "lyricsStyle": {
+          "label": "Стыль тэкстаў песень",
+          "description": "Apple Music адлюстроўвае тэксты песень з дапамогай уласнага рэндарара караоке па словах. Эфекты для радкоў і памер тэксту дзейнічаюць толькі для стандартнага стылю.",
+          "options": {
+            "standard": "Стандартны",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "Карыстальніцкі тэкст перапынення",
+          "description": "Адлюстроўваецца замест папярэдняга выбару, калі ў радку няма тэксту песні; пакіньце пусты, каб захаваць выбар.",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "Японская"
+        },
+        "romanizeKorean": {
+          "label": "Карэйская"
+        },
+        "romanizeChinese": {
+          "label": "Кітайская"
+        },
+        "romanizeThai": {
+          "label": "Тайская"
+        },
+        "romanizeBengali": {
+          "label": "Бенгальская"
+        },
+        "romanizeHindi": {
+          "label": "Гіндзі"
+        },
+        "romanizeArabic": {
+          "label": "Арабская"
+        },
+        "romanizeHebrew": {
+          "label": "Іўрыт"
+        },
+        "romanizeCyrillic": {
+          "label": "Кірыліца"
+        },
+        "romanizationMigrated": {
+          "label": "Налады рыманызацыі перанесены"
+        },
+        "romanizeTamil": {
+          "label": "Тамілская"
+        },
+        "romanizeTelugu": {
+          "label": "Тэлугу"
+        },
+        "romanizeKannada": {
+          "label": "Каннада"
+        },
+        "romanizeMalayalam": {
+          "label": "Малаямская"
+        },
+        "romanizeGujarati": {
+          "label": "Гуджаратская"
+        },
+        "romanizePunjabi": {
+          "label": "Пэнджабская"
+        },
+        "romanizeOdia": {
+          "label": "Одзія"
+        },
+        "romanizePersian": {
+          "label": "Пэрсідская"
+        },
+        "romanizeUrdu": {
+          "label": "Urdu"
+        },
+        "romanizeGreek": {
+          "label": "Грэчаская"
+        },
+        "romanizeArmenian": {
+          "label": "Армянская"
+        },
+        "romanizeGeorgian": {
+          "label": "Грузінская"
+        },
+        "romanizationScripts": {
+          "label": "Мовы",
+          "description": "Тэксты песень, напісаныя гэтымі пісьменствамі, атрымліваюць транслітэраваную радок пад арыгіналам.",
+          "options": {
+            "ja": "Японская",
+            "ko": "Карэйская",
+            "zh": "Кітайская",
+            "th": "Тайская",
+            "bn": "Бенгальская",
+            "hi": "Хіндзі",
+            "ta": "Тамілская",
+            "te": "Тэлугу",
+            "kn": "Каннада",
+            "ml": "Малаямская",
+            "gu": "Гуджаратская",
+            "pa": "Пэнджабская",
+            "or": "Одзія",
+            "ar": "Арабская",
+            "fa": "Пэрсіянская",
+            "ur": "Урду",
+            "he": "Іўрыт",
+            "el": "Грэчаская",
+            "hy": "Армянская",
+            "ka": "Грузінская",
+            "ru": "Кірыліца"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "Мовы з рымскім транслітарацыяй перанесены"
+        },
+        "convertJapanese": {
+          "label": "Японскія іерогліфы",
+          "description": "Kuroshiro замяняе кандзі чытаннем са слоўніка. Імёны і слова з неадназначнымі значэннямі могуць быць чытаны няправільна; японскі слоўнік (каля 17 МБ) спампоўваецца пры першым выкарыстанні.",
+          "options": {
+            "off": "Закінуць як ёсць",
+            "hiragana": "Кандзі → хірагана",
+            "katakana": "Кандзі → катакана"
+          }
+        }
+      },
+      "nothing-playing": "Нічога не грае",
+      "found": {
+        "words": "Тэкст песні, синкаваны з словам",
+        "synced": "Сінкаваны тэкст",
+        "plain": "Тэкст песні без сінкавання з часам"
+      },
+      "picker": "Пастаўшчык тэкстаў",
+      "star": "Заўсёды выкарыстоўваць {{provider}} для гэтай песні",
+      "custom-search": {
+        "open": "Пошук па ўласнай назве і выканаўцы",
+        "title": "Назва",
+        "artist": "Выканаўца",
+        "clear": "Ачысціць",
+        "cancel": "Адмяніць",
+        "submit": "Пошук"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "Ачысціць кэш перакладаў",
+          "description": "Выдаліць усе захоўаныя на дыску пераклады з кэша.",
+          "done": "Выдалена {{count}} перакладаў з кэша"
+        }
+      },
+      "resume": "Назад да бягучай радка",
+      "instrumental": "Інструментальная версія"
     },
     "taskbar-mediacontrol": {
       "description": "Kiravać prahryvanniem z paneli zadač Windows",
-      "name": "Kiravannie medyja na paneli zadač"
+      "name": "Kiravannie medyja na paneli zadač",
+      "pause": "Паўза",
+      "play": "Адгукаць",
+      "dislike": "Не падабаецца",
+      "like": "Падабаецца"
     },
     "toast-autoclose": {
       "description": "Aŭtamatyčna zakryvać paviedamleni \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 praz try sekundy",
@@ -1472,32 +2205,10 @@
     "transparent-player": {
       "description": "Robić akno prahramy prazrystym",
       "name": "Prazrysty plejer",
-      "menu": {
+      "settings": {
         "opacity": {
           "label": "Neprazrystasć",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
-        },
-        "type": {
-          "label": "Typ",
-          "submenu": {
-            "acrylic": "Akryl",
-            "content": "Zmiest",
-            "fullscreen-ui": "Interfejs na ŭsiu ekran",
-            "mica": "Mika",
-            "tabbed": "Z zakladkami",
-            "under-page": "Pad staronaj",
-            "under-window": "Pad aknom",
-            "window": "Akno",
-            "none": "Niama"
-          }
-        }
-      },
-      "settings": {
-        "type-description": "Fonavy mataryjal, vykarystany dlia prazrystasci akna",
-        "opacity": {
-          "label": "Neprazrystasć"
+          "description": "Якая частка працоўнага стала бачыцца праз акно"
         },
         "type": {
           "label": "Typ",
@@ -1514,11 +2225,20 @@
             "none": "Niama"
           }
         }
+      },
+      "menu": {
+        "settings": "Налады празрыстасці прайгравальніка…"
       }
     },
     "tuna-obs": {
       "description": "Integracyja z plahinam Tuna dlia OBS",
-      "name": "Tuna OBS"
+      "name": "Tuna OBS",
+      "settings": {
+        "port": {
+          "label": "Порт Tuna",
+          "description": "Порт крынічнага кода вэб-сервера Tuna ў OBS."
+        }
+      }
     },
     "unobtrusive-player": {
       "description": "Pierashkadžae plejeru ŭzdyimaćca pry prahryvanni pjesni",
@@ -1526,29 +2246,11 @@
     },
     "video-toggle": {
       "description": "Dadae knopku dlia pieraklučennia pamiž režymami Video/Piesnia. Moža taksa ma apcyjanalna vydalić usiu zakladku videa.",
-      "menu": {
-        "align": {
-          "label": "Vyraŭnannie",
-          "submenu": {
-            "left": "Zleba",
-            "middle": "Pa siaredzinie",
-            "right": "Sprava"
-          }
-        },
-        "force-hide": "Prymusova vydalić zakladku videa",
-        "mode": {
-          "label": "Režym",
-          "submenu": {
-            "custom": "Ulasny pieraklučalnik",
-            "disabled": "Vyklučana",
-            "native": "Natyŭny pieraklučalnik"
-          }
-        }
-      },
       "name": "Pieraklučalnik videa",
       "templates": {
         "button-song": "Pieśnia",
-        "button-video": "Videa"
+        "button-video": "Videa",
+        "group": "Паказаць"
       },
       "settings": {
         "mode": {
@@ -1568,36 +2270,154 @@
           }
         },
         "forceHide": {
-          "label": "Prymusova vydalić zakladku videa"
+          "label": "Prymusova vydalić zakladku videa",
+          "description": "Чарга і тэксты песень займаюць усю старонку прайгравальніка."
+        },
+        "hideVideo": {
+          "label": "Паказваць вокладку замест відэа",
+          "description": "Запамінаецца пры выкарыстанні пераключальніка."
         }
+      },
+      "menu": {
+        "open": "Налады пераключэння відэа…"
       }
     },
     "visualizer": {
       "description": "Dadaje vizualizatar da prajhralnika",
-      "menu": {
-        "visualizer-type": "Typ vizualizatara"
-      },
       "name": "Vizualizatar",
       "settings": {
         "preset": {
-          "label": "Pradvyznačany"
+          "label": "Pradvyznačany",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "Čas zmiašvannia",
-        "effect": "Efekt",
-        "accuracy": "Dakladnasć",
-        "max-height": "Maks. vysynia",
-        "max-size": "Maks. pamier",
-        "line-width": "Taŭščynia linii",
-        "color": "Koler",
-        "shadow-blur": "Razmyvannie cieni",
-        "shadow-color": "Koler cieni",
-        "fade-side": "Zatušavannie bakoŭ",
-        "prettify": "Pryhažańnie",
-        "prettify-description": "Zvužvaje słupki da krajoŭ",
-        "dottify": "Punktavać",
-        "dottify-description": "Maluje punktki zamiest niepierryŭnaj linii",
-        "horizontal-align": "Haryzantalnaje vyraŭnavannie",
-        "vertical-align": "Vertykalnaje vyraŭnavannie",
         "blendTimeInSeconds": {
           "label": "Čas zmiašvannia"
         },
@@ -1611,13 +2431,15 @@
           "label": "Taŭščynia linii"
         },
         "vudioColor": {
-          "label": "Koler"
+          "label": "Koler",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "Razmyvannie cieni"
         },
         "vudioShadowColor": {
-          "label": "Koler cieni"
+          "label": "Koler cieni",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "Zatušavannie bakoŭ"
@@ -1631,47 +2453,293 @@
           "description": "Maluje punktki zamiest niepierryŭnaj linii"
         },
         "vudioHorizontalAlign": {
-          "label": "Haryzantalnaje vyraŭnavannie"
+          "label": "Haryzantalnaje vyraŭnavannie",
+          "options": {
+            "left": "Левая",
+            "center": "Цэнтр",
+            "right": "Правая"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "Vertykalnaje vyraŭnavannie"
+          "label": "Vertykalnaje vyraŭnavannie",
+          "options": {
+            "top": "Верхняя",
+            "middle": "Сярэдзіна",
+            "bottom": "Ніжняя"
+          }
+        },
+        "type": {
+          "label": "Візуалізатар",
+          "options": {
+            "butterchurn": "Milkdrop (butterchurn)",
+            "bars": "Палосы",
+            "wave": "Хваля",
+            "vudio": "Vudio",
+            "wavy": "Хвалясты",
+            "circles": "Кругі",
+            "experimental": "Эксперыментальны",
+            "spider-verse": "Spider-Verse",
+            "disco-ball": "Дыскавая куля",
+            "snowfall": "Снег",
+            "retro-bars": "Рэтра-палосы"
+          }
+        },
+        "songTitle": {
+          "label": "Паказваць назву трэку пры змене"
+        },
+        "vudioEffect": {
+          "label": "Эфект",
+          "options": {
+            "lighting": "Асвятленне",
+            "waveform": "Хвалявая форма",
+            "circlewave": "Кружковая хваля",
+            "circlebar": "Кружковыя слупкі"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "Дакладнасць",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "Анімацыі",
+          "description": "JSON-спіс хвалявых анімацый ({ type, config }), як у pear-desktop: кубы, кругі, лініі, Glob, дугі, кветка, квадрат, паваротны дыск, хваля, бліск."
+        },
+        "wavyLineWidth": {
+          "label": "Шырыня лініі"
+        },
+        "barsVariant": {
+          "label": "Варыянт",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Акцэнт",
+            "palette": "Палітра",
+            "dancing-palette": "Танцуючая палітра"
+          }
+        },
+        "barsBarWidth": {
+          "label": "Шырыня слупка"
+        },
+        "barsGap": {
+          "label": "Прагаліна бару"
+        },
+        "circlesVariant": {
+          "label": "Варыянт",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Акцэнт",
+            "palette": "Палітра",
+            "party": "Вечарынка",
+            "bubbles": "Пузыры",
+            "twice": "Два разы",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "Варыянт",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "Чуласць"
         }
+      },
+      "menu": {
+        "settings": "Налады візуалізатара"
       }
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "Uklučyć vymovu",
         "includePronunciation": {
-          "label": "Uklučyć vymovu"
+          "label": "Uklučyć vymovu",
+          "description": "Выкарыстоўвайце рымскі трансліт, калі ў тэкстах песень ён ёсць."
+        },
+        "maxLength": {
+          "label": "Максімальная даўжыня",
+          "description": "Колькасць сімвалаў, якія адлюстроўваюцца ў панэлі меню; 0 хавае назву."
         }
+      },
+      "name": "Тэксты песень у панэлі статусу",
+      "description": "Адлюстроўвае бягучую сінхранізаваную лінію тэксту ў панэлі меню macOS. Патрабуе сінхранізаваныя тэксты песень.",
+      "menu": {
+        "max-length": "Максімальная даўжыня"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "Zakryvać šmatpryładavaje akno",
       "description": "Aŭtamatyčna zakryvaje akno „Słuchać na hetaj pryładzie”, jakoje zjavaajecca, kali prajhranie pačynajecca na inšym pryładzie."
     },
-    "memory-saver": {
-      "description": "Ačyščaje resursnyja kešy renderera, pakul vakno schavanaje, kali jany pieravyšajuć paroh",
-      "name": "Ekanomija pamaci",
+    "media-controls": {
+      "name": "Кнопкі кіравання мультымедыя",
+      "description": "Кіруйце прайграваннем праз віджэты мультымедыя і клавішы працоўнага стала (MPRIS)."
+    },
+    "tray": {
+      "name": "Іконка ў трэі",
+      "description": "Кнопкі кіравання відыгулам і бягучы трэк у сістэмным трэі.",
       "settings": {
-        "threshold": "Paroh keša",
-        "threshold-description": "Ačyščajcie kešy, kali ich žyva pamiać pieravysić hety paroh, pakul vakno schavanaje",
-        "thresholdMB": {
-          "label": "Paroh keša",
-          "description": "Ačyščajcie kešy, kali ich žyva pamiać pieravysić hety paroh, pakul vakno schavanaje"
+        "closeToTray": {
+          "label": "Згарнуць у трэй",
+          "description": "Пры закрыцці акна музыка працягвае гуляць на заднім плане."
+        },
+        "clickToToggle": {
+          "label": "Клік уключае/выключае акно"
+        },
+        "clickPlayPause": {
+          "label": "Клік пачынае або паўзавае відыгул"
+        },
+        "moveToCurrentDesktop": {
+          "label": "Паказаць акно на бягучым працоўным стале"
+        },
+        "forceWhiteIcons": {
+          "label": "Прымусова паказваць белыя іконкі ў трэі"
+        },
+        "clickAction": {
+          "label": "Дзеянне пры кліку",
+          "description": "Што адбываецца пры кліку па іконцы ў трэі.",
+          "options": {
+            "toggle": "Уключаць/выключаць акно",
+            "play-pause": "Пачаць відыгул або зрабіць паўзу"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "Дзеянне пры кліку перанесена"
+        },
+        "showAtStartup": {
+          "label": "Паказаць акно пры запуску",
+          "description": "Выключана: запуск у схаваным стане ў трэі (патрабуецца плагін «Іконка ў трэі»; інакш акно будзе адкрывацца як звычайна)."
+        },
+        "startupMigrated": {
+          "label": "Налада запуску перанесена"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "Прапускаць лішкі AI",
+      "description": "Прапускае і хавае трэкі, створаныя AI, з дапамогай ключавых слоў, уласных спісаў і супольнага спісу.",
+      "settings": {
+        "hideInPages": {
+          "label": "Хаваць на старонках",
+          "description": "Хавае пазначаныя трэкі ў пошуку, на галоўнай старонцы, у раздзеле «Даследаваць», у бібліятэцы і ў спісах адгукаў."
+        },
+        "reportFeedback": {
+          "label": "Адпраўляць «Не зацікаўлена» для рэкамендацый",
+          "description": "Адпраўляе пастаянны адгук для пазначаных картак на галоўнай старонцы і ў раздзеле «Даследаваць». Працэс павольны, магчымасць абмежаваная, і функцыя адключана па змаўчанні."
+        },
+        "communityList": {
+          "label": "Выкарыстоўваць супольны спіс",
+          "description": "Адпавядае спампаванаму спісу пазначаных каналаў і трэкаў."
+        },
+        "keywords": {
+          "label": "Заблакаваныя ключавыя словы",
+          "description": "Прапускае трэкі, у назве якіх або назве канала ў якасці цэлага слова змяшчаецца адно з гэтых слоў (напрыклад, «AI cover»).",
+          "placeholder": "AI cover"
+        },
+        "userBlock": {
+          "label": "Заблакаваныя каналы",
+          "description": "Ідэнтыфікатары каналаў (UC…), ідэнтыфікатары трэкаў або дакладныя назвы каналаў, якія заўсёды фільтруюцца.",
+          "placeholder": "UC…, ID трэку або назва канала"
+        },
+        "userAllow": {
+          "label": "Дазволеныя каналы",
+          "description": "ID каналаў (UC…), ID трэку або дакладныя назвы каналаў, якія ніколі не фільтруюцца. Гэта заўсёды мае прыярытэт перад спісамі і ключавымі словамі.",
+          "placeholder": "UC…, ID трэку або назва канала"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "Спампаваць спіс цяпер",
+          "description": "Зноў атрымлівае спіс супольнасці."
+        },
+        "clearCache": {
+          "label": "Ачысціць захаваныя даныя",
+          "description": "Выдаліць захаваны спіс, нядаўнія супадзенні і гісторыю зваротнай сувязі."
+        },
+        "showRecent": {
+          "label": "Паказаць нядаўна адфільтраваныя",
+          "description": "Паставіць апошнія супадзенні разам з іх ID на статуснай радку гэтага плагіна."
+        },
+        "allowRecent": {
+          "label": "Дазволіць апошняе нядаўняе супадзенне",
+          "description": "Дадаць найноўшы запіс з раздзела «Паказаць нядаўна адфільтраваныя» ў спіс дазволеных каналаў і забыць яго."
+        },
+        "removeRecent": {
+          "label": "Забываць апошняе нядаўняе супадзенне",
+          "description": "Выдаліць найноўшы запіс з раздзела «Паказаць нядаўна адфільтраваныя», не дазваляючы яго."
+        }
+      },
+      "status": {
+        "downloading": "Спампоўваецца…",
+        "none": "Цяпер спіс не загрузжаны.",
+        "summary": "Загружана: {{channels}} каналаў, {{tracks}} трэкаў (спіс ад {{date}}).",
+        "recent-none": "Пакуль нічога не было адфільтравана.",
+        "recent": "Нядаўна адфільтраваныя ({{count}}): {{entries}}",
+        "recent-unknown": "«{{id}}» няма ў спісе нядаўна адфільтраваных.",
+        "recent-allowed": "Дазволена {{name}} ({{id}}); далей я не будзе фільтравацца.",
+        "recent-removed": "Выдаліў {{name}} ({{id}}) са спісу нядаўна адфільтраваных элементаў.",
+        "downloaded": "Спампавана. {{summary}}",
+        "download-failed": "Спампоўванне няўдалае, стары спіс захаваўся (падрабязнасці ў кансолі).",
+        "cache-cleared": "Кэш ачышчаны. Спіс супольнасці адключаны, пакуль вы не націснеце «Спампаваць спіс цяпер» (ці не перазапусціце праграму)."
+      }
+    },
+    "audio-track": {
+      "name": "Аўдыёсляд",
+      "description": "Выбірае, які аўдыёсляд відэа будзе прайгравацца і які будзе выкарыстоўвацца па змаўчанні.",
+      "settings": {
+        "preferOriginal": {
+          "label": "Аддаваць перавагу арыгінальнаму аўдыё",
+          "description": "Калі ніводны сляд не выбраны, выкарыстоўваць той, які не з’яўляецца аўтаматычнай перагуканай версіяй."
+        },
+        "audioTrack": {
+          "label": "Аўдыёсляд"
+        }
+      },
+      "menu": {
+        "label": "Аўдыёсляд…",
+        "automatic": "Аўтаматычна",
+        "message": "Які аўдыёсляд павінен прайгравацца?",
+        "prefer-original": "Аддаваць перавагу арыгінальнаму аўдыё"
+      },
+      "toast": {
+        "no-tracks": "Гэта відэа мае толькі адзін аўдыёсляд."
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "Выбраць аўдыёсляд…",
+          "description": "Выберыце сляд для бягучага відэа або «Аўтаматычна»."
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "Працягнуць перамяшванне",
+      "description": "Пры перазапуску, калі апошняя песня адноўлена, зноў перамяшае чаргу.",
+      "settings": {
+        "shuffled": {
+          "label": "Чарга перамяшана"
+        }
+      }
+    },
+    "needs": {
+      "status": "Патрабуе {{plugins}}"
     }
   },
   "settings-ui": {
-    "name": "Interfejs nastrojak",
-    "description": "Dadaje panel nastrojak u prahramie, jaki adčyniajecca z bakavoj paneli",
     "title": "Nastrojki",
     "settings": {
       "show-button": "Pakažy punkt nastrojak u bakavoj paneli",
-      "show-button-description": "Vyklučy heta, kab bakavaja panel była čystaja; Nastrojki ŭsio jašče dastupnyja praz Navihacyja → Adčynić nastrojki.",
-      "separate-window": "Zausiody adčyniać Nastrojki ŭ asobnym aknie",
-      "separate-window-description": "Adčyniaje asobnaje akno nastrojak, jak i punkt u trei, zamiest paneli ŭ prahramie."
+      "separate-window": "Zausiody adčyniać Nastrojki ŭ asobnym aknie"
     },
     "search-placeholder": "Pošuk nastrojak",
     "search-results": "Vyniki pošuku",
@@ -1684,7 +2752,6 @@
     "later": "Pazniej",
     "restart-pill": "pierazapuscić",
     "restart-pill-hint": "Patrabuje pierazapusku",
-    "refresh-options": "Abnavić opcyi",
     "move-up": "Pieramiascić uvierch",
     "move-down": "Pieramiascić uniz",
     "about": {
@@ -1728,23 +2795,62 @@
       },
       "about": {
         "label": "Ab prahramie"
+      },
+      "performance": {
+        "label": "Прадукцыйнасць"
       }
     },
     "groups": {
-      "updates-session": "Abnaŭlenni i sesija",
-      "startup-language": "Zapusk i mova",
       "interface": "Interfejs",
       "context-menu": "Kantekstnaje meniu",
-      "window-title": "Akno",
       "window": "Akno",
       "system": "Systema",
       "network": "Setka",
       "performance": "Pradukcyjnasć",
       "configuration": "Kanfihuracyja",
-      "updates": "Abnaŭlenni"
+      "updates": "Abnaŭlenni",
+      "startup": "Запуск",
+      "language": "Мова",
+      "access": "Доступ",
+      "https": "HTTPS",
+      "blocklists": "Спіскі блакавання",
+      "automatic-downloads": "Аўтаматычнае спампоўванне",
+      "programs": "Праграмы",
+      "in-the-window": "У акне",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "Карыстальніцкі фармат",
+      "lyrics": "Тэксты песень",
+      "site-features": "Функцыі сайта",
+      "equalizer": "Эквалайзер",
+      "advanced": "Прадзвінутае",
+      "filters": "Фільтры",
+      "translation": "Пераклад",
+      "openai-compatible": "Сумяшчальнае з OpenAI",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "Лакальны CLI",
+      "google-translate": "Google Translate",
+      "wavy": "Wavy",
+      "bars": "Палосы",
+      "circles": "Кругі",
+      "experimental": "Эксперыментальнае",
+      "disco-ball": "Дыскавая куля",
+      "shared-links": "Агульныя спасылкі",
+      "mcp": "MCP",
+      "rendering": "Афармленне",
+      "theme": "Тэма і колеры",
+      "general": "Агульнае",
+      "ambilight": "Ambilight",
+      "romanization": "Раманізацыя",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "Скраблінг",
+      "background": "Фон",
+      "memory": "Памець"
     },
-    "stepper-decrement": "Pamienšyć",
-    "stepper-increment": "Pavialičyć",
     "flags": {
       "warning": "Flahi funkcyj — heta ŭłasnyja ŭnutranyja pieraklučalniki \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063. Ich zmina moža złamać prajhranie, vyhlad albo funkcyi akounty, i jany nie padtrymlivajucca padtrymkaj. Pierakryvańni zachoŭvajucca tolki dla flahaŭ, jakija vy zmianiali, i ich možna vydalić praz „Admianić”.",
       "search-placeholder": "Pošuk flahaŭ",
@@ -1791,11 +2897,229 @@
       "theme-preset": "Pradvyznačany",
       "theme-variable-name": "Zmiennaja",
       "theme-variable-value": "Značeńnie",
-      "theme-variable-add": "Dadać zmiennuju",
-      "performance-mode": "Režym pradukcyjnasci",
-      "performance-mode-desc": "Abmianiajcie niekatoruju vizualnuju dakładnasć na bolš ekanomny rendering.",
-      "in-process-gpu": "Abjadnajcie praces GPU z pracesam dadatku",
-      "in-process-gpu-desc": "Eksperymentalna: ekanomić adzin praces, ale pieranosic pamiać GPU u hałoŭny praces i moža viarnucca da prahramnaha renderingu."
+      "theme-variable-add": "Dadać zmiennuju"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "Адкрывае песню, якую вы адгулялі апошнімі, калі праграма запускаецца."
+      },
+      "startingPage": {
+        "description": "Старонка, якая адкрываецца пры запуску праграмы, а таксама з апошняй працягнутай песняй.",
+        "options": {
+          "Home": "Галоўная",
+          "Explore": "Даследаваць",
+          "New Releases": "Новыя рэлізы",
+          "Charts": "Чарты",
+          "Moods & Genres": "Настроі і жанры",
+          "Library": "Бібліятэка",
+          "Playlists": "Спісы адгулаў",
+          "Songs": "Песні",
+          "Albums": "Альбомы",
+          "Artists": "Артысты",
+          "Subscribed Artists": "Падпісаныя артысты",
+          "Uploads": "Загрузкі",
+          "Uploaded Playlists": "Загружаныя спісы адгулаў",
+          "Uploaded Songs": "Загружаныя песні",
+          "Uploaded Albums": "Загружаныя альбомы",
+          "Uploaded Artists": "Загружаныя артысты",
+          "Mixed for you": "Змешана для вас"
+        }
+      },
+      "autoUpdates": {
+        "description": "Паведамляе, калі выйшла новая версія."
+      },
+      "hideMenu": {
+        "description": "Націсніце Alt, каб адкрыць яго."
+      },
+      "appVisible": {
+        "label": "Паказваць акно пры запуску",
+        "description": "Выключана: запуск у схаваным рэжыме ў панэлі сістэмных іконак (патрабуецца плагін Tray icon; інакш акно будзе адкрывацца як звычайна)."
+      },
+      "disableHardwareAcceleration": {
+        "description": "Спрабуйце гэта, калі відэа або анімацыі міргаюць, ці акно застаецца чорным."
+      },
+      "proxy": {
+        "description": "Для проксі, якія патрабуюць імя карыстальніка і пароль, выкарыстоўвайце плагін Proxy."
+      },
+      "enabled": {
+        "label": "Уключыць сервер API",
+        "description": "Дазваляе іншым праграмам кіраваць адлюстраваннем і атрымліваць інфармацыю пра бягучую песню праз HTTP і WebSocket."
+      },
+      "hostname": {
+        "description": "127.0.0.1 прымае злучэнні толькі з гэтага камп’ютара; 0.0.0.0 — таксама з вашай сеткі."
+      },
+      "authorizedClients": {
+        "label": "Аўтарызаваныя кліенты",
+        "description": "ID кліентаў, якія могуць выкарыстоўваць API. Выдаліце адзін, каб адклікаць дазвол."
+      },
+      "secret": {
+        "label": "Сакрэт токена",
+        "description": "Падпісвае токены доступу; змена гэтага параметра выйдзе з сістэмы ўсіх кліентаў. Генеруецца, калі поле пустое."
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "Панэль прайгравальніка",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 выпрабоўвае новую панэль прайгравальніка на некаторых карыстальніках. Версія, якую ён не выбраў для вас, працуе, але без кнопак «Падобаецца»: яна адпраўляе іх толькі для выбару прайгравальніка.",
+        "options": {
+          "": "Выбар сайта",
+          "classic": "Класічная",
+          "new": "Новая"
+        }
+      },
+      "siteFlags": {
+        "label": "Пераадрасаванне сцягаў функцый",
+        "description": "Адзін сцяг на запіс у фармаце name=value. Значэнні захоўваюць свой тып: true або false, лік, тэкст ці JSON для аб’ектаў і спісаў. Невядомыя назвы нічога не робяць.",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "Бэта-версія атрымлівае рухомы білд з master; стабільная версія — рэлізы з нумарамі версій."
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "Зноў ператварае спасылкі music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com у звычайныя."
+      },
+      "stripSIFromSharedLinks": {
+        "description": "Выдаляе параметр адсочвання YTM са спасылак, скапіраваных праз дыялог абмеркавання."
+      },
+      "forceSmtc": {
+        "description": "Замяняе медыя-сесію Chromium на натыўны System Media Transport Controls."
+      },
+      "useYtmIcons": {
+        "description": "У акне, панэлі сістэмнага трэя і графіцы аб праграме выкарыстоўваецца лагатып YTM замест лагатыпа Pear Desktop."
+      },
+      "hideDislikeButton": {
+        "description": "Яго можна схаваць толькі ў старым панэлі прайгравальніка."
+      },
+      "hideVideoCaptions": {
+        "description": "Сховае кнопку субтытраў прайгравальніка; ужо паказаныя субтытры працягваюць адлюстроўвацца."
+      },
+      "overrideUserAgent": {
+        "description": "Паведамляе \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063, што гэта Chrome, а не праграма на Electron. Пры ўваходзе праз Google праграма заўсёды бачыцца такой, якая ёсць."
+      },
+      "flags": {
+        "label": "Больш лёгкі інтэрфейс \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+        "description": "Адключае больш цяжкія элементы інтэрфейсу \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063: графіку, анімацыю і адлюстраванне спісаў. Вашы ўласныя пераадрасаванні сцягаў усё роўна маюць прыярытэт."
+      },
+      "css": {
+        "label": "Адключыць анімацыі і размыццё фона",
+        "description": "Уводзіць табліцу стыляў, якая змякчае анімацыі і пераходы і адключае размыццё фона ва ўсім інтэрфейсе."
+      },
+      "animations": {
+        "label": "Скараціць нагрузку анімацый на галоўным патокі",
+        "description": "Скончвае анімацыі размяшчэння, якія \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 запускае на галоўным патокі, як толькі яны пачынаюцца."
+      },
+      "plugins": {
+        "label": "Прапускаць цяжкія візуальныя плагіны",
+        "description": "Не запускае рэндарэр Ambient mode, Blur navigation bar і Visualizer. Іх налады захоўваюцца."
+      },
+      "showButton": {
+        "description": "Адключыце гэта, каб пакінуць бакавую панэль чыстай; Settings усё яшчэ знаходзіцца ў Options › Settings і даступная праз Ctrl/Cmd+,."
+      },
+      "separateWindow": {
+        "description": "Адкрывае асобнае акно налад замест панэлі ў праграме."
+      },
+      "removeBackdropBlur": {
+        "label": "Выключыць размыццё фона ў наладах",
+        "description": "Адключае размыццё за панэллю налад у праграме падчас яе адкрыцця. Іншыя эфекты размыцця ў праграме працягваюць працаваць."
+      },
+      "restartOnConfigChanges": {
+        "description": "Уносіць усе змены налад адразу шляхам перазапуску праграмы, замест таго каб чакаць, пакуль вы гэта зробіце."
+      },
+      "visualQuality": {
+        "label": "Абмежаваць візуальныя эфекты",
+        "description": "Абмяжоўвае асяроддзевое святлодаўленне да 15 кадраў за секунду з меншай колькасцю выбарак, а візуалізатар — да 30 кадраў за секунду. Візуальныя элементы застаюцца, але з меншай дэталізацыяй."
+      },
+      "lightAdblock": {
+        "label": "Лёгкае блакаванне рэкламы",
+        "description": "Застаўляе сеткавае блакаванне функцыі «Не адсочваць», але адключае схаванне яе касметычных элементаў, якія назіраюць за DOM старонкі."
+      },
+      "disableHeavyObservers": {
+        "label": "Прапусціць фонавыя назіральнікі DOM",
+        "description": "Адключае пастаянна актыўныя назіральнікі, якія выкарыстоўваюцца для ачысткі спасылак у дыялогавым акне абмену, падтрымкі актыўнасці пры прапампе пра неактыўнасць, схаваных пунктаў кантэкснага меню, аўтаматычнага закрыцця апавяшчэнняў і закрыцця папапаў на некалькіх прыладах; гэтыя функцыі перастаюць працаваць, калі гэта ўключана. Фонавае адгукаванне ў любым выпадку захоўвае сваю абарону."
+      },
+      "backgroundThrottle": {
+        "label": "Абмежаванне працоўнай частаты ў схаваным рэжыме",
+        "description": "Замальвае таймеры і анімацыйныя кадры старонкі, пакуль акно схаванае або мінімізаванае. Інтэграцыі ў фоновым рэжыме абнаўляюцца радзей."
+      },
+      "ecoPolling": {
+        "label": "Змякчанае апытанне",
+        "description": "Радзей праверыць цішыню, адхіленне пераходнага эфекту, стан прайгравання і чаргі старонкі. На змены можа спатрэбіцца крыху больш часу, каб яны ўвайшлі ў сілу."
+      },
+      "noLiveThemeWatch": {
+        "label": "Зараджаць тэмы толькі пры запуску",
+        "description": "Перастае сачыць за папкой тэм на выпадкі змяненняў; змены тэмы ўступяць у сілу пры наступным запуску або пасля выбару тэмы."
+      },
+      "aggressiveMemoryRelease": {
+        "label": "Адпускае памяць пры мінімізацыі",
+        "description": "Змяшчае дэкадаваныя выявы старонкі і кэшы шрыфтаў пры мінімізацыі акна, а не толькі пры схаванні яго ў панэль."
+      },
+      "lowMemory": {
+        "label": "Памаленькуе змешванне пры недастатковай памяці",
+        "description": "Не захоўвае наступны трэк у памяці; замест гэтага падчас змешвання стрыміруецца яго канец. Падчас перадачы можа ўзнікаць сарванне."
+      }
+    },
+    "sections-label": "Раздзелы налад",
+    "show-config": "Паказаць config.json",
+    "restart-plugin-hint": "Уключэнне або адключэнне ўступіць у сілу пасля перазапуску",
+    "error-pill": "памылка",
+    "configure": "Наладзіць {{name}}",
+    "enable": "Уключыць {{name}}",
+    "add": "Дадаць",
+    "remove": "Выдаліць {{item}}",
+    "entry": "запіс {{number}}",
+    "decrease": "Зменшыць {{label}}",
+    "increase": "Павялічыць {{label}}",
+    "shortcut-recording": "Націсніце клавішы…",
+    "shortcut-unset": "Не ўстаноўлена",
+    "shortcut-hint": "Націсніце, а затым укажыце камбінацыю клавіш. Backspace ачышчае, Escape адмяняе.",
+    "open": "Налады Pear Desktop",
+    "open-hint": "Налады Pear Desktop (Ctrl+,)",
+    "api-server-status": "Слухае на {{address}} · дакументацыя API на {{address}}/swagger",
+    "blocks": {
+      "tray": "Панэль сістэмнага трэя",
+      "title-bar": "Паласа з назвай",
+      "api-server": "API-сервер",
+      "updates": "Абнаўленні",
+      "configuration": "Канфігурацыя",
+      "settings-menu": "Меню налад"
+    },
+    "toggle-devtools": "Уключыць/выключыць інструменты распрацоўшчыка",
+    "language-sync": {
+      "label": "Сінхронізаваць мову",
+      "from": "З \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
+      "to": "У \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
+    },
+    "themes": {
+      "description": "Тэмы — гэта папкі ў каталогу тэм, кожная з якіх змяшчае маніфест theme.json. Выберыце адну тут або ў раздзеле Параметры › Тэма.",
+      "empty": "Папак тэм пакуль няма. Стварыце папку ў каталогу тэм або імпартуйце CSS-файл.",
+      "js-blocked": "Скрыпт гэтай тэмы заблакіраваны, пакуль вы яму не дазволіце. Скрыпты тэм маюць поўны доступ да праграмы.",
+      "allow": "Дазволіць выкананне скрыпта",
+      "declined": "Выкананне скрыпта тэмы не дазволена.",
+      "author": "ад {{author}}",
+      "no-variables": "Палітра гэтай тэмы не змяшчае зменных для рэдагавання."
+    },
+    "plugin-categories": {
+      "playback": "Прагул",
+      "audio": "Аўдыя",
+      "interface": "Інтэрфейс",
+      "lyrics": "Тэкст песні",
+      "integrations": "Інтэграцыі",
+      "system": "Сістэма",
+      "other": "Іншае"
+    },
+    "boot-failed": {
+      "title": "Налады не ўдалося загрузіць",
+      "message": "Вокно налад не ўдалося адкрыць: {{error}}",
+      "reload": "Загрузіць нанова"
+    },
+    "audio-device": {
+      "system-default": "Стандартныя сістэмныя",
+      "unnamed": "Выхад {{number}}",
+      "refresh": "Абнавіць прылады"
     }
   }
 }

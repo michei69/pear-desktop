@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "プラグイン・{{pluginName}}:{{contextName}}の実行に失敗しました",
-        "executed-at-ms": "プラグイン {{pluginName}}::{{contextName}} は {{ms}}ms で実行されました",
-        "initialize-failed": "プラグイン \"{{pluginName}}\" の初期化に失敗",
-        "load-all": "すべてのプラグインをロード中",
-        "load-failed": "プラグイン”{{pluginName}}”のロードに失敗しました",
-        "loaded": "プラグイン”{{pluginName}}”ロード完了",
-        "unload-failed": "プラグインのアンロードに失敗 \"{{pluginName}}\"",
-        "unloaded": "プラグイン {{pluginName}} がアンロードされました"
-      }
-    }
-  },
   "language": {
     "code": "ja",
     "local-name": "日本語",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "ロード完了。デベロッパーツールが開きました"
-      },
-      "i18n": {
-        "loaded": "i18n ロード完了"
-      },
-      "second-instance": {
-        "receive-command": "プロトコルから命令を受けました：”{{command}}”"
-      },
-      "theme": {
-        "css-file-not-found": "CSSファイル”{{cssFile}}”が存在しません。無視します"
-      },
       "unresponsive": {
         "details": "応答なしエラー！\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "アプリのキャッシュを削除中"
-      },
-      "window": {
-        "tried-to-render-offscreen": "ウィンドウは画面外をレンダリングしようとしました, windowSize={{windowSize}}, displaySize={{displaySize}}, position={{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "あとで",
           "restart-now": "今すぐ再起動"
-        },
-        "detail": "プラグイン ”{{pluginName}}” を有効にするには再起動が必要です",
-        "message": "”{{pluginName}}”は再起動が必要です",
-        "title": "再起動が必要"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "ご不便をおかけして申し訳ございません! 何をするか選んでください:",
         "message": "アプリケーションは応答していません",
-        "title": "ウィンドウが応答していません",
-        "details": "理由: {{error}}"
+        "title": "ウィンドウが応答していません"
       },
       "update-available": {
         "buttons": {
           "disable": "アップデートを無効化",
-          "download": "ダウンロード",
-          "ok": "OK"
+          "ok": "OK",
+          "install": "ダウンロードとインストール",
+          "release": "リリースを表示"
         },
         "detail": "新しいバージョンが利用可能です。{{downloadLink}} からダウンロードできます",
         "message": "新しいバージョンが利用可能",
@@ -98,6 +63,24 @@
         "detail": "安定版に戻すと一部の設定がリセットされる可能性があります。新しいバージョンから古いバージョンへ戻す際はマイグレーションが実行されないため、新しい設定が読めなくなる可能性があります。",
         "confirm": "安定版に切り替える",
         "cancel": "キャンセル"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "今すぐ再起動",
+          "later": "後で"
+        },
+        "title": "アップデートをダウンロードしました",
+        "message": "バージョン {{version}} がダウンロードされました。",
+        "detail": "アップデートをインストールするには、アプリケーションを再起動してください。"
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "OK",
+          "release": "リリースを表示"
+        },
+        "title": "アップデートのダウンロードに失敗しました",
+        "message": "アップデートをダウンロードできませんでした。",
+        "detail": "GitHub のリリースページから手動でアップデートをダウンロードできます。"
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "戻る",
           "go-forward": "進む",
           "quit": "終了",
-          "restart": "アプリを再起動",
-          "open-settings": "設定を開く"
+          "restart": "アプリを再起動"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "プロキシ設定",
                 "prompt": {
-                  "label": "プロキシのアドレスを入力: (空で無効化)",
-                  "placeholder": "例: SOCKS5://127.0.0.1:9999",
-                  "title": "プロキシ"
+                  "placeholder": "例: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "DevToolsの切り替え",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "常に最前面に表示",
-          "auto-update": "自動アップデート",
           "hide-menu": {
-            "dialog": {
-              "message": "メニューは次の起動から非表示になります。表示するには[Alt]キーを使用します (in-app-menuを使用している場合は[`]を使用します)",
-              "title": "メニューの非表示が有効"
-            },
             "label": "メニューの非表示"
           },
           "language": {
-            "dialog": {
-              "message": "言語は再起動後に変更されます",
-              "title": "言語が変更されました"
-            },
-            "label": "言語設定",
-            "submenu": {
-              "to-help-translate": "翻訳をサポートしたいですか？こちらをクリック",
-              "sync": {
-                "label": "言語を同期",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065から",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065へ"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "言語は変更されませんでした",
-                    "message": "言語またはロケールはまだアプリに存在しません。"
-                  }
-                }
-              }
-            }
+            "label": "言語設定"
           },
           "resume-on-start": "起動時に最後の曲を再開する",
           "single-instance-lock": "単一インスタンスロック",
@@ -175,24 +130,11 @@
             "label": "スタートページ",
             "unset": "未設定"
           },
-          "tray": {
-            "label": "トレイアイコン",
-            "submenu": {
-              "disabled": "無効",
-              "enabled-and-hide-app": "有効 + アプリを非表示",
-              "enabled-and-show-app": "有効 + アプリを表示",
-              "play-pause-on-click": "クリックで再生/一時停止",
-              "move-to-current-desktop": "表示時に現在の仮想デスクトップに移動",
-              "force-white-icons": "白いアイコンの使用を強制する"
-            }
-          },
           "visual-tweaks": {
-            "label": "見た目の微調整",
             "submenu": {
               "custom-window-title": {
                 "label": "カスタムウィンドウタイトル",
                 "prompt": {
-                  "label": "カスタムウィンドウタイトルを入力: (未入力の場合無効になります)",
                   "placeholder": "例: {{applicationName}}"
                 }
               },
@@ -205,14 +147,6 @@
               },
               "remove-upgrade-button": "アップグレードボタンを削除",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "キャンセル",
-                    "remove": "削除"
-                  },
-                  "remove-theme": "本当にカスタムテーマを削除しますか？",
-                  "remove-theme-message": "カスタムテーマを削除します"
-                },
                 "label": "テーマ",
                 "submenu": {
                   "import-css-file": "CSSファイルをインポート",
@@ -221,7 +155,6 @@
                     "label": "色"
                   },
                   "presets": {
-                    "label": "プリセット",
                     "default": "デフォルト",
                     "custom": "カスタム"
                   },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "アップデート",
-            "check": "アップデートを確認",
             "auto-update": "自動的にアップデートを確認",
             "channel": {
               "label": "アップデートチャンネル",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "共有リンク",
             "submenu": {
               "strip-music": "「music.」を削除",
               "strip-si": "「&si=」を削除"
             }
-          }
+          },
+          "keep-shuffle": "シャッフルを維持",
+          "settings": "設定"
         }
       },
       "plugins": {
-        "enabled": "有効",
-        "label": "プラグイン",
-        "new": "新着"
+        "label": "プラグイン"
       },
       "view": {
         "label": "表示",
@@ -282,7 +212,8 @@
       "like": "いいね",
       "dislike": "嫌い",
       "unlike": "高評価を取り消す",
-      "undislike": "嫌いを解除"
+      "undislike": "嫌いを解除",
+      "hide": "ウィンドウを非表示"
     },
     "themes": {
       "consent": {
@@ -292,28 +223,26 @@
         "allow": "このテーマを実行",
         "cancel": "キャンセル"
       }
+    },
+    "error-page": {
+      "message": "{{applicationName}} を読み込めません… インターネット接続が切れていますか？",
+      "retry": "再試行"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "広告が再生されると、自動的にミュートされ、再生速度が16倍に設定されます",
-      "name": "広告のスピードを上げる"
-    },
     "album-actions": {
       "description": "「Undislike（嫌いではない）」「Dislike（嫌い）」「Like（好き）」「Unlike（好きではない）」ボタンを追加し、プレイリストやアルバム内のすべての曲にこれらを適用します",
-      "name": "アルバムアクション"
+      "name": "アルバムアクション",
+      "like": "すべて「いいね」",
+      "unlike": "すべての「いいね」を削除",
+      "dislike": "すべて「低評価」",
+      "undislike": "すべての「低評価」を削除",
+      "progress": "{{action}}（{{total}}件中{{pending}}件）",
+      "loading": "全リストを読み込み中…（{{loaded}}曲）",
+      "too-long": "リストが長すぎて完全に読み込めません。最後までスクロールしてからもう一度お試しください。"
     },
     "album-color-theme": {
       "description": "アルバムカバーの色をベースにして動的テーマと視覚効果を適用します",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "カラー混合比率",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "シークバーのテーマを有効にする"
-      },
       "name": "アルバムカラーベースのテーマ",
       "settings": {
         "ratio": {
@@ -322,62 +251,124 @@
         "enableSeekbar": {
           "label": "シークバーのテーマを有効にする"
         }
+      },
+      "menu": {
+        "open": "アルバムのカラーテーマ…"
       }
     },
     "ambient-mode": {
       "description": "動画の内容に合った淡い色に画面の背景を変化させるライティング効果を適応します",
+      "name": "アンビエント モード",
       "menu": {
-        "blur-amount": {
-          "label": "ぼかしの強さ",
-          "submenu": {
-            "pixels": "{{blurAmount}} ピクセル"
-          }
-        },
-        "buffer": {
-          "label": "バッファリング",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "不透明度",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "アンビエントモードの設定"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "遷移の滑らかさ",
+          "description": "グローが動画に追従するまでの時間。"
         },
         "quality": {
-          "label": "品質",
-          "submenu": {
-            "pixels": "{{quality}} ピクセル"
-          }
+          "label": "品質"
         },
         "size": {
-          "label": "大きさ",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "サイズ"
+        },
+        "buffer": {
+          "label": "フレームレート"
+        },
+        "opacity": {
+          "label": "不透明度"
+        },
+        "blur": {
+          "label": "ぼかし"
+        },
+        "fullscreen": {
+          "label": "ウィンドウを埋め尽くす",
+          "description": "動画のグローがプレイヤーページ全体を覆うようにします。"
+        },
+        "extendSidebar": {
+          "label": "サイドバーを超えて拡張",
+          "description": "グローがサイドバーの横ではなく下を通過し、サイドバーの背景を非表示にします。"
+        },
+        "style": {
+          "label": "スタイル",
+          "description": "アンビエントライトの描画方法を選択します。",
+          "options": {
+            "standard": "標準",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "スムーズな切り替え",
-          "submenu": {
-            "during": "{{interpolationTime}}秒間切り替え"
+        "barDetection": {
+          "label": "黒帯を無視",
+          "description": "Ambilightを描画する際に、黒いレターボックスとピラーボックスの帯をスキップします。"
+        },
+        "brightness": {
+          "label": "明るさ"
+        },
+        "contrast": {
+          "label": "コントラスト"
+        },
+        "saturation": {
+          "label": "彩度"
+        },
+        "theme": {
+          "label": "テーマ",
+          "description": "ページを読みやすくするためにAmbilightに重ねて表示されるトーン。",
+          "options": {
+            "auto": "自動",
+            "light": "ライト",
+            "dark": "ダーク"
           }
         },
-        "use-fullscreen": {
-          "label": "全体画面モード使用"
+        "dimming": {
+          "label": "調光",
+          "description": "テーマのトーンがAmbilightをどの程度強く上書きするか。"
+        },
+        "fadeStart": {
+          "label": "フェードアウト開始",
+          "description": "Ambilightがページのエッジに向かってフェードアウトし始める位置（100%：フェードなし）。"
+        },
+        "fadeCurve": {
+          "label": "フェードアウトカーブ",
+          "description": "ページのエッジに向かってフェードアウトする際の形状。"
+        },
+        "fadeIn": {
+          "label": "フェードイン時間"
+        },
+        "sync": {
+          "label": "同期",
+          "description": "デコード：1つのタイマー。表示：画面のリフレッシュ。ビデオ：ビデオ自体のフレームコールバック。",
+          "options": {
+            "decoded": "デコード済み",
+            "display": "表示",
+            "video": "ビデオ"
+          }
+        },
+        "energySaver": {
+          "label": "静止画のビデオでエネルギーを節約",
+          "description": "ビデオフレームが変更されない間は再描画をスキップします。"
         }
-      },
-      "name": "アンビエント モード"
+      }
     },
     "amuse": {
       "description": "6K LabsのAmuse再生中ウィジェットが{{applicationName}}に対応しました",
       "name": "Amuse",
       "response": {
         "query": "AmuseのAPIサーバーが稼働中です。GET /query で楽曲情報を取得できます。"
+      },
+      "settings": {
+        "port": {
+          "label": "ポート",
+          "description": "Amuse は 9863 を期待しています。"
+        },
+        "hostname": {
+          "label": "リスニングアドレス",
+          "description": "127.0.0.1 に設定すると、このコンピュータでのみリスニングされます。空欄または 0.0.0.0 に設定すると、すべてのアドレスでリスニングされます。pear-desktop ではこの設定でした。",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "api-server": {
-      "description": "プレイヤーを制御するAPIサーバーを追加",
       "dialog": {
         "request": {
           "buttons": {
@@ -385,7 +376,8 @@
             "deny": "拒否"
           },
           "message": "{{ID}}が{{origin}}にアクセスすることを許可しますか？",
-          "title": "API承認リクエスト"
+          "title": "API承認リクエスト",
+          "detail": "API サーバーの設定でアクセスを無効にできます。"
         }
       },
       "menu": {
@@ -404,17 +396,14 @@
           "label": "ホスト名"
         },
         "https": {
-          "label": "HTTPSと証明書",
           "submenu": {
             "cert": {
-              "dialogTitle": "HTTPS 証明書ファイルを選択",
               "label": "証明書ファイル (.crt/.pem)"
             },
             "enable-https": {
               "label": "HTTPSを有効化"
             },
             "key": {
-              "dialogTitle": "HTTPS 秘密鍵ファイルを選択",
               "label": "秘密鍵ファイル (.key/.pem)"
             }
           }
@@ -426,76 +415,87 @@
           "label": "MCPサーバー",
           "description": "v2 APIを/mcpでMCPツールとして提供します。APIの他の部分と同じ認証を使用します。"
         }
-      },
-      "name": "APIサーバー(Beta)",
-      "prompt": {
-        "hostname": {
-          "label": "APIサーバーのポート名(0.0.0.0など)を入力:",
-          "title": "ホスト名"
-        },
-        "port": {
-          "label": "APIサーバーのポートを入力:",
-          "title": "ポート"
-        }
-      },
-      "settings": {
-        "choose-file": "ファイルを選択…"
       }
     },
     "audio-compressor": {
       "description": "オーディオにコンプレッサーを適用します（信号での一番大きい部分の音量を下げ、小さい部分の音量を上げる）",
       "name": "オーディオコンプレッサー",
       "menu": {
-        "auto-track-gain": "トラックゲインを自動調整（小さい音のトラックをブースト）",
-        "maximum-gain": {
-          "label": "最大ゲイン"
+        "auto-track-gain": "トラックゲインを自動調整（小さい音のトラックをブースト）"
+      },
+      "settings": {
+        "threshold": {
+          "label": "しきい値"
+        },
+        "ratio": {
+          "label": "比率"
+        },
+        "knee": {
+          "label": "ニー"
+        },
+        "attack": {
+          "label": "アタック"
+        },
+        "release": {
+          "label": "リリース"
+        },
+        "autoTrackGain": {
+          "label": "トラックの音量を均一にする",
+          "description": "圧縮後、\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 が報告した音量に基づいて、静かな曲を補正します。"
+        },
+        "maxTrackGainDb": {
+          "label": "最大補正量",
+          "description": "曲の音量をこれ以上上げることはありません。"
         }
       }
     },
     "auth-proxy-adapter": {
       "description": "認証プロキシサービスの利用サポート",
-      "menu": {
-        "disable": "プロキシアダプターを無効にする",
-        "enable": "プロキシアダプターを有効にする",
-        "hostname": {
-          "label": "ホスト名"
-        },
-        "port": {
-          "label": "ポート"
-        }
-      },
       "name": "認証プロキシアダプタ",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "プロキシアドレス",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "ユーザー名"
+        },
+        "password": {
+          "label": "パスワード"
+        },
+        "bypass": {
+          "label": "バイパスリスト",
+          "description": "直接接続するホストをカンマ区切りで入力します。<local> は localhost のような通常のホスト名を意味します。",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "label": "ローカルプロキシサーバのホスト名を入力します（再起動が必要です）：",
-          "title": "プロキシホスト名"
+          "label": "アダプターアドレス",
+          "description": "Chromium は SOCKS プロキシにログインできないため、Pear Desktop がローカルアダプターを実行して処理します。ここがそのリスニング先です。"
         },
         "port": {
-          "label": "ローカルプロキシサーバのポートを入力します（再起動が必要です）：",
-          "title": "プロキシポート"
+          "label": "アダプターポート",
+          "description": "0 を選択すると、空きポートが自動的に選ばれます。"
         }
       }
     },
     "blur-nav-bar": {
       "description": "ナビゲーションバーを透明かつぼやけにします",
-      "name": "ナビゲーションバーの曇り効果"
-    },
-    "bypass-age-restrictions": {
-      "description": "音楽プレーヤーの年齢確認をバイパスする",
-      "name": "年齢制限迂回"
+      "name": "ナビゲーションバーの曇り効果",
+      "settings": {
+        "blur": {
+          "label": "ぼかし半径"
+        },
+        "opacity": {
+          "label": "背景の不透明度"
+        }
+      }
     },
     "captions-selector": {
       "description": "{{applicationName}}トラック用字幕選択機",
-      "menu": {
-        "autoload": "最後の字幕を自動に選択",
-        "disable-captions": "デフォルトで字幕を無効化"
-      },
       "name": "字幕選択機",
       "prompt": {
         "selector": {
-          "label": "選択した字幕言語: {{language}}",
-          "none": "なし",
-          "title": "字幕の言語を選択"
+          "none": "なし"
         }
       },
       "templates": {
@@ -508,69 +508,71 @@
       },
       "settings": {
         "autoload": {
-          "label": "最後の字幕を自動に選択"
+          "label": "最後の字幕を自動に選択",
+          "description": "対応しているすべてのトラックで優先言語を有効にします。"
         },
         "disableCaptions": {
           "label": "デフォルトで字幕を無効化"
+        },
+        "lastCaptionsCode": {
+          "label": "優先言語",
+          "description": "言語コード。キャプションを選択した際に記憶されます。",
+          "placeholder": "en"
         }
-      }
+      },
+      "menu": {
+        "settings": "キャプション設定"
+      },
+      "heading": "キャプション"
     },
     "clock": {
       "description": "ナビゲーションバーに時計を追加",
-      "menu": {
-        "format": {
-          "24-hour-format": "24時間形式",
-          "display-seconds": "秒を表示",
-          "label": "形式"
-        }
-      },
       "name": "時計",
       "settings": {
-        "hour-12": "12時間形式を使用",
         "displaySeconds": {
           "label": "秒を表示"
         },
         "hour12": {
           "label": "12時間形式を使用"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "秒数を切り替え",
+        "toggle-24-hour-format": "24時間表示を切り替える"
       }
-    },
-    "compact-sidebar": {
-      "description": "サイドバーを常にコンパクトモードに設定します",
-      "name": "コンパクトなサイドバー"
     },
     "crossfade": {
       "description": "曲の間にクロスフェード効果を適用します",
-      "menu": {
-        "advanced": "詳細設定"
-      },
       "name": "クロスフェード [ベータ]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "フェードイン持続時間(ミリ秒)",
-            "fade-out-duration": "フェードアウト持続時間(ミリ秒)",
-            "fade-scaling": {
-              "label": "フェードスケーリング",
-              "linear": "線形",
-              "logarithmic": "対数スケール",
-              "equal-power": "イコールパワー"
-            },
-            "seconds-before-end": "終了N秒前にクロスフェードを適用"
-          },
-          "title": "クロスフェード設定"
-        }
+      "menu": {
+        "options": "クロスフェードのオプション"
       },
       "settings": {
-        "fade-in": "フェードイン",
-        "fade-out": "フェードアウト",
-        "seconds-before-end": "終了前に開始",
-        "fade-scaling": "フェードスケーリング",
-        "scaling": {
-          "linear": "リニア",
-          "logarithmic": "対数"
+        "fadeInDuration": {
+          "label": "フェードイン"
         },
-        "seconds-before-end-description": "トラック終了の何秒前から次のトラックへのクロスフェードを開始するか"
+        "fadeOutDuration": {
+          "label": "フェードアウト"
+        },
+        "secondsBeforeEnd": {
+          "label": "次のトラックにスキップ",
+          "description": "終了までの秒数。そこで次のトラックに切り替わります。"
+        },
+        "fadeScaling": {
+          "label": "フェードカーブ",
+          "options": {
+            "linear": "リニア",
+            "logarithmic": "対数（音が均一に聞こえる）",
+            "equalPower": "等電力（トラック間の音量低下なし）"
+          }
+        },
+        "dynamicRange": {
+          "label": "対数範囲"
+        },
+        "streamUrlOnly": {
+          "label": "常にストリームのURLを使用",
+          "description": "トラック全体をメモリにダウンロードしません。代わりにブラウザでストリーミングされます。新しく読み込まれたトラックに適用されます。"
+        }
       }
     },
     "custom-output-device": {
@@ -581,8 +583,25 @@
       "name": "カスタム出力デバイス",
       "prompt": {
         "device-selector": {
-          "label": "使用する出力メディアデバイスを選択します",
           "title": "出力デバイスの選択"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "プレイヤーバーのデバイス選択"
+        },
+        "output": {
+          "label": "出力デバイス",
+          "description": "デバイスの名前。プレイヤーバーのスピーカーボタンから選択してください。空欄の場合はシステムのデフォルトが使用されます。",
+          "placeholder": "システムのデフォルト"
+        }
+      },
+      "system-default": "システムのデフォルト",
+      "unnamed-output": "出力 {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "出力デバイスを選択…",
+          "description": "プレイヤーバーからデバイスリストを開きます。"
         }
       }
     },
@@ -594,27 +613,20 @@
       "name": "自動再生を無効化",
       "settings": {
         "applyOnce": {
-          "label": "起動時のみ適用"
+          "label": "起動時のみ適用",
+          "description": "アプリ起動後、最初のトラックのみ一時停止し、その後は通常通り再生します。"
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "すでに有効になっている接続に接続を試みました",
         "connected": "ディスコードに接続中",
         "disconnected": "Discordから切断されました"
       },
       "description": "アクティビティ ステータスで、あなたが聴いている曲を友達に見せましょう",
       "menu": {
-        "auto-reconnect": "自動再接続",
         "clear-activity": "アクティビティの削除",
-        "clear-activity-after-timeout": "タイムアウト発生時にアクティビティを削除",
-        "connected": "接続済み",
-        "disconnected": "切断済み",
-        "hide-duration-left": "残りの再生時間を隠す",
-        "hide-github-button": "GitHubリンクボタンを隠す",
         "play-on-application": "{{applicationName}}で再生",
-        "set-inactivity-timeout": "タイムアウト時間を設定",
         "set-status-display-type": {
           "label": "ステータステキスト",
           "submenu": {
@@ -625,12 +637,6 @@
         }
       },
       "name": "Discordアクティビティステータス",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "非アクティブ時のタイムアウトを秒単位で入力：",
-          "title": "非アクティブタイムアウト"
-        }
-      },
       "settings": {
         "auto-reconnect": "自動再接続",
         "activity-timeout-enabled": "一時停止時にプレゼンスをクリア",
@@ -638,10 +644,12 @@
         "hide-github-button": "「GitHubで表示」ボタンを隠す",
         "hide-duration-left": "残り時間を隠す",
         "autoReconnect": {
-          "label": "自動再接続"
+          "label": "自動再接続",
+          "description": "Discordの起動または再起動時に自動的に再接続します。"
         },
         "activityTimeoutEnabled": {
-          "label": "一時停止時にプレゼンスをクリア"
+          "label": "一時停止時にプレゼンスをクリア",
+          "description": "再生が一時停止したままの場合、アクティビティを削除します。"
         },
         "activityTimeoutSeconds": {
           "label": "クリアするまでの時間"
@@ -661,25 +669,35 @@
             "name": "{{applicationName}}を聴く",
             "state": "{artist}を聴いている",
             "details": "{曲名}を聴いている"
+          },
+          "description": "アクティビティの種類の後に表示されるメンバーリストのステータス。"
+        },
+        "activityType": {
+          "label": "アクティビティの種類",
+          "options": {
+            "listening": "聴いています",
+            "playing": "再生中",
+            "watching": "視聴中"
           }
+        },
+        "hideWhenPaused": {
+          "label": "一時停止中は非表示"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "アクティビティの削除"
+          "label": "アクティビティの削除",
+          "description": "次のトラックに変わるまで、または再生が再開されるまでアクティビティを削除します。"
+        },
+        "connect": {
+          "label": "接続",
+          "description": "次の再試行を待たずに、今すぐDiscordに接続します。"
         }
       }
     },
     "do-not-track": {
       "description": "すべてのトラッキングをデフォルトでブロック",
-      "menu": {
-        "blocker": "ブロッカー"
-      },
       "name": "トラッキング拒否",
-      "settings": {
-        "cache": "ブロックリストをキャッシュ",
-        "disable-default-lists": "デフォルトのブロックリストを無効化"
-      },
       "dialog": {
         "reload": {
           "title": "ページを再読み込み",
@@ -687,97 +705,475 @@
           "detail": "ネットワークルールはアプリを再起動せずに更新されます。ページフィルターへの変更を完全に適用するには、ページを再読み込みしてください。再生が中断される場合があります。後で再読み込みすることもできます。",
           "reload-now": "今すぐページを再読み込み"
         }
+      },
+      "menu": {
+        "title": "追跡しない…",
+        "custom-enabled": "カスタムリストとルールを使用",
+        "no-files": "ブロックリストフォルダにはまだファイルがありません",
+        "open-folder": "ブロックリストフォルダを開く"
+      },
+      "settings": {
+        "blocker": {
+          "label": "プロフィール",
+          "description": "Liteはプレイヤーのデータから広告と追跡要素を削除します。Balancedはバンドルされたプライバシーリストを追加し、strictは再生と行動に関するテレメトリもブロックします。",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "バランス型",
+            "Strict": "厳格型"
+          }
+        },
+        "cache": {
+          "label": "ブロックリストをキャッシュ",
+          "description": "起動時に即座にブロックを開始。リストはバックグラウンドで更新されます。"
+        },
+        "additionalBlockLists": {
+          "label": "追加のブロックリスト",
+          "description": "Adblock Plus / uBlock 構文での追加リストのURL。",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "デフォルトのブロックリストを無効化",
+          "description": "プロファイルに同梱されているリストと、ご自身で用意したリストのみを使用します。"
+        },
+        "skipAds": {
+          "label": "再生され続ける広告をスキップ",
+          "description": "音声をミュートにしたまま、トラックを中断することなく一瞬で通過します。"
+        },
+        "cosmeticFilters": {
+          "label": "見た目のフィルター",
+          "description": "リストによる要素の非表示。スクリプトレットがトラックの冒頭部分をカットする場合があります。",
+          "options": {
+            "off": "オフ",
+            "styles": "要素を非表示",
+            "all": "要素を非表示にし、スクリプトレットを実行"
+          }
+        },
+        "customEnabled": {
+          "label": "カスタムリストとルール",
+          "description": "プロファイルに加えて、ご自身で用意したリモートリスト、インラインルール、ローカルリストを使用します。"
+        },
+        "additionalBlockListRules": {
+          "label": "インラインルール",
+          "description": "Adblock Plus / uBlock の単一ルール。1つのエントリにつき1つ。",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "無効化されたローカルブロックリスト",
+          "description": "ブロックリストフォルダ内で読み込まれていないファイル名。",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "ローカルのブロックリスト…",
+          "description": "ブロックリストフォルダ内で読み込むファイルを選択。"
+        }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "message": "ダウンロード失敗！ごめんね…",
-            "title": "ダウンロード中にエラーが発生しました！"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "detail": "（{{playlistSize}}曲）",
-            "message": "プレイリスト {{playlistTitle}} をダウンロード中",
-            "title": "ダウンロード開始"
-          }
-        },
         "feedback": {
-          "conversion-progress": "変換：{{percent}}％",
-          "converting": "変換中…",
-          "done": "完了：{{filePath}}",
-          "download-info": "{{artist}}ー{{title}} {{videoId}} をダウンロード中",
-          "download-progress": "ダウンロード：{{percent}}％",
-          "downloading": "ダウンロード中…",
-          "downloading-counter": "ダウンロード中：{{current}}/{{total}}…",
-          "downloading-playlist": "プレイリストをダウンロード中：\"{{playlistTitle}}\" -{{playlistSize}}曲（{{playlistId}}）",
-          "error-while-downloading": "\"{{author}}ー{{title}}\"ダウンロード中にエラー発生：{{error}}",
           "folder-already-exists": "フォルダー {{playlistFolder}}が既に存在します",
-          "getting-playlist-info": "プレイリスト情報を取得中…",
-          "loading": "ロード中…",
-          "playlist-has-only-one-song": "プレイリストに１曲しかありません。直接ダウンロードします",
-          "playlist-id-not-found": "プレイリストIDが見つかりません",
           "playlist-is-empty": "プレイリストは空です",
-          "playlist-is-mix-or-private": "プレイリスト情報をダウンロード中にエラーが発生しました: プレイリストが非公開ではないこと、\"Mixed for you\"ではないことを確認してください\n\n{{error}}",
-          "preparing-file": "ファイルを準備中…",
-          "saving": "保存中…",
-          "trying-to-get-playlist-id": "プレイリストIDを取得中：{{playlistId}}",
-          "video-id-not-found": "動画が見つかりません",
-          "writing-id3": "ID3タグ作成中…",
           "ffmpeg-missing": "FFmpegが見つかりませんでした。この形式でダウンロードするには、FFmpegをインストールし、`ffmpeg`がPATHに含まれていることを確認してください。"
         }
       },
       "description": "UIから直にMP3・ソースオーディオをダウンロードします",
       "menu": {
-        "choose-download-folder": "ダウンロードフォルダ",
-        "download-finish-settings": {
-          "label": "完了時にダウンロード",
-          "prompt": {
-            "last-percent": "x パーセント後",
-            "last-seconds": "最後の x 秒",
-            "title": "保存するタイミング"
-          },
-          "submenu": {
-            "advanced": "高度な設定",
-            "enabled": "有効",
-            "mode": "時間モード",
-            "percent": "パーセント",
-            "seconds": "秒"
-          }
-        },
         "download-playlist": "プレイリストをダウンロード",
-        "presets": "プリセット",
-        "skip-existing": "存在するファイルをスキップ"
+        "download-album": "アルバムをダウンロード"
       },
       "name": "ダウンローダー",
-      "renderer": {
-        "can-not-update-progress": "進捗を更新できません"
-      },
       "templates": {
         "button": "ダウンロード"
       },
       "settings": {
-        "finish-folder": "完了したダウンロードのフォルダー",
-        "finish-folder-description": "未設定の場合は上のダウンロードフォルダーを使用します。"
+        "format": {
+          "label": "形式",
+          "options": {
+            "mp3": "MP3（最も互換性が高い）",
+            "m4a": "M4A / AAC",
+            "opus": "Opus（サイズ 대비 最高の品質）",
+            "source": "ストリーミングのまま（変換なし）",
+            "custom": "カスタム"
+          }
+        },
+        "template": {
+          "label": "ファイル名",
+          "description": "yt-dlp の出力テンプレート。例: %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "アルバムとプレイリストを個別のフォルダに保存"
+        },
+        "skipExisting": {
+          "label": "すでにダウンロード済みの曲をスキップ"
+        },
+        "squareCover": {
+          "label": "カバーアートを正方形にクロップ"
+        },
+        "autoDownload": {
+          "label": "聴いたものをすべてダウンロード",
+          "description": "各曲が終了する直前に保存します。"
+        },
+        "autoDownloadSeconds": {
+          "label": "…終了のこの時間前に"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "yt-dlp プログラムへのパス。",
+          "placeholder": "自動検出済み"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "ffmpeg またはそのフォルダへのパス。yt-dlp は音声変換にこれが必要です。",
+          "placeholder": "自動検出済み"
+        },
+        "downloadFolder": {
+          "label": "ダウンロードフォルダ",
+          "description": "pear-desktop のように、空欄にすると Downloads フォルダが使用されます。",
+          "placeholder": "Downloads"
+        },
+        "playlistMaxItems": {
+          "label": "プレイリストあたりの最大曲数",
+          "description": "0 の場合は制限なし。"
+        },
+        "autoDownloadMode": {
+          "label": "いつ",
+          "options": {
+            "seconds": "終盤に近づいた時",
+            "percent": "一部再生された後"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…これだけ再生された後"
+        },
+        "autoDownloadFolder": {
+          "label": "これらの保存先フォルダ",
+          "description": "空欄にするとダウンロードフォルダが使用されます。",
+          "placeholder": "ダウンロードフォルダ"
+        },
+        "customArgs": {
+          "label": "ffmpeg の引数",
+          "description": "変換時に ffmpeg に渡されます。例: -b:a 320k。",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "拡張機能",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis または wav; 空欄のままにするとストリーミング形式が維持されます。",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "アカウントでダウンロード",
+          "description": "pear-desktop のように、プライベートプレイリスト、お気に入り曲、年齢制限のある曲へのダウンロードを可能にします。"
+        },
+        "engine": {
+          "label": "でダウンロード",
+          "description": "内蔵ダウンローダーは他のプログラムを必要としません。yt-dlp が取得できない曲については代わりに処理します。カスタム形式は常に yt-dlp を使用します。",
+          "options": {
+            "auto": "内蔵、次に yt-dlp",
+            "yt-dlp": "yt-dlp のみ"
+          }
+        },
+        "lyrics": {
+          "label": "ファイルに歌詞を追加",
+          "description": "利用可能な場合は synced-lyrics のプロバイダー順序を使用し、次に LRCLib を使用します。内蔵ダウンローダーのみが歌詞を追加します。"
+        },
+        "lyricsFile": {
+          "label": "同期された歌詞を曲の隣に .lrc ファイルとして保存"
+        },
+        "archive": {
+          "label": "…ファイル名が変更されていても",
+          "description": "フォルダにダウンロードされた曲をリストとして記憶します（yt-dlp のダウンロードアーカイブ）。"
+        },
+        "replayGain": {
+          "label": "ReplayGain タグを追加",
+          "description": "各曲の音量を測定し、プレーヤーで音量を均等に調整できるようにします。音質はそのまま維持されます。内蔵ダウンローダーを使用する場合、MP3 と Opus が対象です。"
+        },
+        "notifyWhenHidden": {
+          "label": "ウィンドウが非表示の間にダウンロードが完了したら通知"
+        },
+        "offline": {
+          "label": "ダウンロードした曲をオフラインで再生",
+          "description": "ライブラリの「ダウンロード」ページでは、インターネット接続なしでダウンロードした曲（内蔵ダウンローダーが保存した曲）を再生できます。この設定がオンになっている間、サイト独自のプレミアムダウンロードは機能しなくなります。"
+        },
+        "exportFiles": {
+          "label": "曲をダウンロードフォルダに保存",
+          "description": "オフの場合、ダウンロードした曲はアプリ内に残り、ダウンロードページでオフライン再生できます。ダウンロードリストからエクスポートすると、その状態は解除されます。yt-dlp でのみ取得可能な曲は、常にフォルダーに保存されます。"
+        },
+        "showButton": {
+          "label": "サイドバーに「ダウンロード」項目を表示",
+          "description": "サイドバーをすっきりさせたい場合はオフにしてください。Ctrl/Cmd+J とアプリメニューからは引き続き「ダウンロード」を開くことができます。"
+        },
+        "showPlayerButton": {
+          "label": "プレイヤーバーにダウンロードボタンを表示",
+          "description": "プレイヤーコントロールの横にあるボタンを非表示にしたい場合はオフにしてください。アプリメニューからは引き続きダウンロードできます。"
+        }
+      },
+      "errors": {
+        "starting": "ダウンローダーはまだ起動中",
+        "nothing-playing": "再生中の曲はありません",
+        "yt-dlp-not-found": "yt-dlp が「{{path}}」で見つかりませんでした。設定でパスを修正するか、クリアして yt-dlp を自動的にダウンロードしてください。",
+        "ffmpeg-broken": "yt-dlp はダウンロードした ffmpeg を使用できません。",
+        "unsupported": "このコンピューターでは {{tool}} を自動的にダウンロードできません。手動でインストールし、ダウンローダーの設定でそのパスを設定してください。",
+        "install-failed": "{{tool}} のダウンロードに失敗しました（{{error}}）。",
+        "offline": "インターネット接続を確認して、もう一度お試しください。",
+        "manual": "後でもう一度お試しください。または、{{tool}} を手動でインストールし、ダウンローダーの設定でそのパスを設定してください。",
+        "ffmpeg-not-usable": "yt-dlp は「{{path}}」にある ffmpeg を使用できません。設定でパスを修正するか、クリアしてください。",
+        "update-missing": "yt-dlp はまだダウンロードされていません。これは初めて必要になった時に発生します。",
+        "update-external": "この yt-dlp は {{source}} です。インストールされた方法で更新してください。"
+      },
+      "setup": {
+        "extracting": "{{tool}} を解凍中…",
+        "verifying": "{{tool}} を確認中…",
+        "downloading": "{{tool}} をダウンロード中… {{percent}}%",
+        "toast": "曲の保存に必要な {{tool}} をダウンロードしています。これは一度しか発生しません。",
+        "both-missing": "yt-dlp と ffmpeg がインストールされていません。曲を初めてダウンロードする際に自動的にダウンロードされます。",
+        "missing": "{{tool}} がインストールされていません。曲を初めてダウンロードする際に自動的にダウンロードされます。",
+        "source-configured": "設定で指定",
+        "source-system": "このコンピュータにインストール済み",
+        "source-managed": "自動的にダウンロード済み",
+        "ready": "yt-dlp {{version}} ({{ytDlpSource}}) と ffmpeg ({{ffmpegSource}}) を使用しています。",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "内蔵の ffmpeg",
+        "fallback-ready": "それが失敗した場合、yt-dlp ({{source}}) が引き継ぎます",
+        "fallback-missing": "それが失敗した場合、yt-dlp がダウンロードされます",
+        "ready-built-in": "内蔵のダウンローダーでダウンロードし、{{converter}} で変換します。{{fallback}}。"
+      },
+      "progress": {
+        "converting": "“{{title}}” を変換中 – {{percent}}%",
+        "starting": "“{{title}}” を開始中",
+        "downloading": "“{{title}}” をダウンロード中 – {{percent}}%",
+        "queued": "さらに {{count}} 件がキューに追加"
+      },
+      "toast": {
+        "queued": "“{{title}}” をキューに追加",
+        "cannot-download": "ダウンロードできません: {{error}}",
+        "nothing-playing": "ダウンロードするには何かを再生してください",
+        "cancelled": "ダウンロードがキャンセルされました",
+        "failed": "ダウンロードに失敗しました: {{error}}",
+        "saved-many": "「{{title}}」から {{count}} 曲を保存しました",
+        "saved": "「{{title}}」を保存しました",
+        "show": "表示",
+        "downloads": "ダウンロード",
+        "cannot-export": "フォルダーに保存できません: {{error}}"
+      },
+      "labels": {
+        "album": "アルバム",
+        "playlist": "プレイリスト"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "ダウンロードフォルダーを開く"
+        },
+        "updateYtDlp": {
+          "label": "yt-dlp を更新",
+          "description": "（ダウンローダーがダウンロードした際に）より新しい yt-dlp の存在を確認します。"
+        },
+        "cancel": {
+          "label": "すべてのダウンロードをキャンセル"
+        },
+        "openDownloads": {
+          "label": "ダウンロードを表示"
+        },
+        "chooseFolder": {
+          "label": "ダウンロードフォルダーを選択",
+          "description": "パスを入力する代わりにフォルダーを指定します。"
+        },
+        "chooseFinishFolder": {
+          "label": "自動ダウンロードのフォルダーを選択",
+          "description": "自動ダウンロードが保存されるフォルダーを、パスを入力する代わりに指定します。"
+        }
+      },
+      "downloads": "ダウンロード",
+      "popover": {
+        "show": "フォルダーで表示",
+        "time": {
+          "seconds": "{{count}} 秒",
+          "minutes": "{{count}} 分",
+          "hours": "{{hours}} 時間 {{minutes}} 分"
+        },
+        "exporting": "ダウンロードフォルダに保存中…",
+        "export": "ダウンロードフォルダに保存"
+      },
+      "page": {
+        "queue": "ダウンロードキュー"
+      },
+      "queue": {
+        "count": "{{total}} 件中 {{done}} 件",
+        "waiting": "待機中",
+        "downloading": "ダウンロード中",
+        "paused": "一時停止中",
+        "cancelled": "ダウンロードがキャンセルされました",
+        "failed": "ダウンロードに失敗しました",
+        "all-done": "すべてのダウンロードが完了しました",
+        "empty": "まだダウンロードされたものはありません",
+        "failed-count": "{{count}} 件が失敗しました",
+        "waiting-count": "さらに {{count}} 件がキューに追加されました",
+        "view-all": "すべて表示",
+        "resume-all": "すべて再開",
+        "pause-all": "すべて一時停止",
+        "resume": "再開",
+        "pause": "一時停止",
+        "dismiss": "閉じる",
+        "collapse": "ダウンロードを非表示",
+        "expand": "ダウンロードを表示",
+        "open-folder": "フォルダを開く",
+        "legend": {
+          "download": "ダウンロード",
+          "convert": "後処理"
+        },
+        "retry-failed": "失敗を再試行",
+        "resume-hint": "再開して続行",
+        "saved-one": "1曲保存済み",
+        "saved-many": "{{count}}曲保存済み",
+        "starting": "開始中",
+        "converting": "変換中",
+        "left": "残り{{time}}",
+        "cancelled-short": "キャンセル",
+        "failed-short": "失敗",
+        "retry": "再試行",
+        "remove": "削除",
+        "cancel": "キャンセル",
+        "album": "アルバム",
+        "playlist": "プレイリスト",
+        "finished": "{{count}}件完了",
+        "hide": "非表示",
+        "show-finished": "表示",
+        "clear": "クリア",
+        "in-app": "アプリ内",
+        "cancel-list": "“{{title}}”をキャンセル",
+        "downloading-title": "{{title}}をダウンロード中"
       }
     },
     "equalizer": {
       "description": "イコライザーを追加",
       "menu": {
         "presets": {
-          "label": "プリセット",
           "list": {
             "bass-booster": "ベースブースター"
           }
-        }
+        },
+        "bypass": "イコライザーをバイパス"
       },
-      "name": "イコライザー"
+      "name": "イコライザー",
+      "settings": {
+        "preset": {
+          "label": "プリセット"
+        },
+        "preamp": {
+          "label": "プリアンプ（旧バージョン）"
+        },
+        "band32": {
+          "label": "32 Hz（旧バージョン）"
+        },
+        "band64": {
+          "label": "64 Hz（旧バージョン）"
+        },
+        "band125": {
+          "label": "125 Hz（旧バージョン）"
+        },
+        "band250": {
+          "label": "250 Hz（旧バージョン）"
+        },
+        "band500": {
+          "label": "500 Hz（旧バージョン）"
+        },
+        "band1000": {
+          "label": "1 kHz（旧バージョン）"
+        },
+        "band2000": {
+          "label": "2 kHz（旧バージョン）"
+        },
+        "band4000": {
+          "label": "4 kHz（旧バージョン）"
+        },
+        "band8000": {
+          "label": "8 kHz（旧バージョン）"
+        },
+        "band16000": {
+          "label": "16 kHz（旧バージョン）"
+        },
+        "filters": {
+          "label": "追加フィルター（詳細設定）",
+          "description": "pear-desktopのように、バンドに並列で追加されたバイクアドフィルターのJSONリスト。例: [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}]。",
+          "placeholder": "[]"
+        },
+        "applied": "適用済み",
+        "band-reset": "バンドをリセット:",
+        "confirm-delete": "このプリセットを削除しますか？",
+        "confirm-replace": "この名前のプリセットが存在します。上書きしますか？",
+        "curve-help": "ドラッグ: 周波数 / ゲイン · Shift+ドラッグ: Q · ダブルクリック: バンドをリセット",
+        "curve-label": "イコライザー曲線のプレビュー",
+        "custom": "カスタム",
+        "delete": "プリセットを削除",
+        "deleted": "削除されたプリセット:",
+        "export": "エクスポート",
+        "exported": "プリセットをエクスポートしました。",
+        "flat": "フラット",
+        "frequency": "周波数",
+        "gain": "ゲイン",
+        "gain-number": "ゲイン値",
+        "gains-reset": "すべてのバンドのゲインがリセットされました。",
+        "high-shelf": "ハイシェルフ",
+        "import": "インポート",
+        "import-empty": "このファイルには有効なプリセットが含まれていませんでした。",
+        "import-error": "そのプリセットファイルを読み込めませんでした。",
+        "imported": "インポートされたプリセット：",
+        "low-shelf": "ローシェルフ",
+        "name-exists": "その名前のプリセットは既に存在します。",
+        "name-required": "プリセット名を入力してください。",
+        "output-gain": "出力ゲイン",
+        "peaking": "ピーキング",
+        "preset-name": "プリセット名",
+        "preset-name-placeholder": "例：マイヘッドホン",
+        "q": "Q / 帯域幅",
+        "recent": "最近使用した項目",
+        "rename": "名前の変更",
+        "renamed": "プリセットの名前を変更しました：",
+        "reset-band": "バンドをリセット",
+        "reset-done": "イコライザーをフラットにリセットします。",
+        "reset-eq": "EQをリセット",
+        "reset-gains": "ゲインをリセット",
+        "reserved-name": "その名前は内蔵プリセット用に予約されています。",
+        "save-current": "現在を保存",
+        "saved": "プリセットを保存しました：",
+        "select-user-preset": "まず保存したプリセットから1つ選択してください。",
+        "bypass": {
+          "label": "バイパス",
+          "description": "設定を維持したまま、オーディオをそのまま通過させます。"
+        },
+        "outputGainDb": {
+          "label": "出力ゲイン",
+          "description": "フィルター後の音量をdBで調整します。バンドをブーストする際にクリッピングを避けるために、この値を下げてください。"
+        },
+        "bands": {
+          "label": "バンド"
+        },
+        "recentPresets": {
+          "label": "最近のプリセット"
+        },
+        "userPresets": {
+          "label": "ユーザープリセット"
+        },
+        "output-gain-number": "出力ゲイン（デシベル）",
+        "close": "イコライザーを閉じる",
+        "presets-full": "最大で{{max}}個のプリセットを保存できます。",
+        "export-empty": "まだエクスポートするプリセットはありません。",
+        "import-full": "プリセットを追加する空きがありません。",
+        "low-pass": "ローパス",
+        "high-pass": "ハイパス",
+        "band-pass": "バンドパス",
+        "notch": "ノッチ",
+        "all-pass": "オールパス",
+        "type": "タイプ"
+      },
+      "actions": {
+        "open": {
+          "label": "イコライザーを開く",
+          "description": "曲線とバンドを編集し、プリセットを管理します。"
+        }
+      }
     },
     "exponential-volume": {
       "description": "音量スライダを指数関数的にさせ、低い音量に設定しやすくなります。",
@@ -785,24 +1181,26 @@
     },
     "in-app-menu": {
       "description": "メニューバーをファンシー、ダーク、またはアルバムカラーの外観にする",
+      "name": "アプリ内メニュー",
       "menu": {
-        "hide-dom-window-controls": "DOMウィンドウコントロールを隠す"
+        "application-menu": "アプリケーションメニュー"
       },
-      "name": "アプリ内メニュー"
+      "settings": {
+        "windowControls": {
+          "label": "ウィンドウボタンを表示",
+          "description": "Linux での最小化、最大化、および閉じる操作。ウィンドウマネージャーが独自の実装を提供している場合はオフにしてください。"
+        }
+      },
+      "window": {
+        "maximize": "最大化",
+        "minimize": "最小化",
+        "close": "閉じる",
+        "restore": "元に戻す"
+      }
     },
     "lumiastream": {
       "description": "Lumia Streamのサポートを追加",
       "name": "Lumia Stream [ベータ]"
-    },
-    "lyrics-genius": {
-      "description": "より広い範囲の曲に歌詞を付けます",
-      "menu": {
-        "romanized-lyrics": "ローマ字歌詞"
-      },
-      "name": "Genius 歌詞",
-      "renderer": {
-        "fetched-lyrics": "Geniusから歌詞取得完了"
-      }
     },
     "music-together": {
       "description": "プレイリストを他の人と共有します。 ホストが曲を再生すると、他の全員にも同じ曲が聞こえます",
@@ -829,7 +1227,6 @@
         },
         "set-permission": "制御権限を変更",
         "status": {
-          "disconnected": "切断されました",
           "guest": "ゲストとして接続しました",
           "host": "ホストとして接続されています"
         },
@@ -874,7 +1271,6 @@
       },
       "name": "Music Together [ベータ]",
       "toast": {
-        "add-song-failed": "曲の追加に失敗しました",
         "closed": "Music Together が閉じられました",
         "disconnected": "Music Together が切断されました",
         "host-failed": "Music Together のホストに失敗しました",
@@ -883,12 +1279,36 @@
         "join-failed": "Music Together に参加出来ませんでした",
         "joined": "Music Together に参加しました",
         "permission-changed": "Music Togetherの権限が \"{{permission}}\" に変更されました",
-        "remove-song-failed": "曲の削除に失敗しました",
         "user-connected": "{{name}} がMusic Togetherに参加しました",
         "user-disconnected": "{{name}} がMusic Togetherを退出しました",
         "diagnostics-copied": "診断概要をクリップボードにコピーしました",
         "diagnostics-copy-failed": "診断概要のコピーに失敗しました",
         "diagnostics-running": "接続テストが完了するまでお待ちください"
+      },
+      "settings": {
+        "displayName": {
+          "label": "あなたの名前",
+          "description": "サインインしていないセッションでは他のユーザーに表示されます。サインインしている場合は、アカウント名が表示されます。",
+          "placeholder": "ゲスト 1234"
+        },
+        "defaultPermission": {
+          "label": "ゲストができること",
+          "description": "新しいセッションのデフォルト設定です。ホスト中はいつでも変更できます。",
+          "options": {
+            "host-only": "聴取のみ",
+            "playlist": "キューを変更",
+            "all": "完全な操作権限"
+          }
+        },
+        "iceServers": {
+          "label": "STUN および TURN サーバー",
+          "description": "1行に1つずつ：`stun:host:port`、またはリレーの場合は `turn:host:port|username|credential`。新しいセッションと接続テストで使用されます。"
+        }
+      },
+      "ui": {
+        "close": "閉じる",
+        "join": "参加",
+        "cancel": "キャンセル"
       }
     },
     "navigation": {
@@ -900,6 +1320,16 @@
         },
         "forward": {
           "title": "次のページに進みます"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "配置",
+          "description": "戻る・進むボタンが配置される場所。pear-desktop では上部バーの右側に配置します。",
+          "options": {
+            "left": "上部バー、左",
+            "right": "上部バー、右"
+          }
         }
       }
     },
@@ -922,9 +1352,64 @@
         },
         "priority": "通知の優先度",
         "toast-style": "トーストのスタイル",
-        "unpause-notification": "再生再開時に通知を表示"
+        "unpause-notification": "再生再開時に通知を表示",
+        "title": "通知…"
       },
-      "name": "通知"
+      "name": "通知",
+      "settings": {
+        "unpauseNotification": {
+          "label": "再開時も通知"
+        },
+        "urgency": {
+          "label": "優先度",
+          "description": "Linux のみ：デスクトップ上での表示の目立ち方。",
+          "options": {
+            "low": "低",
+            "normal": "通常",
+            "critical": "高"
+          }
+        },
+        "interactive": {
+          "label": "再生ボタン",
+          "description": "Windows および macOS：通知内にある前の曲、再生/一時停止、次の曲のボタン。"
+        },
+        "refreshOnPlayPause": {
+          "label": "通知からの再生/一時停止後に更新",
+          "description": "再生/一時停止ボタンを使用した後、反対のボタンで再度表示。"
+        },
+        "toastStyle": {
+          "label": "トーストスタイル",
+          "description": "ボタン付き通知の外観。",
+          "options": {
+            "logo": "ロゴ",
+            "banner_centered_top": "上部中央のバナー",
+            "hero": "ヒーロー",
+            "banner_top_custom": "バナー上部（カスタム）",
+            "banner_centered_bottom": "バナー中央下部",
+            "banner_bottom": "バナー下部",
+            "legacy": "レガシー"
+          }
+        },
+        "trayControls": {
+          "label": "トレイから開く・閉じる",
+          "description": "トレイアイコンをクリックすると通知の表示/非表示が切り替わり、ダブルクリックするとウィンドウの表示/非表示が切り替わります。"
+        },
+        "hoverControls": {
+          "label": "トレイアイコンにホバーしたときのミニプレイヤー",
+          "description": "トレイアイコンにホバーすると、アートワーク、前の曲、再生/一時停止、次の曲のコントロールが表示されます。"
+        },
+        "hideButtonText": {
+          "label": "ボタンテキストを非表示",
+          "description": "Windows: 通知のボタンにはアイコンのみを表示します。"
+        }
+      },
+      "playing": "再生中",
+      "buttons": {
+        "previous": "前へ",
+        "play": "再生",
+        "pause": "一時停止",
+        "next": "次へ"
+      }
     },
     "performance-improvement": {
       "description": "実験的スクリプトを有効にすることによってパフォーマンス改善します",
@@ -935,25 +1420,11 @@
       "menu": {
         "always-on-top": "常に最前面に表示",
         "hotkey": {
-          "label": "ホットキー",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "ホットキー"
-            },
-            "label": "ピクチャインピクチャを切り替えるためのホットキーを選択",
-            "title": "ピクチャインピクチャのホットキー"
-          }
+          "label": "ホットキー"
         },
         "save-window-position": "ウィンドウの位置を保存",
         "save-window-size": "ウィンドウのサイズを保存",
-        "use-native-pip": "ブラウザ標準のPiPを使用",
-        "prompt": {
-          "title": "ピクチャーインピクチャー",
-          "label": "ピクチャーインピクチャーのホットキーを設定",
-          "keybind-options": {
-            "hotkey": "ピクチャーインピクチャーを切り替えるホットキー"
-          }
-        }
+        "use-native-pip": "ブラウザ標準のPiPを使用"
       },
       "name": "ピクチャインピクチャ",
       "templates": {
@@ -961,10 +1432,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "ホットキー"
+          "label": "ホットキー",
+          "description": "ウィンドウがフォーカスされている間も動作します。"
         },
         "useNativePiP": {
-          "label": "ブラウザ標準のPiPを使用"
+          "label": "ブラウザ標準のPiPを使用",
+          "description": "動画のみをポップアップ表示します。オフにすると、コントロールを含むウィンドウ全体が縮小されます。"
         },
         "alwaysOnTop": {
           "label": "常に最前面に表示"
@@ -980,42 +1453,31 @@
     "playback-speed": {
       "description": "速く聴く、遅く聴く！曲のスピードをコントロールするスライダーを追加",
       "name": "再生速度",
-      "templates": {
-        "button": "速度"
-      },
       "menu": {
         "no-preserves-pitch": "ピッチ保持を無効にする"
-      }
+      },
+      "settings": {
+        "speed": {
+          "label": "速度"
+        },
+        "preservePitch": {
+          "label": "ピッチを維持",
+          "description": "オフ：レコードのように、速いほど音が高くなります。"
+        }
+      },
+      "title": "再生速度"
     },
     "precise-volume": {
       "description": "カスタムHUDとカスタマイズ可能な音量ステップで、マウスホイール/ホットキーを使って音量を正確にコントロールします",
       "menu": {
         "arrows-shortcuts": "ローカル矢印キー操作",
-        "custom-volume-steps": "カスタム音量ステップを設定",
-        "global-shortcuts": "グローバル ホットキー"
+        "open": "音量設定…"
       },
       "name": "正確な音量",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "音量を下げる",
-            "increase": "音量を上げる"
-          },
-          "label": "グローバルキーバインドを選択:",
-          "title": "グローバル 音量 キーバインド"
-        },
-        "volume-steps": {
-          "label": "音量の増減ステップを選択",
-          "title": "音量ステップ"
-        }
-      },
       "settings": {
         "steps": {
           "label": "音量ステップ"
         },
-        "arrows-shortcut": "矢印キーのショートカット",
-        "shortcut-up": "グローバルショートカット: 音量を上げる",
-        "shortcut-down": "グローバルショートカット: 音量を下げる",
         "arrowsShortcut": {
           "label": "矢印キーのショートカット"
         },
@@ -1024,25 +1486,30 @@
         },
         "volumeDown": {
           "label": "グローバルショートカット: 音量を下げる"
+        },
+        "wheel": {
+          "label": "プレイヤーをスクロールして音量を変更"
+        },
+        "showHud": {
+          "label": "音量を変更しながら表示"
+        },
+        "savedVolume": {
+          "label": "保存された音量"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "現在の品質: {{quality}}",
-            "message": "ビデオ品質を選択:",
-            "title": "ビデオ品質を選択:"
-          }
-        }
-      },
       "description": "ビデオオーバーレイのボタンを使用してビデオ品質を変更できるようにします",
       "name": "ビデオ品質チェンジャー",
       "renderer": {
         "quality-settings-button": {
           "label": "ビデオ品質チェンジャーを開きます"
         }
+      },
+      "popover": {
+        "heading": "品質",
+        "auto": "自動",
+        "unavailable": "このトラックでは利用できません"
       }
     },
     "scrobbler": {
@@ -1050,80 +1517,93 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "Last.fm の認証に失敗しました\n次の再起動までポップアップは非表示になります。",
             "title": "認証に失敗"
+          },
+          "not-authorized": {
+            "message": "Pear Desktop は Last.fm で認証されていません",
+            "detail": "Last.fm へのスクロブリングは、認証するまでオフのままでします。Last.fm のオプションをオフにしてから再度オンにすると、やり直せます。"
           }
-        },
-        "invalid-regex": {
-          "title": "正規表現が無効です",
-          "message": "{{line}} 行目の正規表現が無効です: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "Last.fm API 設定"
-        },
-        "listenbrainz": {
-          "token": "ListenBrainzユーザートークンを入力してください",
-          "api-root": "ListenBrainz API URL"
-        },
         "scrobble-alternative-artist": "代替アーティストを使用する",
         "scrobble-alternative-title": "代替タイトルを使用する",
         "scrobble-other-media": "他のメディアをScrobbleする",
         "regex-filters": "正規表現フィルター",
         "use-musicbrainz": "MusicBrainz を使用してメタデータを修正する",
-        "musicbrainz-email": "MusicBrainz 連絡先メールアドレス"
+        "musicbrainz-email": "MusicBrainz 連絡先メールアドレス",
+        "toggle-lastfm": "Last.fm を切り替え",
+        "toggle-listenbrainz": "ListenBrainz を切り替え",
+        "open-settings": "スクロブラー設定"
       },
       "name": "スクロブラー",
-      "prompt": {
-        "lastfm": {
-          "api-key": "Last.fm APIキー",
-          "api-secret": "Last.fm API シークレット"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "ListenBrainzのユーザートークンを入力してください:",
-            "title": "ListenBrainzトークン"
-          },
-          "api-root": {
-            "label": "ベース API URL を入力:",
-            "title": "ListenBrainz API URL"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "1 行に 1 つずつ正規表現を入力:"
-        },
-        "musicbrainz-email": {
-          "title": "MusicBrainz 連絡先メールアドレス",
-          "label": "MusicBrainz API 用のメールアドレスを入力:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "Last.fm API URL",
-        "musicbrainz-email-description": "MusicBrainz API の連絡先情報として使用されます。MusicBrainz のメタデータ修正に必要です"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "有効にすると、Last.fm のウィンドウが開き、Pear Desktop の認証が行われます。"
+        },
+        "lastfmSessionKey": {
+          "label": "Last.fm セッション",
+          "description": "認証後に記入されます。再度認証するには、ここをクリアしてください（例：別のアカウントを使用する場合）。"
+        },
+        "lastfmApiKey": {
+          "label": "Last.fm API キー"
+        },
+        "lastfmSecret": {
+          "label": "Last.fm API シークレット"
+        },
+        "lastfmApiRoot": {
+          "label": "Last.fm APIルート"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "ListenBrainzユーザートークン",
+          "description": "listenbrainz.org/settingsより。"
+        },
+        "listenbrainzApiRoot": {
+          "label": "ListenBrainz APIルート",
+          "description": "互換性のある自己ホストサーバーに変更してください。"
+        },
+        "scrobbleOtherMedia": {
+          "label": "他の動画もスクロブルする",
+          "description": "楽曲や公式ミュージックビデオだけでなく、ポッドキャストやユーザーアップロードもスクロブルします。"
+        },
+        "alternativeTitles": {
+          "label": "代替タイトルを使用",
+          "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063に代替タイトルがある場合（例：原題など）、それを優先します。"
+        },
+        "alternativeArtist": {
+          "label": "標準的なアーティスト名を使用",
+          "description": "トラックの最初のタグをアーティスト名として優先します（例：「DECO*27 & marasy」ではなく「DECO*27」）。"
+        },
+        "customRegexFilters": {
+          "label": "タイトルとアーティストのフィルター",
+          "description": "スクロブル前に、タイトルとアーティストの両方から正規表現が削除されます。コンパイルできない表現はスキップされます。"
+        },
+        "useMusicBrainz": {
+          "label": "MusicBrainzで確認",
+          "description": "MusicBrainzで楽曲を検索し、そのタイトルとアーティスト名でスクロブルします。結果はキャッシュされます。サーバーが遅くても、スクロブルが長時間保留されることはありません。"
+        },
+        "musicBrainzEmail": {
+          "label": "MusicBrainzの連絡先メールアドレス",
+          "description": "MusicBrainzはAPIユーザーに対し、連絡先アドレスで自己を特定するよう求めています。",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "Last.fmでPear Desktopを認可する"
       }
     },
     "shortcuts": {
       "description": "再生用のグローバル ホットキー (再生/一時停止/次/前) の設定、メディア キーをオーバーライドしてメディア OSD を無効にする、Ctrl/CMD + F による検索を有効にする、 メディアキーの Linux mpris サポートを有効にする、 上級ユーザー向けのカスタム ホットキー を可能にします",
       "menu": {
-        "override-media-keys": "メディアキーを上書き",
         "set-keybinds": "グローバルソングコントロールを設定する"
       },
       "name": "ショートカット (および MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "次",
-            "play-pause": "再生/一時停止",
-            "previous": "前の"
-          },
-          "label": "曲コントロールのグローバルキーバインドを選択:",
-          "title": "グローバル キーバインド"
-        }
-      },
       "settings": {
-        "global-keybinds": "グローバルキーバインド（アプリ全体で有効）",
-        "local-keybinds": "ローカルキーバインド（ウィンドウがフォーカスされている間のみ）",
         "playPause": {
           "label": "再生/一時停止"
         },
@@ -1143,19 +1623,39 @@
           "label": "前の"
         },
         "overrideMediaKeys": {
-          "label": "メディアキーを上書き"
+          "label": "メディアキーを上書き",
+          "description": "別のプレイヤーがキーを受け取る場合でも、再生/一時停止、次の曲/前の曲のキーはこのアプリを操作します。"
+        },
+        "volumeUp": {
+          "label": "音量を上げる"
+        },
+        "volumeDown": {
+          "label": "音量を下げる"
+        },
+        "like": {
+          "label": "現在のトラックを「いいね」"
+        },
+        "showWindow": {
+          "label": "ウィンドウを表示"
+        },
+        "dislike": {
+          "label": "現在のトラックを「低評価」"
+        },
+        "localLike": {
+          "label": "現在のトラックを「いいね」"
+        },
+        "localDislike": {
+          "label": "現在のトラックを「低評価」"
         }
+      },
+      "status": {
+        "not-registered": "{{keys}} を登録できませんでした（無効または他のアプリで使用中）"
       }
-    },
-    "skip-disliked-songs": {
-      "description": "低評価と表示された曲をスキップします",
-      "name": "低評価曲をスキップ"
     },
     "skip-silences": {
       "description": "曲の無音区間を自動でスキップ",
       "name": "無音区間をスキップ",
       "settings": {
-        "only-skip-beginning": "トラックの先頭の無音のみスキップする",
         "onlySkipBeginning": {
           "label": "トラックの先頭の無音のみスキップする"
         }
@@ -1165,7 +1665,6 @@
       "description": "イントロ/アウトロなどの音楽以外の部分や、曲が再生されていないミュージック ビデオの部分を自動的にスキップします",
       "name": "SponsorBlock",
       "settings": {
-        "categories": "スキップするセグメント",
         "category": {
           "sponsor": "スポンサー",
           "intro": "イントロ",
@@ -1174,27 +1673,45 @@
           "selfpromo": "自己宣伝",
           "music_offtopic": "音楽以外のセクション"
         },
-        "api-url": "API URL",
         "sponsor": {
-          "label": "スポンサー"
+          "label": "スポンサー",
+          "description": "有料プロモーション。"
         },
         "intro": {
-          "label": "イントロ"
+          "label": "イントロ",
+          "description": "幕間とイントロアニメーション。"
         },
         "outro": {
-          "label": "アウトロ"
+          "label": "アウトロ",
+          "description": "エンドカードとクレジット。"
         },
         "interaction": {
-          "label": "インタラクションのリマインダー"
+          "label": "インタラクションのリマインダー",
+          "description": "「いいねとチャンネル登録を」"
         },
         "selfpromo": {
-          "label": "自己宣伝"
+          "label": "自己宣伝",
+          "description": "グッズ、寄付、紹介。"
         },
         "music_offtopic": {
-          "label": "音楽以外のセクション"
+          "label": "音楽以外のセクション",
+          "description": "ミュージックビデオ内のトーク、コント、イントロ。"
         },
         "apiURL": {
-          "label": "API URL"
+          "label": "API URL",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "予告とまとめ",
+          "description": "今後の予告。"
+        },
+        "filler": {
+          "label": "余計な脱線",
+          "description": "話題から逸れたジョークや脱線。"
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "プログレスバーにセグメントを表示",
+          "description": "取得したセグメントをシークバーに描画し、カテゴリごとに色分けします。"
         }
       }
     },
@@ -1205,217 +1722,6 @@
         "not-found": "⚠️ この曲の歌詞は見つかりませんでした。"
       },
       "menu": {
-        "convert-chinese-character": {
-          "label": "中国語の文字を変換",
-          "submenu": {
-            "disabled": {
-              "label": "無効",
-              "tooltip": "中国語の文字変換を無効化"
-            },
-            "simplified-to-traditional": {
-              "label": "簡体字から繁体字",
-              "tooltip": "簡体字中国語を繁体字中国語に変換"
-            },
-            "traditional-to-simplified": {
-              "label": "繁体字から簡体字",
-              "tooltip": "繁体字中国語を簡体字中国語に変換"
-            }
-          },
-          "tooltip": "中国語の文字を繁体字または簡体字に変換"
-        },
-        "default-text-string": {
-          "label": "デフォルトの歌詞間の文字",
-          "tooltip": "歌詞と歌詞の間に使用するデフォルトの文字を選択してください"
-        },
-        "line-effect": {
-          "label": "歌詞表示のエフェクト",
-          "submenu": {
-            "fancy": {
-              "label": "ファンシー",
-              "tooltip": "現在の行にアプリのような大きなエフェクトを使う"
-            },
-            "focus": {
-              "label": "フォーカス",
-              "tooltip": "現在の行だけを白くする"
-            },
-            "offset": {
-              "label": "オフセット",
-              "tooltip": "オフセットを現在の行の右側にする"
-            },
-            "scale": {
-              "label": "サイズ",
-              "tooltip": "現在の行のサイズ変更をする"
-            }
-          },
-          "tooltip": "現在の行に適用するエフェクトを選択"
-        },
-        "precise-timing": {
-          "label": "歌詞を完璧に同期させる",
-          "tooltip": "次の行の表示をミリ秒単位で計算する（パフォーマンスに若干の影響を与える可能性があります）"
-        },
-        "preferred-provider": {
-          "label": "優先プロバイダー",
-          "none": {
-            "label": "なし",
-            "tooltip": "指定医療機関なし"
-          },
-          "tooltip": "使用するデフォルトプロバイダを選択してください"
-        },
-        "romanization": {
-          "label": "ローマ字歌詞",
-          "tooltip": "歌詞が異なる言語で書かれている場合は、ラテン語バージョンを表示するようにしてください。"
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "歌詞が不正確でも表示する",
-          "tooltip": "曲が見つからなかった場合、プラグインは別の検索クエリで再試行します。\nただし、再試行の結果は正確でない可能性があります。"
-        },
-        "show-time-codes": {
-          "label": "タイムコードを表示",
-          "tooltip": "歌詞の横にタイムコードを表示"
-        },
-        "lyrics-font-size": {
-          "label": "歌詞のフォントサイズ",
-          "submenu": {
-            "small": {
-              "label": "小",
-              "tooltip": "よりコンパクトな歌詞サイズを使用"
-            },
-            "medium": {
-              "label": "中",
-              "tooltip": "バランスの取れた歌詞サイズを使用"
-            },
-            "large": {
-              "label": "大",
-              "tooltip": "元の大きい歌詞サイズを使用"
-            }
-          },
-          "tooltip": "歌詞テキストの大きさを選択"
-        },
-        "translation": {
-          "label": "歌詞の翻訳",
-          "tooltip": "歌詞を翻訳し、翻訳結果を行ごとに表示します。",
-          "enabled": {
-            "label": "翻訳を有効にする",
-            "tooltip": "各原文の歌詞の下に翻訳行を表示します。"
-          },
-          "provider": {
-            "label": "プロバイダー",
-            "tooltip": "翻訳に使用するサービス。"
-          },
-          "target-language": {
-            "label": "目標言語",
-            "tooltip": "歌詞を翻訳する言語。",
-            "options": {
-              "auto": "Follow app language",
-              "zh-CN": "简体中文",
-              "zh-TW": "繁體中文",
-              "en": "English",
-              "ja": "日本語",
-              "ko": "한국어",
-              "fr": "Français",
-              "de": "Deutsch",
-              "es": "Español",
-              "pt-BR": "Português (Brasil)",
-              "pt-PT": "Português (Portugal)",
-              "it": "Italiano",
-              "nl": "Nederlands",
-              "ru": "Русский",
-              "uk": "Українська",
-              "pl": "Polski",
-              "tr": "Türkçe",
-              "ar": "العربية",
-              "he": "עברית",
-              "fa": "فارسی",
-              "hi": "हिन्दी",
-              "bn": "বাংলা",
-              "ur": "اردو",
-              "ta": "தமிழ்",
-              "te": "తెలుగు",
-              "mr": "मराठी",
-              "id": "Bahasa Indonesia",
-              "ms": "Bahasa Melayu",
-              "vi": "Tiếng Việt",
-              "th": "ไทย",
-              "fil": "Filipino",
-              "sw": "Kiswahili",
-              "sv": "Svenska",
-              "no": "Norsk",
-              "da": "Dansk",
-              "fi": "Suomi",
-              "cs": "Čeština",
-              "ro": "Română",
-              "hu": "Magyar",
-              "el": "Ελληνικά",
-              "bg": "Български",
-              "sr": "Српски",
-              "hr": "Hrvatski",
-              "sk": "Slovenčina",
-              "lt": "Lietuvių"
-            }
-          },
-          "configure": {
-            "label": "APIキーとモデルを設定...",
-            "tooltip": "プロバイダー固有の翻訳オプションを設定します。"
-          },
-          "clear-cache": {
-            "label": "翻訳キャッシュをクリア",
-            "tooltip": "ディスクに保存されているすべてのキャッシュされた翻訳を削除します。"
-          },
-          "providers": {
-            "shared": {
-              "api-key": "APIキー",
-              "model": "モデル"
-            },
-            "openai-compatible": {
-              "name": "OpenAI互換",
-              "prompt-title": "OpenAI互換設定",
-              "prompt-label": "Ollamaを含むOpenAI互換サーバーを使用します（ベースURL http://127.0.0.1:11434/v1、APIモード auto または chat-completions）。",
-              "base-url": "ベースURL",
-              "api-mode": "APIモード (responses / auto / chat-completions)"
-            },
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-title": "Anthropic設定",
-              "prompt-label": "ネイティブのAnthropic Messages APIを使用します。"
-            },
-            "gemini": {
-              "name": "Google Gemini",
-              "prompt-title": "Gemini設定",
-              "prompt-label": "GoogleのGenerative Language API（generateContent）を使用します。"
-            },
-            "local-cli": {
-              "name": "ローカルCLI",
-              "prompt-title": "ローカルCLI設定",
-              "prompt-label": "ローカルでログインしたClaude Code、Codex、またはGemini CLIを使用します。コマンドとモデルは自動です。CLIは自身のログイン済みデフォルトを使用します。",
-              "engine": "ローカルCLI",
-              "engine-claude": "Claude Code",
-              "engine-codex": "コーデックス",
-              "engine-gemini": "Gemini CLI",
-              "command": "コマンド",
-              "timeout": "タイムアウト秒 (15-600)"
-            },
-            "google-translate": {
-              "name": "Google翻訳",
-              "prompt-title": "Google翻訳設定",
-              "prompt-label": "非公式の無料Google翻訳エンドポイントを使用します。APIキーは不要ですが、Googleがレート制限する場合があります。",
-              "host": "ホスト"
-            }
-          }
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "YTMの歌詞をプロキシなしで使用",
-          "tooltip": "YTMブラウズプロキシをスキップし、アプリの認証済みセッションを使用して\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063を直接呼び出します。ネットワークや地域が直接ブラウズ呼び出しを許可していると信頼できる場合に便利です。"
-        },
-        "show-custom-search-button": {
-          "label": "カスタム検索ボタンを表示",
-          "tooltip": "歌詞ピッカーに検索ボタンを表示し、現在の曲の検索クエリとアーティストを上書きできるようにする。"
-        },
-        "provider-priority": {
-          "tooltip": "プロバイダーはこの順序で試されます。現在の曲の歌詞がある最初のプロバイダーが採用されます。矢印で並べ替えられます。"
-        },
-        "prefer-synced": {
-          "tooltip": "歌詞がある最初のプロバイダーではなく、時間同期された歌詞があるリスト内の最初のプロバイダーを選びます。"
-        },
         "previous-provider": {
           "tooltip": "前のプロバイダー"
         },
@@ -1430,9 +1736,6 @@
         },
         "unstar-provider": {
           "tooltip": "このプロバイダーをこの曲に固定するのをやめます。"
-        },
-        "use-priority-list": {
-          "tooltip": "以下の順序でプロバイダーを試します。オフにすると歌詞に基づいて決定され、その曲に最適な歌詞を持つプロバイダーが採用されます。"
         }
       },
       "name": "歌詞を同期",
@@ -1440,31 +1743,385 @@
         "fetching": "取得中...",
         "normal": "歌詞を再取得"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - タイミングが合わないため、歌詞が同期されていない可能性があります。",
-        "inexact": "⚠️ - この曲の歌詞は正確ではないかもしれません",
-        "instrumental": "⚠️ - これは演奏のみの曲です"
-      },
       "settings": {
-        "precise-timing": "正確なタイミング",
-        "show-inexact": "不正確な歌詞を表示",
-        "show-time-codes": "タイムコードを表示",
-        "romanization": "歌詞をローマ字化",
-        "line-effect": "行エフェクト",
-        "effect": {
-          "fancy": "ファンシー",
-          "scale": "スケール",
-          "offset": "オフセット",
-          "focus": "フォーカス"
+        "preferredProvider": {
+          "label": "優先プロバイダー",
+          "description": "歌詞の豊富さが同じプロバイダー間のタイブレーク。タイプ順が優先されます。",
+          "options": {
+            "auto": "利用可能な最適なもの",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "同期歌詞を優先",
-        "provider-priority": "プロバイダーの優先順位",
-        "use-priority-list": "優先リストを使用"
-      }
+        "lineEffect": {
+          "label": "現在のライン効果",
+          "options": {
+            "fancy": "装飾的（発光）",
+            "scale": "スケール",
+            "offset": "オフセット",
+            "focus": "フォーカス（他をぼかす）"
+          }
+        },
+        "gapText": {
+          "label": "インストゥルメンタルブレイク",
+          "options": {
+            "dots": "アニメーションドット",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "カスタム"
+          }
+        },
+        "showTimeCodes": {
+          "label": "タイムコードを表示"
+        },
+        "offsetMs": {
+          "label": "タイミングオフセット",
+          "description": "正の値はラインをより早く表示します。"
+        },
+        "romanization": {
+          "label": "歌詞をローマ字化"
+        },
+        "convertChinese": {
+          "label": "漢字",
+          "options": {
+            "off": "そのまま保持",
+            "s2t": "簡体字 → 繁体字",
+            "t2s": "繁体字 → 簡体字"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "不完全一致でも歌詞を表示",
+          "description": "より緩い検索も試します。稀に曲の別バージョンと一致することがあります。"
+        },
+        "usePriorityList": {
+          "label": "プロバイダーの順序に従う",
+          "description": "最も質の高い結果の代わりに以下のリストを使用します。順序内で歌詞がある最初のプロバイダーが優先されます。プロバイダーは結果の品質（単語同期、時間同期、公式翻訳）によってランク付けされ、優先プロバイダーが同順位の場合の決定に使われます。"
+        },
+        "providerPriority": {
+          "label": "プロバイダーの順序",
+          "description": "順序に従う場合は上から下へ試され、それ以外の場合は同順位を解決するために使用されます。リストにないプロバイダーは最後に試されます。",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "正確な行のタイミング",
+          "description": "行をその行自身の終了時刻で終わらせます。オフにすると、次の行が始まるまでハイライトされた状態が維持され、タイミングが切り捨てられているプロバイダーでも滑らかに見えます。"
+        },
+        "lyricsFontSize": {
+          "label": "歌詞のサイズ",
+          "options": {
+            "small": "小",
+            "medium": "中",
+            "large": "大"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "カスタム検索を表示",
+          "description": "歌詞選択ウィンドウにあるボタンで、現在の曲について独自のタイトルとアーティストで検索できます。曲ごとに記憶されます。"
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "プロキシを使わない \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 の歌詞",
+          "description": "公開の閲覧プロキシを経由するのではなく、\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 自身の歌詞を直接取得します。オフにすると、まずプロキシにリクエストし、それが失敗した場合に直接リクエストにフォールバックします。"
+        },
+        "translationEnabled": {
+          "label": "歌詞を翻訳",
+          "description": "歌詞タブに表示される歌詞を翻訳し、必要に応じてアプリの API で翻訳できるようにします。"
+        },
+        "translationProvider": {
+          "label": "翻訳プロバイダー",
+          "options": {
+            "openai-compatible": "OpenAI 互換",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "ローカルCLI",
+            "google-translate": "Google翻訳"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "翻訳先言語",
+          "description": "デフォルトのアプリ言語です。すでにその言語で書かれた歌詞を翻訳すると、変更されずに返されます。",
+          "options": {
+            "auto": "アプリ言語",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "OpenAI互換のベースURL",
+          "description": "OpenAI互換のサーバーなら何でも利用可能です。/responsesと/chat/completionsがサポートされています。"
+        },
+        "openaiApiKey": {
+          "label": "APIキー"
+        },
+        "openaiModel": {
+          "label": "モデル"
+        },
+        "openaiApiMode": {
+          "label": "APIモード",
+          "options": {
+            "auto": "自動",
+            "responses": "Responses API",
+            "chat-completions": "チャット補完"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "Anthropic APIキー"
+        },
+        "anthropicModel": {
+          "label": "Anthropicモデル"
+        },
+        "geminiApiKey": {
+          "label": "Gemini APIキー"
+        },
+        "geminiModel": {
+          "label": "Geminiモデル"
+        },
+        "localCliEngine": {
+          "label": "ローカルCLI",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "コマンド",
+          "description": "実行するコマンド（デフォルト：エンジンのコマンド）。"
+        },
+        "localCliModel": {
+          "label": "モデル",
+          "description": "CLIに渡すオプションのモデル。"
+        },
+        "localCliTimeoutSeconds": {
+          "label": "タイムアウト"
+        },
+        "googleTranslateHost": {
+          "label": "Google 翻訳のホスト",
+          "description": "translate.google.co.jp のような地域ごとのホスト、または独自に用意した Google 翻訳のミラーサイト。"
+        },
+        "lyricsTypePriority": {
+          "label": "歌詞の種類の優先順位",
+          "description": "歌詞は以下の種類の順で選択されます：単語単位の結果が時間同期型に優先し、時間同期型がプレーンテキストブロックに優先します。同じ種類の歌詞を提供するプロバイダーは、プロバイダーの順序で選択されます。",
+          "options": {
+            "word": "単語単位",
+            "synced": "時間同期型",
+            "plain": "プレーンテキスト"
+          }
+        },
+        "lyricsStyle": {
+          "label": "歌詞のスタイル",
+          "description": "Apple Music は、アプリ独自の単語単位カラオケレンダラーで歌詞を描画します。行のエフェクトと歌詞のサイズは、標準スタイルにのみ適用されます。",
+          "options": {
+            "standard": "標準",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "カスタム区切りテキスト",
+          "description": "行に歌詞がない場合に上記の選択肢の代わりに表示されます。選択肢を維持するには空欄のままにしてください。",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "日本語"
+        },
+        "romanizeKorean": {
+          "label": "韓国語"
+        },
+        "romanizeChinese": {
+          "label": "中国語"
+        },
+        "romanizeThai": {
+          "label": "タイ語"
+        },
+        "romanizeBengali": {
+          "label": "ベンガル語"
+        },
+        "romanizeHindi": {
+          "label": "ヒンディー語"
+        },
+        "romanizeArabic": {
+          "label": "アラビア語"
+        },
+        "romanizeHebrew": {
+          "label": "ヘブライ語"
+        },
+        "romanizeCyrillic": {
+          "label": "キリル文字"
+        },
+        "romanizationMigrated": {
+          "label": "ローマ字設定が移行されました"
+        },
+        "romanizeTamil": {
+          "label": "タミル語"
+        },
+        "romanizeTelugu": {
+          "label": "テルグ語"
+        },
+        "romanizeKannada": {
+          "label": "カンナダ語"
+        },
+        "romanizeMalayalam": {
+          "label": "マラヤーラム語"
+        },
+        "romanizeGujarati": {
+          "label": "グジャラート語"
+        },
+        "romanizePunjabi": {
+          "label": "パンジャブ語"
+        },
+        "romanizeOdia": {
+          "label": "オリヤー語"
+        },
+        "romanizePersian": {
+          "label": "ペルシア語"
+        },
+        "romanizeUrdu": {
+          "label": "ウルドゥー語"
+        },
+        "romanizeGreek": {
+          "label": "ギリシャ語"
+        },
+        "romanizeArmenian": {
+          "label": "アルメニア語"
+        },
+        "romanizeGeorgian": {
+          "label": "ジョージア語"
+        },
+        "romanizationScripts": {
+          "label": "言語",
+          "description": "これらの文字で書かれた歌詞には、原文の下にローマ字表記の行が表示されます。",
+          "options": {
+            "ja": "日本語",
+            "ko": "韓国語",
+            "zh": "中国語",
+            "th": "タイ語",
+            "bn": "ベンガル語",
+            "hi": "ヒンディー語",
+            "ta": "タミル語",
+            "te": "テルグ語",
+            "kn": "カンナダ語",
+            "ml": "マラヤーラム語",
+            "gu": "グジャラート語",
+            "pa": "パンジャブ語",
+            "or": "オリヤー語",
+            "ar": "アラビア語",
+            "fa": "ペルシア語",
+            "ur": "ウルドゥー語",
+            "he": "ヘブライ語",
+            "el": "ギリシャ語",
+            "hy": "アルメニア語",
+            "ka": "ジョージア語",
+            "ru": "キリル文字"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "ローマ字表記言語が移行されました"
+        },
+        "convertJapanese": {
+          "label": "日本語文字",
+          "description": "Kuroshiroは漢字を辞書読みで置き換えます。名前や曖昧な単語は誤読される可能性があります。日本語辞書（約17 MB）は初回使用時にダウンロードされます。",
+          "options": {
+            "off": "そのままにする",
+            "hiragana": "漢字 → 平仮名",
+            "katakana": "漢字 → 片仮名"
+          }
+        }
+      },
+      "nothing-playing": "再生中の曲はありません",
+      "found": {
+        "words": "単語同期歌詞",
+        "synced": "同期歌詞",
+        "plain": "時間非同期の歌詞"
+      },
+      "picker": "歌詞プロバイダー",
+      "star": "この曲には常に{{provider}}を使用",
+      "custom-search": {
+        "open": "独自のタイトルとアーティストで検索",
+        "title": "タイトル",
+        "artist": "アーティスト",
+        "clear": "クリア",
+        "cancel": "キャンセル",
+        "submit": "検索"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "翻訳キャッシュをクリア",
+          "description": "ディスクに保存されているキャッシュされた翻訳をすべて削除します。",
+          "done": "{{count}}件のキャッシュされた翻訳が削除されました"
+        }
+      },
+      "resume": "現在の行に戻る",
+      "instrumental": "インストゥルメンタル"
     },
     "taskbar-mediacontrol": {
       "description": "Windowsタスクバーから再生をコントロール",
-      "name": "タスクバーメディアコントロール"
+      "name": "タスクバーメディアコントロール",
+      "pause": "一時停止",
+      "play": "再生",
+      "dislike": "低評価",
+      "like": "高評価"
     },
     "touchbar": {
       "description": "masOSユーザー向けにTouchBarウィジェットを追加",
@@ -1472,33 +2129,11 @@
     },
     "transparent-player": {
       "description": "アプリウィンドウを透明にする",
-      "menu": {
-        "opacity": {
-          "label": "不透明度",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
-        },
-        "type": {
-          "label": "タイプ",
-          "submenu": {
-            "acrylic": "アクリル",
-            "content": "コンテンツ",
-            "fullscreen-ui": "全画面表示の UI",
-            "mica": "マイカ(Mica)",
-            "none": "なし",
-            "tabbed": "タブ付き",
-            "under-page": "ページ下部",
-            "under-window": "ウィンドウ下部",
-            "window": "ウィンドウ"
-          }
-        }
-      },
       "name": "透明プレイヤー",
       "settings": {
-        "type-description": "ウィンドウの透明度に使用する背景マテリアル",
         "opacity": {
-          "label": "不透明度"
+          "label": "不透明度",
+          "description": "ウィンドウを通してデスクトップがどの程度見えるか"
         },
         "type": {
           "label": "タイプ",
@@ -1515,11 +2150,20 @@
             "none": "なし"
           }
         }
+      },
+      "menu": {
+        "settings": "透明なプレーヤー設定…"
       }
     },
     "tuna-obs": {
       "description": "OBSのプラグインTunaの統合",
-      "name": "Tuna OBS"
+      "name": "Tuna OBS",
+      "settings": {
+        "port": {
+          "label": "Tunaポート",
+          "description": "OBSにおけるTunaのウェブサーバーソースのポート。"
+        }
+      }
     },
     "unobtrusive-player": {
       "description": "曲の再生時にプレーヤーがポップアップしないようにする",
@@ -1527,29 +2171,11 @@
     },
     "video-toggle": {
       "description": "ビデオ/ソングモードを切り替えるボタンを追加します。オプションでビデオタブ全体を削除することもできます",
-      "menu": {
-        "align": {
-          "label": "位置",
-          "submenu": {
-            "left": "左",
-            "middle": "中央",
-            "right": "右"
-          }
-        },
-        "force-hide": "強制的にビデオタブを削除",
-        "mode": {
-          "label": "モード",
-          "submenu": {
-            "custom": "カスタム切り替え",
-            "disabled": "無効",
-            "native": "標準の切り替え"
-          }
-        }
-      },
       "name": "動画の切り替え",
       "templates": {
         "button-song": "曲",
-        "button-video": "動画"
+        "button-video": "動画",
+        "group": "表示"
       },
       "settings": {
         "mode": {
@@ -1569,36 +2195,154 @@
           }
         },
         "forceHide": {
-          "label": "強制的にビデオタブを削除"
+          "label": "強制的にビデオタブを削除",
+          "description": "キューと歌詞はプレイヤーページ全体を占めます。"
+        },
+        "hideVideo": {
+          "label": "ビデオの代わりにカバーアートを表示",
+          "description": "スイッチを使用すると記憶されます。"
         }
+      },
+      "menu": {
+        "open": "ビデオ切り替え設定…"
       }
     },
     "visualizer": {
       "description": "視覚効果(ビジュアライザー)をプレイヤーに追加します",
-      "menu": {
-        "visualizer-type": "ビジュアライザーの種類"
-      },
       "name": "視覚効果",
       "settings": {
         "preset": {
-          "label": "プリセット"
+          "label": "プリセット",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "ブレンド時間",
-        "effect": "エフェクト",
-        "accuracy": "精度",
-        "max-height": "最大高さ",
-        "max-size": "最大サイズ",
-        "line-width": "線の幅",
-        "color": "色",
-        "shadow-blur": "影のぼかし",
-        "shadow-color": "影の色",
-        "fade-side": "端のフェード",
-        "prettify": "整形",
-        "prettify-description": "バーを端に向かって細くする",
-        "dottify": "ドット化",
-        "dottify-description": "連続した線ではなくドットで描画する",
-        "horizontal-align": "水平方向の配置",
-        "vertical-align": "垂直方向の配置",
         "blendTimeInSeconds": {
           "label": "ブレンド時間"
         },
@@ -1612,13 +2356,15 @@
           "label": "線の幅"
         },
         "vudioColor": {
-          "label": "色"
+          "label": "色",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "影のぼかし"
         },
         "vudioShadowColor": {
-          "label": "影の色"
+          "label": "影の色",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "端のフェード"
@@ -1632,11 +2378,112 @@
           "description": "連続した線ではなくドットで描画する"
         },
         "vudioHorizontalAlign": {
-          "label": "水平方向の配置"
+          "label": "水平方向の配置",
+          "options": {
+            "left": "左",
+            "center": "中央",
+            "right": "右"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "垂直方向の配置"
+          "label": "垂直方向の配置",
+          "options": {
+            "top": "上",
+            "middle": "中央",
+            "bottom": "下"
+          }
+        },
+        "type": {
+          "label": "ビジュアライザー",
+          "options": {
+            "butterchurn": "Milkdrop (butterchurn)",
+            "bars": "バー",
+            "wave": "ウェーブ",
+            "vudio": "Vudio",
+            "wavy": "ウェービー",
+            "circles": "サークル",
+            "experimental": "実験的",
+            "spider-verse": "スパイダー・バース",
+            "disco-ball": "ディスコボール",
+            "snowfall": "雪",
+            "retro-bars": "レトロバー"
+          }
+        },
+        "songTitle": {
+          "label": "トラックが変更されたときにタイトルを表示"
+        },
+        "vudioEffect": {
+          "label": "エフェクト",
+          "options": {
+            "lighting": "ライティング",
+            "waveform": "波形",
+            "circlewave": "サークルウェーブ",
+            "circlebar": "円形バー"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "精度",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "アニメーション",
+          "description": "WaveアニメーションのJSONリスト（{ type, config }）。pear-desktopのものと同様：Cubes、Circles、Lines、Glob、Arcs、Flower、Square、Turntable、Wave、Shine。"
+        },
+        "wavyLineWidth": {
+          "label": "線の太さ"
+        },
+        "barsVariant": {
+          "label": "バリアント",
+          "options": {
+            "rgb": "RGB",
+            "accent": "アクセント",
+            "palette": "パレット",
+            "dancing-palette": "ダンシングパレット"
+          }
+        },
+        "barsBarWidth": {
+          "label": "バーの幅"
+        },
+        "barsGap": {
+          "label": "バーの間隔"
+        },
+        "circlesVariant": {
+          "label": "バリアント",
+          "options": {
+            "rgb": "RGB",
+            "accent": "アクセント",
+            "palette": "パレット",
+            "party": "パーティー",
+            "bubbles": "バブル",
+            "twice": "ツヴァイス",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "バリアント",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "感度"
         }
+      },
+      "menu": {
+        "settings": "ビジュアライザー設定"
       }
     },
     "audio-only": {
@@ -1650,10 +2497,17 @@
       },
       "name": "再生回復",
       "settings": {
-        "stall-timeout": "ストールタイムアウト",
-        "stall-timeout-description": "再生が進行しなくなってから復旧を試みるまでの時間",
-        "max-retries": "最大再試行回数",
-        "max-retries-description": "次のトラックにスキップするまでの復旧試行回数"
+        "stallTimeoutMs": {
+          "label": "停止検出タイムアウト",
+          "description": "再生が進行しなかった場合に再開するまでの時間。"
+        },
+        "maxRetries": {
+          "label": "スキップまでの再試行回数",
+          "description": "この回数回復を試みた後、トラックはスキップされます。1秒間正常に再生されるとカウンターはリセットされます。"
+        },
+        "logToConsole": {
+          "label": "コンソールにログを出力"
+        }
       }
     },
     "playlist-search": {
@@ -1684,10 +2538,6 @@
       "description": "検索ボックスで / を入力するとコマンドを実行できます。引数はオートコンプリートされます",
       "name": "検索コマンド",
       "settings": {
-        "open-keybind": "開くショートカット",
-        "open-keybind-description": "Electron 形式のアクセラレーター（例: CmdOrCtrl+/ または Alt+Space）",
-        "open-shortcut": "どこからでも検索ボックスを開く",
-        "open-shortcut-description": "Spotlight のように、検索ボックスをコマンドモードで呼び出します。もう一度押すと閉じます。",
         "openShortcut": {
           "label": "どこからでも検索ボックスを開く",
           "description": "Spotlight のように、検索ボックスをコマンドモードで呼び出します。もう一度押すと閉じます。"
@@ -1712,38 +2562,183 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "発音を表示",
         "includePronunciation": {
-          "label": "発音を表示"
+          "label": "発音を表示",
+          "description": "歌詞にローマ字表記がある場合は、その行を使用します。"
+        },
+        "maxLength": {
+          "label": "最大長",
+          "description": "メニューバーに表示される文字数。0 に設定するとタイトルが非表示になります。"
         }
+      },
+      "name": "ステータスバーの歌詞",
+      "description": "現在同期されている歌詞の行を macOS のメニューバーに表示します。同期された歌詞が必要です。",
+      "menu": {
+        "max-length": "最大長"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "マルチデバイスポップアップを閉じる",
       "description": "別のデバイスで再生が始まったときに表示される「このデバイスで聴く」ポップアップを自動で閉じます。"
     },
-    "memory-saver": {
-      "description": "ウィンドウが非表示の間、レンダラーのリソースキャッシュがしきい値を超えたらクリアします",
-      "name": "メモリセーバー",
+    "media-controls": {
+      "name": "メディアコントロール",
+      "description": "デスクトップのメディアウィジェットとキー（MPRIS）から再生を操作します。"
+    },
+    "tray": {
+      "name": "トレイアイコン",
+      "description": "システムトレイにある再生コントロールと現在のトラック。",
       "settings": {
-        "threshold": "キャッシュのしきい値",
-        "threshold-description": "ウィンドウが非表示の間、キャッシュの実際のメモリ使用量がこの値を超えたらキャッシュをクリアします",
-        "thresholdMB": {
-          "label": "キャッシュのしきい値",
-          "description": "ウィンドウが非表示の間、キャッシュの実際のメモリ使用量がこの値を超えたらキャッシュをクリアします"
+        "closeToTray": {
+          "label": "トレイに閉じる",
+          "description": "ウィンドウを閉じても、音楽はバックグラウンドで再生され続けます。"
+        },
+        "clickToToggle": {
+          "label": "クリックでウィンドウを切り替える"
+        },
+        "clickPlayPause": {
+          "label": "クリックで再生/一時停止"
+        },
+        "moveToCurrentDesktop": {
+          "label": "現在のデスクトップでウィンドウを表示"
+        },
+        "forceWhiteIcons": {
+          "label": "トレイアイコンを強制的に白く表示"
+        },
+        "clickAction": {
+          "label": "クリック時のアクション",
+          "description": "トレイアイコンをクリックしたときの実行内容。",
+          "options": {
+            "toggle": "ウィンドウを切り替える",
+            "play-pause": "再生または一時停止"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "クリック時のアクションが移行されました"
+        },
+        "showAtStartup": {
+          "label": "起動時にウィンドウを表示",
+          "description": "オフ：トレイに隠れて起動します（トレイアイコンプラグインが必要です。それ以外の場合は通常通りウィンドウが表示されます）。"
+        },
+        "startupMigrated": {
+          "label": "起動設定が移行されました"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "AI の不要な部分をスキップ",
+      "description": "キーワード、独自のリスト、コミュニティリストを使用して、AI が生成したトラックをスキップして非表示にします。",
+      "settings": {
+        "hideInPages": {
+          "label": "ページで非表示にする",
+          "description": "検索、ホーム、探索、ライブラリ、プレイリストでフラグが付けられたトラックを非表示にします。"
+        },
+        "reportFeedback": {
+          "label": "おすすめに「興味なし」を送信",
+          "description": "ホームと探索のカードにフラグを付けると、恒久的なフィードバックが送信されます。動作が遅く、機能が限られており、デフォルトではオフになっています。"
+        },
+        "communityList": {
+          "label": "コミュニティリストを使用",
+          "description": "ダウンロード済みのフラグ付きチャンネルとトラックのリストと一致します。"
+        },
+        "keywords": {
+          "label": "ブロックされたキーワード",
+          "description": "タイトルまたはチャンネル名にこれらの単語が丸ごと含まれているトラックをスキップします（例：「AI cover」）。",
+          "placeholder": "AI cover"
+        },
+        "userBlock": {
+          "label": "ブロックされたチャンネル",
+          "description": "常にフィルタリングされるチャンネル ID（UC…）、トラック ID、または正確なチャンネル名。",
+          "placeholder": "UC…、トラック ID、またはチャンネル名"
+        },
+        "userAllow": {
+          "label": "許可されたチャンネル",
+          "description": "チャンネルID（UC…）、トラックID、または決してフィルタリングされない正確なチャンネル名。これらはリストやキーワードよりも常に優先されます。",
+          "placeholder": "UC…、トラックID、またはチャンネル名"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "今すぐリストをダウンロード",
+          "description": "コミュニティリストを再度取得します。"
+        },
+        "clearCache": {
+          "label": "保存データをクリア",
+          "description": "保存されたリスト、最近のマッチング、フィードバック履歴を削除します。"
+        },
+        "showRecent": {
+          "label": "最近フィルタリングされたものを表示",
+          "description": "最新のマッチングとそのIDを、このプラグインのステータス行に表示します。"
+        },
+        "allowRecent": {
+          "label": "最新の最近のマッチングを許可",
+          "description": "「最近フィルタリングされたものを表示」の最新エントリを許可されたチャンネルに追加し、それを忘れさせます。"
+        },
+        "removeRecent": {
+          "label": "最新の最近のマッチングを忘れさせる",
+          "description": "「最近フィルタリングされたものを表示」の最新エントリを許可することなく削除します。"
+        }
+      },
+      "status": {
+        "downloading": "ダウンロード中…",
+        "none": "現在、リストは読み込まれていません。",
+        "summary": "読み込み済み：チャンネル {{channels}}、トラック {{tracks}}（リストの日付：{{date}}）。",
+        "recent-none": "まだ何もフィルタリングされていません。",
+        "recent": "最近フィルタリングされたもの（{{count}}）：{{entries}}",
+        "recent-unknown": "「{{id}}」は最近フィルタリングされたリストには含まれていません。",
+        "recent-allowed": "{{name}}（{{id}}）は許可されています。今後フィルタリングされることはありません。",
+        "recent-removed": "最近フィルタリングされたリストから {{name}} ({{id}}) を削除しました。",
+        "downloaded": "ダウンロード完了。{{summary}}",
+        "download-failed": "ダウンロードに失敗しました。以前のリストが保持されました（詳細はコンソールを参照）。",
+        "cache-cleared": "キャッシュがクリアされました。「今すぐリストをダウンロード」を押すまで（またはアプリを再起動するまで）、コミュニティリストは無効になります。"
+      }
+    },
+    "audio-track": {
+      "name": "オーディオトラック",
+      "description": "動画で再生されるオーディオトラックと、デフォルトで優先されるトラックを選択します。",
+      "settings": {
+        "preferOriginal": {
+          "label": "元の音声を優先",
+          "description": "トラックが選択されていない場合、自動吹き替えではないものを採用します。"
+        },
+        "audioTrack": {
+          "label": "オーディオトラック"
+        }
+      },
+      "menu": {
+        "label": "オーディオトラック…",
+        "automatic": "自動",
+        "message": "どのオーディオトラックを再生しますか？",
+        "prefer-original": "元の音声を優先"
+      },
+      "toast": {
+        "no-tracks": "この動画にはオーディオトラックが1つしかありません。"
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "オーディオトラックを選択…",
+          "description": "現在の動画のトラックを選択するか、「自動」に設定します。"
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "シャッフルを再開",
+      "description": "起動時に最後の曲を再開すると、キューを再度シャッフルします。",
+      "settings": {
+        "shuffled": {
+          "label": "キューがシャッフルされました"
+        }
+      }
+    },
+    "needs": {
+      "status": "{{plugins}} が必要です"
     }
   },
   "settings-ui": {
-    "name": "設定 UI",
-    "description": "サイドバーから開けるアプリ内設定パネルを追加します",
     "title": "設定",
     "settings": {
       "show-button": "サイドバーに設定項目を表示",
-      "show-button-description": "オフにするとサイドバーをすっきり保てます。設定はナビゲーション → 設定を開く からも開けます。",
-      "separate-window": "設定を常に別ウィンドウで開く",
-      "separate-window-description": "アプリ内パネルではなく、トレイ項目と同じように独立した設定ウィンドウを開きます。"
+      "separate-window": "設定を常に別ウィンドウで開く"
     },
     "search-placeholder": "設定を検索",
     "search-results": "検索結果",
@@ -1756,7 +2751,6 @@
     "later": "後で",
     "restart-pill": "要再起動",
     "restart-pill-hint": "再起動が必要です",
-    "refresh-options": "オプションを更新",
     "move-up": "上へ移動",
     "move-down": "下へ移動",
     "about": {
@@ -1800,23 +2794,62 @@
       },
       "about": {
         "label": "このアプリについて"
+      },
+      "performance": {
+        "label": "パフォーマンス"
       }
     },
     "groups": {
-      "updates-session": "アップデートとセッション",
-      "startup-language": "起動と言語",
       "interface": "インターフェース",
       "context-menu": "コンテキストメニュー",
-      "window-title": "ウィンドウ",
       "window": "ウィンドウ",
       "system": "システム",
       "network": "ネットワーク",
       "performance": "パフォーマンス",
       "configuration": "構成",
-      "updates": "アップデート"
+      "updates": "アップデート",
+      "startup": "起動",
+      "language": "言語",
+      "access": "アクセス",
+      "https": "HTTPS",
+      "blocklists": "ブロックリスト",
+      "automatic-downloads": "自動ダウンロード",
+      "programs": "プログラム",
+      "in-the-window": "ウィンドウ内",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "カスタム形式",
+      "lyrics": "歌詞",
+      "site-features": "サイト機能",
+      "equalizer": "イコライザー",
+      "advanced": "詳細設定",
+      "filters": "フィルター",
+      "translation": "翻訳",
+      "openai-compatible": "OpenAI互換",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "ローカルCLI",
+      "google-translate": "Google翻訳",
+      "wavy": "Wavy",
+      "bars": "バー",
+      "circles": "サークル",
+      "experimental": "実験的",
+      "disco-ball": "ディスコボール",
+      "shared-links": "共有リンク",
+      "mcp": "MCP",
+      "rendering": "レンダリング",
+      "theme": "テーマと色",
+      "general": "全般",
+      "ambilight": "Ambilight",
+      "romanization": "ローマ字表記",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "スクロブリング",
+      "background": "背景",
+      "memory": "メモリ"
     },
-    "stepper-decrement": "減らす",
-    "stepper-increment": "増やす",
     "flags": {
       "warning": "機能フラグは \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 独自の内部スイッチです。変更すると再生、レイアウト、アカウント機能が壊れる可能性があり、サポートの対象外です。上書きは変更したフラグのみ保持され、「元に戻す」で削除できます。",
       "search-placeholder": "フラグを検索",
@@ -1863,11 +2896,229 @@
       "theme-preset": "プリセット",
       "theme-variable-name": "変数",
       "theme-variable-value": "値",
-      "theme-variable-add": "変数を追加",
-      "performance-mode": "パフォーマンスモード",
-      "performance-mode-desc": "一部の視覚的な忠実度を犠牲にして、レンダリングの負荷を軽減します。",
-      "in-process-gpu": "GPUプロセスをアプリプロセスに統合する",
-      "in-process-gpu-desc": "実験的: プロセスを1つ節約しますが、GPUメモリがメインプロセスに移動し、ソフトウェアレンダリングにフォールバックする可能性があります。"
+      "theme-variable-add": "変数を追加"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "アプリを起動した際に、最後に再生した曲を開きます。"
+      },
+      "startingPage": {
+        "description": "アプリを起動したときに表示されるページで、最後に再生を中断した曲も表示されます。",
+        "options": {
+          "Home": "ホーム",
+          "Explore": "探索",
+          "New Releases": "新着リリース",
+          "Charts": "チャート",
+          "Moods & Genres": "気分とジャンル",
+          "Library": "ライブラリ",
+          "Playlists": "プレイリスト",
+          "Songs": "曲",
+          "Albums": "アルバム",
+          "Artists": "アーティスト",
+          "Subscribed Artists": "登録アーティスト",
+          "Uploads": "アップロード",
+          "Uploaded Playlists": "アップロードしたプレイリスト",
+          "Uploaded Songs": "アップロードした曲",
+          "Uploaded Albums": "アップロードしたアルバム",
+          "Uploaded Artists": "アップロードしたアーティスト",
+          "Mixed for you": "あなたのためにミックス"
+        }
+      },
+      "autoUpdates": {
+        "description": "新しいバージョンがリリースされたときに通知します。"
+      },
+      "hideMenu": {
+        "description": "Altキーを押して表示します。"
+      },
+      "appVisible": {
+        "label": "起動時にウィンドウを表示",
+        "description": "オフ：トレイに隠して起動します（Trayアイコンプラグインが必要です。それ以外の場合、ウィンドウは通常通り表示されます）。"
+      },
+      "disableHardwareAcceleration": {
+        "description": "動画やアニメーションがちらついたり、ウィンドウが黒いままになったりする場合は、これを試してください。"
+      },
+      "proxy": {
+        "description": "ユーザー名とパスワードが必要なプロキシについては、Proxyプラグインを使用してください。"
+      },
+      "enabled": {
+        "label": "APIサーバーを有効にする",
+        "description": "他のアプリがHTTPとWebSocketを介して再生を制御し、現在の曲を読み取れるようにします。"
+      },
+      "hostname": {
+        "description": "127.0.0.1はこのコンピュータからの接続のみを受け付けます。0.0.0.0はネットワークからの接続も受け付けます。"
+      },
+      "authorizedClients": {
+        "label": "許可されたクライアント",
+        "description": "APIを使用できるクライアントIDです。1つ削除すると、その権限が取り消されます。"
+      },
+      "secret": {
+        "label": "トークンシークレット",
+        "description": "アクセストークンを署名します。変更すると、すべてのクライアントのログアウトが発生します。空の場合に生成されます。"
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "プレイヤーバー",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063では、一部のユーザー向けに新しいプレイヤーバーを試しています。選択されなかったプレイヤーバーも動作しますが、「いいね」ボタンがありません。そのボタンは選択されたプレイヤーバーからのみ送信されます。",
+        "options": {
+          "": "サイトによる選択",
+          "classic": "クラシック",
+          "new": "新着"
+        }
+      },
+      "siteFlags": {
+        "label": "機能フラグのオーバーライド",
+        "description": "各エントリーは name=value の形式で、フラグを1つだけ指定してください。値は元の型（true/false、数値、テキスト、またはオブジェクト・リスト用のJSON）を保持します。未知の名前は無視されます。",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "ベータ版はmasterからローリングビルドを取得し、安定版はバージョン付きリリースを取得します。"
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com のリンクを通常のリンクに戻します。"
+      },
+      "stripSIFromSharedLinks": {
+        "description": "共有ダイアログでコピーされたリンクから YTM の追跡パラメータを削除します。"
+      },
+      "forceSmtc": {
+        "description": "Chromium のメディアセッションを、ネイティブのシステムメディアトランスポートコントロールに置き換えます。"
+      },
+      "useYtmIcons": {
+        "description": "ウィンドウ、トレイ、および「バージョン情報」の画像に、Pear Desktop ではなく YTM のロゴを使用します。"
+      },
+      "hideDislikeButton": {
+        "description": "非表示にできるのは、古いプレイヤーバーだけです。"
+      },
+      "hideVideoCaptions": {
+        "description": "プレイヤーのキャプションボタンを非表示にします。すでに表示されているキャプションは表示されたままです。"
+      },
+      "overrideUserAgent": {
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 に、これが Electron アプリではなく Chrome であることを伝えます。Google サインインでは、アプリは常に実際の状態として認識されます。"
+      },
+      "flags": {
+        "label": "より軽量な \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 インターフェース",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 のより重い画像、モーション、リストレンダリング機能をオフにします。ただし、ユーザーが設定したフラグは優先されます。"
+      },
+      "css": {
+        "label": "アニメーションと背景のぼかしを無効にする",
+        "description": "アニメーションとトランジションを抑制し、インターフェース全体の背景のぼかしをオフにするスタイルシートを注入します。"
+      },
+      "animations": {
+        "label": "メインスレッドでのアニメーション処理を軽減",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 がメインスレッドで実行しているレイアウトアニメーションを、開始直後に終了させます。"
+      },
+      "plugins": {
+        "label": "負荷の高いビジュアルプラグインをスキップ",
+        "description": "アンビエントモード、ナビゲーションバーのぼかし、ビジュアライザーのレンダラー部分は起動しません。これらの設定は保持されます。"
+      },
+      "showButton": {
+        "description": "サイドバーをすっきり保つためにこれをオフにしてください。設定は引き続き「オプション」＞「設定」および Ctrl/Cmd+, からアクセス可能です。"
+      },
+      "separateWindow": {
+        "description": "アプリ内パネルの代わりに、独立した設定ウィンドウを開きます。"
+      },
+      "removeBackdropBlur": {
+        "label": "設定画面の背景ぼかしを無効にする",
+        "description": "アプリ内設定パネルが開いている間、その背後のぼかしをオフにします。アプリ内の他のぼかし効果は引き続き動作します。"
+      },
+      "restartOnConfigChanges": {
+        "description": "アプリを再起動することで、設定の変更をすべて一度に適用します。ユーザーが手動で再起動するのを待つ必要はありません。"
+      },
+      "visualQuality": {
+        "label": "視覚効果の制限",
+        "description": "アンビエントグロウをより少ないサンプル数で15 fpsに、ビジュアライザーを30 fpsに制限します。視覚効果は維持されますが、詳細さが低下します。"
+      },
+      "lightAdblock": {
+        "label": "軽度の広告ブロック",
+        "description": "Do Not Trackによるネットワークブロックは維持しますが、ページのDOMを監視する装飾要素の非表示処理はスキップします。"
+      },
+      "disableHeavyObservers": {
+        "label": "背景のDOMウォッチャーを無効にする",
+        "description": "共有ダイアログのリンククリーニング、非アクティブ時のキープアライブプロンプト、非表示のコンテキストメニュー項目、トーストの自動閉じ、複数デバイスポップアップの閉じ処理で使用される常時動作のウォッチャーをオフにします。これらがオンになっている間、これらの機能は動作しなくなります。ただし、バックグラウンド再生の保護はどちらの状態でも維持されます。"
+      },
+      "backgroundThrottle": {
+        "label": "非表示時のスローストарт",
+        "description": "ウィンドウが非表示または最小化されている間、ページのタイマーとアニメーションフレームを遅くします。バックグラウンド連携の更新頻度も低下します。"
+      },
+      "ecoPolling": {
+        "label": "ポーリングの緩和",
+        "description": "サイレンス、クロスフェードのドリフト、再生状態、ページキューのチェック頻度を下げます。変更への反応に少し時間がかかる場合があります。"
+      },
+      "noLiveThemeWatch": {
+        "label": "起動時にのみテーマを読み込む",
+        "description": "テーマフォルダの変更を監視するのを停止します。テーマの変更は、次回起動時またはテーマを選択した後に適用されます。"
+      },
+      "aggressiveMemoryRelease": {
+        "label": "最小化時のメモリ解放",
+        "description": "ウィンドウがトレイに隠された場合だけでなく、最小化された場合にもページのデコード済み画像とフォントのキャッシュを解放します。"
+      },
+      "lowMemory": {
+        "label": "低メモリモードのクロスフェード",
+        "description": "次のトラックをメモリにバッファリングしません。代わりにクロスフェードの終盤部分をストリーミングします。切り替え時にカクつくことがあります。"
+      }
+    },
+    "sections-label": "設定セクション",
+    "show-config": "config.jsonを表示",
+    "restart-plugin-hint": "有効化/無効化は再起動後に適用されます",
+    "error-pill": "error",
+    "configure": "{{name}}を設定",
+    "enable": "{{name}}を有効化",
+    "add": "追加",
+    "remove": "{{item}}を削除",
+    "entry": "エントリ {{number}}",
+    "decrease": "{{label}}を減らす",
+    "increase": "{{label}}を増やす",
+    "shortcut-recording": "キーを押す…",
+    "shortcut-unset": "未設定",
+    "shortcut-hint": "クリックしてからキーの組み合わせを押してください。Backspaceでクリア、Escapeでキャンセルします。",
+    "open": "Pear Desktopの設定",
+    "open-hint": "Pear Desktopの設定 (Ctrl+,)",
+    "api-server-status": "{{address}}でリスニング中 · APIドキュメントは{{address}}/swagger",
+    "blocks": {
+      "tray": "トレイ",
+      "title-bar": "タイトルバー",
+      "api-server": "APIサーバー",
+      "updates": "アップデート",
+      "configuration": "設定",
+      "settings-menu": "設定メニュー"
+    },
+    "toggle-devtools": "開発者ツールを切り替える",
+    "language-sync": {
+      "label": "言語を同期",
+      "from": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065 から",
+      "to": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065 に"
+    },
+    "themes": {
+      "description": "テーマは themes ディレクトリ内のフォルダで、それぞれ theme.json マニフェストが含まれています。ここまたは Options › Theme から選択してください。",
+      "empty": "まだテーマフォルダがありません。themes フォルダに作成するか、CSS ファイルをインポートしてください。",
+      "js-blocked": "このテーマのスクリプトは、許可するまでブロックされています。テーマのスクリプトはアプリへの完全なアクセス権を持って実行されます。",
+      "allow": "スクリプトを許可",
+      "declined": "テーマのスクリプトの許可がありません。",
+      "author": "作成者：{{author}}",
+      "no-variables": "このテーマのパレットには編集可能な変数がありません。"
+    },
+    "plugin-categories": {
+      "playback": "再生",
+      "audio": "オーディオ",
+      "interface": "インターフェース",
+      "lyrics": "歌詞",
+      "integrations": "連携",
+      "system": "システム",
+      "other": "その他"
+    },
+    "boot-failed": {
+      "title": "設定の読み込みに失敗しました",
+      "message": "設定ウィンドウを起動できませんでした: {{error}}",
+      "reload": "再読み込み"
+    },
+    "audio-device": {
+      "system-default": "システムのデフォルト",
+      "unnamed": "出力 {{number}}",
+      "refresh": "デバイスを更新"
     }
   }
 }

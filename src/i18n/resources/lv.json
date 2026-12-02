@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "Problēma ielādēt plaginu {{pluginName}}::{{contextName}}",
-        "executed-at-ms": "Plagins {{pluginName}}::{{contextName}} ielādējās par{{ms}}ms",
-        "initialize-failed": "Kļūda inicializējot plaginu \"{{pluginName}}\"",
-        "load-all": "Ielādē visus plaginus",
-        "load-failed": "Kļūda ielādējot plaginu \"{{pluginName}}\"",
-        "loaded": "Plagins \"{{pluginName}}\" ielādēts",
-        "unload-failed": "Kļūda izlādējot plaginu \"{{pluginName}}\"",
-        "unloaded": "Plagins \"{{pluginName}}\" izlādēts"
-      }
-    }
-  },
   "language": {
     "code": "lv",
     "local-name": "Latviešu",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "Lejupielāde pabeigta. DevTools atvērts"
-      },
-      "i18n": {
-        "loaded": "i18n ielādēts"
-      },
-      "second-instance": {
-        "receive-command": "Saņemta komanda pāri protokolam: \"{{command}}\""
-      },
-      "theme": {
-        "css-file-not-found": "CSS fails \"{{cssFile}}\" neeksistē, ignorējas"
-      },
       "unresponsive": {
         "details": "Lietotne neatbild\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "Iztīra lietotnes kešu"
-      },
-      "window": {
-        "tried-to-render-offscreen": "Logs mēģināja atvērties ārpuss ekrāna barjeriem, loga izmērs={{windowSize}}, ekrāna izškirtspēja={{displaySize}}, pozīcija={{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "Vēlāk",
           "restart-now": "Restartēt Tagad"
-        },
-        "detail": "Restartējiet lietotni lai aktivizētu plaginu {{pluginName}}",
-        "message": "{{pluginName}} pieprasa restartēšanu",
-        "title": "Vajadzīga restartēšana"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "Atvainojamies par neērtībām! Lūdzu izvēlaties ko darīt:",
         "message": "Lietotne neatbild",
-        "title": "Logs neatbild",
-        "details": "Iemesls: {{error}}"
+        "title": "Logs neatbild"
       },
       "update-available": {
         "buttons": {
           "disable": "Izslēgt atjauninājumus",
-          "download": "Lejupielādēt",
-          "ok": "OK"
+          "ok": "OK",
+          "install": "Lejupielādēt un instalēt",
+          "release": "Skatīt versiju"
         },
         "detail": "Jauna versija ir pieejama, un var tikt lejupielādēta šeit {{downloadLink}}",
         "message": "Pieejama jauna versija",
@@ -98,6 +63,24 @@
         "detail": "Pārslēgšanās atpakaļ var atiestatīt dažus iestatījumus: pāreja no jaunākas versijas uz vecāku neveic migrācijas un var atstāt jaunākos iestatījumus nelasāmus.",
         "confirm": "Pārslēgties uz stabilo",
         "cancel": "Atcelt"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "Pārstartēt tagad",
+          "later": "Vēlāk"
+        },
+        "title": "Atjauninājums lejupielādēts",
+        "message": "Versija {{version}} ir lejupielādēta.",
+        "detail": "Pārstartējiet lietotni, lai instalētu atjauninājumu."
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "Labi",
+          "release": "Skatīt versiju"
+        },
+        "title": "Atjauninājuma lejupielāde neizdevās",
+        "message": "Atjauninājumu nevarēja lejupielādēt.",
+        "detail": "Atjauninājumu varat lejupielādēt manuāli no GitHub versiju lapas."
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "Atgriezties",
           "go-forward": "Uz priekšu",
           "quit": "Iziet",
-          "restart": "Restartēt lietotni",
-          "open-settings": "Atvērt iestatījumus"
+          "restart": "Restartēt lietotni"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "Iestatīt proxy",
                 "prompt": {
-                  "label": "Ievadiet Proxy adresi: (atstajiet tukšu lai izslēgtu)",
-                  "placeholder": "Piemērs: SOCKS5://127.0.0.1:9999",
-                  "title": "Iestatīt proxy"
+                  "placeholder": "Piemērs: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "Ieslēgt DevTools",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "Vienmēr priekšā",
-          "auto-update": "Automātiski atjauninājumi",
           "hide-menu": {
-            "dialog": {
-              "message": "Izvēlne tiks paslēpta kad palaidīsiet letotni atkal, izmantojiet [Alt] lai parādīt to (vai [`] ja izmantojiet lietotnes iekšējo izvēlni)",
-              "title": "Izvēlnes paslepšana ieslēgta"
-            },
             "label": "Paslēpt izvēlni"
           },
           "language": {
-            "dialog": {
-              "message": "Valoda tiks pamainīta pēc restartēšanas",
-              "title": "Valoda pamainīta"
-            },
-            "label": "Valoda",
-            "submenu": {
-              "to-help-translate": "Gribat palīdzēt ar tulkošanu? Spiežat šeit",
-              "sync": {
-                "label": "Sinhronizēt valodu",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "No \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Uz \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "Valoda nav mainīta",
-                    "message": "Valoda vai lokalizācija lietotnē vēl nav pieejama."
-                  }
-                }
-              }
-            }
+            "label": "Valoda"
           },
           "resume-on-start": "Turpināt pēdējo dziesmu kad lietotne palaižas",
           "single-instance-lock": "Liegums palaists vairākas lietotnes",
@@ -175,24 +130,11 @@
             "label": "Sākuma lapa",
             "unset": "Nav iestatīts"
           },
-          "tray": {
-            "label": "Minimizēt uz teknīti",
-            "submenu": {
-              "disabled": "Izslēgts",
-              "enabled-and-hide-app": "Teknīte ieslēgta, paslēpt lietotnes logu",
-              "enabled-and-show-app": "Ielsēgts un rādīt lietotni",
-              "play-pause-on-click": "Atskaņot/Pauzēt piespiežot",
-              "move-to-current-desktop": "Rādot pārvietot uz pašreizējo virtuālo darbvirsmu",
-              "force-white-icons": "Piespiediet baltu ikonu lietošanu"
-            }
-          },
           "visual-tweaks": {
-            "label": "Vizuāli Iestatījumi",
             "submenu": {
               "custom-window-title": {
                 "label": "Pielāgots loga nosaukums",
                 "prompt": {
-                  "label": "Ievadiet pielāgotu loga nosaukumu: (atstājiet tukšu, lai atspējotu)",
                   "placeholder": "Piemērs: Pear mūzika"
                 }
               },
@@ -205,14 +147,6 @@
               },
               "remove-upgrade-button": "Noslēpt Premium pogu",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Atcelt",
-                    "remove": "Noņemt"
-                  },
-                  "remove-theme": "Vai tiešām, gribat noņemt šo lietotāj tēmu?",
-                  "remove-theme-message": "Šis noņems lietotāja tēmu"
-                },
                 "label": "Tēma",
                 "submenu": {
                   "import-css-file": "Importēt CSS failu",
@@ -221,7 +155,6 @@
                     "label": "Krāsas"
                   },
                   "presets": {
-                    "label": "Sagataves",
                     "default": "Noklusējums",
                     "custom": "Pielāgots"
                   },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "Atjauninājumi",
-            "check": "Pārbaudīt atjauninājumus",
             "auto-update": "Automātiski pārbaudīt atjauninājumus",
             "channel": {
               "label": "Atjauninājumu kanāls",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "Koplietotās saites",
             "submenu": {
               "strip-music": "Noņemt 'music.'",
               "strip-si": "Noņemt '&si='"
             }
-          }
+          },
+          "keep-shuffle": "Turpināt jauktu atskaņošanu",
+          "settings": "Iestatījumi"
         }
       },
       "plugins": {
-        "enabled": "Ieslēgts",
-        "label": "Plagini",
-        "new": "JAUNS"
+        "label": "Plagini"
       },
       "view": {
         "label": "Skats",
@@ -282,7 +212,8 @@
       "like": "Patīk",
       "dislike": "Nepatīk",
       "unlike": "Atšķirībā no",
-      "undislike": "Nepatīk"
+      "undislike": "Nepatīk",
+      "hide": "Slēpt logu"
     },
     "themes": {
       "consent": {
@@ -292,28 +223,26 @@
         "allow": "Palaist šo tēmu",
         "cancel": "Atcelt"
       }
+    },
+    "error-page": {
+      "message": "Nevar ielādēt {{applicationName}}… Vai internets ir atslēgts?",
+      "retry": "Mēģināt vēlreiz"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Ja reklāma atskaņojas, tad skaņa izlēdzas, un ātrums pārslēdzas uz 16x",
-      "name": "Reklāmu paātrinājums"
-    },
     "album-actions": {
       "description": "Pievieno Undislike, Dislike, Like, un Unlike pogas lai izdarītu to visām dziesmām Mūzikas sarakstā vai albumā",
-      "name": "Darbības ar Albumu"
+      "name": "Darbības ar Albumu",
+      "like": "Patikt visam",
+      "unlike": "Noņemt patīk no visa",
+      "dislike": "Neepatikt visam",
+      "undislike": "Noņemt visas negatīvās vērtējums",
+      "progress": "{{action}} ({{pending}} no {{total}})",
+      "loading": "Ielādējam pilno sarakstu… ({{loaded}} dziesmas)",
+      "too-long": "Saraksts ir pārāk garš, lai to pilnībā ielādētu. Ritiniet līdz beigām un mēģiniet vēlreiz."
     },
     "album-color-theme": {
       "description": "Iestata dinamisku motīvu un efektus, pamatojoties uz albuma krāsu paleti",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "Krāsu attiecība",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "Iespējot meklēšanas joslas tematiskošanu"
-      },
       "name": "Albuma krāsu tēma",
       "settings": {
         "ratio": {
@@ -322,62 +251,124 @@
         "enableSeekbar": {
           "label": "Iespējot meklēšanas joslas tematiskošanu"
         }
+      },
+      "menu": {
+        "open": "Albuma krāsu tēma…"
       }
     },
     "ambient-mode": {
       "description": "Pielieto apgaismojuma efektu, kas maigā krāsā atstaro video attēlu uz ekrāna fona",
+      "name": "Ambientais Režīms",
       "menu": {
-        "blur-amount": {
-          "label": "Izplūšanas itensitāte",
-          "submenu": {
-            "pixels": "{{blurAmount}} pikseļi"
-          }
-        },
-        "buffer": {
-          "label": "buferis",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "Caurspīdīgums",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "Ambient režīma iestatījumi"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "Pārejas plūdenums",
+          "description": "Cik ilgi ir vajadzīgs, lai mirdzums sekotu video."
         },
         "quality": {
-          "label": "Kvalitāte",
-          "submenu": {
-            "pixels": "{{quality}} pikseļi"
-          }
+          "label": "Kvalitāte"
         },
         "size": {
-          "label": "Izmērs",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "Izmērs"
+        },
+        "buffer": {
+          "label": "Kadru frekvence"
+        },
+        "opacity": {
+          "label": "Caurspīdīgums"
+        },
+        "blur": {
+          "label": "Izplūšana"
+        },
+        "fullscreen": {
+          "label": "Aizpildīt logu",
+          "description": "Ļaujiet video mirdzumam aptvert visu atskaņotāja lapu."
+        },
+        "extendSidebar": {
+          "label": "Izplest aiz sānjoslas",
+          "description": "Ļaujiet mirdzumam stiepties zem sānjoslas, nevis blakus tai, un atspējot sānjoslas fonu."
+        },
+        "style": {
+          "label": "Stils",
+          "description": "Izvēlieties, kā tiks attēlots apkārtējais apgaismojums.",
+          "options": {
+            "standard": "Standarta",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "Vienmērīga pāreja",
-          "submenu": {
-            "during": "Pa {{interpolationTime}} s"
+        "barDetection": {
+          "label": "Ignorēt melnas joslas",
+          "description": "Zīmējot ambilight, tiek izlaistas melnās letterbox un pillarbox joslas."
+        },
+        "brightness": {
+          "label": "Spožums"
+        },
+        "contrast": {
+          "label": "Kontrasts"
+        },
+        "saturation": {
+          "label": "Saturētība"
+        },
+        "theme": {
+          "label": "Tēma",
+          "description": "Tonis, kas tiek sajaukts ar ambilight, lai saglabātu lapas lasāmību.",
+          "options": {
+            "auto": "Automātiski",
+            "light": "Gaišs",
+            "dark": "Tums"
           }
         },
-        "use-fullscreen": {
-          "label": "Izmantot pilnekrāna režīmu"
+        "dimming": {
+          "label": "Izdzēšana",
+          "description": "Cik intensīvi tēmas tonis pārklāj ambilight."
+        },
+        "fadeStart": {
+          "label": "Izgaismošanās sākums",
+          "description": "Kur ambilight sāk izgaist uz lapas malām (100%: bez izgaismošanās)."
+        },
+        "fadeCurve": {
+          "label": "Izgaismošanās līkne",
+          "description": "Izgaismošanās forma uz lapas malām."
+        },
+        "fadeIn": {
+          "label": "Izgaismošanās ilgums"
+        },
+        "sync": {
+          "label": "Sinhronizācija",
+          "description": "Dekodēts: viens taimeris. Ekrāns: ekrāna atsvaidzināšana. Video: video pašu kadru atsaukumi.",
+          "options": {
+            "decoded": "Dekodēts",
+            "display": "Attēlot",
+            "video": "Video"
+          }
+        },
+        "energySaver": {
+          "label": "Ietaupi enerģiju statiskos video",
+          "description": "Pārslēdz atkārtotu zīmēšanu, kamēr video kadrs nemainās."
         }
-      },
-      "name": "Ambientais Režīms"
+      }
     },
     "amuse": {
       "description": "Pievieno {{applicationName}} atblastu priekš Amuse \"tagad spēlē\" no 6K Labs",
       "name": "Amuse",
       "response": {
         "query": "Amuse API serveris ir palaists. GET /query lai dabūtu dziesmas info."
+      },
+      "settings": {
+        "port": {
+          "label": "Porta numurs",
+          "description": "Amuse gaida 9863."
+        },
+        "hostname": {
+          "label": "Adrese, uz kuras klausīties",
+          "description": "127.0.0.1 ierobežo to ar šo datoru. Tukša vērtība vai 0.0.0.0 nozīmē klausīšanos uz visām adresēm, kā tas bija pear-desktop.",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "api-server": {
-      "description": "Pievieno API serveri lai kontrolētu atskaņotāju",
       "dialog": {
         "request": {
           "buttons": {
@@ -385,7 +376,8 @@
             "deny": "Aizliegt"
           },
           "message": "Vai atļaut {{ID}} ({{origin}}) piekļūt pie API?",
-          "title": "API autorizācijas pieprasījums"
+          "title": "API autorizācijas pieprasījums",
+          "detail": "Piekļuvi var atcelt API servera iestatījumos."
         }
       },
       "menu": {
@@ -407,17 +399,14 @@
           "label": "Ports"
         },
         "https": {
-          "label": "HTTPS un Sertifikāti",
           "submenu": {
             "cert": {
-              "dialogTitle": "Izvēlieties HTTPS sertifikāta failu",
               "label": "Sertifikāta fails (.crt/.pem)"
             },
             "enable-https": {
               "label": "Iespējot HTTPS"
             },
             "key": {
-              "dialogTitle": "Izvēlieties HTTPS privātās atslēgas failu",
               "label": "Privātās atslēgas fails (.key/.pem)"
             }
           }
@@ -426,76 +415,88 @@
           "label": "MCP serveris",
           "description": "Piedāvā v2 API kā MCP rīkus adresē /mcp. Izmanto tādu pašu autorizāciju kā pārējais API."
         }
-      },
-      "name": "API Serveris [BETA]",
-      "prompt": {
-        "hostname": {
-          "label": "Ievadiet hosta vārdu (piemēram 0.0.0.0) priekš API severa:",
-          "title": "Hosta vārds"
-        },
-        "port": {
-          "label": "Ievadiet portu priekš API servera:",
-          "title": "Ports"
-        }
-      },
-      "settings": {
-        "choose-file": "Izvēlēties failu…"
       }
     },
     "audio-compressor": {
       "description": "Pievieno saspiešanu pie audio (samazina skaļāko audio daļu skaļumu un palielina mīkstāko daļu skaļumu)",
       "name": "Audio saspiedējs",
       "menu": {
-        "auto-track-gain": "Automātisks celiņa pastiprinājums (pastiprina klusus celiņus)",
-        "maximum-gain": {
-          "label": "Maksimālais pastiprinājums"
+        "auto-track-gain": "Automātisks celiņa pastiprinājums (pastiprina klusus celiņus)"
+      },
+      "settings": {
+        "threshold": {
+          "label": "Slieksnis"
+        },
+        "ratio": {
+          "label": "Attiecība"
+        },
+        "knee": {
+          "label": "Locītis"
+        },
+        "attack": {
+          "label": "Uzbrukums"
+        },
+        "release": {
+          "label": "Atbrīvošanās"
+        },
+        "autoTrackGain": {
+          "label": "Izlīdzināt dziesmu skaļumu",
+          "description": "Pēc kompresijas pastiprināt klusas dziesmas līdz skaļumam, ko par tām ziņo YTM."
+        },
+        "maxTrackGainDb": {
+          "label": "Maksimālā pastiprināšana",
+          "description": "Nekad nepalielināt dziesmas skaļumu vairāk par šo vērtību."
         }
       }
     },
     "auth-proxy-adapter": {
       "description": "Atbalsts priekš proxy servisu autentifikācijas",
-      "menu": {
-        "disable": "Izslēgt Proxy Adapteri",
-        "enable": "Ieslēgt Proxy Adapteri",
-        "hostname": {
-          "label": "Hosta vārds"
-        },
-        "port": {
-          "label": "Ports"
-        }
-      },
       "name": "Autorizācijas Proxy Adapteris",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "Proksija adrese",
+          "description": "http://, https://, socks4:// vai socks5://. Piekļuves dati var būt arī adreses daļa.",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "Lietotājvārds"
+        },
+        "password": {
+          "label": "Parole"
+        },
+        "bypass": {
+          "label": "Apiešanas saraksts",
+          "description": "Ar komatu nošķirti hosti, kas savienojas tieši. <local> apzīmē parastus hosta nosaukumus, piemēram, localhost.",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "label": "Ievadiet hosta vārdu priekš lokālā proxy servera (nepieciešama restartēšana):",
-          "title": "Proxy hosta vārds"
+          "label": "Adaptera adrese",
+          "description": "Chromium nevar pieslēgties SOCKS starpniekserveriem, tāpēc Pear Desktop palaiž vietējo adapteri, kas to dara. Šeit tas uzklausa savienojumus."
         },
         "port": {
-          "label": "Ievadiet portu priekš lokālā proxy servera (nepieciešams restartēt):",
-          "title": "Proxy Ports"
+          "label": "Adaptera ports",
+          "description": "0 izvēlas brīvu portu."
         }
       }
     },
     "blur-nav-bar": {
       "description": "Taisa navigāzijas joslu caurspīdīgu un izplūdušu",
-      "name": "Izplūdusi Navigācijas Josla"
-    },
-    "bypass-age-restrictions": {
-      "description": "Apiet Music Player vecuma pārbaudi",
-      "name": "Apiet Vecuma Ierobežojumus"
+      "name": "Izplūdusi Navigācijas Josla",
+      "settings": {
+        "blur": {
+          "label": "Izplūšanas rādiuss"
+        },
+        "opacity": {
+          "label": "Fona caurspīdīgums"
+        }
+      }
     },
     "captions-selector": {
       "description": "Subtitru izvēlne priekš {{applicationName}} audio ceļiem",
-      "menu": {
-        "autoload": "Automātiski izvēlēties pēdējo izmantotos subtitrus",
-        "disable-captions": "Bez subtitriem pēc noklusējuma"
-      },
       "name": "Subtitru Izvēlne",
       "prompt": {
         "selector": {
-          "label": "Tekošā subtitru valoda: {{language}}",
-          "none": "Neviens",
-          "title": "Izvēlieties subtitru valodu"
+          "none": "Neviens"
         }
       },
       "templates": {
@@ -508,49 +509,55 @@
       },
       "settings": {
         "autoload": {
-          "label": "Automātiski izvēlēties pēdējo izmantotos subtitrus"
+          "label": "Automātiski izvēlēties pēdējo izmantotos subtitrus",
+          "description": "Ieslēdz izvēlēto valodu katram trekam, kurā tā ir pieejama."
         },
         "disableCaptions": {
           "label": "Bez subtitriem pēc noklusējuma"
+        },
+        "lastCaptionsCode": {
+          "label": "Izvēlētā valoda",
+          "description": "Valodas kods, kas tiek atcerēts, izvēloties subtitrus.",
+          "placeholder": "en"
         }
-      }
-    },
-    "compact-sidebar": {
-      "description": "Vienmēr iestatīt malējo paneli kompaktajā režīmā",
-      "name": "Kompakts malējais panelis"
+      },
+      "menu": {
+        "settings": "Subtitru iestatījumi"
+      },
+      "heading": "Subtitri"
     },
     "crossfade": {
       "description": "Maiga pāreja starp dziesmām",
-      "menu": {
-        "advanced": "Paplašināts"
-      },
       "name": "Maiga pāreja [BETA]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "Ieplūšanas ilgums (ms)",
-            "fade-out-duration": "Izplūšanas ilgums (ms)",
-            "fade-scaling": {
-              "label": "Pārejas stiprums",
-              "linear": "Lineārs",
-              "logarithmic": "Logaritmisks",
-              "equal-power": "Vienāda jauda"
-            },
-            "seconds-before-end": "Maigas pārejas N sekundes pirms beigām"
-          },
-          "title": "Maigas pārejas iestatījumi"
-        }
+      "menu": {
+        "options": "Pārejas iespējas"
       },
       "settings": {
-        "fade-in": "Ieplūdināšana",
-        "fade-out": "Izplūdināšana",
-        "seconds-before-end": "Sākt pirms beigām",
-        "fade-scaling": "Pārejas mērogošana",
-        "scaling": {
-          "linear": "Lineāra",
-          "logarithmic": "Logaritmiska"
+        "fadeInDuration": {
+          "label": "Iekļaušana"
         },
-        "seconds-before-end-description": "Sekundes pirms celiņa beigām, kurās sākas pāreja uz nākamo"
+        "fadeOutDuration": {
+          "label": "Izslēgšana"
+        },
+        "secondsBeforeEnd": {
+          "label": "Pāriet pie nākamās dziesmas",
+          "description": "Sekundes līdz beigām; tur notiek pāreja pie nākamās dziesmas."
+        },
+        "fadeScaling": {
+          "label": "Pārejas līkne",
+          "options": {
+            "linear": "Lineāra",
+            "logarithmic": "Logaritmiska (skaņa izklausās vienmērīga)",
+            "equalPower": "Vienāds jaudas līmenis (nav krituma starp dziesmām)"
+          }
+        },
+        "dynamicRange": {
+          "label": "Logaritmiskais diapazons"
+        },
+        "streamUrlOnly": {
+          "label": "Vienmēr izmantot straumes URL",
+          "description": "Nekad nelejupielādēt visu dziesmu atmiņā. Tā vietā pārlūks straumē to. Attiecas uz jaunielādētām dziesmām."
+        }
       }
     },
     "custom-output-device": {
@@ -561,8 +568,25 @@
       "name": "Pielāgota izvades ierīce",
       "prompt": {
         "device-selector": {
-          "label": "Izvēlieties izmantojamo izvades multivides ierīci",
           "title": "Izvēlieties izvades ierīci"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "Ierīču atlase atskaņotāja joslā"
+        },
+        "output": {
+          "label": "Izejas ierīce",
+          "description": "Ierīces nosaukums; izvēlieties to, nospiežot skaļruņa pogu atskaņotāja joslā. Ja lauks ir tukšs, tiks izmantota sistēmas noklusējuma ierīce.",
+          "placeholder": "Sistēmas noklusējums"
+        }
+      },
+      "system-default": "Sistēmas noklusējums",
+      "unnamed-output": "Izeja {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "Izvēlēties izejas ierīci…",
+          "description": "Atver ierīču sarakstu no atskaņotāja joslas."
         }
       }
     },
@@ -574,27 +598,20 @@
       "name": "Atspējot automātisku atskaņošanu",
       "settings": {
         "applyOnce": {
-          "label": "Iedarbojas tikai palaišanas brīdī"
+          "label": "Iedarbojas tikai palaišanas brīdī",
+          "description": "Pēc lietotnes palaišanas apturiet tikai pirmo dziesmu, pēc tam turpiniet atskaņošanu kā parasti."
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "Mēģināja pieslēgties jau ar aktīvu savienojumu",
         "connected": "Pieslēgts pie Discord",
         "disconnected": "Atslēgts no Discord"
       },
       "description": "Parādiet saviem draugiem ko jūs klausaties ar Rich Presence",
       "menu": {
-        "auto-reconnect": "Automātiska atkārtota pieslēgšanās",
         "clear-activity": "Attīrīt aktivitāti",
-        "clear-activity-after-timeout": "Attīrīt aktivitāti pēc taimauta",
-        "connected": "Pievienojies",
-        "disconnected": "Atvienojies",
-        "hide-duration-left": "Paslēpt cik palika laika",
-        "hide-github-button": "Paslēpt GitHub saites pogu",
         "play-on-application": "Atskaņot uz {{applicationName}}",
-        "set-inactivity-timeout": "Iestatīt neaktivitātes taimeru",
         "set-status-display-type": {
           "label": "Statusa teksts",
           "submenu": {
@@ -605,12 +622,6 @@
         }
       },
       "name": "Discord Rich Presence",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "Ievadiet neaktivitātes taimeru sekundēs:",
-          "title": "Iestatīt neaktivitātes taimeru"
-        }
-      },
       "settings": {
         "auto-reconnect": "Automātiski atkārtoti pievienoties",
         "activity-timeout-enabled": "Notīrīt statusu, kad pauzēts",
@@ -618,10 +629,12 @@
         "hide-github-button": "Paslēpt pogu “Skatīt GitHub”",
         "hide-duration-left": "Paslēpt atlikušo laiku",
         "autoReconnect": {
-          "label": "Automātiski atkārtoti pievienoties"
+          "label": "Automātiski atkārtoti pievienoties",
+          "description": "Automātiski atiestatīt savienojumu, kad Discord tiek palaists vai restartēts."
         },
         "activityTimeoutEnabled": {
-          "label": "Notīrīt statusu, kad pauzēts"
+          "label": "Notīrīt statusu, kad pauzēts",
+          "description": "Noņemt darbību, ja atskaņošana paliek apturēta."
         },
         "activityTimeoutSeconds": {
           "label": "Notīrīt pēc"
@@ -641,104 +654,436 @@
             "name": "Klausās {{applicationName}}",
             "state": "Klausos {mākslinieku}",
             "details": "Klausos {dziesmas nosaukums}"
+          },
+          "description": "Kā jūsu biedru saraksta statuss tiek parādīts pēc darbības veida norādīšanas."
+        },
+        "activityType": {
+          "label": "Darbības veids",
+          "options": {
+            "listening": "Klausās",
+            "playing": "Atskaņo",
+            "watching": "Skatās"
           }
+        },
+        "hideWhenPaused": {
+          "label": "Slēpt pauzes laikā"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "Attīrīt aktivitāti"
+          "label": "Attīrīt aktivitāti",
+          "description": "Noņemt darbību līdz nākamajai dziesmai vai līdz atskaņošanas atsākšanai."
+        },
+        "connect": {
+          "label": "Pieslēgties",
+          "description": "Pieslēgties Discord tagad, nevis gaidīt nākamo atkārtošanas mēģinājumu."
         }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "message": "Atvainojamies, lejupielāde neizdevās…",
-            "title": "Lejupielādes kļūda!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "detail": "({{playlistSize}}Dziesmas)",
-            "message": "Lejupielādē atskaņošanas sarakstu {{playlistTitle}}",
-            "title": "Lejupielāde sākta"
-          }
-        },
         "feedback": {
-          "conversion-progress": "Konvertēšana: {{percent}}%",
-          "converting": "Konvertēšana…",
-          "done": "Pabeigts: {{filePath}}",
-          "download-info": "Lejupielādē {{artist}} - {{title}}{{videoId}}",
-          "download-progress": "Lejupielāde: {{percent}}%",
-          "downloading": "Lejupielādē…",
-          "downloading-counter": "Notiek lejupielāde {{current}}/{{total}}…",
-          "downloading-playlist": "Atskaņošanas saraksta lejupielāde \"{{playlistTitle}}\" - {{playlistSize}} songs ({{playlistId}})",
-          "error-while-downloading": "Kļūda lejuplādējot \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Mape {{playlistFolder}} jau eksistē",
-          "getting-playlist-info": "Tiek iegūta atskaņošanas saraksta informācija…",
-          "loading": "Ielādē…",
-          "playlist-has-only-one-song": "Sarakstā ir tikai viena dziesma, tā tiek lejupielādēta uzreiz",
-          "playlist-id-not-found": "Neizdevās atrast atskaņošanas saraksta ID",
           "playlist-is-empty": "Atskaņošanas saraksts ir tukšs",
-          "playlist-is-mix-or-private": "Neizdevās iegūt atskaņošanas saraksta informāciju: pārliecinieties, ka tas nav privāts vai \"Jums izveidotā izlase\" saraksts.\n\n{{error}}",
-          "preparing-file": "Faila sagatavošana…",
-          "saving": "Saglabāšana…",
-          "trying-to-get-playlist-id": "Mēģinu iegūt atskaņošanas saraksta ID: {{playlistId}}",
-          "video-id-not-found": "Video nav atrasts",
-          "writing-id3": "Rakstam ID3 tegus…",
           "ffmpeg-missing": "FFmpeg netika atrasts. Instalējiet FFmpeg un pārliecinieties, ka `ffmpeg` ir jūsu PATH, lai lejupielādētu šajā formātā."
         }
       },
       "description": "Lejupielādē MP3/avota audio tieši no saskarnes",
       "menu": {
-        "choose-download-folder": "Izvēlieties lejupielādes mapi",
-        "download-finish-settings": {
-          "label": "Lejupielādēt pēc pabeigšanas",
-          "prompt": {
-            "last-percent": "Pēc x procentiem",
-            "last-seconds": "Pēdējās x sekundes",
-            "title": "Konfigurējiet lejupielādes laiku"
-          },
-          "submenu": {
-            "advanced": "Paplašināts",
-            "enabled": "Iespējots",
-            "mode": "Laika režīms",
-            "percent": "Procenti",
-            "seconds": "Sekundes"
-          }
-        },
         "download-playlist": "Lejupielādēt atskaņošanas sarakstu",
-        "presets": "Iepriekšiestatījumi",
-        "skip-existing": "Izlaist esošos failus"
+        "download-album": "Lejupielādēt albumu"
       },
       "name": "Lejupielādētājs",
-      "renderer": {
-        "can-not-update-progress": "Nevar atjaunināt progresu"
-      },
       "templates": {
         "button": "Lejupielādēt"
       },
       "settings": {
-        "finish-folder": "Mapīte pabeigtajām lejupielādēm",
-        "finish-folder-description": "Atstājiet neiestatītu, lai izmantotu iepriekš norādīto lejupielāžu mapi."
+        "format": {
+          "label": "Formāts",
+          "options": {
+            "mp3": "MP3 (vislabāk saderīgs)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (labākā kvalitāte attiecībā pret faila izmēru)",
+            "source": "Kā straumēts (bez konvertēšanas)",
+            "custom": "Pielāgots"
+          }
+        },
+        "template": {
+          "label": "Faila nosaukums",
+          "description": "yt-dlp izvades šablons, piemēram, %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "Ievietot albumus un atskaņošanas sarakstus atsevišķā mapē"
+        },
+        "skipExisting": {
+          "label": "Pārlaist dziesmas, kas jau lejupielādētas"
+        },
+        "squareCover": {
+          "label": "Apgraust vāka attēlu kvadrātveida formā"
+        },
+        "autoDownload": {
+          "label": "Lejupielādēt visu, ko klausos",
+          "description": "Saglabā katru dziesmu īsi pirms tās beigām."
+        },
+        "autoDownloadSeconds": {
+          "label": "…tik ilgi pirms beigām"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "yt-dlp programmas ceļš.",
+          "placeholder": "Atrasts automātiski"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "ffmpeg ceļš vai tā mapes ceļš; yt-dlp tam ir nepieciešams audio konvertēšanai.",
+          "placeholder": "Atrasts automātiski"
+        },
+        "downloadFolder": {
+          "label": "Lejupielādes mape",
+          "description": "Atstājiet tukšu, lai izmantotu lejupielāžu mapi, piemēram, pear-desktop.",
+          "placeholder": "Lejupielādes"
+        },
+        "playlistMaxItems": {
+          "label": "Dziesmu skaits vienā atskaņošanas sarakstā",
+          "description": "0 nozīmē, ka ierobežojuma nav."
+        },
+        "autoDownloadMode": {
+          "label": "Kad",
+          "options": {
+            "seconds": "Tuvojoties beigām",
+            "percent": "Kad daļa ir atskaņota"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…kad atskaņota šāda daļa"
+        },
+        "autoDownloadFolder": {
+          "label": "Mape šiem failiem",
+          "description": "Atstājiet tukšu, lai izmantotu lejupielāžu mapi.",
+          "placeholder": "Lejupielāžu mape"
+        },
+        "customArgs": {
+          "label": "ffmpeg argumenti",
+          "description": "Pārsūtāmi uz ffmpeg konvertēšanas laikā, piemēram, -b:a 320k.",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "Paplašinājums",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis vai wav; tukša vērtība saglabā straumēšanas formātu.",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "Lejupielādēt ar manu kontu",
+          "description": "Tā kā darīja pear-desktop, lejupielādes tagad var piekļūt privātajiem atskaņošanas sarakstiem, izvēlētajām dziesmām un vecuma ierobežotām dziesmām."
+        },
+        "engine": {
+          "label": "Lejupielādēt ar",
+          "description": "Iebūvētajam lejupielādētājam nav vajadzīga cita programma; dziesmām, kuras tas nevar iegūt, to pārņem yt-dlp. Pielāgotais formāts vienmēr izmanto yt-dlp.",
+          "options": {
+            "auto": "Vispirms iebūvētā programma, pēc tam yt-dlp",
+            "yt-dlp": "Tikai yt-dlp"
+          }
+        },
+        "lyrics": {
+          "label": "Pievienot dziesmu tekstus failiem",
+          "description": "Ja pieejams, izmanto synced-lyrics sniedzēju secību, pēc tam LRCLib. Tos pievieno tikai iebūvētais lejupielādētājs."
+        },
+        "lyricsFile": {
+          "label": "Arī saglabāt sinhronizēto dziesmu tekstu kā .lrc failu blakus dziesmai"
+        },
+        "archive": {
+          "label": "…pat tad, ja to faili ir pārdēvēti",
+          "description": "Atceras, kas no katras dziesmas tika lejupielādēts mapē, sarakstā tajā (yt-dlp lejupielāžu arhīvā)."
+        },
+        "replayGain": {
+          "label": "Pievienot ReplayGain tagus",
+          "description": "Izmēra katras dziesmas skaļumu, lai atskaņotāji varētu to izlīdzināt; audio saglabājas nemainīgs. Pieejams MP3 un Opus formātos ar iebūvēto lejupielādētāju."
+        },
+        "notifyWhenHidden": {
+          "label": "Paziņot, kad lejupielāde ir pabeigta, kamēr logs ir paslēpts"
+        },
+        "offline": {
+          "label": "Atskaņot lejupielādētās dziesmas bez interneta savienojuma",
+          "description": "Jūsu bibliotēkas lejupielāžu lapā lejupielādētās dziesmas var atskaņot bez interneta savienojuma (dziesmas, kuras saglabā iebūvētais lejupielādētājs). Kad šī opcija ir ieslēgta, platformas pašas Premium lejupielādes pārstāj darboties."
+        },
+        "exportFiles": {
+          "label": "Saglabāt dziesmas lejupielāžu mapē",
+          "description": "Izslēdzot, lejupielādētās dziesmas paliek lietotnē, kur lejupielāžu lapā tās var atskaņot bez interneta savienojuma, līdz tās eksportējat no lejupielāžu saraksta. Dziesmas, kuras var iegūt tikai ar yt-dlp, vienmēr tiek saglabātas mapē."
+        },
+        "showButton": {
+          "label": "Parādīt lejupielāžu ierakstu sānjoslā",
+          "description": "Izslēdziet šo opciju, lai saglabātu sānjoslu tīru; Ctrl/Cmd+J un lietotnes izvēlne joprojām atver lejupielādes."
+        },
+        "showPlayerButton": {
+          "label": "Parādīt lejupielādes pogu atskaņotāja joslā",
+          "description": "Izslēdziet šo opciju, lai slēptu pogu blakus atskaņotāja vadības elementiem; lejupielādes joprojām darbojas no lietotnes izvēlnes."
+        }
+      },
+      "errors": {
+        "starting": "lejupielādētājs joprojām tiek sākt",
+        "nothing-playing": "nekas netiek atskaņots",
+        "yt-dlp-not-found": "yt-dlp netika atrasts vietā “{{path}}”. Izlabojiet tā ceļu iestatījumos vai izdzēsiet to, lai yt-dlp tiktu lejupielādēts automātiski.",
+        "ffmpeg-broken": "yt-dlp nevar izmantot lejupielādēto ffmpeg.",
+        "unsupported": "{{tool}} šajā datorā nevar lejupielādēt automātiski. Instalējiet to paši un norādiet tā ceļu lejupielādētāja iestatījumos.",
+        "install-failed": "Neizdevās lejupielādēt {{tool}} ({{error}}).",
+        "offline": "Pārbaudiet interneta savienojumu un mēģiniet vēlreiz.",
+        "manual": "Mēģiniet vēlāk vai instalējiet {{tool}} paši un norādiet tā ceļu lejupielādētāja iestatījumos.",
+        "ffmpeg-not-usable": "yt-dlp nevar izmantot ffmpeg vietā “{{path}}”. Izlabojiet tā ceļu iestatījumos vai izdzēsiet to.",
+        "update-missing": "yt-dlp vēl nav lejupielādēts; tas notiek pirmajā reizē, kad tas ir nepieciešams.",
+        "update-external": "Šis yt-dlp ir no {{source}}; atjauniniet to tāpat, kā tas tika instalēts."
+      },
+      "setup": {
+        "extracting": "Izpako {{tool}}…",
+        "verifying": "Pārbauda {{tool}}…",
+        "downloading": "Lejupielādē {{tool}}… {{percent}}%",
+        "toast": "Lejupielādē {{tool}}, kas nepieciešams dziesmu saglabāšanai. Tas notiek tikai vienu reizi.",
+        "both-missing": "yt-dlp un ffmpeg nav instalēti; tie tiks lejupielādēti pirmajā reizē, kad lejupielādēsiet dziesmu.",
+        "missing": "{{tool}} nav instalēts; tas tiks lejupielādēts pirmajā reizē, kad lejupielādēsiet dziesmu.",
+        "source-configured": "iestatīts iestatījumos",
+        "source-system": "instalēts šajā datorā",
+        "source-managed": "lejupielādēts automātiski",
+        "ready": "Izmanto yt-dlp {{version}} ({{ytDlpSource}}) un ffmpeg ({{ffmpegSource}}).",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "iekļautais ffmpeg",
+        "fallback-ready": "ja tas neizdodas, pārņem yt-dlp ({{source}})",
+        "fallback-missing": "ja tas neizdodas, tiek lejupielādēts yt-dlp",
+        "ready-built-in": "Lejupielāde ar iekļauto lejupielādētāju, konvertēšana ar {{converter}}; {{fallback}}."
+      },
+      "progress": {
+        "converting": "Konvertē “{{title}}” – {{percent}}%",
+        "starting": "Sāk “{{title}}”",
+        "downloading": "Lejupielādē “{{title}}” – {{percent}}%",
+        "queued": "vēl {{count}} rindā"
+      },
+      "toast": {
+        "queued": "“{{title}}” pievienots rindā",
+        "cannot-download": "Nevar lejupielādēt: {{error}}",
+        "nothing-playing": "Atskaņojiet kaut ko, lai to lejupielādētu",
+        "cancelled": "Lejupielāde atcelta",
+        "failed": "Lejupielāde neizdevās: {{error}}",
+        "saved-many": "Saglabātas {{count}} dziesmas no “{{title}}”",
+        "saved": "Saglabāts “{{title}}”",
+        "show": "Parādīt",
+        "downloads": "Lejupielādes",
+        "cannot-export": "Nevar saglabāt mapē: {{error}}"
+      },
+      "labels": {
+        "album": "albums",
+        "playlist": "atskaņsaraksts"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "Atvērt lejupielāžu mapi"
+        },
+        "updateYtDlp": {
+          "label": "Atjaunināt yt-dlp",
+          "description": "Tagad pārbauda, vai ir pieejama jaunāka yt-dlp versija (kad lejupielādētājs to ir lejupielādējis)."
+        },
+        "cancel": {
+          "label": "Atcelt visas lejupielādes"
+        },
+        "openDownloads": {
+          "label": "Parādīt lejupielādes"
+        },
+        "chooseFolder": {
+          "label": "Izvēlēties lejupielāžu mapi",
+          "description": "Piedāvā izvēlēties mapi, nevis ievadīt tās ceļu."
+        },
+        "chooseFinishFolder": {
+          "label": "Izvēlēties automātisko lejupielāžu mapi",
+          "description": "Piedāvā izvēlēties mapi, kurā saglabājas automātiskās lejupielādes, nevis ievadīt tās ceļu."
+        }
+      },
+      "downloads": "Lejupielādes",
+      "popover": {
+        "show": "Parādīt mapē",
+        "time": {
+          "seconds": "{{count}} s",
+          "minutes": "{{count}} min",
+          "hours": "{{hours}} h {{minutes}} min"
+        },
+        "exporting": "Glabā lejupielāžu mapē…",
+        "export": "Glabāt lejupielāžu mapē"
+      },
+      "page": {
+        "queue": "Lejupielāžu rinda"
+      },
+      "queue": {
+        "count": "{{done}} no {{total}}",
+        "waiting": "Gaida",
+        "downloading": "Lejupielādē",
+        "paused": "Apstādināts",
+        "cancelled": "Lejupielāde atcelta",
+        "failed": "Lejupielāde neizdevās",
+        "all-done": "Visas lejupielādes pabeigtas",
+        "empty": "Vēl nekas nav lejupielādēts",
+        "failed-count": "{{count}} neizdevās",
+        "waiting-count": "{{count}} vēl rindā",
+        "view-all": "Skatīt visu",
+        "resume-all": "Turpināt visu",
+        "pause-all": "Apstādināt visu",
+        "resume": "Turpināt",
+        "pause": "Apstādināt",
+        "dismiss": "Aizvērt",
+        "collapse": "Slēpt lejupielādes",
+        "expand": "Parādīt lejupielādes",
+        "open-folder": "Atvērt mapi",
+        "legend": {
+          "download": "Lejupielādēt",
+          "convert": "Pēcapstrāde"
+        },
+        "retry-failed": "Atkārtot neveiksmīgo",
+        "resume-hint": "Turpināt",
+        "saved-one": "1 dziesma saglabāta",
+        "saved-many": "{{count}} dziesmas saglabātas",
+        "starting": "Sākšana",
+        "converting": "Pārveide",
+        "left": "{{time}} atlikušas",
+        "cancelled-short": "Atcelts",
+        "failed-short": "Neveiksmīgi",
+        "retry": "Atkārtot",
+        "remove": "Noņemt",
+        "cancel": "Atcelt",
+        "album": "Albums",
+        "playlist": "Atskaņošanas saraksts",
+        "finished": "{{count}} pabeigts",
+        "hide": "Slēpt",
+        "show-finished": "Parādīt",
+        "clear": "Notīrīt",
+        "in-app": "Lietotnē",
+        "cancel-list": "Atcelt “{{title}}”",
+        "downloading-title": "Lejupielādējam {{title}}"
       }
     },
     "equalizer": {
       "description": "Pievieno atskaņotājam ekvalaizeru",
       "menu": {
         "presets": {
-          "label": "Iepriekšiestatījumi",
           "list": {
             "bass-booster": "Basu pastiprinātājs"
           }
-        }
+        },
+        "bypass": "Apiet ekvalaizieri"
       },
-      "name": "Ekvalaizers"
+      "name": "Ekvalaizers",
+      "settings": {
+        "preset": {
+          "label": "Iepriekšiestatījums"
+        },
+        "preamp": {
+          "label": "Preamplifikators (vecā versija)"
+        },
+        "band32": {
+          "label": "32 Hz (vecā versija)"
+        },
+        "band64": {
+          "label": "64 Hz (vecā versija)"
+        },
+        "band125": {
+          "label": "125 Hz (vecā versija)"
+        },
+        "band250": {
+          "label": "250 Hz (vecā versija)"
+        },
+        "band500": {
+          "label": "500 Hz (vecā versija)"
+        },
+        "band1000": {
+          "label": "1 kHz (vecā versija)"
+        },
+        "band2000": {
+          "label": "2 kHz (vecā versija)"
+        },
+        "band4000": {
+          "label": "4 kHz (vecā versija)"
+        },
+        "band8000": {
+          "label": "8 kHz (vecā versija)"
+        },
+        "band16000": {
+          "label": "16 kHz (vecā versija)"
+        },
+        "filters": {
+          "label": "Papildu filtri (papildu iespējas)",
+          "description": "Biquad filtru JSON saraksts, kas paralēli pievienots diapazoniem tā, kā to darīja pear-desktop, piemēram, [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "Pietiekts",
+        "band-reset": "Diapazona atiestatīšana:",
+        "confirm-delete": "Dzēst šo iepriekšiestatījumu?",
+        "confirm-replace": "Iepriekšiestatījums ar šādu nosaukumu jau pastāv. Vai to aizstāt?",
+        "curve-help": "Velciet: frekvence / pastiprinājums · Velciet, nospiežot Shift: Q · Divreiz noklikšķiniet: atiestatīt diapazonu",
+        "curve-label": "Ekvalizatora līknes priekšskats",
+        "custom": "Pielāgots",
+        "delete": "Dzēst iepriekšiestatījumu",
+        "deleted": "Dzēsts iepriekšiestatījums:",
+        "export": "Eksportēt",
+        "exported": "Iepriekšiestatījumi eksportēti.",
+        "flat": "Līdzens",
+        "frequency": "Frekvence",
+        "gain": "Pastiprinājums",
+        "gain-number": "Pastiprinājuma vērtība",
+        "gains-reset": "Visu diapazonu pastiprinājums atiestatīts.",
+        "high-shelf": "Augšējais plaukts",
+        "import": "Ievadīt",
+        "import-empty": "Failā nebija neviena derīga iepriekšiestatījuma.",
+        "import-error": "Neizdevās izlasīt šo iepriekšiestatījumu failu.",
+        "imported": "Ievedtie iepriekšiestatījumi:",
+        "low-shelf": "Zema plaukta",
+        "name-exists": "Iepriekšiestatījums ar šādu nosaukumu jau eksistē.",
+        "name-required": "Ievadiet iepriekšiestatījuma nosaukumu.",
+        "output-gain": "Izejas pastiprinājums",
+        "peaking": "Pikveida",
+        "preset-name": "Iepriekšiestatījuma nosaukums",
+        "preset-name-placeholder": "piem. Manas austiņas",
+        "q": "Q / joslas platums",
+        "recent": "Nesenie",
+        "rename": "Pārdēvēt",
+        "renamed": "Pārdēvētais iepriekšiestatījums:",
+        "reset-band": "Nolādēt joslu",
+        "reset-done": "Ekvalizators atiestatīts uz „Līdzenu”.",
+        "reset-eq": "Atiestatīt EQ",
+        "reset-gains": "Atiestatīt pastiprinājumus",
+        "reserved-name": "Šis nosaukums ir rezervēts iebūvētajam iepriekšiestatījumam.",
+        "save-current": "Saglabāt pašreizējo",
+        "saved": "Saglabātais iepriekšiestatījums:",
+        "select-user-preset": "Vispirms izvēlieties kādu no saglabātajiem iestatījumiem.",
+        "bypass": {
+          "label": "Apiet",
+          "description": "Palaist audio cauri bez izmaiņām, saglabājot jūsu iestatījumus."
+        },
+        "outputGainDb": {
+          "label": "Izejas pastiprinājums",
+          "description": "Pielāgojiet pēc filtriem dB. Samaziniet to, lai izvairītos no signāla sagriešanas, pastiprinot joslas."
+        },
+        "bands": {
+          "label": "Joslas"
+        },
+        "recentPresets": {
+          "label": "Nesen izmantotie iestatījumi"
+        },
+        "userPresets": {
+          "label": "Lietotāja iestatījumi"
+        },
+        "output-gain-number": "Izejas pastiprinājums decibelos",
+        "close": "Aizvērt ekvalaizieri",
+        "presets-full": "Varat saglabāt līdz pat {{max}} iestatījumiem.",
+        "export-empty": "Vēl nav iestatījumu eksportēšanai.",
+        "import-full": "Nav vietas papildu iestatījumiem.",
+        "low-pass": "Zemo frekvenču caurlaides filtrs",
+        "high-pass": "Augsto frekvenču caurlaides filtrs",
+        "band-pass": "Joslas caurlaides filtrs",
+        "notch": "Izslēgšanas filtrs",
+        "all-pass": "Visu caurlaides filtrs",
+        "type": "Tips"
+      },
+      "actions": {
+        "open": {
+          "label": "Atvērt ekvalaizieri",
+          "description": "Rediģējiet līkni un joslas un pārvaldiet iepriekšiestatījumus."
+        }
+      }
     },
     "exponential-volume": {
       "description": "Padara skaļuma slīdni eksponenciālu, lai būtu vieglāk izvēlēties zemākus skaļumus.",
@@ -746,24 +1091,26 @@
     },
     "in-app-menu": {
       "description": "Piešķir izvēļņu joslām greznu, tumšu vai albuma krāsas izskatu",
+      "name": "Lietotnes izvēlne",
       "menu": {
-        "hide-dom-window-controls": "Slēpt DOM loga vadīklas"
+        "application-menu": "Lietojumprogrammas izvēlne"
       },
-      "name": "Lietotnes izvēlne"
+      "settings": {
+        "windowControls": {
+          "label": "Parādīt loga pogas",
+          "description": "Linux sistēmā — minimizēt, maksimizēt un aizvērt. Izslēdziet, ja jūsu logu pārvaldnieks nodrošina savas pogas."
+        }
+      },
+      "window": {
+        "maximize": "Maksimizēt",
+        "minimize": "Minimizēt",
+        "close": "Aizvērt",
+        "restore": "Atjaunot"
+      }
     },
     "lumiastream": {
       "description": "Pievieno Lumia Stream atbalstu",
       "name": "Lumia Stream [Beta versija]"
-    },
-    "lyrics-genius": {
-      "description": "Pievieno dziesmu tekstu atbalstu lielākajai daļai dziesmu",
-      "menu": {
-        "romanized-lyrics": "Romanizēti dziesmu teksti"
-      },
-      "name": "Dziesmu vārdu ģēnijs",
-      "renderer": {
-        "fetched-lyrics": "Iegūti dziesmu vārdi priekš oriģināla"
-      }
     },
     "music-together": {
       "description": "Kopīgojiet atskaņošanas sarakstu ar citiem. Kad vadītājs atskaņo dziesmu, visi pārējie dzirdēs to pašu dziesmu.",
@@ -790,7 +1137,6 @@
         },
         "set-permission": "Izmainīt kontroles piekļuvi",
         "status": {
-          "disconnected": "Atvienots",
           "guest": "Pieslēdzies kā viesis",
           "host": "Pieslēdzies kā vadītājs"
         },
@@ -835,7 +1181,6 @@
       },
       "name": "Mūzika Kopā [Beta]",
       "toast": {
-        "add-song-failed": "Neizdevās pievienot dziesmu",
         "closed": "Mūzika Kopā slēgta",
         "disconnected": "Mūzika Kopā atvienota",
         "host-failed": "Neizdevās uzsākt Mūziku Kopā",
@@ -844,12 +1189,36 @@
         "join-failed": "Neizdevās pievienoties Mūzikai Kopā",
         "joined": "Pievienojies Mūzikai Kopā",
         "permission-changed": "Mūzikas Kopā atļauja mainīta uz \"{{permission}}\"",
-        "remove-song-failed": "Neizdevās noņemt dziesmu",
         "user-connected": "{{name}} pievienojās Mūzikai Kopā",
         "user-disconnected": "{{name}} atstāja Mūziku Kopā",
         "diagnostics-copied": "Diagnostikas kopsavilkums nokopēts starpliktuvē",
         "diagnostics-copy-failed": "Neizdevās nokopēt diagnostikas kopsavilkumu",
         "diagnostics-running": "Nogaidiet, līdz savienojuma tests būs pabeigts"
+      },
+      "settings": {
+        "displayName": {
+          "label": "Jūsu vārds",
+          "description": "Parādīts citiem sesijas laikā, ja neesat pieslēgts; pēc pieslēgšanās tiek parādīts jūsu konta vārds.",
+          "placeholder": "Viesis 1234"
+        },
+        "defaultPermission": {
+          "label": "Ko var darīt viesi",
+          "description": "Iestatījums jaunu sesiju noklusējumam; to var mainīt jebkurā laikā sesijas vadīšanas laikā.",
+          "options": {
+            "host-only": "Tikai klausīties",
+            "playlist": "Mainīt rindu",
+            "all": "Pilnīga kontrole"
+          }
+        },
+        "iceServers": {
+          "label": "STUN un TURN serveri",
+          "description": "Pēc vienam uz katras rindas: `stun:host:port` vai `turn:host:port|username|credential` relejam. Izmanto jaunu sesiju un savienojuma testa veikšanai."
+        }
+      },
+      "ui": {
+        "close": "Aizvērt",
+        "join": "Pieslēgties",
+        "cancel": "Atcelt"
       }
     },
     "audio-only": {
@@ -858,22 +1227,18 @@
     },
     "clock": {
       "description": "Pievieno pulksteni navigācijas joslai",
-      "menu": {
-        "format": {
-          "24-hour-format": "24 Stundu Formāts",
-          "display-seconds": "Rādīt Sekundes",
-          "label": "Formāts"
-        }
-      },
       "name": "Pulkstenis",
       "settings": {
-        "hour-12": "Izmantot 12 stundu formātu",
         "displaySeconds": {
           "label": "Rādīt Sekundes"
         },
         "hour12": {
           "label": "Izmantot 12 stundu formātu"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "Slēdz sekundes",
+        "toggle-24-hour-format": "Ieslēgt 24 stundu formātu"
       }
     },
     "navigation": {
@@ -885,6 +1250,16 @@
         },
         "forward": {
           "title": "Doties uz nākamo lapu"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "Izvietojums",
+          "description": "Kur atrodas pogas „Atpakaļ” un „Tālāk”. pear-desktop izvietojiet tās labajā pusē virsjoslā.",
+          "options": {
+            "left": "Virsjosla, kreisā puse",
+            "right": "Virsjosla, labā puse"
+          }
         }
       }
     },
@@ -907,9 +1282,64 @@
         },
         "priority": "Paziņojumu Prioritāte",
         "toast-style": "Paziņojumu stils",
-        "unpause-notification": "Rādīt paziņojumu atsākot atskaņošanu"
+        "unpause-notification": "Rādīt paziņojumu atsākot atskaņošanu",
+        "title": "Paziņojumi…"
       },
-      "name": "Paziņojumi"
+      "name": "Paziņojumi",
+      "settings": {
+        "unpauseNotification": {
+          "label": "Paziņot arī pēc atsākšanas"
+        },
+        "urgency": {
+          "label": "Prioritāte",
+          "description": "Tikai Linux: cik uzkrītoši darbvirsmā to parāda.",
+          "options": {
+            "low": "Zema",
+            "normal": "Parasta",
+            "critical": "Augsta"
+          }
+        },
+        "interactive": {
+          "label": "Atskaides pogas",
+          "description": "Windows un macOS: iepriekšējās, atskaites/pauzes un nākamās pogas paziņojumā."
+        },
+        "refreshOnPlayPause": {
+          "label": "Atjaunināt pēc atskaites/pauzes izpildes no paziņojuma",
+          "description": "Pēc pogas „Atskaite/pauze” izmantošanas atkal parādīt to ar pretējo pogu."
+        },
+        "toastStyle": {
+          "label": "Toast stils",
+          "description": "Kā izskatās paziņojums ar pogām.",
+          "options": {
+            "logo": "Logotips",
+            "banner_centered_top": "Bannera centrā augšā",
+            "hero": "Varonis",
+            "banner_top_custom": "Pielāgots augšējais baneris",
+            "banner_centered_bottom": "Centrālais apakšējais baneris",
+            "banner_bottom": "Apakšējais baneris",
+            "legacy": "Mantojums"
+          }
+        },
+        "trayControls": {
+          "label": "Atveriet un aizveriet to no sistēmas groza",
+          "description": "Klikšķinot uz groza ikonas, paziņojums tiek parādīts vai slēpts; dubultklikšķis parāda vai slēp logu."
+        },
+        "hoverControls": {
+          "label": "Miniatūrais atskaņotājs, kad kursors ir virs groza",
+          "description": "Novietojiet kursoru virs groza ikonas, lai redzētu vāka attēlu, iepriekšējās, atskaņošanas/pauzes un nākamās dziesmas vadības."
+        },
+        "hideButtonText": {
+          "label": "Slēpt pogu tekstu",
+          "description": "Windows: parādīt tikai paziņojuma pogu ikonas."
+        }
+      },
+      "playing": "Atskaņo",
+      "buttons": {
+        "previous": "Iepriekšējā",
+        "play": "Atskaņot",
+        "pause": "Pauze",
+        "next": "Nākamā"
+      }
     },
     "performance-improvement": {
       "description": "Uzlabot veiktspēju, iespējojot eksperimentālus skriptus",
@@ -922,10 +1352,17 @@
       },
       "name": "Atskaņošanas Atjaunošana",
       "settings": {
-        "stall-timeout": "Aiztures taimauts",
-        "stall-timeout-description": "Cik ilgi atskaņošana drīkst nevirzīties uz priekšu, pirms tiek mēģināta atkopšana",
-        "max-retries": "Maksimālais mēģinājumu skaits",
-        "max-retries-description": "Atkopšanas mēģinājumu skaits pirms pārlēkšanas uz nākamo celiņu"
+        "stallTimeoutMs": {
+          "label": "Aizkavēšanās laika limits",
+          "description": "Cik ilgi atskaitei drīkst nevirzīties uz priekšu, pirms tā tiek atsāktas."
+        },
+        "maxRetries": {
+          "label": "Pārbaudes pirms pārlaistīšanas",
+          "description": "Pēc šāda skaita atjaunošanas mēģinājumiem skaņdarbs tiek pārlaists; vienas tīras sekundes atskaite nullē skaitītāju."
+        },
+        "logToConsole": {
+          "label": "Reģistrēt konsolei"
+        }
       }
     },
     "picture-in-picture": {
@@ -933,25 +1370,11 @@
       "menu": {
         "always-on-top": "Vienmēr virspusē",
         "hotkey": {
-          "label": "Karstais taustiņš",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "Karstais taustiņš"
-            },
-            "label": "Izvēlieties karsto taustiņu, lai pārslēgtu attēls-attēlā",
-            "title": "Attēls-Attēlā Karstais taustiņš"
-          }
+          "label": "Karstais taustiņš"
         },
         "save-window-position": "Saglabāt loga pozīciju",
         "save-window-size": "Saglabāt loga izmēru",
-        "use-native-pip": "Izmantot pārlūka dabisko PiP",
-        "prompt": {
-          "title": "Attēls attēlā",
-          "label": "Konfigurējiet attēla attēlā karsto taustiņu",
-          "keybind-options": {
-            "hotkey": "Karstais taustiņš attēla attēlā pārslēgšanai"
-          }
-        }
+        "use-native-pip": "Izmantot pārlūka dabisko PiP"
       },
       "name": "Attēls-Attēlā",
       "templates": {
@@ -959,10 +1382,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "Karstais taustiņš"
+          "label": "Karstais taustiņš",
+          "description": "Darbojas, kamēr logs ir fokusā."
         },
         "useNativePiP": {
-          "label": "Izmantot pārlūka dabisko PiP"
+          "label": "Izmantot pārlūka dabisko PiP",
+          "description": "Parāda tikai video. Izslēdziet, lai samazinātu visu logu, tostarp vadības."
         },
         "alwaysOnTop": {
           "label": "Vienmēr virspusē"
@@ -978,42 +1403,31 @@
     "playback-speed": {
       "description": "Klausies ātri, klausies lēni! Pievieno slīdni, kas kontrolē dziesmas ātrumu",
       "name": "Atskaņošanas Ātrums",
-      "templates": {
-        "button": "Ātrums"
-      },
       "menu": {
         "no-preserves-pitch": "Atspējot toņa saglabāšanu"
-      }
+      },
+      "settings": {
+        "speed": {
+          "label": "Ātrums"
+        },
+        "preservePitch": {
+          "label": "Saglabāt skaļuma augstumu",
+          "description": "Izslēgts: ātrāk — skaņa augstāka, kā uz gramofona plates."
+        }
+      },
+      "title": "Atskaides ātrums"
     },
     "precise-volume": {
       "description": "Precīzi kontrolējiet skaļumu izmantojot peles ritenīti/karstos taustiņus, ar pielāgotu HUD un pielāgojamiem skaļuma soļiem",
       "menu": {
         "arrows-shortcuts": "Lokālās Bulttaustiņu Vadības",
-        "custom-volume-steps": "Iestatīt Pielāgotus Skaļuma Soļus",
-        "global-shortcuts": "Globālie Karstie Taustiņi"
+        "open": "Skaļuma iestatījumi…"
       },
       "name": "Precīzs Skaļums",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "Samazināt Skaļumu",
-            "increase": "Palielināt Skaļumu"
-          },
-          "label": "Izvēlieties Globālos Skaļuma Karstos Taustiņus:",
-          "title": "Globālie Skaļuma Karstie Taustiņi"
-        },
-        "volume-steps": {
-          "label": "Izvēlieties Skaļuma Palielināšanas/Samazināšanas Soļus",
-          "title": "Skaļuma Soļi"
-        }
-      },
       "settings": {
         "steps": {
           "label": "Skaļuma solis"
         },
-        "arrows-shortcut": "Bultiņu taustiņu saīsnes",
-        "shortcut-up": "Globālā saīsne: skaļuma palielināšana",
-        "shortcut-down": "Globālā saīsne: skaļuma samazināšana",
         "arrowsShortcut": {
           "label": "Bultiņu taustiņu saīsnes"
         },
@@ -1022,25 +1436,30 @@
         },
         "volumeDown": {
           "label": "Globālā saīsne: skaļuma samazināšana"
+        },
+        "wheel": {
+          "label": "Pavelc pāri atskaņotājam, lai mainītu skaļumu"
+        },
+        "showHud": {
+          "label": "Parādīt skaļumu tā maiņas laikā"
+        },
+        "savedVolume": {
+          "label": "Saglabātais skaļums"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "Pašreizējā Kvalitāte: {{quality}}",
-            "message": "Izvēlieties Video Kvalitāti:",
-            "title": "Izvēlieties Video Kvalitāti"
-          }
-        }
-      },
       "description": "Ļauj mainīt video kvalitāti ar pogu uz video pārklājuma",
       "name": "Video Kvalitātes Mainītājs",
       "renderer": {
         "quality-settings-button": {
           "label": "Atvērt atskaņotāja kvalitātes mainītāju"
         }
+      },
+      "popover": {
+        "heading": "Kvalitāte",
+        "auto": "Automātiski",
+        "unavailable": "Nav pieejams šim trekam"
       }
     },
     "scrobbler": {
@@ -1048,80 +1467,93 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "Neizdevās autentificēties ar Last.fm\nPaslēpiet uznirstošo logu līdz nākamajai restartēšanai.",
             "title": "Autentifikācija Neizdevās"
+          },
+          "not-authorized": {
+            "message": "Pear Desktop nav autorizēts vietnē Last.fm",
+            "detail": "Scrobbling uz Last.fm paliks izslēgts, līdz to autorizēsi. Izslēdz un atkal ieslēdz Last.fm opciju, lai mēģinātu vēlreiz."
           }
-        },
-        "invalid-regex": {
-          "title": "Nederīga regulārā izteiksme",
-          "message": "Regulārā izteiksme rindā {{line}} ir nederīga: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "Last.fm API Iestatījumi"
-        },
-        "listenbrainz": {
-          "token": "Ievadiet ListenBrainz lietotāja marķieri",
-          "api-root": "ListenBrainz API URL"
-        },
         "scrobble-alternative-artist": "Izmantot alternatīvos izpildītājus",
         "scrobble-alternative-title": "Izmantot alternatīvos nosaukumus",
         "scrobble-other-media": "Scrobble citus medijus",
         "regex-filters": "Regulāro izteiksmju filtri",
         "use-musicbrainz": "Izmantot MusicBrainz metadatu labošanai",
-        "musicbrainz-email": "MusicBrainz kontakta e-pasts"
+        "musicbrainz-email": "MusicBrainz kontakta e-pasts",
+        "toggle-lastfm": "Ieslēgt/izslēgt Last.fm",
+        "toggle-listenbrainz": "Ieslēgt/izslēgt ListenBrainz",
+        "open-settings": "Scrobbler iestatījumi"
       },
       "name": "Skrobolētājs",
-      "prompt": {
-        "lastfm": {
-          "api-key": "Last.fm API atslēga",
-          "api-secret": "Last.fm API noslēpums"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "Ievadiet savu ListenBrainz lietotāja marķieri:",
-            "title": "ListenBrainz marķieris"
-          },
-          "api-root": {
-            "label": "Ievadiet bāzes API URL:",
-            "title": "ListenBrainz API URL"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "Ievadiet vienu regulāro izteiksmi katrā rindā:"
-        },
-        "musicbrainz-email": {
-          "title": "MusicBrainz kontakta e-pasts",
-          "label": "Ievadiet e-pastu MusicBrainz API:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "Last.fm API URL",
-        "musicbrainz-email-description": "Tiek izmantots kā kontaktinformācija MusicBrainz API; nepieciešams MusicBrainz metadatu labošanai"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "Ieslēgšana atver Last.fm logu, lai autorizētu Pear Desktop."
+        },
+        "lastfmSessionKey": {
+          "label": "Last.fm sesija",
+          "description": "Aizpildāms pēc autorizācijas. Izdzēs to, lai autorizētos vēlreiz (piemēram, ar citu kontu)."
+        },
+        "lastfmApiKey": {
+          "label": "Last.fm API atslēga"
+        },
+        "lastfmSecret": {
+          "label": "Last.fm API slepenais kods"
+        },
+        "lastfmApiRoot": {
+          "label": "Last.fm API pamata URL"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "ListenBrainz lietotāja žetons",
+          "description": "No listenbrainz.org/settings."
+        },
+        "listenbrainzApiRoot": {
+          "label": "ListenBrainz API pamata URL",
+          "description": "Nomainiet to ar saderīgu pašmitinātu serveri."
+        },
+        "scrobbleOtherMedia": {
+          "label": "Ierakstiet arī citus video",
+          "description": "Ierakstiet arī podkastus un lietotāju augšupielādētos failus, ne tikai dziesmas un oficiālos mūzikas video."
+        },
+        "alternativeTitles": {
+          "label": "Izmantojiet alternatīvus nosaukumus",
+          "description": "Dodiet priekšroku \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 alternatīvajam nosaukumam, ja tāds ir (piemēram, oriģinālā scenārija nosaukumam)."
+        },
+        "alternativeArtist": {
+          "label": "Izmantojiet kanonisko mākslinieku",
+          "description": "Dodiet priekšroku dziesmas pirmajai atzīmei kā māksliniekam (piemēram, “DECO*27” nevis “DECO*27 & marasy”)."
+        },
+        "customRegexFilters": {
+          "label": "Nosaukuma un mākslinieka filtri",
+          "description": "Pirms ierakstīšanas no nosaukuma un mākslinieka tiek noņemtas regulārās izteiksmes. Izteiksme, kas nav kompilējama, tiek izlaista."
+        },
+        "useMusicBrainz": {
+          "label": "Pārbaudiet ar MusicBrainz",
+          "description": "Atrodiet dziesmu MusicBrainz un ierakstiet tās nosaukumu un mākslinieku. Rezultāti tiek kešatmiņā saglabāti; lēns serveris nekad neuztur ierakstīšanu pārāk ilgi."
+        },
+        "musicBrainzEmail": {
+          "label": "MusicBrainz kontakta e-pasta adrese",
+          "description": "MusicBrainz aicina API lietotājus identificēties ar kontakta adresi.",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "Autorizējiet Pear Desktop sistēmā Last.fm"
       }
     },
     "shortcuts": {
       "description": "Ļauj iestatīt globālos karstos taustiņus atskaņošanai (atskaņot/pauzēt/nākamais/iepriekšējais) un izslēgt mediju OSD pārrakstot mediju taustiņus, ieslēgt Ctrl/CMD + F meklēšanai, ieslēgt Linux MPRIS atbalstu mediju taustiņiem, un pielāgotus karstos taustiņus pieredzējušiem lietotājiem",
       "menu": {
-        "override-media-keys": "Pārrakstīt Mediju Taustiņus",
         "set-keybinds": "Iestatīt Globālās Dziesmu Vadības"
       },
       "name": "Īsceļi (& MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "Nākamais",
-            "play-pause": "Atskaņot / Pauzēt",
-            "previous": "Iepriekšējais"
-          },
-          "label": "Izvēlieties Globālos Karstos Taustiņus Dziesmu Vadībai:",
-          "title": "Globālie Karstie Taustiņi"
-        }
-      },
       "settings": {
-        "global-keybinds": "Globālās taustiņu saites (darbojas visā lietotnē)",
-        "local-keybinds": "Vietējās taustiņu saites (tikai kamēr logs ir fokusā)",
         "playPause": {
           "label": "Atskaņot / Pauzēt"
         },
@@ -1141,15 +1573,39 @@
           "label": "Iepriekšējais"
         },
         "overrideMediaKeys": {
-          "label": "Pārrakstīt Mediju Taustiņus"
+          "label": "Pārrakstīt Mediju Taustiņus",
+          "description": "Atskaņot/pauzēt; nākamās un iepriekšējās dziesmas taustiņi kontrolē šo lietotni pat tad, ja tos saņem cita atskaņotāja."
+        },
+        "volumeUp": {
+          "label": "Palielināt skaļumu"
+        },
+        "volumeDown": {
+          "label": "Samazināt skaļumu"
+        },
+        "like": {
+          "label": "Patīk pašreizējai dziesmai"
+        },
+        "showWindow": {
+          "label": "Parādīt logu"
+        },
+        "dislike": {
+          "label": "Ne patīk pašreizējai dziesmai"
+        },
+        "localLike": {
+          "label": "Patīk pašreizējai dziesmai"
+        },
+        "localDislike": {
+          "label": "Ne patīk pašreizējai dziesmai"
         }
+      },
+      "status": {
+        "not-registered": "Neizdevās reģistrēt {{keys}} (nepareizs vai jau izmantots citā lietotnē)"
       }
     },
     "skip-silences": {
       "description": "Automātiski izlaist klusuma daļas dziesmās",
       "name": "Izlaist Klusumus",
       "settings": {
-        "only-skip-beginning": "Izlaist klusumu tikai ieraksta sākumā",
         "onlySkipBeginning": {
           "label": "Izlaist klusumu tikai ieraksta sākumā"
         }
@@ -1159,7 +1615,6 @@
       "description": "Automātiski izlaiž nemuzikālās daļas, piemēram, ievadus/izvadus vai mūzikas video daļas, kurās dziesma netiek atskaņota",
       "name": "SponsorBlock",
       "settings": {
-        "categories": "Izlaidamie segmenti",
         "category": {
           "sponsor": "Sponsors",
           "intro": "Ievads",
@@ -1168,27 +1623,45 @@
           "selfpromo": "Pašreklāma",
           "music_offtopic": "Sadaļa bez mūzikas"
         },
-        "api-url": "API URL",
         "sponsor": {
-          "label": "Sponsors"
+          "label": "Sponsors",
+          "description": "Maksas reklāmas."
         },
         "intro": {
-          "label": "Ievads"
+          "label": "Ievads",
+          "description": "Pārtraukumi un ievada animācijas."
         },
         "outro": {
-          "label": "Nobeigums"
+          "label": "Nobeigums",
+          "description": "Beigu kartes un titri."
         },
         "interaction": {
-          "label": "Mijiedarbības atgādinājums"
+          "label": "Mijiedarbības atgādinājums",
+          "description": "“Patīk un abonē”."
         },
         "selfpromo": {
-          "label": "Pašreklāma"
+          "label": "Pašreklāma",
+          "description": "Preces, ziedojumi un pieminējumi."
         },
         "music_offtopic": {
-          "label": "Sadaļa bez mūzikas"
+          "label": "Sadaļa bez mūzikas",
+          "description": "Runas, skeči un ievadi mūzikas videoklipos."
         },
         "apiURL": {
-          "label": "API URL"
+          "label": "API URL",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "Ieskati un kopsavilkumi",
+          "description": "Ieskati par turpmākajiem notikumiem."
+        },
+        "filler": {
+          "label": "Pievienotie novirzījumi",
+          "description": "Joki un novirzījumi no tēmas."
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "Parādīt segmentus progresjoslā",
+          "description": "Krāso iegūtos segmentus meklēšanas joslā, katru krāsojot atbilstoši kategorijai."
         }
       }
     },
@@ -1199,217 +1672,6 @@
         "not-found": "⚠️ Šai dziesmai nav atrasti dziesmu teksti."
       },
       "menu": {
-        "convert-chinese-character": {
-          "label": "Konvertēt Ķīniešu Rakstzīmes",
-          "submenu": {
-            "disabled": {
-              "label": "Atspējots",
-              "tooltip": "Atspējot ķīniešu rakstzīmju konvertēšanu"
-            },
-            "simplified-to-traditional": {
-              "label": "Vienkāršoto uz Tradicionālo",
-              "tooltip": "Konvertēt vienkāršoto ķīniešu valodu uz tradicionālo ķīniešu valodu"
-            },
-            "traditional-to-simplified": {
-              "label": "Tradicionālo uz Vienkāršoto",
-              "tooltip": "Konvertēt tradicionālo ķīniešu valodu uz vienkāršoto ķīniešu valodu"
-            }
-          },
-          "tooltip": "Konvertēt ķīniešu rakstzīmes uz tradicionālo vai vienkāršoto"
-        },
-        "default-text-string": {
-          "label": "Noklusējuma rakstzīme starp dziesmu tekstiem",
-          "tooltip": "Izvēlieties noklusējuma rakstzīmi, ko izmantot atstarpei starp dziesmu tekstiem"
-        },
-        "line-effect": {
-          "label": "Līnijas efekts",
-          "submenu": {
-            "fancy": {
-              "label": "Greznīgs",
-              "tooltip": "Izmantot lielus, lietotnei līdzīgus efektus pašreizējai rindai"
-            },
-            "focus": {
-              "label": "Fokuss",
-              "tooltip": "Padarīt tikai pašreizējo rindu baltu"
-            },
-            "offset": {
-              "label": "Nobīde",
-              "tooltip": "Nobīdīt pa labi pašreizējo rindu"
-            },
-            "scale": {
-              "label": "Mērogs",
-              "tooltip": "Mērogot pašreizējo rindu"
-            }
-          },
-          "tooltip": "Izvēlieties efektu, ko piemērot pašreizējai rindai"
-        },
-        "lyrics-font-size": {
-          "label": "Dziesmu Tekstu Fonta Izmērs",
-          "submenu": {
-            "large": {
-              "label": "Liels",
-              "tooltip": "Izmantot oriģinālo lielāko dziesmu tekstu izmēru"
-            },
-            "medium": {
-              "label": "Vidējs",
-              "tooltip": "Izmantot sabalansētu dziesmu tekstu izmēru"
-            },
-            "small": {
-              "label": "Mazs",
-              "tooltip": "Izmantot kompaktāku dziesmu tekstu izmēru"
-            }
-          },
-          "tooltip": "Izvēlieties, cik lielam jābūt dziesmu teksta izmēram"
-        },
-        "precise-timing": {
-          "label": "Padarīt dziesmu tekstus perfekti sinhronizētus",
-          "tooltip": "Aprēķināt līdz milisekundei nākamās rindas attēlošanu (var nedaudz ietekmēt veiktspēju)"
-        },
-        "preferred-provider": {
-          "label": "Vēlamais Pakalpojumu Sniedzējs",
-          "none": {
-            "label": "Neviens",
-            "tooltip": "Nav vēlamā pakalpojumu sniedzēja"
-          },
-          "tooltip": "Izvēlieties noklusējuma pakalpojumu sniedzēju"
-        },
-        "romanization": {
-          "label": "Romanizēt dziesmu tekstus",
-          "tooltip": "Ja dziesmu teksti ir citā valodā, mēģināt parādīt latīņu versiju."
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "Rādīt dziesmu tekstus pat ja neprecīzi",
-          "tooltip": "Ja dziesma nav atrasta, spraudnis mēģina vēlreiz ar citu meklēšanas vaicājumu.\nOtrā mēģinājuma rezultāts var nebūt precīzs."
-        },
-        "show-time-codes": {
-          "label": "Rādīt laika kodus",
-          "tooltip": "Rādīt laika kodus blakus dziesmu tekstiem"
-        },
-        "translation": {
-          "clear-cache": {
-            "label": "Iztīrīt tulkošanas kešatmiņu",
-            "tooltip": "Dzēst visas kešatmiņā saglabātās tulkojumus no diska."
-          },
-          "configure": {
-            "label": "Konfigurēt API atslēgu un modeli…",
-            "tooltip": "Iestatīt pakalpojumu sniedzējam raksturīgās tulkošanas opcijas."
-          },
-          "enabled": {
-            "label": "Iespējot tulkošanu",
-            "tooltip": "Rādīt tulkoto rindu zem katras oriģinālās dziesmu teksta rindas."
-          },
-          "label": "Dziesmu Tekstu Tulkošana",
-          "provider": {
-            "label": "Pakalpojumu Sniedzējs",
-            "tooltip": "Kuru pakalpojumu izmantot tulkošanai."
-          },
-          "providers": {
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-label": "Izmanto dabisko Anthropic Messages API.",
-              "prompt-title": "Anthropic iestatījumi"
-            },
-            "gemini": {
-              "name": "Google Gemini",
-              "prompt-label": "Izmanto Google Ģeneratīvās Valodas API (generateContent).",
-              "prompt-title": "Gemini iestatījumi"
-            },
-            "google-translate": {
-              "host": "Resursdators",
-              "name": "Google Tulkotājs",
-              "prompt-label": "Izmanto neoficiālo bezmaksas Google Translate galapunktu. API atslēga nav nepieciešama, bet Google var piemērot ātruma ierobežojumus.",
-              "prompt-title": "Google Translate iestatījumi"
-            },
-            "local-cli": {
-              "command": "Komanda",
-              "engine": "Lokālā CLI",
-              "engine-claude": "Claude Code",
-              "engine-codex": "Kodekss",
-              "engine-gemini": "Gemini CLI",
-              "name": "Lokālā CLI",
-              "prompt-label": "Izmanto lokāli pieslēgtu Claude Code, Codex vai Gemini CLI. Komanda un modelis ir automātiski; CLI izmanto savu pieslēgto noklusējumu.",
-              "prompt-title": "Lokālās CLI iestatījumi",
-              "timeout": "Taimauts sekundēs (15-600)"
-            },
-            "openai-compatible": {
-              "api-mode": "API režīms (responses / auto / chat-completions)",
-              "base-url": "Bāzes URL",
-              "name": "OpenAI Savietojams",
-              "prompt-label": "Izmanto OpenAI savietojamus serverus, ieskaitot Ollama (bāzes URL http://127.0.0.1:11434/v1, API režīms auto vai chat-completions).",
-              "prompt-title": "OpenAI savietojamie iestatījumi"
-            },
-            "shared": {
-              "api-key": "API atslēga",
-              "model": "Modelis"
-            }
-          },
-          "target-language": {
-            "label": "Mērķa valoda",
-            "options": {
-              "ar": "العربية",
-              "auto": "Sekot lietotnes valodai",
-              "bg": "Български",
-              "bn": "বাংলা",
-              "cs": "Čeština",
-              "da": "Dansk",
-              "de": "Deutsch",
-              "el": "Ελληνικά",
-              "en": "English",
-              "es": "Español",
-              "fa": "فارسی",
-              "fi": "Suomi",
-              "fil": "Filipino",
-              "fr": "Français",
-              "he": "עברית",
-              "hi": "हिन्दी",
-              "hr": "Hrvatski",
-              "hu": "Magyar",
-              "id": "Bahasa Indonesia",
-              "it": "Italiano",
-              "ja": "日本語",
-              "ko": "한국어",
-              "lt": "Lietuvių",
-              "mr": "मराठी",
-              "ms": "Bahasa Melayu",
-              "nl": "Nederlands",
-              "no": "Norsk",
-              "pl": "Polski",
-              "pt-BR": "Português (Brasil)",
-              "pt-PT": "Português (Portugal)",
-              "ro": "Română",
-              "ru": "Русский",
-              "sk": "Slovenčina",
-              "sr": "Српски",
-              "sv": "Svenska",
-              "sw": "Kiswahili",
-              "ta": "தமிழ்",
-              "te": "తెలుగు",
-              "th": "ไทย",
-              "tr": "Türkçe",
-              "uk": "Українська",
-              "ur": "اردو",
-              "vi": "Tiếng Việt",
-              "zh-CN": "简体中文",
-              "zh-TW": "繁體中文"
-            },
-            "tooltip": "Valoda, kurā tulkot dziesmu tekstus."
-          },
-          "tooltip": "Tulkot dziesmu tekstus un rādīt tulkoto rezultātu rindu pa rindai."
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "Izmantot YTM dziesmu vārdus bez starpniekservera",
-          "tooltip": "Izlaist YTM pārlūkošanas starpniekserveri un izsaukt \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 tieši, izmantojot lietotnes autentificēto sesiju. Noderīgi, ja uzticaties savam tīklam/reģionam, lai atļautu tiešus pārlūkošanas zvanus."
-        },
-        "show-custom-search-button": {
-          "label": "Rādīt pielāgoto meklēšanas pogu",
-          "tooltip": "Rādīt meklēšanas pogu dziesmu tekstu izvēlē, kas ļauj pārrakstīt meklēšanas vaicājumu un izpildītāju pašreizējai dziesmai."
-        },
-        "provider-priority": {
-          "tooltip": "Pakalpojumu sniedzēji tiek izmēģināti šajā secībā: uzvar pirmais, kuram ir pašreizējās dziesmas vārdi. Izmantojiet bultiņas, lai mainītu secību."
-        },
-        "prefer-synced": {
-          "tooltip": "Izvēlieties pirmo saraksta pakalpojumu sniedzēju ar laikā sinhronizētiem vārdiem, nevis pirmo ar jebkuriem vārdiem."
-        },
         "previous-provider": {
           "tooltip": "Iepriekšējais pakalpojumu sniedzējs"
         },
@@ -1424,9 +1686,6 @@
         },
         "unstar-provider": {
           "tooltip": "Pārtraukt šī pakalpojumu sniedzēja piesaisti šai dziesmai."
-        },
-        "use-priority-list": {
-          "tooltip": "Izmēģiniet pakalpojumu sniedzējus zemāk norādītajā secībā. Izslēdziet šo, lai izvēli noteiktu vārdi: uzvar pakalpojumu sniedzējs, kuram ir labākie dziesmas vārdi."
         }
       },
       "name": "Sinhronizētie Dziesmu Teksti",
@@ -1434,31 +1693,385 @@
         "fetching": "Iegūst...",
         "normal": "Atkārtoti iegūt dziesmu tekstus"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Dziesmu teksti var būt nesinhronizēti ilguma nesakritības dēļ.",
-        "inexact": "⚠️ - Šīs dziesmas teksti var nebūt precīzi",
-        "instrumental": "⚠️ - Šī ir instrumentāla dziesma"
-      },
       "settings": {
-        "precise-timing": "Precīza laika noteikšana",
-        "show-inexact": "Rādīt neprecīzus dziesmas vārdus",
-        "show-time-codes": "Rādīt laika kodus",
-        "romanization": "Romanizēt dziesmas vārdus",
-        "line-effect": "Rindas efekts",
-        "effect": {
-          "fancy": "Elegants",
-          "scale": "Mērogs",
-          "offset": "Nobīde",
-          "focus": "Fokuss"
+        "preferredProvider": {
+          "label": "Iepriekš izvēlētais sniedzējs",
+          "description": "Atlīdzina izlīdzinājumus starp sniedzējiem ar tikpat bagātīgu dziesmu tekstu; rindas tips joprojām ir prioritārs.",
+          "options": {
+            "auto": "Labākais pieejamais",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "Dodiet priekšroku sinhronizētiem vārdiem",
-        "provider-priority": "Pakalpojumu prioritāte",
-        "use-priority-list": "Izmantot prioritāšu sarakstu"
-      }
+        "lineEffect": {
+          "label": "Pašreizējās rindas efekts",
+          "options": {
+            "fancy": "Svinīgs (mirdzums)",
+            "scale": "Mērogs",
+            "offset": "Pārbīde",
+            "focus": "Fokuss (izpludina pārējos)"
+          }
+        },
+        "gapText": {
+          "label": "Instrumentālie pauzes",
+          "options": {
+            "dots": "Animēti punkti",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "Pielāgots"
+          }
+        },
+        "showTimeCodes": {
+          "label": "Parādīt laika kodus"
+        },
+        "offsetMs": {
+          "label": "Laika nobīde",
+          "description": "Pozitīvas vērtības parāda rindas agrāk."
+        },
+        "romanization": {
+          "label": "Transliterēt dziesmu tekstu"
+        },
+        "convertChinese": {
+          "label": "Ķīniešu rakstzīmes",
+          "options": {
+            "off": "Paturēt tā, kā ir",
+            "s2t": "Vienkāršotās → tradicionālās",
+            "t2s": "Tradicionālās → vienkāršotās"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "Rādīt dziesmas vārdus pat tad, ja tie nav precīzi",
+          "description": "Izmēģiniet arī brīvākus meklējumus; reizēm tie var atrast citu dziesmas versiju."
+        },
+        "usePriorityList": {
+          "label": "Ievērot sniedzēju secību",
+          "description": "Izmantojiet zemāk esošo sarakstu tā vietā, lai izvēlētos vislabāko rezultātu: uzvar pirmais sniedzējs secībā, kuram ir dziesmas vārdi. Izslēgšanas gadījumā sniedzēji tiek sakārtoti pēc rezultātu kvalitātes (vārdu sinhronizācija, laika sinhronizācija, oficiāli tulkojumi), bet izvēlētais sniedzējs izšķir vienādus rezultātus."
+        },
+        "providerPriority": {
+          "label": "Sniedzēju secība",
+          "description": "Ja ievērota secība, tiek izmēģināti no augšas uz leju; citādi tas izšķir vienādus rezultātus. Sniedzēji, kas nav iekļauti sarakstā, tiek izmēģināti pēdējie.",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "Precīzs rindu laika iestatījums",
+          "description": "Beigt rindu tās pašas beigu brīdī. Izslēgšanas gadījumā tā paliek izcelta līdz nākamās rindas sākumam, kas izlīdzina sniedzēju rezultātus ar apgrieztu laika iestatījumu."
+        },
+        "lyricsFontSize": {
+          "label": "Dziesmu vārdu izmērs",
+          "options": {
+            "small": "Mazs",
+            "medium": "Vidējs",
+            "large": "Liels"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "Rādīt pielāgotu meklēšanu",
+          "description": "Poga dziesmu vārdu atlasītājā, ar kuru var meklēt pašlaik atskaņojamās dziesmas vārdus pēc paša norādīta nosaukuma un izpildītāja; izvēle tiek atcerēta katrai dziesmai atsevišķi."
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 dziesmu vārdi bez starpniekservera",
+          "description": "Iegūstiet \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 pašus dziesmu vārdus tieši, nevis caur publisko pārlūkošanas starpniekserveri. Izslēgšanas gadījumā vispirms tiek izmantots starpniekserveris, un tikai tad tiek veikts tiešais pieprasījums."
+        },
+        "translationEnabled": {
+          "label": "Tulkot dziesmu vārdus",
+          "description": "Tulkot dziesmu vārdus, kas parādīti cilnē „Dziesmu vārdi”, un pēc pieprasījuma izmantot lietotnes API tulkošanai."
+        },
+        "translationProvider": {
+          "label": "Tulkošanas sniedzējs",
+          "options": {
+            "openai-compatible": "OpenAI saderīgs",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "Vietējais CLI",
+            "google-translate": "Google Translate"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "Tulkot uz",
+          "description": "Iepriekšēji izvēlētais lietotnes valoda. Dziesmu tekstu tulkošana, ja tie jau ir šajā valodā, neatgriež tos mainītus.",
+          "options": {
+            "auto": "Lietotnes valoda",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "OpenAI saderīgā bāzes URL",
+          "description": "Jebkurš OpenAI saderīgs serveris; tiek atbalstīti /responses un /chat/completions."
+        },
+        "openaiApiKey": {
+          "label": "API atslēga"
+        },
+        "openaiModel": {
+          "label": "Modelis"
+        },
+        "openaiApiMode": {
+          "label": "API režīms",
+          "options": {
+            "auto": "Automātiski",
+            "responses": "Responses API",
+            "chat-completions": "Chat completions"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "Anthropic API atslēga"
+        },
+        "anthropicModel": {
+          "label": "Anthropic modelis"
+        },
+        "geminiApiKey": {
+          "label": "Gemini API atslēga"
+        },
+        "geminiModel": {
+          "label": "Gemini modelis"
+        },
+        "localCliEngine": {
+          "label": "Vietējais CLI",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "Komanda",
+          "description": "Pamata izpildāmais komands (pēc noklusējuma — dzinēja komands)."
+        },
+        "localCliModel": {
+          "label": "Modelis",
+          "description": "CLI nododamais neobligātais modelis."
+        },
+        "localCliTimeoutSeconds": {
+          "label": "Laika limits"
+        },
+        "googleTranslateHost": {
+          "label": "Google Translate mitinātājs",
+          "description": "Reģionāls mitinātājs, piemēram, translate.google.co.jp, vai jūsu pašu Google Translate spogulis."
+        },
+        "lyricsTypePriority": {
+          "label": "Dziesmu tekstu veidu secība",
+          "description": "Dziesmu teksti tiek izvēlēti pēc veida šādā secībā: vārdu pa vārdam iegūtais rezultāts ir prioritārs salīdzinājumā ar laika ziņā sinhronizēto rezultātu, bet tas savukārt ir prioritārs salīdzinājumā ar parastā teksta bloku. Ja tekstu sniedzēji piedāvā viena veida tekstus, tie tiek izvēlēti sniedzēju secībā.",
+          "options": {
+            "word": "Vārds pa vārdam",
+            "synced": "Laika ziņā sinhronizēts",
+            "plain": "Parasts"
+          }
+        },
+        "lyricsStyle": {
+          "label": "Dziesmu teksta stils",
+          "description": "Apple Music attēlo dziesmu tekstus, izmantojot lietotnes pašu vārdu pa vārdam karaoke attēlotāju. Rindu efekti un teksta izmērs attiecas tikai uz standarta stilu.",
+          "options": {
+            "standard": "Standarts",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "Pielāgots teksta pārtraukums",
+          "description": "Parādās vietā iepriekš minētās izvēles, ja rindai nav dziesmas teksta; atstājiet tukšu, lai saglabātu izvēli.",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "Japāņu"
+        },
+        "romanizeKorean": {
+          "label": "Korejiešu"
+        },
+        "romanizeChinese": {
+          "label": "Ķīniešu"
+        },
+        "romanizeThai": {
+          "label": "Taju"
+        },
+        "romanizeBengali": {
+          "label": "Bengāļu"
+        },
+        "romanizeHindi": {
+          "label": "Hindiešu"
+        },
+        "romanizeArabic": {
+          "label": "Arābu"
+        },
+        "romanizeHebrew": {
+          "label": "Ebreju"
+        },
+        "romanizeCyrillic": {
+          "label": "Kirilice"
+        },
+        "romanizationMigrated": {
+          "label": "Romanizācijas iestatījumi pārcelti"
+        },
+        "romanizeTamil": {
+          "label": "Tamilu"
+        },
+        "romanizeTelugu": {
+          "label": "Telugu"
+        },
+        "romanizeKannada": {
+          "label": "Kannādu"
+        },
+        "romanizeMalayalam": {
+          "label": "Malajalamu"
+        },
+        "romanizeGujarati": {
+          "label": "Gudžarātu"
+        },
+        "romanizePunjabi": {
+          "label": "Pundžabu"
+        },
+        "romanizeOdia": {
+          "label": "Odi"
+        },
+        "romanizePersian": {
+          "label": "Persiešu"
+        },
+        "romanizeUrdu": {
+          "label": "Urdu"
+        },
+        "romanizeGreek": {
+          "label": "Grieķu"
+        },
+        "romanizeArmenian": {
+          "label": "Armēņu"
+        },
+        "romanizeGeorgian": {
+          "label": "Gruzīnu"
+        },
+        "romanizationScripts": {
+          "label": "Valodas",
+          "description": "Dziesmu tekstiem, kas rakstīti šajos rakstzīmju kopumos, zem oriģinālā teksta tiek pievienota romanizēta rinda.",
+          "options": {
+            "ja": "Japāņu",
+            "ko": "Korejiešu",
+            "zh": "Ķīniešu",
+            "th": "Taju",
+            "bn": "Bengāļu",
+            "hi": "Hindiešu",
+            "ta": "Tamilu",
+            "te": "Telugu",
+            "kn": "Kannādu",
+            "ml": "Malajalamu",
+            "gu": "Gudžarātu",
+            "pa": "Pundžābu",
+            "or": "Odi",
+            "ar": "Arābu",
+            "fa": "Persiešu",
+            "ur": "Urdu",
+            "he": "Ebreju",
+            "el": "Grieķu",
+            "hy": "Armēņu",
+            "ka": "Gruzīnu",
+            "ru": "Kirilice"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "Romānizācijas valodas pārceltas"
+        },
+        "convertJapanese": {
+          "label": "Japāņu rakstzīmes",
+          "description": "Kuroshiro aizstāj kanji ar vārdnīcas lasījumiem. Vārdi un divdomīgi vārdi var tikt izlasīti nepareizi; japāņu vārdnīca (aptuveni 17 MB) tiek lejupielādēta pirmajā lietošanas reizē.",
+          "options": {
+            "off": "Palaist tā, kā ir",
+            "hiragana": "Kanji → Hiragana",
+            "katakana": "Kanji → Katakana"
+          }
+        }
+      },
+      "nothing-playing": "Nekas netiek atskaņots",
+      "found": {
+        "words": "Pie vārdiem sinhronizēti dziesmu teksti",
+        "synced": "Sinhronizēti dziesmu teksti",
+        "plain": "Dziesmu teksti bez laika sinhronizācijas"
+      },
+      "picker": "Dziesmu tekstu sniedzējs",
+      "star": "Šai dziesmai vienmēr izmantot {{provider}}",
+      "custom-search": {
+        "open": "Meklēt pēc sava dziesmas nosaukuma un izpildītāja",
+        "title": "Nosaukums",
+        "artist": "Mākslinieks",
+        "clear": "Notīrīt",
+        "cancel": "Atcelt",
+        "submit": "Meklēt"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "Notīrīt tulkojumu kešatmiņu",
+          "description": "Dzēst visas diskā saglabātās kešatmiņas tulkojumus.",
+          "done": "Dzēsti {{count}} kešatmiņas tulkojumi"
+        }
+      },
+      "resume": "Atgriezties pie pašreizējās rindas",
+      "instrumental": "Instrumentāls"
     },
     "taskbar-mediacontrol": {
       "description": "Kontrolējiet atskaņošanu no Windows uzdevumjoslas",
-      "name": "Uzdevumjoslas Mediju Vadība"
+      "name": "Uzdevumjoslas Mediju Vadība",
+      "pause": "Pauze",
+      "play": "Atskaņot",
+      "dislike": "Neganīt",
+      "like": "Ganīt"
     },
     "touchbar": {
       "description": "Pievieno TouchBar logrīku macOS lietotājiem",
@@ -1466,33 +2079,11 @@
     },
     "transparent-player": {
       "description": "Padara lietotnes logu caurspīdīgu",
-      "menu": {
-        "opacity": {
-          "label": "Caurspīdīgums",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
-        },
-        "type": {
-          "label": "Tips",
-          "submenu": {
-            "acrylic": "Akrils",
-            "mica": "Vizla",
-            "none": "Neviens",
-            "tabbed": "Cilnes",
-            "content": "Saturs",
-            "fullscreen-ui": "Pilnekrāna saskarne",
-            "under-page": "Zem lapas",
-            "under-window": "Zem loga",
-            "window": "Logs"
-          }
-        }
-      },
       "name": "Caurspīdīgs Atskaņotājs",
       "settings": {
-        "type-description": "Loga caurspīdībai izmantotais fona materiāls",
         "opacity": {
-          "label": "Caurspīdīgums"
+          "label": "Caurspīdīgums",
+          "description": "Cik daudz darbvirsmas ir redzams caur logu"
         },
         "type": {
           "label": "Tips",
@@ -1509,11 +2100,20 @@
             "none": "Neviens"
           }
         }
+      },
+      "menu": {
+        "settings": "Caurspīdīgas atskaņotāja iestatījumi…"
       }
     },
     "tuna-obs": {
       "description": "Integrācija ar OBS spraudni Tuna",
-      "name": "Tuna OBS"
+      "name": "Tuna OBS",
+      "settings": {
+        "port": {
+          "label": "Tuna porta",
+          "description": "Tuna tīmekļa servera avota ports OBS."
+        }
+      }
     },
     "unobtrusive-player": {
       "description": "Novērš atskaņotāja uznirstošo logu, kad tiek atskaņota dziesma",
@@ -1521,29 +2121,11 @@
     },
     "video-toggle": {
       "description": "Pievieno pogu, lai pārslēgtos starp Video/Dziesmas režīmu. Var arī pēc izvēles noņemt visu video cilni",
-      "menu": {
-        "align": {
-          "label": "Izlīdzināšana",
-          "submenu": {
-            "left": "Pa kreisi",
-            "middle": "Pa vidu",
-            "right": "Pa labi"
-          }
-        },
-        "force-hide": "Piespiedu kārtā noņemt video cilni",
-        "mode": {
-          "label": "Režīms",
-          "submenu": {
-            "custom": "Pielāgota pārslēgšana",
-            "disabled": "Atspējots",
-            "native": "Dabiskā pārslēgšana"
-          }
-        }
-      },
       "name": "Video Pārslēgs",
       "templates": {
         "button-song": "Dziesma",
-        "button-video": "Video"
+        "button-video": "Video",
+        "group": "Parādīt"
       },
       "settings": {
         "mode": {
@@ -1563,36 +2145,154 @@
           }
         },
         "forceHide": {
-          "label": "Piespiedu kārtā noņemt video cilni"
+          "label": "Piespiedu kārtā noņemt video cilni",
+          "description": "Rinda un dziesmas teksti aizņem visu atskaņotāja lapu."
+        },
+        "hideVideo": {
+          "label": "Parādīt vāka attēlu vietā video",
+          "description": "Atceras, kad izmantojat slēdzi."
         }
+      },
+      "menu": {
+        "open": "Video ieslēgšanas/izslēgšanas iestatījumi…"
       }
     },
     "visualizer": {
       "description": "Pievieno vizualizētāju atskaņotājam",
-      "menu": {
-        "visualizer-type": "Vizualizētāja Veids"
-      },
       "name": "Vizualizētājs",
       "settings": {
         "preset": {
-          "label": "Priekšiestatījums"
+          "label": "Priekšiestatījums",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "Saplūšanas laiks",
-        "effect": "Efekts",
-        "accuracy": "Precizitāte",
-        "max-height": "Maksimālais augstums",
-        "max-size": "Maksimālais izmērs",
-        "line-width": "Līnijas platums",
-        "color": "Krāsa",
-        "shadow-blur": "Ēnas izplūdums",
-        "shadow-color": "Ēnas krāsa",
-        "fade-side": "Izbalēšanas malas",
-        "prettify": "Uzskaistināt",
-        "prettify-description": "Sašaurināt stabiņus pret malām",
-        "dottify": "Punktot",
-        "dottify-description": "Zīmēt punktus, nevis nepārtrauktu līniju",
-        "horizontal-align": "Horizontālā līdzināšana",
-        "vertical-align": "Vertikālā līdzināšana",
         "blendTimeInSeconds": {
           "label": "Saplūšanas laiks"
         },
@@ -1606,13 +2306,15 @@
           "label": "Līnijas platums"
         },
         "vudioColor": {
-          "label": "Krāsa"
+          "label": "Krāsa",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "Ēnas izplūdums"
         },
         "vudioShadowColor": {
-          "label": "Ēnas krāsa"
+          "label": "Ēnas krāsa",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "Izbalēšanas malas"
@@ -1626,11 +2328,112 @@
           "description": "Zīmēt punktus, nevis nepārtrauktu līniju"
         },
         "vudioHorizontalAlign": {
-          "label": "Horizontālā līdzināšana"
+          "label": "Horizontālā līdzināšana",
+          "options": {
+            "left": "Kreisais",
+            "center": "Centrs",
+            "right": "Labais"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "Vertikālā līdzināšana"
+          "label": "Vertikālā līdzināšana",
+          "options": {
+            "top": "Augšdaļa",
+            "middle": "Vidusdaļa",
+            "bottom": "Apakšdaļa"
+          }
+        },
+        "type": {
+          "label": "Vizuālizators",
+          "options": {
+            "butterchurn": "Milkdrop (butterchurn)",
+            "bars": "Stieņi",
+            "wave": "Viļņs",
+            "vudio": "Vudio",
+            "wavy": "Viļņains",
+            "circles": "Apļi",
+            "experimental": "Eksperimentāls",
+            "spider-verse": "Spider-Verse",
+            "disco-ball": "Disko bumba",
+            "snowfall": "Sniegputeņš",
+            "retro-bars": "Retro stieņi"
+          }
+        },
+        "songTitle": {
+          "label": "Parādīt dziesmas nosaukumu, kad tas mainās"
+        },
+        "vudioEffect": {
+          "label": "Efekts",
+          "options": {
+            "lighting": "Apgaismojums",
+            "waveform": "Viļņu forma",
+            "circlewave": "Apļa viļņs",
+            "circlebar": "Apļu stieņi"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "Precizitāte",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "Animācijas",
+          "description": "JSON saraksts ar Wave animācijām ({ type, config }), tāpat kā pear-desktop: Kubi, Apļi, Līnijas, Glob, Loki, Zieds, Kvadrāts, Platina, Wave, Shine."
+        },
+        "wavyLineWidth": {
+          "label": "Līnijas biezums"
+        },
+        "barsVariant": {
+          "label": "Variants",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Akcents",
+            "palette": "Palete",
+            "dancing-palette": "Dejojošā palete"
+          }
+        },
+        "barsBarWidth": {
+          "label": "Stieņa platums"
+        },
+        "barsGap": {
+          "label": "Stieņu atstarpe"
+        },
+        "circlesVariant": {
+          "label": "Variant",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Accent",
+            "palette": "Palette",
+            "party": "Party",
+            "bubbles": "Bubbles",
+            "twice": "Twice",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "Variant",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "Sensitivity"
         }
+      },
+      "menu": {
+        "settings": "Vizuālizatora iestatījumi"
       }
     },
     "playlist-search": {
@@ -1647,20 +2450,76 @@
     },
     "do-not-track": {
       "description": "Pēc noklusējuma bloķēt visu izsekošanu",
-      "menu": {
-        "blocker": "Bloķētājs"
-      },
       "name": "Neizsekot",
-      "settings": {
-        "cache": "Kešatmiņā saglabāt bloķēšanas sarakstus",
-        "disable-default-lists": "Atspējot noklusējuma bloķēšanas sarakstus"
-      },
       "dialog": {
         "reload": {
           "title": "Pārlādēt lapu",
           "message": "Do Not Track iestatījumi ir mainījušies.",
           "detail": "Tīkla noteikumi atjaunojas, nepārstartējot lietotni. Pārlādējiet lapu, lai pilnībā piemērotu izmaiņas lapas filtriem. Atskaņošana var tikt pārtraukta. Varat pārlādēt vēlāk.",
           "reload-now": "Pārlādēt lapu tagad"
+        }
+      },
+      "menu": {
+        "title": "Nesekot…",
+        "custom-enabled": "Izmantot pielāgotus sarakstus un noteikumus",
+        "no-files": "Bloķēto sarakstu mapē pagaidām nav failu",
+        "open-folder": "Atvērt bloķēto sarakstu mapi"
+      },
+      "settings": {
+        "blocker": {
+          "label": "Profils",
+          "description": "Lite noņem reklāmu un izsekošanas elementus no atskaņotāja datiem. Balanced pievieno komplektā iekļautos privātuma sarakstus; strict arī bloķē atskaņošanas un uzvedības telemetriju.",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "Līdzsvarots",
+            "Strict": "Stingrs"
+          }
+        },
+        "cache": {
+          "label": "Kešot bloķēšanas sarakstus",
+          "description": "Sāk bloķēt tūlīt pēc palaišanas; saraksti atsvaidzinās fonā."
+        },
+        "additionalBlockLists": {
+          "label": "Papildu bloķēšanas saraksti",
+          "description": "Papildu sarakstu URL adreses Adblock Plus / uBlock sintaksē.",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "Atspējot noklusējuma bloķēšanas sarakstus",
+          "description": "Izmantot tikai profilā iekļautos sarakstus un savējos."
+        },
+        "skipAds": {
+          "label": "Neignorēt reklāmas, kas joprojām atskaņojas",
+          "description": "Tās tiek izslēgtas acumirklī, klusā režīmā, nepārtraucot dziesmu."
+        },
+        "cosmeticFilters": {
+          "label": "Kosmētiskie filtri",
+          "description": "Sarakstu elementu slēpšana; skripti var pārtraukt dziesmu sākumu.",
+          "options": {
+            "off": "Izslēgts",
+            "styles": "Slēpt elementus",
+            "all": "Slēpt elementus un izpildīt skriptus"
+          }
+        },
+        "customEnabled": {
+          "label": "Pielāgoti saraksti un noteikumi",
+          "description": "Lietot savus attālos sarakstus, ieliktos noteikumus un vietējos sarakstus papildus profilam."
+        },
+        "additionalBlockListRules": {
+          "label": "Ieliktie noteikumi",
+          "description": "Atsevišķi Adblock Plus / uBlock noteikumi — viens katrā ierakstā.",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "Atspējoti vietējie bloķēšanas saraksti",
+          "description": "Bloķēto sarakstu mapē esošo failu nosaukumi, kas nav ielādēti.",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "Vietējie bloķēto saraksti…",
+          "description": "Izvēlieties, kuri faili bloķēto sarakstu mapē tiks ielādēti."
         }
       }
     },
@@ -1680,10 +2539,6 @@
       "description": "Ievadiet / meklēšanas lodziņā, lai izpildītu komandas, ar automātisko pabeigšanu to argumentiem",
       "name": "Meklēšanas komandas",
       "settings": {
-        "open-keybind": "Atvēršanas saīsne",
-        "open-keybind-description": "Electron stila paātrinātājs, piem., CmdOrCtrl+/ vai Alt+Space",
-        "open-shortcut": "Atvērt meklēšanas lodziņu no jebkurienes",
-        "open-shortcut-description": "Atver meklēšanas lodziņu jau komandu režīmā, līdzīgi Spotlight. Nospiežot vēlreiz, tas aizveras.",
         "openShortcut": {
           "label": "Atvērt meklēšanas lodziņu no jebkurienes",
           "description": "Atver meklēšanas lodziņu jau komandu režīmā, līdzīgi Spotlight. Nospiežot vēlreiz, tas aizveras."
@@ -1708,38 +2563,183 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "Iekļaut izrunu",
         "includePronunciation": {
-          "label": "Iekļaut izrunu"
+          "label": "Iekļaut izrunu",
+          "description": "Izmantojiet romanizēto rindu, ja dziesmas tekstā tā ir."
+        },
+        "maxLength": {
+          "label": "Maksimālais garums",
+          "description": "Zīmes, kas tiek parādītas izvēlņu joslā; 0 slēpj nosaukumu."
         }
+      },
+      "name": "Statusa joslas dziesmu teksts",
+      "description": "Parāda pašreizējo sinhronizēto dziesmu teksta rindu macOS izvēlņu joslā. Nepieciešams sinhronizēts dziesmu teksts.",
+      "menu": {
+        "max-length": "Maksimālais garums"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "Aizvērt vairāku ierīču uznirstošo logu",
       "description": "Automātiski aizver uznirstošo logu \"Klausīties šajā ierīcē\", kas parādās, kad atskaņošana sākas citā ierīcē."
     },
-    "memory-saver": {
-      "description": "Notīra renderētāja resursu kešatmiņas, kamēr logs ir paslēpts, tiklīdz tās pārsniedz slieksni",
-      "name": "Atmiņas taupītājs",
+    "media-controls": {
+      "name": "Media controls",
+      "description": "Pārvaldiet atskaņošanu, izmantojot darbvirsmas multivides saskarnes elementus un taustiņus (MPRIS)."
+    },
+    "tray": {
+      "name": "Tray icon",
+      "description": "Atskaites vadības elementi un pašreizējais skaņdarbs sistēmas paliktņā.",
       "settings": {
-        "threshold": "Kešatmiņas slieksnis",
-        "threshold-description": "Notīrīt kešatmiņas, tiklīdz to aktīvā atmiņa pārsniedz šo, kamēr logs ir paslēpts",
-        "thresholdMB": {
-          "label": "Kešatmiņas slieksnis",
-          "description": "Notīrīt kešatmiņas, tiklīdz to aktīvā atmiņa pārsniedz šo, kamēr logs ir paslēpts"
+        "closeToTray": {
+          "label": "Aizvērt paliktņā",
+          "description": "Loga aizvēršana neaptur mūzikas atskaitei fonā."
+        },
+        "clickToToggle": {
+          "label": "Uzklikšķinot logs tiek ieslēgts vai izslēgts"
+        },
+        "clickPlayPause": {
+          "label": "Uzklikšķinot tiek atskaite sāktas vai apturētas"
+        },
+        "moveToCurrentDesktop": {
+          "label": "Parādīt logu pašreizējā darbvirsmā"
+        },
+        "forceWhiteIcons": {
+          "label": "Piespiest baltus paliktņa ikonus"
+        },
+        "clickAction": {
+          "label": "Uzklikšķināšanas darbība",
+          "description": "Kas notiek, uzklikšķinot uz paliktņa ikonas.",
+          "options": {
+            "toggle": "Ieslēgt vai izslēgt logu",
+            "play-pause": "Atskaist vai apturēt"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "Uzklikšķināšanas darbība pārcelta"
+        },
+        "showAtStartup": {
+          "label": "Parādīt logu pēc sākuma",
+          "description": "Izslēgts: sākumā logs tiek slēpts paliktņā (nepieciešams paliktņa ikonas spraudnis; pretējā gadījumā logs tiek parādīts kā parasti)."
+        },
+        "startupMigrated": {
+          "label": "Sākuma iestatījums pārcelts"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "Izlaidiet MI radīto lieko saturu",
+      "description": "Izlaiž un slēpj MI radītās dziesmas, izmantojot atslēgvārdus, jūsu pašas sarakstus un kopienas sarakstu.",
+      "settings": {
+        "hideInPages": {
+          "label": "Slēpt lapās",
+          "description": "Slēpj atzīmētās dziesmas meklēšanā, sākumlapā, izpētē, bibliotēkā un atskaņošanas sarakstos."
+        },
+        "reportFeedback": {
+          "label": "Izsūtiet „Nav intereses”, lai ietekmētu ieteikumus",
+          "description": "Izsūta pastāvīgu atsauksmi par atzīmētajām kartītēm sākumlapā un izpētē. Darbojas lēni, ar ierobežotām iespējām un pēc noklusējuma ir izslēgts."
+        },
+        "communityList": {
+          "label": "Izmantojiet kopienas sarakstu",
+          "description": "Saskaņo lejupielādēto atzīmēto kanālu un dziesmu sarakstu."
+        },
+        "keywords": {
+          "label": "Aizliegtie atslēgvārdi",
+          "description": "Izlaiž dziesmas, kuru nosaukumā vai kanāla nosaukumā kā vesels vārds ir viens no šiem atslēgvārdiem (piemēram, „MI pārtaisījums”).",
+          "placeholder": "MI pārtaisījums"
+        },
+        "userBlock": {
+          "label": "Aizliegtie kanāli",
+          "description": "Kanālu ID (UC…), dziesmu ID vai precīzi kanālu nosaukumi, kas vienmēr tiek izfiltrēti.",
+          "placeholder": "UC…, dziesmas ID vai kanāla nosaukums"
+        },
+        "userAllow": {
+          "label": "Atļautie kanāli",
+          "description": "Kanālu ID (UC…), dziesmas ID vai precīzi kanālu nosaukumi, kas nekad netiek filtrēti. Tie vienmēr ir prioritāri pār sarakstiem un atslēgvārdiem.",
+          "placeholder": "UC…, dziesmas ID vai kanāla nosaukums"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "Lejupielādēt sarakstu tagad",
+          "description": "Atkal iegūst kopienas sarakstu."
+        },
+        "clearCache": {
+          "label": "Notīrīt saglabātos datus",
+          "description": "Noņem saglabāto sarakstu, jaunākos atbilstošos ierakstus un atsauksmju vēsturi."
+        },
+        "showRecent": {
+          "label": "Parādīt nesen filtrētos",
+          "description": "Ievieto jaunākos atbilstošos ierakstus kopā ar to ID šā spraudņa statusa joslā."
+        },
+        "allowRecent": {
+          "label": "Atļaut jaunāko nesen atbilstošo ierakstu",
+          "description": "Pievieno jaunāko ierakstu no sadaļas “Parādīt nesen filtrētos” atļauto kanālu sarakstam un to aizmirst."
+        },
+        "removeRecent": {
+          "label": "Aizmirst jaunāko nesen atbilstošo ierakstu",
+          "description": "Noņem jaunāko ierakstu no sadaļas “Parādīt nesen filtrētos”, neatļaujot to."
+        }
+      },
+      "status": {
+        "downloading": "Lejupielādējam…",
+        "none": "Pašlaik nav ielādēts nekāds saraksts.",
+        "summary": "Ielādēts: {{channels}} kanāli, {{tracks}} dziesmas (saraksts no {{date}}).",
+        "recent-none": "Vēl nekas nav filtrēts.",
+        "recent": "Nesen filtrētie ({{count}}): {{entries}}",
+        "recent-unknown": "“{{id}}” nav nesen filtrēto sarakstā.",
+        "recent-allowed": "Atļautais {{name}} ({{id}}); tas vairs netiks filtrēts.",
+        "recent-removed": "Aizmirstiet {{name}} ({{id}}) no nesen filtrētā saraksta.",
+        "downloaded": "Lejupielādēts. {{summary}}",
+        "download-failed": "Lejupielāde neizdevās; vecais saraksts tika saglabāts (sīkāka informācija konsolē).",
+        "cache-cleared": "Pulks iztīrīts. Kopienas saraksts ir izslēgts, līdz nospiedīsiet \"Lejupielādēt sarakstu tagad\" (vai atkārtoti palaidīsiet lietotni)."
+      }
+    },
+    "audio-track": {
+      "name": "Audio sliede",
+      "description": "Izvēlas, kura video audio sliede tiek atskaņota un kura tiek izmantota pēc noklusējuma.",
+      "settings": {
+        "preferOriginal": {
+          "label": "Dot priekšroku oriģinālajai audio sliedei",
+          "description": "Ja neviena sliede nav izvēlēta, izmantojiet to, kas nav automātiski dublēta."
+        },
+        "audioTrack": {
+          "label": "Audio sliede"
+        }
+      },
+      "menu": {
+        "label": "Audio sliede…",
+        "automatic": "Automātiski",
+        "message": "Kuru audio sliedi atskaņot?",
+        "prefer-original": "Priekšroku dot oriģinālajam audio"
+      },
+      "toast": {
+        "no-tracks": "Šim video ir tikai viena audio sliede."
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "Izvēlēties audio sliedi…",
+          "description": "Izvēlieties sliedi pašreizējam video vai izvēlieties Automātiski."
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "Turpināt jauktu atskaņošanu",
+      "description": "Pēc pēdējās dziesmas atsākšanas programmā sākumā atkal samaisa rindu.",
+      "settings": {
+        "shuffled": {
+          "label": "Rinda tika samaisīta"
+        }
+      }
+    },
+    "needs": {
+      "status": "Nepieciešami {{plugins}}"
     }
   },
   "settings-ui": {
-    "name": "Iestatījumu saskarne",
-    "description": "Pievieno lietotnē iebūvētu iestatījumu paneli, ko atver no sānjoslas",
     "title": "Iestatījumi",
     "settings": {
       "show-button": "Rādīt iestatījumu ierakstu sānjoslā",
-      "show-button-description": "Izslēdziet šo, lai sānjosla paliktu tīra; Iestatījumi joprojām ir sadaļā Navigācija → Atvērt iestatījumus.",
-      "separate-window": "Vienmēr atvērt iestatījumus atsevišķā logā",
-      "separate-window-description": "Atver atsevišķu iestatījumu logu, tāpat kā teknes ieraksts, nevis lietotnē iebūvēto paneli."
+      "separate-window": "Vienmēr atvērt iestatījumus atsevišķā logā"
     },
     "search-placeholder": "Meklēt iestatījumus",
     "search-results": "Meklēšanas rezultāti",
@@ -1752,7 +2752,6 @@
     "later": "Vēlāk",
     "restart-pill": "restarts",
     "restart-pill-hint": "Nepieciešama restartēšana",
-    "refresh-options": "Atsvaidzināt opcijas",
     "move-up": "Pārvietot uz augšu",
     "move-down": "Pārvietot uz leju",
     "about": {
@@ -1796,23 +2795,62 @@
       },
       "about": {
         "label": "Par"
+      },
+      "performance": {
+        "label": "Veiktspēja"
       }
     },
     "groups": {
-      "updates-session": "Atjauninājumi un sesija",
-      "startup-language": "Palaišana un valoda",
       "interface": "Saskarne",
       "context-menu": "Konteksta izvēlne",
-      "window-title": "Logs",
       "window": "Logs",
       "system": "Sistēma",
       "network": "Tīkls",
       "performance": "Veiktspēja",
       "configuration": "Konfigurācija",
-      "updates": "Atjauninājumi"
+      "updates": "Atjauninājumi",
+      "startup": "Palaišana",
+      "language": "Valoda",
+      "access": "Piekļuve",
+      "https": "HTTPS",
+      "blocklists": "Bloķēšanas saraksti",
+      "automatic-downloads": "Automātiska lejupielāde",
+      "programs": "Programmas",
+      "in-the-window": "Logā",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "Pielāgots formāts",
+      "lyrics": "Dziesmu teksti",
+      "site-features": "Vietnes funkcijas",
+      "equalizer": "Ekvalizators",
+      "advanced": "Papildu",
+      "filters": "Filtri",
+      "translation": "Tulkošana",
+      "openai-compatible": "OpenAI saderīgs",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "Vietējais CLI",
+      "google-translate": "Google Translate",
+      "wavy": "Wavy",
+      "bars": "Stieņi",
+      "circles": "Apļi",
+      "experimental": "Eksperimentāli",
+      "disco-ball": "Disko bumba",
+      "shared-links": "Kopīgotās saites",
+      "mcp": "MCP",
+      "rendering": "Attēlošana",
+      "theme": "Tēma un krāsas",
+      "general": "Vispārīgi",
+      "ambilight": "Ambilight",
+      "romanization": "Romanizācija",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "Scrobbling",
+      "background": "Fons",
+      "memory": "Atmiņa"
     },
-    "stepper-decrement": "Samazināt",
-    "stepper-increment": "Palielināt",
     "flags": {
       "warning": "Funkciju karodziņi ir \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 iekšējie slēdži. To maiņa var sabojāt atskaņošanu, izkārtojumu vai konta funkcijas, un atbalsts tos neaptver. Pārrakstījumi tiek glabāti tikai tiem karodziņiem, kurus maināt, un tos var noņemt ar Atsaukt.",
       "search-placeholder": "Meklēt karodziņus",
@@ -1859,11 +2897,229 @@
       "theme-preset": "Priekšiestatījums",
       "theme-variable-name": "Mainīgais",
       "theme-variable-value": "Vērtība",
-      "theme-variable-add": "Pievienot mainīgo",
-      "performance-mode": "Veiktspējas režīms",
-      "performance-mode-desc": "Apmainīt daļu vizuālās kvalitātes pret lētāku renderēšanu.",
-      "in-process-gpu": "Apvienot GPU procesu ar lietotnes procesu",
-      "in-process-gpu-desc": "Eksperimentāli: ietaupa vienu procesu, bet pārvieto GPU atmiņu uz galveno procesu un var pāriet uz programmatūras renderēšanu."
+      "theme-variable-add": "Pievienot mainīgo"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "Atver dziesmu, ko pēdējoreiz atskaņoji, kad lietotne tiek palaista."
+      },
+      "startingPage": {
+        "description": "Lapa, kas tiek parādīta lietotnes palaišanas brīdī, un tajā tiek atsākota arī pēdējā dziesma.",
+        "options": {
+          "Home": "Sākums",
+          "Explore": "Pētīt",
+          "New Releases": "Jaunumi",
+          "Charts": "Topi",
+          "Moods & Genres": "Noskaņojumi un žanri",
+          "Library": "Bibliotēka",
+          "Playlists": "Atskaņošanas saraksti",
+          "Songs": "Dziesmas",
+          "Albums": "Albumi",
+          "Artists": "Mākslinieki",
+          "Subscribed Artists": "Abonētie mākslinieki",
+          "Uploads": "Augšupielādes",
+          "Uploaded Playlists": "Augšupielādētie atskaņošanas saraksti",
+          "Uploaded Songs": "Augšupielādētās dziesmas",
+          "Uploaded Albums": "Augšupielādētie albumi",
+          "Uploaded Artists": "Augšupielādētie mākslinieki",
+          "Mixed for you": "Sagatavots tev"
+        }
+      },
+      "autoUpdates": {
+        "description": "Informē, kad ir pieejama jauna versija."
+      },
+      "hideMenu": {
+        "description": "Nospiediet Alt, lai to parādītu."
+      },
+      "appVisible": {
+        "label": "Parādīt logu pēc palaišanas",
+        "description": "Izslēgts: palaikt slēptā veidā sistēmas grozā (nepieciešams sistēmas groza ikonas spraudnis; pretējā gadījumā logs tiks parādīts kā parasti)."
+      },
+      "disableHardwareAcceleration": {
+        "description": "Izmēģiniet šo iespēju, ja video vai animācijas mirgo vai logs paliek melns."
+      },
+      "proxy": {
+        "description": "Proksiem, kuriem nepieciešams lietotājvārds un parole, izmantojiet Proksi spraudni."
+      },
+      "enabled": {
+        "label": "Iespējot API serveri",
+        "description": "Ļauj citām lietotnēm pārvaldīt atskaņošanu un izlasīt pašreizējo dziesmu, izmantojot HTTP un WebSocket."
+      },
+      "hostname": {
+        "description": "127.0.0.1 pieņem savienojumus tikai no šī datora; 0.0.0.0 — arī no jūsu tīkla."
+      },
+      "authorizedClients": {
+        "label": "Autorizētie klienti",
+        "description": "Klientu ID, kuri drīkst izmantot API. Noņemiet vienu, lai atsaucitu piekļuvi."
+      },
+      "secret": {
+        "label": "Žetona noslēpums",
+        "description": "Paraksta piekļuves žetonus; mainot to, visi klienti tiks izreģistrēti. Tiek ģenerēts, ja ir tukšs."
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "Atskaņotāja josla",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 dažiem lietotājiem izmēģina jaunu atskaņotāja joslu. Tā, ko tā jums neizvēlējās, darbojas, taču tajā nav iepatīkšanās pogu: tā tās nosūta tikai tad, ja izvēle ir veikta pašai lietotnei.",
+        "options": {
+          "": "Vietnes izvēle",
+          "classic": "Klasiskā",
+          "new": "Jaunā"
+        }
+      },
+      "siteFlags": {
+        "label": "Funkciju karogu pārkāpumi",
+        "description": "Viena karoga vērtība katram ierakstam formātā name=value. Vērtības saglabā savu tipu: true vai false, skaitlis, teksts vai JSON objektiem un sarakstiem. Nezināmi nosaukumi neko nedara.",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "Beta saņem no master atjaunināmo versiju, bet stable — versiju ar numuru."
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "Pārveido music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com saites atpakaļ par parastām saitēm."
+      },
+      "stripSIFromSharedLinks": {
+        "description": "No saites, kas nokopēta ar kopīgošanas dialoglodziņu, noņem YTM izsekošanas parametru."
+      },
+      "forceSmtc": {
+        "description": "Aizstāj Chromium multivides sesiju ar sistēmas iekļautajiem multivides atskaņošanas vadības elementiem."
+      },
+      "useYtmIcons": {
+        "description": "Logā, sistēmas grozā un par programmu informācijas attēlos tiek izmantots YTM logotips nevis Pear Desktop logotips."
+      },
+      "hideDislikeButton": {
+        "description": "To var slēpt tikai vecajā atskaņotāja joslā."
+      },
+      "hideVideoCaptions": {
+        "description": "Slēpj atskaņotāja apakšrakstu pogu; apakšraksti, kas jau ir ieslēgti, turpinās parādīties."
+      },
+      "overrideUserAgent": {
+        "description": "Paziņo \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063, ka tā ir Chrome, nevis Electron lietotne. Google piesakīšanās vienmēr redz lietotni tādu, kāda tā patiesībā ir."
+      },
+      "flags": {
+        "label": "Vieglāka \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 saskarne",
+        "description": "Atslēdz \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 smagākos attēlu, kustību un sarakstu attēlošanas elementus. Jūsu pašu karoga iestatījumi tomēr pārklāj šos iestatījumus."
+      },
+      "css": {
+        "label": "Atslēdz animācijas un fona izpludināšanu",
+        "description": "Ievieto stila lapu, kas samazina animācijas un pārejas un atslēdz fona izpludināšanu visā saskarnē."
+      },
+      "animations": {
+        "label": "Samazina animāciju apjomu galvenajā pavedienā",
+        "description": "Pārtrauc \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 izkārtojuma animācijas galvenajā pavedienā, tiklīdz tās sākas."
+      },
+      "plugins": {
+        "label": "Neaktivizē resnos vizuālos spraudņus",
+        "description": "Neaktivizē Ambient režīma, Izpludinātas navigācijas joslas un Vizualizatora atskaņošanas daļu. To iestatījumi tiek saglabāti."
+      },
+      "showButton": {
+        "description": "Atslēdziet šo opciju, lai sānu josla paliktu tīra; Iestatījumi joprojām atrodas sadaļā Opcijas › Iestatījumi un ir pieejami ar Ctrl/Cmd+,."
+      },
+      "separateWindow": {
+        "description": "Atver atsevišķu iestatījumu logu nevis lietotnes iekšējo paneli."
+      },
+      "removeBackdropBlur": {
+        "label": "Noņemt fona izpludināšanu iestatījumu logā",
+        "description": "Izslēdz izpludināšanu aiz lietotnes iestatījumu paneļa, kamēr tas ir atvērts. Citas lietotnes izpludināšanas funkcijas turpina darboties."
+      },
+      "restartOnConfigChanges": {
+        "description": "Visas iestatījumu izmaiņas tiek izpildītas uzreiz, pārstartējot lietotni, nevis gaidot, līdz to izdarīsiet jūs."
+      },
+      "visualQuality": {
+        "label": "Ierobežot vizuālos efektus",
+        "description": "Ierobežo apkārtējās gaismas mirdzumu līdz 15 fps ar mazāku paraugu, bet vizualizatoru — līdz 30 fps. Attēls saglabājas, taču ar mazākām detaļām."
+      },
+      "lightAdblock": {
+        "label": "Viegla reklāmu bloķēšana",
+        "description": "Saglabā Do Not Track tīkla bloķēšanu, bet izslēdz kosmētisko elementu slēpšanu, kas uzrauga lapas DOM."
+      },
+      "disableHeavyObservers": {
+        "label": "Neaktivizēt fona DOM novērotājus",
+        "description": "Izslēdz vienmēr aktīvos novērotājus, kurus izmanto kopīgošanas dialoga saites attīrīšana, neaktivitātes paziņojuma darbības uzturēšana, slēptās konteksta izvēlnes ieraksti, automātiska paziņojumu aizvēršana un vairāku ierīču uznirstošo logu slēgšana; šīs funkcijas pārtrauc darboties, kamēr šī opcija ir ieslēgta. Fona atskaite gan saglabā savu aizsardzību."
+      },
+      "backgroundThrottle": {
+        "label": "Palēnināt, kad logs ir paslēpts",
+        "description": "Palēnina lapas taimerus un animācijas kadrus, kamēr logs ir paslēpts vai minimizēts. Fona integrācijas atjauninās retāk."
+      },
+      "ecoPolling": {
+        "label": "Retāka pārbaude",
+        "description": "Retāk pārbauda klusumu, pārejas nobīdi, atskaites stāvokli un lapas rindas. Reakcija uz izmaiņām var nedaudz ilgāk ilgt."
+      },
+      "noLiveThemeWatch": {
+        "label": "Tēmas ielādēt tikai pēc palaišanas",
+        "description": "Pārtrauc uzraudzīt tēmu mapes izmaiņas; tēmu izmaiņas stājas spēkā nākamajā palaišanā vai pēc tēmas izvēles."
+      },
+      "aggressiveMemoryRelease": {
+        "label": "Atbrīvot atmiņu, kad logs ir minimizēts",
+        "description": "Izslēdz lapas dekodēto attēlu un fontu kešatmiņu, kad logs ir minimizēts, ne tikai tad, kad tas ir paslēpts sistēmas grozā."
+      },
+      "lowMemory": {
+        "label": "Pāreja ar zemu atmiņas patēriņu",
+        "description": "Nekrāj nākamo dziesmu atmiņā; tā vietā pārejas laikā straumē tās beigu daļu. Pārejas brīdī var rasties traucējumi."
+      }
+    },
+    "sections-label": "Iestatījumu sadaļas",
+    "show-config": "Parādīt config.json",
+    "restart-plugin-hint": "Iespējošana vai atspējošana stājas spēkā pēc restartēšanas",
+    "error-pill": "kļūda",
+    "configure": "Konfigurēt {{name}}",
+    "enable": "Iespējot {{name}}",
+    "add": "Pievienot",
+    "remove": "Noņemt {{item}}",
+    "entry": "iepriekšējais {{number}}",
+    "decrease": "Samazināt {{label}}",
+    "increase": "Palielināt {{label}}",
+    "shortcut-recording": "Nospiediet taustiņus…",
+    "shortcut-unset": "Nav iestatīts",
+    "shortcut-hint": "Uzklikšķiniet un pēc tam nospiediet taustiņu kombināciju. Backspace izdzēs, Escape atceļ.",
+    "open": "Pear Desktop iestatījumi",
+    "open-hint": "Pear Desktop iestatījumi (Ctrl+,)",
+    "api-server-status": "Klausās uz {{address}} · API dokumentācija: {{address}}/swagger",
+    "blocks": {
+      "tray": "Sistēmas paliktne",
+      "title-bar": "Titra josla",
+      "api-server": "API serveris",
+      "updates": "Atjauninājumi",
+      "configuration": "Konfigurācija",
+      "settings-menu": "Iestatījumu izvēlne"
+    },
+    "toggle-devtools": "Ieslēgt/izslēgt izstrādātāju rīkus",
+    "language-sync": {
+      "label": "Sinkronizēt valodu",
+      "from": "No \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
+      "to": "Uz \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
+    },
+    "themes": {
+      "description": "Tēmas ir mapes tēmu direktorijā, un katrā no tām ir theme.json manifestfails. Izvēlieties vienu šeit vai sadaļā Opcijas › Tēma.",
+      "empty": "Vēl nav nevienas tēmu mapes. Izveidojiet vienu tēmu mapē vai importējiet CSS failu.",
+      "js-blocked": "Šīs tēmas skripts ir bloķēts, līdz to atļausiet. Tēmas skripti darbojas ar pilnu piekļuvi lietotnei.",
+      "allow": "Atļaut skriptu",
+      "declined": "Tēmas skriptam netika piešķirtas atļaujas.",
+      "author": "no {{author}}",
+      "no-variables": "Šīs tēmas paletē nav mainīgo, kurus varētu rediģēt."
+    },
+    "plugin-categories": {
+      "playback": "Atskaite",
+      "audio": "Audio",
+      "interface": "Saskarne",
+      "lyrics": "Dziesmu vārdi",
+      "integrations": "Integrācijas",
+      "system": "Sistēma",
+      "other": "Cits"
+    },
+    "boot-failed": {
+      "title": "Iestatījumu ielāde neizdevās",
+      "message": "Iestatījumu logu nevarēja palaist: {{error}}",
+      "reload": "Ielādēt no jauna"
+    },
+    "audio-device": {
+      "system-default": "Sistēmas noklusējums",
+      "unnamed": "Izeja {{number}}",
+      "refresh": "Atsvērt ierīces"
     }
   }
 }

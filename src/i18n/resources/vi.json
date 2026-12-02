@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "Lỗi thực thi plugin {{pluginName}}::{{contextName}}",
-        "executed-at-ms": "Phần mở rộng {{pluginName}}::{{contextName}} đã bắt đầu trong {{ms}}ms",
-        "initialize-failed": "Lỗi khi khởi động phần mở rộng \"{{pluginName}}\"",
-        "load-all": "Đang tải tất cả phần mở rộng",
-        "load-failed": "Lỗi khi tải phần mở rộng\"{{pluginName}}\"",
-        "loaded": "Đã tải phần mở rộng \"{{pluginName}}\"",
-        "unload-failed": "Lỗi khi hủy tải phần mở rộng \"{{pluginName}}\"",
-        "unloaded": "Đã hủy tải phần mở rộng \"{{pluginName}}\""
-      }
-    }
-  },
   "language": {
     "code": "vi",
     "local-name": "Tiếng Việt",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "Đã tải xong. Đã mở Công cụ dành cho nhà phát triển"
-      },
-      "i18n": {
-        "loaded": "i18n đã được tải"
-      },
-      "second-instance": {
-        "receive-command": "Đã nhận được lệnh qua giao thức: \"{{command}}\""
-      },
-      "theme": {
-        "css-file-not-found": "Tệp CSS \"{{cssFile}}\" không tồn tại, đang bỏ qua"
-      },
       "unresponsive": {
         "details": "Lỗi không phản hồi!\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "Xóa bộ nhớ đệm ứng dụng"
-      },
-      "window": {
-        "tried-to-render-offscreen": "Cửa sổ đã cố gắng hiển thị ngoài màn hình, windowSize={{windowSize}}, displaySize={{displaySize}}, location={{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "Để sau",
           "restart-now": "Khởi động lại ngay"
-        },
-        "detail": "Phần mở rộng \"{{pluginName}}\" yêu cầu khởi động lại ứng dụng để áp dụng",
-        "message": "\"{{pluginName}}\" cần khởi động lại",
-        "title": "Yêu cầu khởi động lại"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "Chúng tôi xin lỗi về sự bất tiện này! hãy chọn việc cần làm:",
         "message": "Ứng dụng không phản hồi",
-        "title": "Cửa sổ không phản hồi",
-        "details": "Lý do: {{error}}"
+        "title": "Cửa sổ không phản hồi"
       },
       "update-available": {
         "buttons": {
           "disable": "Tắt cập nhật",
-          "download": "Tải xuống",
-          "ok": "Đồng ý"
+          "ok": "Đồng ý",
+          "install": "Tải xuống và Cài đặt",
+          "release": "Xem bản phát hành"
         },
         "detail": "Đã có phiên bản mới hơn, bạn có thể tải xuống tại {{downloadLink}}",
         "message": "Đã có một phiên bản mới",
@@ -98,6 +63,24 @@
         "detail": "Chuyển về có thể đặt lại một số cài đặt: đi từ phiên bản mới hơn xuống phiên bản cũ hơn không chạy quá trình di trú nào và có thể khiến các cài đặt mới hơn không thể đọc được.",
         "confirm": "Chuyển sang bản ổn định",
         "cancel": "Hủy"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "Khởi động lại ngay",
+          "later": "Sau này"
+        },
+        "title": "Đã tải xuống bản cập nhật",
+        "message": "Phiên bản {{version}} đã được tải xuống.",
+        "detail": "Khởi động lại ứng dụng để cài đặt bản cập nhật."
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "OK",
+          "release": "Xem bản phát hành"
+        },
+        "title": "Tải xuống bản cập nhật thất bại",
+        "message": "Không thể tải xuống bản cập nhật.",
+        "detail": "Bạn có thể tải xuống bản cập nhật theo cách thủ công từ trang phát hành trên GitHub."
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "Quay lại",
           "go-forward": "Tiến về trước",
           "quit": "Thoát",
-          "restart": "Khởi động lại ứng dụng",
-          "open-settings": "Mở Cài đặt"
+          "restart": "Khởi động lại ứng dụng"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "Cài đặt proxy",
                 "prompt": {
-                  "label": "Nhập địa chỉ Proxy: (để trống nếu muốn tắt)",
-                  "placeholder": "Ví dụ: SOCKS5://127.0.0.1:9999",
-                  "title": "Cài đặt proxy"
+                  "placeholder": "Ví dụ: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "Bật/tắt DevTools",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "Luôn ở trên cùng",
-          "auto-update": "Tự động cập nhật",
           "hide-menu": {
-            "dialog": {
-              "message": "Menu sẽ bị ẩn trong lần khởi chạy tiếp theo, dùng phím [Alt] để hiện nó (hoặc phím [`] nếu sử dụng in-app-menu)",
-              "title": "Ẩn Menu đã được bật"
-            },
             "label": "Ẩn Menu"
           },
           "language": {
-            "dialog": {
-              "message": "Ngôn ngữ sẽ được thay đổi sau khi khởi động lại ứng dụng",
-              "title": "Ngôn ngữ đã thay đổi"
-            },
-            "label": "Ngôn ngữ",
-            "submenu": {
-              "to-help-translate": "— Bạn muốn hỗ trợ dịch? Bấm vào đây —",
-              "sync": {
-                "label": "Đồng bộ ngôn ngữ",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Từ \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Sang \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "Ngôn ngữ chưa được thay đổi",
-                    "message": "Ngôn ngữ hoặc vùng miền chưa tồn tại trong ứng dụng."
-                  }
-                }
-              }
-            }
+            "label": "Ngôn ngữ"
           },
           "resume-on-start": "Tiếp tục bài hát cuối cùng khi ứng dụng khởi động",
           "single-instance-lock": "Khóa một trường hợp",
@@ -175,24 +130,11 @@
             "label": "Trang bắt đầu",
             "unset": "Bỏ thiết đặt"
           },
-          "tray": {
-            "label": "Khay",
-            "submenu": {
-              "disabled": "Vô hiệu hóa",
-              "enabled-and-hide-app": "Đã bật và ẩn ứng dụng",
-              "enabled-and-show-app": "Đã bật và hiển thị ứng dụng",
-              "play-pause-on-click": "Phát/Tạm dừng khi nhấp chuột",
-              "move-to-current-desktop": "Di chuyển đến màn hình ảo hiện tại khi hiển thị",
-              "force-white-icons": "Buộc sử dụng biểu tượng màu trắng"
-            }
-          },
           "visual-tweaks": {
-            "label": "Tinh chỉnh hình ảnh",
             "submenu": {
               "custom-window-title": {
                 "label": "Tiêu đề cửa sổ tùy chỉnh",
                 "prompt": {
-                  "label": "Nhập tiêu đề cửa sổ tùy chỉnh: (để trống để vô hiệu hóa)",
                   "placeholder": "Ví dụ: {{applicationName}}"
                 }
               },
@@ -205,14 +147,6 @@
               },
               "remove-upgrade-button": "Xóa nút nâng cấp",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Hủy",
-                    "remove": "Loại bỏ"
-                  },
-                  "remove-theme": "Bạn có chắc muốn loại bỏ chủ đề tùy chỉnh này không?",
-                  "remove-theme-message": "Tùy chọn này sẽ loại bỏ chủ đề tùy chỉnh"
-                },
                 "label": "Chủ đề",
                 "submenu": {
                   "import-css-file": "Nhập tệp CSS tùy chỉnh",
@@ -221,7 +155,6 @@
                     "label": "Màu sắc"
                   },
                   "presets": {
-                    "label": "Mẫu có sẵn",
                     "default": "Mặc định",
                     "custom": "Tùy chỉnh"
                   },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "Cập nhật",
-            "check": "Kiểm tra cập nhật",
             "auto-update": "Tự động kiểm tra cập nhật",
             "channel": {
               "label": "Kênh cập nhật",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "Liên kết được chia sẻ",
             "submenu": {
               "strip-music": "Bỏ 'music.'",
               "strip-si": "Bỏ '&si='"
             }
-          }
+          },
+          "keep-shuffle": "Giữ chế độ xáo trộn",
+          "settings": "Cài đặt"
         }
       },
       "plugins": {
-        "enabled": "Đã bật",
-        "label": "Trình bổ sung",
-        "new": "MỚI"
+        "label": "Trình bổ sung"
       },
       "view": {
         "label": "Xem",
@@ -282,7 +212,8 @@
       "like": "Thích",
       "dislike": "Không thích",
       "unlike": "Không giống như",
-      "undislike": "Bỏ dislike"
+      "undislike": "Bỏ dislike",
+      "hide": "Ẩn cửa sổ"
     },
     "themes": {
       "consent": {
@@ -292,28 +223,26 @@
         "allow": "Chạy chủ đề này",
         "cancel": "Hủy"
       }
+    },
+    "error-page": {
+      "message": "Không thể tải {{applicationName}}… Mất kết nối Internet?",
+      "retry": "Thử lại"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Nếu một quảng cáo được phát thì sẽ bị tắt tiếng và tăng tốc độ phát lên 16x",
-      "name": "Tăng tốc quảng cáo"
-    },
     "album-actions": {
       "description": "Thêm nút Hủy không thích, Không thích, Thích và Hủy thích để áp dụng cho tất cả bài hát trong danh sách phát hoặc album",
-      "name": "Tác vụ với album"
+      "name": "Tác vụ với album",
+      "like": "Thích tất cả",
+      "unlike": "Xóa tất cả lượt thích",
+      "dislike": "Không thích tất cả",
+      "undislike": "Xóa tất cả lượt không thích",
+      "progress": "{{action}} ({{pending}} trong tổng số {{total}})",
+      "loading": "Đang tải danh sách đầy đủ… ({{loaded}} bài hát)",
+      "too-long": "Danh sách quá dài để tải hoàn toàn. Hãy cuộn đến cuối và thử lại."
     },
     "album-color-theme": {
       "description": "Áp dụng chủ đề động và hiệu ứng hình ảnh dựa trên bảng màu của album",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "Tỉ lệ trộn màu",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "Bật tùy chỉnh giao diện cho thanh trượt"
-      },
       "name": "Màu nền album",
       "settings": {
         "ratio": {
@@ -322,62 +251,124 @@
         "enableSeekbar": {
           "label": "Bật tùy chỉnh giao diện cho thanh trượt"
         }
+      },
+      "menu": {
+        "open": "Chủ đề màu album…"
       }
     },
     "ambient-mode": {
       "description": "Áp dụng hiệu ứng ánh sáng bằng cách truyền các màu nhẹ từ video vào nền màn hình của bạn",
+      "name": "Chế độ Môi trường xung quanh",
       "menu": {
-        "blur-amount": {
-          "label": "Lượng mờ",
-          "submenu": {
-            "pixels": "{{blurAmount}} điểm ảnh"
-          }
-        },
-        "buffer": {
-          "label": "Bộ đệm",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "Độ mờ",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "Cài đặt chế độ Ambient"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "Độ mượt chuyển cảnh",
+          "description": "Thời gian ánh sáng phát sáng cần để theo video."
         },
         "quality": {
-          "label": "Chất lượng",
-          "submenu": {
-            "pixels": "{{quality}} điểm ảnh"
-          }
+          "label": "Chất lượng"
         },
         "size": {
-          "label": "Kích thước",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "Kích thước"
+        },
+        "buffer": {
+          "label": "Tốc độ khung hình"
+        },
+        "opacity": {
+          "label": "Độ mờ"
+        },
+        "blur": {
+          "label": "Làm mờ"
+        },
+        "fullscreen": {
+          "label": "Điền đầy cửa sổ",
+          "description": "Để ánh sáng phát sáng của video bao phủ toàn bộ trang trình phát."
+        },
+        "extendSidebar": {
+          "label": "Mở rộng ra ngoài thanh bên",
+          "description": "Để ánh sáng phát sáng chạy dưới thanh bên thay vì bên cạnh, làm mất nền của thanh bên."
+        },
+        "style": {
+          "label": "Phong cách",
+          "description": "Chọn cách vẽ ánh sáng môi trường.",
+          "options": {
+            "standard": "Tiêu chuẩn",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "Độ mượt chuyển cảnh",
-          "submenu": {
-            "during": "Trong {{interpolationTime}} s"
+        "barDetection": {
+          "label": "Bỏ qua các thanh đen",
+          "description": "Bỏ qua các thanh letterbox và pillarbox màu đen khi vẽ ambilight."
+        },
+        "brightness": {
+          "label": "Độ sáng"
+        },
+        "contrast": {
+          "label": "Độ tương phản"
+        },
+        "saturation": {
+          "label": "Độ bão hòa"
+        },
+        "theme": {
+          "label": "Chủ đề",
+          "description": "Tông màu được trộn vào ambilight để giữ cho trang vẫn dễ đọc.",
+          "options": {
+            "auto": "Tự động",
+            "light": "Sáng",
+            "dark": "Tối"
           }
         },
-        "use-fullscreen": {
-          "label": "Dùng chế độ toàn màn hình"
+        "dimming": {
+          "label": "Điều chỉnh độ sáng",
+          "description": "Mức độ tông màu chủ đề che lên ambilight."
+        },
+        "fadeStart": {
+          "label": "Bắt đầu mờ dần",
+          "description": "Nơi ambilight bắt đầu mờ dần về phía các cạnh trang (100%: không mờ dần)."
+        },
+        "fadeCurve": {
+          "label": "Đường cong mờ dần",
+          "description": "Hình dạng của hiệu ứng mờ dần về phía các cạnh trang."
+        },
+        "fadeIn": {
+          "label": "Thời gian mờ dần vào"
+        },
+        "sync": {
+          "label": "Đồng bộ hóa",
+          "description": "Đã giải mã: một bộ hẹn giờ. Hiển thị: tốc độ làm mới màn hình. Video: các callback khung hình của chính video.",
+          "options": {
+            "decoded": "Đã giải mã",
+            "display": "Hiển thị",
+            "video": "Video"
+          }
+        },
+        "energySaver": {
+          "label": "Tiết kiệm năng lượng với video tĩnh",
+          "description": "Bỏ qua việc vẽ lại khi khung hình video không thay đổi."
         }
-      },
-      "name": "Chế độ Môi trường xung quanh"
+      }
     },
     "amuse": {
       "description": "Thêm hỗ trợ {{applicationName}} cho tiện ích hiển thị bài hát đang phát Amuse của 6K Labs",
       "name": "Amuse",
       "response": {
         "query": "Máy chủ API của Amuse đang chạy. GET /query để lấy thông tin về bài hát."
+      },
+      "settings": {
+        "port": {
+          "label": "Cổng",
+          "description": "Amuse mong đợi 9863."
+        },
+        "hostname": {
+          "label": "Địa chỉ để lắng nghe",
+          "description": "127.0.0.1 giữ nó ở máy tính này. Để trống hoặc 0.0.0.0 sẽ lắng nghe trên mọi địa chỉ, giống như pear-desktop đã làm.",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "api-server": {
-      "description": "Thêm máy chủ API để điều khiển trình phát",
       "dialog": {
         "request": {
           "buttons": {
@@ -385,7 +376,8 @@
             "deny": "Từ chối"
           },
           "message": "Cho phép {{ID}} ({{origin}}) truy cập API?",
-          "title": "Yêu cầu cho phép API"
+          "title": "Yêu cầu cho phép API",
+          "detail": "Bạn có thể thu hồi quyền truy cập trong cài đặt máy chủ API."
         }
       },
       "menu": {
@@ -404,17 +396,14 @@
           "label": "Tên máy chủ"
         },
         "https": {
-          "label": "HTTPS & Chứng chỉ",
           "submenu": {
             "cert": {
-              "dialogTitle": "Chọn tệp chứng chỉ HTTPS",
               "label": "Tệp chứng chỉ (.crt/.pem)"
             },
             "enable-https": {
               "label": "Bật HTTPS"
             },
             "key": {
-              "dialogTitle": "Chọn tệp khóa riêng HTTPS",
               "label": "Tệp khóa riêng (.key/.pem)"
             }
           }
@@ -426,76 +415,88 @@
           "label": "Máy chủ MCP",
           "description": "Cung cấp API v2 dưới dạng công cụ MCP tại /mcp. Dùng cùng cơ chế phân quyền như phần còn lại của API."
         }
-      },
-      "name": "Máy chủ API [Thử nghiệm]",
-      "prompt": {
-        "hostname": {
-          "label": "Điền tên máy chủ (như 0.0.0.0) cho máy chủ API:",
-          "title": "Tên máy chủ"
-        },
-        "port": {
-          "label": "Nhập cổng cho máy chủ API:",
-          "title": "Cổng"
-        }
-      },
-      "settings": {
-        "choose-file": "Chọn tệp…"
       }
     },
     "audio-compressor": {
       "description": "Áp dụng tính năng nén cho âm thanh (giảm âm lượng của phần to nhất của tín hiệu và tăng âm lượng của phần nhỏ nhất)",
       "name": "Bộ nén âm thanh",
       "menu": {
-        "auto-track-gain": "Tự động chỉnh độ lợi bài hát (tăng âm cho bài nhỏ)",
-        "maximum-gain": {
-          "label": "Độ lợi tối đa"
+        "auto-track-gain": "Tự động chỉnh độ lợi bài hát (tăng âm cho bài nhỏ)"
+      },
+      "settings": {
+        "threshold": {
+          "label": "Ngưỡng"
+        },
+        "ratio": {
+          "label": "Tỷ lệ"
+        },
+        "knee": {
+          "label": "Điểm gãy"
+        },
+        "attack": {
+          "label": "Tấn công"
+        },
+        "release": {
+          "label": "Giải phóng"
+        },
+        "autoTrackGain": {
+          "label": "Làm đều độ lớn của bản nhạc",
+          "description": "Tăng âm lượng các bài hát nhỏ bằng độ lớn mà YTM báo cáo cho chúng, sau khi nén."
+        },
+        "maxTrackGainDb": {
+          "label": "Tăng âm lượng tối đa",
+          "description": "Không bao giờ tăng âm lượng một bài hát vượt quá mức này."
         }
       }
     },
     "auth-proxy-adapter": {
       "description": "Ủng hộ cho mục đích duy trì dịch vụ xác minh proxy",
-      "menu": {
-        "disable": "Vô hiệu bộ chuyển đổi Proxy",
-        "enable": "Kích hoạt bộ chuyển đổi Proxy",
-        "hostname": {
-          "label": "Tên máy chủ"
-        },
-        "port": {
-          "label": "Cổng"
-        }
-      },
       "name": "Bộ chuyển đổi xác minh máy chủ Proxy",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "Địa chỉ Proxy",
+          "description": "http://, https://, socks4:// hoặc socks5://. Thông tin xác thực cũng có thể là một phần của địa chỉ.",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "Tên người dùng"
+        },
+        "password": {
+          "label": "Mật khẩu"
+        },
+        "bypass": {
+          "label": "Danh sách bỏ qua",
+          "description": "Các máy chủ được phân tách bằng dấu phẩy sẽ kết nối trực tiếp. <local> có nghĩa là tên máy chủ thông thường như localhost.",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "label": "Nhập tên của máy chủ proxy lân cận (yêu cầu khởi động lại ứng dụng):",
-          "title": "Tên máy chủ Proxy"
+          "label": "Địa chỉ bộ chuyển đổi",
+          "description": "Chromium không thể đăng nhập vào các proxy SOCKS, vì vậy Pear Desktop sẽ chạy một bộ chuyển đổi cục bộ để thực hiện việc này. Đây là nơi nó lắng nghe."
         },
         "port": {
-          "label": "Nhập cổng của máy chủ proxy lận cận (bắt buộc khởi động lại ứng dụng):",
-          "title": "Cổng máy chủ Proxy"
+          "label": "Cổng bộ chuyển đổi",
+          "description": "0 sẽ chọn một cổng trống."
         }
       }
     },
     "blur-nav-bar": {
       "description": "Làm thanh điều hướng mờ và trong suốt",
-      "name": "Làm mờ thanh điều hướng"
-    },
-    "bypass-age-restrictions": {
-      "description": "Bỏ qua xác minh độ tuổi của Music Player",
-      "name": "Bỏ qua hạn chế độ tuổi"
+      "name": "Làm mờ thanh điều hướng",
+      "settings": {
+        "blur": {
+          "label": "Bán kính làm mờ"
+        },
+        "opacity": {
+          "label": "Độ mờ của nền"
+        }
+      }
     },
     "captions-selector": {
       "description": "Bộ lựa chọn phụ đề cho các bài hát trên {{applicationName}}",
-      "menu": {
-        "autoload": "Tự động chọn phụ đề vừa sử dụng",
-        "disable-captions": "Không có phụ đề làm mặc định"
-      },
       "name": "Bộ lựa chọn phụ đề",
       "prompt": {
         "selector": {
-          "label": "Ngôn ngữ phụ đề hiện tại: {{language}}",
-          "none": "Không có",
-          "title": "Chọn ngôn ngữ phụ đề"
+          "none": "Không có"
         }
       },
       "templates": {
@@ -508,69 +509,71 @@
       },
       "settings": {
         "autoload": {
-          "label": "Tự động chọn phụ đề vừa sử dụng"
+          "label": "Tự động chọn phụ đề vừa sử dụng",
+          "description": "Bật ngôn ngữ ưu tiên cho mọi bản nhạc có phụ đề."
         },
         "disableCaptions": {
           "label": "Không có phụ đề làm mặc định"
+        },
+        "lastCaptionsCode": {
+          "label": "Ngôn ngữ ưu tiên",
+          "description": "Mã ngôn ngữ, được ghi nhớ khi bạn chọn phụ đề.",
+          "placeholder": "en"
         }
-      }
+      },
+      "menu": {
+        "settings": "Cài đặt phụ đề"
+      },
+      "heading": "Phụ đề"
     },
     "clock": {
       "description": "Thêm đồng hồ vào thanh điều hướng",
-      "menu": {
-        "format": {
-          "24-hour-format": "Định dạng 24h",
-          "display-seconds": "Hiển thị giây",
-          "label": "Định dạng"
-        }
-      },
       "name": "Đồng hồ",
       "settings": {
-        "hour-12": "Dùng định dạng 12 giờ",
         "displaySeconds": {
           "label": "Hiển thị giây"
         },
         "hour12": {
           "label": "Dùng định dạng 12 giờ"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "Bật/tắt giây",
+        "toggle-24-hour-format": "Bật/tắt định dạng 24 giờ"
       }
-    },
-    "compact-sidebar": {
-      "description": "Luôn đặt thanh bên ở chế độ thu gọn",
-      "name": "Thanh bên thu gọn"
     },
     "crossfade": {
       "description": "Chuyển tiếp giữa các bài hát",
-      "menu": {
-        "advanced": "Nâng cao"
-      },
       "name": "Xen kẽ [Thử nghiệm]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "Thời lượng mờ dần vào (ms)",
-            "fade-out-duration": "Thời lượng mờ dần ra (ms)",
-            "fade-scaling": {
-              "label": "Làm mờ theo tỉ lệ",
-              "linear": "Trực tuyến",
-              "logarithmic": "Logarit",
-              "equal-power": "Đồng công suất"
-            },
-            "seconds-before-end": "Xen kẽ N giây trước khi kết thúc"
-          },
-          "title": "Tùy chọn xen kẽ"
-        }
+      "menu": {
+        "options": "Tùy chọn chuyển màu dần"
       },
       "settings": {
-        "fade-in": "Tăng dần",
-        "fade-out": "Giảm dần",
-        "seconds-before-end": "Bắt đầu trước khi kết thúc",
-        "fade-scaling": "Tỷ lệ chuyển tiếp",
-        "scaling": {
-          "linear": "Tuyến tính",
-          "logarithmic": "Logarit"
+        "fadeInDuration": {
+          "label": "Chuyển màu dần vào"
         },
-        "seconds-before-end-description": "Số giây trước khi kết thúc bài hát mà tại đó quá trình chuyển tiếp sang bài tiếp theo bắt đầu"
+        "fadeOutDuration": {
+          "label": "Chuyển màu dần ra"
+        },
+        "secondsBeforeEnd": {
+          "label": "Bỏ qua đến bài tiếp theo",
+          "description": "Số giây trước khi kết thúc; bài tiếp theo sẽ bắt đầu tại thời điểm này."
+        },
+        "fadeScaling": {
+          "label": "Đường cong chuyển màu dần",
+          "options": {
+            "linear": "Tuyến tính",
+            "logarithmic": "Logarit (âm thanh đều hơn)",
+            "equalPower": "Công suất bằng nhau (không có sụt giảm giữa các bài)"
+          }
+        },
+        "dynamicRange": {
+          "label": "Phạm vi logarit"
+        },
+        "streamUrlOnly": {
+          "label": "Luôn sử dụng URL luồng",
+          "description": "Không bao giờ tải toàn bộ bài hát vào bộ nhớ. Trình duyệt sẽ phát trực tuyến thay thế. Áp dụng cho các bài hát mới tải."
+        }
       }
     },
     "custom-output-device": {
@@ -581,8 +584,25 @@
       "name": "Thiết bị đầu ra tùy chỉnh",
       "prompt": {
         "device-selector": {
-          "label": "Chọn thiết bị phát làm đầu ra để dùng",
           "title": "Chọn thiết bị đầu ra"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "Công cụ chọn thiết bị trong thanh phát nhạc"
+        },
+        "output": {
+          "label": "Thiết bị đầu ra",
+          "description": "Tên thiết bị; chọn một thiết bị từ nút loa trong thanh phát nhạc. Nếu để trống, hệ thống sẽ sử dụng thiết bị mặc định.",
+          "placeholder": "Mặc định hệ thống"
+        }
+      },
+      "system-default": "Mặc định hệ thống",
+      "unnamed-output": "Đầu ra {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "Chọn thiết bị đầu ra…",
+          "description": "Mở danh sách thiết bị từ thanh người chơi."
         }
       }
     },
@@ -594,27 +614,20 @@
       "name": "Tắt tự động phát",
       "settings": {
         "applyOnce": {
-          "label": "Chỉ áp dụng khi khởi động"
+          "label": "Chỉ áp dụng khi khởi động",
+          "description": "Tạm dừng chỉ bài hát đầu tiên sau khi ứng dụng bắt đầu, sau đó phát bình thường."
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "Đã cố gắng kết nối với kết nối khả dụng",
         "connected": "Đã kết nối với Discord",
         "disconnected": "Đã ngắt kết nối với Discord"
       },
       "description": "Cho bạn bè của bạn thấy những gì bạn nghe với Rich Presence",
       "menu": {
-        "auto-reconnect": "Tự động kết nối lại",
         "clear-activity": "Xoá hoạt động",
-        "clear-activity-after-timeout": "Xóa hoạt động sau khi hết thời gian chờ",
-        "connected": "Đã kết nối",
-        "disconnected": "Đã ngắt kết nối",
-        "hide-duration-left": "Ẩn thời lượng còn lại",
-        "hide-github-button": "Ẩn nút liên kết GitHub",
         "play-on-application": "Phát trong {{applicationName}}",
-        "set-inactivity-timeout": "Đặt thời gian chờ không hoạt động",
         "set-status-display-type": {
           "label": "Văn bản trạng thái",
           "submenu": {
@@ -625,12 +638,6 @@
         }
       },
       "name": "Tích hợp trạng thái Discord",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "Nhập thời gian chờ không hoạt động tính bằng giây:",
-          "title": "Đặt thời gian chờ không hoạt động"
-        }
-      },
       "settings": {
         "auto-reconnect": "Tự động kết nối lại",
         "activity-timeout-enabled": "Xóa trạng thái khi tạm dừng",
@@ -638,10 +645,12 @@
         "hide-github-button": "Ẩn nút “Xem trên GitHub”",
         "hide-duration-left": "Ẩn thời gian còn lại",
         "autoReconnect": {
-          "label": "Tự động kết nối lại"
+          "label": "Tự động kết nối lại",
+          "description": "Tự động kết nối lại khi Discord bắt đầu hoặc khởi động lại."
         },
         "activityTimeoutEnabled": {
-          "label": "Xóa trạng thái khi tạm dừng"
+          "label": "Xóa trạng thái khi tạm dừng",
+          "description": "Xóa hoạt động khi việc phát nhạc vẫn đang tạm dừng."
         },
         "activityTimeoutSeconds": {
           "label": "Xóa sau"
@@ -661,25 +670,35 @@
             "name": "Đang nghe {{applicationName}}",
             "state": "Đang nghe nhạc của {artist}",
             "details": "Đang nghe nhạc {song title}"
+          },
+          "description": "Trạng thái danh sách thành viên của bạn hiển thị sau loại hoạt động."
+        },
+        "activityType": {
+          "label": "Loại hoạt động",
+          "options": {
+            "listening": "Đang nghe",
+            "playing": "Đang phát",
+            "watching": "Đang xem"
           }
+        },
+        "hideWhenPaused": {
+          "label": "Ẩn khi tạm dừng"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "Xoá hoạt động"
+          "label": "Xoá hoạt động",
+          "description": "Xóa hoạt động cho đến bài hát tiếp theo hoặc cho đến khi phát nhạc tiếp tục."
+        },
+        "connect": {
+          "label": "Kết nối",
+          "description": "Kết nối với Discord ngay bây giờ thay vì chờ thử lại lần tiếp theo."
         }
       }
     },
     "do-not-track": {
       "description": "Chặn mọi trình theo dõi từ đầu",
-      "menu": {
-        "blocker": "Trình chặn"
-      },
       "name": "Không theo dõi/Chặn quảng cáo",
-      "settings": {
-        "cache": "Lưu bộ nhớ đệm danh sách chặn",
-        "disable-default-lists": "Tắt danh sách chặn mặc định"
-      },
       "dialog": {
         "reload": {
           "title": "Tải lại trang",
@@ -687,97 +706,475 @@
           "detail": "Các quy tắc mạng được cập nhật mà không cần khởi động lại ứng dụng. Hãy tải lại trang để áp dụng đầy đủ các thay đổi cho bộ lọc trang. Việc phát lại có thể bị gián đoạn. Bạn có thể tải lại sau.",
           "reload-now": "Tải lại trang ngay"
         }
+      },
+      "menu": {
+        "title": "Không theo dõi…",
+        "custom-enabled": "Sử dụng danh sách và quy tắc tùy chỉnh",
+        "no-files": "Chưa có tệp nào trong thư mục danh sách chặn",
+        "open-folder": "Mở thư mục danh sách chặn"
+      },
+      "settings": {
+        "blocker": {
+          "label": "Hồ sơ",
+          "description": "Lite loại bỏ các vị trí quảng cáo và theo dõi khỏi dữ liệu của trình phát. Balanced thêm các danh sách quyền riêng tư đi kèm; strict còn chặn cả việc theo dõi phát nhạc và hành vi.",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "Cân bằng",
+            "Strict": "Nghiêm ngặt"
+          }
+        },
+        "cache": {
+          "label": "Lưu bộ nhớ đệm danh sách chặn",
+          "description": "Bắt đầu chặn ngay khi khởi động; danh sách được làm mới ở chế độ nền."
+        },
+        "additionalBlockLists": {
+          "label": "Danh sách chặn bổ sung",
+          "description": "URL của các danh sách bổ sung theo cú pháp Adblock Plus / uBlock.",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "Vô hiệu hóa danh sách chặn mặc định",
+          "description": "Chỉ sử dụng các danh sách đi kèm của hồ sơ và danh sách của riêng bạn."
+        },
+        "skipAds": {
+          "label": "Bỏ qua quảng cáo vẫn phát",
+          "description": "Vượt qua chúng trong nháy mắt, ở chế độ tắt tiếng mà không làm gián đoạn bản nhạc."
+        },
+        "cosmeticFilters": {
+          "label": "Bộ lọc trang trí",
+          "description": "Tính năng ẩn phần tử của danh sách; các scriptlet có thể cắt đoạn đầu của bản nhạc.",
+          "options": {
+            "off": "Tắt",
+            "styles": "Ẩn phần tử",
+            "all": "Ẩn phần tử và chạy scriptlet"
+          }
+        },
+        "customEnabled": {
+          "label": "Danh sách và quy tắc tùy chỉnh",
+          "description": "Sử dụng danh sách từ xa, quy tắc nhúng và danh sách cục bộ của riêng bạn bên cạnh hồ sơ."
+        },
+        "additionalBlockListRules": {
+          "label": "Quy tắc nhúng",
+          "description": "Các quy tắc Adblock Plus / uBlock đơn lẻ, mỗi mục một quy tắc.",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "Danh sách chặn cục bộ đã vô hiệu hóa",
+          "description": "Tên các tệp trong thư mục danh sách chặn chưa được tải.",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "Danh sách chặn cục bộ…",
+          "description": "Chọn các tệp nào trong thư mục danh sách chặn sẽ được tải."
+        }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "Đồng ý"
-            },
-            "message": "Argh! Xin lỗi, tải xuống thất bại…",
-            "title": "Lỗi khi tải xuống!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "Đồng ý"
-            },
-            "detail": "({{playlistSize}} bài hát)",
-            "message": "Đang tải danh sách phát {{playlistTitle}}",
-            "title": "Đã bắt đầu tải xuống"
-          }
-        },
         "feedback": {
-          "conversion-progress": "Chuyển đổi: {{percent}}%",
-          "converting": "Đang chuyển đổi…",
-          "done": "Đã xong: {{filePath}}",
-          "download-info": "Đang tải {{artist}} - {{title}} [{{videoId}}",
-          "download-progress": "Đang tải: {{percent}}%",
-          "downloading": "Đang tải…",
-          "downloading-counter": "Đang tải {{current}}/{{total}}…",
-          "downloading-playlist": "Đang tải danh sách phát \"{{playlistTitle}}\" - {{playlistSize}} bài hát ({{playlistId}})",
-          "error-while-downloading": "Lỗi tải xuống \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Thư mục {{playlistFolder}} đã tồn tại",
-          "getting-playlist-info": "Đang lấy thông tin danh sách phát…",
-          "loading": "Đang tải…",
-          "playlist-has-only-one-song": "Danh sách phát chỉ có một mục, tải trực tiếp",
-          "playlist-id-not-found": "Không tìm thấy ID danh sách phát",
           "playlist-is-empty": "Danh sách phát trống",
-          "playlist-is-mix-or-private": "Lỗi lấy thông tin danh sách phát: hãy đảm bảo danh sách phát không ở chế độ riêng tư hoặc danh sách phát \"Dành cho bạn\"\n\n{{error}}",
-          "preparing-file": "Đang chuẩn bị tệp…",
-          "saving": "Đang lưu…",
-          "trying-to-get-playlist-id": "Đang lấy ID danh sách phát: {{playlistId}}",
-          "video-id-not-found": "Không tìm thấy video",
-          "writing-id3": "Đang ghi thẻ ID3…",
           "ffmpeg-missing": "Không tìm thấy FFmpeg. Hãy cài đặt FFmpeg và đảm bảo `ffmpeg` nằm trong PATH của bạn để tải xuống ở định dạng này."
         }
       },
       "description": "Tải xuống MP3 / âm thanh nguồn trực tiếp từ giao diện",
       "menu": {
-        "choose-download-folder": "Chọn thư mục tải xuống",
-        "download-finish-settings": {
-          "label": "Tải xuống khi hoàn tất",
-          "prompt": {
-            "last-percent": "Sau x phần trăm",
-            "last-seconds": "x giây cuối",
-            "title": "Định cấu hình thời điểm tải xuống"
-          },
-          "submenu": {
-            "advanced": "Nâng cao",
-            "enabled": "Đã kích hoạt",
-            "mode": "Chế độ thời gian",
-            "percent": "Phần trăm",
-            "seconds": "Giây"
-          }
-        },
         "download-playlist": "Tải danh sách phát",
-        "presets": "Tùy chọn định dạng",
-        "skip-existing": "Bỏ qua các tập tin đã có"
+        "download-album": "Tải album"
       },
       "name": "Trình tải xuống",
-      "renderer": {
-        "can-not-update-progress": "Không thể cập nhật tiến độ"
-      },
       "templates": {
         "button": "Tải xuống"
       },
       "settings": {
-        "finish-folder": "Thư mục cho các tệp tải xuống đã hoàn tất",
-        "finish-folder-description": "Để trống để dùng thư mục tải xuống ở trên."
+        "format": {
+          "label": "Định dạng",
+          "options": {
+            "mp3": "MP3 (tương thích nhất)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (chất lượng tốt nhất so với dung lượng)",
+            "source": "Như khi phát trực tuyến (không chuyển đổi)",
+            "custom": "Tùy chỉnh"
+          }
+        },
+        "template": {
+          "label": "Tên tệp",
+          "description": "Một mẫu đầu ra của yt-dlp, ví dụ: %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "Đặt album và danh sách phát vào thư mục riêng"
+        },
+        "skipExisting": {
+          "label": "Bỏ qua các bài hát đã tải xuống"
+        },
+        "squareCover": {
+          "label": "Cắt ảnh bìa thành hình vuông"
+        },
+        "autoDownload": {
+          "label": "Tải mọi thứ tôi nghe",
+          "description": "Lưu mỗi bài hát ngay trước khi kết thúc."
+        },
+        "autoDownloadSeconds": {
+          "label": "…thời gian dài như vậy trước khi kết thúc"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "Đường dẫn đến chương trình yt-dlp.",
+          "placeholder": "Đã tìm thấy tự động"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "Đường dẫn đến ffmpeg hoặc thư mục chứa nó; yt-dlp cần nó để chuyển đổi âm thanh.",
+          "placeholder": "Đã tìm thấy tự động"
+        },
+        "downloadFolder": {
+          "label": "Thư mục tải về",
+          "description": "Để trống để sử dụng thư mục Tải về của bạn, giống như pear-desktop.",
+          "placeholder": "Tải về"
+        },
+        "playlistMaxItems": {
+          "label": "Số bài hát tối đa mỗi danh sách phát",
+          "description": "0 nghĩa là không giới hạn."
+        },
+        "autoDownloadMode": {
+          "label": "Khi nào",
+          "options": {
+            "seconds": "Gần cuối",
+            "percent": "Sau khi đã phát một phần"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…sau khi đã phát đến mức này"
+        },
+        "autoDownloadFolder": {
+          "label": "Thư mục cho các tệp này",
+          "description": "Để trống để sử dụng thư mục tải về.",
+          "placeholder": "Thư mục tải về"
+        },
+        "customArgs": {
+          "label": "Các đối số ffmpeg",
+          "description": "Được truyền đến ffmpeg khi chuyển đổi, ví dụ: -b:a 320k.",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "Phần mở rộng",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis hoặc wav; để trống sẽ giữ định dạng phát trực tuyến.",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "Tải xuống bằng tài khoản của tôi",
+          "description": "Cho phép các tệp tải xuống truy cập danh sách phát riêng tư, các bài hát đã thích và các bài hát bị giới hạn độ tuổi, giống như pear-desktop đã làm."
+        },
+        "engine": {
+          "label": "Tải xuống bằng",
+          "description": "Trình tải xuống tích hợp không cần chương trình nào khác; yt-dlp sẽ đảm nhận các bài hát mà nó không thể lấy được. Định dạng Tùy chỉnh luôn sử dụng yt-dlp.",
+          "options": {
+            "auto": "Tích hợp sẵn, sau đó là yt-dlp",
+            "yt-dlp": "Chỉ yt-dlp"
+          }
+        },
+        "lyrics": {
+          "label": "Thêm lời bài hát vào tệp",
+          "description": "Sử dụng thứ tự nhà cung cấp của synced-lyrics khi có sẵn, sau đó là LRCLib. Chỉ trình tải xuống tích hợp mới thêm chúng."
+        },
+        "lyricsFile": {
+          "label": "Đồng thời lưu lời bài hát đồng bộ dưới dạng tệp .lrc bên cạnh bài hát"
+        },
+        "archive": {
+          "label": "…ngay cả khi tệp của chúng đã được đổi tên",
+          "description": "Nhớ những gì đã được tải xuống một thư mục theo từng bài hát, trong một danh sách ở đó (kho lưu trữ tải xuống của yt-dlp)."
+        },
+        "replayGain": {
+          "label": "Thêm thẻ ReplayGain",
+          "description": "Đo độ lớn của mỗi bài hát để trình phát có thể cân bằng âm lượng; âm thanh vẫn giữ nguyên như cũ. Hỗ trợ MP3 và Opus với trình tải xuống tích hợp."
+        },
+        "notifyWhenHidden": {
+          "label": "Thông báo cho tôi khi một lượt tải xuống hoàn tất trong khi cửa sổ đang được ẩn đi"
+        },
+        "offline": {
+          "label": "Phát các bài hát đã tải xuống ngoại tuyến",
+          "description": "Trang Tải xuống trong Thư viện của bạn có thể phát các bài hát đã tải xuống mà không cần kết nối internet (các bài hát mà trình tải xuống tích hợp lưu lại). Các lượt tải xuống Premium của chính trang web sẽ ngừng hoạt động khi tùy chọn này được bật."
+        },
+        "exportFiles": {
+          "label": "Lưu các bài hát vào thư mục tải xuống",
+          "description": "Tắt, các bài hát đã tải xuống sẽ được lưu trong ứng dụng, nơi trang Tải xuống có thể phát chúng ngoại tuyến, cho đến khi bạn xuất chúng khỏi danh sách Tải xuống. Các bài hát chỉ yt-dlp có thể lấy được sẽ luôn được lưu vào thư mục."
+        },
+        "showButton": {
+          "label": "Hiển thị mục Tải xuống trong thanh bên",
+          "description": "Tắt tùy chọn này để giữ thanh bên gọn gàng; Ctrl/Cmd+J và menu ứng dụng vẫn mở được mục Tải xuống."
+        },
+        "showPlayerButton": {
+          "label": "Hiển thị nút tải xuống trong thanh phát nhạc",
+          "description": "Tắt tùy chọn này để ẩn nút bên cạnh các điều khiển phát nhạc; việc tải xuống vẫn hoạt động từ menu ứng dụng."
+        }
+      },
+      "errors": {
+        "starting": "trình tải xuống vẫn đang khởi động",
+        "nothing-playing": "không có gì đang phát",
+        "yt-dlp-not-found": "yt-dlp không được tìm thấy tại “{{path}}”. Hãy sửa đường dẫn của nó trong cài đặt, hoặc xóa nó để yt-dlp được tải xuống tự động.",
+        "ffmpeg-broken": "yt-dlp không thể sử dụng ffmpeg đã tải xuống.",
+        "unsupported": "{{tool}} không thể được tải xuống tự động trên máy tính này. Hãy tự cài đặt và đặt đường dẫn của nó trong cài đặt của trình tải xuống.",
+        "install-failed": "Không thể tải xuống {{tool}} ({{error}}).",
+        "offline": "Hãy kiểm tra kết nối internet của bạn và thử lại.",
+        "manual": "Hãy thử lại sau, hoặc tự cài đặt {{tool}} và đặt đường dẫn của nó trong cài đặt của trình tải xuống.",
+        "ffmpeg-not-usable": "yt-dlp không thể sử dụng ffmpeg tại “{{path}}”. Hãy sửa đường dẫn của nó trong cài đặt, hoặc xóa nó.",
+        "update-missing": "yt-dlp vẫn chưa được tải xuống; điều này xảy ra vào lần đầu tiên nó được cần đến.",
+        "update-external": "yt-dlp này là {{source}}; hãy cập nhật nó theo cách nó đã được cài đặt."
+      },
+      "setup": {
+        "extracting": "Đang giải nén {{tool}}…",
+        "verifying": "Đang kiểm tra {{tool}}…",
+        "downloading": "Đang tải xuống {{tool}}… {{percent}}%",
+        "toast": "Đang tải xuống {{tool}}, cần thiết để lưu các bài hát. Điều này chỉ xảy ra một lần.",
+        "both-missing": "yt-dlp và ffmpeg chưa được cài đặt; chúng sẽ được tải xuống trong lần đầu tiên bạn tải một bài hát.",
+        "missing": "{{tool}} chưa được cài đặt; nó sẽ được tải xuống trong lần đầu tiên bạn tải một bài hát.",
+        "source-configured": "được thiết lập trong cài đặt",
+        "source-system": "đã được cài đặt trên máy tính này",
+        "source-managed": "được tải xuống tự động",
+        "ready": "Đang sử dụng yt-dlp {{version}} ({{ytDlpSource}}) và ffmpeg ({{ffmpegSource}}).",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "ffmpeg tích hợp sẵn",
+        "fallback-ready": "yt-dlp ({{source}}) sẽ thay thế khi cách đó thất bại",
+        "fallback-missing": "yt-dlp sẽ được tải xuống khi cách đó thất bại",
+        "ready-built-in": "Đang tải xuống bằng trình tải xuống tích hợp, chuyển đổi bằng {{converter}}; {{fallback}}."
+      },
+      "progress": {
+        "converting": "Đang chuyển đổi “{{title}}” – {{percent}}%",
+        "starting": "Đang bắt đầu “{{title}}”",
+        "downloading": "Đang tải xuống “{{title}}” – {{percent}}%",
+        "queued": "{{count}} mục khác đang trong hàng đợi"
+      },
+      "toast": {
+        "queued": "Đã thêm “{{title}}” vào hàng đợi",
+        "cannot-download": "Không thể tải xuống: {{error}}",
+        "nothing-playing": "Hãy phát một bài hát nào đó để tải xuống",
+        "cancelled": "Đã hủy tải xuống",
+        "failed": "Tải xuống thất bại: {{error}}",
+        "saved-many": "Đã lưu {{count}} bài hát từ “{{title}}”",
+        "saved": "Đã lưu “{{title}}”",
+        "show": "Hiển thị",
+        "downloads": "Tệp đã tải xuống",
+        "cannot-export": "Không thể lưu vào thư mục: {{error}}"
+      },
+      "labels": {
+        "album": "album",
+        "playlist": "danh sách phát"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "Mở thư mục tải xuống"
+        },
+        "updateYtDlp": {
+          "label": "Cập nhật yt-dlp",
+          "description": "Kiểm tra phiên bản yt-dlp mới hơn ngay bây giờ (khi trình tải xuống đã tải nó về)."
+        },
+        "cancel": {
+          "label": "Hủy tất cả các tệp đang tải xuống"
+        },
+        "openDownloads": {
+          "label": "Hiển thị các tệp đã tải xuống"
+        },
+        "chooseFolder": {
+          "label": "Chọn thư mục tải xuống",
+          "description": "Yêu cầu chọn thư mục thay vì nhập đường dẫn."
+        },
+        "chooseFinishFolder": {
+          "label": "Chọn thư mục cho các tệp tải xuống tự động",
+          "description": "Yêu cầu chọn thư mục để lưu các tệp tải xuống tự động thay vì nhập đường dẫn."
+        }
+      },
+      "downloads": "Tệp đã tải xuống",
+      "popover": {
+        "show": "Hiển thị trong thư mục",
+        "time": {
+          "seconds": "{{count}} giây",
+          "minutes": "{{count}} phút",
+          "hours": "{{hours}} giờ {{minutes}} phút"
+        },
+        "exporting": "Đang lưu vào thư mục tải xuống…",
+        "export": "Lưu vào thư mục tải xuống"
+      },
+      "page": {
+        "queue": "Hàng đợi tải xuống"
+      },
+      "queue": {
+        "count": "{{done}} trong số {{total}}",
+        "waiting": "Đang chờ",
+        "downloading": "Đang tải xuống",
+        "paused": "Đang tạm dừng",
+        "cancelled": "Đã hủy tải xuống",
+        "failed": "Tải xuống thất bại",
+        "all-done": "Tất cả các tệp đã tải xuống xong",
+        "empty": "Chưa có tệp nào được tải xuống",
+        "failed-count": "{{count}} thất bại",
+        "waiting-count": "{{count}} tệp khác đang trong hàng đợi",
+        "view-all": "Xem tất cả",
+        "resume-all": "Tiếp tục tất cả",
+        "pause-all": "Tạm dừng tất cả",
+        "resume": "Tiếp tục",
+        "pause": "Tạm dừng",
+        "dismiss": "Bỏ qua",
+        "collapse": "Ẩn tệp đã tải xuống",
+        "expand": "Hiển thị tệp đã tải xuống",
+        "open-folder": "Mở thư mục",
+        "legend": {
+          "download": "Tải xuống",
+          "convert": "Xử lý hậu kỳ"
+        },
+        "retry-failed": "Thử lại khi thất bại",
+        "resume-hint": "Tiếp tục tải xuống",
+        "saved-one": "Đã lưu 1 bài hát",
+        "saved-many": "Đã lưu {{count}} bài hát",
+        "starting": "Đang bắt đầu",
+        "converting": "Đang chuyển đổi",
+        "left": "Còn lại {{time}}",
+        "cancelled-short": "Đã hủy",
+        "failed-short": "Thất bại",
+        "retry": "Thử lại",
+        "remove": "Xóa",
+        "cancel": "Hủy",
+        "album": "Album",
+        "playlist": "Danh sách phát",
+        "finished": "Đã hoàn thành {{count}}",
+        "hide": "Ẩn",
+        "show-finished": "Hiển thị",
+        "clear": "Xóa",
+        "in-app": "Trong ứng dụng",
+        "cancel-list": "Hủy “{{title}}”",
+        "downloading-title": "Đang tải xuống {{title}}"
       }
     },
     "equalizer": {
       "description": "Thêm bộ chỉnh âm để điều chỉnh âm thanh cho trình phát nhạc",
       "menu": {
         "presets": {
-          "label": "Thiết lập có sẵn",
           "list": {
             "bass-booster": "Tăng âm trầm"
           }
-        }
+        },
+        "bypass": "Bỏ qua bộ cân bằng âm thanh"
       },
-      "name": "Bộ chỉnh âm"
+      "name": "Bộ chỉnh âm",
+      "settings": {
+        "preset": {
+          "label": "Cài đặt sẵn"
+        },
+        "preamp": {
+          "label": "Bộ tiền khuếch đại (phiên bản cũ)"
+        },
+        "band32": {
+          "label": "32 Hz (phiên bản cũ)"
+        },
+        "band64": {
+          "label": "64 Hz (phiên bản cũ)"
+        },
+        "band125": {
+          "label": "125 Hz (phiên bản cũ)"
+        },
+        "band250": {
+          "label": "250 Hz (phiên bản cũ)"
+        },
+        "band500": {
+          "label": "500 Hz (phiên bản cũ)"
+        },
+        "band1000": {
+          "label": "1 kHz (phiên bản cũ)"
+        },
+        "band2000": {
+          "label": "2 kHz (phiên bản cũ)"
+        },
+        "band4000": {
+          "label": "4 kHz (phiên bản cũ)"
+        },
+        "band8000": {
+          "label": "8 kHz (phiên bản cũ)"
+        },
+        "band16000": {
+          "label": "16 kHz (phiên bản cũ)"
+        },
+        "filters": {
+          "label": "Bộ lọc bổ sung (nâng cao)",
+          "description": "Một danh sách JSON gồm các bộ lọc biquad được thêm song song vào các dải tần, giống như pear-desktop đã làm, ví dụ: [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "Đã áp dụng",
+        "band-reset": "Đặt lại dải tần:",
+        "confirm-delete": "Xóa cài đặt sẵn này?",
+        "confirm-replace": "Đã có cài đặt sẵn với tên này. Có thay thế không?",
+        "curve-help": "Kéo: tần số / độ khuếch đại · Kéo khi giữ Shift: Q · Nhấp đúp: đặt lại dải tần",
+        "curve-label": "Xem trước đường cong bộ cân bằng âm thanh",
+        "custom": "Tùy chỉnh",
+        "delete": "Xóa cài đặt sẵn",
+        "deleted": "Cài đặt sẵn đã xóa:",
+        "export": "Xuất",
+        "exported": "Đã xuất cài đặt sẵn.",
+        "flat": "Phẳng",
+        "frequency": "Tần số",
+        "gain": "Độ khuếch đại",
+        "gain-number": "Giá trị độ khuếch đại",
+        "gains-reset": "Độ khuếch đại của tất cả các dải tần đã được đặt lại.",
+        "high-shelf": "Khuếch đại dải cao",
+        "import": "Nhập",
+        "import-empty": "Tệp này không chứa cài đặt sẵn hợp lệ nào.",
+        "import-error": "Không thể đọc tệp cài đặt sẵn đó.",
+        "imported": "Các cài đặt sẵn đã nhập:",
+        "low-shelf": "Low shelf",
+        "name-exists": "Đã có một cài đặt sẵn với tên đó.",
+        "name-required": "Nhập tên cài đặt sẵn.",
+        "output-gain": "Độ khuếch đại đầu ra",
+        "peaking": "Peaking",
+        "preset-name": "Tên cài đặt sẵn",
+        "preset-name-placeholder": "Ví dụ: Tai nghe của tôi",
+        "q": "Q / băng thông",
+        "recent": "Gần đây",
+        "rename": "Đổi tên",
+        "renamed": "Cài đặt sẵn đã đổi tên:",
+        "reset-band": "Đặt lại dải tần",
+        "reset-done": "Bộ cân bằng âm thanh đã được đặt lại về chế độ Dẹt.",
+        "reset-eq": "Đặt lại EQ",
+        "reset-gains": "Đặt lại độ khuếch đại",
+        "reserved-name": "Tên đó đã được dành riêng cho một cài đặt sẵn tích hợp.",
+        "save-current": "Lưu hiện tại",
+        "saved": "Cài đặt sẵn đã lưu:",
+        "select-user-preset": "Hãy chọn một trong các cài đặt sẵn đã lưu của bạn trước.",
+        "bypass": {
+          "label": "Bỏ qua",
+          "description": "Để âm thanh đi qua mà không thay đổi trong khi vẫn giữ cài đặt của bạn."
+        },
+        "outputGainDb": {
+          "label": "Độ khuếch đại đầu ra",
+          "description": "Điều chỉnh sau các bộ lọc, tính bằng dB. Giảm giá trị này để tránh cắt đỉnh khi tăng cường các dải tần."
+        },
+        "bands": {
+          "label": "Dải tần"
+        },
+        "recentPresets": {
+          "label": "Cài đặt sẵn gần đây"
+        },
+        "userPresets": {
+          "label": "Cài đặt sẵn của người dùng"
+        },
+        "output-gain-number": "Độ khuếch đại đầu ra tính bằng decibel",
+        "close": "Đóng bộ cân bằng",
+        "presets-full": "Bạn có thể lưu tối đa {{max}} cài đặt sẵn.",
+        "export-empty": "Chưa có cài đặt sẵn nào để xuất.",
+        "import-full": "Không còn chỗ cho thêm cài đặt sẵn.",
+        "low-pass": "Thông thấp",
+        "high-pass": "Thông cao",
+        "band-pass": "Thông dải",
+        "notch": "Loại bỏ tần số",
+        "all-pass": "Thông toàn bộ",
+        "type": "Loại"
+      },
+      "actions": {
+        "open": {
+          "label": "Mở bộ cân bằng",
+          "description": "Chỉnh sửa đường cong và dải tần, cũng như quản lý các cài đặt sẵn."
+        }
+      }
     },
     "exponential-volume": {
       "description": "Làm cho thanh trượt âm lượng theo cấp số nhân để dễ dàng chọn âm lượng thấp hơn.",
@@ -785,24 +1182,26 @@
     },
     "in-app-menu": {
       "description": "Mang lại cho thanh menu một giao diện lạ mắt, tối màu hoặc màu album",
+      "name": "Menu trong ứng dụng",
       "menu": {
-        "hide-dom-window-controls": "Ẩn cửa sổ điều khiển DOM"
+        "application-menu": "Menu ứng dụng"
       },
-      "name": "Menu trong ứng dụng"
+      "settings": {
+        "windowControls": {
+          "label": "Hiển thị các nút cửa sổ",
+          "description": "Thu nhỏ, phóng to và đóng trên Linux. Tắt nếu trình quản lý cửa sổ của bạn đã có chức năng này."
+        }
+      },
+      "window": {
+        "maximize": "Phóng to",
+        "minimize": "Thu nhỏ",
+        "close": "Đóng",
+        "restore": "Khôi phục"
+      }
     },
     "lumiastream": {
       "description": "Thêm hỗ trợ Lumia Stream",
       "name": "Lumia Stream [Thử nghiệm]"
-    },
-    "lyrics-genius": {
-      "description": "Thêm hỗ trợ lời bài hát cho hầu hết các bài hát",
-      "menu": {
-        "romanized-lyrics": "Chuyển lời bài hát sang chữ Latin"
-      },
-      "name": "Lời bài hát từ Genius",
-      "renderer": {
-        "fetched-lyrics": "Lời bài hát được tìm nạp cho Genius"
-      }
     },
     "music-together": {
       "description": "Chia sẻ danh sách phát với người khác. Khi máy chủ phát một bài hát, những người khác cũng sẽ nghe bài hát đó",
@@ -829,7 +1228,6 @@
         },
         "set-permission": "Thay đổi quyền điều khiển",
         "status": {
-          "disconnected": "Đã ngắt kết nối",
           "guest": "Đã kết nối với tư cách Người tham gia",
           "host": "Đã kết nối với tư cách Máy chủ"
         },
@@ -874,7 +1272,6 @@
       },
       "name": "Music Together [Thử nghiệm]",
       "toast": {
-        "add-song-failed": "Thêm bài hát thất bại",
         "closed": "Đã đóng Music Together",
         "disconnected": "Đã ngắt kết nối Music Together",
         "host-failed": "Không thể tổ chức Music Together",
@@ -883,12 +1280,36 @@
         "join-failed": "Không thể tham gia Music Together",
         "joined": "Đã tham gia Music Together",
         "permission-changed": "Quyền của Music Together đã thay đổi thành \"{{permission}}\"",
-        "remove-song-failed": "Không thể xoá bài hát",
         "user-connected": "{{name}} đã tham gia Music Together",
         "user-disconnected": "{{name}} đã rời khỏi Music Together",
         "diagnostics-copied": "Đã sao chép tóm tắt chẩn đoán vào bộ nhớ tạm",
         "diagnostics-copy-failed": "Không thể sao chép tóm tắt chẩn đoán",
         "diagnostics-running": "Hãy đợi quá trình kiểm tra kết nối hoàn tất"
+      },
+      "settings": {
+        "displayName": {
+          "label": "Tên của bạn",
+          "description": "Được hiển thị cho người khác trong phiên khi bạn chưa đăng nhập; khi đã đăng nhập, đây là tên tài khoản của bạn.",
+          "placeholder": "Khách 1234"
+        },
+        "defaultPermission": {
+          "label": "Những gì khách có thể làm",
+          "description": "Mặc định cho các phiên mới; có thể thay đổi bất cứ lúc nào khi đang chủ trì.",
+          "options": {
+            "host-only": "Chỉ nghe",
+            "playlist": "Thay đổi hàng đợi",
+            "all": "Kiểm soát toàn bộ"
+          }
+        },
+        "iceServers": {
+          "label": "Máy chủ STUN và TURN",
+          "description": "Mỗi máy chủ trên một dòng: `stun:host:port`, hoặc `turn:host:port|username|credential` cho máy chuyển tiếp. Được sử dụng cho các phiên mới và kiểm tra kết nối."
+        }
+      },
+      "ui": {
+        "close": "Đóng",
+        "join": "Tham gia",
+        "cancel": "Hủy"
       }
     },
     "navigation": {
@@ -900,6 +1321,16 @@
         },
         "forward": {
           "title": "Đi đến trang tiếp theo"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "Vị trí",
+          "description": "Nơi đặt nút quay lại và tiến tới. pear-desktop đặt chúng ở bên phải thanh trên cùng.",
+          "options": {
+            "left": "Thanh trên cùng, bên trái",
+            "right": "Thanh trên cùng, bên phải"
+          }
         }
       }
     },
@@ -922,9 +1353,64 @@
         },
         "priority": "Ưu tiên thông báo",
         "toast-style": "Kiểu thông báo bật lên",
-        "unpause-notification": "Hiển thị thông báo khi bỏ tạm dừng"
+        "unpause-notification": "Hiển thị thông báo khi bỏ tạm dừng",
+        "title": "Thông báo…"
       },
-      "name": "Thông báo"
+      "name": "Thông báo",
+      "settings": {
+        "unpauseNotification": {
+          "label": "Cũng thông báo khi tiếp tục"
+        },
+        "urgency": {
+          "label": "Ưu tiên",
+          "description": "Chỉ dành cho Linux: mức độ nổi bật mà màn hình chính hiển thị nó.",
+          "options": {
+            "low": "Thấp",
+            "normal": "Bình thường",
+            "critical": "Cao"
+          }
+        },
+        "interactive": {
+          "label": "Nút phát lại",
+          "description": "Windows và macOS: nút trước, phát/tạm dừng và tiếp theo trong thông báo."
+        },
+        "refreshOnPlayPause": {
+          "label": "Cập nhật sau khi phát/tạm dừng từ thông báo",
+          "description": "Hiển thị lại với nút ngược lại sau khi sử dụng nút phát/tạm dừng của nó."
+        },
+        "toastStyle": {
+          "label": "Phong cách Toast",
+          "description": "Hình dạng của thông báo có nút.",
+          "options": {
+            "logo": "Logo",
+            "banner_centered_top": "Banner ở giữa phía trên",
+            "hero": "Hero",
+            "banner_top_custom": "Banner tùy chỉnh phía trên",
+            "banner_centered_bottom": "Banner ở giữa phía dưới",
+            "banner_bottom": "Banner phía dưới",
+            "legacy": "Phiên bản cũ"
+          }
+        },
+        "trayControls": {
+          "label": "Mở và đóng từ khay hệ thống",
+          "description": "Nhấp vào biểu tượng khay sẽ hiện hoặc ẩn thông báo; nhấp đúp sẽ hiện hoặc ẩn cửa sổ."
+        },
+        "hoverControls": {
+          "label": "Trình phát nhỏ khi di chuột qua khay",
+          "description": "Di chuột qua biểu tượng khay để xem ảnh bìa và các nút điều khiển trước, phát/tạm dừng và tiếp theo."
+        },
+        "hideButtonText": {
+          "label": "Ẩn văn bản nút",
+          "description": "Windows: chỉ hiển thị biểu tượng trên các nút của thông báo."
+        }
+      },
+      "playing": "Đang phát",
+      "buttons": {
+        "previous": "Bài trước",
+        "play": "Phát",
+        "pause": "Tạm dừng",
+        "next": "Bài tiếp theo"
+      }
     },
     "performance-improvement": {
       "description": "Cải thiện hiệu suất thông qua kích hoạt scripts thử nghiệm",
@@ -935,25 +1421,11 @@
       "menu": {
         "always-on-top": "Luôn ở trên cùng",
         "hotkey": {
-          "label": "Phím tắt",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "Phím tắt"
-            },
-            "label": "Chọn phím tắt để chuyển đổi ảnh trong ảnh",
-            "title": "Phím tắt ảnh trong ảnh"
-          }
+          "label": "Phím tắt"
         },
         "save-window-position": "Lưu vị trí cửa sổ",
         "save-window-size": "Lưu kích thước cửa sổ",
-        "use-native-pip": "Sử dụng PiP gốc của trình duyệt",
-        "prompt": {
-          "title": "Hình trong hình",
-          "label": "Cấu hình phím tắt Hình trong hình",
-          "keybind-options": {
-            "hotkey": "Phím tắt để bật/tắt Hình trong hình"
-          }
-        }
+        "use-native-pip": "Sử dụng PiP gốc của trình duyệt"
       },
       "name": "Ảnh trong ảnh",
       "templates": {
@@ -961,10 +1433,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "Phím tắt"
+          "label": "Phím tắt",
+          "description": "Hoạt động khi cửa sổ đang được tập trung."
         },
         "useNativePiP": {
-          "label": "Sử dụng PiP gốc của trình duyệt"
+          "label": "Sử dụng PiP gốc của trình duyệt",
+          "description": "Chỉ hiện video lên. Tắt tính năng này để thu nhỏ toàn bộ cửa sổ, bao gồm cả các nút điều khiển."
         },
         "alwaysOnTop": {
           "label": "Luôn ở trên cùng"
@@ -980,42 +1454,31 @@
     "playback-speed": {
       "description": "Nghe nhanh, nghe chậm! Thêm thanh trượt kiểm soát tốc độ bài hát",
       "name": "Tốc độ phát lại",
-      "templates": {
-        "button": "Tốc độ"
-      },
       "menu": {
         "no-preserves-pitch": "Tắt giữ nguyên cao độ"
-      }
+      },
+      "settings": {
+        "speed": {
+          "label": "Tốc độ"
+        },
+        "preservePitch": {
+          "label": "Giữ nguyên cao độ",
+          "description": "Tắt: âm thanh nhanh hơn thì cao hơn, giống như đĩa hát."
+        }
+      },
+      "title": "Tốc độ phát lại"
     },
     "precise-volume": {
       "description": "Kiểm soát âm lượng chính xác bằng con lăn chuột/phím nóng, với HUD tùy chỉnh và các bước âm lượng có thể tùy chỉnh",
       "menu": {
         "arrows-shortcuts": "Điều khiển phím mũi tên cục bộ",
-        "custom-volume-steps": "Đặt các bước âm lượng tùy chỉnh",
-        "global-shortcuts": "Phím nóng chung"
+        "open": "Cài đặt âm lượng…"
       },
       "name": "Âm lượng chính xác",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "Giảm âm lượng",
-            "increase": "Tăng âm lượng"
-          },
-          "label": "Chọn tổ hợp phím âm lượng chung:",
-          "title": "Liên kết phím âm lượng chung"
-        },
-        "volume-steps": {
-          "label": "Chọn các bước tăng/giảm âm lượng",
-          "title": "Bước âm lượng"
-        }
-      },
       "settings": {
         "steps": {
           "label": "Bước âm lượng"
         },
-        "arrows-shortcut": "Phím tắt bằng phím mũi tên",
-        "shortcut-up": "Phím tắt toàn cục: tăng âm lượng",
-        "shortcut-down": "Phím tắt toàn cục: giảm âm lượng",
         "arrowsShortcut": {
           "label": "Phím tắt bằng phím mũi tên"
         },
@@ -1024,25 +1487,30 @@
         },
         "volumeDown": {
           "label": "Phím tắt toàn cục: giảm âm lượng"
+        },
+        "wheel": {
+          "label": "Cuộn qua trình phát để thay đổi âm lượng"
+        },
+        "showHud": {
+          "label": "Hiển thị âm lượng khi thay đổi"
+        },
+        "savedVolume": {
+          "label": "Âm lượng đã lưu"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "Chất lượng hiện tại: {{quality}}",
-            "message": "Chọn chất lượng video:",
-            "title": "Chọn chất lượng video"
-          }
-        }
-      },
       "description": "Cho phép thay đổi chất lượng video bằng một nút trên lớp phủ video",
       "name": "Thay đổi chất lượng video",
       "renderer": {
         "quality-settings-button": {
           "label": "Mở trình thay đổi chất lượng"
         }
+      },
+      "popover": {
+        "heading": "Chất lượng",
+        "auto": "Tự động",
+        "unavailable": "Không khả dụng cho bản nhạc này"
       }
     },
     "scrobbler": {
@@ -1050,80 +1518,93 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "Không thể xác minh với Last.fm \nẨn thông báo cho đến lần bật ứng dụng tiếp theo.",
             "title": "Xác minh thất bại"
+          },
+          "not-authorized": {
+            "message": "Pear Desktop chưa được cấp phép trên Last.fm",
+            "detail": "Tính năng Scrobbling đến Last.fm sẽ vẫn bị tắt cho đến khi bạn cấp phép. Hãy tắt và bật lại tùy chọn Last.fm để thử lại."
           }
-        },
-        "invalid-regex": {
-          "title": "Biểu thức chính quy không hợp lệ",
-          "message": "Biểu thức chính quy ở dòng {{line}} không hợp lệ: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "Cài đặt API Last.fm"
-        },
-        "listenbrainz": {
-          "token": "Nhập mã người dùng ListenBrainz",
-          "api-root": "URL API ListenBrainz"
-        },
         "scrobble-alternative-artist": "Dùng nghệ sĩ thay thế",
         "scrobble-alternative-title": "Dùng tiêu đề thay thế",
         "scrobble-other-media": "Scrobber nội dung khác",
         "regex-filters": "Bộ lọc biểu thức chính quy",
         "use-musicbrainz": "Dùng MusicBrainz để chỉnh sửa siêu dữ liệu",
-        "musicbrainz-email": "Email liên hệ MusicBrainz"
+        "musicbrainz-email": "Email liên hệ MusicBrainz",
+        "toggle-lastfm": "Bật/tắt Last.fm",
+        "toggle-listenbrainz": "Bật/tắt ListenBrainz",
+        "open-settings": "Cài đặt Scrobbler"
       },
       "name": "Scrobbler",
-      "prompt": {
-        "lastfm": {
-          "api-key": "Khóa API Last.fm",
-          "api-secret": "API Last.fm bảo mật"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "Nhập mã người dùng ListenBrainz của bạn:",
-            "title": "Mã ListenBrainz"
-          },
-          "api-root": {
-            "label": "Nhập URL API cơ sở:",
-            "title": "URL API ListenBrainz"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "Nhập mỗi dòng một biểu thức chính quy:"
-        },
-        "musicbrainz-email": {
-          "title": "Email liên hệ MusicBrainz",
-          "label": "Nhập email cho API MusicBrainz:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "URL API Last.fm",
-        "musicbrainz-email-description": "Được dùng làm thông tin liên hệ cho API MusicBrainz; bắt buộc để chỉnh sửa siêu dữ liệu MusicBrainz"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "Khi bật, một cửa sổ Last.fm sẽ mở ra để cấp phép cho Pear Desktop."
+        },
+        "lastfmSessionKey": {
+          "label": "Phiên làm việc Last.fm",
+          "description": "Được điền sau khi cấp phép. Xóa để cấp phép lại (ví dụ: tài khoản khác)."
+        },
+        "lastfmApiKey": {
+          "label": "Khóa API Last.fm"
+        },
+        "lastfmSecret": {
+          "label": "Khóa bí mật API Last.fm"
+        },
+        "lastfmApiRoot": {
+          "label": "Root API Last.fm"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "Mã thông báo người dùng ListenBrainz",
+          "description": "Từ listenbrainz.org/settings."
+        },
+        "listenbrainzApiRoot": {
+          "label": "Root API ListenBrainz",
+          "description": "Thay đổi bằng một máy chủ tự lưu trữ tương thích."
+        },
+        "scrobbleOtherMedia": {
+          "label": "Ghi lại các video khác",
+          "description": "Cũng ghi lại podcast và nội dung người dùng tải lên, không chỉ bài hát và video âm nhạc chính thức."
+        },
+        "alternativeTitles": {
+          "label": "Sử dụng tiêu đề thay thế",
+          "description": "Ưu tiên tiêu đề thay thế của \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 khi có (ví dụ: tiêu đề theo kịch bản gốc)."
+        },
+        "alternativeArtist": {
+          "label": "Sử dụng nghệ sĩ chính thức",
+          "description": "Ưu tiên thẻ đầu tiên của bản nhạc làm nghệ sĩ (ví dụ: “DECO*27” thay vì “DECO*27 & marasy”)."
+        },
+        "customRegexFilters": {
+          "label": "Bộ lọc tiêu đề và nghệ sĩ",
+          "description": "Các biểu thức chính quy sẽ được loại bỏ khỏi cả tiêu đề và nghệ sĩ trước khi ghi lại. Biểu thức không hợp lệ sẽ bị bỏ qua."
+        },
+        "useMusicBrainz": {
+          "label": "Xác minh với MusicBrainz",
+          "description": "Tra cứu bài hát trên MusicBrainz và ghi lại tiêu đề cùng nghệ sĩ của nó. Kết quả được lưu vào bộ nhớ đệm; máy chủ chậm sẽ không làm trì hoãn việc ghi lại quá lâu."
+        },
+        "musicBrainzEmail": {
+          "label": "Email liên hệ MusicBrainz",
+          "description": "MusicBrainz yêu cầu người dùng API xác thực danh tính bằng một địa chỉ liên hệ.",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "Cho phép Pear Desktop trên Last.fm"
       }
     },
     "shortcuts": {
       "description": "Cho phép thiết lập các phím nóng chung để phát lại (phát/tạm dừng/tiếp theo/trước) và tắt OSD media bằng cách ghi đè các phím media, bật Ctrl/CMD + F để tìm kiếm, bật hỗ trợ Linux MPRIS cho các phím media và các phím nóng tùy chỉnh cho người dùng nâng cao",
       "menu": {
-        "override-media-keys": "Ghi đè khóa phương tiện",
         "set-keybinds": "Đặt điều khiển bài hát chung"
       },
       "name": "Phím tắt (& MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "Tiếp theo",
-            "play-pause": "Phát / Tạm dừng",
-            "previous": "Trước đó"
-          },
-          "label": "Chọn tổ hợp phím chung để kiểm soát bài hát:",
-          "title": "Tổ hợp phím chung"
-        }
-      },
       "settings": {
-        "global-keybinds": "Phím tắt toàn cục (hoạt động trong toàn ứng dụng)",
-        "local-keybinds": "Phím tắt cục bộ (chỉ khi cửa sổ đang hoạt động)",
         "playPause": {
           "label": "Phát / Tạm dừng"
         },
@@ -1143,19 +1624,39 @@
           "label": "Trước đó"
         },
         "overrideMediaKeys": {
-          "label": "Ghi đè khóa phương tiện"
+          "label": "Ghi đè khóa phương tiện",
+          "description": "Phát/tạm dừng, các phím bài tiếp theo và bài trước sẽ điều khiển ứng dụng này ngay cả khi một trình phát khác đang chiếm giữ chúng."
+        },
+        "volumeUp": {
+          "label": "Tăng âm lượng"
+        },
+        "volumeDown": {
+          "label": "Giảm âm lượng"
+        },
+        "like": {
+          "label": "Thích bài hát hiện tại"
+        },
+        "showWindow": {
+          "label": "Hiển thị cửa sổ"
+        },
+        "dislike": {
+          "label": "Không thích bài hát hiện tại"
+        },
+        "localLike": {
+          "label": "Thích bài hát hiện tại"
+        },
+        "localDislike": {
+          "label": "Không thích bài hát hiện tại"
         }
+      },
+      "status": {
+        "not-registered": "Không thể đăng ký {{keys}} (không hợp lệ hoặc đang được ứng dụng khác sử dụng)"
       }
-    },
-    "skip-disliked-songs": {
-      "description": "Tự động bỏ qua những bài hát bạn nhấn không thích",
-      "name": "Bỏ qua bài hát không thích"
     },
     "skip-silences": {
       "description": "Tự động bỏ qua các đoạn im lặng trong bài hát",
       "name": "Bỏ qua đoạn im lặng",
       "settings": {
-        "only-skip-beginning": "Chỉ bỏ qua khoảng lặng ở đầu bài hát",
         "onlySkipBeginning": {
           "label": "Chỉ bỏ qua khoảng lặng ở đầu bài hát"
         }
@@ -1165,7 +1666,6 @@
       "description": "Tự động bỏ qua các phần không phải âm nhạc như phần intro/outro hoặc các phần không được phát của video nhạc",
       "name": "SponsorBlock",
       "settings": {
-        "categories": "Các đoạn cần bỏ qua",
         "category": {
           "sponsor": "Tài trợ",
           "intro": "Mở đầu",
@@ -1174,27 +1674,45 @@
           "selfpromo": "Tự quảng bá",
           "music_offtopic": "Phần không phải nhạc"
         },
-        "api-url": "URL API",
         "sponsor": {
-          "label": "Tài trợ"
+          "label": "Tài trợ",
+          "description": "Các quảng cáo trả phí."
         },
         "intro": {
-          "label": "Mở đầu"
+          "label": "Mở đầu",
+          "description": "Các đoạn nghỉ và hoạt ảnh giới thiệu."
         },
         "outro": {
-          "label": "Kết thúc"
+          "label": "Kết thúc",
+          "description": "Card kết thúc và danh sách đoàn làm phim."
         },
         "interaction": {
-          "label": "Nhắc tương tác"
+          "label": "Nhắc tương tác",
+          "description": "“Thích và đăng ký”."
         },
         "selfpromo": {
-          "label": "Tự quảng bá"
+          "label": "Tự quảng bá",
+          "description": "Sản phẩm thương mại, quyên góp và lời cảm ơn."
         },
         "music_offtopic": {
-          "label": "Phần không phải nhạc"
+          "label": "Phần không phải nhạc",
+          "description": "Phần nói chuyện, tiểu phẩm và đoạn giới thiệu trong video âm nhạc."
         },
         "apiURL": {
-          "label": "URL API"
+          "label": "URL API",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "Đoạn giới thiệu và tóm tắt",
+          "description": "Đoạn giới thiệu về những nội dung sắp tới."
+        },
+        "filler": {
+          "label": "Các đoạn lạc đề không cần thiết",
+          "description": "Những câu đùa và đoạn lạc đề ngoài chủ đề."
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "Hiển thị các đoạn trên thanh tiến trình",
+          "description": "Vẽ các đoạn đã lấy về lên thanh tìm kiếm, mỗi màu tương ứng với một danh mục."
         }
       }
     },
@@ -1205,217 +1723,6 @@
         "not-found": "⚠️ Không tìm thấy lời cho bài hát này."
       },
       "menu": {
-        "convert-chinese-character": {
-          "label": "Chuyển đổi kí tự tiếng Trung",
-          "submenu": {
-            "disabled": {
-              "label": "Vô hiệu hóa",
-              "tooltip": "Vô hiệu hóa chuyển đổi kí tự tiếng Trung"
-            },
-            "simplified-to-traditional": {
-              "label": "Giản thể sang Phồn thể",
-              "tooltip": "Chuyển đổi tiếng Trung Giản thể sang tiếng Trung Phồn thể"
-            },
-            "traditional-to-simplified": {
-              "label": "Phồn thể sang Giản thể",
-              "tooltip": "Chuyển đổi tiếng Trung Phồn thể sang tiếng Trung Giản thể"
-            }
-          },
-          "tooltip": "Chuyển đổi kí tự tiếng Trung sang Phồn thể hoặc Giản thể"
-        },
-        "default-text-string": {
-          "label": "Kí tự giữa các lời bài hát",
-          "tooltip": "Chọn kí tự mặc định cho khoảng trống giữa các lời bài hát"
-        },
-        "line-effect": {
-          "label": "Kiểu lời nhạc",
-          "submenu": {
-            "fancy": {
-              "label": "Màu mè",
-              "tooltip": "Làm đoạn lời nhạc đang nghe to hơn và nổi bật hơn"
-            },
-            "focus": {
-              "label": "Tập trung",
-              "tooltip": "Chỉ làm cho dòng hiện tại có màu trắng"
-            },
-            "offset": {
-              "label": "Lệch",
-              "tooltip": "Làm dòng hiện tại lệch sang bên phải"
-            },
-            "scale": {
-              "label": "Phóng to",
-              "tooltip": "Làm dòng hiện tại to hơn các dòng khác"
-            }
-          },
-          "tooltip": "Chọn kiểu để áp dụng cho dòng hiện tại"
-        },
-        "precise-timing": {
-          "label": "Làm cho lời bài hát được đồng bộ hoàn hảo",
-          "tooltip": "Tính toán chính xác đến mili giây thời gian hiển thị dòng tiếp theo (có thể có tác động nhỏ đến hiệu suất)"
-        },
-        "preferred-provider": {
-          "label": "Nhà cung cấp ưa thích",
-          "none": {
-            "label": "Không có",
-            "tooltip": "Không có nhà cung cấp ưu thích"
-          },
-          "tooltip": "Chọn nhà cung cấp lời bài hát mặc định để sử dụng"
-        },
-        "romanization": {
-          "label": "Chuyển lời bài hát sang chữ Latin",
-          "tooltip": "Nếu lời bài hát đang ở ngôn ngữ khác, thử hiển thị phiên bản bảng chữ cái La-tinh."
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "Hiển thị lời bài hát ngay cả khi không chính xác",
-          "tooltip": "Nếu không tìm thấy bài hát, plugin sẽ thử lại bằng truy vấn tìm kiếm khác.\nKết quả từ lần thử thứ hai có thể không chính xác."
-        },
-        "show-time-codes": {
-          "label": "Hiện mốc thời gian",
-          "tooltip": "Hiện mốc thời gian bên cạnh lời bài hát"
-        },
-        "lyrics-font-size": {
-          "label": "Cỡ chữ lời bài hát",
-          "submenu": {
-            "small": {
-              "label": "Nhỏ",
-              "tooltip": "Sử dụng kích thước lời bài hát nhỏ gọn hơn"
-            },
-            "medium": {
-              "label": "Vừa",
-              "tooltip": "Sử dụng kích thước lời bài hát cân đối"
-            },
-            "large": {
-              "label": "Lớn",
-              "tooltip": "Sử dụng kích thước lời bài hát lớn hơn ban đầu"
-            }
-          },
-          "tooltip": "Chọn kích thước chữ lời bài hát"
-        },
-        "translation": {
-          "label": "Dịch lời bài hát",
-          "tooltip": "Dịch lời bài hát và hiển thị kết quả dịch theo từng dòng.",
-          "enabled": {
-            "label": "Bật dịch",
-            "tooltip": "Hiển thị dòng dịch bên dưới mỗi dòng lời gốc."
-          },
-          "provider": {
-            "label": "Nhà cung cấp",
-            "tooltip": "Dịch vụ nào được sử dụng để dịch."
-          },
-          "target-language": {
-            "label": "Ngôn ngữ đích",
-            "tooltip": "Ngôn ngữ để dịch lời bài hát sang.",
-            "options": {
-              "auto": "Theo ngôn ngữ ứng dụng",
-              "zh-CN": "简体中文",
-              "zh-TW": "繁體中文",
-              "en": "English",
-              "ja": "日本語",
-              "ko": "한국어",
-              "fr": "Français",
-              "de": "Deutsch",
-              "es": "Español",
-              "pt-BR": "Português (Brasil)",
-              "pt-PT": "Português (Portugal)",
-              "it": "Italiano",
-              "nl": "Nederlands",
-              "ru": "Русский",
-              "uk": "Українська",
-              "pl": "Polski",
-              "tr": "Türkçe",
-              "ar": "العربية",
-              "he": "עברית",
-              "fa": "فارسی",
-              "hi": "हिन्दी",
-              "bn": "বাংলা",
-              "ur": "اردو",
-              "ta": "தமிழ்",
-              "te": "తెలుగు",
-              "mr": "मराठी",
-              "id": "Bahasa Indonesia",
-              "ms": "Bahasa Melayu",
-              "vi": "Tiếng Việt",
-              "th": "ไทย",
-              "fil": "Filipino",
-              "sw": "Kiswahili",
-              "sv": "Svenska",
-              "no": "Norsk",
-              "da": "Dansk",
-              "fi": "Suomi",
-              "cs": "Čeština",
-              "ro": "Română",
-              "hu": "Magyar",
-              "el": "Ελληνικά",
-              "bg": "Български",
-              "sr": "Српски",
-              "hr": "Hrvatski",
-              "sk": "Slovenčina",
-              "lt": "Lietuvių"
-            }
-          },
-          "configure": {
-            "label": "Cấu hình khóa API & mô hình…",
-            "tooltip": "Đặt tùy chọn dịch cho nhà cung cấp cụ thể."
-          },
-          "clear-cache": {
-            "label": "Xóa bộ nhớ đệm dịch",
-            "tooltip": "Xóa tất cả bản dịch đã lưu trong bộ nhớ đệm trên đĩa."
-          },
-          "providers": {
-            "shared": {
-              "api-key": "Khóa API",
-              "model": "Mô hình"
-            },
-            "openai-compatible": {
-              "name": "Tương thích với OpenAI",
-              "prompt-title": "Cài đặt tương thích OpenAI",
-              "prompt-label": "Sử dụng máy chủ tương thích OpenAI, bao gồm Ollama (URL cơ sở http://127.0.0.1:11434/v1, chế độ API auto hoặc chat-completions).",
-              "base-url": "URL cơ sở",
-              "api-mode": "Chế độ API (responses / auto / chat-completions)"
-            },
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-title": "Cài đặt Anthropic",
-              "prompt-label": "Sử dụng API Messages gốc của Anthropic."
-            },
-            "gemini": {
-              "name": "Google Gemini",
-              "prompt-title": "Cài đặt Gemini",
-              "prompt-label": "Sử dụng API Generative Language của Google (generateContent)."
-            },
-            "local-cli": {
-              "name": "CLI cục bộ",
-              "prompt-title": "Cài đặt CLI cục bộ",
-              "prompt-label": "Sử dụng Claude Code, Codex hoặc Gemini CLI đã đăng nhập cục bộ. Lệnh và mô hình là tự động; CLI sử dụng mặc định đã đăng nhập.",
-              "engine": "CLI cục bộ",
-              "engine-claude": "Claude Code",
-              "engine-codex": "Codex",
-              "engine-gemini": "Gemini CLI",
-              "command": "Lệnh",
-              "timeout": "Thời gian chờ (giây, 15-600)"
-            },
-            "google-translate": {
-              "name": "Google Dịch",
-              "prompt-title": "Cài đặt Google Dịch",
-              "prompt-label": "Sử dụng điểm cuối Google Dịch miễn phí không chính thức. Không cần khóa API, nhưng Google có thể giới hạn tốc độ.",
-              "host": "Máy chủ"
-            }
-          }
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "Sử dụng lời bài hát YTM mà không cần proxy",
-          "tooltip": "Bỏ qua proxy duyệt YTM và gọi trực tiếp \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 bằng phiên đã xác thực của ứng dụng. Hữu ích nếu bạn tin tưởng mạng/khu vực của mình cho phép các cuộc gọi duyệt trực tiếp."
-        },
-        "show-custom-search-button": {
-          "label": "Hiển thị nút tìm kiếm tùy chỉnh",
-          "tooltip": "Hiển thị nút tìm kiếm trong bộ chọn lời bài hát cho phép bạn ghi đè truy vấn tìm kiếm và nghệ sĩ cho bài hát hiện tại."
-        },
-        "provider-priority": {
-          "tooltip": "Các nhà cung cấp được thử theo thứ tự này: nhà cung cấp đầu tiên có lời cho bài hiện tại sẽ được chọn. Dùng các mũi tên để sắp xếp lại."
-        },
-        "prefer-synced": {
-          "tooltip": "Chọn nhà cung cấp đầu tiên trong danh sách có lời đồng bộ thời gian, thay vì nhà cung cấp đầu tiên có bất kỳ lời nào."
-        },
         "previous-provider": {
           "tooltip": "Nhà cung cấp trước"
         },
@@ -1430,9 +1737,6 @@
         },
         "unstar-provider": {
           "tooltip": "Ngừng ghim nhà cung cấp này cho bài hát này."
-        },
-        "use-priority-list": {
-          "tooltip": "Thử các nhà cung cấp theo thứ tự bên dưới. Tắt tùy chọn này để lời bài hát quyết định thay: nhà cung cấp nào có lời tốt nhất cho bài hát sẽ được chọn."
         }
       },
       "name": "Lời bài hát được đồng bộ hoá",
@@ -1440,31 +1744,385 @@
         "fetching": "Đang tìm nạp...",
         "normal": "Tải lại lời bài hát"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Lời bài hát có thể không đồng bộ do thời lượng không khớp.",
-        "inexact": "⚠️ - Lời bài hát này có thể không chính xác",
-        "instrumental": "⚠️ - Đây là một bài hát không lời"
-      },
       "settings": {
-        "precise-timing": "Thời gian chính xác",
-        "show-inexact": "Hiển thị lời không chính xác",
-        "show-time-codes": "Hiện mã thời gian",
-        "romanization": "Chuyển lời bài hát sang chữ Latinh",
-        "line-effect": "Hiệu ứng dòng",
-        "effect": {
-          "fancy": "Bắt mắt",
-          "scale": "Tỉ lệ",
-          "offset": "Độ lệch",
-          "focus": "Tập trung"
+        "preferredProvider": {
+          "label": "Nhà cung cấp ưu tiên",
+          "description": "Giải quyết trường hợp hòa giữa các nhà cung cấp có lời bài hát phong phú như nhau; thứ tự loại vẫn được ưu tiên.",
+          "options": {
+            "auto": "Tốt nhất hiện có",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "Ưu tiên lời đồng bộ",
-        "provider-priority": "Ưu tiên nhà cung cấp",
-        "use-priority-list": "Dùng danh sách ưu tiên"
-      }
+        "lineEffect": {
+          "label": "Hiệu ứng dòng hiện tại",
+          "options": {
+            "fancy": "Đẹp mắt (phát sáng)",
+            "scale": "Tỷ lệ",
+            "offset": "Dịch chuyển",
+            "focus": "Tập trung (làm mờ các dòng khác)"
+          }
+        },
+        "gapText": {
+          "label": "Đoạn nhạc không lời",
+          "options": {
+            "dots": "Chấm hoạt ảnh",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "Tùy chỉnh"
+          }
+        },
+        "showTimeCodes": {
+          "label": "Hiển thị mã thời gian"
+        },
+        "offsetMs": {
+          "label": "Dịch chuyển thời gian",
+          "description": "Các giá trị dương sẽ hiển thị dòng sớm hơn."
+        },
+        "romanization": {
+          "label": "Chuyển lời bài hát sang chữ La-tinh"
+        },
+        "convertChinese": {
+          "label": "Ký tự Trung Quốc",
+          "options": {
+            "off": "Giữ nguyên",
+            "s2t": "Giản thể → Phồn thể",
+            "t2s": "Phồn thể → Giản thể"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "Hiển thị lời bài hát dù không khớp hoàn toàn",
+          "description": "Cũng thử tìm kiếm lỏng lẻo hơn; đôi khi có thể khớp với một phiên bản khác của bài hát."
+        },
+        "usePriorityList": {
+          "label": "Tuân theo thứ tự nhà cung cấp",
+          "description": "Sử dụng danh sách dưới đây thay vì kết quả chất lượng nhất: nhà cung cấp đầu tiên trong thứ tự có lời bài hát sẽ được chọn. Tùy chọn này sắp xếp các nhà cung cấp theo chất lượng kết quả (lời đồng bộ với từ, lời đồng bộ với thời gian, bản dịch chính thức) và nhà cung cấp được ưu tiên sẽ giải quyết trường hợp hòa."
+        },
+        "providerPriority": {
+          "label": "Thứ tự nhà cung cấp",
+          "description": "Được thử từ trên xuống dưới khi tuân theo thứ tự, và dùng để giải quyết trường hợp hòa. Các nhà cung cấp không có trong danh sách sẽ được thử cuối cùng.",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "Thời gian dòng chính xác",
+          "description": "Kết thúc một dòng tại thời điểm kết thúc của chính nó. Tùy chọn này giữ dòng được làm nổi bật cho đến khi dòng tiếp theo bắt đầu, giúp làm mượt các nhà cung cấp có thời gian bị cắt ngắn."
+        },
+        "lyricsFontSize": {
+          "label": "Kích thước lời bài hát",
+          "options": {
+            "small": "Nhỏ",
+            "medium": "Trung bình",
+            "large": "Lớn"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "Hiển thị tìm kiếm tùy chỉnh",
+          "description": "Một nút trong trình chọn lời bài hát để tìm kiếm với tiêu đề và nghệ sĩ của riêng bạn cho bài hát hiện tại, thông tin này sẽ được ghi nhớ cho từng bài hát."
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "Lời bài hát \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 không qua proxy",
+          "description": "Lấy trực tiếp lời bài hát của \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 thay vì qua proxy duyệt công khai. Tùy chọn này sẽ hỏi proxy trước và chuyển sang yêu cầu trực tiếp nếu không có kết quả."
+        },
+        "translationEnabled": {
+          "label": "Dịch lời bài hát",
+          "description": "Dịch lời bài hát được hiển thị trong tab Lời bài hát, và cho phép API của ứng dụng dịch theo yêu cầu."
+        },
+        "translationProvider": {
+          "label": "Nhà cung cấp dịch thuật",
+          "options": {
+            "openai-compatible": "Tương thích với OpenAI",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "CLI cục bộ",
+            "google-translate": "Google Dịch"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "Dịch sang",
+          "description": "Ngôn ngữ mặc định của ứng dụng. Việc dịch lời bài hát đã ở ngôn ngữ đó sẽ không thay đổi chúng.",
+          "options": {
+            "auto": "Ngôn ngữ ứng dụng",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "URL cơ sở tương thích với OpenAI",
+          "description": "Bất kỳ máy chủ nào tương thích với OpenAI; /responses và /chat/completions đều được hỗ trợ."
+        },
+        "openaiApiKey": {
+          "label": "Khóa API"
+        },
+        "openaiModel": {
+          "label": "Mô hình"
+        },
+        "openaiApiMode": {
+          "label": "Chế độ API",
+          "options": {
+            "auto": "Tự động",
+            "responses": "API Responses",
+            "chat-completions": "Hoàn thành trò chuyện"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "Khóa API Anthropic"
+        },
+        "anthropicModel": {
+          "label": "Mô hình Anthropic"
+        },
+        "geminiApiKey": {
+          "label": "Khóa API Gemini"
+        },
+        "geminiModel": {
+          "label": "Mô hình Gemini"
+        },
+        "localCliEngine": {
+          "label": "CLI cục bộ",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "Lệnh",
+          "description": "Tệp thực thi cần chạy (mặc định: lệnh của engine)."
+        },
+        "localCliModel": {
+          "label": "Mô hình",
+          "description": "Mô hình tùy chọn được truyền vào CLI."
+        },
+        "localCliTimeoutSeconds": {
+          "label": "Thời gian chờ"
+        },
+        "googleTranslateHost": {
+          "label": "Máy chủ Google Dịch",
+          "description": "Một máy chủ khu vực như translate.google.co.jp, hoặc máy chủ mirror Google Dịch của riêng bạn."
+        },
+        "lyricsTypePriority": {
+          "label": "Thứ tự loại lời bài hát",
+          "description": "Lời bài hát được chọn theo loại theo thứ tự này: kết quả theo từng từ sẽ được ưu tiên hơn kết quả đồng bộ thời gian, và kết quả đồng bộ thời gian sẽ được ưu tiên hơn đoạn văn bản thông thường. Các nhà cung cấp có cùng loại lời bài hát sẽ được chọn theo thứ tự nhà cung cấp.",
+          "options": {
+            "word": "Theo từng từ",
+            "synced": "Đồng bộ thời gian",
+            "plain": "Thông thường"
+          }
+        },
+        "lyricsStyle": {
+          "label": "Phong cách lời bài hát",
+          "description": "Apple Music hiển thị lời bài hát bằng trình kết xuất karaoke theo từng từ của ứng dụng. Hiệu ứng dòng và kích thước lời bài hát chỉ áp dụng cho phong cách tiêu chuẩn.",
+          "options": {
+            "standard": "Tiêu chuẩn",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "Văn bản ngắt tùy chỉnh",
+          "description": "Hiển thị thay cho lựa chọn trên khi một dòng không có lời bài hát; để trống để giữ lựa chọn.",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "Tiếng Nhật"
+        },
+        "romanizeKorean": {
+          "label": "Tiếng Hàn"
+        },
+        "romanizeChinese": {
+          "label": "Tiếng Trung"
+        },
+        "romanizeThai": {
+          "label": "Tiếng Thái"
+        },
+        "romanizeBengali": {
+          "label": "Tiếng Bengali"
+        },
+        "romanizeHindi": {
+          "label": "Tiếng Hindi"
+        },
+        "romanizeArabic": {
+          "label": "Tiếng Ả Rập"
+        },
+        "romanizeHebrew": {
+          "label": "Tiếng Do Thái"
+        },
+        "romanizeCyrillic": {
+          "label": "Chữ Cyrillic"
+        },
+        "romanizationMigrated": {
+          "label": "Cài đặt chuyển đổi sang chữ Latin đã được di chuyển"
+        },
+        "romanizeTamil": {
+          "label": "Tiếng Tamil"
+        },
+        "romanizeTelugu": {
+          "label": "Tiếng Telugu"
+        },
+        "romanizeKannada": {
+          "label": "Tiếng Kannada"
+        },
+        "romanizeMalayalam": {
+          "label": "Tiếng Malayalam"
+        },
+        "romanizeGujarati": {
+          "label": "Tiếng Gujarati"
+        },
+        "romanizePunjabi": {
+          "label": "Tiếng Punjabi"
+        },
+        "romanizeOdia": {
+          "label": "Tiếng Odia"
+        },
+        "romanizePersian": {
+          "label": "Tiếng Ba Tư"
+        },
+        "romanizeUrdu": {
+          "label": "Tiếng Urdu"
+        },
+        "romanizeGreek": {
+          "label": "Tiếng Hy Lạp"
+        },
+        "romanizeArmenian": {
+          "label": "Tiếng Armenia"
+        },
+        "romanizeGeorgian": {
+          "label": "Tiếng Gruzia"
+        },
+        "romanizationScripts": {
+          "label": "Ngôn ngữ",
+          "description": "Lời bài hát được viết bằng các hệ chữ này sẽ có một dòng phiên âm Latin bên dưới bản gốc.",
+          "options": {
+            "ja": "Tiếng Nhật",
+            "ko": "Tiếng Hàn",
+            "zh": "Tiếng Trung",
+            "th": "Tiếng Thái",
+            "bn": "Tiếng Bengali",
+            "hi": "Tiếng Hindi",
+            "ta": "Tiếng Tamil",
+            "te": "Tiếng Telugu",
+            "kn": "Tiếng Kannada",
+            "ml": "Tiếng Malayalam",
+            "gu": "Tiếng Gujarati",
+            "pa": "Tiếng Punjabi",
+            "or": "Tiếng Odia",
+            "ar": "Tiếng Ả Rập",
+            "fa": "Tiếng Ba Tư",
+            "ur": "Urdu",
+            "he": "Do Thái",
+            "el": "Hy Lạp",
+            "hy": "Armenia",
+            "ka": "Gruzia",
+            "ru": "Cyrillic"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "Các ngôn ngữ chuyển tự La-tinh đã được di chuyển"
+        },
+        "convertJapanese": {
+          "label": "Ký tự tiếng Nhật",
+          "description": "Kuroshiro thay thế kanji bằng cách đọc theo từ điển. Tên và các từ mơ hồ có thể bị đọc sai; từ điển tiếng Nhật (khoảng 17 MB) sẽ được tải xuống khi sử dụng lần đầu.",
+          "options": {
+            "off": "Giữ nguyên như vậy",
+            "hiragana": "Kanji → Hiragana",
+            "katakana": "Kanji → Katakana"
+          }
+        }
+      },
+      "nothing-playing": "Không có gì đang phát",
+      "found": {
+        "words": "Lời bài hát đồng bộ với từ",
+        "synced": "Lời bài hát đồng bộ",
+        "plain": "Lời bài hát, không đồng bộ thời gian"
+      },
+      "picker": "Nhà cung cấp lời bài hát",
+      "star": "Luôn sử dụng {{provider}} cho bài hát này",
+      "custom-search": {
+        "open": "Tìm kiếm với tiêu đề và nghệ sĩ của riêng bạn",
+        "title": "Tiêu đề",
+        "artist": "Nghệ sĩ",
+        "clear": "Xóa",
+        "cancel": "Hủy",
+        "submit": "Tìm kiếm"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "Xóa bộ nhớ đệm dịch thuật",
+          "description": "Xóa tất cả các bản dịch đã được lưu trong bộ nhớ đệm trên đĩa.",
+          "done": "Đã xóa {{count}} bản dịch trong bộ nhớ đệm"
+        }
+      },
+      "resume": "Quay lại dòng hiện tại",
+      "instrumental": "Nhạc không lời"
     },
     "taskbar-mediacontrol": {
       "description": "Điều khiển nhạc từ cửa sổ xem trước trên thanh tác vụ Windows của bạn",
-      "name": "Điều khiển phương tiện trên thanh tác vụ"
+      "name": "Điều khiển phương tiện trên thanh tác vụ",
+      "pause": "Tạm dừng",
+      "play": "Phát",
+      "dislike": "Không thích",
+      "like": "Thích"
     },
     "touchbar": {
       "description": "Thêm tiện ích TouchBar cho người dùng macOS",
@@ -1472,33 +2130,11 @@
     },
     "transparent-player": {
       "description": "Làm cho cửa sổ ứng dụng có hiệu ứng trong suốt",
-      "menu": {
-        "opacity": {
-          "label": "Độ mờ",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
-        },
-        "type": {
-          "label": "Kiểu nền",
-          "submenu": {
-            "acrylic": "Acrylic",
-            "content": "Nội dung",
-            "fullscreen-ui": "Giao diện toàn màn hình",
-            "mica": "Mica",
-            "none": "Không có",
-            "tabbed": "Tabbed",
-            "under-page": "Phía dưới trang",
-            "under-window": "Ở dưới cửa sổ",
-            "window": "Cửa sổ"
-          }
-        }
-      },
       "name": "Trình phát trong suốt",
       "settings": {
-        "type-description": "Chất liệu nền dùng cho độ trong suốt của cửa sổ",
         "opacity": {
-          "label": "Độ mờ"
+          "label": "Độ mờ",
+          "description": "Mức độ hiển thị màn hình nền qua cửa sổ"
         },
         "type": {
           "label": "Kiểu nền",
@@ -1515,11 +2151,20 @@
             "none": "Không có"
           }
         }
+      },
+      "menu": {
+        "settings": "Cài đặt trình phát trong suốt…"
       }
     },
     "tuna-obs": {
       "description": "Tích hợp với plugin Tuna của OBS",
-      "name": "Tuna OBS"
+      "name": "Tuna OBS",
+      "settings": {
+        "port": {
+          "label": "Cổng Tuna",
+          "description": "Cổng nguồn máy chủ web của Tuna trong OBS."
+        }
+      }
     },
     "unobtrusive-player": {
       "description": "Ngăn trình phát nhạc xuất hiện đột ngột khi phát một bài hát",
@@ -1527,29 +2172,11 @@
     },
     "video-toggle": {
       "description": "Thêm nút để chuyển giữa chế độ Video/Bài hát. Cũng có thể ẩn toàn bộ video",
-      "menu": {
-        "align": {
-          "label": "Căn chỉnh",
-          "submenu": {
-            "left": "Trái",
-            "middle": "Giữa",
-            "right": "Phải"
-          }
-        },
-        "force-hide": "Buộc ẩn video",
-        "mode": {
-          "label": "Chế độ",
-          "submenu": {
-            "custom": "Tùy chỉnh",
-            "disabled": "Vô hiệu hoá",
-            "native": "Gốc"
-          }
-        }
-      },
       "name": "Chuyển đổi video",
       "templates": {
         "button-song": "Bài hát",
-        "button-video": "Video"
+        "button-video": "Video",
+        "group": "Hiển thị"
       },
       "settings": {
         "mode": {
@@ -1569,36 +2196,154 @@
           }
         },
         "forceHide": {
-          "label": "Buộc ẩn video"
+          "label": "Buộc ẩn video",
+          "description": "Hàng đợi và lời bài hát chiếm toàn bộ trang trình phát."
+        },
+        "hideVideo": {
+          "label": "Hiển thị ảnh bìa thay vì video",
+          "description": "Nhớ lại khi bạn sử dụng công tắc."
         }
+      },
+      "menu": {
+        "open": "Cài đặt chuyển đổi video…"
       }
     },
     "visualizer": {
       "description": "Hiển thị sóng nhạc thay thế cho video (hay \"Music visualizer\")",
-      "menu": {
-        "visualizer-type": "Loại Sóng nhạc"
-      },
       "name": "Sóng nhạc",
       "settings": {
         "preset": {
-          "label": "Cài đặt sẵn"
+          "label": "Cài đặt sẵn",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "Thời gian hòa trộn",
-        "effect": "Hiệu ứng",
-        "accuracy": "Độ chính xác",
-        "max-height": "Chiều cao tối đa",
-        "max-size": "Kích thước tối đa",
-        "line-width": "Độ rộng đường",
-        "color": "Màu sắc",
-        "shadow-blur": "Độ mờ bóng",
-        "shadow-color": "Màu bóng",
-        "fade-side": "Làm mờ các cạnh",
-        "prettify": "Làm đẹp",
-        "prettify-description": "Thu nhỏ dần các thanh về phía các cạnh",
-        "dottify": "Dạng chấm",
-        "dottify-description": "Vẽ các chấm thay vì một đường liên tục",
-        "horizontal-align": "Căn ngang",
-        "vertical-align": "Căn dọc",
         "blendTimeInSeconds": {
           "label": "Thời gian hòa trộn"
         },
@@ -1612,13 +2357,15 @@
           "label": "Độ rộng đường"
         },
         "vudioColor": {
-          "label": "Màu sắc"
+          "label": "Màu sắc",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "Độ mờ bóng"
         },
         "vudioShadowColor": {
-          "label": "Màu bóng"
+          "label": "Màu bóng",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "Làm mờ các cạnh"
@@ -1632,11 +2379,112 @@
           "description": "Vẽ các chấm thay vì một đường liên tục"
         },
         "vudioHorizontalAlign": {
-          "label": "Căn ngang"
+          "label": "Căn ngang",
+          "options": {
+            "left": "Trái",
+            "center": "Giữa",
+            "right": "Phải"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "Căn dọc"
+          "label": "Căn dọc",
+          "options": {
+            "top": "Trên",
+            "middle": "Giữa",
+            "bottom": "Dưới"
+          }
+        },
+        "type": {
+          "label": "Trình trực quan hóa",
+          "options": {
+            "butterchurn": "Milkdrop (butterchurn)",
+            "bars": "Thanh",
+            "wave": "Sóng",
+            "vudio": "Vudio",
+            "wavy": "Sóng gợn",
+            "circles": "Hình tròn",
+            "experimental": "Thử nghiệm",
+            "spider-verse": "Spider-Verse",
+            "disco-ball": "Quả cầu disco",
+            "snowfall": "Tuyết rơi",
+            "retro-bars": "Thanh retro"
+          }
+        },
+        "songTitle": {
+          "label": "Hiển thị tiêu đề bài hát khi thay đổi"
+        },
+        "vudioEffect": {
+          "label": "Hiệu ứng",
+          "options": {
+            "lighting": "Ánh sáng",
+            "waveform": "Biểu đồ sóng",
+            "circlewave": "Sóng tròn",
+            "circlebar": "Thanh tròn"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "Độ chính xác",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "Hoạt ảnh",
+          "description": "Danh sách JSON các hoạt ảnh Wave ({ type, config }), giống như trong pear-desktop: Khối lập phương, Hình tròn, Đường thẳng, Quả cầu, Cung, Hoa, Hình vuông, Bàn xoay, Wave, Ánh sáng."
+        },
+        "wavyLineWidth": {
+          "label": "Độ rộng đường"
+        },
+        "barsVariant": {
+          "label": "Biến thể",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Màu nhấn",
+            "palette": "Bảng màu",
+            "dancing-palette": "Bảng màu nhảy"
+          }
+        },
+        "barsBarWidth": {
+          "label": "Độ rộng thanh"
+        },
+        "barsGap": {
+          "label": "Khoảng cách giữa các thanh"
+        },
+        "circlesVariant": {
+          "label": "Variant",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Accent",
+            "palette": "Palette",
+            "party": "Party",
+            "bubbles": "Bubbles",
+            "twice": "Twice",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "Variant",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "Độ nhạy"
         }
+      },
+      "menu": {
+        "settings": "Cài đặt trình trực quan hóa"
       }
     },
     "audio-only": {
@@ -1650,10 +2498,17 @@
       },
       "name": "Khôi phục phát lại",
       "settings": {
-        "stall-timeout": "Thời gian chờ khi phát bị kẹt",
-        "stall-timeout-description": "Thời gian tối đa phát không có tiến triển trước khi thực hiện khôi phục",
-        "max-retries": "Số lần thử lại tối đa",
-        "max-retries-description": "Số lần thử khôi phục trước khi chuyển sang bài tiếp theo"
+        "stallTimeoutMs": {
+          "label": "Thời gian chờ tạm dừng",
+          "description": "Thời gian phát không có tiến triển trước khi được khởi động lại."
+        },
+        "maxRetries": {
+          "label": "Số lần thử lại trước khi bỏ qua",
+          "description": "Sau số lần thử khôi phục này, bản nhạc sẽ bị bỏ qua; một giây phát sạch sẽ đặt lại số đếm."
+        },
+        "logToConsole": {
+          "label": "Ghi nhật ký vào bảng điều khiển"
+        }
       }
     },
     "playlist-search": {
@@ -1684,10 +2539,6 @@
       "description": "Nhập / vào ô tìm kiếm để chạy lệnh, có tự động hoàn thành đối số",
       "name": "Lệnh tìm kiếm",
       "settings": {
-        "open-keybind": "Phím tắt mở",
-        "open-keybind-description": "Tổ hợp phím kiểu Electron, ví dụ CmdOrCtrl+/ hoặc Alt+Space",
-        "open-shortcut": "Mở ô tìm kiếm từ bất kỳ đâu",
-        "open-shortcut-description": "Gọi ô tìm kiếm đã ở chế độ lệnh, giống Spotlight. Nhấn lại để đóng.",
         "openShortcut": {
           "label": "Mở ô tìm kiếm từ bất kỳ đâu",
           "description": "Gọi ô tìm kiếm đã ở chế độ lệnh, giống Spotlight. Nhấn lại để đóng."
@@ -1712,38 +2563,183 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "Bao gồm cách phát âm",
         "includePronunciation": {
-          "label": "Bao gồm cách phát âm"
+          "label": "Bao gồm cách phát âm",
+          "description": "Sử dụng dòng phiên âm khi lời bài hát có phiên âm."
+        },
+        "maxLength": {
+          "label": "Độ dài tối đa",
+          "description": "Số ký tự hiển thị trên thanh menu; 0 sẽ ẩn tiêu đề."
         }
+      },
+      "name": "Lời bài hát trên thanh trạng thái",
+      "description": "Hiển thị dòng lời bài hát đồng bộ hiện tại trên thanh menu của macOS. Yêu cầu lời bài hát đã đồng bộ.",
+      "menu": {
+        "max-length": "Độ dài tối đa"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "Đóng thông báo nhiều thiết bị",
       "description": "Tự động đóng thông báo “Nghe trên thiết bị này” xuất hiện khi phát trên thiết bị khác."
     },
-    "memory-saver": {
-      "description": "Xóa bộ nhớ đệm tài nguyên của renderer khi cửa sổ bị ẩn một khi chúng vượt quá ngưỡng",
-      "name": "Tiết kiệm bộ nhớ",
+    "media-controls": {
+      "name": "Điều khiển đa phương tiện",
+      "description": "Điều khiển phát lại từ các widget đa phương tiện và phím trên máy tính của bạn (MPRIS)."
+    },
+    "tray": {
+      "name": "Biểu tượng khay hệ thống",
+      "description": "Các điều khiển phát lại và bài hát hiện tại trong khay hệ thống.",
       "settings": {
-        "threshold": "Ngưỡng bộ nhớ đệm",
-        "threshold-description": "Xóa bộ nhớ đệm khi bộ nhớ đang dùng vượt quá ngưỡng này trong lúc cửa sổ bị ẩn",
-        "thresholdMB": {
-          "label": "Ngưỡng bộ nhớ đệm",
-          "description": "Xóa bộ nhớ đệm khi bộ nhớ đang dùng vượt quá ngưỡng này trong lúc cửa sổ bị ẩn"
+        "closeToTray": {
+          "label": "Đóng vào khay",
+          "description": "Đóng cửa sổ vẫn giữ nhạc phát ở chế độ nền."
+        },
+        "clickToToggle": {
+          "label": "Nhấp để bật/tắt cửa sổ"
+        },
+        "clickPlayPause": {
+          "label": "Nhấp để phát và tạm dừng"
+        },
+        "moveToCurrentDesktop": {
+          "label": "Hiển thị cửa sổ trên màn hình hiện tại"
+        },
+        "forceWhiteIcons": {
+          "label": "Buộc sử dụng biểu tượng khay màu trắng"
+        },
+        "clickAction": {
+          "label": "Hành động khi nhấp",
+          "description": "Điều xảy ra khi nhấp vào biểu tượng khay.",
+          "options": {
+            "toggle": "Bật/tắt cửa sổ",
+            "play-pause": "Phát hoặc tạm dừng"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "Hành động nhấp chuột đã được chuyển đổi"
+        },
+        "showAtStartup": {
+          "label": "Hiển thị cửa sổ khi khởi động",
+          "description": "Tắt: khởi động ẩn trong khay hệ thống (yêu cầu plugin biểu tượng Khay; nếu không, cửa sổ sẽ hiển thị như bình thường)."
+        },
+        "startupMigrated": {
+          "label": "Cài đặt khởi động đã được chuyển đổi"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "Bỏ qua nội dung thừa của AI",
+      "description": "Bỏ qua và ẩn các bản nhạc do AI tạo ra, bằng cách sử dụng từ khóa, danh sách cá nhân và danh sách cộng đồng.",
+      "settings": {
+        "hideInPages": {
+          "label": "Ẩn trong các trang",
+          "description": "Ẩn các bản nhạc được đánh dấu trong kết quả tìm kiếm, trang chủ, mục khám phá, thư viện và danh sách phát."
+        },
+        "reportFeedback": {
+          "label": "Gửi \"Không quan tâm\" cho các đề xuất",
+          "description": "Gửi phản hồi vĩnh viễn cho các thẻ trên trang chủ và mục khám phá đã được đánh dấu. Hoạt động chậm, bị giới hạn và tắt theo mặc định."
+        },
+        "communityList": {
+          "label": "Sử dụng danh sách cộng đồng",
+          "description": "Đối chiếu với danh sách các kênh và bản nhạc được đánh dấu đã tải xuống."
+        },
+        "keywords": {
+          "label": "Từ khóa bị chặn",
+          "description": "Bỏ qua các bản nhạc có tiêu đề hoặc tên kênh chứa một trong những từ này như một từ hoàn chỉnh (ví dụ: “AI cover”).",
+          "placeholder": "AI cover"
+        },
+        "userBlock": {
+          "label": "Kênh bị chặn",
+          "description": "ID kênh (UC…), ID bản nhạc hoặc tên kênh chính xác luôn bị lọc.",
+          "placeholder": "UC…, ID bản nhạc hoặc tên kênh"
+        },
+        "userAllow": {
+          "label": "Kênh được phép",
+          "description": "ID kênh (UC…), ID bài hát hoặc tên kênh chính xác sẽ không bao giờ bị lọc. Ưu tiên này luôn có hiệu lực cao hơn danh sách và từ khóa.",
+          "placeholder": "UC…, ID bài hát hoặc tên kênh"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "Tải danh sách ngay",
+          "description": "Lấy lại danh sách cộng đồng."
+        },
+        "clearCache": {
+          "label": "Xóa dữ liệu đã lưu",
+          "description": "Xóa danh sách đã lưu, các kết quả khớp gần đây và lịch sử phản hồi."
+        },
+        "showRecent": {
+          "label": "Hiển thị kết quả lọc gần đây",
+          "description": "Hiển thị các kết quả khớp mới nhất cùng với ID của chúng trên dòng trạng thái của plugin này."
+        },
+        "allowRecent": {
+          "label": "Cho phép kết quả khớp mới nhất",
+          "description": "Thêm mục mới nhất từ “Hiển thị kết quả lọc gần đây” vào danh sách Kênh được phép và bỏ quên nó."
+        },
+        "removeRecent": {
+          "label": "Bỏ quên kết quả khớp mới nhất",
+          "description": "Xóa mục mới nhất từ “Hiển thị kết quả lọc gần đây” mà không cho phép nó."
+        }
+      },
+      "status": {
+        "downloading": "Đang tải…",
+        "none": "Hiện tại chưa có danh sách nào được tải.",
+        "summary": "Đã tải: {{channels}} kênh, {{tracks}} bài hát (danh sách ngày {{date}}).",
+        "recent-none": "Chưa có nội dung nào bị lọc.",
+        "recent": "Kết quả lọc gần đây ({{count}}): {{entries}}",
+        "recent-unknown": "“{{id}}” không có trong danh sách kết quả lọc gần đây.",
+        "recent-allowed": "{{name}} được phép ({{id}}); nội dung này sẽ không bị lọc lại nữa.",
+        "recent-removed": "Quên {{name}} ({{id}}) khỏi danh sách đã lọc gần đây.",
+        "downloaded": "Đã tải xuống. {{summary}}",
+        "download-failed": "Tải xuống thất bại, danh sách cũ vẫn được giữ lại (chi tiết trong bảng điều khiển).",
+        "cache-cleared": "Bộ nhớ đệm đã được xóa. Danh sách cộng đồng sẽ bị tắt cho đến khi bạn nhấn \"Tải xuống danh sách ngay\" (hoặc khởi động lại ứng dụng)."
+      }
+    },
+    "audio-track": {
+      "name": "Luồng âm thanh",
+      "description": "Chọn luồng âm thanh nào của video sẽ phát, và luồng nào được ưu tiên theo mặc định.",
+      "settings": {
+        "preferOriginal": {
+          "label": "Ưu tiên âm thanh gốc",
+          "description": "Khi không có luồng nào được chọn, hãy chọn luồng không phải là bản lồng tiếng tự động."
+        },
+        "audioTrack": {
+          "label": "Luồng âm thanh"
+        }
+      },
+      "menu": {
+        "label": "Luồng âm thanh…",
+        "automatic": "Tự động",
+        "message": "Luồng âm thanh nào nên được phát?",
+        "prefer-original": "Ưu tiên âm thanh gốc"
+      },
+      "toast": {
+        "no-tracks": "Video này chỉ có một luồng âm thanh."
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "Chọn luồng âm thanh…",
+          "description": "Chọn luồng cho video hiện tại, hoặc Tự động."
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "Tiếp tục trộn bài",
+      "description": "Trộn lại hàng đợi khi bài hát cuối cùng được tiếp tục phát khi khởi động.",
+      "settings": {
+        "shuffled": {
+          "label": "Hàng đợi đã được trộn"
+        }
+      }
+    },
+    "needs": {
+      "status": "Yêu cầu {{plugins}}"
     }
   },
   "settings-ui": {
-    "name": "Giao diện cài đặt",
-    "description": "Thêm bảng cài đặt trong ứng dụng, mở từ thanh bên",
     "title": "Cài đặt",
     "settings": {
       "show-button": "Hiện mục cài đặt trong thanh bên",
-      "show-button-description": "Tắt tùy chọn này để giữ thanh bên gọn gàng; Cài đặt vẫn nằm trong Điều hướng → Mở Cài đặt.",
-      "separate-window": "Luôn mở Cài đặt trong cửa sổ riêng",
-      "separate-window-description": "Mở cửa sổ cài đặt độc lập, giống mục trong khay hệ thống, thay vì bảng trong ứng dụng."
+      "separate-window": "Luôn mở Cài đặt trong cửa sổ riêng"
     },
     "search-placeholder": "Tìm kiếm cài đặt",
     "search-results": "Kết quả tìm kiếm",
@@ -1756,7 +2752,6 @@
     "later": "Để sau",
     "restart-pill": "khởi động lại",
     "restart-pill-hint": "Cần khởi động lại",
-    "refresh-options": "Làm mới tùy chọn",
     "move-up": "Di chuyển lên",
     "move-down": "Di chuyển xuống",
     "about": {
@@ -1800,23 +2795,62 @@
       },
       "about": {
         "label": "Giới thiệu"
+      },
+      "performance": {
+        "label": "Hiệu suất"
       }
     },
     "groups": {
-      "updates-session": "Cập nhật & phiên",
-      "startup-language": "Khởi động & ngôn ngữ",
       "interface": "Giao diện",
       "context-menu": "Menu ngữ cảnh",
-      "window-title": "Cửa sổ",
       "window": "Cửa sổ",
       "system": "Hệ thống",
       "network": "Mạng",
       "performance": "Hiệu năng",
       "configuration": "Cấu hình",
-      "updates": "Cập nhật"
+      "updates": "Cập nhật",
+      "startup": "Khởi động",
+      "language": "Ngôn ngữ",
+      "access": "Truy cập",
+      "https": "HTTPS",
+      "blocklists": "Danh sách chặn",
+      "automatic-downloads": "Tải xuống tự động",
+      "programs": "Chương trình",
+      "in-the-window": "Trong cửa sổ",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "Định dạng tùy chỉnh",
+      "lyrics": "Lời bài hát",
+      "site-features": "Tính năng trang web",
+      "equalizer": "Bộ cân bằng âm thanh",
+      "advanced": "Nâng cao",
+      "filters": "Bộ lọc",
+      "translation": "Dịch thuật",
+      "openai-compatible": "Tương thích OpenAI",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "CLI cục bộ",
+      "google-translate": "Google Translate",
+      "wavy": "Wavy",
+      "bars": "Thanh ngang",
+      "circles": "Hình tròn",
+      "experimental": "Thử nghiệm",
+      "disco-ball": "Quả cầu disco",
+      "shared-links": "Liên kết chia sẻ",
+      "mcp": "MCP",
+      "rendering": "Hiển thị",
+      "theme": "Chủ đề & màu sắc",
+      "general": "Tổng quát",
+      "ambilight": "Ambilight",
+      "romanization": "Chuyển tự La-tinh",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "Scrobbling",
+      "background": "Nền",
+      "memory": "Bộ nhớ"
     },
-    "stepper-decrement": "Giảm",
-    "stepper-increment": "Tăng",
     "flags": {
       "warning": "Cờ tính năng là các công tắc nội bộ của chính \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063. Thay đổi chúng có thể làm hỏng tính năng phát lại, bố cục hoặc tài khoản, và chúng không được hỗ trợ. Các ghi đè chỉ được giữ cho những cờ bạn thay đổi và có thể xóa bằng Hoàn tác.",
       "search-placeholder": "Tìm kiếm cờ",
@@ -1863,11 +2897,229 @@
       "theme-preset": "Mẫu",
       "theme-variable-name": "Biến",
       "theme-variable-value": "Giá trị",
-      "theme-variable-add": "Thêm biến",
-      "performance-mode": "Chế độ hiệu năng",
-      "performance-mode-desc": "Đánh đổi một phần độ sắc nét hình ảnh để có hiệu suất kết xuất tốt hơn.",
-      "in-process-gpu": "Hợp nhất tiến trình GPU vào tiến trình ứng dụng",
-      "in-process-gpu-desc": "Thử nghiệm: tiết kiệm một tiến trình, nhưng chuyển bộ nhớ GPU vào tiến trình chính và có thể chuyển sang kết xuất bằng phần mềm."
+      "theme-variable-add": "Thêm biến"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "Mở bài hát bạn đã phát cuối cùng khi ứng dụng khởi động."
+      },
+      "startingPage": {
+        "description": "Trang hiển thị khi ứng dụng khởi động, cũng hiển thị bài hát cuối cùng đã phát tiếp.",
+        "options": {
+          "Home": "Trang chủ",
+          "Explore": "Khám phá",
+          "New Releases": "Sản phẩm mới",
+          "Charts": "Bảng xếp hạng",
+          "Moods & Genres": "Tâm trạng & Thể loại",
+          "Library": "Thư viện",
+          "Playlists": "Danh sách phát",
+          "Songs": "Bài hát",
+          "Albums": "Album",
+          "Artists": "Nghệ sĩ",
+          "Subscribed Artists": "Nghệ sĩ đã đăng ký",
+          "Uploads": "Tải lên",
+          "Uploaded Playlists": "Danh sách phát đã tải lên",
+          "Uploaded Songs": "Bài hát đã tải lên",
+          "Uploaded Albums": "Album đã tải lên",
+          "Uploaded Artists": "Nghệ sĩ đã tải lên",
+          "Mixed for you": "Hỗn hợp cho bạn"
+        }
+      },
+      "autoUpdates": {
+        "description": "Thông báo khi có phiên bản mới ra mắt."
+      },
+      "hideMenu": {
+        "description": "Nhấn Alt để hiển thị."
+      },
+      "appVisible": {
+        "label": "Hiển thị cửa sổ khi khởi động",
+        "description": "Tắt: khởi động ẩn trong khay hệ thống (cần plugin biểu tượng Khay; nếu không, cửa sổ sẽ hiển thị như bình thường)."
+      },
+      "disableHardwareAcceleration": {
+        "description": "Thử cách này nếu video hoặc hoạt ảnh bị nháy hoặc cửa sổ vẫn đen."
+      },
+      "proxy": {
+        "description": "Đối với các proxy yêu cầu tên người dùng và mật khẩu, hãy sử dụng plugin Proxy."
+      },
+      "enabled": {
+        "label": "Bật máy chủ API",
+        "description": "Cho phép các ứng dụng khác điều khiển việc phát và đọc bài hát hiện tại qua HTTP và WebSocket."
+      },
+      "hostname": {
+        "description": "127.0.0.1 chỉ chấp nhận kết nối từ máy tính này; 0.0.0.0 còn chấp nhận từ mạng của bạn nữa."
+      },
+      "authorizedClients": {
+        "label": "Các client được ủy quyền",
+        "description": "ID client có thể sử dụng API. Xóa một ID để thu hồi quyền truy cập."
+      },
+      "secret": {
+        "label": "Token bí mật",
+        "description": "Dùng để ký các token truy cập; thay đổi nó sẽ đăng xuất tất cả client. Tự tạo khi còn trống."
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "Thanh phát nhạc",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 đang thử nghiệm một thanh phát nhạc mới trên một số người dùng. Thanh mà nó không chọn cho bạn vẫn hoạt động, nhưng không có nút thích: nó chỉ gửi chúng cho lựa chọn của mình.",
+        "options": {
+          "": "Lựa chọn của trang web",
+          "classic": "Kinh điển",
+          "new": "Mới"
+        }
+      },
+      "siteFlags": {
+        "label": "Quá ghi đè cờ tính năng",
+        "description": "Mỗi mục chỉ có một cờ, dưới dạng name=value. Các giá trị giữ nguyên kiểu: true hoặc false, một số, văn bản, hoặc JSON cho đối tượng và danh sách. Các tên không xác định sẽ không có tác dụng gì.",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "Bản Beta nhận bản build đang phát triển từ master; bản ổn định nhận các phiên bản đã được đánh số."
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "Biến các liên kết music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com trở lại thành liên kết thông thường."
+      },
+      "stripSIFromSharedLinks": {
+        "description": "Loại bỏ tham số theo dõi của YTM khỏi các liên kết được sao chép qua hộp thoại chia sẻ."
+      },
+      "forceSmtc": {
+        "description": "Thay thế phiên bản media session của Chromium bằng System Media Transport Controls gốc của hệ thống."
+      },
+      "useYtmIcons": {
+        "description": "Cửa sổ, biểu tượng khay hệ thống và hình ảnh trong phần Giới thiệu sử dụng logo của YTM thay vì của Pear Desktop."
+      },
+      "hideDislikeButton": {
+        "description": "Chỉ có thanh trình phát cũ là có nút để ẩn."
+      },
+      "hideVideoCaptions": {
+        "description": "Ẩn nút phụ đề của trình phát; các phụ đề đang bật vẫn sẽ hiển thị."
+      },
+      "overrideUserAgent": {
+        "description": "Thông báo cho \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 rằng đây là Chrome chứ không phải ứng dụng Electron. Việc đăng nhập bằng Google vẫn luôn nhận diện ứng dụng như hiện tại."
+      },
+      "flags": {
+        "label": "Giao diện \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 nhẹ hơn",
+        "description": "Tắt các tính năng hình ảnh, chuyển động và hiển thị danh sách nặng hơn của \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063. Các cờ tùy chỉnh của bạn vẫn sẽ được ưu tiên áp dụng."
+      },
+      "css": {
+        "label": "Tắt hoạt ảnh và hiệu ứng làm mờ nền",
+        "description": "Chèn một bảng kiểu làm giảm hoạt ảnh và chuyển cảnh, đồng thời tắt hiệu ứng làm mờ nền trên toàn bộ giao diện."
+      },
+      "animations": {
+        "label": "Giảm công việc hoạt ảnh trên luồng chính",
+        "description": "Dừng các hoạt ảnh bố cục mà \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 chạy trên luồng chính ngay khi chúng bắt đầu."
+      },
+      "plugins": {
+        "label": "Bỏ qua các plugin đồ họa nặng",
+        "description": "Không khởi động phần renderer của chế độ Ambient, thanh điều hướng làm mờ và Visualizer. Các cài đặt của chúng vẫn được giữ nguyên."
+      },
+      "showButton": {
+        "description": "Tắt tính năng này để giữ thanh bên gọn gàng; phần Cài đặt vẫn nằm trong Tùy chọn › Cài đặt và trên phím Ctrl/Cmd+,."
+      },
+      "separateWindow": {
+        "description": "Mở cửa sổ cài đặt độc lập thay vì bảng điều khiển trong ứng dụng."
+      },
+      "removeBackdropBlur": {
+        "label": "Loại bỏ hiệu ứng làm mờ nền của cài đặt",
+        "description": "Tắt hiệu ứng làm mờ phía sau bảng cài đặt trong ứng dụng khi bảng này đang mở. Các hiệu ứng làm mờ khác trong ứng dụng vẫn hoạt động bình thường."
+      },
+      "restartOnConfigChanges": {
+        "description": "Áp dụng mọi thay đổi cài đặt ngay lập tức bằng cách khởi động lại ứng dụng thay vì chờ bạn thực hiện."
+      },
+      "visualQuality": {
+        "label": "Giới hạn hiệu ứng hình ảnh",
+        "description": "Hạn chế độ sáng môi trường ở mức 15 fps với mẫu nhỏ hơn, và trình trực quan hóa ở mức 30 fps. Hình ảnh vẫn hiển thị nhưng ít chi tiết hơn."
+      },
+      "lightAdblock": {
+        "label": "Chặn quảng cáo nhẹ",
+        "description": "Giữ nguyên tính năng chặn mạng của Do Not Track nhưng bỏ qua việc ẩn các yếu tố trang trí, vốn theo dõi DOM của trang."
+      },
+      "disableHeavyObservers": {
+        "label": "Bỏ qua các trình theo dõi DOM nền",
+        "description": "Tắt các trình theo dõi luôn hoạt động được dùng để làm sạch liên kết trong hộp thoại chia sẻ, giữ kết nối cho thông báo không hoạt động, các mục menu ngữ cảnh ẩn, tự động đóng toast và đóng cửa sổ bật lên đa thiết bị; các tính năng này sẽ ngừng hoạt động khi tùy chọn này được bật. Phát nhạc nền vẫn được bảo vệ trong mọi trường hợp."
+      },
+      "backgroundThrottle": {
+        "label": "Giảm tốc khi ẩn cửa sổ",
+        "description": "Làm chậm bộ hẹn giờ và các khung hình hoạt ảnh của trang khi cửa sổ bị ẩn hoặc thu nhỏ. Các tích hợp nền sẽ cập nhật ít thường xuyên hơn."
+      },
+      "ecoPolling": {
+        "label": "Kiểm tra thưa hơn",
+        "description": "Kiểm tra trạng thái im lặng, độ lệch khi chuyển nhạc mượt mà, tình trạng phát nhạc và hàng đợi trang ít thường xuyên hơn. Các thay đổi có thể mất nhiều thời gian hơn một chút để phản hồi."
+      },
+      "noLiveThemeWatch": {
+        "label": "Chỉ tải chủ đề khi khởi động",
+        "description": "Ngừng theo dõi thư mục chủ đề để phát hiện thay đổi; các thay đổi chủ đề sẽ có hiệu lực vào lần khởi động tiếp theo hoặc sau khi chọn một chủ đề."
+      },
+      "aggressiveMemoryRelease": {
+        "label": "Giải phóng bộ nhớ khi thu nhỏ cửa sổ",
+        "description": "Xóa bộ nhớ đệm hình ảnh và phông chữ đã giải mã của trang khi cửa sổ được thu nhỏ, không chỉ khi ẩn vào khay hệ thống."
+      },
+      "lowMemory": {
+        "label": "Chuyển nhạc mượt mà với bộ nhớ thấp",
+        "description": "Không lưu bài hát tiếp theo vào bộ nhớ; thay vào đó, quá trình chuyển nhạc mượt mà sẽ phát trực tuyến phần cuối của bài hát hiện tại. Có thể bị giật lag khi chuyển bài."
+      }
+    },
+    "sections-label": "Các mục cài đặt",
+    "show-config": "Hiển thị config.json",
+    "restart-plugin-hint": "Việc bật hoặc tắt sẽ có hiệu lực sau khi khởi động lại",
+    "error-pill": "lỗi",
+    "configure": "Cấu hình {{name}}",
+    "enable": "Bật {{name}}",
+    "add": "Thêm",
+    "remove": "Xóa {{item}}",
+    "entry": "mục {{number}}",
+    "decrease": "Giảm {{label}}",
+    "increase": "Tăng {{label}}",
+    "shortcut-recording": "Nhấn các phím…",
+    "shortcut-unset": "Chưa đặt",
+    "shortcut-hint": "Nhấp chuột, sau đó nhấn tổ hợp phím. Backspace để xóa, Escape để hủy.",
+    "open": "Cài đặt Pear Desktop",
+    "open-hint": "Cài đặt Pear Desktop (Ctrl+,)",
+    "api-server-status": "Đang lắng nghe trên {{address}} · Tài liệu API tại {{address}}/swagger",
+    "blocks": {
+      "tray": "Thùng hệ thống",
+      "title-bar": "Thanh tiêu đề",
+      "api-server": "Máy chủ API",
+      "updates": "Cập nhật",
+      "configuration": "Cấu hình",
+      "settings-menu": "Menu cài đặt"
+    },
+    "toggle-devtools": "Bật/tắt công cụ dành cho nhà phát triển",
+    "language-sync": {
+      "label": "Đồng bộ ngôn ngữ",
+      "from": "Từ \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
+      "to": "Đến \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
+    },
+    "themes": {
+      "description": "Chủ đề là các thư mục trong thư mục themes, mỗi thư mục có một tệp manifest theme.json. Chọn một chủ đề ở đây hoặc tại Tùy chọn › Chủ đề.",
+      "empty": "Chưa có thư mục chủ đề nào. Hãy tạo một thư mục trong thư mục themes, hoặc nhập một tệp CSS.",
+      "js-blocked": "Kịch bản của chủ đề này bị chặn cho đến khi bạn cho phép. Kịch bản chủ đề có quyền truy cập đầy đủ vào ứng dụng.",
+      "allow": "Cho phép kịch bản",
+      "declined": "Kịch bản của chủ đề chưa được cho phép.",
+      "author": "bởi {{author}}",
+      "no-variables": "Bảng màu của chủ đề này không có biến nào để chỉnh sửa."
+    },
+    "plugin-categories": {
+      "playback": "Phát lại",
+      "audio": "Âm thanh",
+      "interface": "Giao diện",
+      "lyrics": "Lời bài hát",
+      "integrations": "Tích hợp",
+      "system": "Hệ thống",
+      "other": "Khác"
+    },
+    "boot-failed": {
+      "title": "Không tải được cài đặt",
+      "message": "Không thể khởi động cửa sổ cài đặt: {{error}}",
+      "reload": "Tải lại"
+    },
+    "audio-device": {
+      "system-default": "Mặc định hệ thống",
+      "unnamed": "Đầu ra {{number}}",
+      "refresh": "Làm mới thiết bị"
     }
   }
 }

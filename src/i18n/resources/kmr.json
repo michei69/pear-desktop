@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "Pelgira {{pluginName}}::{{contextName}} pêk nehat",
-        "executed-at-ms": "Pelgira {{pluginName}}::{{contextName}} di {{ms}}ms de xebitî",
-        "initialize-failed": "Destpêkirina pelgira \"{{pluginName}}\" pêk nehat",
-        "load-all": "Hemû pelgir tên barkirin",
-        "load-failed": "Barkirina pelgira \"{{pluginName}}\" pêk nehat",
-        "loaded": "Pelgira \"{{pluginName}}\" hat barkirin",
-        "unload-failed": "Rakirina pelgira \"{{pluginName}}\" pêk nehat",
-        "unloaded": "Pelgira \"{{pluginName}}\" hat rakirin"
-      }
-    }
-  },
   "language": {
     "code": "kmr",
     "local-name": "Kurmancî",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "Barkirin qediya. DevTools vebû"
-      },
-      "i18n": {
-        "loaded": "i18n hat barkirin"
-      },
-      "second-instance": {
-        "receive-command": "Fermana bi protokolê hat wergirtin: \"{{command}}\""
-      },
-      "theme": {
-        "css-file-not-found": "Pelê CSS \"{{cssFile}}\" tune ye, tê paşguhkirin"
-      },
       "unresponsive": {
         "details": "Çewtiya Bêbersiv!\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "Cacheya sepana tê paqijkirin"
-      },
-      "window": {
-        "tried-to-render-offscreen": "Pencere hewl da li derveyî ekranê were nîşandan, windowSize={{windowSize}}, displaySize={{displaySize}}, position={{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "Paşê",
           "restart-now": "Niha Ji Nû Ve Bide Destpêkirin"
-        },
-        "detail": "Pelgira \"{{pluginName}}\" ji bo bandorê pêwîstî bi destpêkirina ji nû ve heye",
-        "message": "\"{{pluginName}}\" pêwîstî bi destpêkirina ji nû ve heye",
-        "title": "Destpêkirina Ji Nû Ve Pêwîst e"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "Em ji bo nebaşiyê lêborînê dixwazin! ji kerema xwe hilbijêre ka çi bike:",
         "message": "Sepan Bêbersiv e",
-        "title": "Pencere Bêbersiv e",
-        "details": "Sedem: {{error}}"
+        "title": "Pencere Bêbersiv e"
       },
       "update-available": {
         "buttons": {
           "disable": "Rojanekirinê Bide Rawestandin",
-          "download": "Daxe",
-          "ok": "Baş e"
+          "ok": "Baş e",
+          "install": "Dakêşin û saz bikin",
+          "release": "Weşanê bibînin"
         },
         "detail": "Guhertoyeke nû heye û dikare li {{downloadLink}} were daxistin",
         "message": "Guhertoyeke nû heye",
@@ -98,6 +63,24 @@
         "detail": "Vegerandin dikare hin mîhengan sifir bike: çûn ji guhertoyeke nûtir bo ya kevintir tu koçberan nake û dikare mîhengên nûtir bêxwendin bihêle.",
         "confirm": "Derbasî stabîl bibe",
         "cancel": "Betal bike"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "Niha ji nû ve dest pê bikin",
+          "later": "Paşê"
+        },
+        "title": "Nûvekirin hat daxistin",
+        "message": "Guhertoya {{version}} hat daxistin.",
+        "detail": "Ji bo sazkirina nûvekirinê, sepan ji nû ve dest pê bikin."
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "OK",
+          "release": "Weşanê bibînin"
+        },
+        "title": "Daxistina nûvekirinê têk çû",
+        "message": "Nûvekirin nekarî hat daxistin.",
+        "detail": "Hûn dikarin nûvekirinê bi destê xwe ji rûpela weşanê ya GitHubê daxînin."
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "Paş ve",
           "go-forward": "Pêş ve",
           "quit": "Derkeve",
-          "restart": "Sepanê Ji Nû Ve Bide Destpêkirin",
-          "open-settings": "Mîhengan veke"
+          "restart": "Sepanê Ji Nû Ve Bide Destpêkirin"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "Proxy saz bike",
                 "prompt": {
-                  "label": "Navnîşana Proxyê binivîse: (ji bo rawestandinê vala bihêle)",
-                  "placeholder": "Nimûne: SOCKS5://127.0.0.1:9999",
-                  "title": "Proxy saz bike"
+                  "placeholder": "Nimûne: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "DevTools veke/bigire",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "Her tim li ser",
-          "auto-update": "Rojanekirina Xweber",
           "hide-menu": {
-            "dialog": {
-              "message": "Menu dê di destpêkirina bê de were veşartin, [Alt]ê bikar bîne ji bo nîşandanê (an [`] heke in-app-menu tê bikaranîn)",
-              "title": "Veşartina Menuyê Hat Vekirin"
-            },
             "label": "Menuyê veşêre"
           },
           "language": {
-            "dialog": {
-              "message": "Ziman dê piştî destpêkirina ji nû ve were guhertin",
-              "title": "Ziman Hat Guhertin"
-            },
-            "label": "Ziman",
-            "submenu": {
-              "to-help-translate": "Dixwazî alîkariya wergerandinê bikî? Li vir bitikîne",
-              "sync": {
-                "label": "Ziman hevdem bike",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Ji \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Bo \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "Ziman nehat guhertin",
-                    "message": "Ziman an herêm hîn di sepanê de tune."
-                  }
-                }
-              }
-            }
+            "label": "Ziman"
           },
           "resume-on-start": "Dema sepan dest pê dike strana dawî bidomîne",
           "single-instance-lock": "Qefila Yek-Instansê",
@@ -175,19 +130,7 @@
             "label": "Rûpela destpêkê",
             "unset": "Nehatiye danîn"
           },
-          "tray": {
-            "label": "Tepsî",
-            "submenu": {
-              "disabled": "Hate rawestandin",
-              "enabled-and-hide-app": "Veke û sepanê veşêre",
-              "enabled-and-show-app": "Veke û sepanê nîşan bide",
-              "move-to-current-desktop": "Dema nîşandanê here ser sermaseya virtual a niha",
-              "play-pause-on-click": "Lêxe/Bisekinîne bi tikandinê",
-              "force-white-icons": "بەکارهێنانی ئایکۆنە سپییەکان بە زۆر بکە"
-            }
-          },
           "visual-tweaks": {
-            "label": "Guhertinên Dîtbarî",
             "submenu": {
               "like-buttons": {
                 "default": "Standard",
@@ -199,20 +142,11 @@
               "custom-window-title": {
                 "label": "Sernavê pencereya xwerû",
                 "prompt": {
-                  "label": "Sernavê pencereya xwerû binivîse: (ji bo rawestandinê vala bihêle)",
                   "placeholder": "Nimûne: {{applicationName}}"
                 }
               },
               "remove-upgrade-button": "Bişkoka nûkirinê rake",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Betal bike",
-                    "remove": "Rake"
-                  },
-                  "remove-theme": "Tu piştrast î ku dixwazî rengê xwerû rakî?",
-                  "remove-theme-message": "Ev dê rengê xwerû rake"
-                },
                 "label": "Reng",
                 "submenu": {
                   "import-css-file": "Pelê CSS a xwerû îtxal bike",
@@ -221,7 +155,6 @@
                     "label": "Reng"
                   },
                   "presets": {
-                    "label": "Pêşdanîn",
                     "default": "Jixweber",
                     "custom": "Taybet"
                   },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "Nûvekirin",
-            "check": "Nûvekirinan kontrol bike",
             "auto-update": "Bi otomatîk nûvekirinan kontrol bike",
             "channel": {
               "label": "Kanala nûvekirinê",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "Girêdanên parvekirî",
             "submenu": {
               "strip-music": "Jê bibe 'music.'",
               "strip-si": "Jê bibe '&si='"
             }
-          }
+          },
+          "keep-shuffle": "Têkiliya bêserûber bidomînin",
+          "settings": "Mîheng"
         }
       },
       "plugins": {
-        "enabled": "Vekirî ye",
-        "label": "Pelgir",
-        "new": "NÛ"
+        "label": "Pelgir"
       },
       "view": {
         "label": "Dîtin",
@@ -282,7 +212,8 @@
       "like": "Haz",
       "dislike": "نەخۆش",
       "unlike": "جی",
-      "undislike": "نەخوازراو"
+      "undislike": "نەخوازراو",
+      "hide": "Pencere veşêrin"
     },
     "themes": {
       "consent": {
@@ -292,35 +223,26 @@
         "allow": "Vê temayê bixebitîne",
         "cancel": "Betal bike"
       }
+    },
+    "error-page": {
+      "message": "Nakare {{applicationName}} were barkirin… Têkiliya înternetê qut bûye?",
+      "retry": "Dîsa biceribînin"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Heke reklamek lê bide, dengan qut dike û leza lêdanê dike 16x",
-      "name": "Lezkirina Reklamê"
-    },
-    "adblocker": {
-      "description": "Hemû reklam û şopandinê rasterast asteng dike",
-      "menu": {
-        "blocker": "Astengker"
-      },
-      "name": "Astengkirina Reklaman"
-    },
     "album-actions": {
       "description": "Bişkokên Nelêkerinê Rakîne, Nelêkerin, Lêkerin û Lêkerinê Rake lê zêde dike ji bo sepandina li hemû stranên di lîsteyek an albûmekê de",
-      "name": "Çalakiyên Albûmê"
+      "name": "Çalakiyên Albûmê",
+      "like": "Hemû jî hez bikin",
+      "unlike": "Hemû hezkirinên jê derxin",
+      "dislike": "Hemû jî nefret bikin",
+      "undislike": "Hemû nefretkirinên jêbirin",
+      "progress": "{{action}} ({{pending}} ji {{total}})",
+      "loading": "Lîsteya tam tê barkirin… ({{loaded}} şanoyan)",
+      "too-long": "Lîste ji bo barkirina tam pir dirêj e. Heta dawiyê herikî û careke din biceribîne."
     },
     "album-color-theme": {
       "description": "Rengek dînamîk û bandorên dîtbarî li ser bingeha paleta rengê albûmê bicîh tîne",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "Rêjeya tevlihevkirina rengan",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "Rengkirina şopa lêgerînê çalak bike"
-      },
       "name": "Rengê Albûmê",
       "settings": {
         "ratio": {
@@ -329,6 +251,9 @@
         "enableSeekbar": {
           "label": "Rengkirina şopa lêgerînê çalak bike"
         }
+      },
+      "menu": {
+        "open": "Tema rengî ya albûmê…"
       }
     },
     "audio-only": {
@@ -337,58 +262,117 @@
     },
     "ambient-mode": {
       "description": "Bandoreke ronahiyê bi belavkirina rengên nerm ji vîdyoyê li ser paşperdeya ekrana we bicîh tîne",
+      "name": "Moda hawîrdorê",
       "menu": {
-        "blur-amount": {
-          "label": "Mîqdara nezelaliyê",
-          "submenu": {
-            "pixels": "{{blurAmount}} pîksel"
-          }
-        },
-        "buffer": {
-          "label": "Bafir",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "Zelalbûn",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "Mîhengên moda ambient"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "Hêdîbûna derbasbûnê",
+          "description": "Dema ku ronahiya birûskdar hewce dike da ku li pey vîdyoyê here."
         },
         "quality": {
-          "label": "Kalîte",
-          "submenu": {
-            "pixels": "{{quality}} pîksel"
-          }
+          "label": "Kalîte"
         },
         "size": {
-          "label": "Mezinahî",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "Mezinahî"
+        },
+        "buffer": {
+          "label": "Rêjeya freyman"
+        },
+        "opacity": {
+          "label": "Nezelaliyê"
+        },
+        "blur": {
+          "label": "Tûjbûn"
+        },
+        "fullscreen": {
+          "label": "Pencereyê dagirin",
+          "description": "Bihêlin ku ronahiya birûskdar a vîdyoyê tevahiya rûpela lîstikê bipêçe."
+        },
+        "extendSidebar": {
+          "label": "Heta derveyî tala alî berfireh bikin",
+          "description": "Bihêlin ku ronahiya birûskdar li şûna li kêleka tala alî, di bin wê de derbas bibe û paşxaneya tala alî veşêre."
+        },
+        "style": {
+          "label": "Şêwaz",
+          "description": "Hilbijêrin ku ronahiya ambient çawa tê xêzkirin.",
+          "options": {
+            "standard": "Standard",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "Nermbûna derbasbûnê",
-          "submenu": {
-            "during": "Di dema {{interpolationTime}} s de"
+        "barDetection": {
+          "label": "Şerîtên reş paşguh bike",
+          "description": "Dema ambilight tê xêzkirin, şerîtên reş ên letterbox û pillarbox derbas dike."
+        },
+        "brightness": {
+          "label": "Ronahî"
+        },
+        "contrast": {
+          "label": "Kontrast"
+        },
+        "saturation": {
+          "label": "Taybetmendî"
+        },
+        "theme": {
+          "label": "Tema",
+          "description": "Tona ku li ser ambilight tê tevlihevkirin da ku rûpel bixwendbar bimîne.",
+          "options": {
+            "auto": "Xweber",
+            "light": "Ronahî",
+            "dark": "Tarî"
           }
         },
-        "use-fullscreen": {
-          "label": "Bikaranîna dîmendera tevahî"
+        "dimming": {
+          "label": "Kêmkirina ronahiyê",
+          "description": "Tema çiqas bi tundî ambilight dipêçe."
+        },
+        "fadeStart": {
+          "label": "Destpêka kêmkirina ronahiyê",
+          "description": "Ambilight li ku derê ber bi qiraxên rûpelê ve dest bi kêmkirina ronahiyê dike (100%: kêmkirina ronahiyê tune ye)."
+        },
+        "fadeCurve": {
+          "label": "Kevana kêmkirina ronahiyê",
+          "description": "Şêwaza kêmkirina ronahiyê ber bi qiraxên rûpelê ve."
+        },
+        "fadeIn": {
+          "label": "Demdirêjiya zêdekirina ronahiyê"
+        },
+        "sync": {
+          "label": "Hevahengî",
+          "description": "Dekodekirî: yek demjimêr. Nîşandan: nûvekirina ekranê. Vîdyo: fonksiyonên vegerê yên çarçoveyên vîdyoyê bixwe.",
+          "options": {
+            "decoded": "Şifreyekirî",
+            "display": "Nîşandan",
+            "video": "Vîdyo"
+          }
+        },
+        "energySaver": {
+          "label": "Di vîdyoyên statîk de enerjiyê teserûf bike",
+          "description": "Dema ku çarçoveya vîdyoyê naguhere, ji nûve xêzkirin derbas dibe."
         }
-      },
-      "name": "Moda hawîrdorê"
+      }
     },
     "amuse": {
       "description": "Piştgiriya {{applicationName}} ji bo widgeta Amuse ya niha dilîze ya 6K Labs zêde dike",
       "name": "Amuse",
       "response": {
         "query": "Pêşkêşkara API ya Amuse dixebite. GET /query ji bo wergirtina agahiyên stranê."
+      },
+      "settings": {
+        "port": {
+          "label": "Port",
+          "description": "Amuse li 9863ê hêvî dike."
+        },
+        "hostname": {
+          "label": "Navnîşana ku li ser guhdarî bike",
+          "description": "127.0.0.1 ew li ser vê kompîturê digire. Vala an 0.0.0.0 li ser her navnîşanê guhdarî dike; pear-desktop jî wisa dikir.",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "api-server": {
-      "description": "Pêşkêşkareke API zêde dike da ku lêder kontrol bike",
       "dialog": {
         "request": {
           "buttons": {
@@ -396,7 +380,8 @@
             "deny": "Red bike"
           },
           "message": "Bihêle {{ID}} ({{origin}}) bigihîje APIyê?",
-          "title": "Daxwaza destûrdana APIyê"
+          "title": "Daxwaza destûrdana APIyê",
+          "detail": "Tu dikarî di mîhengên servera API de destûrê betal bikî."
         }
       },
       "menu": {
@@ -418,18 +403,15 @@
           "label": "Port"
         },
         "https": {
-          "label": "HTTPS û Sertîfîka",
           "submenu": {
             "enable-https": {
               "label": "HTTPS çalak bike"
             },
             "cert": {
-              "label": "Pelê sertîfîkayê (.crt/.pem)",
-              "dialogTitle": "Pelê sertîfîkaya HTTPS hilbijêre"
+              "label": "Pelê sertîfîkayê (.crt/.pem)"
             },
             "key": {
-              "label": "Pelê mifteya taybet (.key/.pem)",
-              "dialogTitle": "Pelê mifteya taybet a HTTPS hilbijêre"
+              "label": "Pelê mifteya taybet (.key/.pem)"
             }
           }
         },
@@ -437,76 +419,88 @@
           "label": "Servera MCP",
           "description": "APIya v2 wek amûrên MCP li /mcp pêşkêş dike. Heman destûrnameyê wekî beşa din a APIyê bikar tîne."
         }
-      },
-      "name": "Pêşkêşkara API [Beta]",
-      "prompt": {
-        "hostname": {
-          "label": "Navê makîneyê (wekî 0.0.0.0) ji bo pêşkêşkara APIyê binivîse:",
-          "title": "Navê makîneyê"
-        },
-        "port": {
-          "label": "Porta ji bo pêşkêşkara APIyê binivîse:",
-          "title": "Port"
-        }
-      },
-      "settings": {
-        "choose-file": "Pelê hilbijêre…"
       }
     },
     "audio-compressor": {
       "description": "Kompresyonê li dengan bicîh tîne (bilindiya beşên herî bilind ên sînyalê kêm dike û bilindiya beşên herî nerm zêde dike)",
       "name": "Kompresora Dengî",
       "menu": {
-        "auto-track-gain": "Qezenca trackê ya otomatîk (trackên bêdeng zêde bike)",
-        "maximum-gain": {
-          "label": "Qezenca herî zêde"
+        "auto-track-gain": "Qezenca trackê ya otomatîk (trackên bêdeng zêde bike)"
+      },
+      "settings": {
+        "threshold": {
+          "label": "Sînor"
+        },
+        "ratio": {
+          "label": "Rêje"
+        },
+        "knee": {
+          "label": "Zivir"
+        },
+        "attack": {
+          "label": "Êrîş"
+        },
+        "release": {
+          "label": "Berdan"
+        },
+        "autoTrackGain": {
+          "label": "Dengbilindahiya şopê hevseng bike",
+          "description": "Piştî pêçandinê, stranên bêdeng li gorî dengbilindahiya ku YTM ji bo wan ragihandiye bilindtir bike."
+        },
+        "maxTrackGainDb": {
+          "label": "Zêdekirina herî zêde",
+          "description": "Stranek qet ji vê zêdetir bilind neke."
         }
       }
     },
     "auth-proxy-adapter": {
       "description": "Piştgiriya ji bo bikaranîna xizmetên proksiya rastandina nasnameyê",
-      "menu": {
-        "disable": "Adaptersaziya Proksiyê Bide Rawestandin",
-        "enable": "Adaptersaziya Proksiyê Çalak Bike",
-        "hostname": {
-          "label": "Navê makîneyê"
-        },
-        "port": {
-          "label": "Port"
-        }
-      },
       "name": "Adaptersaziya Proksiya Rastandinê",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "Navnîşana proxyê",
+          "description": "http://, https://, socks4:// an socks5://. Agahiyên nasnameyê jî dikarin beşek ji navnîşanê bin.",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "Navê bikarhêner"
+        },
+        "password": {
+          "label": "Şîfreyê"
+        },
+        "bypass": {
+          "label": "Lîsteya derbaskirinê",
+          "description": "Hostên bi virgûl ji hev veqetandî ku rasterast girêdanê dikin. <local> tê wateya navên hostê yên sade, wekî localhost.",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "title": "Navê Makîneya Proksiyê",
-          "label": "Navê makîneyê ji bo pêşkêşkara proksiya herêmî binivîse (pêdivî bi destpêkirina ji nû ve heye):"
+          "label": "Navnîşana adapterê",
+          "description": "Chromium nikare li ser proxyên SOCKS têkeve, ji ber vê yekê Pear Desktop adaptereke herêmî dimeşîne ku vê yekê dike. Ev cihê ku ew guhdarî dike ye."
         },
         "port": {
-          "title": "Porta Proksiyê",
-          "label": "Porta ji bo pêşkêşkara proksiya herêmî binivîse (pêdivî bi destpêkirina ji nû ve heye):"
+          "label": "Pora adapterê",
+          "description": "0 poreke vala hilbijêre."
         }
       }
     },
     "blur-nav-bar": {
       "description": "Şopa navîgasyonê zelal û nezelal dike",
-      "name": "Nezelalkirina Şopa Navîgasyonê"
-    },
-    "bypass-age-restrictions": {
-      "description": "Verastkirina temenê ya Lêdera Muzîkê derbas dike",
-      "name": "Derbaskirina Sînorkirinên Temenê"
+      "name": "Nezelalkirina Şopa Navîgasyonê",
+      "settings": {
+        "blur": {
+          "label": "Nîvqatirê paşxirbûnê"
+        },
+        "opacity": {
+          "label": "Şeffafiya paşxaneyê"
+        }
+      }
     },
     "captions-selector": {
       "description": "Hilbijêrka jêrnivîsan ji bo şopên dengî yên {{applicationName}}",
-      "menu": {
-        "autoload": "Jêrnivîsa dawî ya hatî bikaranîn bixweber hilbijêre",
-        "disable-captions": "Bê jêrnivîs wekî standard"
-      },
       "name": "Hilbijêrka Jêrnivîsan",
       "prompt": {
         "selector": {
-          "label": "Zimanê jêrnivîsa niha: {{language}}",
-          "none": "Tune",
-          "title": "Zimanê jêrnivîsê hilbijêre"
+          "none": "Tune"
         }
       },
       "templates": {
@@ -519,69 +513,71 @@
       },
       "settings": {
         "autoload": {
-          "label": "Jêrnivîsa dawî ya hatî bikaranîn bixweber hilbijêre"
+          "label": "Jêrnivîsa dawî ya hatî bikaranîn bixweber hilbijêre",
+          "description": "Zimanê tercîhkirî ji bo her şopê ku wî heye çalak dike."
         },
         "disableCaptions": {
           "label": "Bê jêrnivîs wekî standard"
+        },
+        "lastCaptionsCode": {
+          "label": "Zimanê tercîhkirî",
+          "description": "Koda zimanê, dema ku hûn binivîs hilbijêrin tê bîranîn.",
+          "placeholder": "en"
         }
-      }
+      },
+      "menu": {
+        "settings": "Mîhengên binivîsan"
+      },
+      "heading": "Binivîs"
     },
     "clock": {
       "description": "Demjimêrekê li şopa navîgasyonê zêde bike",
       "name": "Demjimêr",
-      "menu": {
-        "format": {
-          "label": "فورمات",
-          "display-seconds": "Çirkeyan Nîşan Bide",
-          "24-hour-format": "Formata 24-Saetî"
-        }
-      },
       "settings": {
-        "hour-12": "Formata 12 saetan bikar bîne",
         "displaySeconds": {
           "label": "Çirkeyan Nîşan Bide"
         },
         "hour12": {
           "label": "Formata 12 saetan bikar bîne"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "Sekunden biguherîne",
+        "toggle-24-hour-format": "Formata 24-saetî biguherîne"
       }
-    },
-    "compact-sidebar": {
-      "description": "Her tim şopa kêlekê di moda kompakt de saz bike",
-      "name": "Şopa Kêlekê ya Kompakt"
     },
     "crossfade": {
       "description": "Di navbera stranan de derbasbûn",
-      "menu": {
-        "advanced": "Pêşketî"
-      },
       "name": "Derbasbûn [Beta]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "Demjimara têketinê (ms)",
-            "fade-out-duration": "Demjimara derketinê (ms)",
-            "fade-scaling": {
-              "label": "Pîvandina derbasbûnê",
-              "linear": "Xêzikî",
-              "logarithmic": "Logarîtmîk",
-              "equal-power": "Hêza wekhev"
-            },
-            "seconds-before-end": "N çirke berî dawiyê derbas bibe"
-          },
-          "title": "Vebijêrkên derbasbûnê"
-        }
+      "menu": {
+        "options": "Vebijarkên derbasbûna hêdî"
       },
       "settings": {
-        "fade-in": "Hêdî zêde bibe",
-        "fade-out": "Hêdî kêm bibe",
-        "seconds-before-end": "Berî dawiyê dest pê bike",
-        "fade-scaling": "Pîvandina fade",
-        "scaling": {
-          "linear": "Xetî",
-          "logarithmic": "Logarîtmîk"
+        "fadeInDuration": {
+          "label": "Destpêkirina hêdî"
         },
-        "seconds-before-end-description": "Çend saniye berî dawiya trackê ku crossfade bo tracka din dest pê dike"
+        "fadeOutDuration": {
+          "label": "Dawîbûna hêdî"
+        },
+        "secondsBeforeEnd": {
+          "label": "Here ber bi şanoya din ve",
+          "description": "Sekund berî dawiyê; derbasbûna ber bi şanoya din ve li wir pêk tê."
+        },
+        "fadeScaling": {
+          "label": "Keveya derbasbûna hêdî",
+          "options": {
+            "linear": "Xêzî",
+            "logarithmic": "Logarîtmî (deng hevseng e)",
+            "equalPower": "Hêza wekhev (di navbera şanoyan de daxîna deng tune ye)"
+          }
+        },
+        "dynamicRange": {
+          "label": "Qada logarîtmî"
+        },
+        "streamUrlOnly": {
+          "label": "Her tim URL-a herikînê bi kar bîne",
+          "description": "Qet şanoyekî tam daxîne nav bîranînê. Li şûna wê, gerok ew herikîne. Ev ji bo şanoyên nû barkirî derbasdar e."
+        }
       }
     },
     "custom-output-device": {
@@ -592,8 +588,25 @@
       "name": "Amûra Derana Xwerû",
       "prompt": {
         "device-selector": {
-          "label": "Amûra derana medyayê ya ku were bikaranîn hilbijêre",
           "title": "Amûra Deranê Hilbijêre"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "Hilbijêrê amûrê di bara lîstikvanê de"
+        },
+        "output": {
+          "label": "Amûra derxistinê",
+          "description": "Navê amûrê; ji bişkojka dengvederê ya di bara lîstikvanê de yek hilbijêre. Heke vala be, amûra standard a pergalê tê bikaranîn.",
+          "placeholder": "Standarda pergalê"
+        }
+      },
+      "system-default": "Standarda pergalê",
+      "unnamed-output": "Derxistina {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "Amûra derxistinê hilbijêre…",
+          "description": "Lîsteya amûran ji bara lîstikvanê vedike."
         }
       }
     },
@@ -605,27 +618,20 @@
       "name": "Lêdana Xweber Bide Rawestandin",
       "settings": {
         "applyOnce": {
-          "label": "Tenê di dema destpêkirinê de tê sepandin"
+          "label": "Tenê di dema destpêkirinê de tê sepandin",
+          "description": "Piştî destpêkirina sepanê tenê şanoya yekem rawestîne, paşê bi awayekî asayî bilîze."
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "Hate hewldan ku bi girêdana çalak ve were girêdan",
         "connected": "Bi Discordê ve hat girêdan",
         "disconnected": "Ji Discordê hat qutkirin"
       },
       "description": "Bi Rich Presence re nîşanî hevalên xwe bide ka tu çi guhdarî dikî",
       "menu": {
-        "auto-reconnect": "Bixweber ji nû ve girêde",
         "clear-activity": "Çalakiyê paqij bike",
-        "clear-activity-after-timeout": "Piştî demborînê çalakiyê paqij bike",
-        "connected": "Hat girêdan",
-        "disconnected": "Hat qutkirin",
-        "hide-duration-left": "Demjimara mayî veşêre",
-        "hide-github-button": "Bişkoka Girêdana GitHub veşêre",
         "play-on-application": "Li ser {{applicationName}} lêxe",
-        "set-inactivity-timeout": "Demboriya bêçalakiyê saz bike",
         "set-status-display-type": {
           "label": "Nivîsa rewşê",
           "submenu": {
@@ -636,12 +642,6 @@
         }
       },
       "name": "Discord Rich Presence",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "Demboriya bêçalakiyê bi çirkeyan binivîse:",
-          "title": "Demboriya bêçalakiyê saz bike"
-        }
-      },
       "settings": {
         "auto-reconnect": "Ji nû ve otomatîk girêbide",
         "activity-timeout-enabled": "Dema rawestandî rewşê paqij bike",
@@ -649,10 +649,12 @@
         "hide-github-button": "Bişêre bişkoka \"Li GitHub bibîne\"",
         "hide-duration-left": "Dema mayî veşêre",
         "autoReconnect": {
-          "label": "Ji nû ve otomatîk girêbide"
+          "label": "Ji nû ve otomatîk girêbide",
+          "description": "Dema Discord dest pê dike an ji nû ve dest pê dike, bixweber ji nû ve girê bide."
         },
         "activityTimeoutEnabled": {
-          "label": "Dema rawestandî rewşê paqij bike"
+          "label": "Dema rawestandî rewşê paqij bike",
+          "description": "Dema lîstin rawestiyayî dimîne, çalakiyê jê bibe."
         },
         "activityTimeoutSeconds": {
           "label": "Paqij bike piştî"
@@ -672,104 +674,436 @@
             "name": "Guhdariya {{applicationName}}",
             "state": "Guhdariya {{artist}}",
             "details": "Guhdariya {{song title}}"
+          },
+          "description": "Tiştê ku rewşa lîsteya endamên we piştî tîpa çalakiyê nîşan dide."
+        },
+        "activityType": {
+          "label": "Tîpa çalakiyê",
+          "options": {
+            "listening": "Diguze",
+            "playing": "Dilîze",
+            "watching": "Dîtina"
           }
+        },
+        "hideWhenPaused": {
+          "label": "Dema rawestiyayî veşêre"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "Çalakiyê paqij bike"
+          "label": "Çalakiyê paqij bike",
+          "description": "Çalakiyê heta şanoya din an heta ku lîstin ji nû ve dest pê bike jê bibe."
+        },
+        "connect": {
+          "label": "Girê bide",
+          "description": "Li şûna ku li ceribandina din bisekinî, niha bi Discord re girê bide."
         }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "Baş e"
-            },
-            "message": "Bibore, daxistin pêk nehat...",
-            "title": "Çewtiyek di daxistinê de!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "Baş e"
-            },
-            "detail": "({{playlistSize}} stran)",
-            "message": "Lîsteya Lêdanê {{playlistTitle}} Tê Daxistin",
-            "title": "Daxistin dest pê kir"
-          }
-        },
         "feedback": {
-          "conversion-progress": "Veguherîn: {{percent}}%",
-          "converting": "Tê veguherandin...",
-          "done": "Qediya: {{filePath}}",
-          "download-info": "Tê daxistin {{artist}} - {{title}} [{{videoId}}",
-          "download-progress": "Daxistin: {{percent}}%",
-          "downloading": "Tê daxistin...",
-          "downloading-counter": "Tê daxistin {{current}}/{{total}}...",
-          "downloading-playlist": "Lîsteya lêdanê \"{{playlistTitle}}\" tê daxistin - {{playlistSize}} stran ({{playlistId}})",
-          "error-while-downloading": "Çewtiya daxistina \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Peldanka {{playlistFolder}} berê heye",
-          "getting-playlist-info": "Agahiyên lîsteya lêdanê tên wergirtin...",
-          "loading": "Tê barkirin...",
-          "playlist-has-only-one-song": "Lîsteya lêdanê tenê yek hêman heye, rasterast tê daxistin",
-          "playlist-id-not-found": "Nasnameya lîsteya lêdanê nehat dîtin",
           "playlist-is-empty": "Lîsteya lêdanê vala ye",
-          "playlist-is-mix-or-private": "Çewtiya wergirtina agahiyên lîsteya lêdanê: piştrast bike ku ew ne lîsteyeke taybet an \"Ji bo te tevlihevkirî\" ye\n\n{{error}}",
-          "preparing-file": "Pel tê amadekirin...",
-          "saving": "Tê hilanîn...",
-          "trying-to-get-playlist-id": "Hewldana wergirtina nasnameya lîsteya lêdanê: {{playlistId}}",
-          "video-id-not-found": "Vîdyo nehat dîtin",
-          "writing-id3": "Teqên ID3 tên nivîsandin...",
           "ffmpeg-missing": "FFmpeg nehat dîtin. FFmpeg saz bike û piştrast bike ku `ffmpeg` di PATH-a te de ye da ku bi vê formatê daxistinê bikî."
         }
       },
       "description": "MP3 / dengê jêderê rasterast ji navbeynê daxîne",
       "menu": {
-        "choose-download-folder": "Peldanka daxistinê hilbijêre",
-        "download-finish-settings": {
-          "label": "Di dawiyê de daxe",
-          "prompt": {
-            "last-percent": "Piştî x ji sedî",
-            "last-seconds": "X çirkeyên dawî",
-            "title": "Veavakirina dema daxistinê"
-          },
-          "submenu": {
-            "advanced": "Pêşketî",
-            "enabled": "Çalak e",
-            "mode": "Moda demê",
-            "percent": "Ji sedî",
-            "seconds": "Çirke"
-          }
-        },
         "download-playlist": "Lîsteya lêdanê daxe",
-        "presets": "Pêşsazî",
-        "skip-existing": "Pelên heyî derbas bike"
+        "download-album": "Albumê daxîne"
       },
       "name": "Daxîner",
-      "renderer": {
-        "can-not-update-progress": "Pêşveçûn nayê rojanekirin"
-      },
       "templates": {
         "button": "Daxe"
       },
       "settings": {
-        "finish-folder": "Peldanka bo daxistinên qediyayî",
-        "finish-folder-description": "Bê destnîşankirin bihêle da ku peldanka daxistinê ya li jor were bikar anîn."
+        "format": {
+          "label": "Formaat",
+          "options": {
+            "mp3": "MP3 (herî lihevhatî)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (ji bo mezinahiyê kalîteya herî baş)",
+            "source": "Wekî ku tê weşandin (bê veguherandin)",
+            "custom": "Serêxwe"
+          }
+        },
+        "template": {
+          "label": "Navê pelê",
+          "description": "Şablonek derketina yt-dlp, mînakî %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "Album û lîsteyên stranê di qatoka xwe de bi cih bike"
+        },
+        "skipExisting": {
+          "label": "Stranên ku jixwe hatine daxistin derbas bike"
+        },
+        "squareCover": {
+          "label": "Wêneyê bergê bibe çargoşe"
+        },
+        "autoDownload": {
+          "label": "Her tiştê ku ez guhdarî dikim daxîne",
+          "description": "Her stran hinekî berî ku biqede diparêze."
+        },
+        "autoDownloadSeconds": {
+          "label": "…evqas zû berî dawiya wê"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "Rêya bernameya yt-dlp.",
+          "placeholder": "Bi otomatîk hat dîtin"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "Rêya ffmpeg an jî qata wê; yt-dlp ji bo veguherandina dengê pê hewce dike.",
+          "placeholder": "Bi otomatîk hat dîtin"
+        },
+        "downloadFolder": {
+          "label": "Qata daxistinê",
+          "description": "Ji bo qata Xwe Daxistinê, wek pear-desktop, vala bihêlî.",
+          "placeholder": "Xwe Daxistin"
+        },
+        "playlistMaxItems": {
+          "label": "Hejmara herî zêde ya stranên her lîsteya stranê",
+          "description": "0 tê wê wateyê ku sînor tune ye."
+        },
+        "autoDownloadMode": {
+          "label": "Dema ku",
+          "options": {
+            "seconds": "Nêzîkî dawiyê",
+            "percent": "Piştî ku beşek ji wê hatibû lîstin"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…piştî ku ev qas hatibû lîstin"
+        },
+        "autoDownloadFolder": {
+          "label": "Qata ji bo van",
+          "description": "Ji bo bikaranîna qata daxistinê, vala bihêlî.",
+          "placeholder": "Qata daxistinê"
+        },
+        "customArgs": {
+          "label": "Argûmanên ffmpeg",
+          "description": "Dema veguherandinê ji ffmpeg re tên derbas kirin, mînakî -b:a 320k.",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "Berfirehkirin",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis an wav; vala hiştina wê formata weşanê diparêze.",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "Bi hesabê xwe daxîne",
+          "description": "Dixe ku daxistin bigihîjin lîsteyên taybet, stranên hezkirî û stranên bi sînora temenê, wekî pear-desktop dikir."
+        },
+        "engine": {
+          "label": "Bi vê daxîne",
+          "description": "Daxînera navxweyî pêdivî bi bernameyeke din nake; ji bo stranên ku nikare bistîne, yt-dlp digire ser xwe. Formata Taybet her tim yt-dlp bi kar tîne.",
+          "options": {
+            "auto": "Navxweyî, paşê yt-dlp",
+            "yt-dlp": "Tenê yt-dlp"
+          }
+        },
+        "lyrics": {
+          "label": "Metna stranê li pelan zêde bike",
+          "description": "Dema ku peyda di, rêza peydakerên synced-lyrics bi kar tîne, paşê LRCLib. Tenê daxînera navxweyî wan zêde dike."
+        },
+        "lyricsFile": {
+          "label": "Herwiha metna stranê ya hevgirtî wekî pelê .lrc li kêleka stranê biparêze"
+        },
+        "archive": {
+          "label": "…heta dema ku pelên wan hatibin navgirtin jî",
+          "description": "Di lîsteyeke hundirê wê de (arşîva daxistina yt-dlp) bi bîr tîne ku çi ji bo her stranê di qatike de hatiye daxistin."
+        },
+        "replayGain": {
+          "label": "Etîketên ReplayGain zêde bike",
+          "description": "Qelewahiya her stranê dipîve da ku lîstvanên dengê hevseng bikin; deng wekî ku ye dimîne. Ji bo MP3 û Opus, bi daxînera navxweyî."
+        },
+        "notifyWhenHidden": {
+          "label": "Dema daxistinek di dema ku pencere veşartî ye de biqede, agahdar bike"
+        },
+        "offline": {
+          "label": "Stranên daxistî bê înternet bilîze",
+          "description": "Rûpela Daxistinên di Pirtûkxaneya te de stranên daxistî bê înternet dilîze (stranên ku daxînera navxweyî diparêze). Daxistinên Premium ên malperê dema ku ev taybetmendî çalak be, êdî nagirin kar."
+        },
+        "exportFiles": {
+          "label": "Stran di qatika daxistinê de biparêze",
+          "description": "Demê veqetandî ye, stranên daxistinî di nav sepanê de dimînin; rûpela Daxistinê wan bêgirêdana înternetê dilîze, heta ku hûn wan ji lîsteya Daxistinê derxin. Stranên ku tenê yt-dlp dikare bistîne her tim di qatê de tên hilanîn."
+        },
+        "showButton": {
+          "label": "Têkiliya Daxistinê di tûla alî de nîşan bide",
+          "description": "Ev veqetînin da ku tûla alî paqij bimîne; Ctrl/Cmd+J û menuya sepanê hîn jî Daxistinê vedikin."
+        },
+        "showPlayerButton": {
+          "label": "Bişkojka daxistinê di tûla lîstikvan de nîşan bide",
+          "description": "Ev veqetînin da ku bişkojk li kêleka kontrolên lîstikvan veşartî bimîne; daxistin hîn jî ji menuya sepanê dixebitin."
+        }
+      },
+      "errors": {
+        "starting": "daxîner hîn jî dest pê dike",
+        "nothing-playing": "tiştek nayê lîstin",
+        "yt-dlp-not-found": "yt-dlp li “{{path}}” nehat dîtin. Riya wê di mîhengên de rast bikin, an jî vala bikin da ku yt-dlp bixweber were daxistin.",
+        "ffmpeg-broken": "yt-dlp nikare ffmpeg-a daxistî bi kar bîne.",
+        "unsupported": "{{tool}} nikare li ser vê kompîturê bixweber were daxistin. Wê bi xwe saz bikin û riya wê di mîhengên daxîner de destnîşan bikin.",
+        "install-failed": "Nekarîbû {{tool}} were daxistin ({{error}}).",
+        "offline": "Girêdana înternetê ya xwe kontrol bikin û careke din biceribînin.",
+        "manual": "Paşê careke din biceribînin, an jî {{tool}} bi xwe saz bikin û riya wê di mîhengên daxîner de destnîşan bikin.",
+        "ffmpeg-not-usable": "yt-dlp nikare ffmpeg-a li “{{path}}” bi kar bîne. Riya wê di mîhengên de rast bikin, an jî vala bikin.",
+        "update-missing": "yt-dlp hîn nehatiye daxistin; ev cara yekem ku pêdivî bi wê hebe diqewime.",
+        "update-external": "Ev yt-dlp ji {{source}} ye; wê bi heman awayê ku hatiye sazkirin nû bikin."
+      },
+      "setup": {
+        "extracting": "Veavakirina {{tool}}…",
+        "verifying": "Kontrolkirina {{tool}}…",
+        "downloading": "Daxistina {{tool}}… {{percent}}%",
+        "toast": "Daxistina {{tool}}, ku ji bo hilanîna stranên pêwîst e. Ev tenê carekê diqewime.",
+        "both-missing": "yt-dlp û ffmpeg nehatine sazkirin; dema yekem ku hûn stranek daxînin, ew ê bên daxistin.",
+        "missing": "{{tool}} nehatiye sazkirin; dema yekem ku hûn stranek daxînin, ew ê were daxistin.",
+        "source-configured": "di mîhengên de hatiye sazkirin",
+        "source-system": "li ser vê kompîturê hatiye sazkirin",
+        "source-managed": "bi awayekî xweber hatiye daxistin",
+        "ready": "Bi yt-dlp {{version}} ({{ytDlpSource}}) û ffmpeg ({{ffmpegSource}}).",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "ffmpeg-a hundirîn",
+        "fallback-ready": "gava ew têk biçe, yt-dlp ({{source}}) karê digire ser xwe",
+        "fallback-missing": "gava ew têk biçe, yt-dlp tê daxistin",
+        "ready-built-in": "Bi daxistinkerê hundirîn daxistin, bi {{converter}} veguherandin; {{fallback}}."
+      },
+      "progress": {
+        "converting": "Veguherandina “{{title}}” – {{percent}}%",
+        "starting": "Destpêkirina “{{title}}”",
+        "downloading": "Daxistina “{{title}}” – {{percent}}%",
+        "queued": "{{count}} din di rêzê de ne"
+      },
+      "toast": {
+        "queued": "“{{title}}” di rêzê de ye",
+        "cannot-download": "Nakare were daxistin: {{error}}",
+        "nothing-playing": "Ji bo daxistina wê tiştek bilîze",
+        "cancelled": "Daxistin hate betal kirin",
+        "failed": "Daxistin têk çû: {{error}}",
+        "saved-many": "{{count}} stran ji “{{title}}” re hatin rizgarkirin",
+        "saved": "“{{title}}” hat rizgarkirin",
+        "show": "Nîşan bide",
+        "downloads": "Dakirin",
+        "cannot-export": "Nakare wê di qatika: {{error}} de rizgar bike"
+      },
+      "labels": {
+        "album": "albûm",
+        "playlist": "lîsteya muzîkê"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "Qatika dakirinê veke"
+        },
+        "updateYtDlp": {
+          "label": "yt-dlp nû bike",
+          "description": "Niha ji bo guhertoyeke nû ya yt-dlp kontrol dike (demê daxêner wê daxist)."
+        },
+        "cancel": {
+          "label": "Hemû daxistinên betal bike"
+        },
+        "openDownloads": {
+          "label": "Daxistinên nîşan bide"
+        },
+        "chooseFolder": {
+          "label": "Qatika daxistinê hilbijêre",
+          "description": "Li şûna nivîsandina rêya wê, ji te re qatikê dipirse."
+        },
+        "chooseFinishFolder": {
+          "label": "Qatika daxistinên xweber hilbijêre",
+          "description": "Li şûna nivîsandina rêya wê, ji te re dipirse ku daxistinên xweber di kîjan qatikê de bên rizgarkirin."
+        }
+      },
+      "downloads": "Daxistin",
+      "popover": {
+        "show": "Di qatikê de nîşan bide",
+        "time": {
+          "seconds": "{{count}} s",
+          "minutes": "{{count}} min",
+          "hours": "{{hours}} h {{minutes}} min"
+        },
+        "exporting": "Di qatika daxistinê de tê hilanîn…",
+        "export": "Di qatika daxistinê de hilîne"
+      },
+      "page": {
+        "queue": "Rêza daxistinê"
+      },
+      "queue": {
+        "count": "{{done}} ji {{total}}",
+        "waiting": "Li bendê ye",
+        "downloading": "Tê daxistin",
+        "paused": "Rawestandî ye",
+        "cancelled": "Daxistin hate betalkirin",
+        "failed": "Daxistin têk çû",
+        "all-done": "Hemû daxistin qediyan",
+        "empty": "Hê tiştek nehatiye daxistin",
+        "failed-count": "{{count}} têk çûn",
+        "waiting-count": "{{count}} din di rêzê de ne",
+        "view-all": "Hemû bibîne",
+        "resume-all": "Hemû bidomîne",
+        "pause-all": "Hemû rawestîne",
+        "resume": "Bidomîne",
+        "pause": "Rawestîne",
+        "dismiss": "Bisekîne",
+        "collapse": "Daunloda veşêre",
+        "expand": "Daunloda nîşan bide",
+        "open-folder": "Qatolê veke",
+        "legend": {
+          "download": "Daunloda bike",
+          "convert": "Pişt-karûbar"
+        },
+        "retry-failed": "Careke din biceribîne",
+        "resume-hint": "Ji nû ve dest pê bike",
+        "saved-one": "1 stran hat hilanîn",
+        "saved-many": "{{count}} stran hatin hilanîn",
+        "starting": "Dest pê dike",
+        "converting": "Diguherîne",
+        "left": "{{time}} maye",
+        "cancelled-short": "Hat betal kirin",
+        "failed-short": "Nesekirî",
+        "retry": "Careke din biceribîne",
+        "remove": "Jê derxe",
+        "cancel": "Betal bike",
+        "album": "Album",
+        "playlist": "Lîsteya stranên",
+        "finished": "{{count}} qediya",
+        "hide": "Veşêre",
+        "show-finished": "Nîşan bide",
+        "clear": "Paqij bike",
+        "in-app": "Di sepanê de",
+        "cancel-list": "“{{title}}” betal bike",
+        "downloading-title": "{{title}} tê daxistin"
       }
     },
     "equalizer": {
       "description": "Ekwalayzerekê li lêderê zêde dike",
       "menu": {
         "presets": {
-          "label": "Pêşsazî",
           "list": {
             "bass-booster": "Xurtkera basê"
           }
-        }
+        },
+        "bypass": "Egalîzera derbasbûnê"
       },
-      "name": "Ekwalayzer"
+      "name": "Ekwalayzer",
+      "settings": {
+        "preset": {
+          "label": "Preset"
+        },
+        "preamp": {
+          "label": "Preamp (kevnar)"
+        },
+        "band32": {
+          "label": "32 Hz (kevnar)"
+        },
+        "band64": {
+          "label": "64 Hz (kevnar)"
+        },
+        "band125": {
+          "label": "125 Hz (kevnar)"
+        },
+        "band250": {
+          "label": "250 Hz (kevnar)"
+        },
+        "band500": {
+          "label": "500 Hz (kevnar)"
+        },
+        "band1000": {
+          "label": "1 kHz (kevnar)"
+        },
+        "band2000": {
+          "label": "2 kHz (kevnar)"
+        },
+        "band4000": {
+          "label": "4 kHz (kevnar)"
+        },
+        "band8000": {
+          "label": "8 kHz (kevnar)"
+        },
+        "band16000": {
+          "label": "16 kHz (kevnar)"
+        },
+        "filters": {
+          "label": "Fîltreyên zêde (pêşketî)",
+          "description": "Lîsteyeke JSON a fîltreyên biquad ên ku bi paralel li bendan hatine zêdekirin, wekî ku pear-desktop kir, mînak: [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "Hat sepandin",
+        "band-reset": "Serenkirina bendê:",
+        "confirm-delete": "Ev preset were jêbirin?",
+        "confirm-replace": "Presetek bi vî navî heye. Were guhertin?",
+        "curve-help": "Bikişînin: frekans / gain · Bi Shift bikişînin: Q · Du caran bitikînin: bendê sererast bikin",
+        "curve-label": "Pêşdîtina kevaneya equalizerê",
+        "custom": "Serêxwe",
+        "delete": "Jêbirina presetê",
+        "deleted": "Presetê jêbirî:",
+        "export": "Hinardekirin",
+        "exported": "Preset hatin hinardekirin.",
+        "flat": "Tas",
+        "frequency": "Frekans",
+        "gain": "Gain",
+        "gain-number": "Nirxa gainê",
+        "gains-reset": "Gainên hemû bendan hatin sererastkirin.",
+        "high-shelf": "High shelf",
+        "import": "Împortkirin",
+        "import-empty": "Dosya tu presetên derbasdar nagirtin.",
+        "import-error": "Nikarîbû vê dosyeya pêş-ayarkirî bixwîne.",
+        "imported": "Pêş-ayarkirinên îthalkirî:",
+        "low-shelf": "Rêfê nizm",
+        "name-exists": "Pêş-ayarkirineke bi vî navî jixwe heye.",
+        "name-required": "Navê pêş-ayarkirinê binivîse.",
+        "output-gain": "Zêdebûna derketinê",
+        "peaking": "Lûtkeya herî bilind",
+        "preset-name": "Navê pêş-ayarkirinê",
+        "preset-name-placeholder": "Mînak: Kulîlkên serê min",
+        "q": "Q / firehiya bandê",
+        "recent": "Nûjen",
+        "rename": "Navê biguherîne",
+        "renamed": "Pêş-ayarkirina navê guhertî:",
+        "reset-band": "Banda ser sifirê vegerîne",
+        "reset-done": "Eqûlîzêr dîsa li Flat tê vegerandin.",
+        "reset-eq": "EQ ser sifirê vegerîne",
+        "reset-gains": "Zêdebûnên dengê ser sifirê vegerîne",
+        "reserved-name": "Ev nav ji bo pêş-ayarkirineke hundirîn hatiye rezervkirin.",
+        "save-current": "Ya heyî biparêze",
+        "saved": "Pêş-ayarkirina parastî:",
+        "select-user-preset": "Pêşî yek ji presetên xwe yên rizgarkirî hilbijêre.",
+        "bypass": {
+          "label": "Derbas kirin",
+          "description": "Dengê bê guhertin derbas bike û mîhengên xwe biparêze."
+        },
+        "outputGainDb": {
+          "label": "Zêdebûna derketinê",
+          "description": "Piştî fîltreyan, bi dB kêm bike. Dema ku bendan xurt dikî, ji bo ku klîpîng çênebe wê kêm bike."
+        },
+        "bands": {
+          "label": "Bend"
+        },
+        "recentPresets": {
+          "label": "Presetên dawî"
+        },
+        "userPresets": {
+          "label": "Presetên bikarhêner"
+        },
+        "output-gain-number": "Zêdebûna derketinê bi decibel",
+        "close": "Egalîzêr bigire",
+        "presets-full": "Tu dikarî heta {{max}} presetan biparêzî.",
+        "export-empty": "Hêj presetên ku bên eksportkirin tune ne.",
+        "import-full": "Cih ji bo presetên din tune ye.",
+        "low-pass": "Derbasbûna nizm",
+        "high-pass": "Derbasbûna bilind",
+        "band-pass": "Derbasbûna bendê",
+        "notch": "Notç",
+        "all-pass": "Derbasbûna hemûyan",
+        "type": "Tîp"
+      },
+      "actions": {
+        "open": {
+          "label": "Egalîzêr veke",
+          "description": "Kevî û bendan biguherînin û pêş-ayarên amade rêve bibin."
+        }
+      }
     },
     "exponential-volume": {
       "description": "Slikera dengan dike eksponansiyel da ku hilbijartina denganên nizm hêsantir be.",
@@ -777,24 +1111,26 @@
     },
     "in-app-menu": {
       "description": "Şopên menuyê dide xuyangeke xweş, tarî an rengê albûmê",
+      "name": "Menûya Nav-Sepanê",
       "menu": {
-        "hide-dom-window-controls": "Kontrolên pencereya DOM veşêre"
+        "application-menu": "Meniya sepanê"
       },
-      "name": "Menûya Nav-Sepanê"
+      "settings": {
+        "windowControls": {
+          "label": "Bişkojkên pencereyê nîşan bidin",
+          "description": "Li ser Linuxê biçûk bike, mezin bike û bigire. Ger rêvebirê pencereyê yê we yekên xwe peyda dike, vê dev ji kar bibe."
+        }
+      },
+      "window": {
+        "maximize": "Mezin bike",
+        "minimize": "Biçûk bike",
+        "close": "Bigire",
+        "restore": "Vegerîne rewşa aslî"
+      }
     },
     "lumiastream": {
       "description": "Piştgiriya Lumia Stream zêde dike",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Piştgiriya gotinan ji bo piraniya stranan zêde dike",
-      "menu": {
-        "romanized-lyrics": "Gotina Romanîzekirî"
-      },
-      "name": "Lyrics Genius",
-      "renderer": {
-        "fetched-lyrics": "Gotinên ji Genius hatin wergirtin"
-      }
     },
     "music-together": {
       "description": "Lîsteyeke lêdanê bi kesên din re parve bike. Dema mazûvan stranekê lêxe, hemû kesên din dê heman stranê bibihîzin",
@@ -821,7 +1157,6 @@
         },
         "set-permission": "Destûra Kontrolê Biguherîne",
         "status": {
-          "disconnected": "Hat qutkirin",
           "guest": "Wekî Mêvan Hat Girêdan",
           "host": "Wekî Mazûvan Hat Girêdan"
         },
@@ -866,7 +1201,6 @@
       },
       "name": "Muzîk Bi Hev re [Beta]",
       "toast": {
-        "add-song-failed": "Stran nehat zêdekirin",
         "closed": "Music Together hat girtin",
         "disconnected": "Music Together hat qutkirin",
         "host-failed": "Mazûvaniya Music Together pêk nehat",
@@ -875,12 +1209,36 @@
         "join-failed": "Tevlîbûna Music Together pêk nehat",
         "joined": "Tevlî Music Together bû",
         "permission-changed": "Destûra Music Together wekî \"{{permission}}\" hat guhertin",
-        "remove-song-failed": "Stran nehat rakirin",
         "user-connected": "{{name}} tevlî Music Together bû",
         "user-disconnected": "{{name}} ji Music Together derket",
         "diagnostics-copied": "Kurteya diagnostîkê li panoya kopîkirinê hate kopîkirin",
         "diagnostics-copy-failed": "Kopîkirina kurteya teşhîsê serneket",
         "diagnostics-running": "Li benda qedandina testa girêdanê bisekine"
+      },
+      "settings": {
+        "displayName": {
+          "label": "Navê we",
+          "description": "Di seansê de, dema ku hûn neketî ne, ji bo kesên din tê nîşandan; dema ku hûn ketî ne, navê hesabê we ye.",
+          "placeholder": "Mehman 1234"
+        },
+        "defaultPermission": {
+          "label": "Tiştên ku mehvan dikarin bikin",
+          "description": "Ji bo seansên nû nirxa standard e; dema ku hûn mêvanî dikin, her dem dikarin wê biguherînin.",
+          "options": {
+            "host-only": "Tenê guhdarî bike",
+            "playlist": "Rêza bendê biguherînin",
+            "all": "Kontrola tam"
+          }
+        },
+        "iceServers": {
+          "label": "Serverên STUN û TURN",
+          "description": "Yek li ser her rêzê: `stun:host:port`, an jî `turn:host:port|username|credential` ji bo relayekê. Ji bo seansên nû û testa girêdanê tê bikaranîn."
+        }
+      },
+      "ui": {
+        "close": "Bigire",
+        "join": "Beşdar bibe",
+        "cancel": "Betalkirin"
       }
     },
     "navigation": {
@@ -892,6 +1250,16 @@
         },
         "forward": {
           "title": "Here rûpela pêş"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "Cihkirin",
+          "description": "Cihê ku bişkokên paşve û pêşve li wir ne. pear-desktop wan li aliyê rastê yê bara jorîn danî.",
+          "options": {
+            "left": "Bara jorîn, çep",
+            "right": "Bara jorîn, rast"
+          }
         }
       }
     },
@@ -914,9 +1282,64 @@
         },
         "priority": "Pêşîniya Agahdariyê",
         "toast-style": "Şêwaza agahdariyê",
-        "unpause-notification": "Dema rawestandinê tê rakirin agahdariyê nîşan bide"
+        "unpause-notification": "Dema rawestandinê tê rakirin agahdariyê nîşan bide",
+        "title": "Agahdarî…"
       },
-      "name": "Agahdarî"
+      "name": "Agahdarî",
+      "settings": {
+        "unpauseNotification": {
+          "label": "Dema ji nû ve dest pê kirin jî agahdar bike"
+        },
+        "urgency": {
+          "label": "Pêşîniya",
+          "description": "Tenê li ser Linuxê: maseya karî ew çiqas bi berbiçavî nîşan dide.",
+          "options": {
+            "low": "Nizm",
+            "normal": "Asayî",
+            "critical": "Bilind"
+          }
+        },
+        "interactive": {
+          "label": "Bişkokên lîstinê",
+          "description": "Windows û macOS: bişkokên berê, lîstin/mawekirin û paşê di agahdariyê de."
+        },
+        "refreshOnPlayPause": {
+          "label": "Piştî lîstin/mawekirinê ji agahdariyê nû bike",
+          "description": "Piştî bikaranîna bişkoja wê ya lîstin/mawekirinê, ew bi bişkoja berevajî dîsa nîşan bide."
+        },
+        "toastStyle": {
+          "label": "Şêwaza Toastê",
+          "description": "Dîtina agahdariya bi bişkokan re.",
+          "options": {
+            "logo": "Logo",
+            "banner_centered_top": "Banera navendî ya jorîn",
+            "hero": "Hero",
+            "banner_top_custom": "Bannerê jorîn ê taybet",
+            "banner_centered_bottom": "Bannerê navendî yê jêrîn",
+            "banner_bottom": "Bannerê jêrîn",
+            "legacy": "Legacy"
+          }
+        },
+        "trayControls": {
+          "label": "Wê ji trayê veke û bigire",
+          "description": "Bi klîk kirina îkona trayê, agahdarî tê nîşandan an veşartin; bi klîk kirina du caran, pencere tê nîşandan an veşartin."
+        },
+        "hoverControls": {
+          "label": "Lîstikvanê biçûk dema li ser trayê derbas bûn",
+          "description": "Li ser îkona trayê derbas bibin da ku wêneyê hunerî û kontrolên berê, lîstin/maweyandin û paşerojê bibînin."
+        },
+        "hideButtonText": {
+          "label": "Teksta bişkokê veşêre",
+          "description": "Windows: tenê ikonên li ser bişkokên agahdariyê nîşan bide."
+        }
+      },
+      "playing": "Dilîze",
+      "buttons": {
+        "previous": "Berê",
+        "play": "Lîze",
+        "pause": "Mawey bike",
+        "next": "Paşerojê"
+      }
     },
     "performance-improvement": {
       "description": "Performansê bi çalakkirina skrîptên ezmûnî baştir bike",
@@ -929,10 +1352,17 @@
       },
       "name": "Vejandina Lêdanê",
       "settings": {
-        "stall-timeout": "Demjimêra sekinînê",
-        "stall-timeout-description": "Çiqas dem lêdan dikare bê pêşketin bimîne berî hewldana vejandinê",
-        "max-retries": "Herî zêde hewldan",
-        "max-retries-description": "Hejmara hewldanên vejandinê berî bazdana bo strana paşîn"
+        "stallTimeoutMs": {
+          "label": "Demjimêra rawestanê",
+          "description": "Lîstin dikare heta çi demê bê pêşveçûn, berî ku ji nû ve were destpêkirin."
+        },
+        "maxRetries": {
+          "label": "Hewildanên ji nû ve berî derbaskirinê",
+          "description": "Piştî evqas hewildanên vedegerandinê, şanoyê tê derbaskirin; saniyeyeke paqij a lîstinê jimartina ji nû ve dest pê dike."
+        },
+        "logToConsole": {
+          "label": "Di konsolê de tomar bike"
+        }
       }
     },
     "picture-in-picture": {
@@ -940,25 +1370,11 @@
       "menu": {
         "always-on-top": "Her tim li ser",
         "hotkey": {
-          "label": "Bişkoka Kurt",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "Bişkoka Kurt"
-            },
-            "label": "Bişkokeke kurt hilbijêre ji bo vekirina/girtina wêne-di-wêneyî",
-            "title": "Bişkoka Kurt a Wêne-di-Wêneyî"
-          }
+          "label": "Bişkoka Kurt"
         },
         "save-window-position": "Cihê pencereyê hilîne",
         "save-window-size": "Mezinahiya pencereyê hilîne",
-        "use-native-pip": "PiP-a xwemalî ya gerokê bikar bîne",
-        "prompt": {
-          "title": "Wêne-di-Wêne",
-          "label": "Bişkojka Wêne-di-Wêne mîheng bike",
-          "keybind-options": {
-            "hotkey": "Bişkoja bilez ji bo veguheztina Wêne-di-Wêne"
-          }
-        }
+        "use-native-pip": "PiP-a xwemalî ya gerokê bikar bîne"
       },
       "name": "Wêne-di-Wêneyî",
       "templates": {
@@ -966,10 +1382,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "Bişkoka Kurt"
+          "label": "Bişkoka Kurt",
+          "description": "Dema pencere fokus e jî dixebite."
         },
         "useNativePiP": {
-          "label": "PiP-a xwemalî ya gerokê bikar bîne"
+          "label": "PiP-a xwemalî ya gerokê bikar bîne",
+          "description": "Tenê vîdyo derdikeve. Ji bo biçûkkirina tevahiya pencereyê, kontrolan bi nav, wê vemirînin."
         },
         "alwaysOnTop": {
           "label": "Her tim li ser"
@@ -985,42 +1403,31 @@
     "playback-speed": {
       "description": "Zû guhdarî bike, hêdî guhdarî bike! Slikerekê zêde dike ku leza stranê kontrol dike",
       "name": "Leza Lêdanê",
-      "templates": {
-        "button": "Lez"
-      },
       "menu": {
         "no-preserves-pitch": "Parastina bilindahiya deng neçalak bike"
-      }
+      },
+      "settings": {
+        "speed": {
+          "label": "Lez"
+        },
+        "preservePitch": {
+          "label": "Bilindahiya dengê biparêze",
+          "description": "Qut: dengên bileztir bilindtir dibin, mîna plakê."
+        }
+      },
+      "title": "Leza lîstinê"
     },
     "precise-volume": {
       "description": "Dengê bi duristî bi çerxa mişkê/bişkokên kurt kontrol bike, bi HUDeke xwerû û pêlikên dengê yên veavakirî",
       "menu": {
         "arrows-shortcuts": "Kontrolên Bişkokên Tîran ên Herêmî",
-        "custom-volume-steps": "Pêlikên Dengê yên Xwerû Saz Bike",
-        "global-shortcuts": "Bişkokên Kurt ên Gerdûnî"
+        "open": "Mîhengên dengbilindiyê…"
       },
       "name": "Dengê Durist",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "Dengî Kêm Bike",
-            "increase": "Dengî Zêde Bike"
-          },
-          "label": "Bişkokên Dengê yên Gerdûnî Hilbijêre:",
-          "title": "Bişkokên Dengê yên Gerdûnî"
-        },
-        "volume-steps": {
-          "label": "Pêlikên Zêdekirin/Kêmkirina Dengê Hilbijêre",
-          "title": "Pêlikên Dengê"
-        }
-      },
       "settings": {
         "steps": {
           "label": "Gava deng"
         },
-        "arrows-shortcut": "Kurtebirên bişkojka tîran",
-        "shortcut-up": "Kurtebira gerdûnî: deng zêde bike",
-        "shortcut-down": "Kurtebira gerdûnî: deng kêm bike",
         "arrowsShortcut": {
           "label": "Kurtebirên bişkojka tîran"
         },
@@ -1029,25 +1436,30 @@
         },
         "volumeDown": {
           "label": "Kurtebira gerdûnî: deng kêm bike"
+        },
+        "wheel": {
+          "label": "Ji bo guhertina dengbilindiyê li ser lîstvanê ger bikin"
+        },
+        "showHud": {
+          "label": "Dema dengbilindî tê guhertin, wê nîşan bide"
+        },
+        "savedVolume": {
+          "label": "Dengbilindiya sakirî"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "Kalîteya Niha: {{quality}}",
-            "message": "Kalîteya Vîdyoyê Hilbijêre:",
-            "title": "Kalîteya Vîdyoyê Hilbijêre"
-          }
-        }
-      },
       "description": "Dihêle kalîteya vîdyoyê bi bişkokek li ser pêldana vîdyoyê were guhertin",
       "name": "Guherkera Kalîteya Vîdyoyê",
       "renderer": {
         "quality-settings-button": {
           "label": "Guherkera kalîteya lêderê veke"
         }
+      },
+      "popover": {
+        "heading": "Kalîte",
+        "auto": "Xweber",
+        "unavailable": "Ji bo vê şopê ne berdest e"
       }
     },
     "scrobbler": {
@@ -1055,80 +1467,93 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "Rastandina bi Last.fm re pêk nehat\nPopupê heta destpêkirina ji nû ve ya bê veşêre.",
             "title": "Rastandin Pêk Nehat"
+          },
+          "not-authorized": {
+            "message": "Pear Desktop li ser Last.fm nehat destûrdayîn",
+            "detail": "Scrobbling ber bi Last.fm ve heta ku hûn destûr bidin, qut dimîne. Ji bo dîsa ceribandinê, vebijarka Last.fm qut û paşê dîsa ve bikin."
           }
-        },
-        "invalid-regex": {
-          "title": "Îfadeya regûlar nederbasdar",
-          "message": "Îfadeya regûlar li rêza {{line}} nederbasdar e: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "Mîhengên API ya Last.fm"
-        },
-        "listenbrainz": {
-          "token": "Nîşana bikarhênerê ListenBrainz binivîse",
-          "api-root": "URL ya API ya ListenBrainz"
-        },
         "scrobble-alternative-title": "Sernavên alternatîf bikar bîne",
         "scrobble-alternative-artist": "Hunermendên alternatîf bikar bîne",
         "scrobble-other-media": "Medyayên din skrobil bike",
         "regex-filters": "Fîlterên îfadeya regûlar",
         "use-musicbrainz": "MusicBrainz ji bo rastkirina metadaneyê bikar bîne",
-        "musicbrainz-email": "E-nameya têkilî ya MusicBrainz"
+        "musicbrainz-email": "E-nameya têkilî ya MusicBrainz",
+        "toggle-lastfm": "Last.fm biguherînin",
+        "toggle-listenbrainz": "ListenBrainz biguherînin",
+        "open-settings": "Mîhengên Scrobblerê"
       },
       "name": "Skrobiler",
-      "prompt": {
-        "lastfm": {
-          "api-key": "Mifteya API ya Last.fm",
-          "api-secret": "Raza API ya Last.fm"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "Nîşana bikarhênerê xwe ya ListenBrainz binivîse:",
-            "title": "Nîşana ListenBrainz"
-          },
-          "api-root": {
-            "label": "URL ya bingehîn a APIyê binivîse:",
-            "title": "URL ya API ya ListenBrainz"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "Her rêzê yek regex binivîse:"
-        },
-        "musicbrainz-email": {
-          "title": "E-nameya Têkilî ya MusicBrainz",
-          "label": "E-nameyek ji bo API ya MusicBrainz binivîse:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "URL ya API ya Last.fm",
-        "musicbrainz-email-description": "Wek agahiya têkilî ji bo API ya MusicBrainz tê bikar anîn; ji bo rastkirina metadaneya MusicBrainz pêwîst e"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "Çalakkirina vê pencereyeke Last.fm vedike da ku Pear Desktop destûr bide."
+        },
+        "lastfmSessionKey": {
+          "label": "Seansa Last.fm",
+          "description": "Piştî dayîna destûrê tê dagirtin. Ji bo dîsa destûrdayînê vala bikin (mînak, hesabekî din)."
+        },
+        "lastfmApiKey": {
+          "label": "Mifteya API ya Last.fm"
+        },
+        "lastfmSecret": {
+          "label": "Riza API ya Last.fm"
+        },
+        "lastfmApiRoot": {
+          "label": "Koka API ya Last.fm"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "Tîketa bikarhênerê ListenBrainz",
+          "description": "Ji listenbrainz.org/settings."
+        },
+        "listenbrainzApiRoot": {
+          "label": "Koka API ya ListenBrainz",
+          "description": "Ji bo serverekî xweser-majûkirî yê lihevhatî wê biguherînin."
+        },
+        "scrobbleOtherMedia": {
+          "label": "Vîdyoyên din jî scrobble bikin",
+          "description": "Herwiha podcast û barên bikarhêneran jî scrobble bikin, ne tenê stran û vîdyoyên muzîkê yên fermî."
+        },
+        "alternativeTitles": {
+          "label": "Sernavên alternatîf bi kar bînin",
+          "description": "Dema ku sernavek alternatîf hebe (mînakî, sernavên bi nivîsa orîjînal), sernava alternatîf a \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 tercîh bikin."
+        },
+        "alternativeArtist": {
+          "label": "Hunermendê kanonîk bi kar bînin",
+          "description": "Etîketa yekem a şopê wekî hunermend tercîh bikin (mînakî, “DECO*27” li şûna “DECO*27 & marasy”)."
+        },
+        "customRegexFilters": {
+          "label": "Fîltreyên sernav û hunermendê",
+          "description": "Berî scrobblekirinê, îfadeyên rêkûpêk ji sernav û hunermendê tên rakirin. Îfadeyek ku nayê kompîl kirin tê derbaskirin."
+        },
+        "useMusicBrainz": {
+          "label": "Bi MusicBrainz kontrol bikin",
+          "description": "Stranê di MusicBrainz de bigerin û sernav û hunermendê wê scrobble bikin. Encam tên cachekirin; serverek hêdî qet scrobbleyekê demeke dirêj nagire."
+        },
+        "musicBrainzEmail": {
+          "label": "E-nameya têkiliyê ya MusicBrainz",
+          "description": "MusicBrainz ji bikarhênerên API dixwaze ku bi navnîşaneke têkiliyê xwe nas bikin.",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "Pear Desktop li Last.fm destûr bidin"
       }
     },
     "shortcuts": {
       "description": "Dihêle bişkokên kurt ên gerdûnî ji bo lêdanê (lêxe/rawestîne/pêş/berê) werin danîn û OSDya medyayê bi girtina bişkokên medyayê were rawestandin, Ctrl/CMD + F ji bo lêgerînê were vekirin, piştgiriya Linux MPRIS ji bo bişkokên medyayê were vekirin, û bişkokên kurt ên xwerû ji bo bikarhênerên pêşketî",
       "menu": {
-        "override-media-keys": "Bişkokên Medyayê Bigire",
         "set-keybinds": "Kontrolên Stranê yên Gerdûnî Saz Bike"
       },
       "name": "کورتکرن (و MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "Pêş",
-            "play-pause": "Lêxe / Rawestîne",
-            "previous": "Berê"
-          },
-          "label": "Bişkokên Kurt ên Gerdûnî ji bo Kontrola Stranan Hilbijêre:",
-          "title": "Bişkokên Kurt ên Gerdûnî"
-        }
-      },
       "settings": {
-        "global-keybinds": "Bişkokên gerdûnî (li tevahiya sepanê dixebitin)",
-        "local-keybinds": "Bişkokên herêmî (tenê dema pencere fokusê ye)",
         "playPause": {
           "label": "Lêxe / Rawestîne"
         },
@@ -1148,15 +1573,39 @@
           "label": "Berê"
         },
         "overrideMediaKeys": {
-          "label": "Bişkokên Medyayê Bigire"
+          "label": "Bişkokên Medyayê Bigire",
+          "description": "Lîstin/sekinandin; bişkojkên şanoya din û berê di dema ku lîstikvanekî din wan digire jî vê sepanê kontrol dikin."
+        },
+        "volumeUp": {
+          "label": "Bilindkirina dengê"
+        },
+        "volumeDown": {
+          "label": "Nizmkirina dengê"
+        },
+        "like": {
+          "label": "Hezkirina şanoya heyî"
+        },
+        "showWindow": {
+          "label": "Nîşandana pencereyê"
+        },
+        "dislike": {
+          "label": "Nepêhatina şanoya heyî"
+        },
+        "localLike": {
+          "label": "Hezkirina şanoya heyî"
+        },
+        "localDislike": {
+          "label": "Nepêhatina şanoya heyî"
         }
+      },
+      "status": {
+        "not-registered": "Nerêjîkirina {{keys}} (ne derbasdar e an jî ji aliyê sepanekî din ve tê bikaranîn)"
       }
     },
     "skip-silences": {
       "description": "Bixweber beşên bêdengiyê di stranan de derbas dike",
       "name": "Bêdengiyan Derbas Bike",
       "settings": {
-        "only-skip-beginning": "Tenê di destpêka stranê de bêdengiyê derbas bike",
         "onlySkipBeginning": {
           "label": "Tenê di destpêka stranê de bêdengiyê derbas bike"
         }
@@ -1166,7 +1615,6 @@
       "description": "Bixweber beşên ne-muzîkal mîna destpêk/dawî an beşên vîdyoyên muzîkê yên ku stran lê nayê lêdan, derbas dike",
       "name": "SponsorBlock",
       "settings": {
-        "categories": "Beşên ku werin derbaskirin",
         "category": {
           "sponsor": "Sponsor",
           "intro": "Destpêk",
@@ -1175,27 +1623,45 @@
           "selfpromo": "Xwe-pêşxistin",
           "music_offtopic": "Beşa ne-muzîkê"
         },
-        "api-url": "URL ya APIyê",
         "sponsor": {
-          "label": "Sponsor"
+          "label": "Sponsor",
+          "description": "Reklamên bi pere."
         },
         "intro": {
-          "label": "Destpêk"
+          "label": "Destpêk",
+          "description": "Qonaxên navberê û anîmasyonên destpêkê."
         },
         "outro": {
-          "label": "Dawî"
+          "label": "Dawî",
+          "description": "Kartên dawiyê û navên çêkeran."
         },
         "interaction": {
-          "label": "Bîrxistina înteraksiyonê"
+          "label": "Bîrxistina înteraksiyonê",
+          "description": "“Hez bike û abone bibe”."
         },
         "selfpromo": {
-          "label": "Xwe-pêşxistin"
+          "label": "Xwe-pêşxistin",
+          "description": "Berhemên fermî, bexşîn û pesindan."
         },
         "music_offtopic": {
-          "label": "Beşa ne-muzîkê"
+          "label": "Beşa ne-muzîkê",
+          "description": "Axaftin, skeç û destpêkên di vîdyoyên muzîkê de."
         },
         "apiURL": {
-          "label": "URL ya APIyê"
+          "label": "URL ya APIyê",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "Pêşdîtin û kurtkirinên dubare",
+          "description": "Pêşdîtinên tiştên ku dê werin."
+        },
+        "filler": {
+          "label": "Derketinên ji mijarê",
+          "description": "Henek û derketinên ji mijarê derve."
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "Nîşandana beşan li ser çubika pêşketinê",
+          "description": "Beşên hatine girtin li ser bara lêgerînê boyax dike, li gorî kategoriyê rengkirî."
         }
       }
     },
@@ -1206,217 +1672,6 @@
         "not-found": "⚠️ Ji bo vê stranê gotin nehat dîtin."
       },
       "menu": {
-        "preferred-provider": {
-          "label": "Dabînkerê Bijare",
-          "tooltip": "Dabînkerê standard ê were bikaranîn hilbijêre",
-          "none": {
-            "label": "Tune",
-            "tooltip": "Dabînkerek bijare tune"
-          }
-        },
-        "default-text-string": {
-          "label": "Karaktera standard di navbera gotinan de",
-          "tooltip": "Karaktera standard a ku ji bo valahiya di navbera rêzikên gotinan de were bikaranîn hilbijêre"
-        },
-        "line-effect": {
-          "label": "Bandora xetê",
-          "submenu": {
-            "fancy": {
-              "label": "Xweşik",
-              "tooltip": "Bandorên mezin, mîna sepanê li ser xeta niha bikar bîne"
-            },
-            "focus": {
-              "label": "Fokus",
-              "tooltip": "Tenê xeta niha spî bike"
-            },
-            "offset": {
-              "label": "Ofset",
-              "tooltip": "Xeta niha li rastê ofset bike"
-            },
-            "scale": {
-              "label": "Pîvan",
-              "tooltip": "Xeta niha bipîve"
-            }
-          },
-          "tooltip": "Bandora ku li ser xeta niha were sepandin hilbijêre"
-        },
-        "lyrics-font-size": {
-          "label": "Mezinahiya fonta gotinan",
-          "submenu": {
-            "small": {
-              "label": "Biçûk",
-              "tooltip": "Mezinahiyeke kompakttir a gotinan bikar bîne"
-            },
-            "medium": {
-              "label": "Navîn",
-              "tooltip": "Mezinahiyeke hevseng a gotinan bikar bîne"
-            },
-            "large": {
-              "label": "Mezin",
-              "tooltip": "Mezinahiya gotinan a orîjînal a meztir bikar bîne"
-            }
-          },
-          "tooltip": "Hilbijêre ka divê nivîsa gotinan çiqas mezin be"
-        },
-        "precise-timing": {
-          "label": "Gotinan bi temamî hevdem bike",
-          "tooltip": "Nîşandana xeta pêş di mîlîçirkeyan de bihesibîne (dibe ku bandoreke biçûk li performansê bike)"
-        },
-        "romanization": {
-          "label": "Gotinan romanîze bike",
-          "tooltip": "Heke gotin bi zimanekî din bin, hewl bide versiyoneke latînî nîşan bide."
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "Gotinan nîşan bide heta ne rast be jî",
-          "tooltip": "Heke stran neyê dîtin, pelgir dîsa bi pirseke lêgerînê ya cuda diceribîne.\nEncama ji hewldana duyem dibe ku ne rast be."
-        },
-        "show-time-codes": {
-          "label": "Kodên demê nîşan bide",
-          "tooltip": "Kodên demê li kêleka gotinan nîşan bide"
-        },
-        "convert-chinese-character": {
-          "label": "Karakterên Çînî biguherîne",
-          "submenu": {
-            "disabled": {
-              "label": "Neçalak",
-              "tooltip": "Guhertina karakterên Çînî bide rawestandin"
-            },
-            "simplified-to-traditional": {
-              "label": "Sadekirî bo Kevneşopî",
-              "tooltip": "Çîniya sadekirî biguherîne Çîniya kevneşopî"
-            },
-            "traditional-to-simplified": {
-              "label": "Kevneşopî bo Sadekirî",
-              "tooltip": "Çîniya kevneşopî biguherîne Çîniya sadekirî"
-            }
-          },
-          "tooltip": "Karakterên Çînî biguherîne Kevneşopî an Sadekirî"
-        },
-        "translation": {
-          "label": "Wergera gotinan",
-          "tooltip": "Gotinan wergerîne û encama wergerandî rêz-bi-rêz ji bo nîşandanê nîşan bide.",
-          "enabled": {
-            "label": "Wergerê çalak bike",
-            "tooltip": "Rêzeke wergerandî li binê her rêza orîjînal a gotinan nîşan bide."
-          },
-          "provider": {
-            "label": "Dabînker",
-            "tooltip": "Kîjan xizmet ji bo wergerê were bikaranîn."
-          },
-          "target-language": {
-            "label": "Zimanê armanc",
-            "tooltip": "Zimanê ku gotin tê de werin wergerandin.",
-            "options": {
-              "auto": "Follow app language",
-              "zh-CN": "简体中文",
-              "zh-TW": "繁體中文",
-              "en": "English",
-              "ja": "日本語",
-              "ko": "한국어",
-              "fr": "Français",
-              "de": "Deutsch",
-              "es": "Español",
-              "pt-BR": "Português (Brasil)",
-              "pt-PT": "Português (Portugal)",
-              "it": "Italiano",
-              "nl": "Nederlands",
-              "ru": "Русский",
-              "uk": "Українська",
-              "pl": "Polski",
-              "tr": "Türkçe",
-              "ar": "العربية",
-              "he": "עברית",
-              "fa": "فارسی",
-              "hi": "हिन्दी",
-              "bn": "বাংলা",
-              "ur": "اردو",
-              "ta": "தமிழ்",
-              "te": "తెలుగు",
-              "mr": "मराठी",
-              "id": "Bahasa Indonesia",
-              "ms": "Bahasa Melayu",
-              "vi": "Tiếng Việt",
-              "th": "ไทย",
-              "fil": "Filipino",
-              "sw": "Kiswahili",
-              "sv": "Svenska",
-              "no": "Norsk",
-              "da": "Dansk",
-              "fi": "Suomi",
-              "cs": "Čeština",
-              "ro": "Română",
-              "hu": "Magyar",
-              "el": "Ελληνικά",
-              "bg": "Български",
-              "sr": "Српски",
-              "hr": "Hrvatski",
-              "sk": "Slovenčina",
-              "lt": "Lietuvių"
-            }
-          },
-          "configure": {
-            "label": "Mifteya API û modelê veav bike...",
-            "tooltip": "Vebijêrkên wergerê yên taybetî yên dabînkeran saz bike."
-          },
-          "clear-cache": {
-            "label": "Cacheya wergerê paqij bike",
-            "tooltip": "Hemû wergerên cachekirî yên li ser dîskê hatine hilanîn jê bibe."
-          },
-          "providers": {
-            "shared": {
-              "api-key": "Mifteya API",
-              "model": "Model"
-            },
-            "openai-compatible": {
-              "name": "OpenAI lihevhatî",
-              "prompt-title": "Mîhengên OpenAI-lihevhatî",
-              "prompt-label": "Pêşkêşkarên OpenAI-lihevhatî, Ollama jî di nav de (URL a bingehîn http://127.0.0.1:11434/v1, moda API auto an chat-completions) bikar bîne.",
-              "base-url": "URL a Bingehîn",
-              "api-mode": "Moda API (responses / auto / chat-completions)"
-            },
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-title": "Mîhengên Anthropic",
-              "prompt-label": "API-ya Anthropic Messages ya xwe bi kar tîne."
-            },
-            "gemini": {
-              "name": "گوگل گەمینی",
-              "prompt-title": "ئایارەکانی جێمینی",
-              "prompt-label": "API-ya Zimanê Generatîv ê Google-ê bi kar tîne (generateContent)."
-            },
-            "local-cli": {
-              "name": "Herêmî CLI",
-              "prompt-title": "Mîhengên CLI yên xwecî",
-              "prompt-label": "Claude Code, Codex, an Gemini CLI yê bi şexsî têketî bi kar bîne. Ferman û model otomatîk in; CLI defaulta xwe ya têketî bi kar tîne.",
-              "engine": "Herêmî CLI",
-              "engine-claude": "Claude Code",
-              "engine-codex": "کودێکس",
-              "engine-gemini": "Gemini CLI",
-              "command": "فرمان",
-              "timeout": "ماوەى کات بە چرکە (١٥-٦٠٠)"
-            },
-            "google-translate": {
-              "name": "Google Wergerr",
-              "prompt-title": "Eyarên Google Translate",
-              "prompt-label": "Bikarhênera/ê dawiya Google Translate ya fermî ya belaş bi kar tîne. Tu API key pêwîst nîne, lê Google dikare sînorê rêjeyê li ser bike.",
-              "host": "Mazûvan"
-            }
-          }
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "Bê YTM bê proxy bikar bîne",
-          "tooltip": "پەرەستگەی YTM بەجێبهێڵە و بە بەکارهێنانی دانیشتنی ڕاستەوخۆی ئەپەکە بانگەوازی بکە بۆ یوتیوب میوزیک. ئەگەر پێت وابێت تۆڕ/ناوچەکەت ڕێگە بە بانگەوازی ڕاستەوخۆ دەدات، ئەمە بەسوودە."
-        },
-        "show-custom-search-button": {
-          "label": "پێشاندانی دوگمەی گەڕانی تایبەت",
-          "tooltip": "Di şêwekarê helbestan de bişkojeke lêgerînê nîşan bide ku dihêle hûn lêgerîna lêgerînê û hunermendê strana heyî biguherînin."
-        },
-        "provider-priority": {
-          "tooltip": "Pêşkêşker bi vê rêzê têne ceribandin: yê yekem ku ji bo strana niha gotin hene serdikeve. Ji bo rêzkirinê tîran bikar bîne."
-        },
-        "prefer-synced": {
-          "tooltip": "Pêşkêşkera yekem a di lîsteyê de ku gotinên bi demê re hevrêz hene hilbijêre, ne ya yekem a ku gotin hene."
-        },
         "previous-provider": {
           "tooltip": "Pêşkêşkera berê"
         },
@@ -1431,9 +1686,6 @@
         },
         "unstar-provider": {
           "tooltip": "Êdî vê pêşkêşkerê bi vê stranê ve girê nede."
-        },
-        "use-priority-list": {
-          "tooltip": "Pêşkêşkeran bi rêza jêrîn biceribîne. Vê bigire da ku gotin biryarê bidin: kîjan pêşkêşker gotinên herî baş ji bo stranê hene, ew serdikeve."
         }
       },
       "name": "Gotina Hevdemkirî",
@@ -1441,31 +1693,385 @@
         "fetching": "Tê wergirtin...",
         "normal": "Gotinan ji nû ve werbigire"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Gotin dibe ku ji ber lihevnehatina demjimarê ne hevdem bin.",
-        "inexact": "⚠️ - Gotinên vê stranê dibe ku ne rast bin",
-        "instrumental": "⚠️ - Ev straneke enstrûmental e"
-      },
       "settings": {
-        "precise-timing": "Demjimêra rast",
-        "show-inexact": "Gotinên ne rast nîşan bide",
-        "show-time-codes": "Kodên demê nîşan bide",
-        "romanization": "Gotinan latînî bike",
-        "line-effect": "Bandora rêzê",
-        "effect": {
-          "fancy": "Xemlî",
-          "scale": "Pîvan",
-          "offset": "Cîhguher",
-          "focus": "Fokus"
+        "preferredProvider": {
+          "label": "Pêşkêşkarê tercîhkirî",
+          "description": "Di navbera pêşkêşkarên ku metnên wan bi heman qas dewlemend in de hevsengiyê şikê; rêza cureyan dîsa serdest e.",
+          "options": {
+            "auto": "Ya herî baş a berdest",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "Gotinên hevrêzkirî tercîh bike",
-        "provider-priority": "Pêşînîya Pêşkêşkeran",
-        "use-priority-list": "Lîsteya pêşînîyê bikar bîne"
-      }
+        "lineEffect": {
+          "label": "Bandora xeta heyî",
+          "options": {
+            "fancy": "Şık (ronahî)",
+            "scale": "Pîvan",
+            "offset": "Veguhastin",
+            "focus": "Bal (yanên din tarî bike)"
+          }
+        },
+        "gapText": {
+          "label": "Qutbûnên sazî",
+          "options": {
+            "dots": "Xalên hêlî",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "Serlêkirî"
+          }
+        },
+        "showTimeCodes": {
+          "label": "Kodên demê nîşan bide"
+        },
+        "offsetMs": {
+          "label": "Veguhastina demê",
+          "description": "Nirxên erênî xetên zûtir nîşan didin."
+        },
+        "romanization": {
+          "label": "Metnên stranê bi Romanî binivîse"
+        },
+        "convertChinese": {
+          "label": "Tîpên Çînî",
+          "options": {
+            "off": "Wekî heyî bihêle",
+            "s2t": "Hêsankirî → kevneşopî",
+            "t2s": "Kevneşopî → hêsankirî"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "Têbînîyan nîşan bide, her çend ne tam rast bin jî",
+          "description": "Herwiha lêgerînên firehtir biceribîne; carinan dibe ku bi guhertoyeke din a stranê re li hev bike."
+        },
+        "usePriorityList": {
+          "label": "Rêza dabînkeran bişopîne",
+          "description": "Li şûna encama herî dewlemend, lîsteya jêrîn bi kar bîne: yekemîn dabînker di rêzê de ku têbînî hebin serketî dibe. Vê rêzê dabînkeran li gorî kalîteya encaman rêz dike (li gorî peyvan hevgirtî, li gorî demê hevgirtî, wergerên fermî), û dabînkerê tercîhkirî di dema wekheviyê de biryar dide."
+        },
+        "providerPriority": {
+          "label": "Rêza dabînkeran",
+          "description": "Dema rêz tê şopandin, ji jor ber bi jêr ve tê ceribandin; wekî din, ji bo şikandina wekheviyê tê bikaranîn. Dabînkerên ku di lîsteyê de tune ne, di dawiyê de têne ceribandin.",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "Demkirina rast a rêzikê",
+          "description": "Rêzikê li dema dawiya xwe bi dawî bike. Dema vê yekê veqetandî be, ew heta destpêka rêzê din jî destnîşankirî dimîne; ev yek ji bo dabînkerên ku demên wan hatine qutkirin encamê nerm dike."
+        },
+        "lyricsFontSize": {
+          "label": "Mezinahiya têbînîyan",
+          "options": {
+            "small": "Bîçûk",
+            "medium": "Navîn",
+            "large": "Mezin"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "Lêgerîna taybet nîşan bide",
+          "description": "Bişkojkek di hilbijêrê têbînîyan de ku ji bo strana heyî bi sernav û hunermendê xwe lêgerînê bike; ev tercîh ji bo her stranê tê bîranîn."
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "Têbînîyên \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 bêyî proxy",
+          "description": "Li şûna ku bi proxyya giştî ya gerînê re were wergirtin, têbînîyên \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 bi rasterast bistîne. Dema vê yekê veqetandî be, pêşî ji proxyyê dipirse û paşê vedigere daxwaza rasterast."
+        },
+        "translationEnabled": {
+          "label": "Têbînîyan wergerîne",
+          "description": "Têbînîyên ku di karta Têbînîyan de tên nîşandan wergerîne, û bihêle ku API-ya sepanê li ser daxwazê werger bike."
+        },
+        "translationProvider": {
+          "label": "Dabînkerê wergerê",
+          "options": {
+            "openai-compatible": "Lihevhatî bi OpenAI re",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "CLI ya herêmî",
+            "google-translate": "Wergerandina Google"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "Wergerîne bo",
+          "description": "Zimanê sepanê bi awayekî standard e. Wergerandina gotinên stranê ku jixwe bi wî zimanî ne, wan bêguherandin vedigerîne.",
+          "options": {
+            "auto": "Zimanê sepanê",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "URL-a bingehîn a lihevhatî bi OpenAI re",
+          "description": "Her serverekî lihevhatî bi OpenAI re; /responses û /chat/completions tên piştgirîkirin."
+        },
+        "openaiApiKey": {
+          "label": "Mifteya API"
+        },
+        "openaiModel": {
+          "label": "Model"
+        },
+        "openaiApiMode": {
+          "label": "Dema API",
+          "options": {
+            "auto": "Xweber",
+            "responses": "API ya bersivan",
+            "chat-completions": "Temamkirinên sohbetê"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "Mifteya API ya Anthropic"
+        },
+        "anthropicModel": {
+          "label": "Modela Anthropic"
+        },
+        "geminiApiKey": {
+          "label": "Mifteya API ya Gemini"
+        },
+        "geminiModel": {
+          "label": "Modela Gemini"
+        },
+        "localCliEngine": {
+          "label": "CLI ya herêmî",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "Ferman",
+          "description": "Bernameya pêkhatî ya ku tê xebitandin (bi kêmanî: fermana motorê)."
+        },
+        "localCliModel": {
+          "label": "Model",
+          "description": "Modela îhtîyârî ya ku ji CLI re tê derbas kirin."
+        },
+        "localCliTimeoutSeconds": {
+          "label": "Demjimêra sînordar"
+        },
+        "googleTranslateHost": {
+          "label": "Majîdê Wergerandina Google",
+          "description": "Majîdekî herêmî wekî translate.google.co.jp, an jî neynika xwe ya Wergerandina Google."
+        },
+        "lyricsTypePriority": {
+          "label": "Rêza cureyên gotinên stranê",
+          "description": "Gotinên stranê li gorî cureyên xwe bi vê rêzê tên hilbijartin: encameke peyv bi peyv ji ya bi demê re hevgirtî serketîtir e, û ya bi demê re hevgirtî ji blokeke nivîsa sade serketîtir e. Pêşkêşkerên ku heman cureyê gotinên stranê hene, li gorî rêza pêşkêşkeran tên hilbijartin.",
+          "options": {
+            "word": "Peyv bi peyv",
+            "synced": "Bi demê re hevgirtî",
+            "plain": "Sade"
+          }
+        },
+        "lyricsStyle": {
+          "label": "Şêwaza gotinên stranê",
+          "description": "Apple Music gotinên stranê bi amûra xwe ya karokê ya peyv bi peyv nîşan dide. Bandorên xêzan û mezinahiya gotinên stranê tenê ji bo şêwaza standard derbasdar in.",
+          "options": {
+            "standard": "Standard",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "Nivîsa qutkirinê ya taybet",
+          "description": "Dema ku rêzek bê metnên stran be, li şûna hilbijartina li jor tê nîşandan; ji bo parastina hilbijartinê vala bihêlin.",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "Japonî"
+        },
+        "romanizeKorean": {
+          "label": "Koreyî"
+        },
+        "romanizeChinese": {
+          "label": "Çînî"
+        },
+        "romanizeThai": {
+          "label": "Tayî"
+        },
+        "romanizeBengali": {
+          "label": "Bengalî"
+        },
+        "romanizeHindi": {
+          "label": "Hindî"
+        },
+        "romanizeArabic": {
+          "label": "Erebî"
+        },
+        "romanizeHebrew": {
+          "label": "Îbrayî"
+        },
+        "romanizeCyrillic": {
+          "label": "Sîrîlî"
+        },
+        "romanizationMigrated": {
+          "label": "Mîhengên romanîzasyonê hatin veguhastin"
+        },
+        "romanizeTamil": {
+          "label": "Tamilî"
+        },
+        "romanizeTelugu": {
+          "label": "Telugûî"
+        },
+        "romanizeKannada": {
+          "label": "Kannadaî"
+        },
+        "romanizeMalayalam": {
+          "label": "Malayalamî"
+        },
+        "romanizeGujarati": {
+          "label": "Gujarâtî"
+        },
+        "romanizePunjabi": {
+          "label": "Pencabî"
+        },
+        "romanizeOdia": {
+          "label": "Odiyî"
+        },
+        "romanizePersian": {
+          "label": "Farsî"
+        },
+        "romanizeUrdu": {
+          "label": "Urduyî"
+        },
+        "romanizeGreek": {
+          "label": "Yewnanî"
+        },
+        "romanizeArmenian": {
+          "label": "Ermenî"
+        },
+        "romanizeGeorgian": {
+          "label": "Girgistanî"
+        },
+        "romanizationScripts": {
+          "label": "Ziman",
+          "description": "Gotinên ku bi van nivîsan hatine nivîsandin, li binê nivîsa orîjînal rêzeke romanîzekirî digirin.",
+          "options": {
+            "ja": "Japonî",
+            "ko": "Koreyî",
+            "zh": "Çînî",
+            "th": "Tayî",
+            "bn": "Bengalî",
+            "hi": "Hindî",
+            "ta": "Tamilî",
+            "te": "Telugû",
+            "kn": "Kannada",
+            "ml": "Malayalamî",
+            "gu": "Gujarâtî",
+            "pa": "Pencabî",
+            "or": "Odiya",
+            "ar": "Erebî",
+            "fa": "Farisî",
+            "ur": "Urdu",
+            "he": "Ibrî",
+            "el": "Yewnanî",
+            "hy": "Ermenî",
+            "ka": "Girgîstanî",
+            "ru": "Sîrîlîk"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "Zimanên romanîzekirinê hatine veguhastin"
+        },
+        "convertJapanese": {
+          "label": "Tîpên Japonî",
+          "description": "Kuroshiro kanji bi xwendinên lûgavê diguherîne. Nav û peyvên nezelal dikarin şaş bên xwendin; lûgava Japonî (nêzî 17 MB) di karanîna yekem de tê daxistin.",
+          "options": {
+            "off": "Wekî heyî bihêle",
+            "hiragana": "Kanji → Hiragana",
+            "katakana": "Kanji → Katakana"
+          }
+        }
+      },
+      "nothing-playing": "Tiştek nayê lîstin",
+      "found": {
+        "words": "Tekstên stranên bi peyvan hevgirtî",
+        "synced": "Tekstên hevgirtî",
+        "plain": "Tekstên stranê, ne bi demê re hevgirtî"
+      },
+      "picker": "Pêşkêşkarê tekstên stranê",
+      "star": "Ji bo vê stranê her tim {{provider}} bi kar bîne",
+      "custom-search": {
+        "open": "Bi sernav û hunermendê xwe bigere",
+        "title": "Sernav",
+        "artist": "Artist",
+        "clear": "Paqij bike",
+        "cancel": "Betel bike",
+        "submit": "Bikeve"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "Pêşvebirina wergeran paqij bike",
+          "description": "Hemû wergerên di pêşvebirinê de ku li ser dîskê hatine hilanîn jê bibin.",
+          "done": "{{count}} wergerên di pêşvebirinê de hatin jêkirin"
+        }
+      },
+      "resume": "Vegerin ser rêza heyî",
+      "instrumental": "Bê deng"
     },
     "taskbar-mediacontrol": {
       "description": "Lêdanê ji şopa peywira Windows a xwe kontrol bike",
-      "name": "Kontrola Medyaya Şopa Peywirê"
+      "name": "Kontrola Medyaya Şopa Peywirê",
+      "pause": "Rawestîne",
+      "play": "Lîze bike",
+      "dislike": "Nepêjirîne",
+      "like": "Pêjirîne"
     },
     "touchbar": {
       "description": "Widgetek TouchBar ji bo bikarhênerên macOS zêde dike",
@@ -1474,32 +2080,10 @@
     "transparent-player": {
       "description": "Pencereya sepanê zelal dike",
       "name": "Lêdera Zelal",
-      "menu": {
+      "settings": {
         "opacity": {
           "label": "Zelalbûn",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
-        },
-        "type": {
-          "label": "Cure",
-          "submenu": {
-            "acrylic": "Akrîlîk",
-            "mica": "Mica",
-            "tabbed": "Tabkirî",
-            "none": "Tune",
-            "content": "Naverok",
-            "fullscreen-ui": "Navrûya Ekrana Tevahî",
-            "under-page": "Bin Rûpelê",
-            "under-window": "Bin Pencereyê",
-            "window": "Pencere"
-          }
-        }
-      },
-      "settings": {
-        "type-description": "Materyalê paşnavê ku ji bo şefafiya pencereyê tê bikar anîn",
-        "opacity": {
-          "label": "Zelalbûn"
+          "description": "Çiqas ji sermaseyê di nav pencereyê de xuya dibe"
         },
         "type": {
           "label": "Cure",
@@ -1516,11 +2100,20 @@
             "none": "Tune"
           }
         }
+      },
+      "menu": {
+        "settings": "Mîhengên lîstikvanê zelal…"
       }
     },
     "tuna-obs": {
       "description": "Yekbûna bi pelgira OBS Tuna re",
-      "name": "Tuna OBS"
+      "name": "Tuna OBS",
+      "settings": {
+        "port": {
+          "label": "Pora Tuna",
+          "description": "Pora çavkaniya servera webê ya Tuna di OBS de."
+        }
+      }
     },
     "unobtrusive-player": {
       "description": "Pêşî li derketina lêderê digire dema stranek tê lêdan",
@@ -1528,29 +2121,11 @@
     },
     "video-toggle": {
       "description": "Bişkokekê zêde dike ji bo guhertina di navbera moda Vîdyo/Stran de. dikare herwiha tevahiya tabloya vîdyoyê jî rake",
-      "menu": {
-        "align": {
-          "label": "Hevrêzkirin",
-          "submenu": {
-            "left": "Çep",
-            "middle": "Navîn",
-            "right": "Rast"
-          }
-        },
-        "force-hide": "Tabloya vîdyoyê bi zorê rake",
-        "mode": {
-          "label": "Mod",
-          "submenu": {
-            "custom": "Guhertina xwerû",
-            "disabled": "Neçalak",
-            "native": "Guhertina xwemalî"
-          }
-        }
-      },
       "name": "Guhertina Vîdyoyê",
       "templates": {
         "button-song": "Stran",
-        "button-video": "Vîdyo"
+        "button-video": "Vîdyo",
+        "group": "Nîşan bide"
       },
       "settings": {
         "mode": {
@@ -1570,36 +2145,154 @@
           }
         },
         "forceHide": {
-          "label": "Tabloya vîdyoyê bi zorê rake"
+          "label": "Tabloya vîdyoyê bi zorê rake",
+          "description": "Rêz û metna stranê hemû rûpela lîstikvanê digirin."
+        },
+        "hideVideo": {
+          "label": "Li şûna vîdyoyê wêneyê bergê nîşan bide",
+          "description": "Dema ku tu bişkojka guhertinê bi kar tînî, tê bîra te."
         }
+      },
+      "menu": {
+        "open": "Mîhengên veguherandina vîdyoyê…"
       }
     },
     "visualizer": {
       "description": "Vîzûalîzerekê li lêderê zêde dike",
-      "menu": {
-        "visualizer-type": "Cureyê Vîzûalîzerê"
-      },
       "name": "Vîzûalîzer",
       "settings": {
         "preset": {
-          "label": "Pêşmîheng"
+          "label": "Pêşmîheng",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "Dema tevlihevkirinê",
-        "effect": "Bandor",
-        "accuracy": "Rastbûn",
-        "max-height": "Herî zêde bilindahî",
-        "max-size": "Herî zêde mezinahî",
-        "line-width": "Firehiya rêzê",
-        "color": "Reng",
-        "shadow-blur": "Blura sîberê",
-        "shadow-color": "Rengê sîberê",
-        "fade-side": "Aliyên windabûnê",
-        "prettify": "Xemilandin",
-        "prettify-description": "Baran ber bi qeraxan ve teng bike",
-        "dottify": "Xalkirin",
-        "dottify-description": "Li şûna xêzek berdewam xalan xêz bike",
-        "horizontal-align": "Hevrêzkirina asoyî",
-        "vertical-align": "Hevrêzkirina stûnî",
         "blendTimeInSeconds": {
           "label": "Dema tevlihevkirinê"
         },
@@ -1613,13 +2306,15 @@
           "label": "Firehiya rêzê"
         },
         "vudioColor": {
-          "label": "Reng"
+          "label": "Reng",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "Blura sîberê"
         },
         "vudioShadowColor": {
-          "label": "Rengê sîberê"
+          "label": "Rengê sîberê",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "Aliyên windabûnê"
@@ -1633,11 +2328,112 @@
           "description": "Li şûna xêzek berdewam xalan xêz bike"
         },
         "vudioHorizontalAlign": {
-          "label": "Hevrêzkirina asoyî"
+          "label": "Hevrêzkirina asoyî",
+          "options": {
+            "left": "Çep",
+            "center": "Navend",
+            "right": "Rast"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "Hevrêzkirina stûnî"
+          "label": "Hevrêzkirina stûnî",
+          "options": {
+            "top": "Jor",
+            "middle": "Navîn",
+            "bottom": "Jêr"
+          }
+        },
+        "type": {
+          "label": "Dîzualîzêr",
+          "options": {
+            "butterchurn": "Milkdrop (butterchurn)",
+            "bars": "Şerît",
+            "wave": "Pêl",
+            "vudio": "Vudio",
+            "wavy": "Pêlbar",
+            "circles": "Dorpêç",
+            "experimental": "Eksperîmental",
+            "spider-verse": "Spider-Verse",
+            "disco-ball": "Topa dîskoyê",
+            "snowfall": "Barîna berfê",
+            "retro-bars": "Şerîtên retro"
+          }
+        },
+        "songTitle": {
+          "label": "Dema ku diguhere, sernavê şopê nîşan bide"
+        },
+        "vudioEffect": {
+          "label": "Bandor",
+          "options": {
+            "lighting": "Ronahî",
+            "waveform": "Şêweya pêlê",
+            "circlewave": "Pêla dorpêçê",
+            "circlebar": "Şirîtên dorhêlî"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "Rastbûn",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "Anîmasyon",
+          "description": "Lîsteya JSON a anîmasyonên Wave ({ type, config }), wekî di pear-desktop de: Kub, Dorhêl, Xet, Glob, Kevan, Gol, Çargoşe, Diska zivirînê, Wave, Biriqîn."
+        },
+        "wavyLineWidth": {
+          "label": "Firehiya xetê"
+        },
+        "barsVariant": {
+          "label": "Guherîn",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Rengê tekezker",
+            "palette": "Palet",
+            "dancing-palette": "Paleta reqsokirî"
+          }
+        },
+        "barsBarWidth": {
+          "label": "Firehiya şirîtê"
+        },
+        "barsGap": {
+          "label": "Valahiya di navbera şirîtan de"
+        },
+        "circlesVariant": {
+          "label": "Variant",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Accent",
+            "palette": "Palette",
+            "party": "Party",
+            "bubbles": "Bubbles",
+            "twice": "Twice",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "Variant",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "Hestiyarî"
         }
+      },
+      "menu": {
+        "settings": "Mîhengên dîzualîzêrê"
       }
     },
     "playlist-search": {
@@ -1654,20 +2450,76 @@
     },
     "do-not-track": {
       "description": "Ji destpêkê ve hemû şopandinê asteng bike",
-      "menu": {
-        "blocker": "Astengker"
-      },
       "name": "Şopandinê neke",
-      "settings": {
-        "cache": "Lîsteyên astengkirinê di cacheyê de hilîne",
-        "disable-default-lists": "Lîsteyên astengkirinê yên jixweber neçalak bike"
-      },
       "dialog": {
         "reload": {
           "title": "Rûpelê ji nû ve bar bike",
           "message": "Mîhengên Do Not Track hatine guhertin.",
           "detail": "Rêzikên torê bêyî ku sepan ji nû ve were destpêkirin têne nûkirin. Ji bo ku guhertin bi tevahî li fîlterên rûpelê werin sepandin, rûpelê ji nû ve bar bike. Dibe ku lêdan qut bibe. Tu dikarî paşê ji nû ve bar bikî.",
           "reload-now": "Niha rûpelê ji nû ve bar bike"
+        }
+      },
+      "menu": {
+        "title": "Şopandinê Neke…",
+        "custom-enabled": "Lîsteyên taybet û rêzikên taybet bi kar bîne",
+        "no-files": "Hêj di qatoka lîsteyên astengkirinê de tu pel tune ne",
+        "open-folder": "Qatoka lîsteyên astengkirinê veke"
+      },
+      "settings": {
+        "blocker": {
+          "label": "Profil",
+          "description": "Lite cihên reklam û şopandinê ji daneyên lîstikvanê jê dibire. Balanced lîsteyên nepeniya di pakêtê de zêde dike; strict herwiha lîstin û telemetriya tevgerê jî asteng dike.",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "Hevseng",
+            "Strict": "Sax"
+          }
+        },
+        "cache": {
+          "label": "Lîsteyên astengkirinê di cache de hilîne",
+          "description": "Di dema destpêkirinê de yekser dest bi astengkirinê dike; lîste li paşxaneyê nûdikin."
+        },
+        "additionalBlockLists": {
+          "label": "Lîsteyên din ên astengkirinê",
+          "description": "URL-yên lîsteyên zêde bi sintaksê ya Adblock Plus / uBlock.",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "Lîsteyên standard ên astengkirinê dev ji kar bibe",
+          "description": "Tenê lîsteyên di profîlê de hatine pêvekirin û yên xwe bi kar bîne."
+        },
+        "skipAds": {
+          "label": "Reklamên ku hîn jî dilîzin derbas bike",
+          "description": "Di çirpekê de derbasî wan dibe, bêdeng, bêyî ku destpêka stranê qut bike."
+        },
+        "cosmeticFilters": {
+          "label": "Fîltreyên xemilandinê",
+          "description": "Veşartina hêmanan di lîsteyan de; scriptlet dikarin destpêka stranên qut bikin.",
+          "options": {
+            "off": "Qut e",
+            "styles": "Hêman veşêre",
+            "all": "Hêman veşêre û scriptlet bixebitîne"
+          }
+        },
+        "customEnabled": {
+          "label": "Lîste û rêzikên taybet",
+          "description": "Li ser profîlê lîsteyên dûr ên xwe, rêzikên navxeyî û lîsteyên herêmî bi kar bîne."
+        },
+        "additionalBlockListRules": {
+          "label": "Rêzikên navxeyî",
+          "description": "Rêzikên takekesî yên Adblock Plus / uBlock, ji bo her tomarekê yek.",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "Lîsteyên herêmî yên astengkirinê yên dev ji kar hatine girtin",
+          "description": "Navên pelên di qatoka lîsteyên astengkirinê de ku nehatine barkirin.",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "Lîsteyên astengkirinê yên herêmî…",
+          "description": "Hilbijêre ka kîjan pelên di qatoka lîsteyên astengkirinê de tên barkirin."
         }
       }
     },
@@ -1687,10 +2539,6 @@
       "description": "Di qutiya lêgerînê de / binivîse da ku fermanan bimeşînî, bi temamkirina xweber a argûmanan",
       "name": "Fermanên Lêgerînê",
       "settings": {
-        "open-keybind": "Kurtebira vekirinê",
-        "open-keybind-description": "Lezkerê bi şêwaza Electron, bo nimûne CmdOrCtrl+/ an Alt+Space",
-        "open-shortcut": "Qutiya lêgerînê ji her derê veke",
-        "open-shortcut-description": "Qutiya lêgerînê di moda fermanê de vedike, mîna Spotlight. Dubare pê lêdanê wê digire.",
         "openShortcut": {
           "label": "Qutiya lêgerînê ji her derê veke",
           "description": "Qutiya lêgerînê di moda fermanê de vedike, mîna Spotlight. Dubare pê lêdanê wê digire."
@@ -1715,38 +2563,183 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "Bilêvkirinê jî têxe",
         "includePronunciation": {
-          "label": "Bilêvkirinê jî têxe"
+          "label": "Bilêvkirinê jî têxe",
+          "description": "Dem ku gotinên stranê xeta romanzkirî hebin, wê bi kar bînin."
+        },
+        "maxLength": {
+          "label": "Dirêjahiya herî zêde",
+          "description": "Tîpên ku di bara menüyê de tên nîşandan; 0 sernavê veşêre."
         }
+      },
+      "name": "Gotinên stranê yên bara rewşê",
+      "description": "Xeta heyî ya gotinên stranê yên hevgirtî di bara menüyê ya macOS de nîşan dide. Gotinên stranê yên hevgirtî dixwaze.",
+      "menu": {
+        "max-length": "Dirêjahiya herî zêde"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "Girtina Popupa Çend-Cîhazan",
       "description": "Popupa \"Li ser vê cîhazê guhdarî bike\" ku dema lêdan li amûrek din dest pê dike xuya dibe bixweber digire."
     },
-    "memory-saver": {
-      "description": "Dema pencere veşartî be, cacheyên çavkaniyên renderer paqij dike, gava ku ew ji sînorê diyarkirî derbas bibin.",
-      "name": "Parêzgera Bîrê",
+    "media-controls": {
+      "name": "Kontrolên medyayê",
+      "description": "Lîstin ji widgetên medyayê û bişkokên sermaseya xwe kontrol bikin (MPRIS)."
+    },
+    "tray": {
+      "name": "Îkona seybanê",
+      "description": "Kontrolên lîstinê û şanoya heyî di tepsiya pergalê de.",
       "settings": {
-        "threshold": "Sînorê cacheyê",
-        "threshold-description": "Dema pencere veşartî be, gava bîra zindî ya cacheyan ji vê derbas bibe, cacheyan paqij bike.",
-        "thresholdMB": {
-          "label": "Sînorê cacheyê",
-          "description": "Dema pencere veşartî be, gava bîra zindî ya cacheyan ji vê derbas bibe, cacheyan paqij bike."
+        "closeToTray": {
+          "label": "Nêzî tepsiyê",
+          "description": "Girtina pencereyê muzîkê li paşxaneyê dilîze."
+        },
+        "clickToToggle": {
+          "label": "Klik kirin pencereyê vediguheze"
+        },
+        "clickPlayPause": {
+          "label": "Klik kirin dilîze û rawestîne"
+        },
+        "moveToCurrentDesktop": {
+          "label": "Pencere li ser masa kar a heyî nîşan bide"
+        },
+        "forceWhiteIcons": {
+          "label": "Îkonên spî yên tepsiyê mecbûrî bike"
+        },
+        "clickAction": {
+          "label": "Kiryara klikê",
+          "description": "Klik kirina îkona tepsiyê çi dike.",
+          "options": {
+            "toggle": "Pencere biguherîne",
+            "play-pause": "Bilîze an rawestîne"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "Kiryara klikê hat veguhastin"
+        },
+        "showAtStartup": {
+          "label": "Pencere di dema destpêkirinê de nîşan bide",
+          "description": "Qut: di destpêkirinê de di tepsiyê de veşartî dest pê bike (pêdivî bi pêvekê Îkona Tepsiyê heye; wekî din pencere wekî her demê xuya dibe)."
+        },
+        "startupMigrated": {
+          "label": "Mîhengê destpêkirinê hat veguhastin"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "Pêvekên AI derbas bike",
+      "description": "Bi bikaranîna peyvên kilît, lîsteyên xwe û lîsteyeke civakê, şopên ku ji aliyê AI ve hatine çêkirin derbas dike û veşêre.",
+      "settings": {
+        "hideInPages": {
+          "label": "Di rûpelan de veşêre",
+          "description": "Şopên nîşankirî di lêgerînê, rûpela destpêkê, keşfkirinê, pirtûkxaneyê û lîsteyên stranê de veşêre."
+        },
+        "reportFeedback": {
+          "label": "Ji bo pêşniyaran \"Ne eleqedar im\" bişîne",
+          "description": "Ji bo kartên nîşankirî yên rûpela destpêkê û keşfkirinê bertekê domdar dişîne. Hêdî ye, sînordar e û bi defaultê veqetandî ye."
+        },
+        "communityList": {
+          "label": "Lîsteya civakê bi kar bînin",
+          "description": "Bi lîsteya daxistî ya kanal û şopên nîşankirî re li hev tê."
+        },
+        "keywords": {
+          "label": "Peyvên kilît ên astengkirî",
+          "description": "Şopên ku sernav an navê kanalê yek ji van wek peyvekî tam dihewîne derbas dike (mînakî, “AI cover”).",
+          "placeholder": "AI cover"
+        },
+        "userBlock": {
+          "label": "Kanalên astengkirî",
+          "description": "Nasnameyên kanalê (UC…), nasnameyên şopê an navên kanalê yên tam ku her tim tên filtrasyonkirin.",
+          "placeholder": "UC…, nasnameya şopê an navê kanalê"
+        },
+        "userAllow": {
+          "label": "Kanalan destûrdayî",
+          "description": "Nasnameyên kanalê (UC…), nasnameya şopekê an navên tam ên kanalê ku qet nayên filtrasyonkirin. Ev her tim li ser lîsteyan û peyvên sereke serdest e.",
+          "placeholder": "UC…, nasnameya şopekê an navê kanalê"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "Niha lîsteya daxistinê bînin",
+          "description": "Lîsteya civakê careke din dikişîne."
+        },
+        "clearCache": {
+          "label": "Daneyên rizakar paqij bikin",
+          "description": "Lîsteya rizakar, lihevhatinên dawî û dîroka bertakan jê dibire."
+        },
+        "showRecent": {
+          "label": "Lihevhatinên nûfiltradekirî nîşan bide",
+          "description": "Lihevhatinên herî dawî, bi nasnameyên wan re, li ser xeta rewşê ya vê pêvekê nîşan dide."
+        },
+        "allowRecent": {
+          "label": "Lihevhatina herî nû destûr bide",
+          "description": "Tomara herî nû ya “Lihevhatinên nûfiltradekirî nîşan bide” zêde dike nav Kanalan destûrdayî û wê ji bîr dike."
+        },
+        "removeRecent": {
+          "label": "Lihevhatina herî nû ji bîr bike",
+          "description": "Tomara herî nû ya “Lihevhatinên nûfiltradekirî nîşan bide” bêyî ku destûrê bide jê dibire."
+        }
+      },
+      "status": {
+        "downloading": "Dixîne…",
+        "none": "Niha tu lîste nehatibe barkirin.",
+        "summary": "Barkirî: {{channels}} kanal, {{tracks}} şop (lîste ya bi dîroka {{date}}).",
+        "recent-none": "Hêj tiştek nehatiye filtrasyonkirin.",
+        "recent": "Nûfiltradekirî ({{count}}): {{entries}}",
+        "recent-unknown": "“{{id}}” di lîsteya nûfiltradekirî de tune ye.",
+        "recent-allowed": "{{name}} ya destûrdayî ({{id}}); êdî nayê filtrasyonkirin.",
+        "recent-removed": "{{name}} ({{id}}) ji lîsteya ku vê dawiyê hatiye filtrasyonê jêbir.",
+        "downloaded": "Hat daxistin. {{summary}}",
+        "download-failed": "Daxistin têk çû, lîsteya kevn hat parastin (hûrgulî di konsolê de ne).",
+        "cache-cleared": "Cache hat paqijkirin. Lîsteya civakê heta ku hûn li ser \"Niha lîste daxîne\" bitikînin (an sepan ji nû ve dest pê bikin) dev ji kar e."
+      }
+    },
+    "audio-track": {
+      "name": "Şopê dengî",
+      "description": "Hilbijêre ka kîjan şopê dengî yê vîdyoyekê were lîstin, û kîjanê bi awayekî standard tê tercîhkirin.",
+      "settings": {
+        "preferOriginal": {
+          "label": "Dengê orîjînal tercîh bike",
+          "description": "Dema ku tu şop nehatiye hilbijartin, yê ku dublaja otomatîk nîne hilbijêre."
+        },
+        "audioTrack": {
+          "label": "Şopê dengî"
+        }
+      },
+      "menu": {
+        "label": "Şopê dengî…",
+        "automatic": "Otomatîk",
+        "message": "Kîjan şopê dengî divê were lîstin?",
+        "prefer-original": "Dengê orîjînal tercîh bike"
+      },
+      "toast": {
+        "no-tracks": "Ev vîdyo tenê yek şopê dengî heye."
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "Şopê dengî hilbijêre…",
+          "description": "Şopê vîdyoya heyî hilbijêre, an jî Otomatîk hilbijêre."
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "Ji nû ve dest bi tevlihevkirinê bike",
+      "description": "Dema ku di destpêkirinê de stranê dawî ji nû ve dest pê dike, rêzika bendê dîsa tevlihev dike.",
+      "settings": {
+        "shuffled": {
+          "label": "Rêzika bendê hat tevlihevkirin"
+        }
+      }
+    },
+    "needs": {
+      "status": "Pêdivî bi {{plugins}} heye"
     }
   },
   "settings-ui": {
-    "name": "UI ya Mîhengan",
-    "description": "Paneleke mîhengan a nav-appê zêde dike, ku ji kêleka alî ve tê vekirin",
     "title": "Mîhengan",
     "settings": {
       "show-button": "Têketina mîhengan di kêleka alî de nîşan bide",
-      "show-button-description": "Vê neçalak bike da ku kêleka alî paqij bimîne; Mîhengan hîn jî di bin Navîgasyon → Vekirina Mîhengan de ye.",
-      "separate-window": "Mîhengan hertim di paceyeke cuda de veke",
-      "separate-window-description": "Paceyeke mîhengan a serbixwe vedike, mîna têketina trayê, li şûna panela nav-appê."
+      "separate-window": "Mîhengan hertim di paceyeke cuda de veke"
     },
     "search-placeholder": "Li mîhengan bigere",
     "search-results": "Encamên lêgerînê",
@@ -1759,7 +2752,6 @@
     "later": "Paşê",
     "restart-pill": "ji nû ve destpêkirin",
     "restart-pill-hint": "Hewceyî ji nû ve destpêkirinê ye",
-    "refresh-options": "Vebijarkan nû bike",
     "move-up": "Ber bi jor ve bibe",
     "move-down": "Ber bi jêr ve bibe",
     "about": {
@@ -1803,23 +2795,62 @@
       },
       "about": {
         "label": "Der barê"
+      },
+      "performance": {
+        "label": "Performans"
       }
     },
     "groups": {
-      "updates-session": "Nûvekirin & danişîn",
-      "startup-language": "Destpêk & ziman",
       "interface": "Navrû",
       "context-menu": "Menuya kontekstê",
-      "window-title": "Pace",
       "window": "Pace",
       "system": "Sîstem",
       "network": "Tor",
       "performance": "Performans",
       "configuration": "Veavakirin",
-      "updates": "Nûvekirin"
+      "updates": "Nûvekirin",
+      "startup": "Destpêkirin",
+      "language": "Ziman",
+      "access": "Gihîştin",
+      "https": "HTTPS",
+      "blocklists": "Lîsteyên astengkirinê",
+      "automatic-downloads": "Dakêşînên xweber",
+      "programs": "Bername",
+      "in-the-window": "Di pencereyê de",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "Formata taybet",
+      "lyrics": "Tekstên stran",
+      "site-features": "Taybetmendiyên malperê",
+      "equalizer": "Hevsazker",
+      "advanced": "Pêşketî",
+      "filters": "Fîltreyan",
+      "translation": "Wergerandin",
+      "openai-compatible": "Lihevhatî bi OpenAI re",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "CLI ya herêmî",
+      "google-translate": "Wergerandina Google",
+      "wavy": "Wavy",
+      "bars": "Şirît",
+      "circles": "Dorpêç",
+      "experimental": "Eksperîmental",
+      "disco-ball": "Topa dîskoyê",
+      "shared-links": "Lînkên parvekirî",
+      "mcp": "MCP",
+      "rendering": "Nîşandana grafîkê",
+      "theme": "Tema û reng",
+      "general": "Girêdayî",
+      "ambilight": "Ambilight",
+      "romanization": "Romayîzekirin",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "Scrobbling",
+      "background": "Paşxane",
+      "memory": "Bîra komputerê"
     },
-    "stepper-decrement": "Kêm bike",
-    "stepper-increment": "Zêde bike",
     "flags": {
       "warning": "Flagsên taybetmendiyê guhêrbarên navxweyî yên \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 in. Guhertina wan dikare lêdan, raxistin an taybetmendiyên hesabê xera bike, û ew di bin piştgiriyê de ne. Guhertinên serdest tenê ji bo flagsên ku tu diguherînî têne parastin, û bi Vegerê têne rakirin.",
       "search-placeholder": "Li flagsan bigere",
@@ -1866,11 +2897,229 @@
       "theme-preset": "Pêşhatî",
       "theme-variable-name": "Guherbar",
       "theme-variable-value": "Nirx",
-      "theme-variable-add": "Guherbarê zêde bike",
-      "performance-mode": "Moda performansê",
-      "performance-mode-desc": "Ji bo rendering a erzantir, hinek dilsoziya dîtbarî bike qurban.",
-      "in-process-gpu": "Pêvajoya GPU bi pêvajoya sepanê re yek bike",
-      "in-process-gpu-desc": "Ceribandinî: pêvajoyekê xilas dike, lê bîra GPU dike nav pêvajoya sereke û dibe ku vegere rendering a nermalavê."
+      "theme-variable-add": "Guherbarê zêde bike"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "Dema sepan dest pê dike, stranê ku cara dawî lîstibû vedike."
+      },
+      "startingPage": {
+        "description": "Rûpela ku dema sepan dest pê dike tê nîşandan; li vir herwiha strana dawî ya ku ji nû ve dest pê kir jî heye.",
+        "options": {
+          "Home": "Mal",
+          "Explore": "Bikeve nav lêkolînê",
+          "New Releases": "Derxistinên Nû",
+          "Charts": "Tabloyên Rêzbendiyê",
+          "Moods & Genres": "Rewş û Jînerên Muzîkê",
+          "Library": "Pirtûkxane",
+          "Playlists": "Lîsteyên Lîstinê",
+          "Songs": "Stran",
+          "Albums": "Album",
+          "Artists": "Hunermend",
+          "Subscribed Artists": "Hunermendên Ku Hûn Li Pey Wan Ne",
+          "Uploads": "Barkirin",
+          "Uploaded Playlists": "Lîsteyên Lîstinê yên Barkirî",
+          "Uploaded Songs": "Stranên Barkirî",
+          "Uploaded Albums": "Albumên Barkirî",
+          "Uploaded Artists": "Hunermendên Barkirî",
+          "Mixed for you": "Ji bo we hatine tevlihevkirin"
+        }
+      },
+      "autoUpdates": {
+        "description": "Dema guhertoyeke nû derkeve, ji we re dibêje."
+      },
+      "hideMenu": {
+        "description": "Ji bo nîşandana wê Alt pêl bikin."
+      },
+      "appVisible": {
+        "label": "Pencere di dema destpêkirinê de nîşan bide",
+        "description": "Qut: di dema destpêkirinê de di trayê de veşartî dest pê bike (pêdivî bi pêvekî îkona Trayê heye; wekî din, pencere wekî her demê xuya dibe.)."
+      },
+      "disableHardwareAcceleration": {
+        "description": "Heke vîdyo an anîmasyonan herikînê xwe winda bikin an pencere reş bimîne, vê biceribînin."
+      },
+      "proxy": {
+        "description": "Ji bo proxyên ku navê bikarhêner û şîfreyê dixwazin, pêvekî Proxyê bi kar bînin."
+      },
+      "enabled": {
+        "label": "Servera APIyê çalak bikin",
+        "description": "Destûr dide sepanên din ku lîstinê kontrol bikin û bi HTTP û WebSocketê stranê heyî bixwînin."
+      },
+      "hostname": {
+        "description": "127.0.0.1 tenê girêdanên ji vê kompîturê qebûl dike; 0.0.0.0 jî ji tora we qebûl dike."
+      },
+      "authorizedClients": {
+        "label": "Kliyantên destûrdayî",
+        "description": "Nasnameyên kliyantên ku dikarin APIyê bi kar bînin. Ji bo betal kirina destûrê yek jê derxe."
+      },
+      "secret": {
+        "label": "Razîya tokenê",
+        "description": "Tokenên gihîştinê îmze dike; guhertina wê hemû kliyant derdixe. Dema vala be, tê çêkirin."
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "Şerîta lîstvanê",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 li ser hin bikarhêneran şerîta nû ya lîstvanê ceribandî dike. Ya ku ji bo we nehatiye hilbijartin dixebite, lê bişkojkên «hevî dikim» tune ne: ew wan tenê ji bo hilbijartina xwe dişîne.",
+        "options": {
+          "": "Hilbijartina malperê",
+          "classic": "Klasîk",
+          "new": "Nû"
+        }
+      },
+      "siteFlags": {
+        "label": "Zêdekirinên nîşana taybetmendiyê",
+        "description": "Ji bo her tomarekê tenê yek flag, di formata name=value de. Nirx tîpa xwe diparêzin: true an false, hejmar, metin, an jî JSON ji bo obje û lîsteyan. Navên nenas tiştek nakin.",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "Beta avahiya herdemî ji master digire; stable jî weşanên bi guhertoyê digire."
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "Lînkên music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com dîsa vediguherîne lînkên asayî."
+      },
+      "stripSIFromSharedLinks": {
+        "description": "Parametreya şopandina YTM ji lînkên ku bi pencereya parvekirinê tên kopîkirin derdixe."
+      },
+      "forceSmtc": {
+        "description": "Seansa medyayê ya Chromium diguherîne û kontrolên xwezayî yên pergala Media Transport Control bi kar tîne."
+      },
+      "useYtmIcons": {
+        "description": "Pencere, tray û wêneyên derbarê logoya YTM li şûna logoya Pear Desktop bi kar tînin."
+      },
+      "hideDislikeButton": {
+        "description": "Tenê bara playerê ya kevn yek heye ku were veşartin."
+      },
+      "hideVideoCaptions": {
+        "description": "Bişkojka captionên playerê vedişêre; captionên ku jixwe vekirî ne, didomînin ku xuya bin."
+      },
+      "overrideUserAgent": {
+        "description": "Ji \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 re bibêje ku ev Chrome ye, ne sepanekî Electron. Naskirina Google her tim sepanê wekî rewşa wê ya rastîn dibîne."
+      },
+      "flags": {
+        "label": "Rûbera \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 a siviktir",
+        "description": "Wêneyên girantir, tevger û taybetmendiyên nîşandana lîsteyan ên \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 venake. Flagên we yên taybet hîn jî serdest in."
+      },
+      "css": {
+        "label": "Animasyon û tarîkirina paşxaneyê venake",
+        "description": "Şêwaznameyek têxe ku animasyon û derbasbûnên grafîkî kurt dike û tarîkirina paşxaneyê li seranserê rûberê venake."
+      },
+      "animations": {
+        "label": "Karê animasyonê li ser threada sereke kêm bike",
+        "description": "Animasyonên rêxistinê yên ku \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 li ser threada sereke dimeşîne, hema ku dest pê dikin bi dawî dike."
+      },
+      "plugins": {
+        "label": "Pêvekên grafîkî yên giran derbas bike",
+        "description": "Nîvê rendererê yê moda Ambient, bara navigasyonê ya Blur û Visualizer dest pê nakin. Mîhengên wan tên parastin."
+      },
+      "showButton": {
+        "description": "Ev venake da ku aliyê kêlekê paqij bimîne; Mîheng hîn jî di bin Options › Settings de ye û bi Ctrl/Cmd+, tê vekirin."
+      },
+      "separateWindow": {
+        "description": "Li şûna panela hundirê sepanê, pencereya mîhengan a serbixwe vedike."
+      },
+      "removeBackdropBlur": {
+        "label": "Paşxaneya paşxirîna paşperdeya mîhengan rakê",
+        "description": "Paşxirîna li pişt panela mîhengên nav-sepandê dema ku vekirî ye vemirîne. Paşxirînên din ên di sepandê de berdewam dikin."
+      },
+      "restartOnConfigChanges": {
+        "description": "Her guhertina mîhengan bi ji nû ve destpêkirina sepandê carekê dike, li şûna ku li benda te bimîne."
+      },
+      "visualQuality": {
+        "label": "Bandorên dîtinê sînordar bike",
+        "description": "Ronahiya derdorê bi nimûneyekî biçûktir li 15 fps sînordar dike, û vîzûalîzer jî li 30 fps. Dîmen dimînin, lê bi hûrguliyên kêmtir."
+      },
+      "lightAdblock": {
+        "label": "Astengkirina sivik a reklamên",
+        "description": "Astengkirina torê ya Do Not Track diparêze, lê veşartina hêmanên xemilandinê yên wê derbas dike; ew hêman DOM-a rûpelê dişopîne."
+      },
+      "disableHeavyObservers": {
+        "label": "Şopînerên DOM ên paşxaneyê derbas bike",
+        "description": "Şopînerên herdem-çalak ên ku ji bo paqijkirina lînkên di qutbûna parvekirinê, domandina hişyariya bêçalakî, xalên veşartî yên menya kontekstê, girtina xweber a toastê û girtina pencereya derketî ya pir-cîhazî tên bikaranîn vemirîne; dema ku ev aktîf be, ev taybetmendî êdî nagirin. Lîstina paşxaneyê di her rewşê de parastina xwe diparêze."
+      },
+      "backgroundThrottle": {
+        "label": "Dema veşartî hêdî bike",
+        "description": "Dema ku pencere veşartî an biçûkkirî ye, demjimêrên rûpelê û çarçoveyên anîmasyonê hêdî dike. Entegrasyonên paşxaneyê kêmtir caran nû dibe."
+      },
+      "ecoPolling": {
+        "label": "Pîvanek siviktir",
+        "description": "Bêdengî, derketina ji cihê crossfade, tenduristiya lîstinê û rêzên rûpelê kêmtir caran kontrol dike. Dibe ku guhertin demekî hinekî dirêjtir bigirin da ku bertek nîşan bidin."
+      },
+      "noLiveThemeWatch": {
+        "label": "Tema tenê dema destpêkirinê barkir bikin",
+        "description": "Şopandina qatika tema ji bo guhertinan rawestîne; guhertinên tema di destpêkirina din de an piştî hilbijartina tema têne sepandin."
+      },
+      "aggressiveMemoryRelease": {
+        "label": "Dema biçûkkirinê bîranîn berdin",
+        "description": "Dema pencere tê biçûkkirin, kaxşên wêneyên şîfrekirî û fontên rûpelê vala dike, ne tenê dema ku ew di trayê de tê veşartin."
+      },
+      "lowMemory": {
+        "label": "Crossfade ya bîranîn-kêm",
+        "description": "Şopika şopika din di bîranînê de nayê komkirin; li şûna wê, crossfade dawiya wê rasterast stream dike. Dibe ku di dema derbasbûnê de qutqut bike."
+      }
+    },
+    "sections-label": "Beşên mîhengê",
+    "show-config": "config.json nîşan bide",
+    "restart-plugin-hint": "Çalak kirin an bêçalak kirin piştî ji nû ve destpêkirinê tê sepandin",
+    "error-pill": "hatine",
+    "configure": "Li gorî daxwazê saz bike {{name}}",
+    "enable": "Li xwe bike {{name}}",
+    "add": "Zêde bike",
+    "remove": "Jê bibe {{item}}",
+    "entry": "kevnar {{number}}",
+    "decrease": "Kêm bike {{label}}",
+    "increase": "Zêde bike {{label}}",
+    "shortcut-recording": "Têlên klavyeyê pêl bikin…",
+    "shortcut-unset": "Ne hatiye sazkirin",
+    "shortcut-hint": "Klik bike, paşê kombînasyoneke têlan pêl bike. Backspace paqij dike, Escape betl dike.",
+    "open": "Mîhengên Pear Desktop",
+    "open-hint": "Mîhengên Pear Desktop (Ctrl+,)",
+    "api-server-status": "Li ser {{address}} guhdarî dike · Belgeyên API li {{address}}/swagger",
+    "blocks": {
+      "tray": "Tray",
+      "title-bar": "Şirîta sernavê",
+      "api-server": "Servera API",
+      "updates": "Nûvekirin",
+      "configuration": "Konfîgurasyon",
+      "settings-menu": "Menûya mîhengên"
+    },
+    "toggle-devtools": "Amûrên pêşdebirinê veke an bigire",
+    "language-sync": {
+      "label": "Zimanê hevaheng bike",
+      "from": "Ji \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
+      "to": "Ber bi \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
+    },
+    "themes": {
+      "description": "Tema kartelên di kataloga tema de ne, û her yek xwedî manifesto-yeke theme.json e. Li vir an di bin Options › Theme de yek hilbijêre.",
+      "empty": "Hêj tu kartela tema tune ye. Di kartela themes de yek biafirîne, an pelê CSSê bînin hundir.",
+      "js-blocked": "Skripta vê tema heta ku hûn destûr bidin, hatiye astengkirin. Skriptên tema bi gihîştina tam a sepanê dixebitin.",
+      "allow": "Destûrê bide skriptê",
+      "declined": "Destûr ji bo skirpta tema nehatiye dayîn.",
+      "author": "ji aliyê {{author}} ve",
+      "no-variables": "Paleta vê tema tu guhêrbarên bo sererastkirinê tune ne."
+    },
+    "plugin-categories": {
+      "playback": "Lîstin ji nû ve",
+      "audio": "Deng",
+      "interface": "Rûber",
+      "lyrics": "Metina stranê",
+      "integrations": "Entegrasyon",
+      "system": "Sîstem",
+      "other": "Dîtinên din"
+    },
+    "boot-failed": {
+      "title": "Mîheng nekarîn bên barkirin",
+      "message": "Pencereya mîhengan nekarî dest pê bike: {{error}}",
+      "reload": "Ji nû ve barkir"
+    },
+    "audio-device": {
+      "system-default": "Pêşandana sîstemê",
+      "unnamed": "Derxistin {{number}}",
+      "refresh": "Amûran nû bikin"
     }
   }
 }

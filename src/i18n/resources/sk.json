@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "Nepodarilo sa spustiť plugin {{pluginName}}:{{contextName}}",
-        "executed-at-ms": "Plugin {{pluginName}}::{{contextName}} spustený za {{ms}}ms",
-        "initialize-failed": "Zlyhalo spustenie \"{{pluginName}}\" pluginu",
-        "load-all": "Načítavanie všetkých pluginov",
-        "load-failed": "Načítanie \"{{pluginName}}\" pluginu zlyhalo",
-        "loaded": "Plugin \"{{pluginName}}\" sa načítal",
-        "unload-failed": "Zlyhalo vypnutie \"{{pluginName}}\" pluginu",
-        "unloaded": "Plugin \"{{pluginName}}\" bol vypnutý"
-      }
-    }
-  },
   "language": {
     "code": "sk",
     "local-name": "Slovenčina",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "Načítanie dokončené. DevTools otvorené"
-      },
-      "i18n": {
-        "loaded": "i18n načítaný"
-      },
-      "second-instance": {
-        "receive-command": "Prijatý príkaz skrze protokol \"{{command}}\""
-      },
-      "theme": {
-        "css-file-not-found": "CSS súbor \"{{cssFile}}\" neexistuje, ignorované"
-      },
       "unresponsive": {
         "details": "Aplikácia nereaguje\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "Čistenie medzipamäte aplikácie"
-      },
-      "window": {
-        "tried-to-render-offscreen": "Okno sa pokúšalo vykresliť na pozadí, windowSize={{windowSize}}, displaySize={{displaySize}}, position={{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "Neskôr",
           "restart-now": "Reštartovať teraz"
-        },
-        "detail": "\"{{pluginName}}\" plugin potrebuje reštart aby sa spustil",
-        "message": "\"{{pluginName}}\" sa potrebuje reštartovať",
-        "title": "Reštart potrebný"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "Ospravedlňujeme sa za nepríjemnosti! prosím vyberte, čo robiť:",
         "message": "Aplikácia nereaguje",
-        "title": "Okno nereaguje",
-        "details": "Dôvod: {{error}}"
+        "title": "Okno nereaguje"
       },
       "update-available": {
         "buttons": {
           "disable": "Vypnúť aktualizácie",
-          "download": "Stiahnuť",
-          "ok": "OK"
+          "ok": "OK",
+          "install": "Stiahnuť a nainštalovať",
+          "release": "Zobraziť vydanie"
         },
         "detail": "Nová verzia je k dispozícii a je možné ju stiahnuť na {{downloadLink}}",
         "message": "Nová verzia je k dispozícii",
@@ -98,6 +63,24 @@
         "detail": "Prechod späť môže resetovať niektoré nastavenia: prechod z novšej verzie na staršiu nespúšťa žiadne migrácie a môže zanechať novšie nastavenia nečitateľné.",
         "confirm": "Prepnúť na stabilnú",
         "cancel": "Zrušiť"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "Reštartovať teraz",
+          "later": "Neskôr"
+        },
+        "title": "Aktualizácia stiahnutá",
+        "message": "Verzia {{version}} bola stiahnutá.",
+        "detail": "Reštartujte aplikáciu, aby sa aktualizácia nainštalovala."
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "OK",
+          "release": "Zobraziť vydanie"
+        },
+        "title": "Stiahnutie aktualizácie zlyhalo",
+        "message": "Aktualizáciu nebolo možné stiahnuť.",
+        "detail": "Aktualizáciu si môžete stiahnuť ručne zo stránky s vydania na GitHubi."
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "Späť",
           "go-forward": "Dopredu",
           "quit": "Skončiť",
-          "restart": "Reštartovať Aplikáciu",
-          "open-settings": "Otvoriť nastavenia"
+          "restart": "Reštartovať Aplikáciu"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "Nastavtiť proxy",
                 "prompt": {
-                  "label": "Zadajte Proxy adresu: (nechajte prázdne pre vypnutie)",
-                  "placeholder": "Príklad: SOCKS5://127.0.0.1:9999",
-                  "title": "Nastavtiť proxy"
+                  "placeholder": "Príklad: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "Zobraziť/skryť DevTools",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "Vždy na vrchu",
-          "auto-update": "Automatická aktualizácia",
           "hide-menu": {
-            "dialog": {
-              "message": "Menu bude skryté pri ďalšom štarte, použite [Alt] na ukázanie (alebo [`] ak používate aplikačné menu)",
-              "title": "Skryté menu Zapnuté"
-            },
             "label": "Skryť menu"
           },
           "language": {
-            "dialog": {
-              "message": "Jazyk sa zmení po reštarte",
-              "title": "Jazyk sa zmenil"
-            },
-            "label": "Jazyk",
-            "submenu": {
-              "to-help-translate": "Chcete pomôcť preložiť? Kliknite sem",
-              "sync": {
-                "label": "Synchronizovať jazyk",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Z \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Do \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "Jazyk sa nezmenil",
-                    "message": "Jazyk alebo lokalita v aplikácii zatiaľ neexistuje."
-                  }
-                }
-              }
-            }
+            "label": "Jazyk"
           },
           "resume-on-start": "Pokračovať od poslednej piesne, pri spustení aplikácie",
           "single-instance-lock": "Zámok jedného spustenia",
@@ -175,24 +130,11 @@
             "label": "Spúšťacia stránka",
             "unset": "Nevybrať"
           },
-          "tray": {
-            "label": "Panel oznámení",
-            "submenu": {
-              "disabled": "Vypnutý",
-              "enabled-and-hide-app": "Povolené a skry aplikáciu",
-              "enabled-and-show-app": "Povolené a ukáž aplikáciu",
-              "play-pause-on-click": "Prehrať/Pozastaviť na stlačenie",
-              "move-to-current-desktop": "Presunúť na aktuálnu virtuálnu plochu pri zobrazení",
-              "force-white-icons": "Vynútiť používanie bielych ikon"
-            }
-          },
           "visual-tweaks": {
-            "label": "Vizuálne úpravy",
             "submenu": {
               "custom-window-title": {
                 "label": "Vlastný názov okna",
                 "prompt": {
-                  "label": "Napíšte vlastný názov okna: (nechajte prázdne pre vypnutie)",
                   "placeholder": "Napríklad: {{applicationName}}"
                 }
               },
@@ -205,14 +147,6 @@
               },
               "remove-upgrade-button": "Odstrániť tlačidlo povýšiť",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Zrušiť",
-                    "remove": "Odstrániť"
-                  },
-                  "remove-theme": "Ste si istý že chcete odstrániť tento vlastný štýl?",
-                  "remove-theme-message": "Toto odstráni vlastný štýl"
-                },
                 "label": "Štýl",
                 "submenu": {
                   "import-css-file": "Nahrať vlasný CSS súbor",
@@ -221,7 +155,6 @@
                     "label": "Farby"
                   },
                   "presets": {
-                    "label": "Predvoľby",
                     "default": "Predvolené",
                     "custom": "Vlastné"
                   },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "Aktualizácie",
-            "check": "Skontrolovať aktualizácie",
             "auto-update": "Automaticky kontrolovať aktualizácie",
             "channel": {
               "label": "Kanál aktualizácií",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "Zdieľané odkazy",
             "submenu": {
               "strip-music": "Odstrániť 'music.'",
               "strip-si": "Odstrániť '&si='"
             }
-          }
+          },
+          "keep-shuffle": "Zachovať náhodný režim",
+          "settings": "Nastavenia"
         }
       },
       "plugins": {
-        "enabled": "Zapnuté",
-        "label": "Rozšírenia",
-        "new": "NOVÝ"
+        "label": "Rozšírenia"
       },
       "view": {
         "label": "Náhľad",
@@ -282,7 +212,8 @@
       "like": "Páči sa mi",
       "dislike": "Nepáči sa",
       "unlike": "Na rozdiel od",
-      "undislike": "Zrušiť dislike"
+      "undislike": "Zrušiť dislike",
+      "hide": "Skryť okno"
     },
     "themes": {
       "consent": {
@@ -292,28 +223,26 @@
         "allow": "Spustiť túto tému",
         "cancel": "Zrušiť"
       }
+    },
+    "error-page": {
+      "message": "Nedá sa načítať {{applicationName}}… Je internet odpojený?",
+      "retry": "Skúsiť znova"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Ak sa spustí reklama, stlmí sa zvuk a nastaví sa rýchlosť prehrávania na 16x",
-      "name": "Zrýchľovač reklám"
-    },
     "album-actions": {
       "description": "Pridáva Undislike, Dislike, Like, a Unlike tlačítka k aplikovaniu tohto ku všetkým pesničkám v zozname pesničiek alebo albume",
-      "name": "Možnosti albumu"
+      "name": "Možnosti albumu",
+      "like": "Zaľúbiť všetko",
+      "unlike": "Odstrániť všetky označenia „páči sa mi“",
+      "dislike": "Označiť všetko ako „sa mi nepáči“",
+      "undislike": "Odstrániť všetky nelpáky",
+      "progress": "{{action}} ({{pending}} z {{total}})",
+      "loading": "Načítava sa úplný zoznam… ({{loaded}} skladieb)",
+      "too-long": "Zoznam je príliš dlhý na úplné načítanie. Prejdite na koniec a skúste to znova."
     },
     "album-color-theme": {
       "description": "Aplikuje dynamický motív a vizuálne efekty na základe palety farieb albumu",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "Pomer miešania farieb",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "Povoliť farebnú tému aj v seekbare"
-      },
       "name": "Farebná téma albumu",
       "settings": {
         "ratio": {
@@ -322,62 +251,124 @@
         "enableSeekbar": {
           "label": "Povoliť farebnú tému aj v seekbare"
         }
+      },
+      "menu": {
+        "open": "Farebná téma albumu…"
       }
     },
     "ambient-mode": {
       "description": "Aplikuje svetelné efekty pomocou vrhania jemných farieb z videa, do vášho pozadia obrazovky",
+      "name": "Ambientný mód",
       "menu": {
-        "blur-amount": {
-          "label": "Hodnota rozmazania",
-          "submenu": {
-            "pixels": "{{blurAmount}} pixelov"
-          }
-        },
-        "buffer": {
-          "label": "Vyrovnávacia pamäť",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "Nepriehľadnosť",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "Nastavenia ambientného režimu"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "Hladkosť prechodu",
+          "description": "Ako dlho trvá, kým sa žiara prispôsobí videu."
         },
         "quality": {
-          "label": "Kvalita",
-          "submenu": {
-            "pixels": "{{quality}} pixelov"
-          }
+          "label": "Kvalita"
         },
         "size": {
-          "label": "Veľkosť",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "Veľkosť"
+        },
+        "buffer": {
+          "label": "Frekvencia snímok"
+        },
+        "opacity": {
+          "label": "Priehľadnosť"
+        },
+        "blur": {
+          "label": "Rozmazanie"
+        },
+        "fullscreen": {
+          "label": "Vyplniť okno",
+          "description": "Nech žiara videa pokryje celú stránku prehrávača."
+        },
+        "extendSidebar": {
+          "label": "Rozšíriť za bočný panel",
+          "description": "Nech žiara prechádza pod bočným panelom namiesto vedľa neho, čím sa odstráni jeho pozadie."
+        },
+        "style": {
+          "label": "Štýl",
+          "description": "Zvoľte spôsob vykresľovania ambientného osvetlenia.",
+          "options": {
+            "standard": "Štandardný",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "Plynulý prechod",
-          "submenu": {
-            "during": "Počas {{interpolationTime}} s"
+        "barDetection": {
+          "label": "Ignorovať čierne pásy",
+          "description": "Pri vykresľovaní ambientného osvetlenia preskočí čierne pásy letterboxu a pillarboxu."
+        },
+        "brightness": {
+          "label": "Jas"
+        },
+        "contrast": {
+          "label": "Kontrast"
+        },
+        "saturation": {
+          "label": "Sýtosť"
+        },
+        "theme": {
+          "label": "Téma",
+          "description": "Tón pridaný do ambientného osvetlenia, aby zostala stránka čitateľná.",
+          "options": {
+            "auto": "Auto",
+            "light": "Svetlé",
+            "dark": "Tmavé"
           }
         },
-        "use-fullscreen": {
-          "label": "Používanie režimu celej obrazovky"
+        "dimming": {
+          "label": "Ztlmenie",
+          "description": "Ako výrazne tón témy prekryje ambientné osvetlenie."
+        },
+        "fadeStart": {
+          "label": "Začiatok vyblednutia",
+          "description": "Miesto, kde ambientné osvetlenie začína vybledávať smerom k okrajom stránky (100 %: žiadne vyblednutie)."
+        },
+        "fadeCurve": {
+          "label": "Krivka vyblednutia",
+          "description": "Tvar vyblednutia smerom k okrajom stránky."
+        },
+        "fadeIn": {
+          "label": "Dĺžka zosilnenia"
+        },
+        "sync": {
+          "label": "Synchronizácia",
+          "description": "Dekódované: jeden časovač. Zobrazenie: obnovovanie obrazovky. Video: vlastné spätné volania snímkov videa.",
+          "options": {
+            "decoded": "Dekódované",
+            "display": "Zobrazenie",
+            "video": "Video"
+          }
+        },
+        "energySaver": {
+          "label": "Ušetrite energiu pri statických videách",
+          "description": "Preskočí opätovné vykreslenie, pokiaľ sa snímka videa nemení."
         }
-      },
-      "name": "Ambientný mód"
+      }
     },
     "amuse": {
       "description": "Pridáva {{applicationName}} podporu pre Amuse práve prehráva widget od 6K Labs",
       "name": "Amuse",
       "response": {
         "query": "Amuse API server beží. GET /query to get song info."
+      },
+      "settings": {
+        "port": {
+          "label": "Port",
+          "description": "Amuse očakáva 9863."
+        },
+        "hostname": {
+          "label": "Adresa, na ktorej sa má počúvať",
+          "description": "127.0.0.1 obmedzuje službu na tento počítač. Prázdna hodnota alebo 0.0.0.0 umožňuje počúvanie na všetkých adresách, ako to robil pear-desktop.",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "api-server": {
-      "description": "Pridáva API server na ovládanie prehrávača",
       "dialog": {
         "request": {
           "buttons": {
@@ -385,7 +376,8 @@
             "deny": "Zakázať"
           },
           "message": "Povoliť {{ID}} ({{origin}}) prístup cez API?",
-          "title": "Žiadosť o autorizáciu API"
+          "title": "Žiadosť o autorizáciu API",
+          "detail": "Prístup môžete odvolať v nastaveniach API servera."
         }
       },
       "menu": {
@@ -404,17 +396,14 @@
           "label": "Hostname"
         },
         "https": {
-          "label": "HTTPS a Certifikáty",
           "submenu": {
             "cert": {
-              "dialogTitle": "Vybrať súbor certifikátu HTTPS",
               "label": "Súbor certifikátov (.crt/.pem)"
             },
             "enable-https": {
               "label": "Zapnúť HTTPS"
             },
             "key": {
-              "dialogTitle": "Vybrať súbor privátneho kľúča HTTPS",
               "label": "Súbor privátneho kľúča (.key/.pem)"
             }
           }
@@ -426,76 +415,88 @@
           "label": "Server MCP",
           "description": "Poskytuje API v2 ako nástroje MCP na /mcp. Používa rovnakú autorizáciu ako zvyšok API."
         }
-      },
-      "name": "API Server [Beta]",
-      "prompt": {
-        "hostname": {
-          "label": "Zadajte názov hostname(napr. 0.0.0.0) pre server API:",
-          "title": "Hostname"
-        },
-        "port": {
-          "label": "Zadajte port pre server API:",
-          "title": "Port"
-        }
-      },
-      "settings": {
-        "choose-file": "Vybrať súbor…"
       }
     },
     "audio-compressor": {
       "description": "Aplikovať kompresiu k audiu (znižuje hlasitosť najhlasnejších častí signálu a zvyšuje hlasitosť najjemnejších častí)",
       "name": "Audio kompresor",
       "menu": {
-        "auto-track-gain": "Automatické zosilnenie skladby (zosilní tiché skladby)",
-        "maximum-gain": {
-          "label": "Maximálne zosilnenie"
+        "auto-track-gain": "Automatické zosilnenie skladby (zosilní tiché skladby)"
+      },
+      "settings": {
+        "threshold": {
+          "label": "Prah"
+        },
+        "ratio": {
+          "label": "Pomer"
+        },
+        "knee": {
+          "label": "Koleno"
+        },
+        "attack": {
+          "label": "Útok"
+        },
+        "release": {
+          "label": "Uvoľnenie"
+        },
+        "autoTrackGain": {
+          "label": "Vyrovnať hlasitosť skladby",
+          "description": "Zosilnite tiché skladby na úroveň hlasitosti, ktorú pre ne YTM zaznamená po kompresii."
+        },
+        "maxTrackGainDb": {
+          "label": "Maximálne zosilnenie",
+          "description": "Skladbu nikdy nezosilnite viac než na túto úroveň."
         }
       }
     },
     "auth-proxy-adapter": {
       "description": "Podpora používania autentifikačných proxy služieb",
-      "menu": {
-        "disable": "Vypnúť Proxy Adaptér",
-        "enable": "Zapnúť Proxy Adaptér",
-        "hostname": {
-          "label": "Hostname"
-        },
-        "port": {
-          "label": "Port"
-        }
-      },
       "name": "Adaptér autentifikačného proxy servera",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "Adresa proxy",
+          "description": "http://, https://, socks4:// alebo socks5://. Prihlasovacie údaje môžu byť súčasťou adresy.",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "Používateľské meno"
+        },
+        "password": {
+          "label": "Heslo"
+        },
+        "bypass": {
+          "label": "Zoznam výnimiek",
+          "description": "Hostiteľi oddelení čiarkou, ktorí sa pripájajú priamo. <local> označuje bežné názvy hostiteľov, napríklad localhost.",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "label": "Zadajte hostname pre lokálny proxy server (vyžaduje reštart):",
-          "title": "Proxy Hostname"
+          "label": "Adresa adaptéru",
+          "description": "Chromium sa nemôže prihlásiť do SOCKS proxy, preto Pear Desktop spúšťa lokálny adaptér, ktorý to vykonáva. Tu načúva."
         },
         "port": {
-          "label": "Zadajte port pre lokálny proxy server (vyžaduje reštart):",
-          "title": "Proxy Port"
+          "label": "Port adaptéru",
+          "description": "0 vyberie voľný port."
         }
       }
     },
     "blur-nav-bar": {
       "description": "Navigačnú lištu nastaví ako priehľadnú a rozmazanú",
-      "name": "Rozmazať navigačnú lištu"
-    },
-    "bypass-age-restrictions": {
-      "description": "Obísť overenie veku v hudobnom prehrávači",
-      "name": "Obísť vekové obmedzenia"
+      "name": "Rozmazať navigačnú lištu",
+      "settings": {
+        "blur": {
+          "label": "Polomer rozmazania"
+        },
+        "opacity": {
+          "label": "Priehľadnosť pozadia"
+        }
+      }
     },
     "captions-selector": {
       "description": "Selektor titulkov pre zvukové stopy {{applicationName}}",
-      "menu": {
-        "autoload": "Automatický výber naposledy použitých titulkov",
-        "disable-captions": "Žiadne titulky"
-      },
       "name": "Selektor titulkov",
       "prompt": {
         "selector": {
-          "label": "Aktuálny jazyk titulkov: {{language}}",
-          "none": "Žiadne",
-          "title": "Výber jazyka titulkov"
+          "none": "Žiadne"
         }
       },
       "templates": {
@@ -508,69 +509,71 @@
       },
       "settings": {
         "autoload": {
-          "label": "Automatický výber naposledy použitých titulkov"
+          "label": "Automatický výber naposledy použitých titulkov",
+          "description": "Aktivuje preferovaný jazyk pre každý zvukový stop, ktorý ho podporuje."
         },
         "disableCaptions": {
           "label": "Žiadne titulky"
+        },
+        "lastCaptionsCode": {
+          "label": "Preferovaný jazyk",
+          "description": "Kód jazyka, ktorý sa zapamätá po výbere titulkov.",
+          "placeholder": "en"
         }
-      }
+      },
+      "menu": {
+        "settings": "Nastavenie titulkov"
+      },
+      "heading": "Titulky"
     },
     "clock": {
       "description": "Pridať hodiny do navigačnej lišty",
-      "menu": {
-        "format": {
-          "24-hour-format": "24-hodinový formát",
-          "display-seconds": "Zobraz sekundy",
-          "label": "Formát"
-        }
-      },
       "name": "Hodiny",
       "settings": {
-        "hour-12": "Používať 12-hodinový formát",
         "displaySeconds": {
           "label": "Zobraz sekundy"
         },
         "hour12": {
           "label": "Používať 12-hodinový formát"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "Prepínať sekundy",
+        "toggle-24-hour-format": "Prepnúť 24-hodinový formát"
       }
-    },
-    "compact-sidebar": {
-      "description": "Vždy nastaviť bočný panel do kompaktného režimu",
-      "name": "Kompaktný bočný panel"
     },
     "crossfade": {
       "description": "Prelínanie medzi skladbami",
-      "menu": {
-        "advanced": "Pokročilé"
-      },
       "name": "Prelínanie [Beta]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "Trvanie nábehu (ms)",
-            "fade-out-duration": "Trvanie doznievania (ms)",
-            "fade-scaling": {
-              "label": "Škálovanie prelínania",
-              "linear": "Lineárny",
-              "logarithmic": "Logaritmický",
-              "equal-power": "Rovnaký výkon"
-            },
-            "seconds-before-end": "Prechod N sekúnd pred koncom"
-          },
-          "title": "Možnosti prelínania"
-        }
+      "menu": {
+        "options": "Možnosti prechodu"
       },
       "settings": {
-        "fade-in": "Postupné zosilnenie",
-        "fade-out": "Postupné zoslabenie",
-        "seconds-before-end": "Začať pred koncom",
-        "fade-scaling": "Škálovanie prechodu",
-        "scaling": {
-          "linear": "Lineárne",
-          "logarithmic": "Logaritmické"
+        "fadeInDuration": {
+          "label": "Zoslabovanie"
         },
-        "seconds-before-end-description": "Počet sekúnd pred koncom skladby, po ktorých sa spustí prechod na ďalšiu"
+        "fadeOutDuration": {
+          "label": "Zosilňovanie"
+        },
+        "secondsBeforeEnd": {
+          "label": "Preskočiť na nasledujúcu skladbu",
+          "description": "Sekundy do konca; prechod na nasledujúcu skladbu sa uskutoční v tomto okamihu."
+        },
+        "fadeScaling": {
+          "label": "Krivka prechodu",
+          "options": {
+            "linear": "Lineárna",
+            "logarithmic": "Logaritmická (znie rovnomerne)",
+            "equalPower": "Rovnaký výkon (žiadny pokles medzi skladbami)"
+          }
+        },
+        "dynamicRange": {
+          "label": "Logaritmický rozsah"
+        },
+        "streamUrlOnly": {
+          "label": "Vždy používať adresu URL streamu",
+          "description": "Nikdy nesťahovať celú skladbu do pamäte. Namiesto toho ju prehliadač streamuje. Platí pre novo načítané skladby."
+        }
       }
     },
     "custom-output-device": {
@@ -581,8 +584,25 @@
       "name": "Vlastné výstupné zariadenie",
       "prompt": {
         "device-selector": {
-          "label": "Vyberte výstupné médium, ktoré chcete použiť",
           "title": "Výber výstupného zariadenia"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "Výber zariadenia v paneli prehrávača"
+        },
+        "output": {
+          "label": "Výstupné zariadenie",
+          "description": "Názov zariadenia; vyberte ho pomocou tlačidla reproduktora v paneli prehrávača. Pri prázdnej hodnote sa použije predvolené systémové zariadenie.",
+          "placeholder": "Predvolené systémové zariadenie"
+        }
+      },
+      "system-default": "Predvolené systémové zariadenie",
+      "unnamed-output": "Výstup {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "Vyberte výstupné zariadenie…",
+          "description": "Otvorí zoznam zariadení z panela prehrávača."
         }
       }
     },
@@ -594,27 +614,20 @@
       "name": "Zakázať automatické prehrávanie",
       "settings": {
         "applyOnce": {
-          "label": "Platí len pri spustení"
+          "label": "Platí len pri spustení",
+          "description": "Po spustení aplikácie pozastaví iba prvú skladbu a potom prehrávanie pokračuje normálne."
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "Pokus o pripojenie s aktívnym pripojením",
         "connected": "Pripojené k Discordu",
         "disconnected": "Odpojené od Discordu"
       },
       "description": "Ukážte svojim priateľom, čo počúvate, s funkciou Rich Presence",
       "menu": {
-        "auto-reconnect": "Automatické opätovné pripojenie",
         "clear-activity": "Zmazať aktivitu",
-        "clear-activity-after-timeout": "Zmazať aktivitu po uplynutí časového limitu",
-        "connected": "Pripojené",
-        "disconnected": "Odpojené",
-        "hide-duration-left": "Skryť zostávajúcu dobu trvania",
-        "hide-github-button": "Skryť tlačidlo s odkazom na GitHub",
         "play-on-application": "Spustiť na {{applicationName}}",
-        "set-inactivity-timeout": "Nastaviť časový limit nečinnosti",
         "set-status-display-type": {
           "label": "Text stavu",
           "submenu": {
@@ -625,12 +638,6 @@
         }
       },
       "name": "Discord Rich Presence",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "Zadajte časový limit nečinnosti v sekundách:",
-          "title": "Nastaviť časový limit nečinnosti"
-        }
-      },
       "settings": {
         "auto-reconnect": "Automatické opätovné pripojenie",
         "activity-timeout-enabled": "Vymazať prítomnosť pri pozastavení",
@@ -638,10 +645,12 @@
         "hide-github-button": "Skryť tlačidlo „Zobraziť na GitHube“",
         "hide-duration-left": "Skryť zostávajúci čas",
         "autoReconnect": {
-          "label": "Automatické opätovné pripojenie"
+          "label": "Automatické opätovné pripojenie",
+          "description": "Automaticky sa znovu pripojí po spustení alebo reštartovaní Discordu."
         },
         "activityTimeoutEnabled": {
-          "label": "Vymazať prítomnosť pri pozastavení"
+          "label": "Vymazať prítomnosť pri pozastavení",
+          "description": "Odstráni aktivitu, ak zostane prehrávanie pozastavené."
         },
         "activityTimeoutSeconds": {
           "label": "Vymazať po"
@@ -661,25 +670,35 @@
             "name": "Počúvať {{applicationName}}",
             "state": "Práve počúvate {artist}",
             "details": "Práve počúvate {song title}"
+          },
+          "description": "Čo sa po zadaní typu aktivity zobrazí pri vašom stave v zozname členov."
+        },
+        "activityType": {
+          "label": "Typ aktivity",
+          "options": {
+            "listening": "Počúva",
+            "playing": "Prehráva",
+            "watching": "Sleduje"
           }
+        },
+        "hideWhenPaused": {
+          "label": "Skryť počas pozastavenia"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "Zmazať aktivitu"
+          "label": "Zmazať aktivitu",
+          "description": "Odstráni aktivitu až do nasledujúcej skladby alebo do obnovenia prehrávania."
+        },
+        "connect": {
+          "label": "Pripojiť",
+          "description": "Pripojte sa teraz k Discordu namiesto čakania na ďalší pokus."
         }
       }
     },
     "do-not-track": {
       "description": "Automaticky blokovať všetky sledovače",
-      "menu": {
-        "blocker": "Blokovanie"
-      },
       "name": "Nesledovať",
-      "settings": {
-        "cache": "Ukladať blocklisty do vyrovnávacej pamäte",
-        "disable-default-lists": "Vypnúť predvolené zoznamy blokovaní"
-      },
       "dialog": {
         "reload": {
           "title": "Znovu načítať stránku",
@@ -687,97 +706,475 @@
           "detail": "Pravidlá siete sa aktualizujú bez reštartu aplikácie. Ak chcete úplne uplatniť zmeny filtrov stránky, znovu načítajte stránku. Prehrávanie môže byť prerušené. Neskôr môžete stránku znovu načítať.",
           "reload-now": "Znovu načítať stránku teraz"
         }
+      },
+      "menu": {
+        "title": "Nesledovať…",
+        "custom-enabled": "Používať vlastné zoznamy a pravidlá",
+        "no-files": "V priečinku s blokujúcimi zoznamami zatiaľ nie sú žiadne súbory",
+        "open-folder": "Otvoriť priečinok s blokujúcimi zoznamami"
+      },
+      "settings": {
+        "blocker": {
+          "label": "Profil",
+          "description": "Lite odstráni reklamy a prvky sledovania z údajov prehrávača. Balanced pridáva priložené zoznamy ochrany súkromia; strict navyše blokuje prehrávanie a behaviorálnu telemetriu.",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "Vyvážené",
+            "Strict": "Prísne"
+          }
+        },
+        "cache": {
+          "label": "Uchovávať zoznamy blokov v pamäti",
+          "description": "Blokovanie sa spustí okamžite po otvorení; zoznamy sa obnovujú na pozadí."
+        },
+        "additionalBlockLists": {
+          "label": "Dodatočné zoznamy blokov",
+          "description": "URL adresy ďalších zoznamov v syntaxi Adblock Plus / uBlock.",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "Zakázať predvolené zoznamy blokov",
+          "description": "Používať iba zoznamy zahrnuté v profile a vlastné zoznamy."
+        },
+        "skipAds": {
+          "label": "Preskočiť reklamy, ktoré sa aj tak prehrávajú",
+          "description": "Prejde cez ne v okamihu, stíšené, bez prerušenia skladby."
+        },
+        "cosmeticFilters": {
+          "label": "Kozmetické filtre",
+          "description": "Skrytie prvkov v zoznamoch; skripty môžu skrátiť začiatok skladieb.",
+          "options": {
+            "off": "Vypnuté",
+            "styles": "Skryť prvky",
+            "all": "Skryť prvky a spustiť skripty"
+          }
+        },
+        "customEnabled": {
+          "label": "Vlastné zoznamy a pravidlá",
+          "description": "Používať vlastné vzdialené zoznamy, pravidlá inline a miestne zoznamy nad rámec profilu."
+        },
+        "additionalBlockListRules": {
+          "label": "Pravidlá inline",
+          "description": "Jednotlivé pravidlá Adblock Plus / uBlock, jedno na každý záznam.",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "Zakázané miestne zoznamy blokov",
+          "description": "Názvy súborov v priečinku so zoznamami blokov, ktoré nie sú načítané.",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "Miestne zoznamy blokov…",
+          "description": "Vyberte, ktoré súbory v priečinku so zoznamami blokov sa majú načítať."
+        }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "message": "Ach! Ospravedlňujeme sa, sťahovanie sa nepodarilo…",
-            "title": "Chyba pri sťahovaní!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "detail": "({{playlistSize}} skladieb)",
-            "message": "Sťahovanie zoznamu {{playlistTitle}}",
-            "title": "Sťahovanie začalo"
-          }
-        },
         "feedback": {
-          "conversion-progress": "Konverzia: {{percent}}%",
-          "converting": "Konvertujem…",
-          "done": "Hotovo: {{filePath}}",
-          "download-info": "Sťahujem {{artist}} - {{title}} [{{videoId}}",
-          "download-progress": "Sťahovanie: {{percent}}%",
-          "downloading": "Sťahujem…",
-          "downloading-counter": "Sťahujem {{current}}/{{total}}…",
-          "downloading-playlist": "Sťahujem zoznam „{{playlistTitle}}“ - {{playlistSize}} skladieb ({{playlistId}})",
-          "error-while-downloading": "Chyba pri sťahovaní „{{author}} - {{title}}“: {{error}}",
           "folder-already-exists": "Priečinok {{playlistFolder}} už existuje",
-          "getting-playlist-info": "Získavanie informácií o zozname…",
-          "loading": "Načítavam…",
-          "playlist-has-only-one-song": "Zoznam obsahuje len jednu položku, ktorá sa stiahne priamo",
-          "playlist-id-not-found": "Nebolo nájdené žiadne ID zoznamu",
           "playlist-is-empty": "Zoznam je prázdny",
-          "playlist-is-mix-or-private": "Chyba pri získavaní informácií o zozname: uistite sa, že nejde o súkromný zoznam alebo zoznam „Pre Vás“\n\n{{error}}",
-          "preparing-file": "Pripravujem súbor…",
-          "saving": "Ukladám…",
-          "trying-to-get-playlist-id": "Snažím sa získať ID zoznam: {{playlistId}}",
-          "video-id-not-found": "Video nebolo nájdené",
-          "writing-id3": "Zapisujem ID3 značky…",
           "ffmpeg-missing": "FFmpeg sa nenašiel. Nainštalujte FFmpeg a uistite sa, že `ffmpeg` je vo vašej premennej PATH, aby ste mohli sťahovať v tomto formáte."
         }
       },
       "description": "Sťahuje MP3 / zdrojový zvuk priamo z rozhrania",
       "menu": {
-        "choose-download-folder": "Vyberte priečinok na sťahovanie",
-        "download-finish-settings": {
-          "label": "Stiahnuť po skončení",
-          "prompt": {
-            "last-percent": "Po x percentách",
-            "last-seconds": "Posledných x sekúnd",
-            "title": "Nastavte, kedy sa má stiahnuť"
-          },
-          "submenu": {
-            "advanced": "Rozšírené",
-            "enabled": "Povolené",
-            "mode": "Časový režim",
-            "percent": "Percent",
-            "seconds": "Sekundy"
-          }
-        },
         "download-playlist": "Stiahnuť zoznam",
-        "presets": "Predvoľby",
-        "skip-existing": "Preskočiť už existujúce súbory"
+        "download-album": "Stiahnuť album"
       },
       "name": "Sťahovač",
-      "renderer": {
-        "can-not-update-progress": "Nie je možné aktualizovať priebeh"
-      },
       "templates": {
         "button": "Stiahnuť"
       },
       "settings": {
-        "finish-folder": "Priečinok pre dokončené stiahnuté súbory",
-        "finish-folder-description": "Nechajte nevyplnené, aby sa použil priečinok na stiahnuté súbory vyššie."
+        "format": {
+          "label": "Formát",
+          "options": {
+            "mp3": "MP3 (najlepšia kompatibilita)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (najlepšia kvalita v pomere k veľkosti)",
+            "source": "Tak, ako sa streamuje (bez konverzie)",
+            "custom": "Vlastný"
+          }
+        },
+        "template": {
+          "label": "Názov súboru",
+          "description": "Šablóna výstupu yt-dlp, napr. %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "Umiestniť albumy a zoznamy prehrávania do vlastných priečinkov"
+        },
+        "skipExisting": {
+          "label": "Preskočiť skladby, ktoré už boli stiahnuté"
+        },
+        "squareCover": {
+          "label": "Orezať obal albumu do štvorca"
+        },
+        "autoDownload": {
+          "label": "Stiahnuť všetko, čo počúvam",
+          "description": "Ukladá každú skladbu krátko pred jej koncom."
+        },
+        "autoDownloadSeconds": {
+          "label": "…takto dlho pred koncom"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "Cesta k programu yt-dlp.",
+          "placeholder": "Nájdené automaticky"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "Cesta k ffmpeg alebo k jeho priečinku; yt-dlp ho potrebuje na konverziu zvuku.",
+          "placeholder": "Nájdené automaticky"
+        },
+        "downloadFolder": {
+          "label": "Priečinok na sťahovanie",
+          "description": "Nechajte prázdne pre priečinok Súbory na stiahnutie, napríklad pear-desktop.",
+          "placeholder": "Súbory na stiahnutie"
+        },
+        "playlistMaxItems": {
+          "label": "Najviac piesní na zozname prehrávania",
+          "description": "0 znamená žiadny limit."
+        },
+        "autoDownloadMode": {
+          "label": "Keď",
+          "options": {
+            "seconds": "Blízko konca",
+            "percent": "Po čiastočnom prehratí"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…po prehratí tohto množstva"
+        },
+        "autoDownloadFolder": {
+          "label": "Priečinok pre tieto súbory",
+          "description": "Nechajte prázdne, aby sa použil priečinok na sťahovanie.",
+          "placeholder": "Priečinok na sťahovanie"
+        },
+        "customArgs": {
+          "label": "Argumenty ffmpeg",
+          "description": "Odovzdajú sa programu ffmpeg pri konverzii, napr. -b:a 320k.",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "Rozšírenie",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis alebo wav; prázdna hodnota zachová formát streamovaného súboru.",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "Stiahnuť pomocou môjho účtu",
+          "description": "Umožňuje prístup sťahovaným súborom k súkromným zoznamom skladieb, obľúbeným skladbám a skladbám s vekovým obmedzením, rovnako ako pear-desktop."
+        },
+        "engine": {
+          "label": "Stiahnuť pomocou",
+          "description": "Vstavaný sťahovač nepotrebuje žiadny ďalší program; pri skladbách, ktoré nedokáže získať, prevezme úlohu yt-dlp. Prispôsobený formát vždy používa yt-dlp.",
+          "options": {
+            "auto": "Najprv vstavaný sťahovač, potom yt-dlp",
+            "yt-dlp": "Iba yt-dlp"
+          }
+        },
+        "lyrics": {
+          "label": "Pridať texty piesní do súborov",
+          "description": "Ak je to možné, používa poradie poskytovateľov z synced-lyrics a následne LRCLib. Texty pridáva iba vstavaný sťahovač."
+        },
+        "lyricsFile": {
+          "label": "Uložiť aj synchronizované texty ako súbor .lrc vedľa skladby"
+        },
+        "archive": {
+          "label": "…aj keď boli ich súbory premenované",
+          "description": "Pamätá si, ktoré súbory boli do priečinka stiahnuté podľa skladby, a zobrazuje ich tam v zozname (sťahovacia archíva yt-dlp)."
+        },
+        "replayGain": {
+          "label": "Pridať značky ReplayGain",
+          "description": "Meria hlasitosť každej skladby, aby ju prehrávače mohli vyrovnať; zvuk zostáva nezmenený. Podporované sú MP3 a Opus s vstavaným sťahovačom."
+        },
+        "notifyWhenHidden": {
+          "label": "Upozorniť ma po dokončení sťahovania, keď je okno skryté"
+        },
+        "offline": {
+          "label": "Prehrávať stiahnuté skladby offline",
+          "description": "Stránka Sťahovania vo vašej knižnici prehráva stiahnuté skladby bez internetu (skladby uložené vstavaným sťahovačom). Pri zapnutí tejto možnosti prestanú fungovať sťahovania Premium na samotnej stránke."
+        },
+        "exportFiles": {
+          "label": "Uložiť skladby do priečinka so sťahovaniami",
+          "description": "Keď je táto možnosť vypnutá, stiahnuté skladby zostávajú v aplikácii, kde ich stránka Sťahovania prehráva aj bez pripojenia k internetu, až kým ich neexportujete zo zoznamu Sťahovania. Skladby, ktoré dokáže získať iba yt-dlp, sa vždy uložia do priečinka."
+        },
+        "showButton": {
+          "label": "Zobraziť položku Sťahovania v bočnom paneli",
+          "description": "Vypnite túto možnosť, aby bol bočný panel prehľadný; kombinácia klávesov Ctrl/Cmd+J a ponuka aplikácie stále otvárajú Sťahovania."
+        },
+        "showPlayerButton": {
+          "label": "Zobraziť tlačidlo sťahovania v paneli prehrávača",
+          "description": "Vypnite túto možnosť, aby sa tlačidlo vedľa ovládacích prvkov prehrávača skrylo; sťahovanie však stále funguje cez ponuku aplikácie."
+        }
+      },
+      "errors": {
+        "starting": "sťahovač sa stále spúšťa",
+        "nothing-playing": "nič sa neprehráva",
+        "yt-dlp-not-found": "yt-dlp sa nenašiel na adrese „{{path}}“. Opravte jeho cestu v nastaveniach alebo ju vymažte, aby sa yt-dlp stiahol automaticky.",
+        "ffmpeg-broken": "yt-dlp nemôže použiť stiahnutý ffmpeg.",
+        "unsupported": "{{tool}} nemožno na tomto počítači stiahnuť automaticky. Nainštalujte si ho sami a nastavte jeho cestu v nastaveniach sťahovača.",
+        "install-failed": "Nepodarilo sa stiahnuť {{tool}} ({{error}}).",
+        "offline": "Skontrolujte pripojenie k internetu a skúste to znova.",
+        "manual": "Skúste to neskôr alebo si {{tool}} nainštalujte sami a nastavte jeho cestu v nastaveniach sťahovača.",
+        "ffmpeg-not-usable": "yt-dlp nemôže použiť ffmpeg na adrese „{{path}}“. Opravte jeho cestu v nastaveniach alebo ju vymažte.",
+        "update-missing": "yt-dlp ešte nie je stiahnutý; k tomu dochádza pri prvom použití.",
+        "update-external": "Tento yt-dlp je zo {{source}}; aktualizujte ho rovnakým spôsobom, akým bol nainštalovaný."
+      },
+      "setup": {
+        "extracting": "Rozbaľuje sa {{tool}}…",
+        "verifying": "Kontroluje sa {{tool}}…",
+        "downloading": "Sťahuje sa {{tool}}… {{percent}}%",
+        "toast": "Sťahuje sa {{tool}}, ktorý je potrebný na uloženie skladieb. K tomu dochádza iba raz.",
+        "both-missing": "yt-dlp a ffmpeg nie sú nainštalované; pri prvom stiahnutí piesne sa stiahnu.",
+        "missing": "{{tool}} nie je nainštalovaný; pri prvom stiahnutí piesne sa stiahne.",
+        "source-configured": "nastavené v nastaveniach",
+        "source-system": "nainštalované na tomto počítači",
+        "source-managed": "stiahnuté automaticky",
+        "ready": "Používa sa yt-dlp {{version}} ({{ytDlpSource}}) a ffmpeg ({{ffmpegSource}}).",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "vstavaný ffmpeg",
+        "fallback-ready": "yt-dlp ({{source}}) prevezme prevádzku, ak to zlyhá",
+        "fallback-missing": "yt-dlp sa stiahne, ak to zlyhá",
+        "ready-built-in": "Stiahnutie pomocou vstavaného sťahovača, konverzia pomocou {{converter}}; {{fallback}}."
+      },
+      "progress": {
+        "converting": "Konverzia „{{title}}“ – {{percent}}%",
+        "starting": "Spúšťanie „{{title}}“",
+        "downloading": "Sťahovanie „{{title}}“ – {{percent}}%",
+        "queued": "{{count}} ďalších v rade"
+      },
+      "toast": {
+        "queued": "„{{title}}“ je v rade",
+        "cannot-download": "Nemožno stiahnuť: {{error}}",
+        "nothing-playing": "Prehrajte niečo, aby ste to mohli stiahnuť",
+        "cancelled": "Stiahnutie bolo zrušené",
+        "failed": "Stiahnutie zlyhalo: {{error}}",
+        "saved-many": "Uložené {{count}} piesne z „{{title}}“",
+        "saved": "Uložené „{{title}}“",
+        "show": "Zobraziť",
+        "downloads": "Stiahnutia",
+        "cannot-export": "Nemožno uložiť do priečinka: {{error}}"
+      },
+      "labels": {
+        "album": "album",
+        "playlist": "zoznam skladieb"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "Otvoriť priečinok so stiahnutými súbormi"
+        },
+        "updateYtDlp": {
+          "label": "Aktualizovať yt-dlp",
+          "description": "Teraz skontroluje, či je k dispozícii novšia verzia yt-dlp (keď ho stiahnutie dokončí)."
+        },
+        "cancel": {
+          "label": "Zrušiť všetky sťahovania"
+        },
+        "openDownloads": {
+          "label": "Zobraziť sťahovania"
+        },
+        "chooseFolder": {
+          "label": "Vybrať priečinok na sťahovanie",
+          "description": "Namiesto zadania cesty sa zobrazí výber priečinka."
+        },
+        "chooseFinishFolder": {
+          "label": "Vybrať priečinok na automatické sťahovania",
+          "description": "Namiesto zadania cesty sa zobrazí výber priečinka, do ktorého sa automaticky sťahujú súbory."
+        }
+      },
+      "downloads": "Stiahnutia",
+      "popover": {
+        "show": "Zobraziť v priečinku",
+        "time": {
+          "seconds": "{{count}} s",
+          "minutes": "{{count}} min",
+          "hours": "{{hours}} h {{minutes}} min"
+        },
+        "exporting": "Ukladá sa do priečinka na sťahovanie…",
+        "export": "Uložiť do priečinka na sťahovanie"
+      },
+      "page": {
+        "queue": "Front sťahovania"
+      },
+      "queue": {
+        "count": "{{done}} z {{total}}",
+        "waiting": "Čaká sa",
+        "downloading": "Sťahuje sa",
+        "paused": "Zastavené",
+        "cancelled": "Sťahovanie zrušené",
+        "failed": "Sťahovanie zlyhalo",
+        "all-done": "Všetky súbory boli stiahnuté",
+        "empty": "Zatiaľ sa nič nestiahlo",
+        "failed-count": "{{count}} zlyhalo",
+        "waiting-count": "{{count}} ďalších je vo fronte",
+        "view-all": "Zobraziť všetky",
+        "resume-all": "Obnoviť všetky",
+        "pause-all": "Zastaviť všetky",
+        "resume": "Obnoviť",
+        "pause": "Zastaviť",
+        "dismiss": "Zatvoriť",
+        "collapse": "Skryť súbory na stiahnutie",
+        "expand": "Zobraziť súbory na stiahnutie",
+        "open-folder": "Otvoriť priečinok",
+        "legend": {
+          "download": "Stiahnuť",
+          "convert": "Dokončujúca spracovanie"
+        },
+        "retry-failed": "Skúsiť znova",
+        "resume-hint": "Obnoviť pokračovanie",
+        "saved-one": "1 skladba uložená",
+        "saved-many": "{{count}} skladieb uložených",
+        "starting": "Spúšťam",
+        "converting": "Konvertujem",
+        "left": "{{time}} zostáva",
+        "cancelled-short": "Zrušené",
+        "failed-short": "Zlyhalo",
+        "retry": "Skúsiť znova",
+        "remove": "Odstrániť",
+        "cancel": "Zrušiť",
+        "album": "Album",
+        "playlist": "Zoznam skladieb",
+        "finished": "{{count}} dokončených",
+        "hide": "Skryť",
+        "show-finished": "Zobraziť",
+        "clear": "Vymazať",
+        "in-app": "V aplikácii",
+        "cancel-list": "Zrušiť „{{title}}“",
+        "downloading-title": "Sťahovanie {{title}}"
       }
     },
     "equalizer": {
       "description": "Pridáva ekvalizér do prehrávača",
       "menu": {
         "presets": {
-          "label": "Predvoľby",
           "list": {
             "bass-booster": "Zosilňovač basov"
           }
-        }
+        },
+        "bypass": "Obísť ekvalizér"
       },
-      "name": "Ekvalizér"
+      "name": "Ekvalizér",
+      "settings": {
+        "preset": {
+          "label": "Prednastavenie"
+        },
+        "preamp": {
+          "label": "Predzosilňovač (staršia verzia)"
+        },
+        "band32": {
+          "label": "32 Hz (staršia verzia)"
+        },
+        "band64": {
+          "label": "64 Hz (staršia verzia)"
+        },
+        "band125": {
+          "label": "125 Hz (staršia verzia)"
+        },
+        "band250": {
+          "label": "250 Hz (staršia verzia)"
+        },
+        "band500": {
+          "label": "500 Hz (staršia verzia)"
+        },
+        "band1000": {
+          "label": "1 kHz (staršia verzia)"
+        },
+        "band2000": {
+          "label": "2 kHz (staršia verzia)"
+        },
+        "band4000": {
+          "label": "4 kHz (staršia verzia)"
+        },
+        "band8000": {
+          "label": "8 kHz (staršia verzia)"
+        },
+        "band16000": {
+          "label": "16 kHz (staršia verzia)"
+        },
+        "filters": {
+          "label": "Dodatočné filtre (pokročilé)",
+          "description": "JSON zoznam biquadových filtrov pridaných paralelne k pásmam, ako to robil pear-desktop, napr. [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "Použité",
+        "band-reset": "Obnoviť pásmo:",
+        "confirm-delete": "Odstrániť túto prednastavenú hodnotu?",
+        "confirm-replace": "Prednastavená hodnota s týmto názvom už existuje. Nahradíte ju?",
+        "curve-help": "Ťahaním: frekvencia / zosilnenie · Ťahaním so stlačeným Shift: Q · Dvojitým kliknutím: obnoviť pásmo",
+        "curve-label": "Náhľad krivky ekvalizéra",
+        "custom": "Vlastné",
+        "delete": "Odstrániť prednastavenú hodnotu",
+        "deleted": "Odstránená prednastavená hodnota:",
+        "export": "Exportovať",
+        "exported": "Prednastavené hodnoty boli exportované.",
+        "flat": "Ploché",
+        "frequency": "Frekvencia",
+        "gain": "Zosilnenie",
+        "gain-number": "Hodnota zosilnenia",
+        "gains-reset": "Zosilnenie všetkých pásiem bolo obnovené.",
+        "high-shelf": "Vysoký regál",
+        "import": "Importovať",
+        "import-empty": "Súbor neobsahoval žiadne platné prednastavené hodnoty.",
+        "import-error": "Nedá sa prečítať tento súbor predvolieb.",
+        "imported": "Importované predvoľby:",
+        "low-shelf": "Nízka polica",
+        "name-exists": "Predvoľba s takýmto názvom už existuje.",
+        "name-required": "Zadajte názov predvoľby.",
+        "output-gain": "Výstupné zosilnenie",
+        "peaking": "Špičkové zosilnenie",
+        "preset-name": "Názov predvoľby",
+        "preset-name-placeholder": "napr. Moje slúchadlá",
+        "q": "Q / šírka pásma",
+        "recent": "Nedávne",
+        "rename": "Prepomenúť",
+        "renamed": "Prepomenutá predvoľba:",
+        "reset-band": "Obnoviť pásmo",
+        "reset-done": "Ekvalizér sa obnoví na plochý režim.",
+        "reset-eq": "Obnoviť EQ",
+        "reset-gains": "Obnoviť zosilnenia",
+        "reserved-name": "Tento názov je vyhradený pre vstavanú predvoľbu.",
+        "save-current": "Uložiť aktuálnu",
+        "saved": "Uložená predvoľba:",
+        "select-user-preset": "Najprv vyberte jeden z uložených prednastavení.",
+        "bypass": {
+          "label": "Obísť",
+          "description": "Prepustí zvuk bez zmien, pričom zachová vaše nastavenia."
+        },
+        "outputGainDb": {
+          "label": "Zosilnenie výstupu",
+          "description": "Úprava po filtroch v dB. Znížte ju, aby ste predišli skresleniu pri zosilňovaní pásiem."
+        },
+        "bands": {
+          "label": "Pásma"
+        },
+        "recentPresets": {
+          "label": "Nedávne prednastavenia"
+        },
+        "userPresets": {
+          "label": "Používateľské prednastavenia"
+        },
+        "output-gain-number": "Zosilnenie výstupu v decibeloch",
+        "close": "Zatvoriť ekvalizér",
+        "presets-full": "Môžete uložiť až {{max}} prednastavení.",
+        "export-empty": "Zatiaľ nie sú k dispozícii žiadne prednastavenia na export.",
+        "import-full": "Nie je miesto pre ďalšie prednastavenia.",
+        "low-pass": "Nízko-prepustný filter",
+        "high-pass": "Vysoko-prepustný filter",
+        "band-pass": "Pásmovo-prepustný filter",
+        "notch": "Notchový filter",
+        "all-pass": "Všeprepustný filter",
+        "type": "Typ"
+      },
+      "actions": {
+        "open": {
+          "label": "Otvoriť ekvalizér",
+          "description": "Upravte krivku a pásma a spravujte prednastavenia."
+        }
+      }
     },
     "exponential-volume": {
       "description": "Zmení slider hlasitosti na exponenciálny, aby bolo ľahšie vybrať nižšiu hlasitosť.",
@@ -785,24 +1182,26 @@
     },
     "in-app-menu": {
       "description": "Dodáva lištám ponúk elegantný, tmavý alebo farebný vzhľad albumu",
+      "name": "Aplikačné menu",
       "menu": {
-        "hide-dom-window-controls": "Skryť ovládacie prvky DOM"
+        "application-menu": "Ďalšie možnosti aplikácie"
       },
-      "name": "Aplikačné menu"
+      "settings": {
+        "windowControls": {
+          "label": "Zobraziť tlačidlá okna",
+          "description": "Na Linuxe minimalizuje, maximalizuje a zatvára okno. Vypnite túto možnosť, ak váš správca okien poskytuje vlastné tlačidlá."
+        }
+      },
+      "window": {
+        "maximize": "Maximalizovať",
+        "minimize": "Minimalizovať",
+        "close": "Zatvoriť",
+        "restore": "Obnoviť"
+      }
     },
     "lumiastream": {
       "description": "Pridáva Lumia Stream podporu",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Pridáva podporu textov pre väčšinu piesní",
-      "menu": {
-        "romanized-lyrics": "Romanizované texty piesní"
-      },
-      "name": "Texty Genius",
-      "renderer": {
-        "fetched-lyrics": "Načítané texty piesní pre Genius"
-      }
     },
     "music-together": {
       "description": "Zdieľajte zoznam s ostatnými. Keď hostiteľ prehrá skladbu, všetci ostatní budú počuť tú istú skladbu",
@@ -829,7 +1228,6 @@
         },
         "set-permission": "Povolenie na kontrolu zmien",
         "status": {
-          "disconnected": "Odpojené",
           "guest": "Pripojený ako hosť",
           "host": "Pripojený ako hostiteľ"
         },
@@ -874,7 +1272,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Nepodarilo sa pridať skladbu",
         "closed": "Music Together ukončené",
         "disconnected": "Music Together odpojené",
         "host-failed": "Nepodarilo sa hosťovať Music Together",
@@ -883,12 +1280,36 @@
         "join-failed": "Nepodarilo sa pripojiť k Music Together",
         "joined": "Pripojený k Music Together",
         "permission-changed": "Povolenie Music Together zmenené na „{{permission}}“",
-        "remove-song-failed": "Nepodarilo sa odstrániť skladbu",
         "user-connected": "{{name}} sa pripojil k Music Together",
         "user-disconnected": "{{name}} opustil Music Together",
         "diagnostics-copied": "Súhrn diagnostiky bol skopírovaný do schránky",
         "diagnostics-copy-failed": "Nepodarilo sa skopírovať súhrn diagnostiky",
         "diagnostics-running": "Počkajte, kým sa dokončí test pripojenia"
+      },
+      "settings": {
+        "displayName": {
+          "label": "Vaše meno",
+          "description": "Zobrazuje sa ostatným počas relácie, ak nie ste prihlásení; po prihlásení sa zobrazuje názov vášho účtu.",
+          "placeholder": "Host 1234"
+        },
+        "defaultPermission": {
+          "label": "Čo môžu hostia robiť",
+          "description": "Predvolená hodnota pre nové relácie; môžete ju kedykoľvek zmeniť počas hostenia.",
+          "options": {
+            "host-only": "Len počúvať",
+            "playlist": "Zmeniť poradie skladieb",
+            "all": "Plná kontrola"
+          }
+        },
+        "iceServers": {
+          "label": "Servery STUN a TURN",
+          "description": "Jeden na riadok: `stun:host:port`, alebo `turn:host:port|username|credential` pre relé. Používa sa pre nové relácie a testovanie pripojenia."
+        }
+      },
+      "ui": {
+        "close": "Zatvoriť",
+        "join": "Pripojiť sa",
+        "cancel": "Zrušiť"
       }
     },
     "navigation": {
@@ -900,6 +1321,16 @@
         },
         "forward": {
           "title": "Prejsť na nasledujúcu stránku"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "Umiestnenie",
+          "description": "Kde sa nachádzajú tlačidlá späť a ďalej. pear-desktop ich umiestnilo napravo od horného panela.",
+          "options": {
+            "left": "Horný panel, ľavo",
+            "right": "Horný panel, pravo"
+          }
         }
       }
     },
@@ -922,9 +1353,64 @@
         },
         "priority": "Priorita oznámenia",
         "toast-style": "Štýl toastu",
-        "unpause-notification": "Zobraziť upozornenie pri obnovení"
+        "unpause-notification": "Zobraziť upozornenie pri obnovení",
+        "title": "Oznámenia…"
       },
-      "name": "Upozornenia"
+      "name": "Upozornenia",
+      "settings": {
+        "unpauseNotification": {
+          "label": "Oznámiť aj po obnovení"
+        },
+        "urgency": {
+          "label": "Priorita",
+          "description": "Len Linux: aký výrazne ju plocha zobrazuje.",
+          "options": {
+            "low": "Nízka",
+            "normal": "Normálna",
+            "critical": "Vysoká"
+          }
+        },
+        "interactive": {
+          "label": "Tlačidlá prehrávania",
+          "description": "Windows a macOS: tlačidlá predchádzajúce, prehrávanie/pauza a ďalšie v oznámení."
+        },
+        "refreshOnPlayPause": {
+          "label": "Aktualizovať po prehratí/pauze z oznámenia",
+          "description": "Po použití tlačidla prehrávania/pauzy ho znova zobraziť s opačným tlačidlom."
+        },
+        "toastStyle": {
+          "label": "Štýl toastu",
+          "description": "Ako vyzerá oznámenie s tlačidlami.",
+          "options": {
+            "logo": "Logo",
+            "banner_centered_top": "BANNER Uprostred hornej časti",
+            "hero": "Hrdina",
+            "banner_top_custom": "Prispôsobený horný banner",
+            "banner_centered_bottom": "Uprostred umiestnený dolný banner",
+            "banner_bottom": "Dolný banner",
+            "legacy": "Klasický režim"
+          }
+        },
+        "trayControls": {
+          "label": "Otvárajte a zatvárajte ho z systémového panela",
+          "description": "Kliknutím na ikonu v systémovom paneli sa upozornenie zobrazí alebo skryje; dvojitým kliknutím sa zobrazí alebo skryje okno."
+        },
+        "hoverControls": {
+          "label": "Miniprehrávač pri najazdení kurzora na systémový panel",
+          "description": "Najazdite kurzorom na ikonu v systémovom paneli, aby ste videli obal a ovládanie pre prechod na predchádzajúcu skladbu, prehratie/pozastavenie a prechod na nasledujúcu skladbu."
+        },
+        "hideButtonText": {
+          "label": "Skryť text tlačidiel",
+          "description": "Windows: zobrazujte iba ikony na tlačidlách upozornenia."
+        }
+      },
+      "playing": "Prehráva sa",
+      "buttons": {
+        "previous": "Predchádzajúca",
+        "play": "Prehrať",
+        "pause": "Pozastaviť",
+        "next": "Nasledujúca"
+      }
     },
     "performance-improvement": {
       "description": "Zlepšite výkon povolením experimentálnych skriptov",
@@ -935,25 +1421,11 @@
       "menu": {
         "always-on-top": "Vždy na vrchu",
         "hotkey": {
-          "label": "Klávesová skratka",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "Klávesová skratka"
-            },
-            "label": "Vyberte klávesovú skratku pre prepínanie obraz v obraze",
-            "title": "Obraz v obraze klávesová skratka"
-          }
+          "label": "Klávesová skratka"
         },
         "save-window-position": "Uložiť pozíciu okna",
         "save-window-size": "Uložiť veľkosť okna",
-        "use-native-pip": "Použiť natívne PiP prehliadača",
-        "prompt": {
-          "title": "Obraz v obraze",
-          "label": "Nastavte klávesovú skratku pre obraz v obraze",
-          "keybind-options": {
-            "hotkey": "Klávesová skratka na prepnutie obrazu v obraze"
-          }
-        }
+        "use-native-pip": "Použiť natívne PiP prehliadača"
       },
       "name": "Obraz v obraze",
       "templates": {
@@ -961,10 +1433,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "Klávesová skratka"
+          "label": "Klávesová skratka",
+          "description": "Funguje aj počas zaostrenia na okno."
         },
         "useNativePiP": {
-          "label": "Použiť natívne PiP prehliadača"
+          "label": "Použiť natívne PiP prehliadača",
+          "description": "Zobrazí sa iba video. Vypnite túto možnosť, aby sa zmenšilo celé okno vrátane ovládania."
         },
         "alwaysOnTop": {
           "label": "Vždy na vrchu"
@@ -980,42 +1454,31 @@
     "playback-speed": {
       "description": "Počúvajte rýchlo, počúvajte pomaly! Pridáva slider, ktorý ovláda rýchlosť skladby",
       "name": "Rýchlosť prehrávania",
-      "templates": {
-        "button": "Rýchlosť"
-      },
       "menu": {
         "no-preserves-pitch": "Vypnúť zachovanie výšky tónu"
-      }
+      },
+      "settings": {
+        "speed": {
+          "label": "Rýchlosť"
+        },
+        "preservePitch": {
+          "label": "Zachovať tóninu",
+          "description": "Vypnuté: rýchlejšie zvuky sú vyššie, ako na gramofónovej platni."
+        }
+      },
+      "title": "Rýchlosť prehrávania"
     },
     "precise-volume": {
       "description": "Presne ovládajte hlasitosť pomocou kolieska myši/klávesových skratiek, s vlastným HUD a prispôsobiteľnými krokmi hlasitosti",
       "menu": {
         "arrows-shortcuts": "Ovládanie pomocou šípok",
-        "custom-volume-steps": "Nastavenie vlastných krokov hlasitosti",
-        "global-shortcuts": "Globálne klávesové skratky"
+        "open": "Nastavenia hlasitosti…"
       },
       "name": "Presná hlasitosť",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "Znížiť hlasitosť",
-            "increase": "Zvýšiť hlasitosť"
-          },
-          "label": "Vybrať globálne klávesové skratky:",
-          "title": "Globálne klávesové skratky pre hlasitosť"
-        },
-        "volume-steps": {
-          "label": "Vybrať kroky zvýšenia/zníženia hlasitosti",
-          "title": "Kroky hlasitosti"
-        }
-      },
       "settings": {
         "steps": {
           "label": "Krok hlasitosti"
         },
-        "arrows-shortcut": "Klávesové skratky so šípkami",
-        "shortcut-up": "Globálna skratka: zvýšiť hlasitosť",
-        "shortcut-down": "Globálna skratka: znížiť hlasitosť",
         "arrowsShortcut": {
           "label": "Klávesové skratky so šípkami"
         },
@@ -1024,25 +1487,30 @@
         },
         "volumeDown": {
           "label": "Globálna skratka: znížiť hlasitosť"
+        },
+        "wheel": {
+          "label": "Prejdite prstom po prehrávači a zmeníte hlasitosť"
+        },
+        "showHud": {
+          "label": "Zobraziť hlasitosť počas jej zmeny"
+        },
+        "savedVolume": {
+          "label": "Uložená hlasitosť"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "Aktuálna kvalita: {{quality}}",
-            "message": "Výber kvality videa:",
-            "title": "Výber kvality videa"
-          }
-        }
-      },
       "description": "Povoľuje zmenu kvality videa pomocou tlačidla na prekrytí videa",
       "name": "Menič kvality videa",
       "renderer": {
         "quality-settings-button": {
           "label": "Otvoriť menič kvality prehrávača"
         }
+      },
+      "popover": {
+        "heading": "Kvalita",
+        "auto": "Automaticky",
+        "unavailable": "Nie je k dispozícii pre túto skladbu"
       }
     },
     "scrobbler": {
@@ -1050,80 +1518,93 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "Nepodarilo sa autentifikovať s Last.fm\nSkryť vyskakovacie okno do ďalšieho reštartu.",
             "title": "Autentifikácia zlyhala"
+          },
+          "not-authorized": {
+            "message": "Pear Desktop nebol autorizovaný na Last.fm",
+            "detail": "Scrobbling na Last.fm zostane vypnutý, kým ho neautorizujete. Vypnite a znova zapnite možnosť Last.fm, aby ste to skúsili znova."
           }
-        },
-        "invalid-regex": {
-          "title": "Neplatný regulárny výraz",
-          "message": "Regulárny výraz na riadku {{line}} je neplatný: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "Last.fm API Nastavenia"
-        },
-        "listenbrainz": {
-          "token": "Vložiť ListenBrainz používateľský token",
-          "api-root": "URL API ListenBrainz"
-        },
         "scrobble-alternative-artist": "Použiť alternatívnych umelcov",
         "scrobble-alternative-title": "Použiť alternatívne názvy",
         "scrobble-other-media": "Scrobble iných médií",
         "regex-filters": "Filtre regulárnych výrazov",
         "use-musicbrainz": "Použiť MusicBrainz na opravu metadát",
-        "musicbrainz-email": "Kontaktný e-mail MusicBrainz"
+        "musicbrainz-email": "Kontaktný e-mail MusicBrainz",
+        "toggle-lastfm": "Prepnúť Last.fm",
+        "toggle-listenbrainz": "Prepnúť ListenBrainz",
+        "open-settings": "Nastavenia scrobblera"
       },
       "name": "Posuvník",
-      "prompt": {
-        "lastfm": {
-          "api-key": "Last.fm API kľúč",
-          "api-secret": "Last.fm API tajomstvo"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "Vlož svoj ListenBrainz používateľský token:",
-            "title": "ListenBrainz token"
-          },
-          "api-root": {
-            "label": "Zadajte základnú URL API:",
-            "title": "URL API ListenBrainz"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "Zadajte jeden regulárny výraz na riadok:"
-        },
-        "musicbrainz-email": {
-          "title": "Kontaktný e-mail MusicBrainz",
-          "label": "Zadajte e-mail pre API MusicBrainz:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "URL API Last.fm",
-        "musicbrainz-email-description": "Používa sa ako kontaktný údaj pre API MusicBrainz; vyžaduje sa na opravu metadát MusicBrainz"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "Zapnutím sa otvorí okno Last.fm na autorizáciu Pear Desktop."
+        },
+        "lastfmSessionKey": {
+          "label": "Sesia Last.fm",
+          "description": "Vyplní sa po autorizácii. Vymažte ju, ak sa chcete autorizovať znova (napríklad s iným účtom)."
+        },
+        "lastfmApiKey": {
+          "label": "Kľúč API Last.fm"
+        },
+        "lastfmSecret": {
+          "label": "Tajný kľúč API Last.fm"
+        },
+        "lastfmApiRoot": {
+          "label": "Koreň API Last.fm"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "Token používateľa ListenBrainz",
+          "description": "Z listenbrainz.org/settings."
+        },
+        "listenbrainzApiRoot": {
+          "label": "Koreň API ListenBrainz",
+          "description": "Nahraďte ho kompatibilným serverom s vlastným hosťovaním."
+        },
+        "scrobbleOtherMedia": {
+          "label": "Skrobovať aj iné videá",
+          "description": "Skrobovať aj podcasty a nahrávky používateľov, nielen piesne a oficiálne hudobné videá."
+        },
+        "alternativeTitles": {
+          "label": "Používať alternatívne názvy",
+          "description": "Uprednostňovať alternatívny názov z \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063, ak je k dispozícii (napr. názvy podľa pôvodného scenára)."
+        },
+        "alternativeArtist": {
+          "label": "Používať kanonického interpreta",
+          "description": "Uprednostňovať prvý tag skladby ako interpreta (napr. „DECO*27“ namiesto „DECO*27 & marasy“)."
+        },
+        "customRegexFilters": {
+          "label": "Filtre názvu a interpreta",
+          "description": "Pred skrobovaním sa z názvu aj interpreta odstránia regulárne výrazy. Výraz, ktorý sa nedá skompilovať, sa preskočí."
+        },
+        "useMusicBrainz": {
+          "label": "Overiť pomocou MusicBrainz",
+          "description": "Vyhľadať pieseň v MusicBrainz a skrobovať jej názov a interpreta. Výsledky sa uchovávajú v vyrovnávacej pamäti; pomalý server nikdy nezadrží skrobovanie na dlhý čas."
+        },
+        "musicBrainzEmail": {
+          "label": "Kontaktný e-mail MusicBrainz",
+          "description": "MusicBrainz žiada používateľov API, aby sa identifikovali kontaktnou adresou.",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "Autorizovať Pear Desktop na Last.fm"
       }
     },
     "shortcuts": {
       "description": "Povoľuje nastaviť globálne klávesové skratky pre prehrávanie (Prehrať/Pozastaviť/Ďalšie/Predošlé) a vypínať media OSD prepisovaním media kľúčov, zapne Ctrl/CMD + F pre vyhľadávanie, zapne Linux MPRIS podporu pre media kľúče a vlastné klávesové skratky pre pokročilých používateľov",
       "menu": {
-        "override-media-keys": "Prepísať Media Kľúče",
         "set-keybinds": "Globálne ovládanie skladieb"
       },
       "name": "Skratky (& MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "Ďalšia",
-            "play-pause": "Prehrať / Pauza",
-            "previous": "Predošlá"
-          },
-          "label": "Zvoliť globálne klávesové skratky na ovládanie skladieb:",
-          "title": "Globálne priradenia kláves"
-        }
-      },
       "settings": {
-        "global-keybinds": "Globálne klávesové skratky (fungujú v celej aplikácii)",
-        "local-keybinds": "Lokálne klávesové skratky (len keď je okno aktívne)",
         "playPause": {
           "label": "Prehrať / Pauza"
         },
@@ -1143,19 +1624,39 @@
           "label": "Predošlá"
         },
         "overrideMediaKeys": {
-          "label": "Prepísať Media Kľúče"
+          "label": "Prepísať Media Kľúče",
+          "description": "Prehrávanie/pauza; klávesy pre ďalšiu a predchádzajúcu skladbu ovládajú túto aplikáciu aj vtedy, keď by ich zachytil iný prehrávač."
+        },
+        "volumeUp": {
+          "label": "Zvýšiť hlasitosť"
+        },
+        "volumeDown": {
+          "label": "Znížiť hlasitosť"
+        },
+        "like": {
+          "label": "Páči sa mi aktuálna skladba"
+        },
+        "showWindow": {
+          "label": "Zobraziť okno"
+        },
+        "dislike": {
+          "label": "Nepáči sa mi aktuálna skladba"
+        },
+        "localLike": {
+          "label": "Páči sa mi aktuálna skladba"
+        },
+        "localDislike": {
+          "label": "Nepáči sa mi aktuálna skladba"
         }
+      },
+      "status": {
+        "not-registered": "Nebolo možné zaregistrovať {{keys}} (neplatné alebo používané inou aplikáciou)"
       }
-    },
-    "skip-disliked-songs": {
-      "description": "Preskakuje skladby označené Nepáči sa",
-      "name": "Preskakovať skladby označené Nepáči sa"
     },
     "skip-silences": {
       "description": "Automaticky preskakovať tiché časti v hudbe",
       "name": "Preskakuj tiché časti",
       "settings": {
-        "only-skip-beginning": "Preskakovať ticho len na začiatku skladby",
         "onlySkipBeginning": {
           "label": "Preskakovať ticho len na začiatku skladby"
         }
@@ -1165,7 +1666,6 @@
       "description": "Automaticky preskakuje nehudbné časti ako intro/outro, alebo tie časti videoklipov v ktorých nehrá hudba",
       "name": "Sponzorský blok",
       "settings": {
-        "categories": "Segmenty na preskočenie",
         "category": {
           "sponsor": "Sponzor",
           "intro": "Úvod",
@@ -1174,27 +1674,45 @@
           "selfpromo": "Vlastná propagácia",
           "music_offtopic": "Časť bez hudby"
         },
-        "api-url": "URL API",
         "sponsor": {
-          "label": "Sponzor"
+          "label": "Sponzor",
+          "description": "Platené reklamy."
         },
         "intro": {
-          "label": "Úvod"
+          "label": "Úvod",
+          "description": "Prestávky a úvodné animácie."
         },
         "outro": {
-          "label": "Záver"
+          "label": "Záver",
+          "description": "Záverečné karty a titulky."
         },
         "interaction": {
-          "label": "Pripomienka interakcie"
+          "label": "Pripomienka interakcie",
+          "description": "„Páči sa mi a odber“."
         },
         "selfpromo": {
-          "label": "Vlastná propagácia"
+          "label": "Vlastná propagácia",
+          "description": "Merch, dary a zmienky."
         },
         "music_offtopic": {
-          "label": "Časť bez hudby"
+          "label": "Časť bez hudby",
+          "description": "Reči, scénky a úvody v hudobných videách."
         },
         "apiURL": {
-          "label": "URL API"
+          "label": "URL API",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "Ukážky a zhrnutia",
+          "description": "Ukážky toho, čo príde ďalej."
+        },
+        "filler": {
+          "label": "Nevýznamné odbočky",
+          "description": "Vtípky mimo témy a odbočky."
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "Zobraziť úseky na lište priebehu",
+          "description": "Maľuje načítané segmenty na lište prechodu, pričom každý má farbu podľa kategórie."
         }
       }
     },
@@ -1205,217 +1723,6 @@
         "not-found": "⚠️Pre túto skladbu nebol nájdený žiadny text."
       },
       "menu": {
-        "convert-chinese-character": {
-          "label": "Konvertovať čínske znaky",
-          "submenu": {
-            "disabled": {
-              "label": "Vypnuté",
-              "tooltip": "Zakázať zmenu Čínskych znakov"
-            },
-            "simplified-to-traditional": {
-              "label": "Zjednodušená na tradičnú",
-              "tooltip": "Konvertovať Zjednodušenú čínštinu na Tradičnú čínštinu"
-            },
-            "traditional-to-simplified": {
-              "label": "Tradičná na Zjednodušenú",
-              "tooltip": "Konvertovať Tradičnú čínštinu na Zjednodušenú čínštinu"
-            }
-          },
-          "tooltip": "Konvertovať Čínsky znak na Tradičný alebo Zjednodušený"
-        },
-        "default-text-string": {
-          "label": "Predvolený znak medzi časťami textu",
-          "tooltip": "Vyberte predvolený znak na použitie pre medzeru medzi textami"
-        },
-        "line-effect": {
-          "label": "Čiarový efekt",
-          "submenu": {
-            "fancy": {
-              "label": "Luxusné",
-              "tooltip": "Použi veľké, aplikačné efekty na aktuálny riadok"
-            },
-            "focus": {
-              "label": "Zameranie",
-              "tooltip": "Urob len aktuálny riadok biely"
-            },
-            "offset": {
-              "label": "Offset",
-              "tooltip": "Offset na pravej strane aktuálneho riadku"
-            },
-            "scale": {
-              "label": "Mierka",
-              "tooltip": "Zväčšiť konkrétny riadok"
-            }
-          },
-          "tooltip": "Vyber efekt pre aktuálny riadok"
-        },
-        "precise-timing": {
-          "label": "Dokonale synchronizovať text piesne",
-          "tooltip": "Vypočítaj na presnú milisekundu zobrazenie ďalšieho riadku (môže mať menší vplyv na výkon)"
-        },
-        "preferred-provider": {
-          "label": "Preferovaný Poskytovateľ",
-          "none": {
-            "label": "Žiadne",
-            "tooltip": "Žiadny preferovaný poskytovateľ"
-          },
-          "tooltip": "Vybrať predvoleného poskytovateľa"
-        },
-        "romanization": {
-          "label": "prepísať texty do latinky",
-          "tooltip": "Ak sú texty v inom jazyku, skúste zobraziť verziu latinky."
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "Zobraziť texty, aj keď sú nepresné",
-          "tooltip": "Ak nie je nájdená pieseň, plugin sa opäť posnaží s iným vyhľadávaním.\nVýsledok z druhého pokusu nemusí byť presný."
-        },
-        "show-time-codes": {
-          "label": "Zobraziť časové značky",
-          "tooltip": "Zobraziť časové kódy vedľa textov"
-        },
-        "lyrics-font-size": {
-          "label": "Veľkosť písma textov",
-          "submenu": {
-            "large": {
-              "label": "Veľké",
-              "tooltip": "Použiť pôvodnú väčšiu veľkosť textov"
-            },
-            "medium": {
-              "label": "Stredné",
-              "tooltip": "Použiť vyváženú veľkosť textov"
-            },
-            "small": {
-              "label": "Malé",
-              "tooltip": "Použiť kompaktnejšiu veľkosť textov"
-            }
-          },
-          "tooltip": "Vyberte, aké veľké majú byť texty piesní"
-        },
-        "translation": {
-          "clear-cache": {
-            "label": "Vymazať vyrovnávaciu pamäť prekladov",
-            "tooltip": "Odstrániť všetky uložené preklady z disku."
-          },
-          "configure": {
-            "label": "Konfigurovať API kľúč a model...",
-            "tooltip": "Nastaviť možnosti prekladu špecifické pre poskytovateľa."
-          },
-          "enabled": {
-            "label": "Povoliť preklad",
-            "tooltip": "Zobraziť preložený riadok pod každým pôvodným riadkom textu."
-          },
-          "label": "Preklad textov",
-          "provider": {
-            "label": "Poskytovateľ",
-            "tooltip": "Ktorú službu použiť na preklad."
-          },
-          "providers": {
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-label": "Používa natívne Anthropic Messages API.",
-              "prompt-title": "Anthropic nastavenia"
-            },
-            "gemini": {
-              "name": "Google Gemini",
-              "prompt-label": "Používa Google Generative Language API (generateContent).",
-              "prompt-title": "Gemini nastavenia"
-            },
-            "google-translate": {
-              "host": "Hostiteľ",
-              "name": "Google Prekladač",
-              "prompt-label": "Používa neoficiálny bezplatný koncový bod Google Prekladača. API kľúč nie je potrebný, ale Google ho môže obmedziť.",
-              "prompt-title": "Nastavenia Google Prekladača"
-            },
-            "local-cli": {
-              "command": "Príkaz",
-              "engine": "Lokálne CLI",
-              "engine-claude": "Claude Code",
-              "engine-codex": "Codex",
-              "engine-gemini": "Gemini CLI",
-              "name": "Lokálne CLI",
-              "prompt-label": "Použiť lokálne prihlásené Claude Code, Codex alebo Gemini CLI. Príkaz a model sú automatické; CLI používa svoje vlastné prihlásené predvolené hodnoty.",
-              "prompt-title": "Nastavenia lokálneho CLI",
-              "timeout": "Časový limit v sekundách (15-600)"
-            },
-            "openai-compatible": {
-              "api-mode": "API režim (responses / auto / chat-completions)",
-              "base-url": "Základná URL",
-              "name": "OpenAI kompatibilný",
-              "prompt-label": "Použiť OpenAI-kompatibilné servery, vrátane Ollama (základná URL http://127.0.0.1:11434/v1, API režim auto alebo chat-completions).",
-              "prompt-title": "OpenAI-kompatibilné nastavenia"
-            },
-            "shared": {
-              "api-key": "API kľúč",
-              "model": "Model"
-            }
-          },
-          "target-language": {
-            "label": "Cieľový jazyk",
-            "options": {
-              "ar": "العربية",
-              "auto": "Nasledovať jazyk aplikácie",
-              "bg": "Български",
-              "bn": "বাংলা",
-              "cs": "Čeština",
-              "da": "Dansk",
-              "de": "Deutsch",
-              "el": "Ελληνικά",
-              "en": "English",
-              "es": "Español",
-              "fa": "فارسی",
-              "fi": "Suomi",
-              "fil": "Filipino",
-              "fr": "Français",
-              "he": "עברית",
-              "hi": "हिन्दी",
-              "hr": "Hrvatski",
-              "hu": "Magyar",
-              "id": "Bahasa Indonesia",
-              "it": "Italiano",
-              "ja": "日本語",
-              "ko": "한국어",
-              "lt": "Lietuvių",
-              "mr": "मराठी",
-              "ms": "Bahasa Melayu",
-              "nl": "Nederlands",
-              "no": "Norsk",
-              "pl": "Polski",
-              "pt-BR": "Português (Brasil)",
-              "pt-PT": "Português (Portugal)",
-              "ro": "Română",
-              "ru": "Русский",
-              "sk": "Slovenčina",
-              "sr": "Српски",
-              "sv": "Svenska",
-              "sw": "Kiswahili",
-              "ta": "தமிழ்",
-              "te": "తెలుగు",
-              "th": "ไทย",
-              "tr": "Türkçe",
-              "uk": "Українська",
-              "ur": "اردو",
-              "vi": "Tiếng Việt",
-              "zh-CN": "简体中文",
-              "zh-TW": "繁體中文"
-            },
-            "tooltip": "Jazyk, do ktorého sa majú texty preložiť."
-          },
-          "tooltip": "Preložiť texty a zobraziť preložený výsledok riadok po riadku."
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "Použiť texty YTM bez proxy",
-          "tooltip": "Preskočiť YTM proxy prehliadania a volať \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 priamo pomocou overenej relácie aplikácie. Užitočné, ak dôverujete svojej sieti/regiónu, že umožní priame volania prehliadania."
-        },
-        "show-custom-search-button": {
-          "label": "Zobraziť vlastné tlačidlo vyhľadávania",
-          "tooltip": "Zobraziť tlačidlo vyhľadávania vo výbere textov piesní, ktoré umožňuje prepísať vyhľadávací dopyt a interpreta pre aktuálnu skladbu."
-        },
-        "provider-priority": {
-          "tooltip": "Poskytovatelia sa skúšajú v tomto poradí: vyhráva prvý, ktorý má text pre aktuálnu skladbu. Poradie zmeníte pomocou šípok."
-        },
-        "prefer-synced": {
-          "tooltip": "Vyberie prvého poskytovateľa v zozname s časovo synchronizovaným textom namiesto prvého s akýmkoľvek textom."
-        },
         "previous-provider": {
           "tooltip": "Predchádzajúci poskytovateľ"
         },
@@ -1430,9 +1737,6 @@
         },
         "unstar-provider": {
           "tooltip": "Zrušiť pripnutie tohto poskytovateľa k tejto skladbe."
-        },
-        "use-priority-list": {
-          "tooltip": "Vyskúšať poskytovateľov v poradí nižšie. Vypnutím necháte rozhodnúť texty: vyhrá poskytovateľ s najlepším textom pre skladbu."
         }
       },
       "name": "Synchronizované texty",
@@ -1440,31 +1744,385 @@
         "fetching": "Sťahujem...",
         "normal": "Znova Stiahnuť texty"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Texty môžu byť nesynchronizované kvôli dĺžkovému nesúladu.",
-        "inexact": "⚠️ - Texty pre túto pieseň nemusia byť presné",
-        "instrumental": "⚠️ - Toto je inštrumentálna pieseň"
-      },
       "settings": {
-        "precise-timing": "Presné načasovanie",
-        "show-inexact": "Zobrazovať nepresné texty",
-        "show-time-codes": "Zobrazovať časové kódy",
-        "romanization": "Romanizovať texty",
-        "line-effect": "Efekt riadku",
-        "effect": {
-          "fancy": "Ozdobný",
-          "scale": "Mierka",
-          "offset": "Posun",
-          "focus": "Zameranie"
+        "preferredProvider": {
+          "label": "Preferovaný poskytovateľ",
+          "description": "Rozhoduje pri nerozhodnosti medzi poskytovateľmi s rovnako bohatými textami; poradie typov má stále prednosť.",
+          "options": {
+            "auto": "Najlepšie dostupné",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "Uprednostniť synchronizované texty",
-        "provider-priority": "Priorita poskytovateľov",
-        "use-priority-list": "Použiť zoznam priorít"
-      }
+        "lineEffect": {
+          "label": "Efekt aktuálnej línie",
+          "options": {
+            "fancy": "Efektný (žiara)",
+            "scale": "Mierka",
+            "offset": "Posun",
+            "focus": "Zostrenie (rozostrenie ostatných)"
+          }
+        },
+        "gapText": {
+          "label": "Inštrumentálne prestávky",
+          "options": {
+            "dots": "Animované bodky",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "Vlastné"
+          }
+        },
+        "showTimeCodes": {
+          "label": "Zobraziť časové kódy"
+        },
+        "offsetMs": {
+          "label": "Posun časovania",
+          "description": "Pozitívne hodnoty zobrazujú línie skôr."
+        },
+        "romanization": {
+          "label": "Romanizovať text"
+        },
+        "convertChinese": {
+          "label": "Čínske znaky",
+          "options": {
+            "off": "Nezmenené",
+            "s2t": "Zjednodušené → Tradičné",
+            "t2s": "Tradičné → Zjednodušené"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "Zobraziť text aj v prípade nepresnej zhody",
+          "description": "Skúste aj voľnejšie vyhľadávanie; občas sa môže zhodovať s inou verziou piesne."
+        },
+        "usePriorityList": {
+          "label": "Dodržiavať poradie poskytovateľov",
+          "description": "Namiesto najkvalitnejšieho výsledku sa použije zoznam nižšie: vyhrá prvý poskytovateľ v poradí, ktorý má text. Vypnuté poradie poskytovateľov usporiada podľa kvality výsledku (synchronizácia slov, synchronizácia času, oficiálne preklady) a preferovaný poskytovateľ rozhodne pri rovnosti."
+        },
+        "providerPriority": {
+          "label": "Poradie poskytovateľov",
+          "description": "Pri dodržaní poradia sa skúšajú odhora nadol; inak sa použije na rozhodnutie pri rovnosti. Poskytovatelia chýbajúci v zozname sa skúšajú ako poslední.",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "Presný časovanie riadkov",
+          "description": "Ukončiť riadok na jeho vlastnom koncovom čase. Vypnuté ponechá riadok zvýraznený až do začiatku nasledujúceho riadku, čo zjemní výsledky poskytovateľov s obrezaným časovaním."
+        },
+        "lyricsFontSize": {
+          "label": "Veľkosť textu",
+          "options": {
+            "small": "Malá",
+            "medium": "Stredná",
+            "large": "Veľká"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "Zobraziť vlastné vyhľadávanie",
+          "description": "Tlačidlo vo výbere textu, ktoré umožňuje vyhľadať vlastný názov a interpreta pre aktuálnu pieseň; nastavenie sa uchováva pre každú pieseň zvlášť."
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "Texty z \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 bez proxy",
+          "description": "Načítať texty priamo od \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 namiesto cez verejné prehliadačské proxy. Vypnuté najprv požiadajú proxy a až potom prejdú na priamy požiadavku."
+        },
+        "translationEnabled": {
+          "label": "Preložiť text",
+          "description": "Preložiť text zobrazený na karte Texty a umožniť API aplikácie preklad na požiadanie."
+        },
+        "translationProvider": {
+          "label": "Poskytovateľ prekladov",
+          "options": {
+            "openai-compatible": "Kompatibilný s OpenAI",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "Miestne CLI",
+            "google-translate": "Google Translate"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "Preložiť do",
+          "description": "Jazyk aplikácie predvolene. Prekladanie textov piesní, ktoré sú už v tomto jazyku, ich nezmení.",
+          "options": {
+            "auto": "Jazyk aplikácie",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "Základná URL kompatibilná s OpenAI",
+          "description": "Akýkoľvek server kompatibilný s OpenAI; podporujú sa /responses a /chat/completions."
+        },
+        "openaiApiKey": {
+          "label": "API kľúč"
+        },
+        "openaiModel": {
+          "label": "Model"
+        },
+        "openaiApiMode": {
+          "label": "Režim API",
+          "options": {
+            "auto": "Auto",
+            "responses": "API odpovedí",
+            "chat-completions": "Dokončenia chatu"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "API kľúč Anthropic"
+        },
+        "anthropicModel": {
+          "label": "Model Anthropic"
+        },
+        "geminiApiKey": {
+          "label": "API kľúč Gemini"
+        },
+        "geminiModel": {
+          "label": "Model Gemini"
+        },
+        "localCliEngine": {
+          "label": "Miestne CLI",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "Prikaz",
+          "description": "Spustiteľný súbor (predvolba: prikaz motora)."
+        },
+        "localCliModel": {
+          "label": "Model",
+          "description": "Voliteľný model odovzdaný CLI."
+        },
+        "localCliTimeoutSeconds": {
+          "label": "Časový limit"
+        },
+        "googleTranslateHost": {
+          "label": "Hostiteľ Google Translate",
+          "description": "Regionálny hostiteľ, napríklad translate.google.co.jp, alebo vaše vlastné zrkadlo Google Translate."
+        },
+        "lyricsTypePriority": {
+          "label": "Poradie typov textov piesní",
+          "description": "Texty piesní sa vyberajú podľa typu v tomto poradí: výsledok slovo po slove má prednosť pred časovo synchronizovaným výsledkom a ten pred blokom obyčajného textu. Poskytovatelia s rovnakým typom textov sa vyberajú podľa poradia poskytovateľov.",
+          "options": {
+            "word": "Slovo po slove",
+            "synced": "Časovo synchronizovaný",
+            "plain": "Obyčajný"
+          }
+        },
+        "lyricsStyle": {
+          "label": "Štýl textu piesne",
+          "description": "Apple Music zobrazuje text piesne pomocou vlastného karaokeového vykresľovača slovo po slove. Efekty riadkov a veľkosť textu sa vzťahujú iba na štandardný štýl.",
+          "options": {
+            "standard": "Štandardný",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "Vlastný text oddelenia",
+          "description": "Zobrazuje sa namiesto výberu vyššie, keď riadok nemá text piesne; nechajte prázdne, ak chcete tento výber zachovať.",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "Japončina"
+        },
+        "romanizeKorean": {
+          "label": "Kórejčina"
+        },
+        "romanizeChinese": {
+          "label": "Čínština"
+        },
+        "romanizeThai": {
+          "label": "Thajčina"
+        },
+        "romanizeBengali": {
+          "label": "Bengálčina"
+        },
+        "romanizeHindi": {
+          "label": "Hindčina"
+        },
+        "romanizeArabic": {
+          "label": "Arabčina"
+        },
+        "romanizeHebrew": {
+          "label": "Hebrejčina"
+        },
+        "romanizeCyrillic": {
+          "label": "Cyrillica"
+        },
+        "romanizationMigrated": {
+          "label": "Nastavenia romanizácie boli prenesené"
+        },
+        "romanizeTamil": {
+          "label": "Tamilčina"
+        },
+        "romanizeTelugu": {
+          "label": "Telugu"
+        },
+        "romanizeKannada": {
+          "label": "Kannada"
+        },
+        "romanizeMalayalam": {
+          "label": "Malajalam"
+        },
+        "romanizeGujarati": {
+          "label": "Gudžarátčina"
+        },
+        "romanizePunjabi": {
+          "label": "Pandžábčina"
+        },
+        "romanizeOdia": {
+          "label": "Odia"
+        },
+        "romanizePersian": {
+          "label": "Perzština"
+        },
+        "romanizeUrdu": {
+          "label": "Urdučina"
+        },
+        "romanizeGreek": {
+          "label": "gréčtina"
+        },
+        "romanizeArmenian": {
+          "label": "armenčina"
+        },
+        "romanizeGeorgian": {
+          "label": "gruzínsky"
+        },
+        "romanizationScripts": {
+          "label": "Jazyky",
+          "description": "Texty napísané týmito písmovými systémami dostanú pod pôvodným textom romanizovaný riadok.",
+          "options": {
+            "ja": "japončina",
+            "ko": "kórejčina",
+            "zh": "čínština",
+            "th": "thajčina",
+            "bn": "bengálčina",
+            "hi": "hindčina",
+            "ta": "tamilčina",
+            "te": "telugčina",
+            "kn": "kannadčina",
+            "ml": "malajalčina",
+            "gu": "gudžarátčina",
+            "pa": "pandžábčina",
+            "or": "odčina",
+            "ar": "arabčina",
+            "fa": "perzština",
+            "ur": "Urdu",
+            "he": "hebrejčina",
+            "el": "gréčtina",
+            "hy": "armenčina",
+            "ka": "gruzínska",
+            "ru": "kyrillika"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "prenesené romanizačné jazyky"
+        },
+        "convertJapanese": {
+          "label": "japonské znaky",
+          "description": "Kuroshiro nahrádza kanji čítaniami zo slovníka. Mená a nejednoznačné slová sa môžu prečítať nesprávne; japonský slovník (približne 17 MB) sa stiahne pri prvom použití.",
+          "options": {
+            "off": "nechať tak, ako je",
+            "hiragana": "Kanji → hiragana",
+            "katakana": "Kanji → katakana"
+          }
+        }
+      },
+      "nothing-playing": "nič sa neprehráva",
+      "found": {
+        "words": "text piesne synchronizovaný so slovami",
+        "synced": "synchronizovaný text piesne",
+        "plain": "text piesne bez časovej synchronizácie"
+      },
+      "picker": "poskytovateľ textu piesne",
+      "star": "pre túto pieseň vždy používať {{provider}}",
+      "custom-search": {
+        "open": "vyhľadať podľa vlastného názvu a interpreta",
+        "title": "názov",
+        "artist": "Umelec",
+        "clear": "Vyčistiť",
+        "cancel": "Zrušiť",
+        "submit": "Vyhľadať"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "Vyčistiť vyrovnávaciu pamäť prekladov",
+          "description": "Odstrániť všetky uložené preklady vo vyrovnávacej pamäti na disku.",
+          "done": "Odstránených {{count}} prekladov z vyrovnávacej pamäte"
+        }
+      },
+      "resume": "Späť na aktuálny riadok",
+      "instrumental": "Inštrumentálne"
     },
     "taskbar-mediacontrol": {
       "description": "Ovládanie prehrávača pomocou Windows taskbaru",
-      "name": "Ovládanie Médií Taskbarom"
+      "name": "Ovládanie Médií Taskbarom",
+      "pause": "Pauza",
+      "play": "Prehrať",
+      "dislike": "Nepáči sa mi",
+      "like": "Páči sa mi"
     },
     "touchbar": {
       "description": "Pridáva TouchBar widget pre používateľov MacOS",
@@ -1472,33 +2130,11 @@
     },
     "transparent-player": {
       "description": "Nastaví okno aplikácie ako priehľadné",
-      "menu": {
-        "opacity": {
-          "label": "Priehľadnosť",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
-        },
-        "type": {
-          "label": "Typ",
-          "submenu": {
-            "acrylic": "Acrylické",
-            "content": "Kontent",
-            "fullscreen-ui": "UI na celú obrazovku",
-            "mica": "Mica",
-            "none": "Žiadne/y",
-            "tabbed": "Tabnutý",
-            "under-page": "Pod stránkou",
-            "under-window": "Pod oknom",
-            "window": "Okno"
-          }
-        }
-      },
       "name": "Transparentný prehrávač",
       "settings": {
-        "type-description": "Materiál pozadia použitý na priehľadnosť okna",
         "opacity": {
-          "label": "Priehľadnosť"
+          "label": "Priehľadnosť",
+          "description": "Koľko pracovnej plochy sa prejavuje cez okno"
         },
         "type": {
           "label": "Typ",
@@ -1515,11 +2151,20 @@
             "none": "Žiadne/y"
           }
         }
+      },
+      "menu": {
+        "settings": "Nastavenia transparentného prehrávača…"
       }
     },
     "tuna-obs": {
       "description": "Integrácia s OBS pluginom Tuna",
-      "name": "Tuna OBS"
+      "name": "Tuna OBS",
+      "settings": {
+        "port": {
+          "label": "Port Tuna",
+          "description": "Port zdroja webového servera Tuna v OBS."
+        }
+      }
     },
     "unobtrusive-player": {
       "description": "Zabráni vyskočeniu prehrávača pri prehrávaní piesne",
@@ -1527,29 +2172,11 @@
     },
     "video-toggle": {
       "description": "Pridáva tlačidlo Prepnúť medzi režimom Video/Pieseň. Môže tiež voliteľne odstrániť celú video kartu",
-      "menu": {
-        "align": {
-          "label": "Zarovnanie",
-          "submenu": {
-            "left": "Vľavo",
-            "middle": "Stred",
-            "right": "Vpravo"
-          }
-        },
-        "force-hide": "Nasilu odstrániť video kartu",
-        "mode": {
-          "label": "Mód",
-          "submenu": {
-            "custom": "Vlastný prepínač",
-            "disabled": "Vypnuté",
-            "native": "Natívny prepínač"
-          }
-        }
-      },
       "name": "Prepínač Videa",
       "templates": {
         "button-song": "Skladba",
-        "button-video": "Video"
+        "button-video": "Video",
+        "group": "Zobraziť"
       },
       "settings": {
         "mode": {
@@ -1569,36 +2196,154 @@
           }
         },
         "forceHide": {
-          "label": "Nasilu odstrániť video kartu"
+          "label": "Nasilu odstrániť video kartu",
+          "description": "Front a text piesne zaberajú celú stránku prehrávača."
+        },
+        "hideVideo": {
+          "label": "Zobraziť obal namiesto videa",
+          "description": "Zapamätá si to pri použití prepínača."
         }
+      },
+      "menu": {
+        "open": "Nastavenia prepínania videa…"
       }
     },
     "visualizer": {
       "description": "Pridá do prehrávača vizualizér",
-      "menu": {
-        "visualizer-type": "Typ Vizualizéra"
-      },
       "name": "Vizualizér",
       "settings": {
         "preset": {
-          "label": "Predvoľba"
+          "label": "Predvoľba",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "Čas prelínania",
-        "effect": "Efekt",
-        "accuracy": "Presnosť",
-        "max-height": "Maximálna výška",
-        "max-size": "Maximálna veľkosť",
-        "line-width": "Šírka čiary",
-        "color": "Farba",
-        "shadow-blur": "Rozmazanie tieňa",
-        "shadow-color": "Farba tieňa",
-        "fade-side": "Prelínanie strán",
-        "prettify": "Skrášlenie",
-        "prettify-description": "Zúžiť stĺpce smerom k okrajom",
-        "dottify": "Bodkovanie",
-        "dottify-description": "Kresliť bodky namiesto súvislej čiary",
-        "horizontal-align": "Horizontálne zarovnanie",
-        "vertical-align": "Vertikálne zarovnanie",
         "blendTimeInSeconds": {
           "label": "Čas prelínania"
         },
@@ -1612,13 +2357,15 @@
           "label": "Šírka čiary"
         },
         "vudioColor": {
-          "label": "Farba"
+          "label": "Farba",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "Rozmazanie tieňa"
         },
         "vudioShadowColor": {
-          "label": "Farba tieňa"
+          "label": "Farba tieňa",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "Prelínanie strán"
@@ -1632,11 +2379,112 @@
           "description": "Kresliť bodky namiesto súvislej čiary"
         },
         "vudioHorizontalAlign": {
-          "label": "Horizontálne zarovnanie"
+          "label": "Horizontálne zarovnanie",
+          "options": {
+            "left": "Ľavo",
+            "center": "Uprostred",
+            "right": "Pravo"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "Vertikálne zarovnanie"
+          "label": "Vertikálne zarovnanie",
+          "options": {
+            "top": "Hore",
+            "middle": "Uprostred",
+            "bottom": "Dole"
+          }
+        },
+        "type": {
+          "label": "Vizualizér",
+          "options": {
+            "butterchurn": "Milkdrop (butterchurn)",
+            "bars": "Prúžky",
+            "wave": "Vlna",
+            "vudio": "Vudio",
+            "wavy": "Vlnkovité",
+            "circles": "Kruhy",
+            "experimental": "Experimentálne",
+            "spider-verse": "Spider-Verse",
+            "disco-ball": "Diskotéková guľa",
+            "snowfall": "Sneženie",
+            "retro-bars": "Retro prúžky"
+          }
+        },
+        "songTitle": {
+          "label": "Zobraziť názov skladby pri zmene"
+        },
+        "vudioEffect": {
+          "label": "Efekt",
+          "options": {
+            "lighting": "Osvetlenie",
+            "waveform": "Vlnový tvar",
+            "circlewave": "Kruhová vlna",
+            "circlebar": "Kruhové prúžky"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "Presnosť",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "Animácie",
+          "description": "JSON zoznam animácií vln ({ type, config }), ako v pear-desktop: Kocky, kruhy, čiary, globus, oblúky, kvet, štvorec, otočný stôl, vlna, lesk."
+        },
+        "wavyLineWidth": {
+          "label": "Šírka čiary"
+        },
+        "barsVariant": {
+          "label": "Varianta",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Akcent",
+            "palette": "Paleta",
+            "dancing-palette": "Tancujúca paleta"
+          }
+        },
+        "barsBarWidth": {
+          "label": "Šírka prúžku"
+        },
+        "barsGap": {
+          "label": "Medzera medzi prúžkami"
+        },
+        "circlesVariant": {
+          "label": "Variant",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Akcent",
+            "palette": "Paleta",
+            "party": "Party",
+            "bubbles": "Bubliny",
+            "twice": "Dvakrát",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "Variant",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "Citlivosť"
         }
+      },
+      "menu": {
+        "settings": "Nastavenia vizualizéra"
       }
     },
     "audio-only": {
@@ -1650,10 +2498,17 @@
       },
       "name": "Obnova prehrávania",
       "settings": {
-        "stall-timeout": "Časový limit zaseknutia",
-        "stall-timeout-description": "Ako dlho môže prehrávanie stagnovať, kým sa vykoná pokus o obnovenie",
-        "max-retries": "Maximálny počet pokusov",
-        "max-retries-description": "Počet pokusov o obnovenie pred preskočením na ďalšiu skladbu"
+        "stallTimeoutMs": {
+          "label": "Časový limit bez aktivity",
+          "description": "Ako dlho môže prehrávanie nepokračovať, kým sa nezopakuje."
+        },
+        "maxRetries": {
+          "label": "Pokusy pred preskočením",
+          "description": "Po tomto počte pokusov o obnovenie sa skladba preskočí; čistá sekunda prehrávania vynuluje počet."
+        },
+        "logToConsole": {
+          "label": "Záznam do konzoly"
+        }
       }
     },
     "playlist-search": {
@@ -1684,10 +2539,6 @@
       "description": "Zadaním / do vyhľadávacieho poľa spustíte príkazy s automatickým dopĺňaním ich argumentov",
       "name": "Príkazy vyhľadávania",
       "settings": {
-        "open-keybind": "Skratka na otvorenie",
-        "open-keybind-description": "Akcelerátor v štýle Electron, napr. CmdOrCtrl+/ alebo Alt+Space",
-        "open-shortcut": "Otvoriť vyhľadávacie pole odkiaľkoľvek",
-        "open-shortcut-description": "Vyvolá vyhľadávacie pole už v režime príkazov, podobne ako Spotlight. Opätovným stlačením sa zavrie.",
         "openShortcut": {
           "label": "Otvoriť vyhľadávacie pole odkiaľkoľvek",
           "description": "Vyvolá vyhľadávacie pole už v režime príkazov, podobne ako Spotlight. Opätovným stlačením sa zavrie."
@@ -1712,38 +2563,183 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "Zahrnúť výslovnosť",
         "includePronunciation": {
-          "label": "Zahrnúť výslovnosť"
+          "label": "Zahrnúť výslovnosť",
+          "description": "Použite romanizovaný riadok, ak ho text obsahuje."
+        },
+        "maxLength": {
+          "label": "Maximálna dĺžka",
+          "description": "Počet znakov zobrazených v paneli ponúk; hodnota 0 skryje názov."
         }
+      },
+      "name": "Text piesní v stavovom paneli",
+      "description": "Zobrazuje aktuálny synchronizovaný riadok textu v paneli ponúk systému macOS. Vyžaduje synchronizovaný text piesní.",
+      "menu": {
+        "max-length": "Maximálna dĺžka"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "Zavrieť vyskakovacie okno pre viac zariadení",
       "description": "Automaticky zatvára vyskakovacie okno „Počúvať na tomto zariadení“, ktoré sa zobrazí, keď sa prehrávanie spustí na inom zariadení."
     },
-    "memory-saver": {
-      "description": "Po skrytí okna vyčistí vyrovnávacie pamäte zdrojov vykresľovača, keď prekročia prahovú hodnotu",
-      "name": "Šetrič pamäte",
+    "media-controls": {
+      "name": "Ovládanie médií",
+      "description": "Ovládajte prehrávanie prostredníctvom widgetov médií a kláves na ploche (MPRIS)."
+    },
+    "tray": {
+      "name": "Ikona v systémovom paneli",
+      "description": "Ovládanie prehrávania a aktuálna skladba v systémovom paneli.",
       "settings": {
-        "threshold": "Prahová hodnota vyrovnávacej pamäte",
-        "threshold-description": "Vyčistiť vyrovnávacie pamäte, keď ich aktívna pamäť prekročí túto hodnotu, kým je okno skryté",
-        "thresholdMB": {
-          "label": "Prahová hodnota vyrovnávacej pamäte",
-          "description": "Vyčistiť vyrovnávacie pamäte, keď ich aktívna pamäť prekročí túto hodnotu, kým je okno skryté"
+        "closeToTray": {
+          "label": "Zbližuje k panelu",
+          "description": "Zatvorením okna zostáva hudba prehrávať na pozadí."
+        },
+        "clickToToggle": {
+          "label": "Kliknutím sa okno prepína"
+        },
+        "clickPlayPause": {
+          "label": "Kliknutím sa spustí alebo pozastaví prehrávanie"
+        },
+        "moveToCurrentDesktop": {
+          "label": "Zobraziť okno na aktuálnej ploche"
+        },
+        "forceWhiteIcons": {
+          "label": "Vynútiť biele ikony na paneli"
+        },
+        "clickAction": {
+          "label": "Akcia pri kliknutí",
+          "description": "Čo sa stane po kliknutí na ikonu na paneli.",
+          "options": {
+            "toggle": "Prepínať okno",
+            "play-pause": "Prehrávať alebo pozastaviť"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "Akcia kliknutia presunutá"
+        },
+        "showAtStartup": {
+          "label": "Zobraziť okno pri spustení",
+          "description": "Vypnuté: spustiť skryté v systémovom paneli (vyžaduje doplnok Tray icon; inak sa okno zobrazí ako obvykle)."
+        },
+        "startupMigrated": {
+          "label": "Nastavenie spustenia presunuté"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "Preskočiť nepodstatný obsah generovaný AI",
+      "description": "Preskočí a skryje skladby generované AI pomocou kľúčových slov, vlastných zoznamov a komunitného zoznamu.",
+      "settings": {
+        "hideInPages": {
+          "label": "Skryť na stránkach",
+          "description": "Skryje označené skladby vo vyhľadávaní, na domovskej stránke, v prehľade, v knižnici a v zoznamoch skladieb."
+        },
+        "reportFeedback": {
+          "label": "Poslať „Nie som záujemca“ pre odporúčania",
+          "description": "Odošle trvalú spätnú väzbu pre označené karty na domovskej stránke a v prehľade. Je pomalá, obmedzená a predvolne vypnutá."
+        },
+        "communityList": {
+          "label": "Použiť komunitný zoznam",
+          "description": "Zodpovedá stiahnutému zoznamu označených kanálov a skladieb."
+        },
+        "keywords": {
+          "label": "Zakázané kľúčové slová",
+          "description": "Preskočí skladby, ktorých názov alebo názov kanála obsahuje jedno z týchto slov ako celé slovo (napríklad „AI cover“).",
+          "placeholder": "AI cover"
+        },
+        "userBlock": {
+          "label": "Zakázané kanály",
+          "description": "ID kanálov (UC…), ID skladieb alebo presné názvy kanálov, ktoré sa vždy filtrujú.",
+          "placeholder": "UC…, ID skladby alebo názov kanála"
+        },
+        "userAllow": {
+          "label": "Povolené kanály",
+          "description": "ID kanálov (UC…), ID skladby alebo presné názvy kanálov, ktoré sa nikdy nefiltrujú. Tieto nastavenia majú vždy prednosť pred zoznamami a kľúčovými slovami.",
+          "placeholder": "UC…, ID skladby alebo názov kanála"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "Stiahnuť zoznam teraz",
+          "description": "Znovu načíta zoznam komunity."
+        },
+        "clearCache": {
+          "label": "Vymazať uložené údaje",
+          "description": "Odstráni uložený zoznam, nedávne zhody a históriu spätnej väzby."
+        },
+        "showRecent": {
+          "label": "Zobraziť nedávno filtrované položky",
+          "description": "Uvedie najnovšie zhody spolu s ich ID do stavového riadku tohto doplnku."
+        },
+        "allowRecent": {
+          "label": "Povoliť najnovšiu nedávnu zhodu",
+          "description": "Pridá najnovšiu položku zo zobrazenia „Zobraziť nedávno filtrované položky“ do zoznamu povolených kanálov a zabudne ju."
+        },
+        "removeRecent": {
+          "label": "Zabudnúť najnovšiu nedávnu zhodu",
+          "description": "Odstráni najnovšiu položku zo zobrazenia „Zobraziť nedávno filtrované položky“, bez toho aby ju povolila."
+        }
+      },
+      "status": {
+        "downloading": "Sťahovanie…",
+        "none": "Momentálne nie je načítaný žiadny zoznam.",
+        "summary": "Načítané: {{channels}} kanálov, {{tracks}} skladieb (zoznam z {{date}}).",
+        "recent-none": "Zatiaľ nebolo filtrované nič.",
+        "recent": "Nedávno filtrované ({{count}}): {{entries}}",
+        "recent-unknown": "„{{id}}“ nie je v zozname nedávno filtrovaných položiek.",
+        "recent-allowed": "{{name}} ({{id}}) je povolený; už sa nebude filtrovať.",
+        "recent-removed": "Odstrániť {{name}} ({{id}}) zo zoznamu nedávno filtrovaných položiek.",
+        "downloaded": "Stiahnuté. {{summary}}",
+        "download-failed": "Stiahnutie zlyhalo, starý zoznam bol ponechaný (podrobnosti v konzole).",
+        "cache-cleared": "Medzipamäť bola vymazaná. Komunitný zoznam je vypnutý, kým nezostlačíte tlačidlo „Stiahnuť zoznam teraz“ (alebo nezreštartujete aplikáciu)."
+      }
+    },
+    "audio-track": {
+      "name": "Audiostopa",
+      "description": "Vyberá, ktorá audiostopa videa sa prehrá a ktorá sa používa predvolene.",
+      "settings": {
+        "preferOriginal": {
+          "label": "Uprednostniť pôvodný zvuk",
+          "description": "Ak nie je vybraná žiadna stopa, použije sa tá, ktorá nie je automaticky nahraným dabingom."
+        },
+        "audioTrack": {
+          "label": "Audiostopa"
+        }
+      },
+      "menu": {
+        "label": "Audiostopa…",
+        "automatic": "Automaticky",
+        "message": "Ktorá audiostopa sa má prehrávať?",
+        "prefer-original": "Uprednostniť pôvodný zvuk"
+      },
+      "toast": {
+        "no-tracks": "Toto video má iba jednu audiostopu."
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "Vybrať audiostopu…",
+          "description": "Vyberte stopu pre aktuálne video alebo zvoľte Automaticky."
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "Obnoviť náhodné prehrávanie",
+      "description": "Po spustení obnoví náhodné usporiadanie frontu po obnovení poslednej skladby.",
+      "settings": {
+        "shuffled": {
+          "label": "Front bol náhodne usporiadaný"
+        }
+      }
+    },
+    "needs": {
+      "status": "Vyžaduje {{plugins}}"
     }
   },
   "settings-ui": {
-    "name": "Rozhranie nastavení",
-    "description": "Pridáva panel nastavení priamo v aplikácii, otváraný z bočného panela",
     "title": "Nastavenia",
     "settings": {
       "show-button": "Zobraziť položku nastavení v bočnom paneli",
-      "show-button-description": "Vypnutím zachováte bočný panel čistý; Nastavenia sú stále v ponuke Navigácia → Otvoriť nastavenia.",
-      "separate-window": "Vždy otvárať Nastavenia v samostatnom okne",
-      "separate-window-description": "Otvorí samostatné okno nastavení, rovnako ako položka v systémovej lište, namiesto panelu v aplikácii."
+      "separate-window": "Vždy otvárať Nastavenia v samostatnom okne"
     },
     "search-placeholder": "Hľadať v nastaveniach",
     "search-results": "Výsledky vyhľadávania",
@@ -1756,7 +2752,6 @@
     "later": "Neskôr",
     "restart-pill": "reštart",
     "restart-pill-hint": "Vyžaduje reštart",
-    "refresh-options": "Obnoviť možnosti",
     "move-up": "Presunúť nahor",
     "move-down": "Presunúť nadol",
     "about": {
@@ -1800,23 +2795,62 @@
       },
       "about": {
         "label": "O aplikácii"
+      },
+      "performance": {
+        "label": "Výkon"
       }
     },
     "groups": {
-      "updates-session": "Aktualizácie a relácia",
-      "startup-language": "Spustenie a jazyk",
       "interface": "Rozhranie",
       "context-menu": "Kontextové menu",
-      "window-title": "Okno",
       "window": "Okno",
       "system": "Systém",
       "network": "Sieť",
       "performance": "Výkon",
       "configuration": "Konfigurácia",
-      "updates": "Aktualizácie"
+      "updates": "Aktualizácie",
+      "startup": "Štart",
+      "language": "Jazyk",
+      "access": "Prístup",
+      "https": "HTTPS",
+      "blocklists": "Čierne zoznamy",
+      "automatic-downloads": "Automatické sťahovania",
+      "programs": "Programy",
+      "in-the-window": "V okne",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "Vlastný formát",
+      "lyrics": "Texty piesní",
+      "site-features": "Funkcie stránky",
+      "equalizer": "Ekvalizér",
+      "advanced": "Pokročilé",
+      "filters": "Filtre",
+      "translation": "Preklad",
+      "openai-compatible": "Kompatibilné s OpenAI",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "Miestne CLI",
+      "google-translate": "Google Translate",
+      "wavy": "Wavy",
+      "bars": "Pruhy",
+      "circles": "Kruhy",
+      "experimental": "Experimentálne",
+      "disco-ball": "Diskotéková guľa",
+      "shared-links": "Zdieľané odkazy",
+      "mcp": "MCP",
+      "rendering": "Výkres",
+      "theme": "Téma a farby",
+      "general": "Všeobecné",
+      "ambilight": "Ambilight",
+      "romanization": "Romanizácia",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "Scrobbling",
+      "background": "Pozadie",
+      "memory": "Pamäť"
     },
-    "stepper-decrement": "Znížiť",
-    "stepper-increment": "Zvýšiť",
     "flags": {
       "warning": "Funkčné príznaky sú interné prepínače \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063. Ich zmena môže narušiť prehrávanie, rozloženie alebo funkcie účtu a nie sú pokryté podporou. Prepísania sa uchovávajú len pre príznaky, ktoré zmeníte, a možno ich odstrániť pomocou Vrátiť späť.",
       "search-placeholder": "Hľadať príznaky",
@@ -1863,11 +2897,229 @@
       "theme-preset": "Predvoľba",
       "theme-variable-name": "Premenná",
       "theme-variable-value": "Hodnota",
-      "theme-variable-add": "Pridať premennú",
-      "performance-mode": "Režim výkonu",
-      "performance-mode-desc": "Vymeňte časť vizuálnej vernosti za menej náročné vykresľovanie.",
-      "in-process-gpu": "Zlúčiť proces GPU s procesom aplikácie",
-      "in-process-gpu-desc": "Experimentálne: ušetrí jeden proces, ale presunie pamäť GPU do hlavného procesu a môže sa prepnúť na softvérové vykresľovanie."
+      "theme-variable-add": "Pridať premennú"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "Otvorí pieseň, ktorú ste naposledy prehrávali po spustení aplikácie."
+      },
+      "startingPage": {
+        "description": "Stránka zobrazená po spustení aplikácie, ktorá tiež zobrazuje poslednú obnovenú pieseň.",
+        "options": {
+          "Home": "Domovská stránka",
+          "Explore": "Objavovať",
+          "New Releases": "Nové vydania",
+          "Charts": "Rebríčky",
+          "Moods & Genres": "Nálady a žánre",
+          "Library": "Knižnica",
+          "Playlists": "Zoznamy skladieb",
+          "Songs": "Piesne",
+          "Albums": "Albomy",
+          "Artists": "Umeleckí interpreti",
+          "Subscribed Artists": "Odberané umelcovia",
+          "Uploads": "Nahrané položky",
+          "Uploaded Playlists": "Nahrané zoznamy skladieb",
+          "Uploaded Songs": "Nahrané piesne",
+          "Uploaded Albums": "Nahrané albumy",
+          "Uploaded Artists": "Nahraní umelci",
+          "Mixed for you": "Zmiešané pre vás"
+        }
+      },
+      "autoUpdates": {
+        "description": "Oznámi vám, keď vyjde nová verzia."
+      },
+      "hideMenu": {
+        "description": "Stlačte Alt, aby sa zobrazilo."
+      },
+      "appVisible": {
+        "label": "Zobraziť okno pri spustení",
+        "description": "Vypnuté: spustí sa skryté v systémovom paneli (vyžaduje doplnok Tray icon; inak sa okno zobrazí ako obvykle)."
+      },
+      "disableHardwareAcceleration": {
+        "description": "Skúste to, ak video alebo animácie trblietajú alebo zostáva okno čierne."
+      },
+      "proxy": {
+        "description": "Pre proxy servery vyžadujúce používateľské meno a heslo použite doplnok Proxy."
+      },
+      "enabled": {
+        "label": "Povoliť API server",
+        "description": "Umožňuje ostatným aplikáciám ovládať prehrávanie a prečítať aktuálnu skladbu cez HTTP a WebSocket."
+      },
+      "hostname": {
+        "description": "127.0.0.1 prijíma pripojenia iba z tohto počítača; 0.0.0.0 aj z vašej siete."
+      },
+      "authorizedClients": {
+        "label": "Oprávnení klienti",
+        "description": "ID klientov, ktorí môžu používať API. Odstráňte jedno z nich, aby ste odvolali oprávnenie."
+      },
+      "secret": {
+        "label": "Tajný token",
+        "description": "Podpisuje prístupové tokeny; jeho zmena odhlási všetkých klientov. Pri prázdnom poli sa vygeneruje."
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "Panel prehrávača",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 testuje u niektorých používateľov nový panel prehrávača. Ten, ktorý pre vás nevybral, funguje, ale nemá tlačidlá „Páči sa mi“: tie odosiela iba pre svoju voľbu.",
+        "options": {
+          "": "Voľba stránky",
+          "classic": "Klasický",
+          "new": "Nový"
+        }
+      },
+      "siteFlags": {
+        "label": "Prekrytie príznakov funkcií",
+        "description": "Jedna vlajka na záznam v tvare name=value. Hodnoty si zachovajú svoj typ: true alebo false, číslo, text či JSON pre objekty a zoznamy. Neznáme názvy nemajú žiadny účinok.",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "Beta dostáva priebežnú zostavu z masteru; stabilná verzia dostáva vydania s verzným označením."
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "Premení odkazy na music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com späť na bežné odkazy."
+      },
+      "stripSIFromSharedLinks": {
+        "description": "Odstráni sledovací parameter YTM z odkazov skopírovaných pomocou dialógu na zdieľanie."
+      },
+      "forceSmtc": {
+        "description": "Nahradí médiové relácie Chromiumu natívnymi ovládacími prvkami System Media Transport Controls."
+      },
+      "useYtmIcons": {
+        "description": "Okno, systémová lišta a grafika v časti Informácie používajú logo YTM namiesto loga Pear Desktop."
+      },
+      "hideDislikeButton": {
+        "description": "Má ho iba stará lišta prehrávača, takže ju možno skryť."
+      },
+      "hideVideoCaptions": {
+        "description": "Skryje tlačidlo titulkov prehrávača; titulky, ktoré sú už zobrazené, zostanú viditeľné."
+      },
+      "overrideUserAgent": {
+        "description": "Oznám \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063, že ide o Chrome a nie o aplikáciu Electron. Prihlasovanie cez Google vždy vidí aplikáciu takú, aká naozaj je."
+      },
+      "flags": {
+        "label": "Odľahčené rozhranie \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+        "description": "Vypne náročnejšie prvky rozhrania, animácie a vykresľovanie zoznamov v \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063. Vaše vlastné vlajky však naďalej prevažujú."
+      },
+      "css": {
+        "label": "Vypnite animácie a rozmazanie pozadia",
+        "description": "Vloží štýlový list, ktorý obmedzí animácie a prechody a vypne rozmazanie pozadia v celom rozhraní."
+      },
+      "animations": {
+        "label": "Obmedzte prácu s animáciami na hlavnom vlákne",
+        "description": "Ukončí animácie rozloženia, ktoré \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 spúšťa na hlavnom vlákne, hneď ako sa začnú."
+      },
+      "plugins": {
+        "label": "Preskočte náročné vizuálne doplnky",
+        "description": "Nespustí vykresľovaciu časť režimu Ambient, rozmazanie navigačnej lišty ani vizualizátor. Ich nastavenia sa zachovajú."
+      },
+      "showButton": {
+        "description": "Vypnite to, aby zostala bočná lišta čistá; Nastavenia zostávajú v časti Možnosti › Nastavenia a prístupné cez Ctrl/Cmd+,."
+      },
+      "separateWindow": {
+        "description": "Otvorí samostatné okno nastavení namiesto panela v aplikácii."
+      },
+      "removeBackdropBlur": {
+        "label": "Odstrániť rozmazanie pozadia nastavení",
+        "description": "Vypína rozmazanie pozadia panela nastavení v aplikácii počas jeho otvorenia. Ostatné efekty rozmazania v aplikácii naďalej fungujú."
+      },
+      "restartOnConfigChanges": {
+        "description": "Všetky zmeny nastavení sa uplatnia naraz reštartovaním aplikácie namiesto čakania, kým to urobíte vy."
+      },
+      "visualQuality": {
+        "label": "Obmedziť vizuálne efekty",
+        "description": "Obmedzuje okolité žiarenie na 15 fps s menším vzorkovaním a vizualizátor na 30 fps. Vizuálne prvky zostávajú, ale s menším množstvom detailov."
+      },
+      "lightAdblock": {
+        "label": "Ľahké blokovanie reklamy",
+        "description": "Udržiava sieťové blokovanie funkcie Nesledovať, ale preskočí skrytie jej kozmetického prvku, ktorý sleduje DOM stránky."
+      },
+      "disableHeavyObservers": {
+        "label": "Preskočiť sledovače DOM na pozadí",
+        "description": "Vypína nepretržite aktívne sledovače používané na čistenie odkazov v dialógu zdieľania, udržanie aktivity pri upozornení na nečinnosť, skryté položky kontextového menu, automatické zatvorenie toastov a zatvorenie vyskakovacieho okna na viacerých zariadeniach; tieto funkcie po zapnutí prestanú fungovať. Prehrávanie na pozadí si však v každom prípade zachová svoju ochranu."
+      },
+      "backgroundThrottle": {
+        "label": "Obmedziť výkon pri skrytí",
+        "description": "Spomaľuje časovače stránky a animačné snímky, kým je okno skryté alebo minimalizované. Integrácie na pozadí sa aktualizujú menej často."
+      },
+      "ecoPolling": {
+        "label": "Uvoľnené skúšanie",
+        "description": "Menej často kontroluje ticho, posun pri prechode, stav prehrávania a fronty stránky. Zmena môže reagovať o niečo pomalšie."
+      },
+      "noLiveThemeWatch": {
+        "label": "Naštartovať iba témy",
+        "description": "Prestáva sledovať priečinok s témami na zmeny; zmeny tém sa uplatnia pri ďalšom spustení alebo po výbere témy."
+      },
+      "aggressiveMemoryRelease": {
+        "label": "Uvoľniť pamäť pri minimalizácii",
+        "description": "Pri minimalizácii okna uvoľní dekódované obrázky stránky a vyrovnávace pamäte písm, nielen pri skrytí do systémového panela."
+      },
+      "lowMemory": {
+        "label": "Prechod pri nízkej pamäti",
+        "description": "Nevyrovnáva ďalšiu skladbu do pamäte; namiesto toho počas prechodu streamuje jej záver. Pri prechode môže dochádzať k sekania."
+      }
+    },
+    "sections-label": "Sekcie nastavení",
+    "show-config": "Zobraziť config.json",
+    "restart-plugin-hint": "Povolenie alebo zakázanie sa uplatní po reštarte",
+    "error-pill": "chyba",
+    "configure": "Konfigurovať {{name}}",
+    "enable": "Povoliť {{name}}",
+    "add": "Pridať",
+    "remove": "Odstrániť {{item}}",
+    "entry": "záznam {{number}}",
+    "decrease": "Znížiť {{label}}",
+    "increase": "Zvýšiť {{label}}",
+    "shortcut-recording": "Stlačte klávesy…",
+    "shortcut-unset": "Nie je nastavené",
+    "shortcut-hint": "Kliknite a potom stlačte kombináciu klávesov. Kláves Backspace vymaže, Escape zruší.",
+    "open": "Nastavenia Pear Desktop",
+    "open-hint": "Nastavenia Pear Desktop (Ctrl+,)",
+    "api-server-status": "Počúva na {{address}} · Dokumentácia API na {{address}}/swagger",
+    "blocks": {
+      "tray": "Oznámková lišta",
+      "title-bar": "Titulný panel",
+      "api-server": "API server",
+      "updates": "Aktualizácie",
+      "configuration": "Konfigurácia",
+      "settings-menu": "Menu nastavení"
+    },
+    "toggle-devtools": "Prepnúť vývojárske nástroje",
+    "language-sync": {
+      "label": "Synchronizovať jazyk",
+      "from": "Z \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
+      "to": "Do \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
+    },
+    "themes": {
+      "description": "Témy sú priečinkami v adresári tém, pričom každý obsahuje manifest theme.json. Vyberte si jednu tu alebo v časti Možnosti › Téma.",
+      "empty": "Zatiaľ nie sú žiadne priečinky tém. Vytvorte jeden v priečinku themes alebo importujte súbor CSS.",
+      "js-blocked": "Skript tejto témy je zablokovaný, kým ho nepovoľíte. Skripty tém majú plný prístup k aplikácii.",
+      "allow": "Povoliť skript",
+      "declined": "Skript témy nebol povolený.",
+      "author": "od {{author}}",
+      "no-variables": "Paleta tejto témy neobsahuje žiadne premenné na úpravu."
+    },
+    "plugin-categories": {
+      "playback": "Prehrávanie",
+      "audio": "Audio",
+      "interface": "Rozhranie",
+      "lyrics": "Texty piesní",
+      "integrations": "Integrácie",
+      "system": "Systém",
+      "other": "Ostatné"
+    },
+    "boot-failed": {
+      "title": "Nastavenia sa nepodarilo načítať",
+      "message": "Okno nastavení sa nedalo spustiť: {{error}}",
+      "reload": "Znovunačítať"
+    },
+    "audio-device": {
+      "system-default": "Systémová predvolba",
+      "unnamed": "Výstup {{number}}",
+      "refresh": "Obnoviť zariadenia"
     }
   }
 }

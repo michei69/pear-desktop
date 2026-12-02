@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "Nem sikerült futtatni a bővítményt {{pluginName}}::{{contextName}}",
-        "executed-at-ms": "A {{pluginName}}::{{contextName}} bővítmény végrehajtva {{ms}} ms alatt",
-        "initialize-failed": "Nem sikerült inicializálni a \"{{pluginName}}\" bővítményt",
-        "load-all": "Összes bővítmény betöltése",
-        "load-failed": "Nem sikerült betölteni a \"{{pluginName}}\" bővítményt",
-        "loaded": "\"{{pluginName}}\" bővítmény betöltve",
-        "unload-failed": "Nem sikerült a \"{{pluginName}}\" bővítményt kikapcsolni",
-        "unloaded": "A \"{{pluginName}}\" bővítmény kikapcsolva"
-      }
-    }
-  },
   "language": {
     "code": "hu",
     "local-name": "Magyar",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "Betöltés befejezve. DevTools megnyitva"
-      },
-      "i18n": {
-        "loaded": "i18n betöltve"
-      },
-      "second-instance": {
-        "receive-command": "Fogadott parancs a protokollon keresztül: \"{{command}}\""
-      },
-      "theme": {
-        "css-file-not-found": "CSS fájl \"{{cssFile}}\" nem létezik, figyelmen kívül hagyva"
-      },
       "unresponsive": {
         "details": "Nem válaszol!\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "Alkalmazás gyorsítótárának törlése"
-      },
-      "window": {
-        "tried-to-render-offscreen": "Az ablak a képernyőn kívül próbált betölteni, ablakMéret={{windowSize}}, kijelzőMéret={{displaySize}}, pozíció={{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "Később",
           "restart-now": "Újraindítás most"
-        },
-        "detail": "A \"{{pluginName}}\" bővítmény bekapcsolása az alkalmazás újraindítását igényli",
-        "message": "\"{{pluginName}}\" nevű bővítményt újra kell indítani",
-        "title": "Újraindítás szükséges"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "Elnézést a kellemetlenségért! Válaszdd ki mi történjen:",
         "message": "Az alkalmazás nem válaszol",
-        "title": "Az ablak nem válaszol",
-        "details": "Ok: {{error}}"
+        "title": "Az ablak nem válaszol"
       },
       "update-available": {
         "buttons": {
           "disable": "Frissítések kikapcsolása",
-          "download": "Letöltés",
-          "ok": "OK"
+          "ok": "OK",
+          "install": "Letöltés és telepítés",
+          "release": "Megjelenítés a kiadásról"
         },
         "detail": "Új verzió elérhető, amely letölthető az alábbi linken {{downloadLink}}",
         "message": "Új verzió áll rendelkezésre",
@@ -98,6 +63,24 @@
         "detail": "A visszaváltás visszaállíthat néhány beállítást: az újabb verzióról régebbire váltás nem futtat migrációkat, és az újabb beállítások olvashatatlanná válhatnak.",
         "confirm": "Váltás a stabil verzióra",
         "cancel": "Mégse"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "Újraindítás most",
+          "later": "Később"
+        },
+        "title": "A frissítés letöltve",
+        "message": "A(z) {{version}} verzió letöltésre került.",
+        "detail": "Indítsa újra az alkalmazást a frissítés telepítéséhez."
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "Rendben",
+          "release": "Megjelenítés a kiadásról"
+        },
+        "title": "A frissítés letöltése sikertelen",
+        "message": "A frissítés nem tölthető le.",
+        "detail": "A frissítést kézzel is letöltheti a GitHub kiadásoldaláról."
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "Vissza",
           "go-forward": "Előre",
           "quit": "Kilépés",
-          "restart": "Alkalmazás újraindítása",
-          "open-settings": "Beállítások megnyitása"
+          "restart": "Alkalmazás újraindítása"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "Proxy beállítása",
                 "prompt": {
-                  "label": "Proxy cím megadása: (Hagyja üresen a kikapcsoláshoz)",
-                  "placeholder": "Példa: SOCKS5://127.0.0.1:9999",
-                  "title": "Proxy beállítása"
+                  "placeholder": "Példa: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "Fejlesztőeszközök BE/KI",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "Mindig látható",
-          "auto-update": "Automatikus frissítés",
           "hide-menu": {
-            "dialog": {
-              "message": "A menü a következő indításnál rejtve lesz, használja az [Alt] billentyűt a megjelenítéséhez (vagy a backtick [`] billentyűt, ha az alkalmazás belső menüjét használja)",
-              "title": "Menü elrejtés engedélyezve"
-            },
             "label": "Menü elrejtése"
           },
           "language": {
-            "dialog": {
-              "message": "A nyelv az allkalmazás újraindítása után megváltozik",
-              "title": "Nyelv megváltoztatva"
-            },
-            "label": "Nyelv",
-            "submenu": {
-              "to-help-translate": "Szeretnél segíteni a fordításban? Kattints ide",
-              "sync": {
-                "label": "Nyelv szinkronizálása",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065-ról",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065-ra"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "A nyelv nem változott",
-                    "message": "A nyelv vagy területi beállítás még nem létezik az alkalmazásban."
-                  }
-                }
-              }
-            }
+            "label": "Nyelv"
           },
           "resume-on-start": "Zene folytatása az alkalmazás indításakor",
           "single-instance-lock": "Csak egy példány",
@@ -175,24 +130,11 @@
             "label": "Induláskor",
             "unset": "Visszaállítás"
           },
-          "tray": {
-            "label": "Tálca ikon",
-            "submenu": {
-              "disabled": "Letiltva",
-              "enabled-and-hide-app": "Engedélyezve és alkalmazás elrejtése",
-              "enabled-and-show-app": "Engedélyezve és alkalmazás megjelenítése",
-              "play-pause-on-click": "Lejátszás/Szünet az ikonra kattintással",
-              "move-to-current-desktop": "Áthelyezés az aktuális virtuális asztalra megjelenítéskor",
-              "force-white-icons": "Fehér ikonok kényszerítése"
-            }
-          },
           "visual-tweaks": {
-            "label": "Megjelenési beállítások",
             "submenu": {
               "custom-window-title": {
                 "label": "Saját ablak cím",
                 "prompt": {
-                  "label": "Kérem az egyéni ablak címét: (hagyd üresen a kikapcsoláshoz)",
                   "placeholder": "Példa: {{applicationName}}"
                 }
               },
@@ -205,14 +147,6 @@
               },
               "remove-upgrade-button": "Előfizetés gombjának eltávolítása",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Mégse",
-                    "remove": "Eltávolít"
-                  },
-                  "remove-theme": "Biztos, hogy el szeretnéd távolítani az egyéni témát?",
-                  "remove-theme-message": "Ez eltávolítja az egyéni témát"
-                },
                 "label": "Téma",
                 "submenu": {
                   "import-css-file": "Egyéni CSS fájl importálása",
@@ -221,7 +155,6 @@
                     "label": "Színek"
                   },
                   "presets": {
-                    "label": "Előbeállítások",
                     "default": "Alapértelmezett",
                     "custom": "Egyéni"
                   },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "Frissítések",
-            "check": "Frissítések keresése",
             "auto-update": "Frissítések automatikus keresése",
             "channel": {
               "label": "Frissítési csatorna",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "Megosztott linkek",
             "submenu": {
               "strip-music": "'music.' eltávolítása",
               "strip-si": "'&si=' eltávolítása"
             }
-          }
+          },
+          "keep-shuffle": "Tartsd fenn a véletlenszerű lejátszást",
+          "settings": "Beállítások"
         }
       },
       "plugins": {
-        "enabled": "Bekapcsolva",
-        "label": "Bővítmények",
-        "new": "ÚJ"
+        "label": "Bővítmények"
       },
       "view": {
         "label": "Nézet",
@@ -282,7 +212,8 @@
       "like": "Tetszik",
       "dislike": "Nem tetszik",
       "unlike": "Ellentétben",
-      "undislike": "Tetszés eltávolítása"
+      "undislike": "Tetszés eltávolítása",
+      "hide": "Az ablak elrejtése"
     },
     "themes": {
       "consent": {
@@ -292,28 +223,26 @@
         "allow": "Téma futtatása",
         "cancel": "Mégse"
       }
+    },
+    "error-page": {
+      "message": "Nem sikerült betölteni a(z) {{applicationName}} alkalmazást… Elszakadt az internetkapcsolat?",
+      "retry": "Ismétlés"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Ha egy hirdetés elindul, elnémítja a hangot, és a lejátszási sebességet 16x-ra állítja",
-      "name": "Hirdetésgyorsítás"
-    },
     "album-actions": {
       "description": "Hozzáadja a Tetszik, Nem tetszik és ezek visszavonására szolgáló gombokat, hogy ezeket az összes dalra alkalmazhasd egy lejátszási listán vagy albumban",
-      "name": "Album műveletek"
+      "name": "Album műveletek",
+      "like": "Tetszik mindnek",
+      "unlike": "Minden tetszés eltávolítása",
+      "dislike": "Nem tetszik mindnek",
+      "undislike": "Távolíts el minden nem tetszést",
+      "progress": "{{action}} ({{pending}} a(z) {{total}}-ból)",
+      "loading": "A teljes lista betöltése… ({{loaded}} szám)",
+      "too-long": "A lista túl hosszú ahhoz, hogy teljesen betöltődjön. Görgess a végére, és próbáld meg újra."
     },
     "album-color-theme": {
       "description": "Dinamikus témát és vizuális effekteket alkalmaz az album színpalettája alapján",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "Színkeverés mértéke",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "Keresősáv színezésének engedélyezése"
-      },
       "name": "Album színtéma",
       "settings": {
         "ratio": {
@@ -322,62 +251,124 @@
         "enableSeekbar": {
           "label": "Keresősáv színezésének engedélyezése"
         }
+      },
+      "menu": {
+        "open": "Album színvilága…"
       }
     },
     "ambient-mode": {
       "description": "Fényhatás effektust alkalmaz, amely a videóból származó lágy színeket vetíti a képernyő hátterére",
+      "name": "Ambient mód",
       "menu": {
-        "blur-amount": {
-          "label": "Elmosódás mértéke",
-          "submenu": {
-            "pixels": "{{blurAmount}} pixel"
-          }
-        },
-        "buffer": {
-          "label": "Puffer",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "Átlátszóság",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "Ambient mód beállításai"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "Átmenet simasága",
+          "description": "Az, hogy a ragyogás mennyi idő alatt követi a videót."
         },
         "quality": {
-          "label": "Minőség",
-          "submenu": {
-            "pixels": "{{quality}} pixel"
-          }
+          "label": "Minőség"
         },
         "size": {
-          "label": "Méret",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "Méret"
+        },
+        "buffer": {
+          "label": "Képkockasebesség"
+        },
+        "opacity": {
+          "label": "Áttetszőség"
+        },
+        "blur": {
+          "label": "Elmosás"
+        },
+        "fullscreen": {
+          "label": "Töltsd ki az ablakot",
+          "description": "Hagyd, hogy a videó ragyogása befedje az egész lejátszóoldalt."
+        },
+        "extendSidebar": {
+          "label": "Nyújtsd ki az oldalsáv túloldalán is",
+          "description": "Hagyd, hogy a ragyogás az oldalsáv alatt haladjon, ahelyett, hogy mellette lenne, és hagyja el az oldalsáv hátterét."
+        },
+        "style": {
+          "label": "Stílus",
+          "description": "Válaszd ki, hogyan jelenjen meg az ambient fény.",
+          "options": {
+            "standard": "Standard",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "Sima átmenet",
-          "submenu": {
-            "during": "{{interpolationTime}} másodperc alatt"
+        "barDetection": {
+          "label": "Ignorálja a fekete sávokat",
+          "description": "Kihagyja a fekete letterbox- és pillarbox-sávokat az ambilight rajzolásakor."
+        },
+        "brightness": {
+          "label": "Fényesség"
+        },
+        "contrast": {
+          "label": "Kontraszt"
+        },
+        "saturation": {
+          "label": "Telítettség"
+        },
+        "theme": {
+          "label": "Téma",
+          "description": "Az ambilightra kevert tónus, hogy az oldal olvasható maradjon.",
+          "options": {
+            "auto": "Automatikus",
+            "light": "Fény",
+            "dark": "Sötét"
           }
         },
-        "use-fullscreen": {
-          "label": "Teljes képernyő használata"
+        "dimming": {
+          "label": "Sötétítés",
+          "description": "Hogy erősen fedje el a téma színvilága az ambilightot."
+        },
+        "fadeStart": {
+          "label": "Kivészés kezdete",
+          "description": "Ahol az ambilight elkezd elhalványulni a lap szélei felé (100%: nincs elhalványulás)."
+        },
+        "fadeCurve": {
+          "label": "Kivészési görbe",
+          "description": "Az elhalványulás alakja a lap szélei felé."
+        },
+        "fadeIn": {
+          "label": "Behalványulás időtartama"
+        },
+        "sync": {
+          "label": "Szinkronizálás",
+          "description": "Dekódolva: egy időzítő. Kijelző: a képernyő frissítése. Videó: a videó saját képkocka-visszahívásai.",
+          "options": {
+            "decoded": "Dekódolva",
+            "display": "Kijelzés",
+            "video": "Videó"
+          }
+        },
+        "energySaver": {
+          "label": "Energiatakarékosság statikus videóknál",
+          "description": "Megkerüli az újrarárajtást, amíg a videó képkockája nem változik."
         }
-      },
-      "name": "Ambient mód"
+      }
     },
     "amuse": {
       "description": "Hozzáadja a {{applicationName}} támogatását az Amuse \"now playing\" widgethez a 6K Labs által",
       "name": "Amuse",
       "response": {
         "query": "Az Amuse API szerver fut. Használja a GET /query kérést a dalinformációk lekéréséhez."
+      },
+      "settings": {
+        "port": {
+          "label": "Port",
+          "description": "Az Amuse a 9863-at várja."
+        },
+        "hostname": {
+          "label": "Hallgatási cím",
+          "description": "A 127.0.0.1 erre a gépre korlátozza. Az üres érték vagy a 0.0.0.0 minden címen hallgat, ahogy a pear-desktop is tette.",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "api-server": {
-      "description": "Hozzáad egy API szervert a lejátszó vezérléséhez",
       "dialog": {
         "request": {
           "buttons": {
@@ -385,7 +376,8 @@
             "deny": "Megtagad"
           },
           "message": "Engedélyezi, hogy {{ID}} ({{origin}}) hozzáférjen az API-hoz?",
-          "title": "API-hozzáférési kérelem"
+          "title": "API-hozzáférési kérelem",
+          "detail": "A hozzáférést az API-kiszolgáló beállításaiban visszavonhatod."
         }
       },
       "menu": {
@@ -404,17 +396,14 @@
           "label": "Kiszolgáló név"
         },
         "https": {
-          "label": "HTTPS és tanúsítványok",
           "submenu": {
             "cert": {
-              "dialogTitle": "HTTPS tanúsítványfájl kiválasztása",
               "label": "Tanúsítványfájl (.crt/.pem)"
             },
             "enable-https": {
               "label": "HTTPS engedélyezése"
             },
             "key": {
-              "dialogTitle": "HTTPS privát kulcsfájl kiválasztása",
               "label": "Privát kulcsfájl (.key/.pem)"
             }
           }
@@ -426,76 +415,88 @@
           "label": "MCP-kiszolgáló",
           "description": "A v2 API-t MCP-eszközként szolgálja ki a /mcp útvonalon. Ugyanazt az engedélyezést használja, mint az API többi része."
         }
-      },
-      "name": "API szerver [Béta]",
-      "prompt": {
-        "hostname": {
-          "label": "Adja meg az API szerver kiszolgáló nevét (például 0.0.0.0):",
-          "title": "Kiszolgáló neve"
-        },
-        "port": {
-          "label": "Adja meg az API szerver portját:",
-          "title": "Port"
-        }
-      },
-      "settings": {
-        "choose-file": "Fájl kiválasztása…"
       }
     },
     "audio-compressor": {
       "description": "Hang tömörítés alkalmazása (csökkenti a jel legzajosabb részeinek hangerősségét, és emeli a legcsendesebb részek hangerősségét)",
       "name": "Hangtömörítő",
       "menu": {
-        "auto-track-gain": "Automatikus szám-erősítés (halk számok hangosítása)",
-        "maximum-gain": {
-          "label": "Maximális erősítés"
+        "auto-track-gain": "Automatikus szám-erősítés (halk számok hangosítása)"
+      },
+      "settings": {
+        "threshold": {
+          "label": "Küszöbérték"
+        },
+        "ratio": {
+          "label": "Arány"
+        },
+        "knee": {
+          "label": "Térdpont"
+        },
+        "attack": {
+          "label": "Támadás"
+        },
+        "release": {
+          "label": "Elszabadulás"
+        },
+        "autoTrackGain": {
+          "label": "A számok hangerősségének kiegyenlítése",
+          "description": "A halkan szóló számokat a YTM által számukra jelzett hangerősség értékével erősíti a kompresszió után."
+        },
+        "maxTrackGainDb": {
+          "label": "Maximális erősítés",
+          "description": "Egy számot soha nem erősít ezen túl."
         }
       }
     },
     "auth-proxy-adapter": {
       "description": "Hitelesítési proxy szolgáltatások használatának támogatása",
-      "menu": {
-        "disable": "Proxy adapder kikapcsolása",
-        "enable": "Proxy adapter bekapcsolása",
-        "hostname": {
-          "label": "Gazdanév"
-        },
-        "port": {
-          "label": "Port"
-        }
-      },
       "name": "Auth Proxy Adapter",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "Proxy-cím",
+          "description": "http://, https://, socks4:// vagy socks5://. A hitelesítő adatok is része lehetnek a címnek.",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "Felhasználónév"
+        },
+        "password": {
+          "label": "Jelszó"
+        },
+        "bypass": {
+          "label": "Kizárólista",
+          "description": "Vesszővel elválasztott hostok, amelyek közvetlenül csatlakoznak. A <local> egyszerű hostneveket jelent, például a localhost-ot.",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "label": "Adjon meg egy hosztnevet a lokális proxy szerverhez (újraindítást igényel):",
-          "title": "Proxy hosztnév"
+          "label": "Adaptercím",
+          "description": "A Chromium nem tud bejelentkezni SOCKS-proxykhoz, ezért a Pear Desktop egy helyi adaptert futtat erre a célra. Itt hallgat."
         },
         "port": {
-          "label": "Adjon meg egy portot a lokális proxy szerverhez (újraindátást igényel):",
-          "title": "Proxy Port"
+          "label": "Adapterport",
+          "description": "A 0 egy szabad portot választ."
         }
       }
     },
     "blur-nav-bar": {
       "description": "Átlátszóvá és elmosódottá teszi a navigációs sávot",
-      "name": "Navigációs sáv elmosása"
-    },
-    "bypass-age-restrictions": {
-      "description": "A Music Player korellenőrzését kihagyja, ezáltal nem kel meg erősíteni a zene meghallgatása elött. (Automatikusan megerősítve lesz.)",
-      "name": "Korellenőrzés kihagyása"
+      "name": "Navigációs sáv elmosása",
+      "settings": {
+        "blur": {
+          "label": "Elmosás sugara"
+        },
+        "opacity": {
+          "label": "Háttér átlátszósága"
+        }
+      }
     },
     "captions-selector": {
       "description": "Felirat választó a {{applicationName}} zenékhez",
-      "menu": {
-        "autoload": "Automatikusan kiválasztja az utoljára használt feliratot",
-        "disable-captions": "Alapértelmezetten nincsenek feliratok"
-      },
       "name": "Feliratválasztó",
       "prompt": {
         "selector": {
-          "label": "Jelenlegi feliratnyelv: {{language}}",
-          "none": "Nincs",
-          "title": "Felirat nyelvének kiválasztása"
+          "none": "Nincs"
         }
       },
       "templates": {
@@ -508,69 +509,71 @@
       },
       "settings": {
         "autoload": {
-          "label": "Automatikusan kiválasztja az utoljára használt feliratot"
+          "label": "Automatikusan kiválasztja az utoljára használt feliratot",
+          "description": "Beállítja az előnyben részesített nyelvet minden olyan nyomtatványhoz, amelyhez tartozik."
         },
         "disableCaptions": {
           "label": "Alapértelmezetten nincsenek feliratok"
+        },
+        "lastCaptionsCode": {
+          "label": "Előnyben részesített nyelv",
+          "description": "Nyelvkód, amely a feliratok kiválasztásakor elmentésre kerül.",
+          "placeholder": "en"
         }
-      }
+      },
+      "menu": {
+        "settings": "Feliratbeállítások"
+      },
+      "heading": "Feliratok"
     },
     "clock": {
       "description": "Óra hozzáadása a navigációs sávhoz",
-      "menu": {
-        "format": {
-          "24-hour-format": "24 órás időformátum",
-          "display-seconds": "Másodpercek megjelenítése",
-          "label": "Formátum"
-        }
-      },
       "name": "Óra",
       "settings": {
-        "hour-12": "12 órás formátum használata",
         "displaySeconds": {
           "label": "Másodpercek megjelenítése"
         },
         "hour12": {
           "label": "12 órás formátum használata"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "Másodpercek kapcsolása",
+        "toggle-24-hour-format": "24 órás formátum váltása"
       }
-    },
-    "compact-sidebar": {
-      "description": "Mindig becsukva tartja a bal oldali savót, ahol a Kezdőlap. Felfedezés, Könyvtár és egyebek láthatók. (Amit bármikor ki lehet nyitni)",
-      "name": "Kompakt oldalsáv"
     },
     "crossfade": {
       "description": "Áttünést biztosít a dalok között, ami folytonossá teszi a zenehallgatást anélkül, hogy érezhető lenne a váltás",
-      "menu": {
-        "advanced": "Haladó"
-      },
       "name": "Áttünés [Béta]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "Áttünés időtartama (ms)",
-            "fade-out-duration": "Fokozatos halkítás időtartama (ms)",
-            "fade-scaling": {
-              "label": "Áttünés mértéke",
-              "linear": "Lineáris",
-              "logarithmic": "Logaritmikus",
-              "equal-power": "Egyenlő teljesítmény"
-            },
-            "seconds-before-end": "Áttünés N másodperccel a vége előtt"
-          },
-          "title": "Áttünési beállítások"
-        }
+      "menu": {
+        "options": "Átmenő halványítás beállításai"
       },
       "settings": {
-        "fade-in": "Beúsztatás",
-        "fade-out": "Kiúsztatás",
-        "seconds-before-end": "Indítás a vége előtt",
-        "fade-scaling": "Áttűnés méretezése",
-        "scaling": {
-          "linear": "Lineáris",
-          "logarithmic": "Logaritmikus"
+        "fadeInDuration": {
+          "label": "Belépő halványítás"
         },
-        "seconds-before-end-description": "Hány másodperccel a szám vége előtt kezdődjön a következőre való áttűnés"
+        "fadeOutDuration": {
+          "label": "Kilépő halványítás"
+        },
+        "secondsBeforeEnd": {
+          "label": "Ugrás a következő számra",
+          "description": "Másodpercek a vég előtt; itt történik az átadás a következő számra."
+        },
+        "fadeScaling": {
+          "label": "Halványítási görbe",
+          "options": {
+            "linear": "Lineáris",
+            "logarithmic": "Logaritmikus (egyenletes hangzás)",
+            "equalPower": "Egyenletes teljesítmény (nincs csökkenés a számok között)"
+          }
+        },
+        "dynamicRange": {
+          "label": "Logaritmikus tartomány"
+        },
+        "streamUrlOnly": {
+          "label": "Mindig a stream URL-jét használja",
+          "description": "Soha nem tölt le teljes számot a memóriaba. Ehelyett a böngésző streameli. Az újonnan betöltött számokra vonatkozik."
+        }
       }
     },
     "custom-output-device": {
@@ -581,8 +584,25 @@
       "name": "Saját kimeneti eszköz",
       "prompt": {
         "device-selector": {
-          "label": "Válaszd ki a kimeneti eszközt",
           "title": "Kimeneti eszköz választása"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "Eszközválasztó a lejátszópanelen"
+        },
+        "output": {
+          "label": "Kimeneti eszköz",
+          "description": "Az eszköz neve; válasszon ki egyet a lejátszópanelen lévő hangszórógombból. Üres érték esetén a rendszer alapértelmezett eszköze használatos.",
+          "placeholder": "A rendszer alapértelmezett eszköze"
+        }
+      },
+      "system-default": "A rendszer alapértelmezett eszköze",
+      "unnamed-output": "Kimenet {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "Kimeneti eszköz kiválasztása…",
+          "description": "Megnyitja az eszközlistát a lejátszópanelről."
         }
       }
     },
@@ -594,27 +614,20 @@
       "name": "Automatikus lejátszás letiltása",
       "settings": {
         "applyOnce": {
-          "label": "Csak induláskor alkalmazza"
+          "label": "Csak induláskor alkalmazza",
+          "description": "Az alkalmazás indítása után csak az első számot állítsd szünetre, majd indítsd újra a lejátszást."
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "Kapcsolódás kísérlete aktív kapcsolattal",
         "connected": "Kapcsolódva a Discord-hoz",
         "disconnected": "Kapcsolat bontva a Discord-al"
       },
       "description": "Mutassa meg barátainak, hogy mit hallgat a Rich Presence segítségével. (Ehez a Discord-on is engedélyezve kel lennie a Tevékenységállapot megosztásának [DC Beállítások -> Tevékenyég-adatvédelem -> Megoszthatod az észlelt tevékenységeidet másokkal])",
       "menu": {
-        "auto-reconnect": "Automatikus újracsatlakozás",
         "clear-activity": "Tevékenység törlése",
-        "clear-activity-after-timeout": "Tevékenység törlése időkorlát után",
-        "connected": "Kapcsolódva",
-        "disconnected": "Nincs Kapcsolódva",
-        "hide-duration-left": "Hátralévő idő elrejtése",
-        "hide-github-button": "GitHub url gombjának elrejtése",
         "play-on-application": "Lejátszás a {{applicationName}}-on",
-        "set-inactivity-timeout": "Inaktivitási időkorlát beállítása",
         "set-status-display-type": {
           "label": "Tevékenység szöveg",
           "submenu": {
@@ -625,12 +638,6 @@
         }
       },
       "name": "Discord Rich Presence",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "Írja be az inaktivitási időkorlátot másodpercben:",
-          "title": "Inaktivitási időkorlát beállítása"
-        }
-      },
       "settings": {
         "auto-reconnect": "Automatikus újracsatlakozás",
         "activity-timeout-enabled": "Jelenlét törlése szüneteltetéskor",
@@ -638,10 +645,12 @@
         "hide-github-button": "„View on GitHub” gomb elrejtése",
         "hide-duration-left": "Hátralévő idő elrejtése",
         "autoReconnect": {
-          "label": "Automatikus újracsatlakozás"
+          "label": "Automatikus újracsatlakozás",
+          "description": "Automatikus újrakapcsolódás a Discord indításakor vagy újraindításakor."
         },
         "activityTimeoutEnabled": {
-          "label": "Jelenlét törlése szüneteltetéskor"
+          "label": "Jelenlét törlése szüneteltetéskor",
+          "description": "Távolítsa el a tevékenységet, ha a lejátszás szünetben marad."
         },
         "activityTimeoutSeconds": {
           "label": "Törlés ennyi idő után"
@@ -661,25 +670,35 @@
             "name": "Hallgatja: {{applicationName}}",
             "state": "Hallgatja: {artist}",
             "details": "Hallgatja: {song title}"
+          },
+          "description": "A tevékenység típusa után megjelenő tagsági állapotod."
+        },
+        "activityType": {
+          "label": "Tevékenység típusa",
+          "options": {
+            "listening": "Hallgatás közben",
+            "playing": "Lejátszás közben",
+            "watching": "Nézés közben"
           }
+        },
+        "hideWhenPaused": {
+          "label": "Rejtés szünet alatt"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "Tevékenység törlése"
+          "label": "Tevékenység törlése",
+          "description": "Távolítsa el a tevékenységet a következő számig, vagy amíg a lejátszás nem indul újra."
+        },
+        "connect": {
+          "label": "Kapcsolódás",
+          "description": "Kapcsolódjon most a Discordhoz ahelyett, hogy megvárna a következő újrapróbálkozásig."
         }
       }
     },
     "do-not-track": {
       "description": "Minden nyomkövetés letiltása alapértelmezetten",
-      "menu": {
-        "blocker": "Blokkoló"
-      },
       "name": "Nyomkövetés tiltása",
-      "settings": {
-        "cache": "Tiltólisták gyorsítótárazása",
-        "disable-default-lists": "Alapértelmezett tiltólisták letiltása"
-      },
       "dialog": {
         "reload": {
           "title": "Oldal újratöltése",
@@ -687,97 +706,475 @@
           "detail": "A hálózati szabályok az alkalmazás újraindítása nélkül frissülnek. Töltse újra az oldalt, hogy a módosítások teljesen érvénybe lépjenek az oldalszűrőkre. A lejátszás megszakadhat. Később is újratöltheti.",
           "reload-now": "Oldal újratöltése most"
         }
+      },
+      "menu": {
+        "title": "Ne kövesse…",
+        "custom-enabled": "Egyéni listák és szabályok használata",
+        "no-files": "Még nincsenek fájlok a tiltólisták mappájában",
+        "open-folder": "A tiltólisták mappa megnyitása"
+      },
+      "settings": {
+        "blocker": {
+          "label": "Profil",
+          "description": "A Lite eltávolítja a reklámokat és a követési elemeket a lejátszó adataiból. A Balanced hozzáadja a csomagban található adatvédelmi listákat; a strict pedig a lejátszási és viselkedésalapú telemetriát is blokkolja.",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "Kiegyensúlyozott",
+            "Strict": "Szigorú"
+          }
+        },
+        "cache": {
+          "label": "Tárolja a blokkolási listákat",
+          "description": "Az indításkor azonnal elkezdi a blokkolást; a listák a háttérben frissülnek."
+        },
+        "additionalBlockLists": {
+          "label": "További blokkolási listák",
+          "description": "Az Adblock Plus / uBlock szintaxisában megadott további listák URL-címei.",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "Kapcsolja ki az alapértelmezett blokkolási listákat",
+          "description": "Csak a profilhoz csatolt listákat és a saját listáit használja."
+        },
+        "skipAds": {
+          "label": "Kihagyja a továbbra is lejátszódó reklámokat",
+          "description": "Egy szempillantás alatt átvág rajtuk, némítva, anélkül, hogy megszakítaná a számot."
+        },
+        "cosmeticFilters": {
+          "label": "Kosmetikai szűrők",
+          "description": "A listák elemrejtése; a scriptletek megszakíthatják a számok elejét.",
+          "options": {
+            "off": "Ki",
+            "styles": "Rejtse el az elemeket",
+            "all": "Rejtse el az elemeket, és futtassa a scriptleteket"
+          }
+        },
+        "customEnabled": {
+          "label": "Saját listák és szabályok",
+          "description": "Használja saját távoli listáit, soron belüli szabályait és helyi listáit a profilon kívül is."
+        },
+        "additionalBlockListRules": {
+          "label": "Soron belüli szabályok",
+          "description": "Egyedi Adblock Plus / uBlock-szabályok, egyenként egy bejegyzésenként.",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "Letiltott helyi blokkolási listák",
+          "description": "A tiltólisták mappájában lévő, nem betöltött fájlok nevei.",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "Helyi tiltólisták…",
+          "description": "Válassza ki, melyik fájlokat töltse be a tiltólisták mappájából."
+        }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "Rendben"
-            },
-            "message": "Hoppá! Elnézést, a letöltés sikertelen volt…",
-            "title": "A letöltés során hiba történt!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "Rendben"
-            },
-            "detail": "({{playlistSize}} dal)",
-            "message": "A(z) {{playlistTitle}} lejátszási lista letöltése",
-            "title": "A letöltés elindult"
-          }
-        },
         "feedback": {
-          "conversion-progress": "Konvetálás: {{percent}}%",
-          "converting": "Konvertálás…",
-          "done": "Kész: {{filePath}}",
-          "download-info": "Letöltés: {{artist}} - {{title}} [{{videoId}}",
-          "download-progress": "Letöltés: {{percent}}%",
-          "downloading": "Letöltés folyamatban…",
-          "downloading-counter": "Letöltés: {{current}}/{{total}}…",
-          "downloading-playlist": "Letöltés a lejátszási listáról \"{{playlistTitle}}\" - {{playlistSize}} dal ({{playlistId}})",
-          "error-while-downloading": "Hiba a \"{{author}} - {{title}}\" letöltésekor: {{error}}",
           "folder-already-exists": "A {{playlistFolder}} nevű mappa már létezik",
-          "getting-playlist-info": "Lejátszási lista információinak lekérése…",
-          "loading": "Betöltés…",
-          "playlist-has-only-one-song": "A lejátszási listában csak egy elem van, letöltés közvetlenül",
-          "playlist-id-not-found": "Nem található lejátszási lista azonosítója",
           "playlist-is-empty": "Lejátszási lista üres",
-          "playlist-is-mix-or-private": "Hiba a lejátszási lista információinak lekérésekor: győződjön meg róla, hogy nem privát vagy \"Saját egyveleg\" lejátszási lista\n\n{{error}}",
-          "preparing-file": "Fájl előkészítése…",
-          "saving": "Mentés…",
-          "trying-to-get-playlist-id": "Playlist ID lekérése: {{playlistId}}",
-          "video-id-not-found": "Videó nem található",
-          "writing-id3": "ID3 címkék írása…",
           "ffmpeg-missing": "Az FFmpeg nem található. Telepítse az FFmpeg-et, és győződjön meg róla, hogy az `ffmpeg` szerepel a PATH-ban, hogy ebben a formátumban tölthessen le."
         }
       },
       "description": "MP3 / forrás hanganyag letöltése közvetlenül az interfészről",
       "menu": {
-        "choose-download-folder": "Letöltési mappa kiválasztása",
-        "download-finish-settings": {
-          "label": "Letöltés befejezéskor",
-          "prompt": {
-            "last-percent": "x százalék után",
-            "last-seconds": "Utolsó x másodperc",
-            "title": "Letöltés idejének beállítása"
-          },
-          "submenu": {
-            "advanced": "Speciális",
-            "enabled": "Engedélyezve",
-            "mode": "Időmód",
-            "percent": "Százalék",
-            "seconds": "Másodpercek"
-          }
-        },
         "download-playlist": "Lejátszási lista letöltése",
-        "presets": "Sablonok",
-        "skip-existing": "Meglévő fájlok kihagyása"
+        "download-album": "Album letöltése"
       },
       "name": "Letöltő",
-      "renderer": {
-        "can-not-update-progress": "A haladást nem lehet frissíteni"
-      },
       "templates": {
         "button": "Letöltés"
       },
       "settings": {
-        "finish-folder": "Befejezett letöltések mappája",
-        "finish-folder-description": "Hagyd üresen a fenti letöltési mappa használatához."
+        "format": {
+          "label": "Formátum",
+          "options": {
+            "mp3": "MP3 (leginkább kompatibilis)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (legjobb minőség méretarányban)",
+            "source": "Ahogy streamelik (konverzió nélkül)",
+            "custom": "Egyedi"
+          }
+        },
+        "template": {
+          "label": "Fájlneve",
+          "description": "Egy yt-dlp kimeneti sablon, például %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "Az albumokat és lejátszási listákat külön mappába helyezi"
+        },
+        "skipExisting": {
+          "label": "Kihagyja a már letöltött dalokat"
+        },
+        "squareCover": {
+          "label": "Négyzet alakúra vágja a borítóképet"
+        },
+        "autoDownload": {
+          "label": "Letölt mindent, amit meghallgatok",
+          "description": "Minden dalt rögtön a vége előtt ment el."
+        },
+        "autoDownloadSeconds": {
+          "label": "…ennyi idővel a vége előtt"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "A yt-dlp program elérési útvonala.",
+          "placeholder": "Automatikusan megtalálva"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "Az ffmpeg vagy annak mappája elérési útvonala; a yt-dlp-nek ehhez kell az audio konvertálásához.",
+          "placeholder": "Automatikusan megtalálva"
+        },
+        "downloadFolder": {
+          "label": "Letöltési mappa",
+          "description": "Hagyja üresen a letöltések mappa használatához, például a pear-desktop esetében.",
+          "placeholder": "Letöltések"
+        },
+        "playlistMaxItems": {
+          "label": "Dalok száma playlistenként",
+          "description": "A 0 jelenti a korlátozás hiányát."
+        },
+        "autoDownloadMode": {
+          "label": "Amikor",
+          "options": {
+            "seconds": "A vég közeledtében",
+            "percent": "Miután részben lejátszották"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…miután ennyi lejátszás történt"
+        },
+        "autoDownloadFolder": {
+          "label": "Mappa ezek számára",
+          "description": "Hagyja üresen a letöltési mappa használatához.",
+          "placeholder": "A letöltési mappa"
+        },
+        "customArgs": {
+          "label": "ffmpeg-argumentumok",
+          "description": "Az ffmpeg-hez továbbítandó argumentumok a konvertálás során, például -b:a 320k.",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "Kiterjesztés",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis vagy wav; az üres érték megtartja az áramolt formátumot.",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "Letöltés a fiókommal",
+          "description": "Így a letöltések hozzáférhetnek a privát lejátszási listákhoz, a kedvelt dalokhoz és a korhatáros dalokhoz is, akárcsak a pear-desktop."
+        },
+        "engine": {
+          "label": "Letöltés ezzel:",
+          "description": "A beépített letöltőnek nincs szüksége más programra; a yt-dlp átvállalja a dalokat, amelyeket nem tud megszerezni. A Egyéni formátum mindig a yt-dlp-t használja.",
+          "options": {
+            "auto": "Először a beépített, majd a yt-dlp",
+            "yt-dlp": "Csak a yt-dlp"
+          }
+        },
+        "lyrics": {
+          "label": "Dalszöveg hozzáadása a fájlokhoz",
+          "description": "Ha elérhető, a synced-lyrics szolgáltatói sorrendjét használja, majd az LRCLib-et. Csak a beépített letöltő adja hozzá őket."
+        },
+        "lyricsFile": {
+          "label": "A szinkronizált dalszöveget .lrc fájlként is mentse a dal mellé"
+        },
+        "archive": {
+          "label": "…akkor is, ha a fájljaikat átnevezték",
+          "description": "Emlékszik arra, hogy mely dalokat mentett le egy mappába, egy ottani listában (a yt-dlp letöltési archívumában)."
+        },
+        "replayGain": {
+          "label": "ReplayGain-cimkék hozzáadása",
+          "description": "Mér minden dal hangerejét, hogy a lejátszók kiegyenlíthessék azt; a hangzás változatlan marad. MP3 és Opus esetén a beépített letöltővel."
+        },
+        "notifyWhenHidden": {
+          "label": "Értesítsen, ha egy letöltés befejeződik, miközben az ablak rejtve van"
+        },
+        "offline": {
+          "label": "Letöltött dalok lejátszása internet nélkül",
+          "description": "A Könyvtár Letöltések oldalán a letöltött dalok internet nélkül is lejátszhatók (azok a dalok, amelyeket a beépített letöltő ment el). Az oldal saját Premium-letöltései nem működnek, amíg ez be van kapcsolva."
+        },
+        "exportFiles": {
+          "label": "Dalok mentése a letöltési mappába",
+          "description": "Kikapcsolva: a letöltött dalok az alkalmazásban maradnak, ahol a Letöltések oldal offline is lejátsza őket, amíg ki nem importálja őket a Letöltések listából. Azok a dalok, amelyeket csak a yt-dlp tud megszerezni, mindig a mappába mentődnek."
+        },
+        "showButton": {
+          "label": "Mutassa meg a Letöltések bejegyzést az oldalsó sávban",
+          "description": "Kapcsolja ki ezt, hogy rendezett maradjon az oldalsó sáv; a Ctrl/Cmd+J és az alkalmazás menü továbbra is megnyitja a Letöltéseket."
+        },
+        "showPlayerButton": {
+          "label": "Mutassa meg a letöltés gombját a lejátszó sávjában",
+          "description": "Kapcsolja ki ezt, hogy elrejtse a gombot a lejátszó vezérlői mellett; a letöltések az alkalmazás menüből továbbra is működnek."
+        }
+      },
+      "errors": {
+        "starting": "a letöltő még mindig indul",
+        "nothing-playing": "semmi sem játszik le",
+        "yt-dlp-not-found": "A yt-dlp nem található a(z) „{{path}}” útvonalon. Javítsa meg az útvonalat a beállításokban, vagy törölje, hogy a yt-dlp automatikusan letöltődjön.",
+        "ffmpeg-broken": "A yt-dlp nem tudja használni a letöltött ffmpeg-et.",
+        "unsupported": "A(z) {{tool}} nem tölthető le automatikusan erre a számítógépre. Telepítse magának, és állítsa be az útvonalát a letöltő beállításainál.",
+        "install-failed": "Nem sikerült letölteni a(z) {{tool}}-t ({{error}}).",
+        "offline": "Ellenőrizze az internetkapcsolatát, és próbálja meg újra.",
+        "manual": "Próbálja meg később, vagy telepítse magának a(z) {{tool}}-t, és állítsa be az útvonalát a letöltő beállításainál.",
+        "ffmpeg-not-usable": "A yt-dlp nem tudja használni a(z) „{{path}}” útvonalon található ffmpeg-et. Javítsa meg az útvonalat a beállításokban, vagy törölje.",
+        "update-missing": "A yt-dlp még nem töltődött le; ez akkor történik meg, amikor először van szükség rá.",
+        "update-external": "Ez a yt-dlp {{source}}; frissítse ugyanúgy, ahogyan telepítették."
+      },
+      "setup": {
+        "extracting": "A(z) {{tool}} kicsomagolása…",
+        "verifying": "A(z) {{tool}} ellenőrzése…",
+        "downloading": "A(z) {{tool}} letöltése… {{percent}}%",
+        "toast": "A(z) {{tool}} letöltése, amely szükséges a dalok mentéséhez. Ez csak egyszer történik meg.",
+        "both-missing": "A yt-dlp és az ffmpeg nincs telepítve; letöltésük a dalszám első letöltésekor kezdődik.",
+        "missing": "{{tool}} nincs telepítve; letöltése a dalszám első letöltésekor kezdődik.",
+        "source-configured": "a beállításokban megadva",
+        "source-system": "ezen a gépen telepítve",
+        "source-managed": "automatikusan letöltve",
+        "ready": "yt-dlp {{version}} ({{ytDlpSource}}) és ffmpeg ({{ffmpegSource}}) használata.",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "a beépített ffmpeg",
+        "fallback-ready": "ha ez nem működik, a yt-dlp ({{source}}) veszi át",
+        "fallback-missing": "ha ez nem működik, a yt-dlp letöltésre kerül",
+        "ready-built-in": "Letöltés a beépített letöltővel, konvertálás {{converter}} segítségével; {{fallback}}."
+      },
+      "progress": {
+        "converting": "„{{title}}” konvertálása – {{percent}}%",
+        "starting": "„{{title}}” indítása",
+        "downloading": "„{{title}}” letöltése – {{percent}}%",
+        "queued": "{{count}} további elem a várakozó sorban"
+      },
+      "toast": {
+        "queued": "„{{title}}” a várakozó sorba helyezve",
+        "cannot-download": "Nem lehet letölteni: {{error}}",
+        "nothing-playing": "Játsz valamit a letöltéséhez",
+        "cancelled": "A letöltés megszakítva",
+        "failed": "A letöltés sikertelen: {{error}}",
+        "saved-many": "Mentve {{count}} dal a(z) “{{title}}” című gyűjteményből",
+        "saved": "Mentve a(z) “{{title}}” című gyűjtemény",
+        "show": "Megjelenítés",
+        "downloads": "Letöltések",
+        "cannot-export": "Nem menthető a következő mappába: {{error}}"
+      },
+      "labels": {
+        "album": "album",
+        "playlist": "lejátszási lista"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "A letöltési mappa megnyitása"
+        },
+        "updateYtDlp": {
+          "label": "A yt-dlp frissítése",
+          "description": "Most ellenőrzi, hogy van-e újabb yt-dlp (amikor a letöltő letöltötte)."
+        },
+        "cancel": {
+          "label": "Minden letöltés megszakítása"
+        },
+        "openDownloads": {
+          "label": "Letöltések megjelenítése"
+        },
+        "chooseFolder": {
+          "label": "A letöltési mappa kiválasztása",
+          "description": "Egy mappát kér a fájlútvonal megadás helyett."
+        },
+        "chooseFinishFolder": {
+          "label": "Az automatikus letöltések mappájának kiválasztása",
+          "description": "Az automatikus letöltések mentési mappáját kéri az útvonal megadás helyett."
+        }
+      },
+      "downloads": "Letöltések",
+      "popover": {
+        "show": "Megjelenítés a mappában",
+        "time": {
+          "seconds": "{{count}} s",
+          "minutes": "{{count}} min",
+          "hours": "{{hours}} h {{minutes}} min"
+        },
+        "exporting": "Mentés a letöltési mappába…",
+        "export": "Mentés a letöltési mappába"
+      },
+      "page": {
+        "queue": "Letöltési sor"
+      },
+      "queue": {
+        "count": "{{done}} a(z) {{total}}-ból",
+        "waiting": "Várakozás",
+        "downloading": "Letöltés",
+        "paused": "Szüneteltetve",
+        "cancelled": "A letöltés megszakítva",
+        "failed": "A letöltés sikertelen",
+        "all-done": "Minden letöltés befejeződött",
+        "empty": "Még semmi sem töltődött le",
+        "failed-count": "{{count}} sikertelen",
+        "waiting-count": "{{count}} további elem várakozik",
+        "view-all": "Mind megtekintése",
+        "resume-all": "Mind folytatása",
+        "pause-all": "Mind szüneteltetése",
+        "resume": "Folytatás",
+        "pause": "Szüneteltetés",
+        "dismiss": "Bezárás",
+        "collapse": "Elrejtés a letöltések",
+        "expand": "A letöltések megjelenítése",
+        "open-folder": "Mappa megnyitása",
+        "legend": {
+          "download": "Letöltés",
+          "convert": "Utófeldolgozás"
+        },
+        "retry-failed": "Sikertelen ismétlés",
+        "resume-hint": "Folytatás",
+        "saved-one": "1 dal mentve",
+        "saved-many": "{{count}} dal mentve",
+        "starting": "Indítás",
+        "converting": "Konvertálás",
+        "left": "{{time}} hátra",
+        "cancelled-short": "Megszakítva",
+        "failed-short": "Sikertelen",
+        "retry": "Ismétlés",
+        "remove": "Törlés",
+        "cancel": "Mégsem",
+        "album": "Album",
+        "playlist": "Lejátszási lista",
+        "finished": "{{count}} befejezve",
+        "hide": "Elrejtés",
+        "show-finished": "Megjelenítés",
+        "clear": "Törlés",
+        "in-app": "Az alkalmazásban",
+        "cancel-list": "Mégsem “{{title}}”",
+        "downloading-title": "Letöltés: {{title}}"
       }
     },
     "equalizer": {
       "description": "Hangszínszabályzót ad hozzá a zenelejátszóhoz",
       "menu": {
         "presets": {
-          "label": "Hangprofil",
           "list": {
             "bass-booster": "Basszuskiemelés"
           }
-        }
+        },
+        "bypass": "Kihagyás az equalizerrel"
       },
-      "name": "Hangszínszabályzó"
+      "name": "Hangszínszabályzó",
+      "settings": {
+        "preset": {
+          "label": "Előbeállítás"
+        },
+        "preamp": {
+          "label": "Előerősítő (régi verzió)"
+        },
+        "band32": {
+          "label": "32 Hz (régi verzió)"
+        },
+        "band64": {
+          "label": "64 Hz (régi verzió)"
+        },
+        "band125": {
+          "label": "125 Hz (régi verzió)"
+        },
+        "band250": {
+          "label": "250 Hz (régi verzió)"
+        },
+        "band500": {
+          "label": "500 Hz (régi verzió)"
+        },
+        "band1000": {
+          "label": "1 kHz (régi verzió)"
+        },
+        "band2000": {
+          "label": "2 kHz (régi verzió)"
+        },
+        "band4000": {
+          "label": "4 kHz (régi verzió)"
+        },
+        "band8000": {
+          "label": "8 kHz (régi verzió)"
+        },
+        "band16000": {
+          "label": "16 kHz (régi verzió)"
+        },
+        "filters": {
+          "label": "Extrás szűrők (fejlett)",
+          "description": "A sávokhoz párhuzamosan hozzáadott biquad szűrők JSON-listája, ahogyan a pear-desktop tette, pl. [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "Alkalmazva",
+        "band-reset": "Sáv visszaállítása:",
+        "confirm-delete": "Töröljük ezt az előbeállítást?",
+        "confirm-replace": "Már létezik ilyen nevű előbeállítás. Kicseréljük?",
+        "curve-help": "Húzás: frekvencia / erősítés · Shift + húzás: Q · Kettős kattintás: sáv visszaállítása",
+        "curve-label": "Egyenlítőgörbe előnézete",
+        "custom": "Egyedi",
+        "delete": "Előbeállítás törlése",
+        "deleted": "Törölt előbeállítás:",
+        "export": "Exportálás",
+        "exported": "Az előbeállítások exportálva lettek.",
+        "flat": "Lapos",
+        "frequency": "Frekvencia",
+        "gain": "Erősítés",
+        "gain-number": "Erősítés értéke",
+        "gains-reset": "Minden sáv erősítése visszaállítva.",
+        "high-shelf": "Magas polc",
+        "import": "Importálás",
+        "import-empty": "A fájl nem tartalmazott érvényes előbeállításokat.",
+        "import-error": "Ezt az előbeállítási fájlt nem lehetett elolvasni.",
+        "imported": "Importált előbeállítások:",
+        "low-shelf": "Alacsony polc",
+        "name-exists": "Már létezik ilyen nevű előbeállítás.",
+        "name-required": "Adjon meg egy előbeállítási nevet.",
+        "output-gain": "Kimeneti erősítés",
+        "peaking": "Csúcsos",
+        "preset-name": "Előbeállítási név",
+        "preset-name-placeholder": "pl. A fejhallgatóm",
+        "q": "Q / sávszélesség",
+        "recent": "Legutóbbi",
+        "rename": "Átnevezés",
+        "renamed": "Átnevezett előbeállítás:",
+        "reset-band": "Sáv visszaállítása",
+        "reset-done": "Az egyenlítő visszaáll a lapos beállításra.",
+        "reset-eq": "EQ visszaállítása",
+        "reset-gains": "Erősítések visszaállítása",
+        "reserved-name": "Ez a név egy beépített előbeállítás számára fenntartott.",
+        "save-current": "Mentés a jelenlegi állapotról",
+        "saved": "Mentett előbeállítás:",
+        "select-user-preset": "Először válassz egy mentett előbeállítást.",
+        "bypass": {
+          "label": "Megkerülés",
+          "description": "A hangot változatlanul továbbítja, miközben megőrzi a beállításaidat."
+        },
+        "outputGainDb": {
+          "label": "Kimeneti erősítés",
+          "description": "A szűrők utáni szintállítás, dB-ben. Csökkentsd, hogy elkerüld a csípést a sávok erősítésekor."
+        },
+        "bands": {
+          "label": "Sávok"
+        },
+        "recentPresets": {
+          "label": "Legutóbbi előbeállítások"
+        },
+        "userPresets": {
+          "label": "Felhasználói előbeállítások"
+        },
+        "output-gain-number": "Kimeneti erősítés decibelekben",
+        "close": "Zárd be az egyenlítőt",
+        "presets-full": "Legfelébb {{max}} előbeállítást tarthatsz meg.",
+        "export-empty": "Még nincs exportálható előbeállításod.",
+        "import-full": "Nincs hely további előbeállításokhoz.",
+        "low-pass": "Alacsonyfrekvenciás átengedő",
+        "high-pass": "Magasfrekvenciás átengedő",
+        "band-pass": "Sávátengedő",
+        "notch": "Szűréses",
+        "all-pass": "Minden átengedő",
+        "type": "Típus"
+      },
+      "actions": {
+        "open": {
+          "label": "Nyisd meg az egyenlítőt",
+          "description": "Szerkessze a görbét és a sávokat, valamint kezelje az előbeállításokat."
+        }
+      }
     },
     "exponential-volume": {
       "description": "Az hangerő csúszka exponenciálissá tételével könnyebbé válik az alacsony hangerő kiválasztása.",
@@ -785,24 +1182,26 @@
     },
     "in-app-menu": {
       "description": "Menüsávok stílusos, sötét vagy album-színű megjelenítése",
+      "name": "Alkalmazáson belüli menü",
       "menu": {
-        "hide-dom-window-controls": "DOM ablakvezérlők elrejtése"
+        "application-menu": "Alkalmazásmenü"
       },
-      "name": "Alkalmazáson belüli menü"
+      "settings": {
+        "windowControls": {
+          "label": "A ablakgombok megjelenítése",
+          "description": "Linuxon minimalizálja, maximalizálja és bezárja az ablakot. Kapcsolja ki, ha az ablakkezelője saját ilyen funkcióval rendelkezik."
+        }
+      },
+      "window": {
+        "maximize": "Maximalizálás",
+        "minimize": "Minimalizálás",
+        "close": "Bezárás",
+        "restore": "Visszaállítás"
+      }
     },
     "lumiastream": {
       "description": "Lumia Stream támogatás hozzáadása",
       "name": "Lumia Stream [Béta]"
-    },
-    "lyrics-genius": {
-      "description": "Dalszöveg támogatást ad a legtöbb dalhoz",
-      "menu": {
-        "romanized-lyrics": "Latin betűs dalszövegek"
-      },
-      "name": "Lyrics Genius",
-      "renderer": {
-        "fetched-lyrics": "Dalszövegek lekérése a Genius-ról"
-      }
     },
     "music-together": {
       "description": "Lehetővé teszi a lejátszási listák megosztását másokkal. Amikor a házigazda lejátszik egy dalt, mindenki más is ugyanazt a dalt fogja hallani",
@@ -829,7 +1228,6 @@
         },
         "set-permission": "Vezérlési engedély módosítása",
         "status": {
-          "disconnected": "Kapcsolat bontva",
           "guest": "Csatlakozva vendégként",
           "host": "Csatlakozva házigazdaként"
         },
@@ -874,7 +1272,6 @@
       },
       "name": "Zene együtt [Béta]",
       "toast": {
-        "add-song-failed": "Sikertelen volt a dal hozzáadása",
         "closed": "Zene együtt bezárva",
         "disconnected": "Kapcsolat megszakadt a Music Together-el",
         "host-failed": "Sikertelen volt a Zene együtt indítása",
@@ -883,12 +1280,36 @@
         "join-failed": "Nem sikerült csatlakozni a Music Together-hez",
         "joined": "Csatlakozott a Music Together-hez",
         "permission-changed": "Music Together engedély megváltoztatva \"{{permission}}\" -re",
-        "remove-song-failed": "A dal eltávolítása sikertelen",
         "user-connected": "{{name}} csatlakozott a Music Together-hez",
         "user-disconnected": "{{name}} elhagyta a Music Together-t",
         "diagnostics-copied": "A diagnosztikai összefoglaló a vágólapra másolva",
         "diagnostics-copy-failed": "Nem sikerült másolni a diagnosztikai összefoglalót",
         "diagnostics-running": "Várd meg a kapcsolatteszt befejeződését"
+      },
+      "settings": {
+        "displayName": {
+          "label": "A neve",
+          "description": "Egy munkamenetben mások előtt akkor jelenik meg, ha nem jelentkezett be; bejelentkezve pedig a fiókja neve látható.",
+          "placeholder": "Guest 1234"
+        },
+        "defaultPermission": {
+          "label": "A vendégek lehetőségei",
+          "description": "Alapértelmezett beállítás új munkamenetekhez; bármikor megváltoztatható a fogadás közben.",
+          "options": {
+            "host-only": "Csak hallgass",
+            "playlist": "Változtasd a sort",
+            "all": "Teljes irányítás"
+          }
+        },
+        "iceServers": {
+          "label": "STUN- és TURN-kiszolgálók",
+          "description": "Egy soronként: `stun:host:port`, vagy `turn:host:port|username|credential` egy átjáróhoz. Új munkamenetekhez és a kapcsolatvizsgáláshoz használható."
+        }
+      },
+      "ui": {
+        "close": "Bezárás",
+        "join": "Csatlakozás",
+        "cancel": "Légzés"
       }
     },
     "navigation": {
@@ -900,6 +1321,16 @@
         },
         "forward": {
           "title": "Következő oldal"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "Elhelyezés",
+          "description": "A vissza- és előre gombok helye. A pear-desktop őket a felső sáv jobb oldalára helyezi.",
+          "options": {
+            "left": "Felső sáv, bal",
+            "right": "Felső sáv, jobb"
+          }
         }
       }
     },
@@ -922,9 +1353,64 @@
         },
         "priority": "Értesítési prioritás",
         "toast-style": "Értesítés stílusa",
-        "unpause-notification": "Értesítés megjelenítése a lejátszás folytatásakor"
+        "unpause-notification": "Értesítés megjelenítése a lejátszás folytatásakor",
+        "title": "Értesítések…"
       },
-      "name": "Értesítések"
+      "name": "Értesítések",
+      "settings": {
+        "unpauseNotification": {
+          "label": "Folytatáskor is értesít"
+        },
+        "urgency": {
+          "label": "Prioritás",
+          "description": "Csak Linuxon: mennyire hangsúlyosan jeleníti meg az asztal.",
+          "options": {
+            "low": "Alacsony",
+            "normal": "Normál",
+            "critical": "Magas"
+          }
+        },
+        "interactive": {
+          "label": "Lejátszási gombok",
+          "description": "Windows és macOS: az előző, a lejátszás/szünet és a következő gombok az értesítésben."
+        },
+        "refreshOnPlayPause": {
+          "label": "Frissítés az értesítésből történő lejátszás/szünet után",
+          "description": "A lejátszás/szünet gomb használata után mutassa meg újra az ellenkező gombbal."
+        },
+        "toastStyle": {
+          "label": "Toast-stílus",
+          "description": "A gombokkal ellátott értesítés megjelenése.",
+          "options": {
+            "logo": "Logó",
+            "banner_centered_top": "Középre igazított felső banner",
+            "hero": "Hős",
+            "banner_top_custom": "Egyedi felső banner",
+            "banner_centered_bottom": "Középre igazított alsó banner",
+            "banner_bottom": "Alsó banner",
+            "legacy": "Öregített mód"
+          }
+        },
+        "trayControls": {
+          "label": "Nyissa és zárja a tálcáról",
+          "description": "A tálcakép ikonjának megérintése megjeleníti vagy elrejti az értesítést; a dupla kattintás megjeleníti vagy elrejti az ablakot."
+        },
+        "hoverControls": {
+          "label": "Minivisszajátszó a tálcakép ikonára való rámutatáskor",
+          "description": "Mutasson rá a tálcakép ikonjára a borítókép, az előző, a lejátszás/szünet, valamint a következő gombok megtekintéséhez."
+        },
+        "hideButtonText": {
+          "label": "Gombfeliratok elrejtése",
+          "description": "Windows: csak az ikonok jelenjenek meg az értesítés gombjain."
+        }
+      },
+      "playing": "Lejátszás",
+      "buttons": {
+        "previous": "Előző",
+        "play": "Lejátszás",
+        "pause": "Szünet",
+        "next": "Következő"
+      }
     },
     "performance-improvement": {
       "description": "Teljesítmény fejlesztése kísérleti kódok engedélyezésével",
@@ -935,25 +1421,11 @@
       "menu": {
         "always-on-top": "Mindig látható",
         "hotkey": {
-          "label": "Gyorsbillentyű",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "Gyorsbillentyű"
-            },
-            "label": "Válassz egy gyorsbillentyűt a kép a képben mód váltásához",
-            "title": "Kép a képben gyorsbillentyű"
-          }
+          "label": "Gyorsbillentyű"
         },
         "save-window-position": "Ablakpozíciójának mentése",
         "save-window-size": "Ablakméretének mentése",
-        "use-native-pip": "A böngésző natív PiP(Kép a képben) használata",
-        "prompt": {
-          "title": "Kép a képben",
-          "label": "A Kép a képben gyorsbillentyű beállítása",
-          "keybind-options": {
-            "hotkey": "Gyorsbillentyű a Kép a képben ki-/bekapcsolásához"
-          }
-        }
+        "use-native-pip": "A böngésző natív PiP(Kép a képben) használata"
       },
       "name": "Kép a képben",
       "templates": {
@@ -961,10 +1433,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "Gyorsbillentyű"
+          "label": "Gyorsbillentyű",
+          "description": "Ablak fókuszban tartása közben is működik."
         },
         "useNativePiP": {
-          "label": "A böngésző natív PiP(Kép a képben) használata"
+          "label": "A böngésző natív PiP(Kép a képben) használata",
+          "description": "Csak a videót jeleníti meg önálló ablakban. Kapcsolja ki, ha az egész ablakot, a vezérlőket is beleértve, kisebbre szeretné tenni."
         },
         "alwaysOnTop": {
           "label": "Mindig látható"
@@ -980,42 +1454,31 @@
     "playback-speed": {
       "description": "Hallgassd gyorsan, hallgassd lassan! Hozzáad egy csúszkát, amely szabályozza a dal sebességét",
       "name": "Lejátszás sebessége",
-      "templates": {
-        "button": "Sebesség"
-      },
       "menu": {
         "no-preserves-pitch": "Hangmagasság-megőrzés kikapcsolása"
-      }
+      },
+      "settings": {
+        "speed": {
+          "label": "Sebesség"
+        },
+        "preservePitch": {
+          "label": "Hangmagasság megőrzése",
+          "description": "Ki: a gyorsabb lejátszásnál magasabb a hang, mint egy lemeznél."
+        }
+      },
+      "title": "Lejátszási sebesség"
     },
     "precise-volume": {
       "description": "A hangerő precíz szabályozása egérgörgővel/gyorsbillentyűkkel, egy egyedi HUD és testreszabható hangerő csuszka segítségével",
       "menu": {
         "arrows-shortcuts": "Helyi nyíl-billentyűkkel való vezérlés",
-        "custom-volume-steps": "Egyedi hangerőléptetés beállítása",
-        "global-shortcuts": "Globális Gyorsbillentyűk"
+        "open": "Hangerőbeállítások…"
       },
       "name": "Precíz hangerő",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "Hangerő csökkentése",
-            "increase": "Hangerő növelése"
-          },
-          "label": "Válaszd ki a globális hangerő gyorsbillentyűket:",
-          "title": "Globális hangerő gyorsbillentyűk"
-        },
-        "volume-steps": {
-          "label": "Hangerő növelés/csökkentés léptékének kiválasztása",
-          "title": "Hangerő lépték"
-        }
-      },
       "settings": {
         "steps": {
           "label": "Hangerőlépés"
         },
-        "arrows-shortcut": "Nyílbillentyű-gyorsparancsok",
-        "shortcut-up": "Globális gyorsparancs: hangerő fel",
-        "shortcut-down": "Globális gyorsparancs: hangerő le",
         "arrowsShortcut": {
           "label": "Nyílbillentyű-gyorsparancsok"
         },
@@ -1024,25 +1487,30 @@
         },
         "volumeDown": {
           "label": "Globális gyorsparancs: hangerő le"
+        },
+        "wheel": {
+          "label": "Görgess a lejátszón a hangerő módosításához"
+        },
+        "showHud": {
+          "label": "Mutassa a hangerőt módosítás közben"
+        },
+        "savedVolume": {
+          "label": "Mentett hangerő"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "Jelenlegi minőség: {{quality}}",
-            "message": "Válaszd ki a videó minőségét:",
-            "title": "Válaszd ki a videó minőségét"
-          }
-        }
-      },
       "description": "Lehetővé teszi a videó minőségének megváltoztatását egy gombbal a videó fedvényen",
       "name": "Videóminőség módosító",
       "renderer": {
         "quality-settings-button": {
           "label": "Minőségbeállítások megnyitása"
         }
+      },
+      "popover": {
+        "heading": "Minőség",
+        "auto": "Automatikus",
+        "unavailable": "Nem érhető el ehhez a számhoz"
       }
     },
     "scrobbler": {
@@ -1050,80 +1518,93 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "Last.fm hitelesítése nem sikerült\nA felugró ablak elrejtése a következő újraindításig.",
             "title": "Hitelesítés sikertelen"
+          },
+          "not-authorized": {
+            "message": "A Pear Desktop nem kapott engedélyt a Last.fm oldalán",
+            "detail": "A Last.fm felé történő scrobbling kikapcsolt marad, amíg nem adod meg az engedélyt. Kapcsold ki, majd újra be a Last.fm opciót az újabb próbálkozáshoz."
           }
-        },
-        "invalid-regex": {
-          "title": "Érvénytelen reguláris kifejezés",
-          "message": "A {{line}}. sor reguláris kifejezése érvénytelen: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "Last.fm API beállítások"
-        },
-        "listenbrainz": {
-          "token": "Add meg a ListenBrainz felhasználói tokenedet",
-          "api-root": "ListenBrainz API URL"
-        },
         "scrobble-alternative-artist": "Alternatív előadók használata",
         "scrobble-alternative-title": "Alternatív címek használata",
         "scrobble-other-media": "Más média scrobbelése",
         "regex-filters": "Reguláris kifejezéses szűrők",
         "use-musicbrainz": "MusicBrainz használata a metaadatok javításához",
-        "musicbrainz-email": "MusicBrainz kapcsolattartási e-mail"
+        "musicbrainz-email": "MusicBrainz kapcsolattartási e-mail",
+        "toggle-lastfm": "Last.fm kapcsolása",
+        "toggle-listenbrainz": "ListenBrainz kapcsolása",
+        "open-settings": "Scrobbler-beállítások"
       },
       "name": "Scrobbler",
-      "prompt": {
-        "lastfm": {
-          "api-key": "Last.fm API kulcs",
-          "api-secret": "Last.fm titkos API kulcs"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "Add meg a ListenBrainz felhasználói tokenedet:",
-            "title": "ListenBrainz kulcs"
-          },
-          "api-root": {
-            "label": "Adja meg az API alap URL-jét:",
-            "title": "ListenBrainz API URL"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "Soronként egy reguláris kifejezést írjon be:"
-        },
-        "musicbrainz-email": {
-          "title": "MusicBrainz kapcsolattartási e-mail",
-          "label": "Adjon meg egy e-mail-címet a MusicBrainz API-hoz:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "Last.fm API URL",
-        "musicbrainz-email-description": "Kapcsolattartási információként használatos a MusicBrainz API-hoz; a MusicBrainz metaadat-javításához szükséges"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "A bekapcsolás megnyit egy Last.fm ablakot a Pear Desktop engedélyezéséhez."
+        },
+        "lastfmSessionKey": {
+          "label": "Last.fm-munkamenet",
+          "description": "Az engedélyezés után töltődik ki. Töröld, ha újra szeretnél engedélyezni (pl. egy másik fiókkal)."
+        },
+        "lastfmApiKey": {
+          "label": "Last.fm API-kulcs"
+        },
+        "lastfmSecret": {
+          "label": "Last.fm API-titok"
+        },
+        "lastfmApiRoot": {
+          "label": "Last.fm API-gyökér"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "ListenBrainz-felhasználótoken",
+          "description": "A listenbrainz.org/settings oldalról."
+        },
+        "listenbrainzApiRoot": {
+          "label": "ListenBrainz API-gyökér",
+          "description": "Cseréld összeegyeztethető, önállóan üzemeltetett szerverre."
+        },
+        "scrobbleOtherMedia": {
+          "label": "Más videók scrobblolása",
+          "description": "Podcastok és felhasználói feltöltések scrobblolása is, nemcsak dalok és hivatalos zenei videók."
+        },
+        "alternativeTitles": {
+          "label": "Alternatív címek használata",
+          "description": "Használj előnyben a \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 alternatív címét, ha ilyen van (pl. az eredeti forgatókönyv szerinti címeket)."
+        },
+        "alternativeArtist": {
+          "label": "A kanonikus előadó használata",
+          "description": "Használj előnyben a szám első címkéjét előadónak (pl. „DECO*27” a „DECO*27 & marasy” helyett)."
+        },
+        "customRegexFilters": {
+          "label": "Cím- és előadószűrők",
+          "description": "A scrobblolás előtt a címekből és az előadónevekből eltávolítják a reguláris kifejezéseket. A nem kompilálható kifejezéseket kihagyják."
+        },
+        "useMusicBrainz": {
+          "label": "Ellenőrzés a MusicBrainzzel",
+          "description": "Keresd meg a dalt a MusicBrainzben, majd scrobblold a címét és az előadóját. Az eredmények gyorsítótárazásra kerülnek; egy lassú szerver sem késlelteti sokáig a scrobblolást."
+        },
+        "musicBrainzEmail": {
+          "label": "MusicBrainz kapcsolattartási e-mailcím",
+          "description": "A MusicBrainz arra kéri az API-felhasználókat, hogy egy kapcsolattartási címmel azonosítsák magukat.",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "Hitelesítsd a Pear Desktopot a Last.fm oldalán"
       }
     },
     "shortcuts": {
       "description": "Lehetővé teszi globális gyorsbillentyűk beállítását a lejátszáshoz (lejátszás/szünet/következő/előző), valamint a média OSD kikapcsolását a médiagombok felülírásával. Bekapcsolja a Ctrl/CMD + F billentyűkombinációt a kereséshez, a Linux MPRIS támogatását a médiagombokhoz, és egyedi gyorsbillentyűket a haladó felhasználók számára",
       "menu": {
-        "override-media-keys": "Médiagombok felülírása",
         "set-keybinds": "Globális zenevezérlők beállítása"
       },
       "name": "Gyorsbillentyűk (& MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "Következő",
-            "play-pause": "Lejátszás / Szünet",
-            "previous": "Előző"
-          },
-          "label": "Globális billentyűparancsok választása a dalok vezérléséhez:",
-          "title": "Globális gyorsbillentyűk"
-        }
-      },
       "settings": {
-        "global-keybinds": "Globális gyorsbillentyűk (az egész alkalmazásban működnek)",
-        "local-keybinds": "Helyi gyorsbillentyűk (csak amíg az ablak fókuszban van)",
         "playPause": {
           "label": "Lejátszás / Szünet"
         },
@@ -1143,19 +1624,39 @@
           "label": "Előző"
         },
         "overrideMediaKeys": {
-          "label": "Médiagombok felülírása"
+          "label": "Médiagombok felülírása",
+          "description": "Lejátszás/szünet; a következő és az előző gombok ezzel az alkalmazással irányítanak akkor is, amikor más lejátszó használná őket."
+        },
+        "volumeUp": {
+          "label": "Hangerő növelése"
+        },
+        "volumeDown": {
+          "label": "Hangerő csökkentése"
+        },
+        "like": {
+          "label": "Tetszik a jelenlegi szám"
+        },
+        "showWindow": {
+          "label": "Ablak megjelenítése"
+        },
+        "dislike": {
+          "label": "Nem tetszik a jelenlegi szám"
+        },
+        "localLike": {
+          "label": "Tetszik a jelenlegi szám"
+        },
+        "localDislike": {
+          "label": "Nem tetszik a jelenlegi szám"
         }
+      },
+      "status": {
+        "not-registered": "Nem sikerült regisztrálni a(z) {{keys}} elemet (érvénytelen vagy más alkalmazás használja)"
       }
-    },
-    "skip-disliked-songs": {
-      "description": "Kihagyja a nem kedvelt dalokat",
-      "name": "Nem kedvelt dal kihagyása"
     },
     "skip-silences": {
       "description": "Automatikusan kihagyja a csendes részeket a dalokban",
       "name": "Csend kihagyása",
       "settings": {
-        "only-skip-beginning": "Csak a szám elején lévő csend kihagyása",
         "onlySkipBeginning": {
           "label": "Csak a szám elején lévő csend kihagyása"
         }
@@ -1165,7 +1666,6 @@
       "description": "Automatikusan kihagyja a nem zenés részeket, mint például az intro/outro vagy a zenei videók olyan részeit, ahol a zene nem szól",
       "name": "SzponzorBlokk",
       "settings": {
-        "categories": "Kihagyandó szakaszok",
         "category": {
           "sponsor": "Szponzor",
           "intro": "Bevezető",
@@ -1174,27 +1674,45 @@
           "selfpromo": "Önreklám",
           "music_offtopic": "Nem zenei szakasz"
         },
-        "api-url": "API URL",
         "sponsor": {
-          "label": "Szponzor"
+          "label": "Szponzor",
+          "description": "Fizetős promóciók."
         },
         "intro": {
-          "label": "Bevezető"
+          "label": "Bevezető",
+          "description": "Középszünetek és bevezető animációk."
         },
         "outro": {
-          "label": "Outro"
+          "label": "Outro",
+          "description": "Zárókártyák és stáblista."
         },
         "interaction": {
-          "label": "Interakcióra emlékeztetés"
+          "label": "Interakcióra emlékeztetés",
+          "description": "„Tetszik és feliratkozás”."
         },
         "selfpromo": {
-          "label": "Önreklám"
+          "label": "Önreklám",
+          "description": "Termékek, adományok és említések."
         },
         "music_offtopic": {
-          "label": "Nem zenei szakasz"
+          "label": "Nem zenei szakasz",
+          "description": "Beszéd, szkeccsek és bevezető részek a zenei videóban."
         },
         "apiURL": {
-          "label": "API URL"
+          "label": "API URL",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "Előzetesek és összefoglalók",
+          "description": "Előzetesek a közelgő tartalmakról."
+        },
+        "filler": {
+          "label": "Tévesztő kitérők",
+          "description": "Témán kívüli viccek és kitérők."
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "Részletek megjelenítése az előrehaladási sávon",
+          "description": "A lekért szegmenseket a keresősávon festi ki, kategóriánkénti színezéssel."
         }
       }
     },
@@ -1205,217 +1723,6 @@
         "not-found": "⚠️ - Ehhez a dalhoz nem található dalszöveg."
       },
       "menu": {
-        "convert-chinese-character": {
-          "label": "Kínai írásjelek átalakítása",
-          "submenu": {
-            "disabled": {
-              "label": "kikapcsolva",
-              "tooltip": "Kínai írásjelek átalakításának kikapcsolása"
-            },
-            "simplified-to-traditional": {
-              "label": "Egyszerűsített kínairól hagyományosra",
-              "tooltip": "Egyszerűsített kínai átalakítása hagyományos kínaira"
-            },
-            "traditional-to-simplified": {
-              "label": "Hagyományosról egyszerűsítettre",
-              "tooltip": "Hagyományos kínai írásjelek átalakítása egyszerűsített kínaira"
-            }
-          },
-          "tooltip": "Kínai írásjelek átalakítása hagyományosra vagy egyszerűsítettre"
-        },
-        "default-text-string": {
-          "label": "Alapértelmezett karakter a dalszövegek között",
-          "tooltip": "Válassza ki az alapértelmezett karaktert, amelyet a dalszövegek közötti szünethez használni szeretne"
-        },
-        "line-effect": {
-          "label": "Soreffekt",
-          "submenu": {
-            "fancy": {
-              "label": "Díszes",
-              "tooltip": "Használj nagy, alkalmazásszerű effektusokat az aktuális sorhoz"
-            },
-            "focus": {
-              "label": "Fókuszált",
-              "tooltip": "Az aktuális sor kijelőlése fehérrel"
-            },
-            "offset": {
-              "label": "Eltolás",
-              "tooltip": "Az aktuális sort jobbra tolja. (mintha tabulálnád)"
-            },
-            "scale": {
-              "label": "Méretezett",
-              "tooltip": "Az aktuális sort kissé nagyobbra méretezi, kiemelve azt a többi sor közül"
-            }
-          },
-          "tooltip": "Válassza ki az aktuális sorra alkalmazandó effektust"
-        },
-        "precise-timing": {
-          "label": "Dalszöveg tökéletes szinkronizálása",
-          "tooltip": "Számítsa ki az aktuális sor megjelenítésének idejét ezredmásodperc pontossággal (ez kis mértékben befolyásolhatja a teljesítményt)"
-        },
-        "preferred-provider": {
-          "label": "Előnyben részesített szolgáltató",
-          "none": {
-            "label": "Nincs",
-            "tooltip": "Nincs előnyben részesített szolgáltató"
-          },
-          "tooltip": "Alapértelmezett szolgáltató kiválasztása"
-        },
-        "romanization": {
-          "label": "Latin betűs szöveg",
-          "tooltip": "Idegennyelvű szöveg esetén próbálkozás a szöveglatin betűs megjelenítésével."
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "Pontatlan időzítésű dalszövegek megjelenítése",
-          "tooltip": "Ha a dalt nem találja, a bővítmény újra próbálkozik egy másik keresési lekérdezéssel.\nAz eredmény a második próbálkozás után nem biztos, hogy pontos lesz."
-        },
-        "show-time-codes": {
-          "label": "Időkódok megjelenítése",
-          "tooltip": "Az időkódok megjelenítése a dalszövegek mellett"
-        },
-        "lyrics-font-size": {
-          "label": "Dalszöveg betűméret",
-          "submenu": {
-            "large": {
-              "label": "Nagy",
-              "tooltip": "Az eredeti nagyobb dalszöveg méret használata"
-            },
-            "medium": {
-              "label": "Közepes",
-              "tooltip": "Kiegyensúlyozott dalszöveg méret használata"
-            },
-            "small": {
-              "label": "Kicsi",
-              "tooltip": "Kompaktabb dalszöveg méret használata"
-            }
-          },
-          "tooltip": "Válaszd ki, milyen nagy legyen a dalszöveg"
-        },
-        "translation": {
-          "clear-cache": {
-            "label": "Fordítási gyorsítótár törlése",
-            "tooltip": "A lemezen tárolt összes gyorsítótárazott fordítás törlése."
-          },
-          "configure": {
-            "label": "API kulcs és modell beállítása…",
-            "tooltip": "Szolgáltató-specifikus fordítási beállítások megadása."
-          },
-          "enabled": {
-            "label": "Fordítás engedélyezése",
-            "tooltip": "Fordított sor megjelenítése minden eredeti dalszöveg sor alatt."
-          },
-          "label": "Dalszöveg fordítása",
-          "provider": {
-            "label": "Szolgáltató",
-            "tooltip": "Melyik szolgáltatást használja a fordításhoz."
-          },
-          "providers": {
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-label": "Natív Anthropic Messages API-t használ.",
-              "prompt-title": "Anthropic beállítások"
-            },
-            "gemini": {
-              "name": "Google Gemini",
-              "prompt-label": "A Google Generative Language API-t (generateContent) használja.",
-              "prompt-title": "Gemini beállítások"
-            },
-            "google-translate": {
-              "host": "Házigazda",
-              "name": "Google Fordítás",
-              "prompt-label": "A nem hivatalos ingyenes Google Fordító végpontot használja. Nincs szükség API-kulcsra, de a Google korlátozhatja a sebességet.",
-              "prompt-title": "Google Fordítás beállításai"
-            },
-            "local-cli": {
-              "command": "Parancs",
-              "engine": "Helyi CLI",
-              "engine-claude": "Claude Code",
-              "engine-codex": "Codex",
-              "engine-gemini": "Gemini CLI",
-              "name": "Helyi CLI",
-              "prompt-label": "Használj helyben bejelentkezett Claude Code-ot, Codex-et vagy Gemini CLI-t. A parancs és a modell automatikus; a CLI a saját bejelentkezett alapértelmezettjét használja.",
-              "prompt-title": "Helyi CLI beállítások",
-              "timeout": "Időtúllépés másodpercben (15-600)"
-            },
-            "openai-compatible": {
-              "api-mode": "API mód (válaszok / automatikus / chat-befejezések)",
-              "base-url": "Alap URL",
-              "name": "OpenAI kompatibilis",
-              "prompt-label": "Használjon OpenAI-kompatibilis szervereket, beleértve az Ollamát (alap URL: http://127.0.0.1:11434/v1, API mód: auto vagy chat-completions).",
-              "prompt-title": "OpenAI-kompatibilis beállítások"
-            },
-            "shared": {
-              "api-key": "API-kulcs",
-              "model": "Modell"
-            }
-          },
-          "target-language": {
-            "label": "Célnyelv",
-            "options": {
-              "ar": "العربية",
-              "auto": "Follow app language",
-              "bg": "Български",
-              "bn": "বাংলা",
-              "cs": "Čeština",
-              "da": "Dansk",
-              "de": "Deutsch",
-              "el": "Ελληνικά",
-              "en": "English",
-              "es": "Español",
-              "fa": "فارسی",
-              "fi": "Suomi",
-              "fil": "Filipino",
-              "fr": "Français",
-              "he": "עברית",
-              "hi": "हिन्दी",
-              "hr": "Hrvatski",
-              "hu": "Magyar",
-              "id": "Bahasa Indonesia",
-              "it": "Italiano",
-              "ja": "日本語",
-              "ko": "한국어",
-              "lt": "Lietuvių",
-              "mr": "मराठी",
-              "ms": "Bahasa Melayu",
-              "nl": "Nederlands",
-              "no": "Norsk",
-              "pl": "Polski",
-              "pt-BR": "Português (Brasil)",
-              "pt-PT": "Português (Portugal)",
-              "ro": "Română",
-              "ru": "Русский",
-              "sk": "Slovenčina",
-              "sr": "Српски",
-              "sv": "Svenska",
-              "sw": "Kiswahili",
-              "ta": "தமிழ்",
-              "te": "తెలుగు",
-              "th": "ไทย",
-              "tr": "Türkçe",
-              "uk": "Українська",
-              "ur": "اردو",
-              "vi": "Tiếng Việt",
-              "zh-CN": "简体中文",
-              "zh-TW": "繁體中文"
-            },
-            "tooltip": "A nyelv, amelyre a dalszöveget fordítani kell."
-          },
-          "tooltip": "Dalszöveg fordítása és a lefordított eredmény soronkénti megjelenítése."
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "Használj YTM dalszövegeket proxy nélkül",
-          "tooltip": "Hagyja ki az YTM böngésző proxyt, és hívja közvetlenül a \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063ot az alkalmazás hitelesített munkamenetével. Hasznos, ha megbízik a hálózatában/régiójában, hogy engedélyezi a közvetlen böngészési hívásokat."
-        },
-        "show-custom-search-button": {
-          "label": "Egyedi keresés gomb megjelenítése",
-          "tooltip": "Megjelenít egy keresőgombot a dalszövegválasztóban, amely lehetővé teszi a keresési lekérdezés és az előadó felülírását az aktuális dalhoz."
-        },
-        "provider-priority": {
-          "tooltip": "A szolgáltatók ebben a sorrendben kerülnek kipróbálásra: az első, amelyiknek van dalszövege az aktuális dalhoz, nyer. A nyilakkal rendezheti át őket."
-        },
-        "prefer-synced": {
-          "tooltip": "A listában az első olyan szolgáltatót választja, amelyik időzített dalszöveggel rendelkezik, nem pedig az elsőt, amelyik bármilyen dalszöveggel rendelkezik."
-        },
         "previous-provider": {
           "tooltip": "Előző szolgáltató"
         },
@@ -1430,9 +1737,6 @@
         },
         "unstar-provider": {
           "tooltip": "A szolgáltató dalhoz rögzítésének megszüntetése."
-        },
-        "use-priority-list": {
-          "tooltip": "A szolgáltatókat az alábbi sorrendben próbálja ki. Kapcsolja ki, hogy a dalszövegek döntsenek helyette: az a szolgáltató nyer, amelyiknek a legjobb dalszövege van a dalhoz."
         }
       },
       "name": "Szinkronizált dalszövegek",
@@ -1440,31 +1744,385 @@
         "fetching": "Lekérés folyamatban...",
         "normal": "Dalszöveg újra lekérése"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - A dalszövegek időzítése eltérhet a zene hossza miatt.",
-        "inexact": "⚠️ - Ennek a zenének a dalszövege pontatlan lehet",
-        "instrumental": "⚠️ - Ez egy hangszerekkel játszott zene"
-      },
       "settings": {
-        "precise-timing": "Pontos időzítés",
-        "show-inexact": "Pontatlan dalszövegek megjelenítése",
-        "show-time-codes": "Időkódok megjelenítése",
-        "romanization": "Dalszövegek romanizálása",
-        "line-effect": "Soreffektus",
-        "effect": {
-          "fancy": "Díszes",
-          "scale": "Méretezés",
-          "offset": "Eltolás",
-          "focus": "Fókusz"
+        "preferredProvider": {
+          "label": "Kedvelt szolgáltató",
+          "description": "Megoldja az egyenlően gazdag dalszövegekkel rendelkező szolgáltatók közötti döntetlent; a típus sorrendje továbbra is elsőbbséget kap.",
+          "options": {
+            "auto": "A legjobb elérhető",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "Szinkronizált dalszövegek előnyben",
-        "provider-priority": "Szolgáltatói prioritás",
-        "use-priority-list": "Prioritási lista használata"
-      }
+        "lineEffect": {
+          "label": "Jelenlegi sorhatás",
+          "options": {
+            "fancy": "Díszes (fényár)",
+            "scale": "Skála",
+            "offset": "Eltolás",
+            "focus": "Kiemelés (másak elmosása)"
+          }
+        },
+        "gapText": {
+          "label": "Instrumentális szünetek",
+          "options": {
+            "dots": "Animált pontok",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "Egyedi"
+          }
+        },
+        "showTimeCodes": {
+          "label": "Időkódok megjelenítése"
+        },
+        "offsetMs": {
+          "label": "Időzítési eltolás",
+          "description": "A pozitív értékek korábban jelenítik meg a sorokat."
+        },
+        "romanization": {
+          "label": "Dalszöveg romanizálása"
+        },
+        "convertChinese": {
+          "label": "Kínai írásjegyek",
+          "options": {
+            "off": "Mint van megőrzése",
+            "s2t": "Egyszerűsített → Hagyományos",
+            "t2s": "Hagyományos → Egyszerűsített"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "Mutassa meg a dalszöveget még pontatlan találat esetén is",
+          "description": "Próbáljon ki lazább kereséseket is; ezek időnként a dal egy másik változatát is találhatják."
+        },
+        "usePriorityList": {
+          "label": "Követse a szolgáltatók sorrendjét",
+          "description": "A leggazdagabb eredmény helyett az alábbi listát használja: a sorrendben első, dalszöveggel rendelkező szolgáltató kerül előtérbe. A szolgáltatókat az eredmény minősége szerint rangsorolja (szószinkronos, időszinkronos, hivatalos fordítások), az előnyben részesített szolgáltató pedig dönt a döntetlen helyzetekben."
+        },
+        "providerPriority": {
+          "label": "Szolgáltatók sorrendje",
+          "description": "A sorrend követése esetén fentről lefelé próbálja ki őket, ellenkező esetben pedig a döntetlenek feloldására használja őket. A listán hiányzó szolgáltatókat legvégül próbálja ki.",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "Pontos soridőzítés",
+          "description": "Egy sort a saját végi időpontjánál zár be. A kikapcsolt beállításnál a sor addig kiemelve marad, amíg a következő sor nem kezdődik el, ami kisimítja a rövidített időzítéssel rendelkező szolgáltatók megjelenítését."
+        },
+        "lyricsFontSize": {
+          "label": "Dalszöveg mérete",
+          "options": {
+            "small": "Kis",
+            "medium": "Közepes",
+            "large": "Nagy"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "Mutassa meg a személyre szabott keresést",
+          "description": "A dalszöveg-választó gombja, amellyel a jelenlegi dalhoz saját címmel és előadóval kereshet; ez dalonként emlékeződik meg."
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 dalszövegek proxy nélkül",
+          "description": "Hozza be közvetlenül a \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 saját dalszövegeit a nyilvános böngészési proxy helyett. A kikapcsolt beállításnál először a proxyt használja, és csak ezután folyamodik közvetlen kéréshez."
+        },
+        "translationEnabled": {
+          "label": "Fordítsa le a dalszöveget",
+          "description": "Fordítsa le a Dalszöveg fülön megjelenő szöveget, és engedje, hogy az alkalmazás API-ja kérésre lefordítsa azt."
+        },
+        "translationProvider": {
+          "label": "Fordítási szolgáltató",
+          "options": {
+            "openai-compatible": "OpenAI-kompatibilis",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "Helyi CLI",
+            "google-translate": "Google Translate"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "Fordítás célnyelve",
+          "description": "Alapértelmezésben az alkalmazás nyelve. A már ezen a nyelven írt dalszövegek fordítása változatlanul hagyja őket.",
+          "options": {
+            "auto": "Alkalmazás nyelve",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "OpenAI-kompatibilis alaphelyzetű URL",
+          "description": "Bármely OpenAI-kompatibilis szerver; a /responses és a /chat/completions támogatott."
+        },
+        "openaiApiKey": {
+          "label": "API-kulcs"
+        },
+        "openaiModel": {
+          "label": "Modell"
+        },
+        "openaiApiMode": {
+          "label": "API-módus",
+          "options": {
+            "auto": "Automatikus",
+            "responses": "Responses API",
+            "chat-completions": "Chat-kiegészítések"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "Anthropic API-kulcs"
+        },
+        "anthropicModel": {
+          "label": "Anthropic-modell"
+        },
+        "geminiApiKey": {
+          "label": "Gemini API-kulcs"
+        },
+        "geminiModel": {
+          "label": "Gemini-modell"
+        },
+        "localCliEngine": {
+          "label": "Helyi CLI",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "Parancs",
+          "description": "A futtatható fájl (alapértelmezés szerint a motor parancsa)."
+        },
+        "localCliModel": {
+          "label": "Modell",
+          "description": "Az CLI-hez átadható opcionális modell."
+        },
+        "localCliTimeoutSeconds": {
+          "label": "Időkorlát"
+        },
+        "googleTranslateHost": {
+          "label": "Google Translate-host",
+          "description": "Egy regionális host, például translate.google.co.jp, vagy a saját Google Translate-tüköröd."
+        },
+        "lyricsTypePriority": {
+          "label": "Dalszöveg-típusok sorrendje",
+          "description": "A dalszövegeket típusuk szerint ebben a sorrendben választja ki: a szó szerinti eredmény egy időszinkronizált eredménynél, az pedig egy egyszerű szövegblokknál előnyben részesül. Az azonos típusú dalszövegeket kínáló szolgáltatókat a szolgáltatók sorrendje alapján választja ki.",
+          "options": {
+            "word": "Szó szerinti",
+            "synced": "Időszinkronizált",
+            "plain": "Egyszerű"
+          }
+        },
+        "lyricsStyle": {
+          "label": "Dalszöveg-stílus",
+          "description": "Az Apple Music az alkalmazás saját, szó szerinti karaoke-megjelenítőjével jeleníti meg a dalszöveget. A sorhatások és a dalszöveg mérete csak a standard stílusra vonatkozik.",
+          "options": {
+            "standard": "Standard",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "Egyéni szünetszöveg",
+          "description": "A fenti opció helyett jelenik meg, ha egy sorhoz nincs dalszöveg; hagyja üresen az opció megtartásához.",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "Japán"
+        },
+        "romanizeKorean": {
+          "label": "Koreai"
+        },
+        "romanizeChinese": {
+          "label": "Kínai"
+        },
+        "romanizeThai": {
+          "label": "Thai"
+        },
+        "romanizeBengali": {
+          "label": "Bengáli"
+        },
+        "romanizeHindi": {
+          "label": "Hindi"
+        },
+        "romanizeArabic": {
+          "label": "Arab"
+        },
+        "romanizeHebrew": {
+          "label": "Héber"
+        },
+        "romanizeCyrillic": {
+          "label": "Cirill"
+        },
+        "romanizationMigrated": {
+          "label": "A romanizációs beállítások átvándorolva"
+        },
+        "romanizeTamil": {
+          "label": "Tamil"
+        },
+        "romanizeTelugu": {
+          "label": "Telugu"
+        },
+        "romanizeKannada": {
+          "label": "Kannada"
+        },
+        "romanizeMalayalam": {
+          "label": "Malajalam"
+        },
+        "romanizeGujarati": {
+          "label": "Gudzsarati"
+        },
+        "romanizePunjabi": {
+          "label": "Pundzabi"
+        },
+        "romanizeOdia": {
+          "label": "Odia"
+        },
+        "romanizePersian": {
+          "label": "Perzsa"
+        },
+        "romanizeUrdu": {
+          "label": "Urdu"
+        },
+        "romanizeGreek": {
+          "label": "görög"
+        },
+        "romanizeArmenian": {
+          "label": "örmény"
+        },
+        "romanizeGeorgian": {
+          "label": "grúz"
+        },
+        "romanizationScripts": {
+          "label": "nyelvek",
+          "description": "Ezekkel az írásjelekkel írt dalszövegekhez az eredeti alatt egy romanizált sor jelenik meg.",
+          "options": {
+            "ja": "japán",
+            "ko": "koreai",
+            "zh": "kínai",
+            "th": "tajlandi",
+            "bn": "bengáli",
+            "hi": "hindi",
+            "ta": "tamil",
+            "te": "telugu",
+            "kn": "kannada",
+            "ml": "malajalam",
+            "gu": "gudzsarati",
+            "pa": "punjabi",
+            "or": "odiai",
+            "ar": "arab",
+            "fa": "perzsa",
+            "ur": "Urdu",
+            "he": "héber",
+            "el": "görög",
+            "hy": "örmény",
+            "ka": "grúz",
+            "ru": "cirill"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "Átírási nyelvek áthelyezve"
+        },
+        "convertJapanese": {
+          "label": "japán írásjegyek",
+          "description": "A Kuroshiro a kanji karaktereket szótári kiejtésekkel helyettesíti. Nevek és kétértelmű szavak hibásan olvashatók; a japán szótár (kb. 17 MB) az első használatkor letöltődik.",
+          "options": {
+            "off": "Maradjon így",
+            "hiragana": "Kanji → hiragana",
+            "katakana": "Kanji → katakana"
+          }
+        }
+      },
+      "nothing-playing": "Semmi sem szól",
+      "found": {
+        "words": "Szavakhoz szinkronizált dalszöveg",
+        "synced": "Szinkronizált dalszöveg",
+        "plain": "Dalszöveg, időhöz nem szinkronizálva"
+      },
+      "picker": "Dalszöveg-szolgáltató",
+      "star": "Ehhez a dalhoz mindig a(z) {{provider}} használatát választod",
+      "custom-search": {
+        "open": "Keress a saját címeddel és előadónévvel",
+        "title": "Cím",
+        "artist": "Művész",
+        "clear": "Törlés",
+        "cancel": "Lemondás",
+        "submit": "Keresés"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "Fordítási gyorsítótár törlése",
+          "description": "Törli a lemezen tárolt összes gyorsítótárazott fordítást.",
+          "done": "{{count}} gyorsítótárazott fordítás törölve"
+        }
+      },
+      "resume": "Vissza a jelenlegi sorhoz",
+      "instrumental": "Instrumentális"
     },
     "taskbar-mediacontrol": {
       "description": "Lejátszás vezérlése a Windows tálcáról",
-      "name": "Médiavezérlés a tálcán"
+      "name": "Médiavezérlés a tálcán",
+      "pause": "Szünet",
+      "play": "Lejátszás",
+      "dislike": "Nem tetszik",
+      "like": "Tetszik"
     },
     "touchbar": {
       "description": "macOS felhasználók számára hozzáad egy widgetet a TouchBar-hoz",
@@ -1472,33 +2130,11 @@
     },
     "transparent-player": {
       "description": "Átlátszóvá teszi az alkalmazás ablakát",
-      "menu": {
-        "opacity": {
-          "label": "Átlátszóság",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
-        },
-        "type": {
-          "label": "Típus",
-          "submenu": {
-            "acrylic": "Akril",
-            "content": "Tartalom",
-            "fullscreen-ui": "Teljes képernyős felület",
-            "mica": "Mica",
-            "none": "Nincs",
-            "tabbed": "Tabbed",
-            "under-page": "Oldal alatt",
-            "under-window": "Ablak alatt",
-            "window": "Ablak"
-          }
-        }
-      },
       "name": "Áttetsző lejátszó",
       "settings": {
-        "type-description": "Az ablak átlátszóságához használt háttéranyag",
         "opacity": {
-          "label": "Átlátszóság"
+          "label": "Átlátszóság",
+          "description": "Mennyi asztalfelület látszik át az ablakon"
         },
         "type": {
           "label": "Típus",
@@ -1515,11 +2151,20 @@
             "none": "Nincs"
           }
         }
+      },
+      "menu": {
+        "settings": "Átlátszó lejátszóbeállítások…"
       }
     },
     "tuna-obs": {
       "description": "Integráció az OBS Tuna pluginjával",
-      "name": "Tuna OBS"
+      "name": "Tuna OBS",
+      "settings": {
+        "port": {
+          "label": "Tuna-port",
+          "description": "A Tuna webkiszolgáló forrásának portja az OBS-ben."
+        }
+      }
     },
     "unobtrusive-player": {
       "description": "Megakadályozza a lejátszó felugrását zenehallgatás közben",
@@ -1527,29 +2172,11 @@
     },
     "video-toggle": {
       "description": "Hozzáad egy gombot a Videó/Dal mód közötti váltáshoz. Opcionálisan teljesen eltávolíthatja a videó fület is",
-      "menu": {
-        "align": {
-          "label": "Igazítás",
-          "submenu": {
-            "left": "Balra",
-            "middle": "Középre",
-            "right": "Jobbra"
-          }
-        },
-        "force-hide": "Videó fül kényszeritett eltávolítása",
-        "mode": {
-          "label": "Mód",
-          "submenu": {
-            "custom": "Egyedi kapcsoló",
-            "disabled": "Letiltva",
-            "native": "Natív kapcsoló"
-          }
-        }
-      },
       "name": "Videó váltó",
       "templates": {
         "button-song": "Zeneszám",
-        "button-video": "Videó"
+        "button-video": "Videó",
+        "group": "Megjelenítés"
       },
       "settings": {
         "mode": {
@@ -1569,36 +2196,154 @@
           }
         },
         "forceHide": {
-          "label": "Videó fül kényszeritett eltávolítása"
+          "label": "Videó fül kényszeritett eltávolítása",
+          "description": "A sor és a dalszöveg elfoglalja az egész lejátszóoldalt."
+        },
+        "hideVideo": {
+          "label": "Borítókép megjelenítése videó helyett",
+          "description": "Emlékeztet, amikor használod a kapcsolót."
         }
+      },
+      "menu": {
+        "open": "Videókapcsoló-beállítások…"
       }
     },
     "visualizer": {
       "description": "Vizualizációt ad a lejátszóhoz",
-      "menu": {
-        "visualizer-type": "Vizualizáció típus"
-      },
       "name": "Vizualizáció",
       "settings": {
         "preset": {
-          "label": "Előbeállítás"
+          "label": "Előbeállítás",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "Keverési idő",
-        "effect": "Effektus",
-        "accuracy": "Pontosság",
-        "max-height": "Max. magasság",
-        "max-size": "Max. méret",
-        "line-width": "Vonalvastagság",
-        "color": "Szín",
-        "shadow-blur": "Árnyék elmosása",
-        "shadow-color": "Árnyék színe",
-        "fade-side": "Oldalak elhalványítása",
-        "prettify": "Szépítés",
-        "prettify-description": "A sávok elvékonyítása a szélek felé",
-        "dottify": "Pontokká alakítás",
-        "dottify-description": "Pontok rajzolása folytonos vonal helyett",
-        "horizontal-align": "Vízszintes igazítás",
-        "vertical-align": "Függőleges igazítás",
         "blendTimeInSeconds": {
           "label": "Keverési idő"
         },
@@ -1612,13 +2357,15 @@
           "label": "Vonalvastagság"
         },
         "vudioColor": {
-          "label": "Szín"
+          "label": "Szín",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "Árnyék elmosása"
         },
         "vudioShadowColor": {
-          "label": "Árnyék színe"
+          "label": "Árnyék színe",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "Oldalak elhalványítása"
@@ -1632,11 +2379,112 @@
           "description": "Pontok rajzolása folytonos vonal helyett"
         },
         "vudioHorizontalAlign": {
-          "label": "Vízszintes igazítás"
+          "label": "Vízszintes igazítás",
+          "options": {
+            "left": "Bal",
+            "center": "Közép",
+            "right": "Jobb"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "Függőleges igazítás"
+          "label": "Függőleges igazítás",
+          "options": {
+            "top": "Felső",
+            "middle": "Középső",
+            "bottom": "Alsó"
+          }
+        },
+        "type": {
+          "label": "Visualizer",
+          "options": {
+            "butterchurn": "Milkdrop (vajatöltő)",
+            "bars": "Sávok",
+            "wave": "Hullám",
+            "vudio": "Vudio",
+            "wavy": "Hullámos",
+            "circles": "Körök",
+            "experimental": "Kísérleti",
+            "spider-verse": "Spider-Verse",
+            "disco-ball": "Disco-golyó",
+            "snowfall": "Hóesés",
+            "retro-bars": "Retro sávok"
+          }
+        },
+        "songTitle": {
+          "label": "Mutassa meg a szám címét váltáskor"
+        },
+        "vudioEffect": {
+          "label": "Hatás",
+          "options": {
+            "lighting": "Világítás",
+            "waveform": "Hullámforma",
+            "circlewave": "Körös hullám",
+            "circlebar": "Kör alakú sávok"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "Pontosság",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "Animációk",
+          "description": "A Wave-animációk JSON-listája ({ type, config }), a pear-desktop mintájára: Kockák, Körök, Vonalak, Globusz, Ívek, Virág, Négyzet, Forgótárcsa, Hullám, Ragyogás."
+        },
+        "wavyLineWidth": {
+          "label": "Vonalvastagság"
+        },
+        "barsVariant": {
+          "label": "Variáns",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Hangsúly",
+            "palette": "Paletta",
+            "dancing-palette": "Táncoló paletta"
+          }
+        },
+        "barsBarWidth": {
+          "label": "Sávvastagság"
+        },
+        "barsGap": {
+          "label": "Sávok közötti rés"
+        },
+        "circlesVariant": {
+          "label": "Variáns",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Hangsúly",
+            "palette": "Paletta",
+            "party": "Buli",
+            "bubbles": "Buborékok",
+            "twice": "Kétszer",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "Variáns",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "Érzékenység"
         }
+      },
+      "menu": {
+        "settings": "Visualizer-beállítások"
       }
     },
     "audio-only": {
@@ -1650,10 +2498,17 @@
       },
       "name": "Lejátszás Helyreállítása",
       "settings": {
-        "stall-timeout": "Akadás időtúllépése",
-        "stall-timeout-description": "Mennyi ideig haladhat a lejátszás előrehaladás nélkül, mielőtt helyreállítási kísérlet indul",
-        "max-retries": "Max. újrapróbálkozások",
-        "max-retries-description": "A helyreállítási kísérletek száma, mielőtt a következő számra ugrik"
+        "stallTimeoutMs": {
+          "label": "Megállás-időkorlát",
+          "description": "Meddig nem haladhat előre a lejátszás, mielőtt újraindul."
+        },
+        "maxRetries": {
+          "label": "Ismétlések kihagyás előtt",
+          "description": "Ennyi helyreállítási kísérlet után a szám kihagyásra kerül; egy tiszta másodperces lejátszás nullázza a számítást."
+        },
+        "logToConsole": {
+          "label": "Naplózás a konzolon"
+        }
       }
     },
     "playlist-search": {
@@ -1684,10 +2539,6 @@
       "description": "Írjon / jelet a keresőmezőbe parancsok futtatásához, az argumentumok automatikus kiegészítésével",
       "name": "Keresési parancsok",
       "settings": {
-        "open-keybind": "Megnyitási gyorsparancs",
-        "open-keybind-description": "Electron-stílusú gyorsító, pl. CmdOrCtrl+/ vagy Alt+Space",
-        "open-shortcut": "A keresőmező megnyitása bárhonnan",
-        "open-shortcut-description": "Előhívja a keresőmezőt már parancsmódban, a Spotlighthoz hasonlóan. Újbóli megnyomása bezárja.",
         "openShortcut": {
           "label": "A keresőmező megnyitása bárhonnan",
           "description": "Előhívja a keresőmezőt már parancsmódban, a Spotlighthoz hasonlóan. Újbóli megnyomása bezárja."
@@ -1712,38 +2563,183 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "Kiejtés megjelenítése",
         "includePronunciation": {
-          "label": "Kiejtés megjelenítése"
+          "label": "Kiejtés megjelenítése",
+          "description": "Használd a romanizált sort, ha a dalszöveg tartalmaz ilyen sort."
+        },
+        "maxLength": {
+          "label": "Maximális hossz",
+          "description": "A menüsorban megjelenő karakterek száma; 0 esetén elrejti a címet."
         }
+      },
+      "name": "Állapotsori dalszöveg",
+      "description": "A macOS menüsorában megjeleníti az aktuális, szinkronizált dalszöveg-sort. Szinkronizált dalszöveget igényel.",
+      "menu": {
+        "max-length": "Maximális hossz"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "Többeszközös felugró ablak elvetése",
       "description": "Automatikusan bezárja a „Hallgatás ezen az eszközön” felugró ablakot, amely akkor jelenik meg, amikor egy másik eszközön elindul a lejátszás."
     },
-    "memory-saver": {
-      "description": "Törli a renderelő erőforrás-gyorsítótárait, amíg az ablak rejtett, miután azok egy küszöbérték fölé nőnek",
-      "name": "Memória-kímélő",
+    "media-controls": {
+      "name": "Médiavezérlők",
+      "description": "Vezérelje a lejátszást az asztali média widgetjeivel és billentyűivel (MPRIS)."
+    },
+    "tray": {
+      "name": "Tálcaképikon",
+      "description": "A lejátszási vezérlők és az aktuális szám a rendszerjelzőtálcán.",
       "settings": {
-        "threshold": "Gyorsítótár küszöbértéke",
-        "threshold-description": "Törli a gyorsítótárakat, amikor azok élő memóriája ezt meghaladja, miközben az ablak rejtett",
-        "thresholdMB": {
-          "label": "Gyorsítótár küszöbértéke",
-          "description": "Törli a gyorsítótárakat, amikor azok élő memóriája ezt meghaladja, miközben az ablak rejtett"
+        "closeToTray": {
+          "label": "Zárás a tálcánál",
+          "description": "Az ablak bezárása után a zene továbbra is a háttérben játszik."
+        },
+        "clickToToggle": {
+          "label": "Egy kattintás fel- vagy lekapcsolja az ablakot"
+        },
+        "clickPlayPause": {
+          "label": "Egy kattintás elindítja és szünetelteti a lejátszást"
+        },
+        "moveToCurrentDesktop": {
+          "label": "Mutassa meg az ablakot az aktuális asztalon"
+        },
+        "forceWhiteIcons": {
+          "label": "Kényszerítse a fehér tálcai ikonokat"
+        },
+        "clickAction": {
+          "label": "Kattintási művelet",
+          "description": "Amit a tálcai ikonra való kattintás végez.",
+          "options": {
+            "toggle": "Kapcsolja fel- vagy le az ablakot",
+            "play-pause": "Lejátszás vagy szüneteltetés"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "Áthelyezett kattintási művelet"
+        },
+        "showAtStartup": {
+          "label": "Mutassa meg az ablakot az indításkor",
+          "description": "Ki: rejtve indul a tálcán (szükséges hozzá a tálcai ikon-bővítmény; ellenkező esetben az ablak szokásosan jelenik meg)."
+        },
+        "startupMigrated": {
+          "label": "Áthelyezett indítási beállítás"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "Hagyja ki az AI-tartalmakat",
+      "description": "Kihagyja és elrejti az AI által generált tartalmakat kulcsszavak, saját listák és egy közösségi lista alapján.",
+      "settings": {
+        "hideInPages": {
+          "label": "Rejtse el az oldalakon",
+          "description": "Elrejti a megjelölt tartalmakat a keresésben, a kezdőképernyőn, a felfedezőnézetben, a könyvtárban és a lejátszási listákon."
+        },
+        "reportFeedback": {
+          "label": "Küldje el a „Nem érdekel” választ az ajánlásokhoz",
+          "description": "Állandó visszajelzést küld a megjelölt kezdőképernyős és felfedezőnézeti kártyákhoz. Lassú, korlátozott, és alapértelmezés szerint ki van kapcsolva."
+        },
+        "communityList": {
+          "label": "Használja a közösségi listát",
+          "description": "Megfelel a letöltött, megjelölt csatorna- és tartalomlistának."
+        },
+        "keywords": {
+          "label": "Tiltott kulcsszavak",
+          "description": "Kihagyja azokat a tartalmakat, amelyek címe vagy csatornaneve teljes szóként tartalmazza ezeket (például „AI-feldolgozás”).",
+          "placeholder": "AI-feldolgozás"
+        },
+        "userBlock": {
+          "label": "Tiltott csatornák",
+          "description": "Csatornaazonosítók (UC…), tartalomazonosítók vagy pontos csatornanevek, amelyek mindig kiszűrésre kerülnek.",
+          "placeholder": "UC…, tartalomazonosító vagy csatornanev"
+        },
+        "userAllow": {
+          "label": "Engedélyezett csatornák",
+          "description": "Csatornaazonosítók (UC…), egy szám dalazonosítója vagy pontos csatornanevek, amelyek soha nem kerülnek szűrésre. Ezek mindig elsőbbséget élveznek a listákkal és a kulcsszavakkal szemben.",
+          "placeholder": "UC…, dalazonosító vagy csatornanev"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "Töltse le most a listát",
+          "description": "Újra lekéri a közösségi listát."
+        },
+        "clearCache": {
+          "label": "Törölje a mentett adatokat",
+          "description": "Eltávolítja a mentett listát, a legutóbbi találatokat és a visszajelzés-történetet."
+        },
+        "showRecent": {
+          "label": "Mutassa a legutóbb szűrt elemeket",
+          "description": "A legújabb találatokat az azonosítóikkal együtt megjeleníti e bővítmény állapotjelzősorán."
+        },
+        "allowRecent": {
+          "label": "Engedélyezze a legújabb találatot",
+          "description": "A „Mutassa a legutóbb szűrt elemeket” legújabb bejegyzését hozzáadja az Engedélyezett csatornákhoz, majd elfelejti."
+        },
+        "removeRecent": {
+          "label": "Felejtse el a legújabb találatot",
+          "description": "Eltávolítja a „Mutassa a legutóbb szűrt elemeket” legújabb bejegyzését anélkül, hogy engedélyezné."
+        }
+      },
+      "status": {
+        "downloading": "Letöltés…",
+        "none": "Jelenleg nincs betöltve lista.",
+        "summary": "Betöltve: {{channels}} csatorna, {{tracks}} dal (a lista dátuma: {{date}}).",
+        "recent-none": "Még semmit sem szűrtünk ki.",
+        "recent": "Legutóbb szűrt elemek ({{count}}): {{entries}}",
+        "recent-unknown": "A „{{id}}” nincs a legutóbb szűrt elemek listáján.",
+        "recent-allowed": "Engedélyezett {{name}} ({{id}}); ezt többé nem szűrjük ki.",
+        "recent-removed": "Elfelejtette a {{name}} ({{id}}) elemet a nemrég szűrt listáról.",
+        "downloaded": "Letöltve. {{summary}}",
+        "download-failed": "A letöltés sikertelen volt, ezért a régi lista megmaradt (részletek a konzolban).",
+        "cache-cleared": "A gyorsítótár megtisztítva. A közösségi lista kikapcsolt állapotban marad, amíg nem nyomja meg a \"Letöltés most\" gombot (vagy nem indítja újra az alkalmazást)."
+      }
+    },
+    "audio-track": {
+      "name": "Hangsáv",
+      "description": "Meghatározza, melyik videóhangsáv szólal meg, és melyiket részesíti előnyben alapértelmezés szerint.",
+      "settings": {
+        "preferOriginal": {
+          "label": "Az eredeti hangot részesítse előnyben",
+          "description": "Ha nincs kiválasztva hangsáv, akkor az automatikus szinkronizálás nélküli változatot használja."
+        },
+        "audioTrack": {
+          "label": "Hangsáv"
+        }
+      },
+      "menu": {
+        "label": "Hangsáv…",
+        "automatic": "Automatikus",
+        "message": "Melyik hangsáv szólaljon meg?",
+        "prefer-original": "Az eredeti hangot részesítse előnyben"
+      },
+      "toast": {
+        "no-tracks": "Ebben a videóban csak egy hangsáv van."
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "Hangsáv kiválasztása…",
+          "description": "Válassza ki a jelenlegi videó hangsávját, vagy válassza az Automatikus lehetőséget."
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "Folytassa a véletlenszerű lejátszást",
+      "description": "Az utolsó dal újraindításakor ismét összekeveri a sorozatot az indításkor.",
+      "settings": {
+        "shuffled": {
+          "label": "A sorozat összekeverve lett"
+        }
+      }
+    },
+    "needs": {
+      "status": "Szükség van {{plugins}}"
     }
   },
   "settings-ui": {
-    "name": "Beállítások felület",
-    "description": "Alkalmazáson belüli beállítási panelt ad hozzá, amely az oldalsávból nyitható meg",
     "title": "Beállítások",
     "settings": {
       "show-button": "A beállítások bejegyzés megjelenítése az oldalsávon",
-      "show-button-description": "Kapcsolja ki, hogy tisztán tartsa az oldalsávot; a Beállítások továbbra is a Navigáció → Beállítások megnyitása alatt található.",
-      "separate-window": "A Beállítások mindig külön ablakban nyílnak meg",
-      "separate-window-description": "Az önálló beállítási ablakot nyitja meg, ahogy a tálcabejegyzés teszi, az alkalmazáson belüli panel helyett."
+      "separate-window": "A Beállítások mindig külön ablakban nyílnak meg"
     },
     "search-placeholder": "Beállítások keresése",
     "search-results": "Keresési találatok",
@@ -1756,7 +2752,6 @@
     "later": "Később",
     "restart-pill": "újraindítás",
     "restart-pill-hint": "Újraindítást igényel",
-    "refresh-options": "Opciók frissítése",
     "move-up": "Mozgatás feljebb",
     "move-down": "Mozgatás lejjebb",
     "about": {
@@ -1800,23 +2795,62 @@
       },
       "about": {
         "label": "Névjegy"
+      },
+      "performance": {
+        "label": "Teljesítmény"
       }
     },
     "groups": {
-      "updates-session": "Frissítések és munkamenet",
-      "startup-language": "Indítás és nyelv",
       "interface": "Felület",
       "context-menu": "Helyi menü",
-      "window-title": "Ablak",
       "window": "Ablak",
       "system": "Rendszer",
       "network": "Hálózat",
       "performance": "Teljesítmény",
       "configuration": "Konfiguráció",
-      "updates": "Frissítések"
+      "updates": "Frissítések",
+      "startup": "Indítás",
+      "language": "Nyelv",
+      "access": "Hozzáférés",
+      "https": "HTTPS",
+      "blocklists": "Fekete listák",
+      "automatic-downloads": "Automatikus letöltések",
+      "programs": "Programok",
+      "in-the-window": "Az ablakban",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "Egyedi formátum",
+      "lyrics": "Dalszöveg",
+      "site-features": "Oldal funkciói",
+      "equalizer": "Egyenlítő",
+      "advanced": "Haladó",
+      "filters": "Szűrők",
+      "translation": "Fordítás",
+      "openai-compatible": "OpenAI-kompatibilis",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "Helyi CLI",
+      "google-translate": "Google Translate",
+      "wavy": "Wavy",
+      "bars": "Sávok",
+      "circles": "Körök",
+      "experimental": "Kísérleti",
+      "disco-ball": "Disco-golyó",
+      "shared-links": "Megosztott linkek",
+      "mcp": "MCP",
+      "rendering": "Renderelés",
+      "theme": "Téma és színek",
+      "general": "Általános",
+      "ambilight": "Ambilight",
+      "romanization": "Romanizálás",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "Scrobbling",
+      "background": "Háttér",
+      "memory": "Memória"
     },
-    "stepper-decrement": "Csökkentés",
-    "stepper-increment": "Növelés",
     "flags": {
       "warning": "A funkciókapcsolók a \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 saját belső kapcsolói. Módosításuk tönkreteheti a lejátszást, az elrendezést vagy a fiókfunkciókat, és nem tartoznak a támogatás hatálya alá. A felülbírálások csak a módosított kapcsolókra maradnak meg, és a Visszavonás gombbal távolíthatók el.",
       "search-placeholder": "Kapcsolók keresése",
@@ -1863,11 +2897,229 @@
       "theme-preset": "Előbeállítás",
       "theme-variable-name": "Változó",
       "theme-variable-value": "Érték",
-      "theme-variable-add": "Változó hozzáadása",
-      "performance-mode": "Teljesítmény mód",
-      "performance-mode-desc": "Némileg feláldozza a vizuális hűséget az olcsóbb renderelésért.",
-      "in-process-gpu": "A GPU-folyamat egyesítése az alkalmazásfolyamattal",
-      "in-process-gpu-desc": "Kísérleti: egy folyamatot takarít meg, de a GPU-memóriát a fő folyamatba helyezi át, és visszaeshet szoftveres renderelésre."
+      "theme-variable-add": "Változó hozzáadása"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "Megnyitja az utoljára lejátszott dalt, amikor az alkalmazás elindul."
+      },
+      "startingPage": {
+        "description": "Az oldal, amely az alkalmazás indításakor jelenik meg, és amelyen az utoljára félbehagyott dal is látható.",
+        "options": {
+          "Home": "Kezdőlap",
+          "Explore": "Felfedezés",
+          "New Releases": "Új megjelenések",
+          "Charts": "Slágerlisták",
+          "Moods & Genres": "Hangulatok és műfajok",
+          "Library": "Könyvtár",
+          "Playlists": "Lejátszási listák",
+          "Songs": "Dalok",
+          "Albums": "Albumok",
+          "Artists": "Művészek",
+          "Subscribed Artists": "Követett művészek",
+          "Uploads": "Feltöltések",
+          "Uploaded Playlists": "Feltöltött lejátszási listák",
+          "Uploaded Songs": "Feltöltött dalok",
+          "Uploaded Albums": "Feltöltött albumok",
+          "Uploaded Artists": "Feltöltött művészek",
+          "Mixed for you": "Számára összeállítva"
+        }
+      },
+      "autoUpdates": {
+        "description": "Értesít, ha megjelenik egy új verzió."
+      },
+      "hideMenu": {
+        "description": "Nyomja meg az Alt billentyűt a megjelenítéséhez."
+      },
+      "appVisible": {
+        "label": "Mutassa meg az ablakot indításkor",
+        "description": "Ki: rejtve indul a tálcán (szükséges a Tálcai ikon-bővítmény; ellenkező esetben az ablak szokásosan jelenik meg)."
+      },
+      "disableHardwareAcceleration": {
+        "description": "Próbálja ki ezt, ha a videó vagy az animációk villognak, illetve ha az ablak fekete marad."
+      },
+      "proxy": {
+        "description": "A felhasználónevet és jelszót igénylő proxykhoz használja a Proxy-bővítményt."
+      },
+      "enabled": {
+        "label": "Engedélyezze az API-kiszolgálót",
+        "description": "Lehetővé teszi, hogy más alkalmazások HTTP és WebSocket keresztül irányítsák a lejátszást, és olvassák az aktuális dalt."
+      },
+      "hostname": {
+        "description": "A 127.0.0.1 csak e gépről fogad csatlakozásokat; a 0.0.0.0 a hálózatairól is."
+      },
+      "authorizedClients": {
+        "label": "Engedélyezett kliensek",
+        "description": "Azok a kliensazonosítók, amelyek használhatják az API-t. Távolítson el egyet az engedély visszavonásához."
+      },
+      "secret": {
+        "label": "Token-titokszó",
+        "description": "Aláírja a hozzáférési tokeneket; a módosítása minden kliens kijelentkeztetése után történik. Üresen hagyva automatikusan létrejön."
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "Lejátszópanel",
+        "description": "A \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 néhány felhasználónál egy új lejátszópanelt próbál ki. Az, amelyet nem választott ki Önnek, működik, de lájkgombok nélkül: csak a saját választásához küld ilyeneket.",
+        "options": {
+          "": "Az oldal választása",
+          "classic": "Klasszikus",
+          "new": "Új"
+        }
+      },
+      "siteFlags": {
+        "label": "Jellegzetességjelző-túírások",
+        "description": "Bejegyzésenként egy zászló, név=érték formátumban. Az értékek megtartják típusukat: true vagy false, szám, szöveg, illetve objektumok és listák esetén JSON. Ismeretlen nevek nem tesznek semmit.",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "A Beta a masterből kapja a folyamatosan frissülő buildet; a Stable pedig a verziószámokkal ellátott kiadásokat."
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "A music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com hivatkozásokat ismét normál hivatkozásokká alakítja."
+      },
+      "stripSIFromSharedLinks": {
+        "description": "Eltávolítja a YTM nyomon követési paraméterét a megosztási párbeszédablak által másolt hivatkozásokból."
+      },
+      "forceSmtc": {
+        "description": "A Chromium médiamunkamenetét a natív System Media Transport Controls megoldással váltja fel."
+      },
+      "useYtmIcons": {
+        "description": "Az ablak, a tálcikon és a Rólunk grafikai elemei a YTM logóját használják a Pear Desktop helyett."
+      },
+      "hideDislikeButton": {
+        "description": "Csak a régi lejátszópanelen van ilyen, amit el lehet rejteni."
+      },
+      "hideVideoCaptions": {
+        "description": "Elrejti a lejátszó feliratgombját; a már megjelenő feliratok továbbra is láthatók maradnak."
+      },
+      "overrideUserAgent": {
+        "description": "Jelzi a \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063nek, hogy ez Chrome, nem pedig Electron-alapú alkalmazás. A Google-bejelentkezés mindig a tényleges alkalmazásként ismeri fel."
+      },
+      "flags": {
+        "label": "Könnyedebb \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063-felület",
+        "description": "Kikapcsolja a \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 nehezebb borítókép-, mozgás- és listamegjelenítési funkcióit. A saját zászlóbeállításaid továbbra is elsőbbséget élveznek."
+      },
+      "css": {
+        "label": "Animációk és háttér-elmosítás kikapcsolása",
+        "description": "Egy olyan stíluslapot injektál, amely leállítja az animációkat és az átmeneteket, valamint kikapcsolja a háttér-elmosítást az egész felületen."
+      },
+      "animations": {
+        "label": "A fő szálon futó animációs munka csökkentése",
+        "description": "Azonnal leállítja a \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 fő szálon futtató elrendezési animációit, amint elindulnak."
+      },
+      "plugins": {
+        "label": "A terhelő vizuális beépülőmodulok kihagyása",
+        "description": "Nem indítja el az Ambient mód renderelőfelét, az Elmosásos navigációs sávot és a Visualizert. Beállításaik megmaradnak."
+      },
+      "showButton": {
+        "description": "Kapcsolja ki ezt, hogy a oldalsó sáv tiszta maradjon; a Beállítások továbbra is az Opciók › Beállítások menüpontban és a Ctrl/Cmd+, billentyűkombinációval érhetők el."
+      },
+      "separateWindow": {
+        "description": "A különálló beállítási ablakot nyitja meg az alkalmazáson belüli panel helyett."
+      },
+      "removeBackdropBlur": {
+        "label": "Távolítsa el a beállítások hátterének elmosását",
+        "description": "Kikapcsolja az alkalmazáson belüli beállítási panel mögötti elmosást, amíg az nyitva van. Az alkalmazás többi elmosási hatása továbbra is működik."
+      },
+      "restartOnConfigChanges": {
+        "description": "Az alkalmazás újraindításával azonnal alkalmazza minden beállítási változást, ahelyett, hogy megvárna, amíg ön újraindítja."
+      },
+      "visualQuality": {
+        "label": "Korlátozza a vizuális effektusokat",
+        "description": "A környezeti ragyogást 15 fps-re korlátozza kisebb mintavételezéssel, a vizualizátort pedig 30 fps-re. A vizuális elemek megmaradnak, de kevesebb részlettel."
+      },
+      "lightAdblock": {
+        "label": "Könnyű reklámblokkolás",
+        "description": "Megtartja a „Ne kövesse” funkció hálózati blokkolását, de kihagyja annak kozmetikai elemeket elrejtő részét, amely a oldal DOM-ját figyeli."
+      },
+      "disableHeavyObservers": {
+        "label": "Hagyja ki a háttérbeli DOM-figyelőket",
+        "description": "Kikapcsolja a megosztási párbeszédablak linktisztításában, a tétlenségi figyelmeztetés fenntartásában, a rejtett kontextusmenüpontokban, a toastok automatikus bezárásában és a többeszközes felugró ablakok elzárásában használt, folyamatosan futó figyelőket; ezek a funkciók kikapcsolódnak, amíg ez be van kapcsolva. A háttérben történő lejátszás mindkét esetben megtartja a védelmét."
+      },
+      "backgroundThrottle": {
+        "label": "Lassítsa le rejtett állapotban",
+        "description": "Lassítja az oldal időzítőit és animációs képkockáit, amíg az ablak elrejtve vagy minimalizálva van. A háttérintegrációk ritkábban frissülnek."
+      },
+      "ecoPolling": {
+        "label": "Lazított lekérdezés",
+        "description": "Ritkábban ellenőrzi a csendet, a kereszteltolódás eltérését, a lejátszás állapotát és az oldali sorokat. A változások feldolgozása valamivel hosszabb időt vehet igénybe."
+      },
+      "noLiveThemeWatch": {
+        "label": "Csak indításkor töltse be a témákat",
+        "description": "Megállítja a téma mappa módosításainak figyelését; a témaváltások a következő indításkor, vagy egy téma kiválasztása után lépnek hatályba."
+      },
+      "aggressiveMemoryRelease": {
+        "label": "Memória felszabadítása minimalizálásnál",
+        "description": "Az oldal dekódolt kép- és betűtípus-puffereit akkor is felszabadítja, amikor az ablak minimalizálva van, nemcsak akkor, amikor a tálcára rejtik."
+      },
+      "lowMemory": {
+        "label": "Alacsony memóriafogyasztású kereszteltolódás",
+        "description": "Nem tárolja a következő számot a memóriában; ehelyett annak végét streameli a kereszteltolódás. Az átadás során akadozhat."
+      }
+    },
+    "sections-label": "Beállítások szakaszai",
+    "show-config": "A config.json megjelenítése",
+    "restart-plugin-hint": "A be- vagy kikapcsolás újraindítás után lép hatályba",
+    "error-pill": "hiba",
+    "configure": "Konfiguráld a {{name}}-et",
+    "enable": "Kapcsold be a {{name}}-et",
+    "add": "Hozzáadás",
+    "remove": "Távolítsd el a {{item}}-et",
+    "entry": "{{number}} bejegyzés",
+    "decrease": "Csökkentsd a {{label}}-t",
+    "increase": "Növelj a {{label}}-t",
+    "shortcut-recording": "Nyomj meg billentyűket…",
+    "shortcut-unset": "Nincs beállítva",
+    "shortcut-hint": "Kattints, majd nyomj meg egy billentyűkombinációt. A Backspace törli, az Escape pedig megszakítja.",
+    "open": "Pear Desktop beállításai",
+    "open-hint": "Pear Desktop beállításai (Ctrl+,)",
+    "api-server-status": "Fogad a(z) {{address}} címen · API-dokumentáció: {{address}}/swagger",
+    "blocks": {
+      "tray": "Tray",
+      "title-bar": "Címsor",
+      "api-server": "API-kiszolgáló",
+      "updates": "Frissítések",
+      "configuration": "Konfiguráció",
+      "settings-menu": "Beállításmenü"
+    },
+    "toggle-devtools": "Fejlesztői eszközök be/ki",
+    "language-sync": {
+      "label": "Nyelv szinkronizálása",
+      "from": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065-ról",
+      "to": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065-ra"
+    },
+    "themes": {
+      "description": "A témák a témák könyvtárában lévő mappák, mindegyik egy theme.json megnyilvánítási fájllal. Válassz itt, vagy a Beállítások › Téma menüpontban.",
+      "empty": "Még nincs téma mappa. Hozz létre egyet a témák mappájában, vagy importálj egy CSS-fájlt.",
+      "js-blocked": "Ez a téma szkriptje blokkolva van, amíg nem engedélyezed. A téma szkriptjei teljes hozzáféréssel futnak az alkalmazáshoz.",
+      "allow": "Engedélyezés szkript",
+      "declined": "A téma szkriptje nem lett engedélyezve.",
+      "author": "{{author}} által",
+      "no-variables": "Ez a téma palettájában nincs szerkeszthető változó."
+    },
+    "plugin-categories": {
+      "playback": "Lejátszás",
+      "audio": "Hang",
+      "interface": "Felület",
+      "lyrics": "Dalszöveg",
+      "integrations": "Integrációk",
+      "system": "Rendszer",
+      "other": "Egyéb"
+    },
+    "boot-failed": {
+      "title": "A beállítások betöltése nem sikerült",
+      "message": "A beállítási ablak nem indítható el: {{error}}",
+      "reload": "Újratöltés"
+    },
+    "audio-device": {
+      "system-default": "Rendszeralapértelmezett",
+      "unnamed": "Kimenet {{number}}",
+      "refresh": "Eszközök frissítése"
     }
   }
 }

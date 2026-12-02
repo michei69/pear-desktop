@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "Nu s-a reusit executarea plugin-ului {{pluginName}}::{{contextName}}",
-        "executed-at-ms": "Plugin-ul {{pluginName}}::{{contextName}} s-a executat in {{ms}} ms",
-        "initialize-failed": "Initializarea plugin-ului \"{{pluginName}}\" a esuat",
-        "load-all": "Se incarca toate plugin-urile",
-        "load-failed": "Esec la incarcarea plugin-ului \"{{pluginName}}\"",
-        "loaded": "Plugin-ul \"{{pluginName}}\" s-a incarcat",
-        "unload-failed": "Esec la oprirea plugin-ului \"{{pluginName}}\"",
-        "unloaded": "Plugin-ul \"{{pluginName}}\" s-a terminat"
-      }
-    }
-  },
   "language": {
     "code": "ro",
     "local-name": "Română",
@@ -20,66 +6,45 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "S-a terminat incarcarea. Panoul de developer e deschis"
-      },
-      "i18n": {
-        "loaded": "i18n incarcat"
-      },
-      "second-instance": {
-        "receive-command": "Comanda primita prin protocol: \"{{command}}\""
-      },
-      "theme": {
-        "css-file-not-found": "Fisierul CSS \"{{cssFile}}\" nu exista, se ignora"
-      },
       "unresponsive": {
-        "details": "Eroare, procesul nu raspunde\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "Se sterge cache-ul aplicatiei"
-      },
-      "window": {
-        "tried-to-render-offscreen": "Fereastra a incercat sa fie randata in afara ecranului, marimeaFerestrei={{windowSize}}, marimeaEcranului={{displaySize}}, pozitia={{position}}"
+        "details": "Eroare: procesul nu răspunde!\n{{error}}"
       }
     },
     "dialog": {
       "hide-menu-enabled": {
-        "detail": "Meniul este ascuns, folositi tasta 'Alt' pentru a-l face sa apara (sau tasta 'Esc' daca folositi meniul din aplicatie)",
-        "message": "Ascunderea meniului este activata",
-        "title": "Ascunderea meniului activata"
+        "detail": "Meniul este ascuns; folosiți 'Alt' pentru a-l afișa (sau 'Escape' dacă utilizați meniul din aplicație)",
+        "message": "Ascunderea meniului este activată",
+        "title": "Ascunderea meniului activată"
       },
       "need-to-restart": {
         "buttons": {
-          "later": "Mai tarziu",
+          "later": "Mai târziu",
           "restart-now": "Reporneste acum"
-        },
-        "detail": "Plugin-ul \"{{pluginName}}\" necesita o repornire pentru a intra in efect",
-        "message": "Pugin-ul \"{{pluginName}}\" trebuie repornit",
-        "title": "Repornire necesara"
+        }
       },
       "unresponsive": {
         "buttons": {
-          "quit": "Iesi",
-          "relaunch": "Reporneste",
-          "wait": "Asteapta"
+          "quit": "Ieși",
+          "relaunch": "Relansează",
+          "wait": "Așteaptă"
         },
-        "detail": "Ne cerem scuze pentru incovenient! va rugam alegeti ce doriti sa faceti:",
-        "message": "Applicatia nu raspunde",
-        "title": "Fereastra nu raspunde",
-        "details": "Motiv: {{error}}"
+        "detail": "Ne cerem scuze pentru inconvenient! Vă rugăm alegeți ce doriți să faceți:",
+        "message": "Aplicația nu răspunde",
+        "title": "Fereastra nu răspunde"
       },
       "update-available": {
         "buttons": {
-          "disable": "Dezactiveaza actualizarile",
-          "download": "Descarca",
-          "ok": "OK"
+          "disable": "Dezactivează actualizările",
+          "ok": "OK",
+          "install": "Descarcă și instalează",
+          "release": "Vezi versiunea"
         },
-        "detail": "O noua versiune este disponibila si poate fi descarcata pe {{downloadLink}}",
-        "message": "O noua versiune este disponibila",
-        "title": "Actualizare disponibila"
+        "detail": "O versiune nouă este disponibilă și poate fi descărcată de la {{downloadLink}}",
+        "message": "O versiune nouă este disponibilă",
+        "title": "Actualizare disponibilă"
       },
       "restart-summary": {
-        "detail": "Repornește aplicația pentru a aplica: {{changes}}",
+        "detail": "Reporneste aplicația pentru a aplica: {{changes}}",
         "message": "Unele modificări necesită o repornire",
         "title": "Repornire necesară"
       },
@@ -98,130 +63,98 @@
         "detail": "Revenirea poate reseta unele setări: trecerea de la o versiune mai nouă la una mai veche nu rulează migrări și poate lăsa setările mai noi necitibile.",
         "confirm": "Treci la versiunea stabilă",
         "cancel": "Anulează"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "Repornire acum",
+          "later": "Mai târziu"
+        },
+        "title": "Actualizare descărcată",
+        "message": "Versiunea {{version}} a fost descărcată.",
+        "detail": "Repornește aplicația pentru a instala actualizarea."
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "OK",
+          "release": "Vezi lansarea"
+        },
+        "title": "Descărcarea actualizării a eșuat",
+        "message": "Actualizarea nu a putut fi descărcată.",
+        "detail": "Puteți descărca manual actualizarea de pe pagina de lansări GitHub."
       }
     },
     "menu": {
       "about": "Despre",
       "navigation": {
-        "label": "Navigatie",
+        "label": "Navigare",
         "submenu": {
-          "copy-current-url": "Copiaza URL-ul actual",
-          "go-back": "Mergi inapoi",
-          "go-forward": "Mergi inainte",
-          "quit": "Iesi",
-          "restart": "Reporneste aplicatia",
-          "open-settings": "Deschide setările"
+          "copy-current-url": "Copiați URL-ul curent",
+          "go-back": "Mergi înapoi",
+          "go-forward": "Mergi înainte",
+          "quit": "Ieși",
+          "restart": "Repornește aplicația"
         }
       },
       "options": {
-        "label": "Setari",
+        "label": "Opțiuni",
         "submenu": {
           "advanced-options": {
-            "label": "Setari avansate",
+            "label": "Opțiuni avansate",
             "submenu": {
-              "auto-reset-app-cache": "Reseteaza cache-ul aplicatiei la pornire",
-              "disable-hardware-acceleration": "Dezactiveaza acceleratia hardware",
-              "edit-config-json": "Editeaza config,json",
+              "auto-reset-app-cache": "Resetează cache-ul aplicației la pornire",
+              "disable-hardware-acceleration": "Dezactivează accelerarea hardware",
+              "edit-config-json": "Editează config.json",
               "override-user-agent": "Suprascrie User-Agent-ul",
-              "restart-on-config-changes": "Reporneste la modificarea configuratiei",
+              "restart-on-config-changes": "Repornește la modificările de configurare",
               "set-proxy": {
-                "label": "Seteaza proxy",
+                "label": "Setează proxy",
                 "prompt": {
-                  "label": "Introduceti adresa proxy: (lasati liber pentru a dezactiva)",
-                  "placeholder": "Exemplu: SOCKS5://127.0.0.1:9999",
-                  "title": "Seteaza proxy"
+                  "placeholder": "Exemplu: SOCKS5://127.0.0.1:9999"
                 }
               },
-              "toggle-dev-tools": "Deschide uneltele de dezvoltator",
+              "toggle-dev-tools": "Comută uneltele de dezvoltare",
               "force-smtc": "Forțează utilizarea SMTC extern"
             }
           },
           "always-on-top": "Mereu deasupra",
-          "auto-update": "Actualizare automata",
           "hide-menu": {
-            "dialog": {
-              "message": "Meniul va fi ascuns la urmatoarea pornire, folositi [Alt] pentru a-l face sa apara (sau ghilimea intoarsa [`] daca folositi meniul applicatiei)",
-              "title": "Ascunderea meniului pornita"
-            },
             "label": "Ascunde meniul"
           },
           "language": {
-            "dialog": {
-              "message": "Limba va fi schimbata dupa repornire",
-              "title": "Limba actualizata"
-            },
-            "label": "Limba",
-            "submenu": {
-              "to-help-translate": "Vrei să ajuți la traducere? Apasă aici",
-              "sync": {
-                "label": "Sincronizează limba",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Din \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Către \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "Limba nu a fost schimbată",
-                    "message": "Limba sau localizarea nu există încă în aplicație."
-                  }
-                }
-              }
-            }
+            "label": "Limba"
           },
-          "resume-on-start": "Continuă ultimul cântec ascultat când pornește aplicația",
+          "resume-on-start": "Reia ultimul cântec la pornirea aplicației",
           "single-instance-lock": "Blocare cu o singură instanță",
-          "start-at-login": "Începe de la autentificare",
+          "start-at-login": "Pornește la autentificare",
           "starting-page": {
             "label": "Pagina de pornire",
-            "unset": "Deselectat"
-          },
-          "tray": {
-            "label": "Tray",
-            "submenu": {
-              "disabled": "Dezactivat",
-              "enabled-and-hide-app": "Activează și ascunde fereastra aplicației",
-              "enabled-and-show-app": "Activează și arata fereastra aplicației",
-              "play-pause-on-click": "Start/Pauza la click",
-              "move-to-current-desktop": "Mutare pe desktopul virtual curent la afișare",
-              "force-white-icons": "Forțează utilizarea pictogramelor albe"
-            }
+            "unset": "Nesetată"
           },
           "visual-tweaks": {
-            "label": "Modificări Vizuale",
             "submenu": {
               "custom-window-title": {
-                "label": "Titlul ferestrei personalizate",
+                "label": "Titlu fereastră personalizat",
                 "prompt": {
-                  "label": "Introduceți titlul ferestrei personalizate: (lăsați gol pentru a dezactiva)",
                   "placeholder": "Exemplu: {{applicationName}}"
                 }
               },
               "like-buttons": {
-                "default": "Default",
-                "force-show": "Forțează randarea",
+                "default": "Implicit",
+                "force-show": "Forțează afișarea",
                 "hide": "Ascunde",
-                "label": "Butoane de like",
-                "swap": "Schimbă ordinea butoanelor like"
+                "label": "Butoane Like",
+                "swap": "Schimbă ordinea butoanelor Like"
               },
-              "remove-upgrade-button": "Elimina butonul de upgrade",
+              "remove-upgrade-button": "Elimină butonul de upgrade",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Anulează",
-                    "remove": "Elimină"
-                  },
-                  "remove-theme": "Ești sigur că vrei să elimini tema personalizata?",
-                  "remove-theme-message": "Acesta va elimina tema personalizata"
-                },
-                "label": "Tema",
+                "label": "Temă",
                 "submenu": {
-                  "import-css-file": "Importa fisiere CSS proprii",
-                  "no-theme": "Fara tema",
+                  "import-css-file": "Importă fișier CSS personalizat",
+                  "no-theme": "Fără temă",
                   "colors": {
                     "label": "Culori"
                   },
                   "presets": {
-                    "label": "Presetări",
                     "default": "Implicit",
                     "custom": "Personalizat"
                   },
@@ -233,159 +166,217 @@
             }
           },
           "updates": {
-            "label": "Actualizări",
-            "check": "Verifică actualizările",
             "auto-update": "Verifică automat actualizările",
             "channel": {
-              "label": "Canal de actualizare",
+              "label": "Actualizează canalul",
               "stable": "Stabil",
               "beta": "Beta"
             }
           },
           "shared-links": {
-            "label": "Linkuri partajate",
             "submenu": {
               "strip-music": "Elimină 'music.'",
               "strip-si": "Elimină '&si='"
             }
-          }
+          },
+          "keep-shuffle": "Păstrează modul shuffle",
+          "settings": "Setări"
         }
       },
       "plugins": {
-        "enabled": "Activat",
-        "label": "Plugins",
-        "new": "NOU"
+        "label": "Pluginuri"
       },
       "view": {
-        "label": "Aspect",
+        "label": "Vizualizare",
         "submenu": {
-          "force-reload": "Reimprospatare fortata",
-          "reload": "Reimprospateaza",
-          "reset-zoom": "Marimea actuala",
-          "toggle-fullscreen": "Porneste Full Screen",
-          "zoom-in": "Mareste",
-          "zoom-out": "Micsoreaza"
+          "force-reload": "Reîncărcare forțată",
+          "reload": "Reîncărcare",
+          "reset-zoom": "Dimensiune reală",
+          "toggle-fullscreen": "Comută ecranul complet",
+          "zoom-in": "Mărește",
+          "zoom-out": "Micsorează"
         }
       }
     },
     "tray": {
-      "next": "Urmatorul",
-      "play-pause": "Reda/Pauza",
+      "next": "Următorul",
+      "play-pause": "Redare/Pauză",
       "previous": "Anteriorul",
-      "quit": "Iesi",
-      "restart": "Reporneste aplicatia",
-      "show": "Arata fereastra",
+      "quit": "Ieșire",
+      "restart": "Repornire aplicație",
+      "show": "Afișează fereastra",
       "tooltip": {
         "default": "{{applicationName}}",
         "with-song-info": "{{applicationName}}: {{artist}} - {{title}}"
       },
-      "like": "Apreciază",
+      "like": "Plăcut",
       "dislike": "Nu-mi place",
       "unlike": "Spre deosebire de",
-      "undislike": "Nu mai displac"
+      "undislike": "Nu mai displac",
+      "hide": "Ascunde fereastra"
     },
     "themes": {
       "consent": {
         "title": "Rulezi codul temei?",
         "message": "\"{{theme}}\" conține un script care va rula cu acces complet la aplicație.",
-        "detail": "Scripturile temelor nu sunt izolate. Acest cod poate citi și modifica setările, poate comunica cu aplicația și poate face orice altceva poate face aplicația. Permite asta doar dacă ai încredere în sursa temei. Poți revoca permisiunea eliminând tema.",
+        "detail": "Scripturile temelor nu sunt izolate. Acest cod poate citi și modifica setările tale, poate interacționa cu aplicația și poate face orice altceva poate face aplicația însăși. Permite acest lucru doar dacă ai încredere în sursa temei. Poți revoca permisiunea eliminând tema.",
         "allow": "Rulează această temă",
         "cancel": "Anulează"
       }
+    },
+    "error-page": {
+      "message": "Nu se poate încărca {{applicationName}}… Conexiune la internet întreruptă?",
+      "retry": "Încearcă din nou"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Reclamele au sunetul dezactivat si viteza de redare este x16",
-      "name": "Accelerare reclame"
-    },
     "album-actions": {
-      "description": "Adauga butoane pentru Undislike, Like si Unlike pentru toate piesele dintr-un playlist sau album",
-      "name": "Actiuni pentru album"
+      "description": "Adaugă butoanele Undislike, Dislike, Like și Unlike pentru a aplica această acțiune tuturor melodiilor dintr-o listă de redare sau dintr-un album",
+      "name": "Acțiuni album",
+      "like": "Plăcere tuturor",
+      "unlike": "Elimină toate aprecierile",
+      "dislike": "Antipatie tuturor",
+      "undislike": "Elimină toate antipatiile",
+      "progress": "{{action}} ({{pending}} din {{total}})",
+      "loading": "Se încarcă lista completă… ({{loaded}} piese)",
+      "too-long": "Lista este prea lungă pentru a fi încărcată complet. Derulează până la sfârșit și încearcă din nou."
     },
     "album-color-theme": {
-      "description": "Aplica o tema dinamica si efecte vizuale bazate pe paleta de culori a albumului",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "Raportul amestecului de culori",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "Activează tematica barei de căutare"
-      },
+      "description": "Aplică o temă dinamică și efecte vizuale bazate pe paleta de culori a albumului",
       "name": "Tema de culori a albumului",
       "settings": {
         "ratio": {
-          "label": "Raportul amestecului de culori"
+          "label": "Intensitatea culorilor"
         },
         "enableSeekbar": {
-          "label": "Activează tematica barei de căutare"
+          "label": "Colorează bara de progres"
         }
+      },
+      "menu": {
+        "open": "Tema de culori a albumului…"
       }
     },
     "ambient-mode": {
-      "description": "Aplica un efect de iluminare, aplicand culori preluate din video pe fundalul ecranului",
+      "description": "Aplică un efect de iluminare, proiectând culori delicate din videoclip pe fundalul ecranului",
+      "name": "Mod ambiental",
       "menu": {
-        "blur-amount": {
-          "label": "Cantitatea de blur",
-          "submenu": {
-            "pixels": "{{blurAmount}} pixeli"
-          }
-        },
-        "buffer": {
-          "label": "Buffer",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "Opacitate",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "Setări mod ambiental"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "Fluiditatea tranziției",
+          "description": "Cât timp îi ia strălucirii să urmeze videoclipul."
         },
         "quality": {
-          "label": "Calitate",
-          "submenu": {
-            "pixels": "{{quality}} pixeli"
-          }
+          "label": "Calitate"
         },
         "size": {
-          "label": "Marime",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "Dimensiune"
+        },
+        "buffer": {
+          "label": "Rata de cadre"
+        },
+        "opacity": {
+          "label": "Opacitate"
+        },
+        "blur": {
+          "label": "Estompare"
+        },
+        "fullscreen": {
+          "label": "Umple fereastra",
+          "description": "Lasă strălucirea videoclipului să acopere întreaga pagină a playerului."
+        },
+        "extendSidebar": {
+          "label": "Extinde dincolo de bara laterală",
+          "description": "Lasă strălucirea să treacă pe sub bara laterală în loc de lângă aceasta, eliminând fundalul barei laterale."
+        },
+        "style": {
+          "label": "Stil",
+          "description": "Alege cum este desenată lumina ambientală.",
+          "options": {
+            "standard": "Standard",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "Fluiditatea tranzitiei",
-          "submenu": {
-            "during": "In timpul {{interpolationTime}} s"
+        "barDetection": {
+          "label": "Ignoră barele negre",
+          "description": "Omite barele negre de tip letterbox și pillarbox la desenarea ambilight-ului."
+        },
+        "brightness": {
+          "label": "Luminozitate"
+        },
+        "contrast": {
+          "label": "Contrast"
+        },
+        "saturation": {
+          "label": "Saturație"
+        },
+        "theme": {
+          "label": "Temă",
+          "description": "Ton amestecat peste ambilight pentru a menține pagina lizibilă.",
+          "options": {
+            "auto": "Auto",
+            "light": "Luminos",
+            "dark": "Întunecat"
           }
         },
-        "use-fullscreen": {
-          "label": "Ecran Plin în utilizare"
+        "dimming": {
+          "label": "Estompare",
+          "description": "Cât de puternic acoperă tonul tematic ambilight-ul."
+        },
+        "fadeStart": {
+          "label": "Început estompare",
+          "description": "Locul unde ambilight-ul începe să se estompeze spre marginile paginii (100%: fără estompare)."
+        },
+        "fadeCurve": {
+          "label": "Curba de estompare",
+          "description": "Forma estomparii spre marginile paginii."
+        },
+        "fadeIn": {
+          "label": "Durata de apariție"
+        },
+        "sync": {
+          "label": "Sincronizare",
+          "description": "Decodat: un temporizator. Afișaj: reîmprospătarea ecranului. Video: callback-urile proprii ale cadrelor video.",
+          "options": {
+            "decoded": "Decodat",
+            "display": "Afișaj",
+            "video": "Video"
+          }
+        },
+        "energySaver": {
+          "label": "Economisește energie la videoclipurile statice",
+          "description": "Omite redesenările în timp ce cadrul video nu se schimbă."
         }
-      },
-      "name": "Mod ambiental"
+      }
     },
     "amuse": {
-      "description": "Adauga suport {{applicationName}} pentru Amuse se redă acum widget de 6K Labs",
+      "description": "Adaugă suport {{applicationName}} pentru widget-ul Amuse „se redă acum” de la 6K Labs",
       "name": "Amuse",
       "response": {
-        "query": "Server-ul API-ului Amuse rulează. GET /query pentru a obține informații despre melodie."
+        "query": "Serverul API Amuse rulează. Folosește GET /query pentru a obține informații despre melodie."
+      },
+      "settings": {
+        "port": {
+          "label": "Port",
+          "description": "Amuse așteaptă 9863."
+        },
+        "hostname": {
+          "label": "Adresă de ascultare",
+          "description": "127.0.0.1 limitează accesul la acest computer. Valoarea goală sau 0.0.0.0 permite ascultarea pe toate adresele, așa cum făcea pear-desktop."
+        }
       }
     },
     "api-server": {
-      "description": "Adaugă un server API pentru a controla player-ul",
       "dialog": {
         "request": {
           "buttons": {
             "allow": "Permite",
             "deny": "Respinge"
           },
-          "message": "Permite {{ID}} {{origin}} să acceseze API-ul?",
-          "title": "Cerere autorizare API"
+          "message": "Permiteți {{ID}} ({{origin}}) să acceseze API-ul?",
+          "title": "Cerere de autorizare API",
+          "detail": "Puteți revoca accesul din setările serverului API."
         }
       },
       "menu": {
@@ -404,17 +395,14 @@
           "label": "Nume host"
         },
         "https": {
-          "label": "HTTPS și Certificate",
           "submenu": {
             "cert": {
-              "dialogTitle": "Selectează fișierul de certificare HTTPS",
-              "label": "Fișier de certificare (.crt/.pem)"
+              "label": "Fișier certificat (.crt/.pem)"
             },
             "enable-https": {
               "label": "Activează HTTPS"
             },
             "key": {
-              "dialogTitle": "Selectează fișierul cheii private HTTPS",
               "label": "Fișier cheie privată (.key/.pem)"
             }
           }
@@ -426,195 +414,219 @@
           "label": "Server MCP",
           "description": "Expune API-ul v2 ca instrumente MCP la /mcp. Folosește aceeași autorizare ca restul API-ului."
         }
-      },
-      "name": "Server API [Beta]",
-      "prompt": {
-        "hostname": {
-          "label": "Introduceți nume host (0.0.0.0 de ex.) pentru server-ul API:",
-          "title": "Nume host"
-        },
-        "port": {
-          "label": "Introduceți port-ul pentru server-ul API:",
-          "title": "Port"
-        }
-      },
-      "settings": {
-        "choose-file": "Alege fișierul…"
       }
     },
     "audio-compressor": {
-      "description": "Aplică compresie pe audio (scade volumul părților cele mai zgomotoase și crește volumul părților mai puțin zgomotoase)",
+      "description": "Aplică compresie audio (scade volumul celor mai zgomotoase părți ale semnalului și crește volumul celor mai slabe părți)",
       "name": "Compresor audio",
       "menu": {
-        "auto-track-gain": "Câștig automat pe piesă (amplifică piesele cu volum redus)",
-        "maximum-gain": {
-          "label": "Câștig maxim"
+        "auto-track-gain": "Câștig automat pe piesă (amplifică piesele cu volum redus)"
+      },
+      "settings": {
+        "threshold": {
+          "label": "Prag"
+        },
+        "ratio": {
+          "label": "Raport"
+        },
+        "knee": {
+          "label": "Genunchi"
+        },
+        "attack": {
+          "label": "Atac"
+        },
+        "release": {
+          "label": "Eliberare"
+        },
+        "autoTrackGain": {
+          "label": "Echilibrează volumul piesei",
+          "description": "Amplifică piesele cu volum redus conform nivelului de volum raportat de YTM pentru acestea, după compresie."
+        },
+        "maxTrackGainDb": {
+          "label": "Amplificare maximă",
+          "description": "Nu amplifica niciodată o piesă mai mult decât această valoare."
         }
       }
     },
     "auth-proxy-adapter": {
-      "description": "Suport pentru utilizarea serviciilor proxy de autentificare",
-      "menu": {
-        "disable": "Dezactivează Adaptorul Proxy",
-        "enable": "Activează Adaptorul Proxy",
+      "description": "Trimite tot traficul printr-un proxy HTTP sau SOCKS, inclusiv cele care necesită un nume de utilizator și o parolă.",
+      "name": "Proxy",
+      "settings": {
+        "url": {
+          "label": "Adresă proxy",
+          "description": "http://, https://, socks4:// sau socks5://. Datele de autentificare pot face, de asemenea, parte din adresă.",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "Nume utilizator"
+        },
+        "password": {
+          "label": "Parolă"
+        },
+        "bypass": {
+          "label": "Listă de ocolire",
+          "description": "Gazde separate prin virgulă care se conectează direct. <local> înseamnă nume de gazdă simple, cum ar fi localhost.",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "label": "Nume host"
+          "label": "Adresă adaptor",
+          "description": "Chromium nu se poate conecta la proxy-uri SOCKS, așa că Pear Desktop rulează un adaptor local care face acest lucru. Aici ascultă conexiunea."
         },
         "port": {
-          "label": "Port"
-        }
-      },
-      "name": "Adaptor Proxy de Autentificare",
-      "prompt": {
-        "hostname": {
-          "label": "Introduceți numele de gazdă pentru serverul proxy local (necesită repornire):",
-          "title": "Nume host proxy"
-        },
-        "port": {
-          "label": "Introduceți portul pentru serverul proxy local (necesită repornire):",
-          "title": "Port Proxy"
+          "label": "Port adaptor",
+          "description": "0 alege un port liber."
         }
       }
     },
     "blur-nav-bar": {
-      "description": "Face bara de navigare semi-transparentă și difuză",
-      "name": "Estompează Bara de Navigație"
-    },
-    "bypass-age-restrictions": {
-      "description": "Treci peste verificarea de vârstă a Music Player",
-      "name": "Ignoră restricțiile de vârstă"
+      "description": "Face bara de navigare transparentă și difuză",
+      "name": "Estompează bara de navigare",
+      "settings": {
+        "blur": {
+          "label": "Raza de estompare"
+        },
+        "opacity": {
+          "label": "Opacitatea fundalului"
+        }
+      }
     },
     "captions-selector": {
       "description": "Selector de subtitrări pentru piesele audio de pe {{applicationName}}",
-      "menu": {
-        "autoload": "Selectează automat ultima subtitrare folosită",
-        "disable-captions": "Fără subtitrări în mod implicit"
-      },
-      "name": "Selector de subtitrări",
+      "name": "Selector subtitrări",
       "prompt": {
         "selector": {
-          "label": "Limba curentă a subtitrărilor: {{language}}",
-          "none": "Niciuna",
-          "title": "Alege limba subtitrărilor"
+          "none": "Niciuna"
         }
       },
       "templates": {
         "title": "Deschide selectorul de subtitrări"
       },
       "toast": {
-        "caption-changed": "Subtitrare schimbata in {{language}}",
-        "caption-disabled": "Subtitrari dezactivate",
-        "no-captions": "Nu exista subtitrari disponibile pentru aceasta piesa"
+        "caption-changed": "Subtitrarea a fost schimbată la {{language}}",
+        "caption-disabled": "Subtitrări dezactivate",
+        "no-captions": "Nicio subtitrare disponibilă pentru această piesă"
       },
       "settings": {
         "autoload": {
-          "label": "Selectează automat ultima subtitrare folosită"
+          "label": "Încarcă subtitrările automat",
+          "description": "Activează limba preferată pentru fiecare piesă care o are."
         },
         "disableCaptions": {
-          "label": "Fără subtitrări în mod implicit"
-        }
-      }
-    },
-    "clock": {
-      "menu": {
-        "format": {
-          "label": "Format",
-          "24-hour-format": "Format 24 de ore",
-          "display-seconds": "Afișează secundele"
+          "label": "Nu afișa niciodată subtitrări"
+        },
+        "lastCaptionsCode": {
+          "label": "Limbă preferată",
+          "description": "Codul limbii, reținut atunci când selectezi subtitrările.",
+          "placeholder": "en"
         }
       },
+      "menu": {
+        "settings": "Setări subtitrări"
+      },
+      "heading": "Subtitrări"
+    },
+    "clock": {
       "name": "Ceas",
       "description": "Adaugă un ceas în bara de navigare",
       "settings": {
-        "hour-12": "Folosește formatul de 12 ore",
         "displaySeconds": {
           "label": "Afișează secundele"
         },
         "hour12": {
-          "label": "Folosește formatul de 12 ore"
+          "label": "Format de 12 ore"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "Comută secundele",
+        "toggle-24-hour-format": "Comută formatul de 24 de ore"
       }
     },
-    "compact-sidebar": {
-      "description": "Păstrează bara laterală mereu în modul compact",
-      "name": "Bara Laterală Compactă"
-    },
     "crossfade": {
-      "description": "Tranziționează între melodii",
-      "menu": {
-        "advanced": "Avansat"
-      },
+      "description": "Tranziție între melodii",
       "name": "Tranziție [Beta]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "Durată tranziție de început (ms)",
-            "fade-out-duration": "Durată tranziției de sfârșit (ms)",
-            "fade-scaling": {
-              "label": "Scalare de estompare",
-              "linear": "Liniar",
-              "logarithmic": "Logaritmic",
-              "equal-power": "Putere egală"
-            },
-            "seconds-before-end": "Tranziție N secunde înainte de final"
-          },
-          "title": "Opțiuni de tranziție"
-        }
+      "menu": {
+        "options": "Opțiuni tranziție"
       },
       "settings": {
-        "fade-in": "Estompare la intrare",
-        "fade-out": "Estompare la ieșire",
-        "seconds-before-end": "Începe înainte de final",
-        "fade-scaling": "Scalarea estompării",
-        "scaling": {
-          "linear": "Liniară",
-          "logarithmic": "Logaritmică"
+        "fadeInDuration": {
+          "label": "Efect de intrare"
         },
-        "seconds-before-end-description": "Secunde înainte de finalul unei piese la care începe crossfade-ul către următoarea"
+        "fadeOutDuration": {
+          "label": "Efect de ieșire"
+        },
+        "secondsBeforeEnd": {
+          "label": "Sari la următoarea piesă",
+          "description": "Secunde până la sfârșit; preluarea următoarei piese are loc aici."
+        },
+        "fadeScaling": {
+          "label": "Curba de estompare",
+          "options": {
+            "linear": "Liniară",
+            "logarithmic": "Logaritmică (sună uniform)",
+            "equalPower": "Putere egală (fără scădere între piese)"
+          }
+        },
+        "dynamicRange": {
+          "label": "Interval logaritmic"
+        },
+        "streamUrlOnly": {
+          "label": "Utilizați întotdeauna URL-ul de streaming",
+          "description": "Nu descărcați niciodată o piesă întreagă în memorie. În schimb, browserul o redă în streaming. Se aplică pieselor nou încărcate."
+        }
       }
     },
     "custom-output-device": {
-      "description": "Configurați un dispozitiv de ieșire personalizat pentru melodii",
+      "description": "Configurați un dispozitiv media de ieșire personalizat pentru melodii",
       "menu": {
         "device-selector": "Selectați dispozitivul"
       },
       "name": "Dispozitiv de ieșire personalizat",
       "prompt": {
         "device-selector": {
-          "label": "Alegeți dispozitivul media de ieșire care va fi utilizat",
           "title": "Selectați dispozitivul de ieșire"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "Selectorul de dispozitive din bara playerului"
+        },
+        "output": {
+          "label": "Dispozitiv de ieșire",
+          "description": "Numele dispozitivului; alegeți unul din butonul difuzorului din bara playerului. Valoarea goală folosește setarea implicită a sistemului.",
+          "placeholder": "Implicit sistem"
+        }
+      },
+      "system-default": "Implicit sistem",
+      "unnamed-output": "Ieșire {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "Alegeți dispozitivul de ieșire…",
+          "description": "Deschide lista de dispozitive din bara playerului."
         }
       }
     },
     "disable-autoplay": {
-      "description": "Face cântecul să înceapă în modul \"pauză\"",
+      "description": "Face ca melodia să înceapă în modul „pauză”",
       "menu": {
-        "apply-once": "Se aplică doar la pornirea aplicației"
+        "apply-once": "Se aplică doar la pornire"
       },
       "name": "Dezactivează redarea automată",
       "settings": {
         "applyOnce": {
-          "label": "Se aplică doar la pornirea aplicației"
+          "label": "Doar după lansare",
+          "description": "Puneți pe pauză doar prima piesă după pornirea aplicației, apoi redați normal."
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "S-a încercat conectarea cu o conexiune activă",
         "connected": "Conectat la Discord",
         "disconnected": "Deconectat de la Discord"
       },
       "description": "Arată-le prietenilor ce asculți cu Rich Presence",
       "menu": {
-        "auto-reconnect": "Reconectare automată",
         "clear-activity": "Șterge activitatea",
-        "clear-activity-after-timeout": "Șterge activitatea după timeout",
-        "connected": "Conectat",
-        "disconnected": "Deconectat",
-        "hide-duration-left": "Ascunde timpul rămas",
-        "hide-github-button": "Ascunde butonul cu link-ul GitHub",
         "play-on-application": "Redă pe {{applicationName}}",
-        "set-inactivity-timeout": "Setează intervalul de inactivitate",
         "set-status-display-type": {
           "label": "Text stare",
           "submenu": {
@@ -625,12 +637,6 @@
         }
       },
       "name": "Discord Rich Presence",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "Introduceți perioada de inactivitate dorită în secunde:",
-          "title": "Setează timpul de inactivitate"
-        }
-      },
       "settings": {
         "auto-reconnect": "Reconectare automată",
         "activity-timeout-enabled": "Șterge prezența la pauză",
@@ -638,157 +644,493 @@
         "hide-github-button": "Ascunde butonul „Vezi pe GitHub”",
         "hide-duration-left": "Ascunde timpul rămas",
         "autoReconnect": {
-          "label": "Reconectare automată"
+          "label": "Continuă să încerci să te conectezi",
+          "description": "Reconectează automat când Discord pornește sau repornește."
         },
         "activityTimeoutEnabled": {
-          "label": "Șterge prezența la pauză"
+          "label": "Șterge după o pauză lungă",
+          "description": "Elimină activitatea când redarea rămâne pe pauză."
         },
         "activityTimeoutSeconds": {
-          "label": "Șterge după"
+          "label": "Timp de așteptare pentru pauză"
         },
         "playButton": {
-          "label": "Redă pe {{applicationName}}"
+          "label": "Butonul „Redă pe \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063”"
         },
         "hideGitHubButton": {
-          "label": "Ascunde butonul „Vezi pe GitHub”"
+          "label": "Ascunde butonul GitHub"
         },
         "hideDurationLeft": {
-          "label": "Ascunde timpul rămas"
+          "label": "Ascunde timpul scurs și cel rămas"
         },
         "statusDisplayType": {
           "label": "Text stare",
           "options": {
-            "name": "Ascultând {{applicationName}}",
-            "state": "Ascultând {artist}",
-            "details": "Ascultând {song title}"
+            "name": "Nume aplicație",
+            "state": "Artist",
+            "details": "Titlu melodie"
+          },
+          "description": "Ce afișează statutul tău în lista de membri după tipul de activitate."
+        },
+        "activityType": {
+          "label": "Tip activitate",
+          "options": {
+            "listening": "Ascultând",
+            "playing": "Redând",
+            "watching": "Urmărind"
           }
+        },
+        "hideWhenPaused": {
+          "label": "Ascunde în timpul pauzei"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "Șterge activitatea"
+          "label": "Șterge activitatea",
+          "description": "Elimină activitatea până la următoarea piesă sau până când redarea reia."
+        },
+        "connect": {
+          "label": "Conectează-te",
+          "description": "Conectează-te la Discord acum, în loc să aștepți următoarea încercare."
         }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "message": "Ah! Scuze, descărcarea a eșuat…",
-            "title": "Eroare la descărcare!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "detail": "({{playlistSize}} melodii)",
-            "message": "Se descarca Playlist-ul {{playlistTitle}}",
-            "title": "Descărcarea a început"
-          }
-        },
         "feedback": {
-          "conversion-progress": "Conversie: {{percent}}%",
-          "converting": "Se convertește…",
-          "done": "Descărcat: {{filePath}}",
-          "download-info": "Se descarcă {{artist}} -{{title}} [{{videoId}}",
-          "download-progress": "Se descarcă: {{percent}}%",
-          "downloading": "Se descarcă…",
-          "downloading-counter": "Se descarcă {{current}}/{{total}}…",
-          "downloading-playlist": "Se descarcă lista de redare \"{{playlistTitle}}\" - {{playlistSize}} piese ({{playlistId}})",
-          "error-while-downloading": "Eroare la descarcareă piesei \"{{author}} - {{title}}\":{{error}}",
           "folder-already-exists": "Dosarul {{playlistFolder}} există deja",
-          "getting-playlist-info": "Se adună informațiile despre lista de redare…",
-          "loading": "Se incarcă…",
-          "playlist-has-only-one-song": "Lista de redare are doar un element, acesta va fi descărcat direct",
-          "playlist-id-not-found": "Niciun ID al listei de redare nu a fost gasit",
           "playlist-is-empty": "Lista de redare este goală",
-          "playlist-is-mix-or-private": "Eroare la colectarea informațiilor despre lista de redare: asigurați-vă că nu este privat sau o listă de redare \"Mixed for you\"\n\n{{error}}",
-          "preparing-file": "Se pregătește fișierul…",
-          "saving": "Se salvează…",
-          "trying-to-get-playlist-id": "Se încearcă obținerea ID-ului listei de redare: {{playlistId}}",
-          "video-id-not-found": "Videoclipul nu a fost găsit",
-          "writing-id3": "Se scriu tag-urile ID3…",
           "ffmpeg-missing": "FFmpeg nu a fost găsit. Instalează FFmpeg și asigură-te că `ffmpeg` se află în PATH pentru a descărca în acest format."
         }
       },
       "description": "Descarcă MP3 / sursa audio direct din interfață",
       "menu": {
-        "choose-download-folder": "Alege folderul de descărcări",
-        "download-finish-settings": {
-          "label": "Descărcare la finalizare",
-          "prompt": {
-            "last-percent": "După x la sută",
-            "last-seconds": "Ultimele x secunde",
-            "title": "Configurează când să se descarce"
-          },
-          "submenu": {
-            "advanced": "Avansat",
-            "enabled": "Activat",
-            "mode": "Mod timp",
-            "percent": "Procentaj",
-            "seconds": "Secunde"
-          }
-        },
         "download-playlist": "Descarcă lista de redare",
-        "presets": "Setări implicite",
-        "skip-existing": "Treci peste fișierele existente"
+        "download-album": "Descarcă albumul"
       },
       "name": "Descărcător",
-      "renderer": {
-        "can-not-update-progress": "Nu se poate actualiza progresul"
-      },
       "templates": {
         "button": "Descarcă"
       },
       "settings": {
-        "finish-folder": "Folder pentru descărcările finalizate",
-        "finish-folder-description": "Lasă nesetat pentru a folosi folderul de descărcare de mai sus."
+        "format": {
+          "label": "Format",
+          "options": {
+            "mp3": "MP3 (cea mai bună compatibilitate)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (cea mai bună calitate pentru dimensiune)",
+            "source": "Ca flux (fără conversie)",
+            "custom": "Personalizat"
+          }
+        },
+        "template": {
+          "label": "Nume fișier",
+          "description": "Un șablon de ieșire yt-dlp, de ex. %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "Pune albumele și playlisturile în propriile foldere"
+        },
+        "skipExisting": {
+          "label": "Omite melodiile deja descărcate"
+        },
+        "squareCover": {
+          "label": "Tăie coperta la o formă pătrată"
+        },
+        "autoDownload": {
+          "label": "Descarcă tot ceea ce ascult",
+          "description": "Salvează fiecare melodie puțin înainte de final."
+        },
+        "autoDownloadSeconds": {
+          "label": "…cu atât înainte de final"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "Calea către programul yt-dlp.",
+          "placeholder": "Găsit automat"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "Calea către ffmpeg sau folderul său; yt-dlp are nevoie de el pentru a converti audio.",
+          "placeholder": "Găsit automat"
+        },
+        "downloadFolder": {
+          "label": "Dosar de descărcare",
+          "description": "Lăsați gol pentru dosarul Descărcări, ca pear-desktop.",
+          "placeholder": "Descărcări"
+        },
+        "playlistMaxItems": {
+          "label": "Cele mai multe melodii pe listă",
+          "description": "0 înseamnă fără limită."
+        },
+        "autoDownloadMode": {
+          "label": "Când",
+          "options": {
+            "seconds": "Spre final",
+            "percent": "După ce s-a redat parțial"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…după ce s-a redat atât"
+        },
+        "autoDownloadFolder": {
+          "label": "Dosar pentru acestea",
+          "description": "Lăsați gol pentru a folosi dosarul de descărcare.",
+          "placeholder": "Dosarul de descărcare"
+        },
+        "customArgs": {
+          "label": "argumente ffmpeg",
+          "description": "Transmise către ffmpeg la conversie, de ex. -b:a 320k.",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "Extensie",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis sau wav; gol păstrează formatul transmis în flux.",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "Descărcați cu contul meu",
+          "description": "Permite descărcărilor să ajungă în playlisturi private, în piesele adăugate la favorite și în piesele cu restricții de vârstă, la fel ca pear-desktop."
+        },
+        "engine": {
+          "label": "Descarcă cu",
+          "description": "Descărcătorul integrat nu necesită niciun alt program; yt-dlp preia sarcina pentru piesele pe care nu le poate obține. Formatul personalizat folosește întotdeauna yt-dlp.",
+          "options": {
+            "auto": "Integrat, apoi yt-dlp",
+            "yt-dlp": "Doar yt-dlp"
+          }
+        },
+        "lyrics": {
+          "label": "Adaugă versuri la fișiere",
+          "description": "Folosește ordinea furnizorilor de la synced-lyrics, dacă este disponibilă, apoi LRCLib. Doar descărcătorul integrat le adaugă."
+        },
+        "lyricsFile": {
+          "label": "Salvează și versurile sincronizate ca fișier .lrc lângă piesă"
+        },
+        "archive": {
+          "label": "…chiar dacă fișierele lor au fost redenumite",
+          "description": "Ține minte ce a fost descărcat într-un folder, pe piesă, într-o listă de acolo (arhiva de descărcări a yt-dlp)."
+        },
+        "replayGain": {
+          "label": "Adaugă etichete ReplayGain",
+          "description": "Măsoară volumul fiecărei piese pentru ca redatoarele să-l poată uniformiza; fișierul audio rămâne neschimbat. Pentru MP3 și Opus, cu descărcătorul integrat."
+        },
+        "notifyWhenHidden": {
+          "label": "Notifică-mă când se termină o descărcare în timp ce fereastra este ascunsă"
+        },
+        "offline": {
+          "label": "Redă piesele descărcate offline",
+          "description": "Pagina Descărcări din Biblioteca ta redă piesele descărcate fără conexiune la internet (piesele salvate de descărcătorul integrat). Descărcările Premium ale site-ului încetează să mai funcționeze când această opțiune este activată."
+        },
+        "exportFiles": {
+          "label": "Salvează piesele în folderul de descărcări",
+          "description": "Dezactivat: piesele descărcate rămân în aplicație, unde pagina Descărcări le redă offline, până când le exporti din lista Descărcări. Piesele pe care doar yt-dlp le poate obține sunt întotdeauna salvate în folder."
+        },
+        "showButton": {
+          "label": "Afișează intrarea Descărcări în bara laterală",
+          "description": "Dezactivează această opțiune pentru a menține bara laterală curată; Ctrl/Cmd+J și meniul aplicației deschid în continuare Descărcările."
+        },
+        "showPlayerButton": {
+          "label": "Afișează butonul de descărcare în bara redatorului",
+          "description": "Dezactivați această opțiune pentru a ascunde butonul de lângă controalele playerului; descărcările funcționează în continuare din meniul aplicației."
+        }
+      },
+      "errors": {
+        "starting": "descărcătorul încă se inițializează",
+        "nothing-playing": "nu se redă nimic",
+        "yt-dlp-not-found": "yt-dlp nu a fost găsit la „{{path}}”. Corectați calea în setări sau ștergeți-o pentru ca yt-dlp să fie descărcat automat.",
+        "ffmpeg-broken": "yt-dlp nu poate utiliza versiunea ffmpeg descărcată.",
+        "unsupported": "{{tool}} nu poate fi descărcat automat pe acest computer. Instalați-l manual și setați calea sa în setările descărcătorului.",
+        "install-failed": "Nu s-a putut descărca {{tool}} ({{error}}).",
+        "offline": "Verificați conexiunea la internet și încercați din nou.",
+        "manual": "Încercați din nou mai târziu sau instalați manual {{tool}} și setați calea sa în setările descărcătorului.",
+        "ffmpeg-not-usable": "yt-dlp nu poate utiliza ffmpeg de la „{{path}}”. Corectați calea în setări sau ștergeți-o.",
+        "update-missing": "yt-dlp nu a fost încă descărcat; acest lucru se întâmplă la prima utilizare.",
+        "update-external": "Această versiune de yt-dlp este {{source}}; actualizați-o în același mod în care a fost instalată."
+      },
+      "setup": {
+        "extracting": "Dezarhivare {{tool}}…",
+        "verifying": "Verificare {{tool}}…",
+        "downloading": "Descărcare {{tool}}… {{percent}}%",
+        "toast": "Se descarcă {{tool}}, necesar pentru salvarea melodiilor. Acest lucru se întâmplă o singură dată.",
+        "both-missing": "yt-dlp și ffmpeg nu sunt instalate; vor fi descărcate la prima descărcare a unei melodii.",
+        "missing": "{{tool}} nu este instalat; va fi descărcat la prima descărcare a unei melodii.",
+        "source-configured": "setat în setări",
+        "source-system": "instalat pe acest computer",
+        "source-managed": "descărcat automat",
+        "ready": "Folosind yt-dlp {{version}} ({{ytDlpSource}}) și ffmpeg ({{ffmpegSource}}).",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "ffmpeg-ul încorporat",
+        "fallback-ready": "yt-dlp ({{source}}) preia controlul dacă acesta eșuează",
+        "fallback-missing": "yt-dlp este descărcat dacă acesta eșuează",
+        "ready-built-in": "Descărcare cu descărcătorul încorporat, conversie cu {{converter}}; {{fallback}}."
+      },
+      "progress": {
+        "converting": "Convertire „{{title}}” – {{percent}}%",
+        "starting": "Inițiere „{{title}}”",
+        "downloading": "Descărcare „{{title}}” – {{percent}}%",
+        "queued": "{{count}} mai multe în coadă"
+      },
+      "toast": {
+        "queued": "Adăugat în coadă „{{title}}”",
+        "cannot-download": "Nu se poate descărca: {{error}}",
+        "nothing-playing": "Redă ceva pentru a-l descărca",
+        "cancelled": "Descărcare anulată",
+        "failed": "Descărcare eșuată: {{error}}",
+        "saved-many": "Salvate {{count}} melodii din „{{title}}”",
+        "saved": "Salvat „{{title}}”",
+        "show": "Afișare",
+        "downloads": "Descărcări",
+        "cannot-export": "Nu poate fi salvat în folderul: {{error}}"
+      },
+      "labels": {
+        "album": "album",
+        "playlist": "listă de redare"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "Deschide folderul de descărcare"
+        },
+        "updateYtDlp": {
+          "label": "Actualizează yt-dlp",
+          "description": "Verifică acum dacă există o versiune mai nouă de yt-dlp (când descărcătorul l-a descărcat)."
+        },
+        "cancel": {
+          "label": "Anulează toate descărcările"
+        },
+        "openDownloads": {
+          "label": "Afișează descărcările"
+        },
+        "chooseFolder": {
+          "label": "Alege folderul de descărcare",
+          "description": "Solicită un folder în loc să introduci calea acestuia."
+        },
+        "chooseFinishFolder": {
+          "label": "Alege folderul pentru descărcările automate",
+          "description": "Solicită folderul în care se salvează descărcările automate, în loc să introduci calea acestuia."
+        }
+      },
+      "downloads": "Descărcări",
+      "popover": {
+        "show": "Afișează în folder",
+        "time": {
+          "seconds": "{{count}} s",
+          "minutes": "{{count}} min",
+          "hours": "{{hours}} h {{minutes}} min"
+        },
+        "exporting": "Se salvează în folderul de descărcare…",
+        "export": "Salvează în folderul de descărcare"
+      },
+      "page": {
+        "queue": "Coada de descărcare"
+      },
+      "queue": {
+        "count": "{{done}} din {{total}}",
+        "waiting": "Așteptare",
+        "downloading": "Descărcare",
+        "paused": "Pauză",
+        "cancelled": "Descărcare anulată",
+        "failed": "Descărcare eșuată",
+        "all-done": "Toate descărcările s-au încheiat",
+        "empty": "Încă nu s-a descărcat nimic",
+        "failed-count": "{{count}} au eșuat",
+        "waiting-count": "{{count}} mai multe în coadă",
+        "view-all": "Vezi toate",
+        "resume-all": "Reia toate",
+        "pause-all": "Pauză toate",
+        "resume": "Reia",
+        "pause": "Pauză",
+        "dismiss": "Închide",
+        "collapse": "Ascunde descărcările",
+        "expand": "Afișează descărcările",
+        "open-folder": "Deschide folderul",
+        "legend": {
+          "download": "Descărcare",
+          "convert": "Post-procesare"
+        },
+        "retry-failed": "Reîncearcă eșecul",
+        "resume-hint": "Reia pentru a continua",
+        "saved-one": "1 melodie salvată",
+        "saved-many": "{{count}} melodii salvate",
+        "starting": "Începe",
+        "converting": "Se convertește",
+        "left": "{{time}} rămase",
+        "cancelled-short": "Anulat",
+        "failed-short": "Eșuat",
+        "retry": "Reîncearcă",
+        "remove": "Elimină",
+        "cancel": "Anulează",
+        "album": "Album",
+        "playlist": "Listă de redare",
+        "finished": "{{count}} finalizate",
+        "hide": "Ascunde",
+        "show-finished": "Afișează",
+        "clear": "Șterge",
+        "in-app": "În aplicație",
+        "cancel-list": "Anulează „{{title}}”",
+        "downloading-title": "Se descarcă {{title}}"
       }
     },
     "equalizer": {
-      "description": "Adauă un egalizator la player",
+      "description": "Un egalizator cu 11 benzi, cu o curbă interactivă, presetări și filtrele suplimentare de la pear-desktop.",
       "menu": {
         "presets": {
-          "label": "Setări implicite",
           "list": {
             "bass-booster": "Amplificator de bas"
           }
-        }
+        },
+        "bypass": "Egalizator bypass"
       },
-      "name": "Egalizator"
+      "name": "Egalizator",
+      "settings": {
+        "preset": {
+          "label": "Presetare"
+        },
+        "preamp": {
+          "label": "Preamplificator (versiune veche)"
+        },
+        "band32": {
+          "label": "32 Hz (versiune veche)"
+        },
+        "band64": {
+          "label": "64 Hz (versiune veche)"
+        },
+        "band125": {
+          "label": "125 Hz (versiune veche)"
+        },
+        "band250": {
+          "label": "250 Hz (versiune veche)"
+        },
+        "band500": {
+          "label": "500 Hz (versiune veche)"
+        },
+        "band1000": {
+          "label": "1 kHz (versiune veche)"
+        },
+        "band2000": {
+          "label": "2 kHz (versiune veche)"
+        },
+        "band4000": {
+          "label": "4 kHz (versiune veche)"
+        },
+        "band8000": {
+          "label": "8 kHz (versiune veche)"
+        },
+        "band16000": {
+          "label": "16 kHz (versiune veche)"
+        },
+        "filters": {
+          "label": "Filtre suplimentare (avansat)",
+          "description": "O listă JSON de filtre biquad adăugate în paralel cu benzile, așa cum făcea pear-desktop, de ex. [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "Aplicat",
+        "band-reset": "Resetare bandă:",
+        "confirm-delete": "Ștergeți acest preset?",
+        "confirm-replace": "Există deja un preset cu acest nume. Îl înlocuiți?",
+        "curve-help": "Trageți: frecvență / câștig · Trageți cu Shift: Q · Dublu clic: resetare bandă",
+        "curve-label": "Previzualizare curba ecualizatorului",
+        "custom": "Personalizat",
+        "delete": "Ștergeți presetul",
+        "deleted": "Preset șters:",
+        "export": "Exportați",
+        "exported": "Preseturi exportate.",
+        "flat": "Plat",
+        "frequency": "Frecvență",
+        "gain": "Câștig",
+        "gain-number": "Valoare câștig",
+        "gains-reset": "Toate câștigurile benzilor au fost resetate.",
+        "high-shelf": "Raft înalt",
+        "import": "Importați",
+        "import-empty": "Fișierul nu conținea preseturi valide.",
+        "import-error": "Nu s-a putut citi acel fișier de preseturi.",
+        "imported": "Preseturi importate:",
+        "low-shelf": "Raftă joasă",
+        "name-exists": "Un preset cu acest nume există deja.",
+        "name-required": "Introduceți un nume pentru preset.",
+        "output-gain": "Câștig de ieșire",
+        "peaking": "Vârfuire",
+        "preset-name": "Nume preset",
+        "preset-name-placeholder": "de ex. Căștile mele",
+        "q": "Q / lățime de bandă",
+        "recent": "Recente",
+        "rename": "Redenumire",
+        "renamed": "Preset redenumit:",
+        "reset-band": "Resetează banda",
+        "reset-done": "Egalizatorul este resetat la plat.",
+        "reset-eq": "Resetează EQ-ul",
+        "reset-gains": "Resetează câștigurile",
+        "reserved-name": "Acest nume este rezervat pentru un preset încorporat.",
+        "save-current": "Salvează curentul",
+        "saved": "Preset salvat:",
+        "select-user-preset": "Selectați mai întâi unul dintre preseturile salvate.",
+        "bypass": {
+          "label": "Ocolire",
+          "description": "Treceți sunetul fără modificări, păstrând în același timp setările."
+        },
+        "outputGainDb": {
+          "label": "Câștig ieșire",
+          "description": "Ajustați după filtre, în dB. Reduceți-l pentru a evita distorsiunea la amplificarea benzilor."
+        },
+        "bands": {
+          "label": "Benzi"
+        },
+        "recentPresets": {
+          "label": "Presetări recente"
+        },
+        "userPresets": {
+          "label": "Presetări utilizator"
+        },
+        "output-gain-number": "Câștig ieșire în decibeli",
+        "close": "Închideți egalizatorul",
+        "presets-full": "Puteți păstra până la {{max}} presetări.",
+        "export-empty": "Încă nu există presetări de exportat.",
+        "import-full": "Nu mai este loc pentru alte presetări.",
+        "low-pass": "Trecere joasă",
+        "high-pass": "Trecere înaltă",
+        "band-pass": "Trecere bandă",
+        "notch": "Notch",
+        "all-pass": "Trecere totală",
+        "type": "Tip"
+      },
+      "actions": {
+        "open": {
+          "label": "Deschideți egalizatorul",
+          "description": "Editați curba și benzile și gestionați presetările."
+        }
+      }
     },
     "exponential-volume": {
-      "description": "Face glisorul de volum exponențial pentru a fi mai ușor de selectat volume reduse.",
+      "description": "Face glisorul de volum exponențial pentru a facilita selectarea unor niveluri de volum mai scăzute.",
       "name": "Volum exponențial"
     },
     "in-app-menu": {
-      "description": "Oferă barelor de meniu un aspect extravagant, întunecat sau de culoarea albumului",
+      "description": "Înlocuiește bara de titlu a sistemului: bara superioară mută fereastra și conține meniul aplicației.",
+      "name": "Meniul din aplicație",
       "menu": {
-        "hide-dom-window-controls": "Ascunde controalele ferestrei DOM"
+        "application-menu": "Meniul aplicației"
       },
-      "name": "Meniul aplicației"
-    },
-    "lumiastream": {
-      "description": "Adaugă asistenta pentru Lumia Stream",
-      "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Adaugă versuri pentru majoritatea cântecelor",
-      "menu": {
-        "romanized-lyrics": "Versuri romantizate"
+      "settings": {
+        "windowControls": {
+          "label": "Afișează butoanele ferestrei",
+          "description": "Minimizare, maximizare și închidere pe Linux. Dezactivează dacă managerul ferestrelor oferă propriile butoane."
+        }
       },
-      "name": "Lyrics Genius",
-      "renderer": {
-        "fetched-lyrics": "Versuri preluate de pe Genius"
+      "window": {
+        "maximize": "Maximizează",
+        "minimize": "Minimizează",
+        "close": "Închide",
+        "restore": "Restabilește"
       }
     },
+    "lumiastream": {
+      "description": "Adaugă suport pentru Lumia Stream",
+      "name": "Lumia Stream [Beta]"
+    },
     "music-together": {
-      "description": "Împărtășește lista de redare cu alții. Când gazda va pune o piesă, toți ceilalți vor auzi aceeași melodie",
+      "description": "Partajează o listă de redare cu alții. Când gazda redă o piesă, toți ceilalți vor auzi aceeași piesă",
       "dialog": {
-        "enter-host": "Introdu ID-ul host-ului"
+        "enter-host": "Introdu ID-ul gazdei"
       },
       "internal": {
         "save": "Salvează",
@@ -796,23 +1138,22 @@
         "unknown-user": "Utilizator necunoscut"
       },
       "menu": {
-        "click-to-copy-id": "Copiază ID-ul host-ului",
+        "click-to-copy-id": "Copiază ID-ul gazdei",
         "close": "Închide Music Together",
-        "connected-users": "Utilizatori conecțati",
+        "connected-users": "Utilizatori conectați",
         "disconnect": "Deconectează Music Together",
         "empty-user": "Niciun utilizator conectat",
-        "host": "Gazda Music Together",
-        "join": "Alătura-te Music Together",
+        "host": "Gazdă Music Together",
+        "join": "Alătură-te Music Together",
         "permission": {
-          "all": "Permite invitaților să controleze lista de redare si player-ul",
+          "all": "Permite invitaților să controleze lista de redare și player-ul",
           "host-only": "Doar gazda poate controla lista de redare și player-ul",
-          "playlist": "Permite invitaților controlul asupra listei de redare"
+          "playlist": "Permite invitaților să controleze lista de redare"
         },
-        "set-permission": "Schimbă controlul permisiunilor",
+        "set-permission": "Modifică permisiunile de control",
         "status": {
-          "disconnected": "Deconectat",
           "guest": "Conectat ca invitat",
-          "host": "Conectat ca gazda"
+          "host": "Conectat ca gazdă"
         },
         "diagnostics": {
           "check": {
@@ -855,86 +1196,160 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Adăugarea piesei a eșuat",
         "closed": "Music Together închis",
         "disconnected": "Music Together deconectat",
-        "host-failed": "Nu s-a reușit găzduirea Music Together",
+        "host-failed": "Găzduirea Music Together a eșuat",
         "id-copied": "ID-ul host-ului a fost copiat în clipboard",
         "id-copy-failed": "Eroare la copierea ID-ului host-ului în clipboard",
-        "join-failed": "Nu s-a reușit alăturarea la Music Together",
+        "join-failed": "Alăturarea la Music Together a eșuat",
         "joined": "V-ați alăturat Music Together",
-        "permission-changed": "Permisiunile Music Together s-au schimbat la \"{{permission}}\"",
-        "remove-song-failed": "Eroare la îndepărtarea melodiei",
+        "permission-changed": "Permisiunile Music Together au fost schimbate la \"{{permission}}\"",
         "user-connected": "{{name}} s-a alăturat la Music Together",
         "user-disconnected": "{{name}} a părăsit Music Together",
         "diagnostics-copied": "Rezumatul diagnosticării a fost copiat în clipboard",
-        "diagnostics-copy-failed": "Nu s-a putut copia rezumatul diagnosticelor",
+        "diagnostics-copy-failed": "Eroare la copierea rezumatului diagnosticării",
         "diagnostics-running": "Așteptați finalizarea testului de conexiune"
+      },
+      "settings": {
+        "displayName": {
+          "label": "Numele dvs.",
+          "description": "Afișat celorlalți într-o sesiune când nu sunteți autentificat; dacă sunteți autentificat, va fi afișat numele contului dvs.",
+          "placeholder": "Oaspete 1234"
+        },
+        "defaultPermission": {
+          "label": "Ce pot face oaspeții",
+          "description": "Opțiunea implicită pentru sesiunile noi; o puteți schimba oricând în timpul găzduirii.",
+          "options": {
+            "host-only": "Doar ascultare",
+            "playlist": "Modifică coada de redare",
+            "all": "Control complet"
+          }
+        },
+        "iceServers": {
+          "label": "Servere STUN și TURN",
+          "description": "Unul pe linie: `stun:host:port` sau `turn:host:port|username|credential` pentru un releu. Se utilizează pentru sesiuni noi și testarea conexiunii."
+        }
+      },
+      "ui": {
+        "close": "Închide",
+        "join": "Alătură-te",
+        "cancel": "Anulează"
       }
     },
     "navigation": {
-      "description": "Săgețile pentru Următorul/Anteriorul integrate direct în interfață, ca în browser-ul tău preferat",
+      "description": "Săgețile de navigație Următorul/Anteriorul sunt integrate direct în interfață, ca în browserul tău preferat",
       "name": "Navigație",
       "templates": {
         "back": {
-          "title": "Inapoi la pagina anterioara"
+          "title": "Mergi la pagina anterioară"
         },
         "forward": {
-          "title": "Urmatoarea pagina"
+          "title": "Mergi la pagina următoare"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "Poziționare",
+          "description": "Unde sunt plasate butoanele înapoi și înainte. pear-desktop le plasează în dreapta barei superioare.",
+          "options": {
+            "left": "Bara superioară, stânga",
+            "right": "Bara superioară, dreapta"
+          }
         }
       }
     },
     "no-google-login": {
-      "description": "Elimină butonul de autentificare Google și link-urile din interfață",
-      "name": "Nicio autentificare Google"
+      "description": "Elimină butoanele și link-urile de autentificare Google din interfață",
+      "name": "Fără autentificare Google"
     },
     "notifications": {
-      "description": "Afișează o notificare când începe să cânte o piesă (notificările interactive sunt disponibile pe Windows)",
+      "description": "Afișează o notificare când începe redarea unei piese (notificările interactive sunt disponibile pe Windows)",
       "menu": {
         "interactive": "Notificări interactive",
         "interactive-settings": {
           "label": "Setări interactive",
           "submenu": {
             "hide-button-text": "Ascunde textul butoanelor",
-            "refresh-on-play-pause": "Reîmprospătează la Redă/Pauză",
-            "tray-controls": "Deschide/Închide la apăsarea iconiței pentru meniul Tray",
-            "hover-controls": "Arată mini-player la trecerea peste tavă"
+            "refresh-on-play-pause": "Reîmprospătează la Redare/Pauză",
+            "tray-controls": "Deschide/Închide la clic pe iconița din tavă",
+            "hover-controls": "Afișează mini-playerul la trecerea cu mouse-ul peste tavă"
           }
         },
         "priority": "Prioritatea notificărilor",
         "toast-style": "Stilul notificărilor",
-        "unpause-notification": "Arată notificările la pauză"
+        "unpause-notification": "Afișează notificarea la reluarea redării",
+        "title": "Notificări…"
       },
-      "name": "Notificări"
+      "name": "Notificări",
+      "settings": {
+        "unpauseNotification": {
+          "label": "Trimite notificări și la reluare"
+        },
+        "urgency": {
+          "label": "Prioritate",
+          "description": "Doar pe Linux: cât de vizibil o afișează desktopul.",
+          "options": {
+            "low": "Scăzută",
+            "normal": "Normală",
+            "critical": "Înaltă"
+          }
+        },
+        "interactive": {
+          "label": "Butoanele de redare",
+          "description": "Pe Windows și macOS: butoanele anterior, redare/pauză și următor din notificare."
+        },
+        "refreshOnPlayPause": {
+          "label": "Actualizează după redare/pauză din notificare",
+          "description": "Afișează-o din nou cu butonul opus după utilizarea butonului său de redare/pauză."
+        },
+        "toastStyle": {
+          "label": "Stilul notificărilor",
+          "description": "Cum arată notificarea cu butoane.",
+          "options": {
+            "logo": "Logo",
+            "banner_centered_top": "Banner centrat sus",
+            "hero": "Erou",
+            "banner_top_custom": "Banner personalizat sus",
+            "banner_centered_bottom": "Banner centrat jos",
+            "banner_bottom": "Banner jos",
+            "legacy": "Legacy"
+          }
+        },
+        "trayControls": {
+          "label": "Deschideți-l și închideți-l din tray",
+          "description": "Apăsarea pe pictograma din tray afișează sau ascunde notificarea; dublă apăsare afișează sau ascunde fereastra."
+        },
+        "hoverControls": {
+          "label": "Redare mini pe trecerea cursorului peste tray",
+          "description": "Treceți cu cursorul peste pictograma din tray pentru a vedea ilustrația și controalele pentru piesa anterioară, redare/pauză și piesa următoare."
+        },
+        "hideButtonText": {
+          "label": "Ascunde textul butoanelor",
+          "description": "Windows: afișează doar pictogramele pe butoanele notificării."
+        }
+      },
+      "playing": "Redare",
+      "buttons": {
+        "previous": "Anterior",
+        "play": "Redare",
+        "pause": "Pauză",
+        "next": "Următor"
+      }
     },
     "performance-improvement": {
       "description": "Îmbunătățește performanța activând scripturile experimentale",
       "name": "Îmbunătățirea performanței [Beta]"
     },
     "picture-in-picture": {
-      "description": "Permite să schimbi aplicația la modul picture-in-picture",
+      "description": "Permite comutarea aplicației la modul picture-in-picture",
       "menu": {
         "always-on-top": "Mereu deasupra",
         "hotkey": {
-          "label": "Scurtături pe tastatură",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "Scurtături din taste"
-            },
-            "label": "Alege tasta pentru picture-in-picture",
-            "title": "Scurtătura Picture-in-picture"
-          }
+          "label": "Scurtătură tastatură"
         },
         "save-window-position": "Salvează poziția ferestrei",
-        "save-window-size": "Salvează mărimea ferestrei",
-        "use-native-pip": "Folosește PiP-ul nativ pentru broswer",
-        "prompt": {
-          "title": "Imagine în imagine",
-          "label": "Configurați combinația de taste pentru Imagine în imagine",
-          "keybind-options": {
-            "hotkey": "Combinație de taste pentru a comuta Imagine în imagine"
-          }
-        }
+        "save-window-size": "Salvează dimensiunea ferestrei",
+        "use-native-pip": "Folosește PiP-ul nativ al browserului"
       },
       "name": "Picture-in-picture",
       "templates": {
@@ -942,461 +1357,296 @@
       },
       "settings": {
         "hotkey": {
-          "label": "Scurtături pe tastatură"
+          "label": "Scurtătură tastatură",
+          "description": "Funcționează în timp ce fereastra este focalizată."
         },
         "useNativePiP": {
-          "label": "Folosește PiP-ul nativ pentru broswer"
+          "label": "Folosește funcția picture-in-picture a browserului",
+          "description": "Afișează doar videoclipul. Dezactivează pentru a reduce întreaga fereastră, inclusiv controalele."
         },
         "alwaysOnTop": {
-          "label": "Mereu deasupra"
+          "label": "Păstrează fereastra mică deasupra"
         },
         "savePosition": {
-          "label": "Salvează poziția ferestrei"
+          "label": "Memorează poziția ferestrei mici"
         },
         "saveSize": {
-          "label": "Salvează mărimea ferestrei"
+          "label": "Memorează dimensiunea ferestrei mici"
         }
       }
     },
     "playback-speed": {
-      "description": "Ascultă rapid, ascultă lent! Adaugă un slider pentru viteza de redare a melodiei",
+      "description": "Adaugă un control al vitezei pe bara de redare (derulează peste ea pentru ajustări fine).",
       "name": "Viteza de redare",
-      "templates": {
-        "button": "Viteză"
-      },
       "menu": {
         "no-preserves-pitch": "Dezactivează păstrarea tonalității"
-      }
-    },
-    "precise-volume": {
-      "description": "Controlează volumul precis folosind rotița mouse-ului/scurtăturii din tastatură, cu un HUD personalizat și incremente de volum personalizate",
-      "menu": {
-        "arrows-shortcuts": "Control cu tastele-săgeți locale",
-        "custom-volume-steps": "Setează incrementele de volum",
-        "global-shortcuts": "Scurtături de tastatură globale"
-      },
-      "name": "Volum precis",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "Redu volumul audio",
-            "increase": "Crește volumul audio"
-          },
-          "label": "Alege combinațiile de taste globale pentru volumul audio:",
-          "title": "Combinații globale de taste pentru volum"
-        },
-        "volume-steps": {
-          "label": "Alege pașii de increment pentru volum audio",
-          "title": "Incremente de volum"
-        }
       },
       "settings": {
-        "steps": {
-          "label": "Pas de volum"
+        "speed": {
+          "label": "Viteză"
         },
-        "arrows-shortcut": "Scurtături cu tastele săgeți",
-        "shortcut-up": "Scurtătură globală: volumul sus",
-        "shortcut-down": "Scurtătură globală: volumul jos",
+        "preservePitch": {
+          "label": "Păstrează înălțimea tonului",
+          "description": "Dezactivat: sunetele mai rapide au un ton mai înalt, ca la un disc de vinil."
+        }
+      },
+      "title": "Viteză redare"
+    },
+    "precise-volume": {
+      "description": "Controlează volumul cu precizie folosind rotița mouse-ului/scurtăturile din tastatură, cu un HUD personalizat și incremente de volum personalizabile",
+      "menu": {
+        "arrows-shortcuts": "Control local cu tastele-săgeți",
+        "open": "Setări volum..."
+      },
+      "name": "Volum precis",
+      "settings": {
+        "steps": {
+          "label": "Pas"
+        },
         "arrowsShortcut": {
-          "label": "Scurtături cu tastele săgeți"
+          "label": "Săgeata sus / jos modifică volumul"
         },
         "volumeUp": {
-          "label": "Scurtătură globală: volumul sus"
+          "label": "Scurtătură globală: volum sus"
         },
         "volumeDown": {
-          "label": "Scurtătură globală: volumul jos"
+          "label": "Scurtătură globală: volum jos"
+        },
+        "wheel": {
+          "label": "Derulează peste player pentru a schimba volumul"
+        },
+        "showHud": {
+          "label": "Afișează volumul în timpul modificării"
+        },
+        "savedVolume": {
+          "label": "Volum salvat"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "Calitate actuală: {{quality}}",
-            "message": "Alegeți calitatea video:",
-            "title": "Alegeți calitatea video"
-          }
-        }
-      },
-      "description": "Permite schimbarea calității video cu un buton prezent peste video",
+      "description": "Permite schimbarea calității video cu un buton de pe suprapunerea video",
       "name": "Schimbător de calitate video",
       "renderer": {
         "quality-settings-button": {
-          "label": "Deschide setările de calitate"
+          "label": "Deschide schimbătorul de calitate al player-ului"
         }
+      },
+      "popover": {
+        "heading": "Calitate",
+        "auto": "Auto",
+        "unavailable": "Nu este disponibil pentru această piesă"
       }
     },
     "scrobbler": {
-      "description": "Adaugă asistenta pentru scrobbling (etc. last.fm, Listenbrainz)",
+      "description": "Adaugă suport pentru scrobbling (etc. last.fm, Listenbrainz)",
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "Autentificarea cu Last.fm a eșuat\nAscunde acest pop-up până la următoarea repornire.",
-            "title": "Autentificare Eșuată"
+            "title": "Autentificare eșuată"
+          },
+          "not-authorized": {
+            "message": "Pear Desktop nu a fost autorizat pe Last.fm",
+            "detail": "Scrobbling-ul către Last.fm rămâne dezactivat până când îl autorizați. Dezactivați și reactivați opțiunea Last.fm pentru a încerca din nou."
           }
-        },
-        "invalid-regex": {
-          "title": "Expresie regulată invalidă",
-          "message": "Expresia regulată de la linia {{line}} este invalidă: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "Setări pentru API-ul Last.fm"
-        },
-        "listenbrainz": {
-          "token": "Introdu token-ul de utilizator ListenBrainz",
-          "api-root": "URL API ListenBrainz"
-        },
-        "scrobble-alternative-artist": "Utilizați artiști alternativi",
+        "scrobble-alternative-artist": "Folosește artiști alternativi",
         "scrobble-alternative-title": "Folosește titluri alternative",
         "scrobble-other-media": "Scrobble alte surse media",
         "regex-filters": "Filtre cu expresii regulate",
         "use-musicbrainz": "Folosește MusicBrainz pentru a corecta metadatele",
-        "musicbrainz-email": "E-mail de contact MusicBrainz"
+        "musicbrainz-email": "E-mail de contact MusicBrainz",
+        "toggle-lastfm": "Comută Last.fm",
+        "toggle-listenbrainz": "Comută ListenBrainz",
+        "open-settings": "Setări scrobbler"
       },
       "name": "Scrobbler",
-      "prompt": {
-        "lastfm": {
-          "api-key": "Cheia API Last.fm",
-          "api-secret": "Secret API Last.fm"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "Introdu token-ul tău de utilizator ListenBrainz:",
-            "title": "Token-ul ListenBrainz"
-          },
-          "api-root": {
-            "label": "Introduceți URL-ul de bază al API-ului:",
-            "title": "URL API ListenBrainz"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "Introduceți câte o expresie regulată pe linie:"
-        },
-        "musicbrainz-email": {
-          "title": "E-mail de contact MusicBrainz",
-          "label": "Introduceți un e-mail pentru API-ul MusicBrainz:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "URL API Last.fm",
-        "musicbrainz-email-description": "Folosit ca informație de contact pentru API-ul MusicBrainz; necesar pentru corectarea metadatelor MusicBrainz"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "Activarea deschide o fereastră Last.fm pentru a autoriza Pear Desktop."
+        },
+        "lastfmSessionKey": {
+          "label": "Sesiune Last.fm",
+          "description": "Se completează după autorizare. Ștergeți pentru a autoriza din nou (de exemplu, cu un alt cont)."
+        },
+        "lastfmApiKey": {
+          "label": "Cheie API Last.fm"
+        },
+        "lastfmSecret": {
+          "label": "Secret API Last.fm"
+        },
+        "lastfmApiRoot": {
+          "label": "Rădăcină API Last.fm"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "Token utilizator ListenBrainz",
+          "description": "De pe listenbrainz.org/settings."
+        },
+        "listenbrainzApiRoot": {
+          "label": "Rădăcina API-ului ListenBrainz",
+          "description": "Schimbați-o cu un server auto-găzduit compatibil."
+        },
+        "scrobbleOtherMedia": {
+          "label": "Scrobblează și alte videoclipuri",
+          "description": "Scrobblează și podcasturi și încărcări de la utilizatori, nu doar melodii și videoclipuri muzicale oficiale."
+        },
+        "alternativeTitles": {
+          "label": "Folosește titluri alternative",
+          "description": "Preferă titlul alternativ de pe \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063, dacă există (de exemplu, titluri din scenariul original)."
+        },
+        "alternativeArtist": {
+          "label": "Folosește artistul canonic",
+          "description": "Preferă primul tag al piesei ca artist (de exemplu, „DECO*27” în loc de „DECO*27 & marasy”)."
+        },
+        "customRegexFilters": {
+          "label": "Filtre pentru titlu și artist",
+          "description": "Expresiile regulate sunt eliminate atât din titlu, cât și din artist înainte de scrobbling. O expresie care nu se compilează este ignorată."
+        },
+        "useMusicBrainz": {
+          "label": "Verifică cu MusicBrainz",
+          "description": "Caută melodia pe MusicBrainz și scrobblează titlul și artistul acesteia. Rezultatele sunt stocate în cache; un server lent nu va bloca niciodată un scrobble pentru mult timp."
+        },
+        "musicBrainzEmail": {
+          "label": "E-mail de contact MusicBrainz",
+          "description": "MusicBrainz le cere utilizatorilor API să se identifice cu o adresă de contact.",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "Autorizează Pear Desktop pe Last.fm"
       }
     },
     "shortcuts": {
-      "description": "Permite setari globale pentru scurtături pe tastatură pentru redare (redă/pauză/următorul/anteriorul) și pentru oprirea media OSD prin suprascriera tastelor media, pentru folosirea combinației Ctrl/CMD + F pentru a căuta, pentru pornirea asistenței Linux MPRIS pentru taste media și pentru scurtături personalizate pentru utilizatori avansați",
+      "description": "Scurtături de tastatură la nivel de sistem care funcționează chiar și când fereastra este în fundal.",
       "menu": {
-        "override-media-keys": "Suprascrie tastele media",
-        "set-keybinds": "Setează scurtăturile globale pentru melodii"
+        "set-keybinds": "Setează controalele globale pentru melodii"
       },
-      "name": "Scurtături (& MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "Următorul",
-            "play-pause": "Redă / Pauză",
-            "previous": "Anteriorul"
-          },
-          "label": "Alege combinația de taste globală pentru controlul melodiilor:",
-          "title": "Scurtături pe tastatură globale"
-        }
-      },
+      "name": "Scurtături globale",
       "settings": {
-        "global-keybinds": "Scurtături globale (funcționează în toată aplicația)",
-        "local-keybinds": "Scurtături locale (doar când fereastra este activă)",
         "playPause": {
-          "label": "Redă / Pauză"
+          "label": "Redare / pauză"
         },
         "localPlayPause": {
-          "label": "Redă / Pauză"
+          "label": "Redare / pauză"
         },
         "next": {
-          "label": "Următorul"
+          "label": "Următoarea melodie"
         },
         "localNext": {
-          "label": "Următorul"
+          "label": "Următoarea melodie"
         },
         "previous": {
-          "label": "Anteriorul"
+          "label": "Melodia anterioară"
         },
         "localPrevious": {
-          "label": "Anteriorul"
+          "label": "Melodia anterioară"
         },
         "overrideMediaKeys": {
-          "label": "Suprascrie tastele media"
+          "label": "Preia controlul tastelor media",
+          "description": "Tastele de redare/pauză, următorul și anteriorul controlează această aplicație chiar și atunci când un alt player le-ar prelua."
+        },
+        "volumeUp": {
+          "label": "Crește volumul"
+        },
+        "volumeDown": {
+          "label": "Scade volumul"
+        },
+        "like": {
+          "label": "Plăcută melodia curentă"
+        },
+        "showWindow": {
+          "label": "Afișează fereastra"
+        },
+        "dislike": {
+          "label": "Nu-ți place melodia curentă"
+        },
+        "localLike": {
+          "label": "Plăcută melodia curentă"
+        },
+        "localDislike": {
+          "label": "Nu-ți place melodia curentă"
         }
+      },
+      "status": {
+        "not-registered": "Nu s-au putut înregistra {{keys}} (invalide sau utilizate de o altă aplicație)"
       }
     },
-    "skip-disliked-songs": {
-      "description": "Sari peste melodiile neplăcute",
-      "name": "Treci peste melodiile neplăcute"
-    },
     "skip-silences": {
-      "description": "Treci automat peste secțiunile de liniște din melodii",
-      "name": "Treci peste liniște",
+      "description": "Omite automat secțiunile tăcute din melodii",
+      "name": "Omite tăcerile",
       "settings": {
-        "only-skip-beginning": "Omite tăcerile doar la începutul unei piese",
         "onlySkipBeginning": {
           "label": "Omite tăcerile doar la începutul unei piese"
         }
       }
     },
     "sponsorblock": {
-      "description": "Treci automat peste părțile non-muzicale precum intro/outro sau părți din video-ul melodiei, când nu se aude melodia",
+      "description": "Omite automat părțile non-muzicale, cum ar fi intro/outro sau secțiunile din videoclipuri unde melodia nu se aude",
       "name": "SponsorBlock",
       "settings": {
-        "categories": "Segmente de omis",
         "category": {
           "sponsor": "Sponsor",
           "intro": "Intro",
           "outro": "Outro",
-          "interaction": "Memento de interacțiune",
+          "interaction": "Amintire interacțiune",
           "selfpromo": "Autopromovare",
           "music_offtopic": "Secțiune non-muzicală"
         },
-        "api-url": "URL API",
         "sponsor": {
-          "label": "Sponsor"
+          "label": "Sponsori",
+          "description": "Promoții plătite."
         },
         "intro": {
-          "label": "Intro"
+          "label": "Intro-uri",
+          "description": "Interludii și animații de introducere."
         },
         "outro": {
-          "label": "Outro"
+          "label": "Outro-uri",
+          "description": "Ecrane finale și credite."
         },
         "interaction": {
-          "label": "Memento de interacțiune"
+          "label": "Memento de interacțiune",
+          "description": "„Like și abonează-te”."
         },
         "selfpromo": {
-          "label": "Autopromovare"
+          "label": "Autopromovare",
+          "description": "Produse promoționale, donații și mențiuni."
         },
         "music_offtopic": {
-          "label": "Secțiune non-muzicală"
+          "label": "Secțiuni non-muzicale",
+          "description": "Discuții, scenete și intro-uri din videoclipuri."
         },
         "apiURL": {
-          "label": "URL API"
+          "label": "Server API",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "Previzualizări și rezumate",
+          "description": "Previzualizări ale celor ce vor urma."
+        },
+        "filler": {
+          "label": "Digresiuni inutile",
+          "description": "Glume și digresiuni pe lângă subiect."
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "Afișează segmentele pe bara de progres",
+          "description": "Vopsește segmentele încărcate pe bara de căutare, colorate pe categorii."
         }
       }
     },
     "synced-lyrics": {
-      "description": "Furnizează versuri sincronizate melodiilor, folosind furnizori precum LRClib.",
+      "description": "Furnizează versuri sincronizate pentru melodii, folosind furnizori precum LRClib.",
       "errors": {
-        "fetch": "⚠️ - A apărut o eroare în timpul încărcării versurilor. \nTe rog încearcă din nou mai târziu.",
+        "fetch": "⚠️\tA apărut o eroare în timpul încărcării versurilor.\n\tVă rugăm să încercați din nou mai târziu.",
         "not-found": "⚠️ Nu au fost găsite versuri pentru această melodie."
       },
       "menu": {
-        "convert-chinese-character": {
-          "submenu": {
-            "disabled": {
-              "label": "Dezactivat",
-              "tooltip": "Dezactivează conversia caracterelor chinezești"
-            },
-            "simplified-to-traditional": {
-              "label": "Simplificat la Tradițional",
-              "tooltip": "Convertește chineza simplificată în chineză tradițională"
-            },
-            "traditional-to-simplified": {
-              "label": "Tradițional la Simplificat",
-              "tooltip": "Convertește chineza tradițională în chineză simplificată"
-            }
-          },
-          "label": "Convertește caracterele chinezești",
-          "tooltip": "Convertește caracterele chinezești în tradițional sau simplificat"
-        },
-        "default-text-string": {
-          "label": "Caracter implicit între versuri",
-          "tooltip": "Alege caracterul implicit folosit pentru spațiul dintre versuri"
-        },
-        "line-effect": {
-          "label": "Efect de linie",
-          "submenu": {
-            "fancy": {
-              "label": "Elegant",
-              "tooltip": "Folosește efecte largi pe linia curentă"
-            },
-            "focus": {
-              "label": "Focalizare",
-              "tooltip": "Doar linia curentă este albă"
-            },
-            "offset": {
-              "label": "Deplasare",
-              "tooltip": "Deplasare la dreapta pentru linia curentă"
-            },
-            "scale": {
-              "label": "Mărime",
-              "tooltip": "Schimbă dimensiunea liniei curente"
-            }
-          },
-          "tooltip": "Alege efectul aplicat liniei curente"
-        },
-        "precise-timing": {
-          "label": "Sincronizează versurile perfect",
-          "tooltip": "Calculează afisarea următoarei linii până la milisecundă (poate afecta performanța)"
-        },
-        "preferred-provider": {
-          "label": "Furnizor preferat",
-          "none": {
-            "label": "Niciunul",
-            "tooltip": "Niciun furnizor preferat"
-          },
-          "tooltip": "Alegeți furnizorul preferat"
-        },
-        "romanization": {
-          "label": "Transcrie versurile în alfabet latin",
-          "tooltip": "Dacă versurile sunt într-o altă limbă, încearcă să afișezi o versiune în alfabet latin."
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "Afișează versurile chiar dacă sunt inexacte",
-          "tooltip": "Dacă melodia nu este găsită, plugin-ul încearcă din nou cu o căutare diferită.\nRezultatul acestei încercări poate să nu fie exact."
-        },
-        "show-time-codes": {
-          "label": "Afișează codurile de timp",
-          "tooltip": "Afișează codurile de timp lângă versuri"
-        },
-        "lyrics-font-size": {
-          "label": "Dimensiune font versuri",
-          "submenu": {
-            "large": {
-              "label": "Mare",
-              "tooltip": "Folosește dimensiunea originală mai mare a versurilor"
-            },
-            "medium": {
-              "label": "Mediu",
-              "tooltip": "Folosește o dimensiune echilibrată a versurilor"
-            },
-            "small": {
-              "label": "Mic",
-              "tooltip": "Folosește o dimensiune mai compactă a versurilor"
-            }
-          },
-          "tooltip": "Alege cât de mari să fie versurile"
-        },
-        "translation": {
-          "clear-cache": {
-            "label": "Șterge cache-ul de traduceri",
-            "tooltip": "Șterge toate traducerile stocate în cache pe disc."
-          },
-          "configure": {
-            "label": "Configurează cheia API și modelul…",
-            "tooltip": "Setează opțiunile de traducere specifice furnizorului."
-          },
-          "enabled": {
-            "label": "Activează traducerea",
-            "tooltip": "Arată o linie tradusă sub fiecare linie originală a versurilor."
-          },
-          "label": "Traducerea versurilor",
-          "provider": {
-            "label": "Furnizor",
-            "tooltip": "Ce serviciu să folosești pentru traducere."
-          },
-          "providers": {
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-label": "Folosește API-ul nativ Anthropic Messages.",
-              "prompt-title": "Setări Anthropic"
-            },
-            "gemini": {
-              "name": "Google Gemini",
-              "prompt-label": "Folosește API-ul Google Generative Language (generateContent).",
-              "prompt-title": "Setări Gemini"
-            },
-            "google-translate": {
-              "host": "Gazdă",
-              "name": "Google Traducere",
-              "prompt-label": "Folosește punctul final neoficial gratuit Google Translate. Nu este necesară o cheie API, dar Google poate limita rata.",
-              "prompt-title": "Setări Google Translate"
-            },
-            "local-cli": {
-              "command": "Comandă",
-              "engine": "CLI Local",
-              "engine-claude": "Claude Code",
-              "engine-codex": "Codex",
-              "engine-gemini": "Gemini CLI",
-              "name": "CLI Local",
-              "prompt-label": "Folosește un Claude Code, Codex sau Gemini CLI autentificat local. Comanda și modelul sunt automate; CLI-ul folosește implicitul său autentificat.",
-              "prompt-title": "Setări CLI Local",
-              "timeout": "Timeout secunde (15-600)"
-            },
-            "openai-compatible": {
-              "api-mode": "Mod API (responses / auto / chat-completions)",
-              "base-url": "URL de bază",
-              "name": "Compatibil OpenAI",
-              "prompt-label": "Folosește servere compatibile OpenAI, inclusiv Ollama (URL de bază http://127.0.0.1:11434/v1, mod API auto sau chat-completions).",
-              "prompt-title": "Setări compatibile OpenAI"
-            },
-            "shared": {
-              "api-key": "Cheie API",
-              "model": "Model"
-            }
-          },
-          "target-language": {
-            "label": "Limba țintă",
-            "options": {
-              "ar": "العربية",
-              "auto": "Urmează limba aplicației",
-              "bg": "Български",
-              "bn": "বাংলা",
-              "cs": "Čeština",
-              "da": "Dansk",
-              "de": "Deutsch",
-              "el": "Ελληνικά",
-              "en": "English",
-              "es": "Español",
-              "fa": "فارسی",
-              "fi": "Suomi",
-              "fil": "Filipino",
-              "fr": "Français",
-              "he": "עברית",
-              "hi": "हिन्दी",
-              "hr": "Hrvatski",
-              "hu": "Magyar",
-              "id": "Bahasa Indonesia",
-              "it": "Italiano",
-              "ja": "日本語",
-              "ko": "한국어",
-              "lt": "Lietuvių",
-              "mr": "मराठी",
-              "ms": "Bahasa Melayu",
-              "nl": "Nederlands",
-              "no": "Norsk",
-              "pl": "Polski",
-              "pt-BR": "Português (Brasil)",
-              "pt-PT": "Português (Portugal)",
-              "ro": "Română",
-              "ru": "Русский",
-              "sk": "Slovenčina",
-              "sr": "Српски",
-              "sv": "Svenska",
-              "sw": "Kiswahili",
-              "ta": "தமிழ்",
-              "te": "తెలుగు",
-              "th": "ไทย",
-              "tr": "Türkçe",
-              "uk": "Українська",
-              "ur": "اردو",
-              "vi": "Tiếng Việt",
-              "zh-CN": "简体中文",
-              "zh-TW": "繁體中文"
-            },
-            "tooltip": "Limba în care să fie traduse versurile."
-          },
-          "tooltip": "Tradu versurile și arată rezultatul tradus linie cu linie."
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "Folosește versurile YTM fără proxy",
-          "tooltip": "Omite proxy-ul de navigare YTM și apelează direct \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 folosind sesiunea autentificată a aplicației. Util dacă ai încredere în rețeaua/regiunea ta pentru a permite apeluri directe de navigare."
-        },
-        "show-custom-search-button": {
-          "label": "Afișează butonul personalizat de căutare",
-          "tooltip": "Afișează un buton de căutare în selectorul de versuri care îți permite să suprascrii interogarea de căutare și artistul pentru melodia curentă."
-        },
-        "provider-priority": {
-          "tooltip": "Furnizorii sunt încercați în această ordine: câștigă primul care are versuri pentru piesa curentă. Folosiți săgețile pentru a reordona."
-        },
-        "prefer-synced": {
-          "tooltip": "Alegeți primul furnizor din listă cu versuri sincronizate temporal, în locul primului cu orice versuri."
-        },
         "previous-provider": {
           "tooltip": "Furnizorul anterior"
         },
@@ -1407,142 +1657,392 @@
           "tooltip": "Interogare de căutare personalizată"
         },
         "star-provider": {
-          "tooltip": "Folosiți întotdeauna acest furnizor pentru această piesă, indiferent de ordinea de prioritate. Se revine la ordinea normală dacă nu are versuri pentru piesă."
+          "tooltip": "Folosește întotdeauna acest furnizor pentru această melodie, indiferent de ordinea de prioritate. Se revine la ordinea normală dacă nu are versuri pentru melodie."
         },
         "unstar-provider": {
-          "tooltip": "Nu mai fixați acest furnizor pentru această piesă."
-        },
-        "use-priority-list": {
-          "tooltip": "Încercați furnizorii în ordinea de mai jos. Dezactivați pentru a lăsa versurile să decidă: câștigă furnizorul cu cele mai bune versuri pentru piesă."
+          "tooltip": "Nu mai fixa acest furnizor pentru această melodie."
         }
       },
-      "name": "Versuri Sincronizate",
+      "name": "Versuri sincronizate",
       "refetch-btn": {
-        "fetching": "Încărcare...",
-        "normal": "Reîncărcare versuri"
-      },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Versurile pot fi desincronizate din cauza unei nepotriviri de durație.",
-        "inexact": "⚠️ - Versurile pentru această melodie pot fi inexacte",
-        "instrumental": "⚠️ - Această melodie este instrumentală"
+        "fetching": "Se încarcă...",
+        "normal": "Reîncarcă versurile"
       },
       "settings": {
-        "precise-timing": "Temporizare precisă",
-        "show-inexact": "Afișează versuri inexacte",
-        "show-time-codes": "Afișează codurile de timp",
-        "romanization": "Romanizează versurile",
-        "line-effect": "Efect de linie",
-        "effect": {
-          "fancy": "Elegant",
-          "scale": "Scalare",
-          "offset": "Decalaj",
-          "focus": "Concentrare"
+        "preferredProvider": {
+          "label": "Furnizor preferat",
+          "description": "Rezolvă egalitățile între furnizorii cu versuri la fel de bogate; ordinea tipului are totuși prioritate.",
+          "options": {
+            "auto": "Cel mai bun disponibil"
+          }
         },
-        "prefer-synced": "Preferă versurile sincronizate",
-        "provider-priority": "Prioritatea furnizorilor",
-        "use-priority-list": "Folosește lista de prioritate"
-      }
+        "lineEffect": {
+          "label": "Efectul liniei curente",
+          "options": {
+            "fancy": "Elegant (strălucire)",
+            "scale": "Scală",
+            "offset": "Deplasare",
+            "focus": "Accent (estompează celelalte)"
+          }
+        },
+        "gapText": {
+          "label": "Pauze instrumentale",
+          "options": {
+            "dots": "Puncte animate",
+            "custom": "Personalizat"
+          }
+        },
+        "showTimeCodes": {
+          "label": "Afișează codurile de timp"
+        },
+        "offsetMs": {
+          "label": "Deplasare temporală",
+          "description": "Valorile pozitive afișează liniile mai devreme."
+        },
+        "romanization": {
+          "label": "Romanizează versurile"
+        },
+        "convertChinese": {
+          "label": "Caractere chinezești",
+          "options": {
+            "off": "Păstrează așa cum este",
+            "s2t": "Simplificat → Tradițional",
+            "t2s": "Tradițional → Simplificat"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "Afișează versurile chiar dacă nu sunt exacte",
+          "description": "Încearcă și căutări mai puțin restrictive; ocazional, pot corespunde unei versiuni diferite a melodiei."
+        },
+        "usePriorityList": {
+          "label": "Respectă ordinea furnizorilor",
+          "description": "Folosește lista de mai jos în locul celui mai bogat rezultat: primul furnizor din ordine care conține versuri este ales. Opțiunea clasifică furnizorii după calitatea rezultatelor (versuri sincronizate cu cuvintele, sincronizate cu timpul, traduceri oficiale), iar furnizorul preferat rezolvă egalitățile."
+        },
+        "providerPriority": {
+          "label": "Ordinea furnizorilor",
+          "description": "Se încearcă de sus în jos atunci când ordinea este respectată și este folosită pentru a rezolva egalitățile în caz contrar. Furnizorii lipsă din listă sunt încercați ultimii."
+        },
+        "preciseTiming": {
+          "label": "Sincronizare precisă a liniilor",
+          "description": "Termină o linie la timpul său final. Opțiunea o menține evidențiată până începe linia următoare, ceea ce netezește afișarea la furnizorii cu sincronizare tăiată."
+        },
+        "lyricsFontSize": {
+          "label": "Dimensiunea versurilor",
+          "options": {
+            "small": "Mică",
+            "medium": "Mijlocie",
+            "large": "Mare"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "Afișează căutarea personalizată",
+          "description": "Un buton în selectorul de versuri pentru a căuta cu propriul titlu și artist pentru melodia curentă, datele fiind reținute per melodie."
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "Versuri \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 fără proxy",
+          "description": "Preia direct versurile proprii de la \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063, în loc să le obții prin proxy-ul public de navigare. Opțiunea interoghează mai întâi proxy-ul și recurge la cererea directă."
+        },
+        "translationEnabled": {
+          "label": "Tradu versurile",
+          "description": "Tradu versurile afișate în fila Versuri și permite API-ului aplicației să traducă la cerere."
+        },
+        "translationProvider": {
+          "label": "Furnizor de traducere",
+          "options": {
+            "openai-compatible": "Compatibil cu OpenAI",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "CLI local",
+            "google-translate": "Google Translate"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "Traducere în",
+          "description": "Limba aplicației în mod implicit. Traducerea versurilor deja scrise în acea limbă le returnează neschimbate.",
+          "options": {
+            "auto": "Limba aplicației"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "URL de bază compatibil cu OpenAI",
+          "description": "Orice server compatibil cu OpenAI; sunt acceptate /responses și /chat/completions."
+        },
+        "openaiApiKey": {
+          "label": "Cheie API"
+        },
+        "openaiModel": {
+          "label": "Model"
+        },
+        "openaiApiMode": {
+          "label": "Mod API",
+          "options": {
+            "auto": "Auto",
+            "responses": "API Responses",
+            "chat-completions": "Chat completions"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "Cheie API Anthropic"
+        },
+        "anthropicModel": {
+          "label": "Model Anthropic"
+        },
+        "geminiApiKey": {
+          "label": "Cheie API Gemini"
+        },
+        "geminiModel": {
+          "label": "Model Gemini"
+        },
+        "localCliEngine": {
+          "label": "CLI local",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "Comandă",
+          "description": "Fișierul executabil de rulat (implicit: comanda motorului)."
+        },
+        "localCliModel": {
+          "label": "Model",
+          "description": "Model opțional transmis către CLI."
+        },
+        "localCliTimeoutSeconds": {
+          "label": "Limită de timp"
+        },
+        "googleTranslateHost": {
+          "label": "Gazda Google Translate",
+          "description": "O gazdă regională, cum ar fi translate.google.co.jp, sau propriul dvs. oglindă Google Translate."
+        },
+        "lyricsTypePriority": {
+          "label": "Ordinea tipurilor de versuri",
+          "description": "Versurile sunt selectate pe tip în această ordine: un rezultat cuvânt cu cuvânt are prioritate față de unul sincronizat în timp, care la rândul său are prioritate față de un bloc de text simplu. Furnizorii cu același tip de versuri sunt selectați în ordinea furnizorilor.",
+          "options": {
+            "word": "Cuvânt cu cuvânt",
+            "synced": "Sincronizat în timp",
+            "plain": "Simplu"
+          }
+        },
+        "lyricsStyle": {
+          "label": "Stilul versurilor",
+          "description": "Apple Music afișează versurile folosind motorul propriu de karaoke cuvânt cu cuvânt al aplicației. Efectele pe rânduri și dimensiunea versurilor se aplică doar stilului standard.",
+          "options": {
+            "standard": "Standard",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "Text personalizat pentru pauză",
+          "description": "Afișat în locul opțiunii de mai sus atunci când un rând nu are versuri; lăsați gol pentru a păstra opțiunea.",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "Japoneză"
+        },
+        "romanizeKorean": {
+          "label": "Coreeană"
+        },
+        "romanizeChinese": {
+          "label": "Chineză"
+        },
+        "romanizeThai": {
+          "label": "Thailandeză"
+        },
+        "romanizeBengali": {
+          "label": "Bengali"
+        },
+        "romanizeHindi": {
+          "label": "Hindi"
+        },
+        "romanizeArabic": {
+          "label": "Arabă"
+        },
+        "romanizeHebrew": {
+          "label": "Ebraică"
+        },
+        "romanizeCyrillic": {
+          "label": "Cirilică"
+        },
+        "romanizationMigrated": {
+          "label": "Setări de romanizare migrate"
+        },
+        "romanizeTamil": {
+          "label": "Tamilă"
+        },
+        "romanizeTelugu": {
+          "label": "Telugu"
+        },
+        "romanizeKannada": {
+          "label": "Kannada"
+        },
+        "romanizeMalayalam": {
+          "label": "Malayalam"
+        },
+        "romanizeGujarati": {
+          "label": "Gujarati"
+        },
+        "romanizePunjabi": {
+          "label": "Punjabi"
+        },
+        "romanizeOdia": {
+          "label": "Odia"
+        },
+        "romanizePersian": {
+          "label": "Persană"
+        },
+        "romanizeUrdu": {
+          "label": "Urdu"
+        },
+        "romanizeGreek": {
+          "label": "Greacă"
+        },
+        "romanizeArmenian": {
+          "label": "Armeană"
+        },
+        "romanizeGeorgian": {
+          "label": "Georgiană"
+        },
+        "romanizationScripts": {
+          "label": "Limbi",
+          "description": "Versurile scrise în aceste scrieri primesc un rând romanizat sub original.",
+          "options": {
+            "ja": "Japoneză",
+            "ko": "Coreeană",
+            "zh": "Chineză",
+            "th": "Thailandeză",
+            "bn": "Bengali",
+            "hi": "Hindi",
+            "ta": "Tamil",
+            "te": "Telugu",
+            "kn": "Kannada",
+            "ml": "Malayalam",
+            "gu": "Gujarati",
+            "pa": "Punjabi",
+            "or": "Odia",
+            "ar": "Arabă",
+            "fa": "Persană",
+            "ur": "Urdu",
+            "he": "Ebraică",
+            "el": "Greacă",
+            "hy": "Armeană",
+            "ka": "Georgiană",
+            "ru": "Cirilică"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "Limbi de romanizare migrate"
+        },
+        "convertJapanese": {
+          "label": "Caractere japoneze",
+          "description": "Kuroshiro înlocuiește caracterele kanji cu citirile din dicționar. Numele și cuvintele ambigue pot fi citite greșit; dicționarul japonez (aproximativ 17 MB) se descarcă la prima utilizare.",
+          "options": {
+            "off": "Păstrează așa cum este",
+            "hiragana": "Kanji → Hiragana",
+            "katakana": "Kanji → Katakana"
+          }
+        }
+      },
+      "nothing-playing": "Nu se redă nimic",
+      "found": {
+        "words": "Versuri sincronizate cu cuvintele",
+        "synced": "Versuri sincronizate",
+        "plain": "Versuri, nesincronizate temporal"
+      },
+      "picker": "Furnizor de versuri",
+      "star": "Folosește întotdeauna {{provider}} pentru acest cântec",
+      "custom-search": {
+        "open": "Caută cu propriul tău titlu și artist",
+        "title": "Titlu",
+        "artist": "Artist",
+        "clear": "Curăță",
+        "cancel": "Anulează",
+        "submit": "Caută"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "Curăță memoria cache pentru traduceri",
+          "description": "Șterge toate traducerile din cache stocate pe disc.",
+          "done": "S-au șters {{count}} traduceri din cache"
+        }
+      },
+      "resume": "Înapoi la linia curentă",
+      "instrumental": "Instrumental"
     },
     "taskbar-mediacontrol": {
-      "description": "Controlează redarea din Bara de Activități Windows",
-      "name": "Control media in Bara de Activitate"
+      "description": "Controlează redarea din bara de activități Windows",
+      "name": "Control media în bara de activități",
+      "pause": "Pauză",
+      "play": "Redare",
+      "dislike": "Nu-mi place",
+      "like": "Îmi place"
     },
     "touchbar": {
       "description": "Adaugă un widget TouchBar pentru utilizatorii macOS",
       "name": "TouchBar"
     },
     "transparent-player": {
-      "description": "Face fereastra aplicației transparentă",
-      "menu": {
+      "description": "Face fereastra transparentă, cu un material estompat în spate pe Windows 11 și macOS.",
+      "name": "Player transparent",
+      "settings": {
         "opacity": {
-          "label": "Opacitate",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+          "label": "Opacitate fundal",
+          "description": "Cât din desktop se vede prin fereastră"
         },
         "type": {
-          "label": "Tip",
-          "submenu": {
-            "acrylic": "Acrilic",
-            "mica": "Efect mica",
-            "none": "Niciunul",
-            "tabbed": "Cu file",
-            "content": "Conținut",
-            "fullscreen-ui": "Interfață ecran complet",
-            "under-page": "Sub pagină",
-            "under-window": "Sub fereastră",
-            "window": "Fereastră"
+          "label": "Material",
+          "description": "Estompează ceea ce se află în spatele ferestrei pe Windows 11 și macOS.",
+          "options": {
+            "acrylic": "Acrylic (Windows 11)",
+            "content": "Conținut (macOS)",
+            "fullscreen-ui": "Interfață ecran complet (macOS)",
+            "mica": "Mica (Windows 11)",
+            "tabbed": "Cu file (Windows 11)",
+            "under-page": "Sub pagină (macOS)",
+            "under-window": "Sub fereastră (macOS)",
+            "window": "Fereastră (macOS)",
+            "none": "Niciunul (transparență simplă)"
           }
         }
       },
-      "name": "Player transparent",
-      "settings": {
-        "type-description": "Material de fundal folosit pentru transparența ferestrei",
-        "opacity": {
-          "label": "Opacitate"
-        },
-        "type": {
-          "label": "Tip",
-          "description": "Material de fundal folosit pentru transparența ferestrei",
-          "options": {
-            "acrylic": "Acrilic",
-            "content": "Conținut",
-            "fullscreen-ui": "Interfață ecran complet",
-            "mica": "Efect mica",
-            "tabbed": "Cu file",
-            "under-page": "Sub pagină",
-            "under-window": "Sub fereastră",
-            "window": "Fereastră",
-            "none": "Niciunul"
-          }
-        }
+      "menu": {
+        "settings": "Setări player transparent..."
       }
     },
     "tuna-obs": {
-      "description": "Integrare cu plugin-ul OBS Tuna",
-      "name": "Tuna OBS"
+      "description": "Integrare cu plugin-ul Tuna al OBS",
+      "name": "Tuna OBS",
+      "settings": {
+        "port": {
+          "label": "Port Tuna",
+          "description": "Portul codului sursă al serverului web Tuna în OBS."
+        }
+      }
     },
     "unobtrusive-player": {
       "description": "Împiedică playerul să apară atunci când redați o melodie",
       "name": "Player discret"
     },
     "video-toggle": {
-      "description": "Adaugă un buton ce schimbă între modurile Video/Melodie. De asemenea se poate elimina opțional toată fila video",
-      "menu": {
-        "align": {
-          "label": "Aliniere",
-          "submenu": {
-            "left": "Stânga",
-            "middle": "Mijloc",
-            "right": "Dreapta"
-          }
-        },
-        "force-hide": "Forțează eliminarea filei video",
-        "mode": {
-          "label": "Mod",
-          "submenu": {
-            "custom": "Comutatoare personalizate",
-            "disabled": "Dezactivat",
-            "native": "Comutatoare native"
-          }
-        }
-      },
-      "name": "Comutator video",
+      "description": "Adaugă un buton pentru a comuta între modul Video/Melodie. De asemenea, poate elimina opțional întreaga filă video",
+      "name": "Comutare video",
       "templates": {
         "button-song": "Melodie",
-        "button-video": "Video"
+        "button-video": "Video",
+        "group": "Afișare"
       },
       "settings": {
         "mode": {
-          "label": "Mod",
+          "label": "Comutare",
           "options": {
-            "custom": "Comutatoare personalizate",
-            "native": "Comutatoare native",
-            "disabled": "Dezactivat"
+            "custom": "Comutatorul Pear Desktop",
+            "native": "Comutatorul \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "disabled": "Fără comutare"
           }
         },
         "align": {
-          "label": "Aliniere",
+          "label": "Poziția comutatorului",
           "options": {
             "left": "Stânga",
             "middle": "Mijloc",
@@ -1550,38 +2050,27 @@
           }
         },
         "forceHide": {
-          "label": "Forțează eliminarea filei video"
+          "label": "Ascunde complet playerul",
+          "description": "Coada de redare și versurile ocupă întreaga pagină a playerului."
+        },
+        "hideVideo": {
+          "label": "Afișează coperta în loc de video",
+          "description": "Se memorează atunci când folosești comutatorul."
         }
+      },
+      "menu": {
+        "open": "Setări comutare video…"
       }
     },
     "visualizer": {
       "description": "Adaugă un vizualizator la player",
-      "menu": {
-        "visualizer-type": "Tip de vizualizator"
-      },
       "name": "Vizualizator",
       "settings": {
         "preset": {
           "label": "Presetare"
         },
-        "blend-time": "Timp de îmbinare",
-        "effect": "Efect",
-        "accuracy": "Precizie",
-        "max-height": "Înălțime maximă",
-        "max-size": "Dimensiune maximă",
-        "line-width": "Lățimea liniei",
-        "color": "Culoare",
-        "shadow-blur": "Estomparea umbrei",
-        "shadow-color": "Culoarea umbrei",
-        "fade-side": "Laturi estompate",
-        "prettify": "Înfrumusețează",
-        "prettify-description": "Îngustează barele spre margini",
-        "dottify": "Transformă în puncte",
-        "dottify-description": "Desenează puncte în loc de o linie continuă",
-        "horizontal-align": "Aliniere orizontală",
-        "vertical-align": "Aliniere verticală",
         "blendTimeInSeconds": {
-          "label": "Timp de îmbinare"
+          "label": "Timp de amestecare presetare"
         },
         "vudioMaxHeight": {
           "label": "Înălțime maximă"
@@ -1593,31 +2082,134 @@
           "label": "Lățimea liniei"
         },
         "vudioColor": {
-          "label": "Culoare"
+          "label": "Culoare",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "Estomparea umbrei"
         },
         "vudioShadowColor": {
-          "label": "Culoarea umbrei"
+          "label": "Culoarea umbrei",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
-          "label": "Laturi estompate"
+          "label": "Estomparea lateralelor"
         },
         "vudioPrettify": {
           "label": "Înfrumusețează",
           "description": "Îngustează barele spre margini"
         },
         "vudioDottify": {
-          "label": "Transformă în puncte",
+          "label": "Puncte",
           "description": "Desenează puncte în loc de o linie continuă"
         },
         "vudioHorizontalAlign": {
-          "label": "Aliniere orizontală"
+          "label": "Aliniere orizontală",
+          "options": {
+            "left": "Stânga",
+            "center": "Centru",
+            "right": "Dreapta"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "Aliniere verticală"
+          "label": "Aliniere verticală",
+          "options": {
+            "top": "Sus",
+            "middle": "Mijloc",
+            "bottom": "Jos"
+          }
+        },
+        "type": {
+          "label": "Vizualizator",
+          "options": {
+            "butterchurn": "Milkdrop (butterchurn)",
+            "bars": "Bare",
+            "wave": "Undă",
+            "vudio": "Vudio",
+            "wavy": "Ondulat",
+            "circles": "Cercuri",
+            "experimental": "Experimental",
+            "spider-verse": "Spider-Verse",
+            "disco-ball": "Glob disco",
+            "snowfall": "Ninsoare",
+            "retro-bars": "Bare retro"
+          }
+        },
+        "songTitle": {
+          "label": "Afișează titlul piesei la schimbare"
+        },
+        "vudioEffect": {
+          "label": "Efect",
+          "options": {
+            "lighting": "Iluminare",
+            "waveform": "Formă de undă",
+            "circlewave": "Undă circulară",
+            "circlebar": "Bare circulare"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "Precizie",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "Animații",
+          "description": "Listă JSON de animații Wave ({ type, config }), ca în pear-desktop: Cuburi, Cercuri, Linii, Glob, Arcuri, Floare, Pătrat, Discul rotativ, Wave, Shine."
+        },
+        "wavyLineWidth": {
+          "label": "Lățime linie"
+        },
+        "barsVariant": {
+          "label": "Variantă",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Accent",
+            "palette": "Paletă",
+            "dancing-palette": "Paletă dansantă"
+          }
+        },
+        "barsBarWidth": {
+          "label": "Lățime bară"
+        },
+        "barsGap": {
+          "label": "Spațiu între bare"
+        },
+        "circlesVariant": {
+          "label": "Variantă",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Accent",
+            "palette": "Paletă",
+            "party": "Petrecere",
+            "bubbles": "Bule",
+            "twice": "Dublu",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "Variantă",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "Sensibilitate"
         }
+      },
+      "menu": {
+        "settings": "Setări vizualizator"
       }
     },
     "audio-only": {
@@ -1625,16 +2217,23 @@
       "name": "Doar Audio"
     },
     "playback-recovery": {
-      "description": "Recuperează automat din stări de redare blocate, blocate sau moarte",
+      "description": "Recuperează automat din stări de redare blocate, stagnante sau inactivă",
       "menu": {
         "log-to-console": "Înregistrează evenimentele de recuperare în consolă"
       },
       "name": "Recuperare Redare",
       "settings": {
-        "stall-timeout": "Timp de expirare pentru blocare",
-        "stall-timeout-description": "Cât timp poate redarea să nu avanseze înainte de o încercare de recuperare",
-        "max-retries": "Încercări maxime",
-        "max-retries-description": "Numărul de încercări de recuperare înainte de a trece la piesa următoare"
+        "stallTimeoutMs": {
+          "label": "Timp de așteptare pentru stagnare",
+          "description": "Cât timp poate dura redarea fără progres înainte de a fi repornită."
+        },
+        "maxRetries": {
+          "label": "Reîncercări înainte de a sări",
+          "description": "După acest număr de încercări de recuperare, piesa este sărită; o secundă de redare fără probleme resetează numărul."
+        },
+        "logToConsole": {
+          "label": "Înregistrează în consolă"
+        }
       }
     },
     "playlist-search": {
@@ -1642,29 +2241,82 @@
       "name": "Căutare în playlist",
       "templates": {
         "search-placeholder": "Caută liste de redare",
-        "no-results": "Nicio listă de redare găsită."
+        "no-results": "Nicio listă de redare găsită"
       }
     },
     "always-show-volume-slider": {
-      "name": "Arată întotdeauna glisorul de volum",
+      "name": "Afișează întotdeauna glisorul de volum",
       "description": "Menține glisorul de volum vizibil și glisabil, în loc să-l afișeze doar la trecerea cursorului."
     },
     "do-not-track": {
       "description": "Blochează toate urmăririle din start",
-      "menu": {
-        "blocker": "Blocant"
-      },
       "name": "Nu mă urmări",
-      "settings": {
-        "cache": "Păstrează în cache listele de blocare",
-        "disable-default-lists": "Dezactivează listele de blocare implicite"
-      },
       "dialog": {
         "reload": {
           "title": "Reîncarcă pagina",
           "message": "Setările „Do Not Track” au fost modificate.",
           "detail": "Regulile de rețea se actualizează fără a reporni aplicația. Reîncarcă pagina pentru a aplica complet modificările la filtrele paginii. Redarea poate fi întreruptă. Poți reîncărca mai târziu.",
           "reload-now": "Reîncarcă pagina acum"
+        }
+      },
+      "menu": {
+        "title": "Nu urmări...",
+        "custom-enabled": "Folosește liste și reguli personalizate",
+        "no-files": "Încă nu există fișiere în folderul listelor de blocare",
+        "open-folder": "Deschide folderul cu listele de blocare"
+      },
+      "settings": {
+        "blocker": {
+          "label": "Profil",
+          "description": "Lite elimină reclamele și elementele de urmărire din datele playerului. Balanced adaugă listele de confidențialitate incluse; strict blochează, de asemenea, redarea și telemetria comportamentală.",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "Balanced",
+            "Strict": "Strict"
+          }
+        },
+        "cache": {
+          "label": "Memorează listele de blocare în cache",
+          "description": "Începe blocarea instantaneu la lansare; listele se actualizează în fundal."
+        },
+        "additionalBlockLists": {
+          "label": "Liste suplimentare de blocare",
+          "description": "URL-uri ale listelor suplimentare în sintaxa Adblock Plus / uBlock."
+        },
+        "disableDefaultLists": {
+          "label": "Dezactivează listele de blocare implicite",
+          "description": "Folosește doar listele incluse în profil și pe cele proprii."
+        },
+        "skipAds": {
+          "label": "Ocolește reclamele care se redau totuși",
+          "description": "Le ocolește într-o clipă, în modul fără sunet, fără a întrerupe piesa."
+        },
+        "cosmeticFilters": {
+          "label": "Filtre cosmetice",
+          "description": "Ascunderea elementelor din liste; scriptlet-urile pot tăia începutul pieselor.",
+          "options": {
+            "off": "Oprit",
+            "styles": "Ascunde elementele",
+            "all": "Ascunde elementele și rulează scriptlet-uri"
+          }
+        },
+        "customEnabled": {
+          "label": "Liste și reguli personalizate",
+          "description": "Folosește propriile tale liste remote, reguli inline și liste locale pe lângă profil."
+        },
+        "additionalBlockListRules": {
+          "label": "Reguli inline",
+          "description": "Reguli individuale Adblock Plus / uBlock, una pe intrare."
+        },
+        "disabledLocalBlockLists": {
+          "label": "Liste locale de blocare dezactivate",
+          "description": "Numele fișierelor din folderul cu liste de blocare care nu sunt încărcate."
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "Liste locale de blocare…",
+          "description": "Alege ce fișiere din folderul cu liste de blocare să fie încărcate."
         }
       }
     },
@@ -1684,23 +2336,19 @@
       "description": "Tastați / în caseta de căutare pentru a rula comenzi, cu autocompletare pentru argumentele lor",
       "name": "Comenzi de căutare",
       "settings": {
-        "open-keybind": "Scurtătură de deschidere",
-        "open-keybind-description": "Accelerator în stil Electron, de ex. CmdOrCtrl+/ sau Alt+Space",
-        "open-shortcut": "Deschide caseta de căutare de oriunde",
-        "open-shortcut-description": "Afișează caseta de căutare deja în modul comenzi, ca Spotlight. Apăsarea din nou o închide.",
         "openShortcut": {
-          "label": "Deschide caseta de căutare de oriunde",
-          "description": "Afișează caseta de căutare deja în modul comenzi, ca Spotlight. Apăsarea din nou o închide."
+          "label": "Scurtătură Spotlight",
+          "description": "Afișează caseta de comenzi de oriunde în fereastră."
         },
         "openKeybind": {
-          "label": "Scurtătură de deschidere",
-          "description": "Accelerator în stil Electron, de ex. CmdOrCtrl+/ sau Alt+Space"
+          "label": "Scurtătură",
+          "description": "Un accelerator Electron, de ex. CmdOrCtrl+/. Lăsați gol pentru a nu folosi nicio scurtătură."
         }
       }
     },
     "seek-shortcuts": {
-      "description": "Salt 5 secunde înapoi/înainte cu tastele săgeată stânga/dreapta",
-      "name": "Scurtături de salt"
+      "description": "Derulează 5 secunde înapoi/înainte cu tastele săgeată stânga/dreapta",
+      "name": "Scurtături de derulare"
     },
     "sfw-music": {
       "description": "Omite automat piesele marcate ca Explicit de \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063. Se pune pe pauză dacă o coadă explicită se repetă sau nu există o piesă următoare disponibilă.",
@@ -1712,51 +2360,195 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "Include pronunția",
         "includePronunciation": {
-          "label": "Include pronunția"
+          "label": "Include pronunția",
+          "description": "Folosește linia romanizată atunci când versurile o au."
+        },
+        "maxLength": {
+          "label": "Lungime maximă",
+          "description": "Numărul de caractere afișate în bara de meniu; 0 ascunde titlul."
         }
+      },
+      "name": "Versuri în bara de stare",
+      "description": "Afișează linia actuală de versuri sincronizată în bara de meniu macOS. Necesită versuri sincronizate.",
+      "menu": {
+        "max-length": "Lungime maximă"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "Închide popup-ul pentru mai multe dispozitive",
       "description": "Închide automat fereastra pop-up „Ascultă pe acest dispozitiv” care apare când redarea începe pe alt dispozitiv."
     },
-    "memory-saver": {
-      "description": "Golește cache-urile de resurse ale procesului de randare cât timp fereastra este ascunsă, după ce acestea depășesc un prag",
-      "name": "Economizor de memorie",
+    "media-controls": {
+      "name": "Controale media",
+      "description": "Controlați redarea din widget-urile media și tastele de pe desktop (MPRIS)."
+    },
+    "tray": {
+      "name": "Pictogramă în tava sistemului",
+      "description": "Controalele de redare și piesa curentă în tava sistemului.",
       "settings": {
-        "threshold": "Pragul cache-ului",
-        "threshold-description": "Golește cache-urile când memoria lor activă depășește această valoare cât timp fereastra este ascunsă",
-        "thresholdMB": {
-          "label": "Pragul cache-ului",
-          "description": "Golește cache-urile când memoria lor activă depășește această valoare cât timp fereastra este ascunsă"
+        "closeToTray": {
+          "label": "Închide lângă tavă",
+          "description": "Închiderea ferestrei menține muzica redată în fundal."
+        },
+        "clickToToggle": {
+          "label": "Click comută fereastra"
+        },
+        "clickPlayPause": {
+          "label": "Click redă și pune pe pauză"
+        },
+        "moveToCurrentDesktop": {
+          "label": "Afișează fereastra pe desktopul curent"
+        },
+        "forceWhiteIcons": {
+          "label": "Forțează pictograme albe în tavă"
+        },
+        "clickAction": {
+          "label": "Acțiune la click",
+          "description": "Ce se întâmplă la click pe pictograma din tavă.",
+          "options": {
+            "toggle": "Comută fereastra",
+            "play-pause": "Redă sau pune pe pauză"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "Acțiunea de clic a fost migrată"
+        },
+        "showAtStartup": {
+          "label": "Afișează fereastra la pornire",
+          "description": "Oprit: pornește ascuns în tray (necesită pluginul pentru iconița din tray; altfel, fereastra se afișează ca de obicei)."
+        },
+        "startupMigrated": {
+          "label": "Setarea de pornire a fost migrată"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "Omite conținutul generat de AI",
+      "description": "Omite și ascunde piesele generate de AI, folosind cuvinte cheie, propriile tale liste și o listă comunitară.",
+      "settings": {
+        "hideInPages": {
+          "label": "Ascunde în pagini",
+          "description": "Ascunde piesele marcate în căutare, pe pagina principală, în explorare, în bibliotecă și în playlisturi."
+        },
+        "reportFeedback": {
+          "label": "Trimite „Nu sunt interesat” pentru recomandări",
+          "description": "Trimite feedback permanent pentru cardurile marcate de pe pagina principală și din explorare. Proces lent, limitat și dezactivat implicit."
+        },
+        "communityList": {
+          "label": "Folosește lista comunitară",
+          "description": "Se potrivește cu lista descărcată de canale și piese marcate."
+        },
+        "keywords": {
+          "label": "Cuvinte cheie blocate",
+          "description": "Omite piesele al căror titlu sau nume de canal conține unul dintre acestea ca cuvânt întreg (de exemplu, „cover AI”).",
+          "placeholder": "cover AI"
+        },
+        "userBlock": {
+          "label": "Canale blocate",
+          "description": "ID-uri de canale (UC…), ID-uri de piese sau nume exacte de canale care sunt întotdeauna filtrate.",
+          "placeholder": "UC…, ID piesă sau nume canal"
+        },
+        "userAllow": {
+          "label": "Canale permise",
+          "description": "ID-uri de canale (UC…), un ID de piesă sau nume exacte de canale care nu sunt niciodată filtrate. Acestea au prioritate absolută față de liste și cuvinte cheie.",
+          "placeholder": "UC…, ID piesă sau nume canal"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "Descarcă lista acum",
+          "description": "Recuperează din nou lista comunității."
+        },
+        "clearCache": {
+          "label": "Șterge datele salvate",
+          "description": "Elimină lista salvată, potrivirile recente și istoricul feedback-ului."
+        },
+        "showRecent": {
+          "label": "Afișează potrivirile recente filtrate",
+          "description": "Afișează cele mai recente potriviri, împreună cu ID-urile lor, pe linia de stare a acestui plugin."
+        },
+        "allowRecent": {
+          "label": "Permite cea mai recentă potrivire",
+          "description": "Adaugă cea mai recentă intrare din „Afișează potrivirile recente filtrate” la Canale permise și o elimină din istoric."
+        },
+        "removeRecent": {
+          "label": "Uită cea mai recentă potrivire",
+          "description": "Elimină cea mai recentă intrare din „Afișează potrivirile recente filtrate” fără a o permite."
+        }
+      },
+      "status": {
+        "downloading": "Se descarcă…",
+        "none": "Nicio listă nu este încărcată în prezent.",
+        "summary": "Încărcat: {{channels}} canale, {{tracks}} piese (listă din data de {{date}}).",
+        "recent-none": "Încă nu a fost filtrat nimic.",
+        "recent": "Filtrate recent ({{count}}): {{entries}}",
+        "recent-unknown": "„{{id}}” nu se află în lista filtrată recent.",
+        "recent-allowed": "{{name}} ({{id}}) este permis; nu va mai fi filtrat.",
+        "recent-removed": "Uită {{name}} ({{id}}) din lista filtrată recent.",
+        "downloaded": "Descărcat. {{summary}}",
+        "download-failed": "Descărcarea a eșuat; lista veche a fost păstrată (detalii în consolă).",
+        "cache-cleared": "Memoria cache a fost golită. Lista comunității este dezactivată până când apeși „Descarcă lista acum” (sau repornești aplicația)."
+      }
+    },
+    "audio-track": {
+      "name": "Pistă audio",
+      "description": "Alege ce pistă audio a unui videoclip se redă și care este preferată în mod implicit.",
+      "settings": {
+        "preferOriginal": {
+          "label": "Preferă audio-ul original",
+          "description": "Când nu este aleasă nicio pistă, folosește-o pe cea care nu este un dublaj automat."
+        },
+        "audioTrack": {
+          "label": "Pistă audio"
+        }
+      },
+      "menu": {
+        "label": "Pistă audio…",
+        "automatic": "Automat",
+        "message": "Ce pistă audio ar trebui redată?",
+        "prefer-original": "Preferă audio-ul original"
+      },
+      "toast": {
+        "no-tracks": "Acest videoclip are o singură pistă audio."
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "Alege pista audio…",
+          "description": "Alege pista pentru videoclipul curent sau Automat."
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "Reia amestecarea",
+      "description": "Amestecă din nou coada atunci când ultima melodie este reluată la pornire.",
+      "settings": {
+        "shuffled": {
+          "label": "Coada a fost amestecată"
+        }
+      }
+    },
+    "needs": {
+      "status": "Necesită {{plugins}}"
     }
   },
   "settings-ui": {
-    "name": "Interfață setări",
-    "description": "Adaugă un panou de setări în aplicație, deschis din bara laterală",
     "title": "Setări",
     "settings": {
       "show-button": "Afișează intrarea Setări în bara laterală",
-      "show-button-description": "Dezactivează această opțiune pentru a menține bara laterală curată; Setările rămân disponibile în Navigare → Deschide setările.",
-      "separate-window": "Deschide întotdeauna Setările într-o fereastră separată",
-      "separate-window-description": "Deschide fereastra de setări independentă, ca intrarea din bara de sistem, în locul panoului din aplicație."
+      "separate-window": "Deschide întotdeauna Setările într-o fereastră separată"
     },
-    "search-placeholder": "Caută în setări",
-    "search-results": "Rezultatele căutării",
+    "search-placeholder": "Setări căutare",
+    "search-results": "Rezultate căutare",
     "search-matching": "Potrivire pentru „{{query}}”",
     "no-match": "Nicio setare nu corespunde cu „{{query}}”.",
-    "close": "Închide",
+    "close": "Închide setările",
     "edit-config": "Editează config.json",
-    "restart-banner": "Unele modificări necesită repornire pentru a avea efect.",
+    "restart-banner": "Unele modificări necesită repornire pentru a intra în vigoare.",
     "restart-now": "Repornește acum",
     "later": "Mai târziu",
     "restart-pill": "repornire",
-    "restart-pill-hint": "Necesită repornire",
-    "refresh-options": "Reîmprospătează opțiunile",
+    "restart-pill-hint": "Se aplică după repornire",
     "move-up": "Mută în sus",
     "move-down": "Mută în jos",
     "about": {
@@ -1800,23 +2592,62 @@
       },
       "about": {
         "label": "Despre"
+      },
+      "performance": {
+        "label": "Performanță"
       }
     },
     "groups": {
-      "updates-session": "Actualizări și sesiune",
-      "startup-language": "Pornire și limbă",
       "interface": "Interfață",
       "context-menu": "Meniu contextual",
-      "window-title": "Fereastră",
       "window": "Fereastră",
       "system": "Sistem",
       "network": "Rețea",
       "performance": "Performanță",
       "configuration": "Configurare",
-      "updates": "Actualizări"
+      "updates": "Actualizări",
+      "startup": "Pornire",
+      "language": "Limba",
+      "access": "Acces",
+      "https": "HTTPS",
+      "blocklists": "Liste de blocare",
+      "automatic-downloads": "Descărcări automate",
+      "programs": "Programe",
+      "in-the-window": "În fereastră",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "Format personalizat",
+      "lyrics": "Versuri",
+      "site-features": "Funcționalități site",
+      "equalizer": "Ecualizator",
+      "advanced": "Avansat",
+      "filters": "Filtre",
+      "translation": "Traducere",
+      "openai-compatible": "Compatibil cu OpenAI",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "CLI local",
+      "google-translate": "Google Translate",
+      "wavy": "Valuri",
+      "bars": "Bare",
+      "circles": "Cercuri",
+      "experimental": "Experimental",
+      "disco-ball": "Glob disco",
+      "shared-links": "Linkuri partajate",
+      "mcp": "MCP",
+      "rendering": "Redare",
+      "theme": "Temă și culori",
+      "general": "General",
+      "ambilight": "Ambilight",
+      "romanization": "Romanizare",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "Scrobbling",
+      "background": "Fundal",
+      "memory": "Memorie"
     },
-    "stepper-decrement": "Micșorează",
-    "stepper-increment": "Mărește",
     "flags": {
       "warning": "Flagurile de funcționalitate sunt comutatoarele interne proprii ale \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063. Modificarea lor poate afecta redarea, aspectul sau funcțiile contului și nu sunt acoperite de asistență. Suprascrierile sunt păstrate doar pentru flagurile pe care le modificați și pot fi eliminate cu Anulează.",
       "search-placeholder": "Caută flaguri",
@@ -1845,7 +2676,7 @@
           "go-to-playlist": "Mergi la lista de redare",
           "like": "Îmi place",
           "not-interested": "Nu mă interesează",
-          "pin-to-listen-again": "Fixează în Ascultă din nou",
+          "pin-to-listen-again": "Fixează pentru a asculta din nou",
           "play-next": "Redă următorul",
           "remove-from-playlist": "Elimină din lista de redare",
           "remove-from-queue": "Elimină din coadă",
@@ -1853,7 +2684,7 @@
           "save-to-library": "Salvează în bibliotecă",
           "save-to-playlist": "Salvează în lista de redare",
           "share": "Partajează",
-          "shuffle-play": "Redă aleatoriu",
+          "shuffle-play": "Redare aleatorie",
           "start-mix": "Pornește mixul",
           "stats-for-nerds": "Statistici pentru pasionați"
         }
@@ -1863,11 +2694,229 @@
       "theme-preset": "Presetare",
       "theme-variable-name": "Variabilă",
       "theme-variable-value": "Valoare",
-      "theme-variable-add": "Adaugă variabilă",
-      "performance-mode": "Mod de performanță",
-      "performance-mode-desc": "Renunță la o parte din fidelitatea vizuală pentru o randare mai eficientă.",
-      "in-process-gpu": "Îmbină procesul GPU cu procesul aplicației",
-      "in-process-gpu-desc": "Experimental: economisește un proces, dar mută memoria GPU în procesul principal și poate reveni la randarea software."
+      "theme-variable-add": "Adaugă variabilă"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "Deschide melodia pe care ai redat-o ultima dată când aplicația pornește."
+      },
+      "startingPage": {
+        "description": "Pagina afișată la pornirea aplicației, cu ultima melodie reluată.",
+        "options": {
+          "Home": "Acasă",
+          "Explore": "Explorează",
+          "New Releases": "Lansări noi",
+          "Charts": "Topuri",
+          "Moods & Genres": "Stări și genuri",
+          "Library": "Bibliotecă",
+          "Playlists": "Playlisturi",
+          "Songs": "Melodii",
+          "Albums": "Albume",
+          "Artists": "Artiști",
+          "Subscribed Artists": "Artiști abonați",
+          "Uploads": "Încărcări",
+          "Uploaded Playlists": "Playlisturi încărcate",
+          "Uploaded Songs": "Melodii încărcate",
+          "Uploaded Albums": "Albume încărcate",
+          "Uploaded Artists": "Artiști încărcați",
+          "Mixed for you": "Amestec pentru tine"
+        }
+      },
+      "autoUpdates": {
+        "description": "Te anunță când apare o versiune nouă."
+      },
+      "hideMenu": {
+        "description": "Apasă Alt pentru a o afișa."
+      },
+      "appVisible": {
+        "label": "Afișează fereastra la pornire",
+        "description": "Oprit: pornește ascunsă în tava de sistem (necesită pluginul pentru iconița din tavă; altfel, fereastra se afișează ca de obicei)."
+      },
+      "disableHardwareAcceleration": {
+        "description": "Încearcă asta dacă videoclipurile sau animațiile pâlpâie sau dacă fereastra rămâne neagră."
+      },
+      "proxy": {
+        "description": "Pentru proxy-urile care necesită un nume de utilizator și o parolă, folosește pluginul Proxy."
+      },
+      "enabled": {
+        "label": "Activează serverul API",
+        "description": "Permite altor aplicații să controleze redarea și să citească melodia curentă prin HTTP și WebSocket."
+      },
+      "hostname": {
+        "description": "127.0.0.1 acceptă conexiuni doar de pe acest computer; 0.0.0.0 și de pe rețeaua ta."
+      },
+      "authorizedClients": {
+        "label": "Clienți autorizați",
+        "description": "ID-urile clienților care pot utiliza API-ul. Elimină unul pentru a revoca accesul."
+      },
+      "secret": {
+        "label": "Secretul tokenului",
+        "description": "Semnează tokenurile de acces; modificarea lui deconectează toți clienții. Se generează când este gol."
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "Bara de redare",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 testează o bară de redare nouă pentru unii utilizatori. Cea pe care nu ți-a ales-o funcționează, dar fără butoane de apreciere: le trimite doar pentru alegerea sa.",
+        "options": {
+          "": "Alegerea site-ului",
+          "classic": "Clasic",
+          "new": "Nou"
+        }
+      },
+      "siteFlags": {
+        "label": "Suprascrieri pentru steagurile de funcționalități",
+        "description": "Un singur steag pe înregistrare, sub forma nume=valoare. Valorile își păstrează tipul: true sau false, un număr, text sau JSON pentru obiecte și liste. Numele necunoscute nu au niciun efect.",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "Versiunea beta primește build-ul în curs de dezvoltare din master; versiunea stabilă primește lansările cu versiune."
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "Transformă din nou linkurile de pe music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com în linkuri obișnuite."
+      },
+      "stripSIFromSharedLinks": {
+        "description": "Elimină parametrul de urmărire al YTM din linkurile copiate prin dialogul de partajare."
+      },
+      "forceSmtc": {
+        "description": "Înlocuiește sesiunea media a Chromium cu controalele native de redare media ale sistemului."
+      },
+      "useYtmIcons": {
+        "description": "Fereastra, pictograma din tava de sistem și ilustrația din meniul Despre folosesc logo-ul YTM în loc de cel al Pear Desktop."
+      },
+      "hideDislikeButton": {
+        "description": "Doar bara veche a playerului are una care poate fi ascunsă."
+      },
+      "hideVideoCaptions": {
+        "description": "Ascunde butonul de subtitrări al playerului; subtitrările deja afișate rămân vizibile."
+      },
+      "overrideUserAgent": {
+        "description": "Indică \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 că aceasta este Chrome, nu o aplicație Electron. Autentificarea Google vede întotdeauna aplicația așa cum este."
+      },
+      "flags": {
+        "label": "Interfață mai ușoară pentru \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+        "description": "Dezactivează ilustrațiile mai solicitante, mișcările și funcțiile de randare a listelor din \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063. Suprascrierile proprii ale steagurilor rămân prioritare."
+      },
+      "css": {
+        "label": "Dezactivează animațiile și efectul de blur al fundalului",
+        "description": "Injectează un fișier CSS care simplifică animațiile și tranzițiile și dezactivează efectul de blur al fundalului în întreaga interfață."
+      },
+      "animations": {
+        "label": "Reduce sarcina de animație pe firul principal",
+        "description": "Oprește animațiile de layout pe care \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 le rulează pe firul principal imediat ce încep."
+      },
+      "plugins": {
+        "label": "Omite pluginurile vizuale solicitante",
+        "description": "Nu pornește partea de randare a modului Ambient, bară de navigare estompată și Vizualizator. Setările lor sunt păstrate."
+      },
+      "showButton": {
+        "description": "Dezactivează această opțiune pentru a menține bara laterală curată; Setările se găsesc în continuare la Opțiuni › Setări și la Ctrl/Cmd+,."
+      },
+      "separateWindow": {
+        "description": "Deschide fereastra de setări independentă în loc de panoul din aplicație."
+      },
+      "removeBackdropBlur": {
+        "label": "Elimină estomparea fundalului setărilor",
+        "description": "Dezactivează estomparea din spatele panoului de setări din aplicație în timp ce acesta este deschis. Alte efecte de estompare din aplicație continuă să funcționeze."
+      },
+      "restartOnConfigChanges": {
+        "description": "Aplică imediat toate modificările de setări prin repornirea aplicației, în loc să aștepte ca tu să o faci."
+      },
+      "visualQuality": {
+        "label": "Limitează efectele vizuale",
+        "description": "Limitează strălucirea ambientală la 15 fps, cu un eșantion mai mic, iar vizualizatorul la 30 fps. Elementele vizuale rămân, dar cu mai puține detalii."
+      },
+      "lightAdblock": {
+        "label": "Blocare ușoară a reclamelor",
+        "description": "Păstrează blocarea rețelei a opțiunii „Nu urmăriți”, dar omite ascunderea elementelor cosmetice, care monitorizează DOM-ul paginii."
+      },
+      "disableHeavyObservers": {
+        "label": "Omite monitorizarea DOM-ului în fundal",
+        "description": "Dezactivează monitorizarea constantă utilizată de curățarea linkurilor din dialogul de partajare, menținerea activă a notificării de inactivitate, intrările ascunse din meniul contextual, închiderea automată a notificărilor și închiderea ferestrei pop-up pe mai multe dispozitive; aceste funcții încetează să funcționeze când această opțiune este activată. Redarea în fundal își păstrează protecția în orice caz."
+      },
+      "backgroundThrottle": {
+        "label": "Reducerea performanței când fereastra este ascunsă",
+        "description": "Încetinește temporizatoarele paginii și cadrele de animație în timp ce fereastra este ascunsă sau minimizată. Integrările din fundal se actualizează mai rar."
+      },
+      "ecoPolling": {
+        "label": "Verificare mai rară",
+        "description": "Verifică mai rar tăcerea, deviația crossfade-ului, starea redării și cozile de pe pagină. Modificările pot avea nevoie de puțin mai mult timp pentru a fi aplicate."
+      },
+      "noLiveThemeWatch": {
+        "label": "Încarcă temele doar la pornire",
+        "description": "Încetează să monitorizeze folderul cu teme pentru modificări; schimbările de teme se aplică la următoarea pornire sau după selectarea unei teme."
+      },
+      "aggressiveMemoryRelease": {
+        "label": "Eliberează memoria la minimizare",
+        "description": "Eliberează cache-urile de imagini decodate și de fonturi ale paginii când fereastra este minimizată, nu doar când este ascunsă în tava sistemului."
+      },
+      "lowMemory": {
+        "label": "Efect de estompare cu memorie redusă",
+        "description": "Nu încarcă următoarea piesă în memorie; în schimb, efectul de estompare transmite fluxul final al piesei curente. Poate provoca sacadări la trecerea la următoarea piesă."
+      }
+    },
+    "sections-label": "Secțiuni setări",
+    "show-config": "Afișează config.json",
+    "restart-plugin-hint": "Activarea sau dezactivarea se aplică după repornire",
+    "error-pill": "eroare",
+    "configure": "Configurează {{name}}",
+    "enable": "Activează {{name}}",
+    "add": "Adaugă",
+    "remove": "Elimină {{item}}",
+    "entry": "înregistrare {{number}}",
+    "decrease": "Scade {{label}}",
+    "increase": "Crește {{label}}",
+    "shortcut-recording": "Apasă taste…",
+    "shortcut-unset": "Nesetată",
+    "shortcut-hint": "Dă clic, apoi apasă o combinație de taste. Backspace șterge, Escape anulează.",
+    "open": "Setări Pear Desktop",
+    "open-hint": "Setări Pear Desktop (Ctrl+,)",
+    "api-server-status": "Ascultă pe {{address}} · Documentația API la {{address}}/swagger",
+    "blocks": {
+      "tray": "Tray",
+      "title-bar": "Bara de titlu",
+      "api-server": "Server API",
+      "updates": "Actualizări",
+      "configuration": "Configurare",
+      "settings-menu": "Meniu setări"
+    },
+    "toggle-devtools": "Comută instrumentele pentru dezvoltatori",
+    "language-sync": {
+      "label": "Sincronizează limba",
+      "from": "De pe \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
+      "to": "Pe \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
+    },
+    "themes": {
+      "description": "Temele sunt foldere din directorul de teme, fiecare având un manifest theme.json. Alege una aici sau din Opțiuni › Temă.",
+      "empty": "Încă nu există foldere de teme. Creează unul în folderul de teme sau importă un fișier CSS.",
+      "js-blocked": "Scriptul acestei teme este blocat până nu îi acorzi permisiunea. Scripturile temelor rulează cu acces complet la aplicație.",
+      "allow": "Permite scriptul",
+      "declined": "Scriptul temei nu a primit permisiunea.",
+      "author": "de {{author}}",
+      "no-variables": "Paleta acestei teme nu are variabile de editat."
+    },
+    "plugin-categories": {
+      "playback": "Redare",
+      "audio": "Audio",
+      "interface": "Interfață",
+      "lyrics": "Versuri",
+      "integrations": "Integrări",
+      "system": "Sistem",
+      "other": "Altele"
+    },
+    "boot-failed": {
+      "title": "Setările nu au putut fi încărcate",
+      "message": "Fereastra de setări nu a putut fi deschisă: {{error}}",
+      "reload": "Reîncarcă"
+    },
+    "audio-device": {
+      "system-default": "Implicit sistem",
+      "unnamed": "Ieșire {{number}}",
+      "refresh": "Actualizează dispozitivele"
     }
   }
 }

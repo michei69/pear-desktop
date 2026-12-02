@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "فشل بدأ الاضافة {{pluginName}}::{{contextName}}",
-        "executed-at-ms": "تم بدأ الاضافة {{pluginName}}::{{contextName}} خلال {{ms}} جزء من الثانية",
-        "initialize-failed": "فشل تشغيل الاضافة \"{{pluginName}}\"",
-        "load-all": "جار تحميل جميع الاضافات",
-        "load-failed": "فشل في تحميل الاضافة \"{{pluginName}}\"",
-        "loaded": "تم تحميل الاضافة \"{{pluginName}}\"",
-        "unload-failed": "فشل ازالة الاضافة \"{{pluginName}}\"",
-        "unloaded": "تم ازالة الاضافة \"{{pluginName}}\""
-      }
-    }
-  },
   "language": {
     "code": "ar",
     "local-name": "العربية",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "انتهى التحميل, تم فتح قائمة المطور"
-      },
-      "i18n": {
-        "loaded": "تم تحميل i18n"
-      },
-      "second-instance": {
-        "receive-command": "تم الحصول على أمر عن طريق: \"{{command}}\""
-      },
-      "theme": {
-        "css-file-not-found": "ملف \"{{cssFile}}\" غير متواجد، سيتم التجاهل"
-      },
       "unresponsive": {
         "details": "خطء عدم استجابة!\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "ازالة ذاكرة التخزين المؤقت للتطبيق"
-      },
-      "window": {
-        "tried-to-render-offscreen": "تم محاولة فتح الصفحة خارج الشاشة, حجم الصفحة={{windowSize}}, حجم النافذة={{displaySize}}, المكان={{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "لاحقاً",
           "restart-now": "اعادة التشغيل الأن"
-        },
-        "detail": "\"{{pluginName}}\" هذه الاضافة تتطلب اعادة التشغيل ليتم تفعيلها",
-        "message": "\"{{pluginName}}\" بحاجة الى اعادة التشغيل",
-        "title": "مطلوب اعادة التشغيل"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "نأسف على الإزعاج! يرجى اختيار ما يجب القيام به:",
         "message": "التطبيق لا يستجيب",
-        "title": "النافذة لا تستجيب",
-        "details": "السبب: {{error}}"
+        "title": "النافذة لا تستجيب"
       },
       "update-available": {
         "buttons": {
           "disable": "ايقاف التحديثات",
-          "download": "تنزيل",
-          "ok": "حسنا"
+          "ok": "حسنا",
+          "install": "تنزيل وتثبيت",
+          "release": "عرض الإصدار"
         },
         "detail": "يوجد نسخة جديدة يمكن تنزيلها من {{downloadLink}}",
         "message": "يوجد نسخة جديدة",
@@ -98,6 +63,24 @@
         "detail": "قد تؤدي العودة إلى إعادة ضبط بعض الإعدادات: الانتقال من إصدار أحدث إلى إصدار أقدم لا يشغّل أي ترحيلات وقد يترك الإعدادات الأحدث غير قابلة للقراءة.",
         "confirm": "التبديل إلى المستقر",
         "cancel": "إلغاء"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "إعادة التشغيل الآن",
+          "later": "لاحقًا"
+        },
+        "title": "تم تنزيل التحديث",
+        "message": "تم تنزيل الإصدار {{version}}.",
+        "detail": "أعد تشغيل التطبيق لتثبيت التحديث."
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "موافق",
+          "release": "عرض الإصدار"
+        },
+        "title": "فشل تنزيل التحديث",
+        "message": "تعذر تنزيل التحديث.",
+        "detail": "يمكنك تنزيل التحديث يدويًا من صفحة إصدار GitHub."
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "عودة",
           "go-forward": "تقدم",
           "quit": "الخروج",
-          "restart": "اعادة تشغيل التطبيق",
-          "open-settings": "فتح الإعدادات"
+          "restart": "اعادة تشغيل التطبيق"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "تعيين الوكيل",
                 "prompt": {
-                  "label": "أدخل عنوان الوكيل: (اتركه فارغًا لإطفائه)",
-                  "placeholder": "مثال: SOCKS5://127.0.0.1:9999",
-                  "title": "ضع proxy"
+                  "placeholder": "مثال: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "تثبيت أدوات التطوير",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "دائما في المقدمة",
-          "auto-update": "تحديث تلقائي",
           "hide-menu": {
-            "dialog": {
-              "message": "سيتم إخفاء القائمة عند التشغيل التالي، استخدم [Alt] لإظهارها (أو اضغط [`] في حالة استخدام القائمة التي داخل التطبيق)",
-              "title": "إخفاء القائمة مفعل"
-            },
             "label": "إخفاء القائمة"
           },
           "language": {
-            "dialog": {
-              "message": "سيتم تغيير اللغة بعد اعادة التشغيل",
-              "title": "تم تغير اللغة"
-            },
-            "label": "اللغة",
-            "submenu": {
-              "to-help-translate": "تريد المساعدة في الترجمة؟ اضغط هنا",
-              "sync": {
-                "label": "مزامنة اللغة",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "من \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "إلى \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "لم تتغير اللغة",
-                    "message": "اللغة أو الإعداد المحلي غير موجود في التطبيق بعد."
-                  }
-                }
-              }
-            }
+            "label": "اللغة"
           },
           "resume-on-start": "استأنف الأغنية الأخيرة عند بدأ التشغيل",
           "single-instance-lock": "قفل مثيل واحد",
@@ -175,24 +130,11 @@
             "label": "صفحة البداية",
             "unset": "عدم تعيين"
           },
-          "tray": {
-            "label": "قائمة",
-            "submenu": {
-              "disabled": "غير مفعل",
-              "enabled-and-hide-app": "مفعل وإخفاء التطبيق",
-              "enabled-and-show-app": "مفعل وأظهر التطبيق",
-              "play-pause-on-click": "تشغيل/إيقاف عند النقر",
-              "move-to-current-desktop": "الانتقال إلى سطح المكتب الافتراضي الحالي عند الإظهار",
-              "force-white-icons": "فرض استخدام الأيقونات البيضاء"
-            }
-          },
           "visual-tweaks": {
-            "label": "تعديلات المظهر",
             "submenu": {
               "custom-window-title": {
                 "label": "عنوان نافذة مخصص",
                 "prompt": {
-                  "label": "ادخل عنوان مخصص للنافذة: (اتركه فارغًا إلغاء التفعيل)",
                   "placeholder": "مثال: {{applicationName}}"
                 }
               },
@@ -205,14 +147,6 @@
               },
               "remove-upgrade-button": "ازالة زر التطوير",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "إلغاء",
-                    "remove": "ازالة"
-                  },
-                  "remove-theme": "هل أنت متأكد أنك تريد إزالة السمة المخصصة؟",
-                  "remove-theme-message": "سيؤدي هذا إلى إزالة السمة المخصصة"
-                },
                 "label": "السمة",
                 "submenu": {
                   "import-css-file": "استيراد ملف CSS مخصص",
@@ -221,7 +155,6 @@
                     "label": "الألوان"
                   },
                   "presets": {
-                    "label": "الإعدادات المسبقة",
                     "default": "افتراضي",
                     "custom": "مخصص"
                   },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "التحديثات",
-            "check": "التحقق من التحديثات",
             "auto-update": "التحقق من التحديثات تلقائيًا",
             "channel": {
               "label": "قناة التحديث",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "الروابط المشتركة",
             "submenu": {
               "strip-music": "إزالة 'music.'",
               "strip-si": "إزالة '&si='"
             }
-          }
+          },
+          "keep-shuffle": "الحفاظ على الترتيب العشوائي",
+          "settings": "الإعدادات"
         }
       },
       "plugins": {
-        "enabled": "مفعل",
-        "label": "الاضافات",
-        "new": "جديد"
+        "label": "الاضافات"
       },
       "view": {
         "label": "اظهار",
@@ -282,7 +212,8 @@
       "like": "أعجبني",
       "dislike": "كره",
       "unlike": "على عكس",
-      "undislike": "إلغاء الإعجاب"
+      "undislike": "إلغاء الإعجاب",
+      "hide": "إخفاء النافذة"
     },
     "themes": {
       "consent": {
@@ -292,28 +223,26 @@
         "allow": "تشغيل هذه السمة",
         "cancel": "إلغاء"
       }
+    },
+    "error-page": {
+      "message": "تعذر تحميل {{applicationName}}… هل انقطع الاتصال بالإنترنت؟",
+      "retry": "محاولة أخرى"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "إذا تم عرض إعلان, فإن الصوت سيتم كتمانه وسيتم وضع سرعة التشغيل الى 16x",
-      "name": "تسريع الإعلان"
-    },
     "album-actions": {
       "description": "يضيف أزرار \"إلغاء عدم الاعجاب\" و\"عدم الاعجاب\" و\"الإعجاب\" و\"إلغاء الإعجاب\" لتطبيق ذلك على جميع الأغاني في قائمة تشغيل أو ألبوم",
-      "name": "إجراءات الألبوم"
+      "name": "إجراءات الألبوم",
+      "like": "إعجاب الكل",
+      "unlike": "إزالة كل الإعجابات",
+      "dislike": "عدم الإعجاب بالكل",
+      "undislike": "إزالة كل التقييمات السلبية",
+      "progress": "{{action}} ({{pending}} من أصل {{total}})",
+      "loading": "جاري تحميل القائمة الكاملة… ({{loaded}} مسار)",
+      "too-long": "القائمة طويلة جدًا بحيث لا يمكن تحميلها بالكامل. انتقل إلى النهاية وحاول مرة أخرى."
     },
     "album-color-theme": {
       "description": "يطبق ثيمًا ديناميكيًا وتأثيرات بصرية بناء على ألوان الألبوم",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "‬نسبة قوة مزيج الألوان",
-          "submenu": {
-            "percent": "{{ratio}}٪"
-          }
-        },
-        "enable-seekbar": "تفعيل تخصيص لون شريط التمرير"
-      },
       "name": "سمة ألوان الألبوم",
       "settings": {
         "ratio": {
@@ -322,62 +251,124 @@
         "enableSeekbar": {
           "label": "تفعيل تخصيص لون شريط التمرير"
         }
+      },
+      "menu": {
+        "open": "موضوع ألوان الألبوم…"
       }
     },
     "ambient-mode": {
       "description": "يطبق تأثير إضاءة عن طريق إسقاط ألوان ناعمة من الفيديو على خلفية شاشتك",
+      "name": "الوضع المحيطي",
       "menu": {
-        "blur-amount": {
-          "label": "مقدار الطمس",
-          "submenu": {
-            "pixels": "{{blurAmount}} بكسل"
-          }
-        },
-        "buffer": {
-          "label": "تخزين الصوت المؤقت",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "الشفافية",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "إعدادات الوضع المحيطي"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "سلاسة الانتقال",
+          "description": "مدة استغراق التوهج لمواكبة الفيديو."
         },
         "quality": {
-          "label": "الجودة",
-          "submenu": {
-            "pixels": "{{quality}} بكسل"
-          }
+          "label": "الجودة"
         },
         "size": {
-          "label": "الحجم",
-          "submenu": {
-            "percent": "{{size}}٪"
+          "label": "الحجم"
+        },
+        "buffer": {
+          "label": "معدل الإطارات"
+        },
+        "opacity": {
+          "label": "العتامة"
+        },
+        "blur": {
+          "label": "التمويه"
+        },
+        "fullscreen": {
+          "label": "ملء النافذة",
+          "description": "دع توهج الفيديو يغطي صفحة المشغل بأكملها."
+        },
+        "extendSidebar": {
+          "label": "تمتد إلى ما بعد الشريط الجانبي",
+          "description": "دع التوهج يمتد أسفل الشريط الجانبي بدلاً من جانبه، مع إخفاء خلفية الشريط الجانبي."
+        },
+        "style": {
+          "label": "الأسلوب",
+          "description": "اختر كيفية رسم الضوء المحيطي.",
+          "options": {
+            "standard": "قياسي",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "انتقال السلاسة",
-          "submenu": {
-            "during": "خلال ‬{{interpolationTime}} ثانيه"
+        "barDetection": {
+          "label": "تجاهل الشرائط السوداء",
+          "description": "يتخطى شرائط التعتيم الأفقية والرأسية السوداء عند رسم إضاءة Ambilight."
+        },
+        "brightness": {
+          "label": "السطوع"
+        },
+        "contrast": {
+          "label": "التباين"
+        },
+        "saturation": {
+          "label": "التشبع"
+        },
+        "theme": {
+          "label": "المظهر",
+          "description": "درجة اللون الممزوجة فوق إضاءة Ambilight للحفاظ على قابلية قراءة الصفحة.",
+          "options": {
+            "auto": "تلقائي",
+            "light": "ضوء",
+            "dark": "داكن"
           }
         },
-        "use-fullscreen": {
-          "label": "استخدام شاشه كامله"
+        "dimming": {
+          "label": "تعتيم",
+          "description": "مدى قوة تغطية لون الثيم لإضاءة الخلفية المحيطة."
+        },
+        "fadeStart": {
+          "label": "بداية التلاشي",
+          "description": "المكان الذي تبدأ فيه إضاءة الخلفية المحيطة بالتلاشي نحو حواف الصفحة (100%: لا تلاشي)."
+        },
+        "fadeCurve": {
+          "label": "منحنى التلاشي",
+          "description": "شكل التلاشي نحو حواف الصفحة."
+        },
+        "fadeIn": {
+          "label": "مدة الظهور التدريجي"
+        },
+        "sync": {
+          "label": "المزامنة",
+          "description": "مُفكَّك الترميز: مؤقت واحد. العرض: تحديث الشاشة. الفيديو: استدعاءات الإطارات الخاصة بالفيديو نفسه.",
+          "options": {
+            "decoded": "تم فك التشفير",
+            "display": "عرض",
+            "video": "فيديو"
+          }
+        },
+        "energySaver": {
+          "label": "توفير الطاقة في مقاطع الفيديو الثابتة",
+          "description": "يتخطى إعادة الرسم طالما لم يتغير إطار الفيديو."
         }
-      },
-      "name": "الوضع المحيطي"
+      }
     },
     "amuse": {
       "description": "تكامل دعم {{applicationName}} مع ويدجت Amuse لعرض الأغنية التي قيد التشغيل، من إنتاج 6K Labs",
       "name": "تلسيه",
       "response": {
         "query": "خادم Amuse API قيد التشغيل. استخدم GET /query للحصول على معلومات الأغنية."
+      },
+      "settings": {
+        "port": {
+          "label": "منفذ",
+          "description": "يتوقع Amuse استخدام 9863."
+        },
+        "hostname": {
+          "label": "العنوان للاستماع عليه",
+          "description": "يحتفظ 127.0.0.1 به على هذا الكمبيوتر. القيمة الفارغة أو 0.0.0.0 تستمع على كل العناوين، وهو ما كان يفعله pear-desktop.",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "api-server": {
-      "description": "يضيف API للتحكم في المشغل",
       "dialog": {
         "request": {
           "buttons": {
@@ -385,7 +376,8 @@
             "deny": "رفض"
           },
           "message": "السماح لـ {{ID}} ({{origin}}) بالوصول إلى الAPI؟",
-          "title": "طلب السماح بالوصول إلى الAPI"
+          "title": "طلب السماح بالوصول إلى الAPI",
+          "detail": "يمكنك إلغاء الوصول من إعدادات خادم API."
         }
       },
       "menu": {
@@ -404,17 +396,14 @@
           "label": "اسم المضيف"
         },
         "https": {
-          "label": "HTTPS والشهادات",
           "submenu": {
             "cert": {
-              "dialogTitle": "اختار ملف شهادة HTTP",
               "label": "ملف الشهادة (.crt/.pem)"
             },
             "enable-https": {
               "label": "تفعيل بروتوكول HTTPS"
             },
             "key": {
-              "dialogTitle": "اختر ملف المفتاح الخاص لـ HTTPS",
               "label": "ملف المفتاح الخاص (.key/.pem)"
             }
           }
@@ -426,76 +415,88 @@
           "label": "خادم MCP",
           "description": "تقديم واجهة API v2 كأدوات MCP على /mcp. يستخدم نفس التفويض المستخدم في بقية الواجهة."
         }
-      },
-      "name": "خادم API [تجريبي]",
-      "prompt": {
-        "hostname": {
-          "label": "أدخل اسم المضيف (مثل 0.0.0.0) لخادم API:",
-          "title": "اسم الخادم"
-        },
-        "port": {
-          "label": "أدخل المنفذ لخادم API:",
-          "title": "منفذ"
-        }
-      },
-      "settings": {
-        "choose-file": "اختيار ملف…"
       }
     },
     "audio-compressor": {
       "description": "تطبيق الضغط على الصوت (يخفض مستوى صوت الأجزاء الأعلى من الإشارة ويرفع مستوى صوت الأجزاء الأكثر نعومة)",
       "name": "ضاغط الصوت",
       "menu": {
-        "auto-track-gain": "كسب المسار التلقائي (تعزيز المقاطع الهادئة)",
-        "maximum-gain": {
-          "label": "أقصى كسب"
+        "auto-track-gain": "كسب المسار التلقائي (تعزيز المقاطع الهادئة)"
+      },
+      "settings": {
+        "threshold": {
+          "label": "عتبة"
+        },
+        "ratio": {
+          "label": "نسبة"
+        },
+        "knee": {
+          "label": "ركبة"
+        },
+        "attack": {
+          "label": "هجوم"
+        },
+        "release": {
+          "label": "إطلاق"
+        },
+        "autoTrackGain": {
+          "label": "موازنة مستوى صوت المسار",
+          "description": "تعزيز الأغاني الهادئة وفقًا لمستوى الصوت الذي يبلغ عنه YTM لها بعد الضغط."
+        },
+        "maxTrackGainDb": {
+          "label": "الحد الأقصى للتعزيز",
+          "description": "لا يرفع مستوى صوت أي أغنية أكثر من هذا."
         }
       }
     },
     "auth-proxy-adapter": {
       "description": "دعم استخدام خدمات proxy للإثبات",
-      "menu": {
-        "disable": "تعطيل مكيف الوكيل",
-        "enable": "تفعيل مكيف proxy للصداقة",
-        "hostname": {
-          "label": "إسم المستضيف"
-        },
-        "port": {
-          "label": "المدخل"
-        }
-      },
       "name": "مكيّف proxy للمصادقة",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "عنوان البروكسي",
+          "description": "http://, https://, socks4:// أو socks5://. قد تكون بيانات الاعتماد جزءًا من العنوان أيضًا.",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "اسم المستخدم"
+        },
+        "password": {
+          "label": "كلمة المرور"
+        },
+        "bypass": {
+          "label": "قائمة التجاوز",
+          "description": "أسماء الأجهزة المفصولة بفاصلة والتي تتصل مباشرة. تعني <local> أسماء الأجهزة العادية مثل localhost.",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "label": "أدخل اسم المستضيف لخادم proxy المحلي (يتطلب إعادة التشغيل):",
-          "title": "إسم مستضيف proxy"
+          "label": "عنوان المحول",
+          "description": "لا يستطيع Chromium تسجيل الدخول إلى بروكسيات SOCKS، لذا يقوم Pear Desktop بتشغيل محول محلي للقيام بذلك. هنا يستمع المحول."
         },
         "port": {
-          "label": "أدخل مدخلًا لخادم proxy المحلي (يتطلب إعادة التشغيل):",
-          "title": "مدخل proxy"
+          "label": "منفذ المحول",
+          "description": "يختار 0 منفذًا متاحًا."
         }
       }
     },
     "blur-nav-bar": {
       "description": "يجعل شريط التنقل شفاف و مطموس",
-      "name": "طمس شريط التنقل"
-    },
-    "bypass-age-restrictions": {
-      "description": "تجاوز تَحَقّق مشغل الموسيقى من السن",
-      "name": "تجاوز التحقق من السن"
+      "name": "طمس شريط التنقل",
+      "settings": {
+        "blur": {
+          "label": "نصف قطر التمويه"
+        },
+        "opacity": {
+          "label": "شفافية الخلفية"
+        }
+      }
     },
     "captions-selector": {
       "description": "محدد ترجمات المقاطع الصوتية ل{{applicationName}}",
-      "menu": {
-        "autoload": "اختار اخر ترجمة مستخدمة تلقائيا",
-        "disable-captions": "لا توجد ترجمات بشكل افتراضي"
-      },
       "name": "محدد الترجمة",
       "prompt": {
         "selector": {
-          "label": "لغة الترجمة الحالية: {{language}}",
-          "none": "لا شيء",
-          "title": "اختار لغة الترجمة"
+          "none": "لا شيء"
         }
       },
       "templates": {
@@ -508,69 +509,71 @@
       },
       "settings": {
         "autoload": {
-          "label": "اختار اخر ترجمة مستخدمة تلقائيا"
+          "label": "اختار اخر ترجمة مستخدمة تلقائيا",
+          "description": "يفعّل اللغة المفضلة لكل مسار يحتوي عليها."
         },
         "disableCaptions": {
           "label": "لا توجد ترجمات بشكل افتراضي"
+        },
+        "lastCaptionsCode": {
+          "label": "اللغة المفضلة",
+          "description": "رمز اللغة، يتم تذكره عند اختيار الترجمة.",
+          "placeholder": "en"
         }
-      }
+      },
+      "menu": {
+        "settings": "إعدادات الترجمة"
+      },
+      "heading": "الترجمة"
     },
     "clock": {
       "description": "اضف ساعة في شريط التنقل",
-      "menu": {
-        "format": {
-          "24-hour-format": "تنسيق 24 ساعة",
-          "display-seconds": "عرض الثواني",
-          "label": "تنسيق الوقت"
-        }
-      },
       "name": "ساعة",
       "settings": {
-        "hour-12": "استخدام تنسيق 12 ساعة",
         "displaySeconds": {
           "label": "عرض الثواني"
         },
         "hour12": {
           "label": "استخدام تنسيق 12 ساعة"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "تبديل الثواني",
+        "toggle-24-hour-format": "تبديل تنسيق 24 ساعة"
       }
-    },
-    "compact-sidebar": {
-      "description": "قم دائمًا بتعيين الشريط الجانبي في الوضع الملموم",
-      "name": "شريط جانبي ملموم"
     },
     "crossfade": {
       "description": "التداخل بين الأغاني",
-      "menu": {
-        "advanced": "متقدم"
-      },
       "name": "التداخل بين الأغاني [تجريبي]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "مدة التداخل (بأجزاء الثانية)",
-            "fade-out-duration": "مدة التلاشي (بأجزاء الثانية)",
-            "fade-scaling": {
-              "label": "توسيع التداخل",
-              "linear": "خطي",
-              "logarithmic": "لوغاريتمي",
-              "equal-power": "طاقة متساوية"
-            },
-            "seconds-before-end": "التداخل قبل النهاية بـ N ثوانٍ"
-          },
-          "title": "خيارات التداخل"
-        }
+      "menu": {
+        "options": "خيارات التلاشي المتقاطع"
       },
       "settings": {
-        "fade-in": "تلاشي الدخول",
-        "fade-out": "تلاشي الخروج",
-        "seconds-before-end": "البدء قبل النهاية",
-        "fade-scaling": "مقياس التلاشي",
-        "scaling": {
-          "linear": "خطي",
-          "logarithmic": "لوغاريتمي"
+        "fadeInDuration": {
+          "label": "التلاشي للداخل"
         },
-        "seconds-before-end-description": "عدد الثواني قبل نهاية المقطع التي يبدأ عندها التلاشي المتقاطع إلى المقطع التالي"
+        "fadeOutDuration": {
+          "label": "التلاشي للخارج"
+        },
+        "secondsBeforeEnd": {
+          "label": "الانتقال إلى المسار التالي",
+          "description": "الثواني المتبقية قبل النهاية؛ حيث يحدث الانتقال إلى المسار التالي."
+        },
+        "fadeScaling": {
+          "label": "منحنى التلاشي",
+          "options": {
+            "linear": "خطي",
+            "logarithmic": "لوغاريتمي (صوت متوازن)",
+            "equalPower": "قوة متساوية (بدون انخفاض بين المسارات)"
+          }
+        },
+        "dynamicRange": {
+          "label": "نطاق لوغاريتمي"
+        },
+        "streamUrlOnly": {
+          "label": "استخدام عنوان URL للبث دائمًا",
+          "description": "عدم تنزيل مسار كامل إلى الذاكرة أبدًا. سيقوم المتصفح ببثه بدلاً من ذلك. ينطبق على المسارات المحملة حديثًا."
+        }
       }
     },
     "custom-output-device": {
@@ -581,8 +584,25 @@
       "name": "جهاز اخراج مخصص",
       "prompt": {
         "device-selector": {
-          "label": "اختر جهاز الوسائط الذي سيتم استخدامه للاخراج",
           "title": "اختر الجهاز الإخراج"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "محدد الجهاز في شريط المشغل"
+        },
+        "output": {
+          "label": "جهاز الإخراج",
+          "description": "اسم الجهاز؛ اختر واحدًا من زر مكبر الصوت في شريط المشغل. إذا ترك فارغًا، فسيتم استخدام الإعداد الافتراضي للنظام.",
+          "placeholder": "الإعداد الافتراضي للنظام"
+        }
+      },
+      "system-default": "الإعداد الافتراضي للنظام",
+      "unnamed-output": "الإخراج {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "اختر جهاز الإخراج…",
+          "description": "يفتح قائمة الأجهزة من شريط المشغّل."
         }
       }
     },
@@ -594,27 +614,20 @@
       "name": "تعطيل التشغيل التلقائي",
       "settings": {
         "applyOnce": {
-          "label": "ينطبق فقط عند بدء التشغيل"
+          "label": "ينطبق فقط عند بدء التشغيل",
+          "description": "أوقف المسار الأول فقط مؤقتًا بعد بدء التطبيق، ثم استأنف التشغيل بشكل طبيعي."
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "تمت محاولة الاتصال بالاتصال النشط",
         "connected": "متصل بDiscord",
         "disconnected": "انقطع الاتصال بDiscord"
       },
       "description": "أظهر لأصدقائك ما تستمع إليه من خلال Rich Presence",
       "menu": {
-        "auto-reconnect": "إعادة اتصال تلقائي",
         "clear-activity": "مسح النشاط",
-        "clear-activity-after-timeout": "مسح النشاط بعد انتهاء المهلة",
-        "connected": "متصل",
-        "disconnected": "غير متصل",
-        "hide-duration-left": "إخفاء المدة المتبقية",
-        "hide-github-button": "إخفاء زر رابط GitHub",
         "play-on-application": "شغل في {{applicationName}}",
-        "set-inactivity-timeout": "ضبط مهلة عدم النشاط",
         "set-status-display-type": {
           "label": "نص الحالة",
           "submenu": {
@@ -625,12 +638,6 @@
         }
       },
       "name": "حالة النشاط على ديسكورد (Discord Rich Presence)",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "أدخل مهلة عدم النشاط بالثواني:",
-          "title": "ضبط مهلة عدم النشاط"
-        }
-      },
       "settings": {
         "auto-reconnect": "إعادة الاتصال تلقائيًا",
         "activity-timeout-enabled": "مسح الحالة عند الإيقاف المؤقت",
@@ -638,10 +645,12 @@
         "hide-github-button": "إخفاء زر “عرض على GitHub”",
         "hide-duration-left": "إخفاء الوقت المتبقي",
         "autoReconnect": {
-          "label": "إعادة الاتصال تلقائيًا"
+          "label": "إعادة الاتصال تلقائيًا",
+          "description": "إعادة الاتصال تلقائيًا عند بدء Discord أو إعادة تشغيله."
         },
         "activityTimeoutEnabled": {
-          "label": "مسح الحالة عند الإيقاف المؤقت"
+          "label": "مسح الحالة عند الإيقاف المؤقت",
+          "description": "إزالة النشاط عندما يظل التشغيل متوقفًا مؤقتًا."
         },
         "activityTimeoutSeconds": {
           "label": "المسح بعد"
@@ -661,25 +670,35 @@
             "name": "جار السمع ل{{applicationName}}",
             "state": "جار السمع ل{artist}",
             "details": "جار السمع ل{song title}"
+          },
+          "description": "ما يعرضه حالة قائمة أعضائك بعد نوع النشاط."
+        },
+        "activityType": {
+          "label": "نوع النشاط",
+          "options": {
+            "listening": "تستمع إلى",
+            "playing": "تشغيل",
+            "watching": "مشاهدة"
           }
+        },
+        "hideWhenPaused": {
+          "label": "إخفاء أثناء الإيقاف المؤقت"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "مسح النشاط"
+          "label": "مسح النشاط",
+          "description": "إزالة النشاط حتى المسار التالي أو حتى استئناف التشغيل."
+        },
+        "connect": {
+          "label": "اتصال",
+          "description": "اتصل بـ Discord الآن بدلاً من انتظار المحاولة التالية."
         }
       }
     },
     "do-not-track": {
-      "menu": {
-        "blocker": "مانع"
-      },
       "name": "لا تتبع",
       "description": "حظر كل التتبع افتراضيًا",
-      "settings": {
-        "cache": "تخزين قوائم الحظر مؤقتًا",
-        "disable-default-lists": "تعطيل قوائم الحظر الافتراضية"
-      },
       "dialog": {
         "reload": {
           "title": "إعادة تحميل الصفحة",
@@ -687,97 +706,475 @@
           "detail": "تُحدَّث قواعد الشبكة دون إعادة تشغيل التطبيق. أعد تحميل الصفحة لتطبيق التغييرات بالكامل على مرشّحات الصفحة. قد تنقطع عملية التشغيل. يمكنك إعادة التحميل لاحقًا.",
           "reload-now": "إعادة تحميل الصفحة الآن"
         }
+      },
+      "menu": {
+        "title": "عدم التتبع…",
+        "custom-enabled": "استخدام قوائم وقواعد مخصصة",
+        "no-files": "لا توجد ملفات في مجلد قوائم الحظر بعد",
+        "open-folder": "فتح مجلد قوائم الحظر"
+      },
+      "settings": {
+        "blocker": {
+          "label": "الملف الشخصي",
+          "description": "تزيل النسخة الخفيفة إعلانات ومواقع التتبع من بيانات المشغّل. تضيف النسخة المتوازنة قوائم الخصوصية المدمجة؛ بينما تحظر النسخة الصارمة أيضًا تتبع التشغيل والسلوك.",
+          "options": {
+            "Lite": "خفيفة",
+            "Balanced": "متوازن",
+            "Strict": "صارم"
+          }
+        },
+        "cache": {
+          "label": "تخزين قوائم الحظر مؤقتًا",
+          "description": "يبدأ الحظر فور التشغيل؛ ويتم تحديث القوائم في الخلفية."
+        },
+        "additionalBlockLists": {
+          "label": "قوائم حظر إضافية",
+          "description": "عناوين URL للقوائم الإضافية بتنسيق Adblock Plus / uBlock.",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "تعطيل قوائم الحظر الافتراضية",
+          "description": "استخدم فقط القوائم المضمنة في الملف الشخصي وقوائمك الخاصة."
+        },
+        "skipAds": {
+          "label": "تخطي الإعلانات التي لا تزال تعمل",
+          "description": "يتجاوزها في لمح البصر، بصوت مكتوم، دون مقاطعة المسار."
+        },
+        "cosmeticFilters": {
+          "label": "مرشحات تجميلية",
+          "description": "إخفاء العناصر في القوائم؛ قد تقطع البرامج النصية بداية المسارات.",
+          "options": {
+            "off": "إيقاف",
+            "styles": "إخفاء العناصر",
+            "all": "إخفاء العناصر وتشغيل البرامج النصية"
+          }
+        },
+        "customEnabled": {
+          "label": "القوائم والقواعد المخصصة",
+          "description": "استخدم قوائمك البعيدة الخاصة، والقواعد المضمنة، والقوائم المحلية بالإضافة إلى الملف الشخصي."
+        },
+        "additionalBlockListRules": {
+          "label": "القواعد المضمنة",
+          "description": "قواعد Adblock Plus / uBlock فردية، قاعدة واحدة لكل إدخال.",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "قوائم الحظر المحلية المعطلة",
+          "description": "أسماء الملفات في مجلد قوائم الحظر التي لم يتم تحميلها.",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "قوائم الحظر المحلية…",
+          "description": "حدد الملفات التي سيتم تحميلها من مجلد قوائم الحظر."
+        }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "حسنا"
-            },
-            "message": "اه! نعتذر، فشل التنزيل…",
-            "title": "خطأ في التنزيل!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "حسنا"
-            },
-            "detail": "({{playlistSize}} أغنية)",
-            "message": "تنزيل القائمة {{playlistTitle}}",
-            "title": "تم بدأ التنزيل"
-          }
-        },
         "feedback": {
-          "conversion-progress": "التحويل: {{percent}}٪",
-          "converting": "جارٍ التحويل…",
-          "done": "تم: {{filePath}}",
-          "download-info": "تنزيل {{artist}} - {{title}} {{videoId}}",
-          "download-progress": "تنزيل: {{percent}}٪",
-          "downloading": "جار التنزيل…",
-          "downloading-counter": "جار التنزيل {{current}}/{{total}}…",
-          "downloading-playlist": "جار تنزيل القائمة \"{{playlistTitle}}\" - {{playlistSize}} أغاني ({{playlistId}})",
-          "error-while-downloading": "خطأ في تنزيل \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "الملف {{playlistFolder}} موجود بالفعل",
-          "getting-playlist-info": "جار الحصول على معلومات القائمة…",
-          "loading": "جارِ التنزيل…",
-          "playlist-has-only-one-song": "تحتوي قائمة التشغيل على عنصر واحد فقط، جار تنزيله الأن",
-          "playlist-id-not-found": "لم يتم العثور على معرف قائمة التشغيل",
           "playlist-is-empty": "قائمة التشغيل فارغة",
-          "playlist-is-mix-or-private": "حدث خطأ أثناء الحصول على معلومات قائمة التشغيل: تأكد من أنها ليست قائمة تشغيل خاصة أو قائمة تشغيل \"مختلطة لك\"\n\n{{error}}",
-          "preparing-file": "جار تجهيز الملف…",
-          "saving": "جار الحفظ…",
-          "trying-to-get-playlist-id": "جار محاولة الحصول على معرف قائمة التشغيل: {{playlistId}}",
-          "video-id-not-found": "لم يتم ايجاد الفيديو",
-          "writing-id3": "جار كتابة علامات ID3…",
           "ffmpeg-missing": "لم يتم العثور على FFmpeg. ثبّت FFmpeg وتأكد من وجود `ffmpeg` في PATH لتنزيل بهذا التنسيق."
         }
       },
       "description": "يقوم بتنزيل ملفات MP3/مصدر الصوت مباشرة من الواجهة",
       "menu": {
-        "choose-download-folder": "اختر مكان التنزيل",
-        "download-finish-settings": {
-          "label": "تنزيل عند الانتهاء",
-          "prompt": {
-            "last-percent": "بعد x بالمئة",
-            "last-seconds": "آخر x ثانية",
-            "title": "تكوين وقت التنزيل"
-          },
-          "submenu": {
-            "advanced": "متقدم",
-            "enabled": "مفعل",
-            "mode": "وضع الوقت",
-            "percent": "نسبة",
-            "seconds": "ثواني"
-          }
-        },
         "download-playlist": "تنزيل قائمة التشغيل",
-        "presets": "الإعدادات المسبقة",
-        "skip-existing": "تخطي الملفات الموجودة بالفعل"
+        "download-album": "تنزيل الألبوم"
       },
       "name": "أداة التنزيل",
-      "renderer": {
-        "can-not-update-progress": "لا يمكن تحديث التقدم"
-      },
       "templates": {
         "button": "تنزيل"
       },
       "settings": {
-        "finish-folder": "مجلد التنزيلات المكتملة",
-        "finish-folder-description": "اتركه فارغًا لاستخدام مجلد التنزيل أعلاه."
+        "format": {
+          "label": "التنسيق",
+          "options": {
+            "mp3": "MP3 (الأكثر توافقًا)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (أفضل جودة بالنسبة للحجم)",
+            "source": "كما هو مُدفَع (بدون تحويل)",
+            "custom": "مخصص"
+          }
+        },
+        "template": {
+          "label": "اسم الملف",
+          "description": "قالب إخراج لـ yt-dlp، مثل %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "وضع الألبومات وقوائم التشغيل في مجلد خاص بها"
+        },
+        "skipExisting": {
+          "label": "تخطي الأغاني التي تم تنزيلها بالفعل"
+        },
+        "squareCover": {
+          "label": "قص صورة الغلاف إلى مربع"
+        },
+        "autoDownload": {
+          "label": "تنزيل كل ما أستمع إليه",
+          "description": "يُحفظ كل أغنية قبل انتهائها بفترة قصيرة."
+        },
+        "autoDownloadSeconds": {
+          "label": "…بهذه المدة قبل النهاية"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "مسار برنامج yt-dlp.",
+          "placeholder": "تم العثور عليه تلقائيًا"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "مسار ffmpeg أو مجلده؛ يحتاجه yt-dlp لتحويل الصوت.",
+          "placeholder": "تم العثور عليه تلقائيًا"
+        },
+        "downloadFolder": {
+          "label": "مجلد التنزيل",
+          "description": "اتركه فارغًا لاستخدام مجلد التنزيلات الخاص بك، مثل pear-desktop.",
+          "placeholder": "التنزيلات"
+        },
+        "playlistMaxItems": {
+          "label": "أقصى عدد من الأغاني لكل قائمة تشغيل",
+          "description": "0 تعني عدم وجود حد أقصى."
+        },
+        "autoDownloadMode": {
+          "label": "عندما",
+          "options": {
+            "seconds": "قرب النهاية",
+            "percent": "بمجرد تشغيل جزء منها"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…بمجرد تشغيل هذا القدر"
+        },
+        "autoDownloadFolder": {
+          "label": "مجلد لهذه الملفات",
+          "description": "اتركه فارغًا لاستخدام مجلد التنزيل.",
+          "placeholder": "مجلد التنزيل"
+        },
+        "customArgs": {
+          "label": "وسائط ffmpeg",
+          "description": "تُمرر إلى ffmpeg عند التحويل، مثل -b:a 320k.",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "امتداد",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis أو wav؛ يُحافظ الوضع الفارغ على تنسيق البث.",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "تنزيل باستخدام حسابي",
+          "description": "يتيح التنزيل الوصول إلى قوائم التشغيل الخاصة والأغاني المفضلة والأغاني المقيدة بالعمر، تمامًا كما كان يفعل pear-desktop."
+        },
+        "engine": {
+          "label": "تنزيل باستخدام",
+          "description": "لا يحتاج برنامج التنزيل المدمج إلى أي برنامج آخر؛ ويتولى yt-dlp مهمة الحصول على الأغاني التي لا يستطيع تنزيلها. يستخدم التنسيق المخصص دائمًا yt-dlp.",
+          "options": {
+            "auto": "مدمج، ثم yt-dlp",
+            "yt-dlp": "yt-dlp فقط"
+          }
+        },
+        "lyrics": {
+          "label": "إضافة كلمات الأغاني إلى الملفات",
+          "description": "يستخدم ترتيب مزودي synced-lyrics عند توفره، ثم LRCLib. برنامج التنزيل المدمج فقط هو الذي يضيفها."
+        },
+        "lyricsFile": {
+          "label": "حفظ كلمات الأغاني المتزامنة أيضًا كملف .lrc بجوار الأغنية"
+        },
+        "archive": {
+          "label": "…حتى عند إعادة تسمية ملفاتها",
+          "description": "يتذكر ما تم تنزيله في مجلد حسب الأغنية، ضمن قائمة موجودة هناك (أرشيف تنزيلات yt-dlp)."
+        },
+        "replayGain": {
+          "label": "إضافة علامات ReplayGain",
+          "description": "يقيس مستوى صوت كل أغنية حتى يتمكن مشغلات الصوت من موازنته؛ ويظل الصوت كما هو. يدعم MP3 و Opus مع برنامج التنزيل المدمج."
+        },
+        "notifyWhenHidden": {
+          "label": "إشعارني عند انتهاء التنزيل بينما النافذة مخفية"
+        },
+        "offline": {
+          "label": "تشغيل الأغاني المنزلة دون اتصال بالإنترنت",
+          "description": "تتيح صفحة التنزيلات في مكتبتك تشغيل الأغاني المنزلة بدون إنترنت (الأغاني التي يحفظها برنامج التنزيل المدمج). تتوقف تنزيلات Premium الخاصة بالموقع عن العمل عند تفعيل هذا الخيار."
+        },
+        "exportFiles": {
+          "label": "حفظ الأغاني في مجلد التنزيلات",
+          "description": "عند إيقافه، تبقى الأغاني التي تم تنزيلها داخل التطبيق، حيث تعرض صفحة التنزيلات هذه الأغاني دون اتصال بالإنترنت، إلى أن تقوم بتصديرها من قائمة التنزيلات. أما الأغاني التي لا يمكن الحصول عليها إلا بواسطة yt-dlp، فيتم حفظها دائمًا في المجلد."
+        },
+        "showButton": {
+          "label": "إظهار إدخال التنزيلات في الشريط الجانبي",
+          "description": "أوقف هذا الخيار للحفاظ على نظافة الشريط الجانبي؛ لا يزال من الممكن فتح التنزيلات باستخدام Ctrl/Cmd+J أو من قائمة التطبيق."
+        },
+        "showPlayerButton": {
+          "label": "إظهار زر التنزيل في شريط المشغل",
+          "description": "أوقف هذا الخيار لإخفاء الزر المجاور لعناصر التحكم في المشغل؛ لا يزال بإمكانك إجراء التنزيلات من قائمة التطبيق."
+        }
+      },
+      "errors": {
+        "starting": "لا يزال برنامج التنزيل قيد البدء",
+        "nothing-playing": "لا يوجد شيء قيد التشغيل",
+        "yt-dlp-not-found": "لم يتم العثور على yt-dlp في المسار “{{path}}”. صحح مساره في الإعدادات، أو امحه لتنزيل yt-dlp تلقائيًا.",
+        "ffmpeg-broken": "لا يمكن لـ yt-dlp استخدام ffmpeg الذي تم تنزيله.",
+        "unsupported": "لا يمكن تنزيل {{tool}} تلقائيًا على هذا الكمبيوتر. قم بتثبيته بنفسك وحدد مساره في إعدادات برنامج التنزيل.",
+        "install-failed": "تعذر تنزيل {{tool}} ({{error}}).",
+        "offline": "تحقق من اتصال الإنترنت لديك وحاول مرة أخرى.",
+        "manual": "حاول مرة أخرى لاحقًا، أو ثبّت {{tool}} بنفسك وحدد مساره في إعدادات برنامج التنزيل.",
+        "ffmpeg-not-usable": "لا يمكن لـ yt-dlp استخدام ffmpeg الموجود في المسار “{{path}}”. صحح مساره في الإعدادات، أو امحه.",
+        "update-missing": "لم يتم تنزيل yt-dlp بعد؛ يحدث هذا في المرة الأولى التي يُستخدم فيها.",
+        "update-external": "نسخة yt-dlp هذه من {{source}}؛ حدّثها بنفس الطريقة التي تم تثبيتها بها."
+      },
+      "setup": {
+        "extracting": "جاري فك ضغط {{tool}}…",
+        "verifying": "جاري التحقق من {{tool}}…",
+        "downloading": "جاري تنزيل {{tool}}… {{percent}}%",
+        "toast": "جاري تنزيل {{tool}}، وهو ضروري لحفظ الأغاني. يحدث هذا مرة واحدة فقط.",
+        "both-missing": "لم يتم تثبيت yt-dlp وffmpeg؛ سيتم تنزيلهما في المرة الأولى التي تقوم فيها بتنزيل أغنية.",
+        "missing": "لم يتم تثبيت {{tool}}؛ سيتم تنزيله في المرة الأولى التي تقوم فيها بتنزيل أغنية.",
+        "source-configured": "مُحدَّد في الإعدادات",
+        "source-system": "مُثبَّت على هذا الكمبيوتر",
+        "source-managed": "تم تنزيله تلقائيًا",
+        "ready": "يتم استخدام yt-dlp {{version}} ({{ytDlpSource}}) وffmpeg ({{ffmpegSource}}).",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "ffmpeg المدمج",
+        "fallback-ready": "يتولى yt-dlp ({{source}}) المهمة عند فشل ذلك",
+        "fallback-missing": "يتم تنزيل yt-dlp عند فشل ذلك",
+        "ready-built-in": "جارٍ التنزيل باستخدام أداة التنزيل المدمجة، والتحويل باستخدام {{converter}}؛ {{fallback}}."
+      },
+      "progress": {
+        "converting": "جارٍ تحويل “{{title}}” – {{percent}}%",
+        "starting": "بدء تشغيل “{{title}}”",
+        "downloading": "جارٍ تنزيل “{{title}}” – {{percent}}%",
+        "queued": "{{count}} إضافية في قائمة الانتظار"
+      },
+      "toast": {
+        "queued": "تم وضع “{{title}}” في قائمة الانتظار",
+        "cannot-download": "لا يمكن التنزيل: {{error}}",
+        "nothing-playing": "شغّل شيئًا لتنزيله",
+        "cancelled": "تم إلغاء التنزيل",
+        "failed": "فشل التنزيل: {{error}}",
+        "saved-many": "تم حفظ {{count}} أغنية من “{{title}}”",
+        "saved": "تم حفظ “{{title}}”",
+        "show": "عرض",
+        "downloads": "التنزيلات",
+        "cannot-export": "لا يمكن حفظه في المجلد: {{error}}"
+      },
+      "labels": {
+        "album": "ألبوم",
+        "playlist": "قائمة تشغيل"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "فتح مجلد التنزيلات"
+        },
+        "updateYtDlp": {
+          "label": "تحديث yt-dlp",
+          "description": "يبحث الآن عن إصدار أحدث من yt-dlp (عندما قام برنامج التنزيل بتنزيله)."
+        },
+        "cancel": {
+          "label": "إلغاء جميع التنزيلات"
+        },
+        "openDownloads": {
+          "label": "عرض التنزيلات"
+        },
+        "chooseFolder": {
+          "label": "اختيار مجلد التنزيلات",
+          "description": "يطلب اختيار مجلد بدلاً من كتابة مساره."
+        },
+        "chooseFinishFolder": {
+          "label": "اختيار مجلد التنزيلات التلقائية",
+          "description": "يطلب اختيار المجلد الذي تُحفظ فيه التنزيلات التلقائية بدلاً من كتابة مساره."
+        }
+      },
+      "downloads": "التنزيلات",
+      "popover": {
+        "show": "عرض في المجلد",
+        "time": {
+          "seconds": "{{count}} ثانية",
+          "minutes": "{{count}} دقيقة",
+          "hours": "{{hours}} ساعة و{{minutes}} دقيقة"
+        },
+        "exporting": "جارٍ الحفظ في مجلد التنزيلات…",
+        "export": "حفظ في مجلد التنزيلات"
+      },
+      "page": {
+        "queue": "طابور التنزيلات"
+      },
+      "queue": {
+        "count": "{{done}} من أصل {{total}}",
+        "waiting": "جاري الانتظار",
+        "downloading": "جارٍ التنزيل",
+        "paused": "متوقف مؤقتًا",
+        "cancelled": "تم إلغاء التنزيل",
+        "failed": "فشل التنزيل",
+        "all-done": "اكتملت جميع التنزيلات",
+        "empty": "لم يتم تنزيل أي شيء بعد",
+        "failed-count": "فشل {{count}} عنصرًا",
+        "waiting-count": "هناك {{count}} عناصر أخرى في الطابور",
+        "view-all": "عرض الكل",
+        "resume-all": "استئناف الكل",
+        "pause-all": "إيقاف الكل مؤقتًا",
+        "resume": "استئناف",
+        "pause": "إيقاف مؤقت",
+        "dismiss": "إغلاق",
+        "collapse": "إخفاء التنزيلات",
+        "expand": "إظهار التنزيلات",
+        "open-folder": "فتح المجلد",
+        "legend": {
+          "download": "تنزيل",
+          "convert": "المعالجة اللاحقة"
+        },
+        "retry-failed": "إعادة محاولة الفشل",
+        "resume-hint": "استئناف المتابعة",
+        "saved-one": "تم حفظ أغنية واحدة",
+        "saved-many": "تم حفظ {{count}} أغنية",
+        "starting": "جارٍ البدء",
+        "converting": "جارٍ التحويل",
+        "left": "باقي {{time}}",
+        "cancelled-short": "تم الإلغاء",
+        "failed-short": "فشل",
+        "retry": "إعادة المحاولة",
+        "remove": "إزالة",
+        "cancel": "إلغاء",
+        "album": "ألبوم",
+        "playlist": "قائمة تشغيل",
+        "finished": "تم إكمال {{count}}",
+        "hide": "إخفاء",
+        "show-finished": "عرض",
+        "clear": "مسح",
+        "in-app": "في التطبيق",
+        "cancel-list": "إلغاء “{{title}}”",
+        "downloading-title": "جارٍ تنزيل {{title}}"
       }
     },
     "equalizer": {
       "description": "يضيف معادل صوتي للمشغل",
       "menu": {
         "presets": {
-          "label": "إعدادات مسبقة",
           "list": {
             "bass-booster": "مزود البيس"
           }
-        }
+        },
+        "bypass": "تجاوز معادل الصوت"
       },
-      "name": "معادل صوتي"
+      "name": "معادل صوتي",
+      "settings": {
+        "preset": {
+          "label": "إعداد مسبق"
+        },
+        "preamp": {
+          "label": "مضخم أولي (قديم)"
+        },
+        "band32": {
+          "label": "32 هرتز (قديم)"
+        },
+        "band64": {
+          "label": "64 هرتز (قديم)"
+        },
+        "band125": {
+          "label": "125 هرتز (قديم)"
+        },
+        "band250": {
+          "label": "250 هرتز (قديم)"
+        },
+        "band500": {
+          "label": "500 هرتز (قديم)"
+        },
+        "band1000": {
+          "label": "1 كيلوهرتز (قديم)"
+        },
+        "band2000": {
+          "label": "2 كيلوهرتز (قديم)"
+        },
+        "band4000": {
+          "label": "4 كيلوهرتز (قديم)"
+        },
+        "band8000": {
+          "label": "8 كيلوهرتز (قديم)"
+        },
+        "band16000": {
+          "label": "16 كيلوهرتز (قديم)"
+        },
+        "filters": {
+          "label": "مرشحات إضافية (متقدم)",
+          "description": "قائمة JSON لمرشحات biquad المضافة بالتوازي مع النطاقات، كما فعل pear-desktop، على سبيل المثال: [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "تم التطبيق",
+        "band-reset": "إعادة تعيين النطاق:",
+        "confirm-delete": "هل تريد حذف هذا الإعداد المسبق؟",
+        "confirm-replace": "يوجد بالفعل إعداد مسبق بهذا الاسم. هل تريد استبداله؟",
+        "curve-help": "سحب: التردد / الكسب · سحب مع Shift: Q · نقرة مزدوجة: إعادة تعيين النطاق",
+        "curve-label": "معاينة منحنى معادل الصوت",
+        "custom": "مخصص",
+        "delete": "حذف الإعداد المسبق",
+        "deleted": "الإعداد المسبق المحذوف:",
+        "export": "تصدير",
+        "exported": "تم تصدير الإعدادات المسبقة.",
+        "flat": "مسطح",
+        "frequency": "التردد",
+        "gain": "الكسب",
+        "gain-number": "قيمة الكسب",
+        "gains-reset": "تم إعادة تعيين كسب جميع النطاقات.",
+        "high-shelf": "رف عالٍ",
+        "import": "استيراد",
+        "import-empty": "لم يحتوي الملف على أي إعدادات مسبقة صالحة.",
+        "import-error": "تعذر قراءة ملف الإعداد المسبق هذا.",
+        "imported": "الإعدادات المسبقة المستوردة:",
+        "low-shelf": "رف منخفض",
+        "name-exists": "يوجد بالفعل إعداد مسبق بهذا الاسم.",
+        "name-required": "أدخل اسمًا للإعداد المسبق.",
+        "output-gain": "كسب المخرجات",
+        "peaking": "ذروة",
+        "preset-name": "اسم الإعداد المسبق",
+        "preset-name-placeholder": "مثالًا: سماعات الرأس الخاصة بي",
+        "q": "Q / عرض النطاق الترددي",
+        "recent": "الأحدث",
+        "rename": "إعادة التسمية",
+        "renamed": "تم إعادة تسمية الإعداد المسبق إلى:",
+        "reset-band": "إعادة تعيين النطاق",
+        "reset-done": "إعادة تعيين معادل الصوت إلى الوضع المسطح.",
+        "reset-eq": "إعادة تعيين معادل الصوت",
+        "reset-gains": "إعادة تعيين الكسب",
+        "reserved-name": "هذا الاسم محجوز لإعداد مسبق مدمج.",
+        "save-current": "حفظ الإعداد الحالي",
+        "saved": "تم حفظ الإعداد المسبق:",
+        "select-user-preset": "حدد أحد الإعدادات المسبقة المحفوظة أولاً.",
+        "bypass": {
+          "label": "تجاوز",
+          "description": "مرر الصوت دون تغيير مع الاحتفاظ بالإعدادات الخاصة بك."
+        },
+        "outputGainDb": {
+          "label": "كسب المخرجات",
+          "description": "اضبط المستوى بعد المرشحات، بوحدة الديسيبل. اخفضه لتجنب التشويه عند تعزيز النطاقات."
+        },
+        "bands": {
+          "label": "النطاقات"
+        },
+        "recentPresets": {
+          "label": "الإعدادات المسبقة الحديثة"
+        },
+        "userPresets": {
+          "label": "إعدادات المستخدم المسبقة"
+        },
+        "output-gain-number": "كسب المخرجات بالديسيبل",
+        "close": "إغلاق معادل الصوت",
+        "presets-full": "يمكنك الاحتفاظ بما يصل إلى {{max}} إعداد مسبق.",
+        "export-empty": "لا توجد إعدادات مسبقة للتصدير بعد.",
+        "import-full": "لا توجد مساحة لإعدادات مسبقة إضافية.",
+        "low-pass": "مرور منخفض",
+        "high-pass": "مرور عالٍ",
+        "band-pass": "مرور نطاق",
+        "notch": "حاجز",
+        "all-pass": "مرور كامل",
+        "type": "النوع"
+      },
+      "actions": {
+        "open": {
+          "label": "فتح معادل الصوت",
+          "description": "تعديل المنحنى والنطاقات، وإدارة الإعدادات المسبقة."
+        }
+      }
     },
     "exponential-volume": {
       "description": "يجعل شريط تمرير مستوى الصوت أسيًا بحيث يسهل تحديد مستويات الصوت الأقل.",
@@ -785,24 +1182,26 @@
     },
     "in-app-menu": {
       "description": "يعطي أشرطة القوائم مظهرًا أنيقًا و داكنًا أو بلون الألبوم",
+      "name": "قائمة التي داخل التطبيق",
       "menu": {
-        "hide-dom-window-controls": "إخفاء عناصر التحكم في نافذة DOM"
+        "application-menu": "قائمة التطبيق"
       },
-      "name": "قائمة التي داخل التطبيق"
+      "settings": {
+        "windowControls": {
+          "label": "إظهار أزرار النافذة",
+          "description": "تصغير وتكبير وإغلاق النافذة في نظام Linux. أوقف هذا الخيار إذا كان مدير النوافذ الخاص بك يوفر وظائف مماثلة."
+        }
+      },
+      "window": {
+        "maximize": "تكبير",
+        "minimize": "تصغير",
+        "close": "إغلاق",
+        "restore": "استعادة"
+      }
     },
     "lumiastream": {
       "description": "يضيف دعم Lumia Stream",
       "name": "Lumia Stream [تجريبي]"
-    },
-    "lyrics-genius": {
-      "description": "يضيف دعم الكلمات لمعظم الأغاني",
-      "menu": {
-        "romanized-lyrics": "كلمات مكتوبة بحروف رومانية"
-      },
-      "name": "كلمات الأغاني من Genius",
-      "renderer": {
-        "fetched-lyrics": "تم جلب الكلمات من Genius"
-      }
     },
     "music-together": {
       "description": "مشاركة قائمة تشغيل مع الآخرين. عندما يقوم المضيف بتشغيل أغنية، سيسمع الجميع نفس الأغنية",
@@ -829,7 +1228,6 @@
         },
         "set-permission": "تغيير إذن التحكم",
         "status": {
-          "disconnected": "غير متصل",
           "guest": "متصل كضيف",
           "host": "متصل كمضيف"
         },
@@ -874,7 +1272,6 @@
       },
       "name": "الموسيقى معا [تجريبي]",
       "toast": {
-        "add-song-failed": "فشل في إضافة أغنية",
         "closed": "تم إغلاق الموسيقى معا",
         "disconnected": "تم قطع اتصال الموسيقى معًا",
         "host-failed": "فشل في استضافة الموسيقى معا",
@@ -883,12 +1280,36 @@
         "join-failed": "فشل الانضمام إلى الموسيقى معا",
         "joined": "تم الانضمام إلى الموسيقى معا",
         "permission-changed": "تم تغيير إذن الموسيقى معًا إلى \"{{permission}}\"",
-        "remove-song-failed": "فشل في إزالة الأغنية",
         "user-connected": "{{name}} انضم إلى الموسيقى معًا",
         "user-disconnected": "{{name}} غادر الموسيقى معًا",
         "diagnostics-copied": "تم نسخ ملخص التشخيص إلى الحافظة",
         "diagnostics-copy-failed": "تعذر نسخ ملخص التشخيص",
         "diagnostics-running": "انتظر حتى ينتهي اختبار الاتصال"
+      },
+      "settings": {
+        "displayName": {
+          "label": "اسمك",
+          "description": "يظهر للآخرين في الجلسة عندما لا تكون مسجلاً الدخول؛ وعندما تكون مسجلاً الدخول، يظهر اسم حسابك.",
+          "placeholder": "ضيف 1234"
+        },
+        "defaultPermission": {
+          "label": "ما يمكن للضيوف فعله",
+          "description": "الإعداد الافتراضي للجلسات الجديدة؛ يمكنك تغييره في أي وقت أثناء الاستضافة.",
+          "options": {
+            "host-only": "الاستماع فقط",
+            "playlist": "تغيير قائمة الانتظار",
+            "all": "تحكم كامل"
+          }
+        },
+        "iceServers": {
+          "label": "خوادم STUN وTURN",
+          "description": "خادم واحد في كل سطر: `stun:host:port`، أو `turn:host:port|username|credential` لنقطة الترحيل. يُستخدم للجلسات الجديدة واختبار الاتصال."
+        }
+      },
+      "ui": {
+        "close": "إغلاق",
+        "join": "انضمام",
+        "cancel": "إلغاء"
       }
     },
     "navigation": {
@@ -900,6 +1321,16 @@
         },
         "forward": {
           "title": "إذهب إلى الصفحة المقبلة"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "الموضع",
+          "description": "المكان الذي تظهر فيه زرا الرجوع والتقدم. pear-desktop وضعهما على يمين الشريط العلوي.",
+          "options": {
+            "left": "الشريط العلوي، اليسار",
+            "right": "الشريط العلوي، اليمين"
+          }
         }
       }
     },
@@ -922,9 +1353,64 @@
         },
         "priority": "أولوية الإشعار",
         "toast-style": "تنسيق النخب",
-        "unpause-notification": "إظهار إشعار عند استئناف التشغيل"
+        "unpause-notification": "إظهار إشعار عند استئناف التشغيل",
+        "title": "الإشعارات…"
       },
-      "name": "الإشعارات"
+      "name": "الإشعارات",
+      "settings": {
+        "unpauseNotification": {
+          "label": "أرسل إشعارًا أيضًا عند الاستئناف"
+        },
+        "urgency": {
+          "label": "الأولوية",
+          "description": "لنظام Linux فقط: مدى بروز عرض سطح المكتب له.",
+          "options": {
+            "low": "منخفض",
+            "normal": "عادي",
+            "critical": "مرتفع"
+          }
+        },
+        "interactive": {
+          "label": "أزرار التشغيل",
+          "description": "نظاما Windows وmacOS: أزرار السابق، التشغيل/الإيقاف المؤقت، والتالي في الإشعار."
+        },
+        "refreshOnPlayPause": {
+          "label": "تحديث بعد التشغيل/الإيقاف المؤقت من الإشعار",
+          "description": "أظهره مرة أخرى بالزر المعاكس بعد استخدام زر التشغيل/الإيقاف المؤقت الخاص به."
+        },
+        "toastStyle": {
+          "label": "أسلوب الإشعار المؤقت",
+          "description": "مظهر الإشعار الذي يحتوي على أزرار.",
+          "options": {
+            "logo": "الشعار",
+            "banner_centered_top": "لافتة في أعلى المنتصف",
+            "hero": "البطل",
+            "banner_top_custom": "شعار علوي مخصص",
+            "banner_centered_bottom": "شعار مركزي سفلي",
+            "banner_bottom": "شعار سفلي",
+            "legacy": "النسخة الكلاسيكية"
+          }
+        },
+        "trayControls": {
+          "label": "افتحها وأغلقها من منطقة الإشعارات",
+          "description": "النقر على أيقونة منطقة الإشعارات يعرض الإشعار أو يخفيه؛ والنقر المزدوج يعرض النافذة أو يخفيها."
+        },
+        "hoverControls": {
+          "label": "مشغل مصغر عند تمرير المؤشر فوق أيقونة منطقة الإشعارات",
+          "description": "مرّر المؤشر فوق أيقونة منطقة الإشعارات لرؤية صورة الغلاف وأزرار التشغيل السابق والتشغيل/الإيقاف المؤقت والتالي."
+        },
+        "hideButtonText": {
+          "label": "إخفاء نص الأزرار",
+          "description": "Windows: عرض الأيقونات فقط على أزرار الإشعار."
+        }
+      },
+      "playing": "جارٍ التشغيل",
+      "buttons": {
+        "previous": "السابق",
+        "play": "تشغيل",
+        "pause": "إيقاف مؤقت",
+        "next": "التالي"
+      }
     },
     "performance-improvement": {
       "description": "تحسين الأداء عبر تفعيل السكريبتات التجريبية",
@@ -935,25 +1421,11 @@
       "menu": {
         "always-on-top": "دائمًا في المقدمة",
         "hotkey": {
-          "label": "مفتاح اختصار",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "مفتاح اختصار"
-            },
-            "label": "اختر مفتاح اختصار لتبديل وضع الصورة داخل الصورة",
-            "title": "مفتاح اختصار الصورة داخل الصورة"
-          }
+          "label": "مفتاح اختصار"
         },
         "save-window-position": "حفظ موقع النافذة",
         "save-window-size": "حفظ حجم النافذة",
-        "use-native-pip": "استخدام وضع الصورة داخل الصورة الأصلي للمتصفح",
-        "prompt": {
-          "title": "صورة داخل صورة",
-          "label": "تهيئة اختصار صورة داخل صورة",
-          "keybind-options": {
-            "hotkey": "مفتاح اختصار لتبديل صورة داخل صورة"
-          }
-        }
+        "use-native-pip": "استخدام وضع الصورة داخل الصورة الأصلي للمتصفح"
       },
       "name": "وضع الصورة داخل الصورة",
       "templates": {
@@ -961,10 +1433,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "مفتاح اختصار"
+          "label": "مفتاح اختصار",
+          "description": "يعمل أثناء تركيز النافذة."
         },
         "useNativePiP": {
-          "label": "استخدام وضع الصورة داخل الصورة الأصلي للمتصفح"
+          "label": "استخدام وضع الصورة داخل الصورة الأصلي للمتصفح",
+          "description": "يعرض الفيديو فقط. أوقف هذه الميزة لتقليص النافذة بأكملها، بما في ذلك عناصر التحكم."
         },
         "alwaysOnTop": {
           "label": "دائمًا في المقدمة"
@@ -980,42 +1454,31 @@
     "playback-speed": {
       "description": "استمع بسرعة، استمع ببطء! يضيف شريط تمرير يتحكم في سرعة الأغنية",
       "name": "سرعة التشغيل",
-      "templates": {
-        "button": "السرعة"
-      },
       "menu": {
         "no-preserves-pitch": "تعطيل الحفاظ على طبقة الصوت"
-      }
+      },
+      "settings": {
+        "speed": {
+          "label": "السرعة"
+        },
+        "preservePitch": {
+          "label": "الحفاظ على طبقة الصوت",
+          "description": "إيقاف: كلما زادت السرعة، ارتفع الصوت، مثل الأسطوانة."
+        }
+      },
+      "title": "سرعة التشغيل"
     },
     "precise-volume": {
       "description": "التحكم في مستوى الصوت بدقة باستخدام عجلة الفأرة/مفاتيح الاختصار، مع واجهة مستخدم مخصصة وخطوات صوتية قابلة للتخصيص",
       "menu": {
         "arrows-shortcuts": "عناصر التحكم بأسهم المفاتيح",
-        "custom-volume-steps": "تعيين خطوات صوتية خاصة",
-        "global-shortcuts": "مفاتيح اختصار عام"
+        "open": "إعدادات مستوى الصوت..."
       },
       "name": "مستوى صوت دقيق",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "تقليل مستوى الصوت",
-            "increase": "زيادة مستوى الصوت"
-          },
-          "label": "اختر اختصارات لوحة المفاتيح للتحكم بمستوى الصوت:",
-          "title": "اختصارات لوحة المفاتيح للتحكم بمستوى الصوت"
-        },
-        "volume-steps": {
-          "label": "اختر خطوات زيادة/تقليل مستوى الصوت",
-          "title": "خطوات زيادة الصوت"
-        }
-      },
       "settings": {
         "steps": {
           "label": "خطوة مستوى الصوت"
         },
-        "arrows-shortcut": "اختصارات مفاتيح الأسهم",
-        "shortcut-up": "اختصار عام: رفع مستوى الصوت",
-        "shortcut-down": "اختصار عام: خفض مستوى الصوت",
         "arrowsShortcut": {
           "label": "اختصارات مفاتيح الأسهم"
         },
@@ -1024,25 +1487,30 @@
         },
         "volumeDown": {
           "label": "اختصار عام: خفض مستوى الصوت"
+        },
+        "wheel": {
+          "label": "مرر فوق المشغّل لتغيير مستوى الصوت"
+        },
+        "showHud": {
+          "label": "عرض مستوى الصوت أثناء تغييره"
+        },
+        "savedVolume": {
+          "label": "مستوى الصوت المحفوظ"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "الجودة الحالية: {{quality}}",
-            "message": "اختر جودة الفيديو:",
-            "title": "اختر جودة الفيديو"
-          }
-        }
-      },
       "description": "يسمح بتغيير جودة الفيديو باستخدام زر على صورة الفيديو",
       "name": "مغير جودة الفيديو",
       "renderer": {
         "quality-settings-button": {
           "label": "إفتح مغير الجودة"
         }
+      },
+      "popover": {
+        "heading": "الجودة",
+        "auto": "تلقائي",
+        "unavailable": "غير متوفر لهذا المسار"
       }
     },
     "scrobbler": {
@@ -1050,80 +1518,93 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "فشل التفويض مع Last.fm\nإخفاء النافذة المصغرة حتى إعادة التشغيل التالية.",
             "title": "فشل التفويض"
+          },
+          "not-authorized": {
+            "message": "لم تتم الموافقة على Pear Desktop في Last.fm",
+            "detail": "سيظل تسجيل الاستماع إلى Last.fm معطلاً حتى تمنحه الموافقة. أوقف خيار Last.fm ثم أعد تشغيله للمحاولة مرة أخرى."
           }
-        },
-        "invalid-regex": {
-          "title": "تعبير نمطي غير صالح",
-          "message": "التعبير النمطي في السطر {{line}} غير صالح: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "إعدادات Last.fm API"
-        },
-        "listenbrainz": {
-          "token": "أدخل رمز مستخدم ListenBrainz",
-          "api-root": "عنوان URL لواجهة ListenBrainz"
-        },
         "scrobble-alternative-artist": "استخدم فنانين بديلين",
         "scrobble-alternative-title": "استخدم عناوين بديلة",
         "scrobble-other-media": "Scrobble الوسائط الأخرى",
         "regex-filters": "مرشحات التعبيرات النمطية",
         "use-musicbrainz": "استخدام MusicBrainz لتصحيح البيانات الوصفية",
-        "musicbrainz-email": "البريد الإلكتروني للتواصل مع MusicBrainz"
+        "musicbrainz-email": "البريد الإلكتروني للتواصل مع MusicBrainz",
+        "toggle-lastfm": "تبديل Last.fm",
+        "toggle-listenbrainz": "تبديل ListenBrainz",
+        "open-settings": "إعدادات مسجل الاستماع"
       },
       "name": "أداة تتبع الاستماع",
-      "prompt": {
-        "lastfm": {
-          "api-key": "مفتاح Last.fm API",
-          "api-secret": "الرمز السري لـ Last.fm API"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "أدخل رمز مستخدم ListenBrainz الخاص بك:",
-            "title": "رمز ListenBrainz"
-          },
-          "api-root": {
-            "label": "أدخل عنوان URL الأساسي للواجهة:",
-            "title": "عنوان URL لواجهة ListenBrainz"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "أدخل تعبيرًا نمطيًا واحدًا في كل سطر:"
-        },
-        "musicbrainz-email": {
-          "title": "البريد الإلكتروني للتواصل مع MusicBrainz",
-          "label": "أدخل بريدًا إلكترونيًا لواجهة MusicBrainz:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "عنوان URL لواجهة Last.fm",
-        "musicbrainz-email-description": "يُستخدم كمعلومات تواصل لواجهة MusicBrainz؛ مطلوب لتصحيح البيانات الوصفية من MusicBrainz"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "التفعيل يفتح نافذة Last.fm للموافقة على Pear Desktop."
+        },
+        "lastfmSessionKey": {
+          "label": "جلسة Last.fm",
+          "description": "يتم ملؤها بعد منح الموافقة. امسحها للموافقة مرة أخرى (على سبيل المثال، بحساب آخر)."
+        },
+        "lastfmApiKey": {
+          "label": "مفتاح API الخاص بـ Last.fm"
+        },
+        "lastfmSecret": {
+          "label": "السرية الخاصة بـ API الخاص بـ Last.fm"
+        },
+        "lastfmApiRoot": {
+          "label": "جذر واجهة برمجة تطبيقات Last.fm"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "رمز المستخدم الخاص بـ ListenBrainz",
+          "description": "من listenbrainz.org/settings."
+        },
+        "listenbrainzApiRoot": {
+          "label": "جذر واجهة برمجة تطبيقات ListenBrainz",
+          "description": "غيّره إلى خادم متوافق مستضاف ذاتيًا."
+        },
+        "scrobbleOtherMedia": {
+          "label": "تسجيل مقاطع فيديو أخرى",
+          "description": "يتم أيضًا تسجيل البودكاست والمقاطع التي يرفعها المستخدمون، وليس فقط الأغاني ومقاطع الفيديو الموسيقية الرسمية."
+        },
+        "alternativeTitles": {
+          "label": "استخدام العناوين البديلة",
+          "description": "تُعطى الأولوية للعنوان البديل في \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 عند توفره (مثل عناوين النص الأصلي)."
+        },
+        "alternativeArtist": {
+          "label": "استخدام الفنان الأساسي",
+          "description": "تُعطى الأولوية للوسم الأول في المقطع باعتباره اسم الفنان (مثل “DECO*27” بدلًا من “DECO*27 & marasy”)."
+        },
+        "customRegexFilters": {
+          "label": "مرشحات العنوان والفنان",
+          "description": "تُزال التعبيرات النمطية من العنوان والفنان قبل التسجيل. يتم تخطي أي تعبير لا يمكن تجميعه."
+        },
+        "useMusicBrainz": {
+          "label": "التحقق مع MusicBrainz",
+          "description": "يتم البحث عن الأغنية في MusicBrainz وتسجيل عنوانها وفنانها. تُخزّن النتائج مؤقتًا؛ ولن يؤخر الخادم البطيء عملية التسجيل لفترة طويلة."
+        },
+        "musicBrainzEmail": {
+          "label": "بريد الاتصال الخاص بـ MusicBrainz",
+          "description": "يطلب MusicBrainz من مستخدمي واجهة برمجة التطبيقات تحديد هويتهم باستخدام عنوان اتصال.",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "تفويض Pear Desktop على Last.fm"
       }
     },
     "shortcuts": {
       "description": "يسمح بضبط اختصارات لوحة المفاتيح للتحكم في التشغيل (تشغيل/إيقاف/التالي/السابق) وإيقاف تشغيل OSD الوسائط عن طريق تجاوز مفاتيح الوسائط، وتشغيل Ctrl/CMD + F للبحث، وتفعيل دعم Linux MPRIS لمفاتيح الوسائط، واختصارات مخصصة للمستخدمين المتقدمين",
       "menu": {
-        "override-media-keys": "تجاوز مفاتيح الوسائط",
         "set-keybinds": "تعيين عناصر التحكم بالأغاني"
       },
       "name": "الاختصارات (و MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "التالي",
-            "play-pause": "تشغيل/ إيقاف",
-            "previous": "السابق"
-          },
-          "label": "اختر اختصارات لوحة المفاتيح للتحكم في الأغاني:",
-          "title": "اختصارات لوحة المفاتيح"
-        }
-      },
       "settings": {
-        "global-keybinds": "اختصارات المفاتيح العامة (تعمل على مستوى التطبيق)",
-        "local-keybinds": "اختصارات المفاتيح المحلية (فقط أثناء تركيز النافذة)",
         "playPause": {
           "label": "تشغيل/ إيقاف"
         },
@@ -1143,19 +1624,39 @@
           "label": "السابق"
         },
         "overrideMediaKeys": {
-          "label": "تجاوز مفاتيح الوسائط"
+          "label": "تجاوز مفاتيح الوسائط",
+          "description": "تشغيل/إيقاف مؤقت، وتتحكم مفاتيح المقطع التالي والسابق في هذا التطبيق حتى عندما يكون تطبيق تشغيل آخر هو من يستقبل هذه المفاتيح."
+        },
+        "volumeUp": {
+          "label": "رفع مستوى الصوت"
+        },
+        "volumeDown": {
+          "label": "خفض مستوى الصوت"
+        },
+        "like": {
+          "label": "إعجاب بالمقطع الحالي"
+        },
+        "showWindow": {
+          "label": "إظهار النافذة"
+        },
+        "dislike": {
+          "label": "عدم الإعجاب بالمقطع الحالي"
+        },
+        "localLike": {
+          "label": "إعجاب بالمقطع الحالي"
+        },
+        "localDislike": {
+          "label": "عدم الإعجاب بالمقطع الحالي"
         }
+      },
+      "status": {
+        "not-registered": "تعذر تسجيل {{keys}} (غير صالحة أو مستخدمة من قبل تطبيق آخر)"
       }
-    },
-    "skip-disliked-songs": {
-      "description": "يتخطى الأغاني الغير معجب فيها",
-      "name": "تخطي الأغاني الغير معجب فيها"
     },
     "skip-silences": {
       "description": "تخطي أقسام التي ليس لها صوت تلقائيًا في الأغاني",
       "name": "تخطي الفترات التي ليس لها صوت",
       "settings": {
-        "only-skip-beginning": "تخطي الصمت في بداية المقطع فقط",
         "onlySkipBeginning": {
           "label": "تخطي الصمت في بداية المقطع فقط"
         }
@@ -1165,7 +1666,6 @@
       "description": "تخطي تلقائيًا الأجزاء غير الموسيقية مثل المقدمة/الختام أو أجزاء مقاطع الفيديو الموسيقية حيث لا يتم تشغيل الأغنية",
       "name": "SponsorBlock",
       "settings": {
-        "categories": "المقاطع المراد تخطيها",
         "category": {
           "sponsor": "الراعي",
           "intro": "مقدمة",
@@ -1174,27 +1674,45 @@
           "selfpromo": "ترويج ذاتي",
           "music_offtopic": "قسم غير موسيقي"
         },
-        "api-url": "عنوان URL للواجهة",
         "sponsor": {
-          "label": "الراعي"
+          "label": "الراعي",
+          "description": "الإعلانات المدفوعة."
         },
         "intro": {
-          "label": "مقدمة"
+          "label": "مقدمة",
+          "description": "الفواصل والرسوم المتحركة التمهيدية."
         },
         "outro": {
-          "label": "خاتمة"
+          "label": "خاتمة",
+          "description": "بطاقات النهاية وطاقم العمل."
         },
         "interaction": {
-          "label": "تذكير بالتفاعل"
+          "label": "تذكير بالتفاعل",
+          "description": "“إعجاب واشتراك”."
         },
         "selfpromo": {
-          "label": "ترويج ذاتي"
+          "label": "ترويج ذاتي",
+          "description": "المنتجات التجارية والتبرعات والإشادات."
         },
         "music_offtopic": {
-          "label": "قسم غير موسيقي"
+          "label": "قسم غير موسيقي",
+          "description": "الحديث والمقاطع الكوميدية والمقاطع التمهيدية في مقاطع الفيديو الموسيقية."
         },
         "apiURL": {
-          "label": "عنوان URL للواجهة"
+          "label": "عنوان URL للواجهة",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "المعاينات والملخصات",
+          "description": "معاينات لما سيأتي لاحقًا."
+        },
+        "filler": {
+          "label": "الاستطرادات غير الضرورية",
+          "description": "النكات والاستطرادات الخارجة عن الموضوع."
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "إظهار الأجزاء على شريط التقدم",
+          "description": "تلوين المقاطع المسترجعة على شريط التمرير، مع تلوين كل قسم حسب فئته."
         }
       }
     },
@@ -1205,217 +1723,6 @@
         "not-found": "⚠️ لم يتم العثور على كلمات لهذه الأغنية."
       },
       "menu": {
-        "convert-chinese-character": {
-          "label": "تحويل الحروف الصينية",
-          "submenu": {
-            "disabled": {
-              "label": "معطل",
-              "tooltip": "تعطيل تحويل الحروف الصينية"
-            },
-            "simplified-to-traditional": {
-              "label": "من الصينية المبسطة إلى الصينية التقليدية",
-              "tooltip": "حول من الصينية المبسطة الي الصينية التقليدية"
-            },
-            "traditional-to-simplified": {
-              "label": "التقليدية الي المبسطة",
-              "tooltip": "حول من الصينية التقليدية الي الصينية المبسطة"
-            }
-          },
-          "tooltip": "حول الاحرف الصينية إلى التقليدية او المبسطة"
-        },
-        "default-text-string": {
-          "label": "المسافة الافتراضية بين كلمات الأغاني",
-          "tooltip": "اختر الحرف الافتراضي لاستخدامه في الفجوة بين كلمات الأغنية"
-        },
-        "line-effect": {
-          "label": "تأثير الخط",
-          "submenu": {
-            "fancy": {
-              "label": "فاخر",
-              "tooltip": "استخدم تأثيرات كبيرة تشبه التطبيقات على السطر الحالي"
-            },
-            "focus": {
-              "label": "تركيز",
-              "tooltip": "اجعل السطر الحالي فقط باللون الأبيض"
-            },
-            "offset": {
-              "label": "مزاح",
-              "tooltip": "مزاح الى يمين السطر الحالي"
-            },
-            "scale": {
-              "label": "تحجيم",
-              "tooltip": "حجم السطر الحالي"
-            }
-          },
-          "tooltip": "اختر التأثير لتطبيقه على السطر الحالي"
-        },
-        "precise-timing": {
-          "label": "اجعل كلمات الأغنية متزامنة بشكل مثالي",
-          "tooltip": "احسب بدقة الملي ثانية عرض السطر التالي (قد يكون له تأثير صغير على الأداء)"
-        },
-        "preferred-provider": {
-          "label": "المزود المفضل",
-          "none": {
-            "label": "لا شيء",
-            "tooltip": "لا يوجد مزود مفضل"
-          },
-          "tooltip": "اختر المزود المفضل للإستخدام"
-        },
-        "romanization": {
-          "label": "اجعل الكلمات رومانية",
-          "tooltip": "إذا كانت كلمات الأغنية بلغة مختلفة، حاول عرض نسخة بالحروف اللاتينية."
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "أظهر كلمات الأغنية حتى لو كانت غير دقيقة",
-          "tooltip": "إذا لم يتم العثور على الأغنية، سوف يتم البحث مرة أخرى باستخدام استعلام بحث مختلف.\nقد لا تكون النتيجة من المحاولة الثانية دقيقة."
-        },
-        "show-time-codes": {
-          "label": "أظهر الرموز الزمنية",
-          "tooltip": "أظهر الرموز الزمنية بجانب كلمات الأغنية"
-        },
-        "lyrics-font-size": {
-          "label": "حجم خط الكلمات",
-          "submenu": {
-            "large": {
-              "label": "كبير",
-              "tooltip": "استخدم الحجم الأكبر الأصلي للكلمات"
-            },
-            "medium": {
-              "label": "متوسط",
-              "tooltip": "استخدم حجم كلمات متوازن"
-            },
-            "small": {
-              "label": "صغير",
-              "tooltip": "استخدم حجم كلمات أكثر ضغطًا"
-            }
-          },
-          "tooltip": "اختر مدى كبر حجم نص الكلمات"
-        },
-        "translation": {
-          "clear-cache": {
-            "label": "مسح ذاكرة التخزين المؤقت للترجمة",
-            "tooltip": "حذف جميع الترجمات المخزنة مؤقتًا على القرص."
-          },
-          "configure": {
-            "label": "تكوين مفتاح API والنموذج…",
-            "tooltip": "تعيين خيارات الترجمة الخاصة بالمزود."
-          },
-          "enabled": {
-            "label": "تفعيل الترجمة",
-            "tooltip": "عرض سطر مترجم تحت كل سطر كلمات أصلي."
-          },
-          "label": "ترجمة الكلمات",
-          "provider": {
-            "label": "المزود",
-            "tooltip": "الخدمة المستخدمة للترجمة."
-          },
-          "providers": {
-            "anthropic": {
-              "name": "أنثروبيك كلود",
-              "prompt-label": "يستخدم واجهة برمجة تطبيقات Anthropic الأصلية.",
-              "prompt-title": "إعدادات Anthropic"
-            },
-            "gemini": {
-              "name": "جوجل جيميني",
-              "prompt-label": "يستخدم واجهة برمجة تطبيقات اللغة التوليدية من Google (generateContent).",
-              "prompt-title": "إعدادات Gemini"
-            },
-            "google-translate": {
-              "host": "المضيف",
-              "name": "ترجمة Google",
-              "prompt-label": "يستخدم نقطة النهاية المجانية غير الرسمية لترجمة Google. لا يتطلب مفتاح API، ولكن قد تفرض Google قيودًا على المعدل.",
-              "prompt-title": "إعدادات ترجمة Google"
-            },
-            "local-cli": {
-              "command": "أمر",
-              "engine": "CLI المحلي",
-              "engine-claude": "كود كلود",
-              "engine-codex": "كودكس",
-              "engine-gemini": "جميني كوال",
-              "name": "CLI المحلي",
-              "prompt-label": "استخدم Claude Code أو Codex أو Gemini CLI المسجل دخولها محليًا. الأمر والنموذج تلقائيان؛ يستخدم CLI الإعدادات الافتراضية المسجلة.",
-              "prompt-title": "إعدادات CLI المحلي",
-              "timeout": "ثواني المهلة (15-600)"
-            },
-            "openai-compatible": {
-              "api-mode": "وضع API (استجابات / تلقائي / chat-completions)",
-              "base-url": "عنوان URL الأساسي",
-              "name": "متوافق مع OpenAI",
-              "prompt-label": "استخدم خوادم متوافقة مع OpenAI، بما في ذلك Ollama (عنوان URL الأساسي http://127.0.0.1:11434/v1، وضع API تلقائي أو chat-completions).",
-              "prompt-title": "إعدادات متوافقة مع OpenAI"
-            },
-            "shared": {
-              "api-key": "مفتاح API",
-              "model": "النموذج"
-            }
-          },
-          "target-language": {
-            "label": "اللغة الهدف",
-            "options": {
-              "ar": "العربية",
-              "auto": "اتبع لغة التطبيق",
-              "bg": "Български",
-              "bn": "বাংলা",
-              "cs": "Čeština",
-              "da": "Dansk",
-              "de": "Deutsch",
-              "el": "Ελληνικά",
-              "en": "English",
-              "es": "Español",
-              "fa": "فارسی",
-              "fi": "Suomi",
-              "fil": "Filipino",
-              "fr": "Français",
-              "he": "עברית",
-              "hi": "हिन्दी",
-              "hr": "Hrvatski",
-              "hu": "Magyar",
-              "id": "Bahasa Indonesia",
-              "it": "Italiano",
-              "ja": "日本語",
-              "ko": "한국어",
-              "lt": "Lietuvių",
-              "mr": "मराठी",
-              "ms": "Bahasa Melayu",
-              "nl": "Nederlands",
-              "no": "Norsk",
-              "pl": "Polski",
-              "pt-BR": "Português (Brasil)",
-              "pt-PT": "Português (Portugal)",
-              "ro": "Română",
-              "ru": "Русский",
-              "sk": "Slovenčina",
-              "sr": "Српски",
-              "sv": "Svenska",
-              "sw": "Kiswahili",
-              "ta": "தமிழ்",
-              "te": "తెలుగు",
-              "th": "ไทย",
-              "tr": "Türkçe",
-              "uk": "Українська",
-              "ur": "اردو",
-              "vi": "Tiếng Việt",
-              "zh-CN": "简体中文",
-              "zh-TW": "繁體中文"
-            },
-            "tooltip": "اللغة التي سيتم ترجمة الكلمات إليها."
-          },
-          "tooltip": "ترجمة الكلمات وعرض النتيجة المترجمة سطراً بسطر."
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "استخدم كلمات أغاني YTM بدون بروكسي",
-          "tooltip": "تجاوز وكيل تصفح YTM واتصل بـ \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 مباشرة باستخدام جلسة التطبيق الموثقة. مفيد إذا كنت تثق في شبكتك/منطقتك للسماح بمكالمات التصفح المباشرة."
-        },
-        "show-custom-search-button": {
-          "label": "إظهار زر البحث المخصص",
-          "tooltip": "عرض زر بحث في منتقي الكلمات الذي يتيح لك تجاوز استعلام البحث والفنان للأغنية الحالية."
-        },
-        "provider-priority": {
-          "tooltip": "تُجرّب المزوّدات بهذا الترتيب: يفوز أول مزوّد لديه كلمات للأغنية الحالية. استخدم الأسهم لإعادة الترتيب."
-        },
-        "prefer-synced": {
-          "tooltip": "اختر أول مزوّد في القائمة لديه كلمات متزامنة زمنيًا، بدلًا من أول مزوّد لديه أي كلمات."
-        },
         "previous-provider": {
           "tooltip": "المزوّد السابق"
         },
@@ -1430,9 +1737,6 @@
         },
         "unstar-provider": {
           "tooltip": "إيقاف تثبيت هذا المزوّد لهذه الأغنية."
-        },
-        "use-priority-list": {
-          "tooltip": "جرّب المزوّدات بالترتيب أدناه. أوقف هذا للسماح للكلمات بالحسم بدلًا من ذلك: يفوز المزوّد صاحب أفضل كلمات للأغنية."
         }
       },
       "name": "كلمات متزامنة",
@@ -1440,31 +1744,385 @@
         "fetching": "جارٍ الجلب...",
         "normal": "إعادة جلب كلمات الأغنية"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - قد تكون الكلمات غير متزامنة بسبب عدم تطابق المدة.",
-        "inexact": "⚠️ - قد لا تكون كلمات هذه الأغنية دقيقة",
-        "instrumental": "⚠️ - هذه أغنية آلية (بدون كلمات)"
-      },
       "settings": {
-        "precise-timing": "توقيت دقيق",
-        "show-inexact": "إظهار الكلمات غير الدقيقة",
-        "show-time-codes": "إظهار رموز الوقت",
-        "romanization": "كتابة الكلمات بالأحرف اللاتينية",
-        "line-effect": "تأثير السطر",
-        "effect": {
-          "fancy": "مزخرف",
-          "scale": "تحجيم",
-          "offset": "إزاحة",
-          "focus": "تركيز"
+        "preferredProvider": {
+          "label": "المزود المفضل",
+          "description": "كسر التعادل بين المزودين الذين لديهم كلمات أغاني غنية بالتساوي؛ لا يزال ترتيب النوع هو المعتمد.",
+          "options": {
+            "auto": "أفضل خيار متاح",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "تفضيل الكلمات المتزامنة",
-        "provider-priority": "أولوية المزوّد",
-        "use-priority-list": "استخدام قائمة الأولوية"
-      }
+        "lineEffect": {
+          "label": "تأثير السطر الحالي",
+          "options": {
+            "fancy": "فاخر (توهج)",
+            "scale": "المقياس",
+            "offset": "الإزاحة",
+            "focus": "التركيز (تعتيم العناصر الأخرى)"
+          }
+        },
+        "gapText": {
+          "label": "فواصل الآلات الموسيقية",
+          "options": {
+            "dots": "نقاط متحركة",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "مخصص"
+          }
+        },
+        "showTimeCodes": {
+          "label": "إظهار الرموز الزمنية"
+        },
+        "offsetMs": {
+          "label": "إزاحة التوقيت",
+          "description": "تُظهر القيم الموجبة السطور في وقت أبكر."
+        },
+        "romanization": {
+          "label": "تحويل الكلمات إلى الرومانية"
+        },
+        "convertChinese": {
+          "label": "الحروف الصينية",
+          "options": {
+            "off": "الاحتفاظ كما هي",
+            "s2t": "المبسطة ← التقليدية",
+            "t2s": "التقليدية ← المبسطة"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "عرض الكلمات حتى لو لم تكن دقيقة تمامًا",
+          "description": "جرب أيضًا عمليات بحث أكثر مرونة؛ فقد تطابق أحيانًا نسخة مختلفة من الأغنية."
+        },
+        "usePriorityList": {
+          "label": "اتباع ترتيب المزودين",
+          "description": "استخدم القائمة أدناه بدلاً من النتيجة الأعلى جودة: يفوز أول مزود في الترتيب يحتوي على كلمات. يتم ترتيب المزودين حسب جودة النتائج (تزامن الكلمات، تزامن الوقت، الترجمات الرسمية)، ويُستخدم المزود المفضل لكسر التعادل."
+        },
+        "providerPriority": {
+          "label": "ترتيب المزودين",
+          "description": "يتم تجربتهم من الأعلى إلى الأسفل عند اتباع الترتيب، ويُستخدم لكسر التعادل في الحالات الأخرى. أما المزودون غير الموجودين في القائمة فيتم تجربتهم في النهاية.",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "توقيت دقيق للسطور",
+          "description": "إنهاء السطر عند وقت انتهائه الخاص. عند إيقاف هذه الميزة، يظل السطر مُبرزًا حتى يبدأ السطر التالي، مما يجعل العرض أكثر سلاسة مع المزودين الذين لديهم توقيتات مقطوعة."
+        },
+        "lyricsFontSize": {
+          "label": "حجم الكلمات",
+          "options": {
+            "small": "صغير",
+            "medium": "متوسط",
+            "large": "كبير"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "عرض البحث المخصص",
+          "description": "زر في أداة اختيار الكلمات للبحث باستخدام عنوانك وفنانك الخاصين للأغنية الحالية، مع حفظ الإعداد لكل أغنية."
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "كلمات \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 بدون الوكيل",
+          "description": "جلب كلمات \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 مباشرةً بدلاً من المرور عبر وكيل التصفح العام. عند إيقاف هذه الميزة، يتم الاستعلام من الوكيل أولاً ثم اللجوء إلى الطلب المباشر."
+        },
+        "translationEnabled": {
+          "label": "ترجمة الكلمات",
+          "description": "ترجمة الكلمات المعروضة في علامة تبويب الكلمات، والسماح لواجهة برمجة تطبيقات التطبيق بالترجمة عند الطلب."
+        },
+        "translationProvider": {
+          "label": "مزود الترجمة",
+          "options": {
+            "openai-compatible": "متوافق مع OpenAI",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "واجهة السطر الأوامر المحلية",
+            "google-translate": "ترجمة Google"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "ترجمة إلى",
+          "description": "لغة التطبيق افتراضيًا. يؤدي ترجمة كلمات الأغاني الموجودة بالفعل بتلك اللغة إلى إعادتها دون تغيير.",
+          "options": {
+            "auto": "لغة التطبيق",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "عنوان URL الأساسي المتوافق مع OpenAI",
+          "description": "أي خادم متوافق مع OpenAI؛ يتم دعم /responses و /chat/completions."
+        },
+        "openaiApiKey": {
+          "label": "مفتاح API"
+        },
+        "openaiModel": {
+          "label": "النموذج"
+        },
+        "openaiApiMode": {
+          "label": "وضع API",
+          "options": {
+            "auto": "تلقائي",
+            "responses": "واجهة Responses API",
+            "chat-completions": "إكمال المحادثات"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "مفتاح Anthropic API"
+        },
+        "anthropicModel": {
+          "label": "نموذج Anthropic"
+        },
+        "geminiApiKey": {
+          "label": "مفتاح Gemini API"
+        },
+        "geminiModel": {
+          "label": "نموذج Gemini"
+        },
+        "localCliEngine": {
+          "label": "واجهة السطر الأوامر المحلية",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "الأمر",
+          "description": "البرنامج القابل للتنفيذ الذي سيتم تشغيله (الافتراضي: أمر المحرك)."
+        },
+        "localCliModel": {
+          "label": "النموذج",
+          "description": "نموذج اختياري يتم تمريره إلى واجهة السطر الأوامر."
+        },
+        "localCliTimeoutSeconds": {
+          "label": "المهلة الزمنية"
+        },
+        "googleTranslateHost": {
+          "label": "مضيف Google Translate",
+          "description": "مضيف إقليمي مثل translate.google.co.jp، أو نسخة مرآة خاصة بك من Google Translate."
+        },
+        "lyricsTypePriority": {
+          "label": "ترتيب أنواع كلمات الأغاني",
+          "description": "يتم اختيار كلمات الأغاني حسب النوع بهذا الترتيب: نتيجة الكلمة بالكلمة لها الأولوية على النتيجة المتزامنة مع الوقت، والتي لها بدورها الأولوية على كتلة النص العادي. أما مزودو كلمات الأغاني من نفس النوع فيتم اختيارهم حسب ترتيب المزودين.",
+          "options": {
+            "word": "كلمة بكلمة",
+            "synced": "متزامنة مع الوقت",
+            "plain": "عادي"
+          }
+        },
+        "lyricsStyle": {
+          "label": "أسلوب كلمات الأغاني",
+          "description": "يقوم Apple Music بعرض كلمات الأغاني باستخدام أداة عرض الكاراوكي الخاصة بالتطبيق للكلمات كلمة بكلمة. لا تنطبق تأثيرات الأسطر وحجم الكلمات إلا على الأسلوب القياسي.",
+          "options": {
+            "standard": "قياسي",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "نص الفواصل المخصص",
+          "description": "يُعرض بدلاً من الخيار أعلاه عندما لا يحتوي السطر على كلمات أغنية؛ اتركه فارغًا للاحتفاظ بالخيار.",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "اليابانية"
+        },
+        "romanizeKorean": {
+          "label": "الكورية"
+        },
+        "romanizeChinese": {
+          "label": "الصينية"
+        },
+        "romanizeThai": {
+          "label": "التايلاندية"
+        },
+        "romanizeBengali": {
+          "label": "البنغالية"
+        },
+        "romanizeHindi": {
+          "label": "الهندية"
+        },
+        "romanizeArabic": {
+          "label": "العربية"
+        },
+        "romanizeHebrew": {
+          "label": "العبرية"
+        },
+        "romanizeCyrillic": {
+          "label": "السيرييلية"
+        },
+        "romanizationMigrated": {
+          "label": "إعدادات الرومنة تم نقلها"
+        },
+        "romanizeTamil": {
+          "label": "التاميلية"
+        },
+        "romanizeTelugu": {
+          "label": "التيلوغوية"
+        },
+        "romanizeKannada": {
+          "label": "الكانادية"
+        },
+        "romanizeMalayalam": {
+          "label": "المالايالامية"
+        },
+        "romanizeGujarati": {
+          "label": "الغوجاراتية"
+        },
+        "romanizePunjabi": {
+          "label": "البنجابية"
+        },
+        "romanizeOdia": {
+          "label": "الأودية"
+        },
+        "romanizePersian": {
+          "label": "الفارسية"
+        },
+        "romanizeUrdu": {
+          "label": "الأردية"
+        },
+        "romanizeGreek": {
+          "label": "اليونانية"
+        },
+        "romanizeArmenian": {
+          "label": "الأرمنية"
+        },
+        "romanizeGeorgian": {
+          "label": "الجورجية"
+        },
+        "romanizationScripts": {
+          "label": "اللغات",
+          "description": "تُضاف إلى الكلمات المكتوبة بهذه الأنظمة الكتابية سطر منسّق بالحروف اللاتينية أسفل النص الأصلي.",
+          "options": {
+            "ja": "اليابانية",
+            "ko": "الكورية",
+            "zh": "الصينية",
+            "th": "التايلاندية",
+            "bn": "البنغالية",
+            "hi": "الهندية",
+            "ta": "التاميلية",
+            "te": "التيلوغوية",
+            "kn": "الكانادية",
+            "ml": "المالايالامية",
+            "gu": "الغوجاراتية",
+            "pa": "البنجابية",
+            "or": "الأودية",
+            "ar": "العربية",
+            "fa": "الفارسية",
+            "ur": "الأردية",
+            "he": "العبرية",
+            "el": "اليونانية",
+            "hy": "الأرمنية",
+            "ka": "الجورجية",
+            "ru": "الكيريلية"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "تم نقل لغات الرومنة"
+        },
+        "convertJapanese": {
+          "label": "حروف يابانية",
+          "description": "يُعوِّض Kuroshiro الحروف الكانجي بقراءات من القاموس. قد تُقرأ الأسماء والكلمات الغامضة بشكل خاطئ؛ يتم تنزيل القاموس الياباني (حوالي 17 ميجابايت) عند الاستخدام الأول.",
+          "options": {
+            "off": "الحفاظ كما هي",
+            "hiragana": "الكانجي ← الهيراغانا",
+            "katakana": "الكانجي ← الكاتاكانا"
+          }
+        }
+      },
+      "nothing-playing": "لا يوجد شيء قيد التشغيل",
+      "found": {
+        "words": "كلمات متزامنة مع الكلمات",
+        "synced": "كلمات متزامنة",
+        "plain": "كلمات غير متزامنة زمنيًا"
+      },
+      "picker": "مزود الكلمات",
+      "star": "استخدم دائمًا {{provider}} لهذه الأغنية",
+      "custom-search": {
+        "open": "ابحث باستخدام العنوان والفنان الخاصين بك",
+        "title": "العنوان",
+        "artist": "الفنان",
+        "clear": "مسح",
+        "cancel": "إلغاء",
+        "submit": "بحث"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "مسح ذاكرة الترجمة المؤقتة",
+          "description": "حذف جميع الترجمات المؤقتة المخزنة على القرص.",
+          "done": "تم حذف {{count}} من الترجمات المؤقتة"
+        }
+      },
+      "resume": "العودة إلى السطر الحالي",
+      "instrumental": "موسيقى آلاتية"
     },
     "taskbar-mediacontrol": {
       "description": "التحكم في المشغل من شريط مهام ويندوز",
-      "name": "التحكم بالوسائط من شريط المهام"
+      "name": "التحكم بالوسائط من شريط المهام",
+      "pause": "إيقاف مؤقت",
+      "play": "تشغيل",
+      "dislike": "عدم الإعجاب",
+      "like": "إعجاب"
     },
     "touchbar": {
       "description": "يضيف أداة TouchBar لمستخدمي macOS",
@@ -1472,33 +2130,11 @@
     },
     "transparent-player": {
       "description": "يجعل نافذة التطبيق شفافة",
-      "menu": {
-        "opacity": {
-          "label": "الشفافية",
-          "submenu": {
-            "percent": "{{opacity}}٪"
-          }
-        },
-        "type": {
-          "label": "النوع",
-          "submenu": {
-            "acrylic": "أكريليك",
-            "content": "محتوي",
-            "mica": "ميكا",
-            "none": "لاشيء",
-            "tabbed": "بديل ميكا",
-            "window": "نافذة",
-            "fullscreen-ui": "واجهة ملء الشاشة",
-            "under-page": "أسفل الصفحة",
-            "under-window": "أسفل النافذة"
-          }
-        }
-      },
       "name": "مشغل شفاف",
       "settings": {
-        "type-description": "المواد الخلفية المستخدمة لشفافية النافذة",
         "opacity": {
-          "label": "الشفافية"
+          "label": "الشفافية",
+          "description": "كمية سطح المكتب الظاهرة من خلال النافذة"
         },
         "type": {
           "label": "النوع",
@@ -1515,11 +2151,20 @@
             "none": "لاشيء"
           }
         }
+      },
+      "menu": {
+        "settings": "إعدادات المشغل الشفافة…"
       }
     },
     "tuna-obs": {
       "description": "التكامل مع الإضافة\" Tuna\" الخاصة بـ OBS",
-      "name": "إضافة Tuna OBS"
+      "name": "إضافة Tuna OBS",
+      "settings": {
+        "port": {
+          "label": "منفذ Tuna",
+          "description": "منفذ مصدر خادم ويب Tuna في OBS."
+        }
+      }
     },
     "unobtrusive-player": {
       "description": "يمنع المشغل من الظهور عند تشغيل أغنية",
@@ -1527,29 +2172,11 @@
     },
     "video-toggle": {
       "description": "يضيف زرًا للتبديل بين وضع الفيديو/الأغنية. يمكن أيضًا اختياريًا إزالة علامة الفيديو بالكامل",
-      "menu": {
-        "align": {
-          "label": "المحاذاة",
-          "submenu": {
-            "left": "يسار",
-            "middle": "المنتصف",
-            "right": "يمين"
-          }
-        },
-        "force-hide": "إزالة علامة تبويب الفيديو",
-        "mode": {
-          "label": "وضع",
-          "submenu": {
-            "custom": "زر مخصص",
-            "disabled": "غير مفعل",
-            "native": "زر طبيعي"
-          }
-        }
-      },
       "name": "زر الفيديو",
       "templates": {
         "button-song": "أغنية",
-        "button-video": "فيديو"
+        "button-video": "فيديو",
+        "group": "عرض"
       },
       "settings": {
         "mode": {
@@ -1569,36 +2196,154 @@
           }
         },
         "forceHide": {
-          "label": "إزالة علامة تبويب الفيديو"
+          "label": "إزالة علامة تبويب الفيديو",
+          "description": "تحتل قائمة الانتظار والكلمات صفحة المشغل بأكملها."
+        },
+        "hideVideo": {
+          "label": "عرض صورة الغلاف بدلاً من الفيديو",
+          "description": "يُحفظ عند استخدامك للمفتاح."
         }
+      },
+      "menu": {
+        "open": "إعدادات تبديل الفيديو…"
       }
     },
     "visualizer": {
       "description": "يضيف معاينًا بصريًا للمشغل",
-      "menu": {
-        "visualizer-type": "نوع المعاين البصري"
-      },
       "name": "معاين بصري",
       "settings": {
         "preset": {
-          "label": "إعداد مسبق"
+          "label": "إعداد مسبق",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "زمن الدمج",
-        "effect": "التأثير",
-        "accuracy": "الدقة",
-        "max-height": "الحد الأقصى للارتفاع",
-        "max-size": "الحد الأقصى للحجم",
-        "line-width": "عرض الخط",
-        "color": "اللون",
-        "shadow-blur": "تمويه الظل",
-        "shadow-color": "لون الظل",
-        "fade-side": "جوانب التلاشي",
-        "prettify": "تجميل",
-        "prettify-description": "تدريج الأعمدة نحو الحواف",
-        "dottify": "تنقيط",
-        "dottify-description": "رسم نقاط بدلًا من خط متصل",
-        "horizontal-align": "محاذاة أفقية",
-        "vertical-align": "محاذاة عمودية",
         "blendTimeInSeconds": {
           "label": "زمن الدمج"
         },
@@ -1612,13 +2357,15 @@
           "label": "عرض الخط"
         },
         "vudioColor": {
-          "label": "اللون"
+          "label": "اللون",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "تمويه الظل"
         },
         "vudioShadowColor": {
-          "label": "لون الظل"
+          "label": "لون الظل",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "جوانب التلاشي"
@@ -1632,11 +2379,112 @@
           "description": "رسم نقاط بدلًا من خط متصل"
         },
         "vudioHorizontalAlign": {
-          "label": "محاذاة أفقية"
+          "label": "محاذاة أفقية",
+          "options": {
+            "left": "يسار",
+            "center": "وسط",
+            "right": "يمين"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "محاذاة عمودية"
+          "label": "محاذاة عمودية",
+          "options": {
+            "top": "أعلى",
+            "middle": "منتصف",
+            "bottom": "أسفل"
+          }
+        },
+        "type": {
+          "label": "العرض البصري",
+          "options": {
+            "butterchurn": "Milkdrop (butterchurn)",
+            "bars": "أشرطة",
+            "wave": "موجة",
+            "vudio": "Vudio",
+            "wavy": "متموّج",
+            "circles": "دوائر",
+            "experimental": "تجريبي",
+            "spider-verse": "عالم العناكب",
+            "disco-ball": "كرة الديسكو",
+            "snowfall": "تساقط الثلج",
+            "retro-bars": "أشرطة كلاسيكية"
+          }
+        },
+        "songTitle": {
+          "label": "عرض عنوان المسار عند التغيير"
+        },
+        "vudioEffect": {
+          "label": "تأثير",
+          "options": {
+            "lighting": "إضاءة",
+            "waveform": "شكل الموجة",
+            "circlewave": "موجة دائرية",
+            "circlebar": "أشرطة دائرية"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "الدقة",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "الحركات",
+          "description": "قائمة JSON لحركات الموجة ({ type, config })، كما في pear-desktop: مكعبات، دوائر، خطوط، كرة، أقواس، زهرة، مربع، قرص دوار، موجة، لمعان."
+        },
+        "wavyLineWidth": {
+          "label": "عرض الخط"
+        },
+        "barsVariant": {
+          "label": "النوع",
+          "options": {
+            "rgb": "RGB",
+            "accent": "لون التمييز",
+            "palette": "لوحة الألوان",
+            "dancing-palette": "لوحة الألوان المتحركة"
+          }
+        },
+        "barsBarWidth": {
+          "label": "عرض الشريط"
+        },
+        "barsGap": {
+          "label": "فجوة الشريط"
+        },
+        "circlesVariant": {
+          "label": "متغير",
+          "options": {
+            "rgb": "RGB",
+            "accent": "لون مميز",
+            "palette": "لوحة ألوان",
+            "party": "حفلة",
+            "bubbles": "فقاعات",
+            "twice": "مرتين",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "متغير",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "الحساسية"
         }
+      },
+      "menu": {
+        "settings": "إعدادات العرض البصري"
       }
     },
     "audio-only": {
@@ -1650,10 +2498,17 @@
       },
       "name": "استعادة التشغيل",
       "settings": {
-        "stall-timeout": "مهلة التوقف",
-        "stall-timeout-description": "المدة التي يمكن أن يتوقف فيها التشغيل دون تقدم قبل محاولة الاسترداد",
-        "max-retries": "الحد الأقصى للمحاولات",
-        "max-retries-description": "عدد محاولات الاسترداد قبل التخطي إلى المقطع التالي"
+        "stallTimeoutMs": {
+          "label": "مهلة التوقف المؤقت",
+          "description": "المدة التي قد لا يتقدم فيها التشغيل قبل إعادة تشغيله."
+        },
+        "maxRetries": {
+          "label": "محاولات إعادة التشغيل قبل التخطي",
+          "description": "بعد هذا العدد من محاولات الاستعادة، يتم تخطي المقطع؛ ثانية كاملة من التشغيل تعيد تعيين العداد."
+        },
+        "logToConsole": {
+          "label": "تسجيل السجلات في وحدة التحكم"
+        }
       }
     },
     "playlist-search": {
@@ -1684,10 +2539,6 @@
       "description": "اكتب / في مربع البحث لتشغيل الأوامر، مع الإكمال التلقائي لوسائطها",
       "name": "أوامر البحث",
       "settings": {
-        "open-keybind": "اختصار الفتح",
-        "open-keybind-description": "مسرّع بأسلوب Electron، مثل CmdOrCtrl+/ أو Alt+Space",
-        "open-shortcut": "فتح مربع البحث من أي مكان",
-        "open-shortcut-description": "يستدعي مربع البحث في وضع الأوامر مباشرة، مثل Spotlight. الضغط عليه مجددًا يغلقه.",
         "openShortcut": {
           "label": "فتح مربع البحث من أي مكان",
           "description": "يستدعي مربع البحث في وضع الأوامر مباشرة، مثل Spotlight. الضغط عليه مجددًا يغلقه."
@@ -1712,38 +2563,183 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "تضمين النطق",
         "includePronunciation": {
-          "label": "تضمين النطق"
+          "label": "تضمين النطق",
+          "description": "استخدم السطر المنمق عندما يحتوي النص على واحد."
+        },
+        "maxLength": {
+          "label": "الحد الأقصى للطول",
+          "description": "عدد الأحرف المعروضة في شريط القائمة؛ 0 يخفي العنوان."
         }
+      },
+      "name": "نص شريط الحالة",
+      "description": "يعرض سطر النص المتزامن الحالي في شريط قائمة macOS. يتطلب نصًا متزامنًا.",
+      "menu": {
+        "max-length": "الحد الأقصى للطول"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "إغلاق نافذة تعدد الأجهزة",
       "description": "يغلق تلقائيًا نافذة \"الاستماع على هذا الجهاز\" التي تظهر عند بدء التشغيل على جهاز آخر."
     },
-    "memory-saver": {
-      "description": "يمسح ذاكرات التخزين المؤقت لموارد المُصيّر أثناء إخفاء النافذة بعد تجاوزها حدًا معينًا",
-      "name": "موفّر الذاكرة",
+    "media-controls": {
+      "name": "عناصر التحكم في الوسائط",
+      "description": "تحكم في التشغيل من أدوات الوسائط ومفاتيح سطح المكتب (MPRIS)."
+    },
+    "tray": {
+      "name": "أيقونة منطقة الإشعارات",
+      "description": "عناصر التحكم في التشغيل والمقطع الحالي في صينية النظام.",
       "settings": {
-        "threshold": "حدّ التخزين المؤقت",
-        "threshold-description": "امسح ذاكرات التخزين المؤقت بعد أن تتجاوز ذاكرتها الحيّة هذا الحد أثناء إخفاء النافذة",
-        "thresholdMB": {
-          "label": "حدّ التخزين المؤقت",
-          "description": "امسح ذاكرات التخزين المؤقت بعد أن تتجاوز ذاكرتها الحيّة هذا الحد أثناء إخفاء النافذة"
+        "closeToTray": {
+          "label": "قريب من الصينية",
+          "description": "إغلاق النافذة يُبقي الموسيقى قيد التشغيل في الخلفية."
+        },
+        "clickToToggle": {
+          "label": "النقر يفتح ويغلق النافذة"
+        },
+        "clickPlayPause": {
+          "label": "النقر يشغل ويوقف مؤقتًا"
+        },
+        "moveToCurrentDesktop": {
+          "label": "عرض النافذة على سطح المكتب الحالي"
+        },
+        "forceWhiteIcons": {
+          "label": "إجبار أيقونات الصينية على اللون الأبيض"
+        },
+        "clickAction": {
+          "label": "إجراء النقر",
+          "description": "ما يفعله النقر على أيقونة الصينية.",
+          "options": {
+            "toggle": "فتح وإغلاق النافذة",
+            "play-pause": "تشغيل أو إيقاف مؤقتًا"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "تم نقل إجراء النقر"
+        },
+        "showAtStartup": {
+          "label": "عرض النافذة عند بدء التشغيل",
+          "description": "إيقاف: بدء التشغيل مخفية في الصينية (تتطلب إضافة أيقونة الصينية؛ وإلا ستظهر النافذة كالمعتاد)."
+        },
+        "startupMigrated": {
+          "label": "تم نقل إعداد بدء التشغيل"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "تخطي المحتوى غير الدقيق من الذكاء الاصطناعي",
+      "description": "يتخطى ويخفي المسارات التي تم إنشاؤها بواسطة الذكاء الاصطناعي، باستخدام كلمات رئيسية وقوائمك الخاصة وقائمة المجتمع.",
+      "settings": {
+        "hideInPages": {
+          "label": "إخفاء في الصفحات",
+          "description": "يخفي المسارات المُعلمة في البحث والصفحة الرئيسية والاستكشاف والمكتبة وقوائم التشغيل."
+        },
+        "reportFeedback": {
+          "label": "إرسال \"غير مهتم\" للتوصيات",
+          "description": "يرسل ملاحظات دائمة لبطاقات الصفحة الرئيسية والاستكشاف المُعلمة. بطيء ومحدود وغير مفعل افتراضيًا."
+        },
+        "communityList": {
+          "label": "استخدام قائمة المجتمع",
+          "description": "تطابق القائمة المحملة للقنوات والمسارات المُعلمة."
+        },
+        "keywords": {
+          "label": "الكلمات الرئيسية المحظورة",
+          "description": "يتخطى المسارات التي يحتوي عنوانها أو اسم قناتها على إحدى هذه الكلمات ككلمة كاملة (على سبيل المثال، \"AI cover\").",
+          "placeholder": "AI cover"
+        },
+        "userBlock": {
+          "label": "القنوات المحظورة",
+          "description": "معرفات القنوات (UC…)، أو معرفات المسارات، أو أسماء القنوات الدقيقة التي يتم تصفيتها دائمًا.",
+          "placeholder": "UC…، معرف المسار أو اسم القناة"
+        },
+        "userAllow": {
+          "label": "القنوات المسموح بها",
+          "description": "معرفات القنوات (UC…)، أو معرف مسار، أو أسماء قنوات محددة لا يتم تصفيتها أبدًا. هذه الإعدادات لها الأولوية دائمًا على القوائم والكلمات المفتاحية.",
+          "placeholder": "UC…، معرف مسار أو اسم قناة"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "تنزيل القائمة الآن",
+          "description": "يُعيد جلب قائمة المجتمع مرة أخرى."
+        },
+        "clearCache": {
+          "label": "مسح البيانات المحفوظة",
+          "description": "يُزيل القائمة المحفوظة، والمطابقات الأخيرة، وسجل الملاحظات."
+        },
+        "showRecent": {
+          "label": "عرض العناصر المُصفَّة مؤخرًا",
+          "description": "يعرض أحدث المطابقات، مع معرفاتها، في سطر حالة هذه الإضافة."
+        },
+        "allowRecent": {
+          "label": "السماح بأحدث مطابقة حديثة",
+          "description": "يضيف أحدث إدخال من «عرض المرشَّح حديثًا» إلى القنوات المسموح بها ثم ينساه."
+        },
+        "removeRecent": {
+          "label": "نسيان أحدث تطابق حديث",
+          "description": "يُزيل أحدث إدخال من «عرض المرشَّح حديثًا» دون السماح به."
+        }
+      },
+      "status": {
+        "downloading": "جارٍ التنزيل…",
+        "none": "لا توجد قائمة محمَّلة حاليًا.",
+        "summary": "تم التحميل: {{channels}} قناة، و{{tracks}} مسار (قائمة بتاريخ {{date}}).",
+        "recent-none": "لم يتم ترشيح أي شيء بعد.",
+        "recent": "مرشَّح حديثًا ({{count}}): {{entries}}",
+        "recent-unknown": "«{{id}}» غير موجود في قائمة المرشَّح حديثًا.",
+        "recent-allowed": "مسموح به {{name}} ({{id}})؛ لن يتم ترشيحه مرة أخرى.",
+        "recent-removed": "تم نسيان {{name}} ({{id}}) من القائمة المفلترة حديثًا.",
+        "downloaded": "تم التنزيل. {{summary}}",
+        "download-failed": "فشل التنزيل، وتم الاحتفاظ بالقائمة القديمة (التفاصيل في وحدة التحكم).",
+        "cache-cleared": "تم مسح ذاكرة التخزين المؤقت. قائمة المجتمع معطلة حتى تضغط على \"تنزيل القائمة الآن\" (أو تعيد تشغيل التطبيق)."
+      }
+    },
+    "audio-track": {
+      "name": "مسار الصوت",
+      "description": "يحدد مسار الصوت الذي سيتم تشغيله في الفيديو، والمسار المفضل افتراضيًا.",
+      "settings": {
+        "preferOriginal": {
+          "label": "تفضيل الصوت الأصلي",
+          "description": "عند عدم اختيار أي مسار، يتم استخدام المسار الذي ليس دوبلاجًا آليًا."
+        },
+        "audioTrack": {
+          "label": "مسار الصوت"
+        }
+      },
+      "menu": {
+        "label": "مسار الصوت…",
+        "automatic": "تلقائي",
+        "message": "أي مسار صوت يجب تشغيله؟",
+        "prefer-original": "تفضيل الصوت الأصلي"
+      },
+      "toast": {
+        "no-tracks": "يحتوي هذا الفيديو على مسار صوت واحد فقط."
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "اختيار مسار الصوت…",
+          "description": "اختر المسار للفيديو الحالي، أو اختر تلقائي."
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "استئناف التوزيع العشوائي",
+      "description": "يعيد توزيع قائمة الانتظار عشوائيًا عند استئناف آخر أغنية عند بدء التشغيل.",
+      "settings": {
+        "shuffled": {
+          "label": "تم توزيع قائمة الانتظار عشوائيًا"
+        }
+      }
+    },
+    "needs": {
+      "status": "يتطلب {{plugins}}"
     }
   },
   "settings-ui": {
-    "name": "واجهة الإعدادات",
-    "description": "يضيف لوحة إعدادات داخل التطبيق، تُفتح من الشريط الجانبي",
     "title": "الإعدادات",
     "settings": {
       "show-button": "إظهار مدخل الإعدادات في الشريط الجانبي",
-      "show-button-description": "أوقف هذا لإبقاء الشريط الجانبي نظيفًا; لا تزال الإعدادات متاحة ضمن التنقل → فتح الإعدادات.",
-      "separate-window": "افتح الإعدادات دائمًا في نافذة منفصلة",
-      "separate-window-description": "يفتح نافذة الإعدادات المستقلة، كما يفعل عنصر علبة النظام، بدلًا من اللوحة داخل التطبيق."
+      "separate-window": "افتح الإعدادات دائمًا في نافذة منفصلة"
     },
     "search-placeholder": "ابحث في الإعدادات",
     "search-results": "نتائج البحث",
@@ -1756,7 +2752,6 @@
     "later": "لاحقًا",
     "restart-pill": "إعادة تشغيل",
     "restart-pill-hint": "يتطلب إعادة تشغيل",
-    "refresh-options": "تحديث الخيارات",
     "move-up": "نقل لأعلى",
     "move-down": "نقل لأسفل",
     "about": {
@@ -1800,23 +2795,62 @@
       },
       "about": {
         "label": "حول"
+      },
+      "performance": {
+        "label": "الأداء"
       }
     },
     "groups": {
-      "updates-session": "التحديثات والجلسة",
-      "startup-language": "بدء التشغيل واللغة",
       "interface": "الواجهة",
       "context-menu": "قائمة السياق",
-      "window-title": "النافذة",
       "window": "النافذة",
       "system": "النظام",
       "network": "الشبكة",
       "performance": "الأداء",
       "configuration": "التكوين",
-      "updates": "التحديثات"
+      "updates": "التحديثات",
+      "startup": "بدء التشغيل",
+      "language": "اللغة",
+      "access": "الوصول",
+      "https": "HTTPS",
+      "blocklists": "قوائم الحظر",
+      "automatic-downloads": "التنزيلات التلقائية",
+      "programs": "البرامج",
+      "in-the-window": "في النافذة",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "تنسيق مخصص",
+      "lyrics": "الكلمات",
+      "site-features": "ميزات الموقع",
+      "equalizer": "موازن الصوت",
+      "advanced": "متقدم",
+      "filters": "المرشحات",
+      "translation": "الترجمة",
+      "openai-compatible": "متوافق مع OpenAI",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "واجهة سطر الأوامر المحلية",
+      "google-translate": "ترجمة Google",
+      "wavy": "متموّج",
+      "bars": "أشرطة",
+      "circles": "دوائر",
+      "experimental": "تجريبي",
+      "disco-ball": "كرة الديسكو",
+      "shared-links": "روابط مشتركة",
+      "mcp": "MCP",
+      "rendering": "الرندرة",
+      "theme": "المظهر والألوان",
+      "general": "عام",
+      "ambilight": "Ambilight",
+      "romanization": "التحويل إلى الرومانية",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "التسجيل التلقائي",
+      "background": "الخلفية",
+      "memory": "الذاكرة"
     },
-    "stepper-decrement": "إنقاص",
-    "stepper-increment": "زيادة",
     "flags": {
       "warning": "رايات الميزات هي مفاتيح داخلية خاصة بـ \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063. قد يؤدي تغييرها إلى تعطيل التشغيل أو التخطيط أو ميزات الحساب، وهي غير مشمولة بالدعم. تُحفظ التجاوزات فقط للرايات التي تغيّرها، ويمكن إزالتها باستخدام تراجع.",
       "search-placeholder": "ابحث في الرايات",
@@ -1863,11 +2897,229 @@
       "theme-preset": "إعداد مسبق",
       "theme-variable-name": "المتغير",
       "theme-variable-value": "القيمة",
-      "theme-variable-add": "إضافة متغير",
-      "performance-mode": "وضع الأداء",
-      "performance-mode-desc": "بادِل بعض الدقة البصرية مقابل عرض أقل تكلفة.",
-      "in-process-gpu": "دمج عملية GPU في عملية التطبيق",
-      "in-process-gpu-desc": "تجريبي: يوفّر عملية واحدة، لكنه ينقل ذاكرة GPU إلى العملية الرئيسية وقد يعود إلى العرض البرمجي."
+      "theme-variable-add": "إضافة متغير"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "يفتح الأغنية التي شغلتها آخر مرة عند بدء تشغيل التطبيق."
+      },
+      "startingPage": {
+        "description": "الصفحة التي تظهر عند بدء تشغيل التطبيق، وتعرض أيضًا آخر أغنية تم استئنافها.",
+        "options": {
+          "Home": "الرئيسية",
+          "Explore": "استكشف",
+          "New Releases": "الإصدارات الجديدة",
+          "Charts": "القوائم",
+          "Moods & Genres": "المزاجات والأنواع",
+          "Library": "المكتبة",
+          "Playlists": "قوائم التشغيل",
+          "Songs": "الأغاني",
+          "Albums": "الألبومات",
+          "Artists": "الفنانين",
+          "Subscribed Artists": "الفنانون المشتركون بهم",
+          "Uploads": "المرفوعات",
+          "Uploaded Playlists": "قوائم التشغيل المرفوعة",
+          "Uploaded Songs": "الأغاني المرفوعة",
+          "Uploaded Albums": "الألبومات المرفوعة",
+          "Uploaded Artists": "الفنانون المرفوعون",
+          "Mixed for you": "مختار لك"
+        }
+      },
+      "autoUpdates": {
+        "description": "يُعلمك عند إصدار نسخة جديدة."
+      },
+      "hideMenu": {
+        "description": "اضغط على Alt لإظهاره."
+      },
+      "appVisible": {
+        "label": "إظهار النافذة عند بدء التشغيل",
+        "description": "إيقاف: بدء التشغيل مخفيًا في منطقة الإشعارات (يتطلب إضافة أيقونة منطقة الإشعارات؛ وإلا ستظهر النافذة كالمعتاد)."
+      },
+      "disableHardwareAcceleration": {
+        "description": "جرب هذا إذا كانت مقاطع الفيديو أو الرسوم المتحركة تومض أو بقيت النافذة سوداء."
+      },
+      "proxy": {
+        "description": "بالنسبة لخوادم الوكيل التي تتطلب اسم مستخدم وكلمة مرور، استخدم إضافة الوكيل."
+      },
+      "enabled": {
+        "label": "تفعيل خادم API",
+        "description": "يسمح للتطبيقات الأخرى بالتحكم في التشغيل وقراءة الأغنية الحالية عبر HTTP وWebSocket."
+      },
+      "hostname": {
+        "description": "يقبل 127.0.0.1 الاتصالات من هذا الكمبيوتر فقط؛ بينما يقبل 0.0.0.0 الاتصالات من شبكتك أيضًا."
+      },
+      "authorizedClients": {
+        "label": "العملاء المصرح لهم",
+        "description": "معرفات العملاء التي يمكنها استخدام API. احذف واحدًا لإلغاء التصريح عنه."
+      },
+      "secret": {
+        "label": "سر الرمز المميز",
+        "description": "يُستخدم لتوقيع رموز الوصول؛ تغييره يؤدي إلى تسجيل خروج جميع العملاء. يتم إنشاؤه عند تركه فارغًا."
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "شريط المشغل",
+        "description": "يُجرّب \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 شريط مشغل جديدًا مع بعض المستخدمين. الشريط الذي لم يتم اختياره لك لا يزال يعمل، ولكن بدون أزرار الإعجاب: فهو يرسلها فقط للخيار الذي اختاره هو.",
+        "options": {
+          "": "خيار الموقع",
+          "classic": "كلاسيكي",
+          "new": "جديد"
+        }
+      },
+      "siteFlags": {
+        "label": "تجاوزات علامة الميزة",
+        "description": "علم واحد لكل إدخال، على شكل name=value. تحافظ القيم على نوعها: true أو false، أو رقم، أو نص، أو JSON للكائنات والقوائم. الأسماء غير المعروفة لا تؤثر في شيء.",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "يحصل إصدار بيتا على البناء المستمر من الفرع الرئيسي؛ بينما يحصل الإصدار المستقر على الإصدارات المرقمة."
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "يعيد تحويل روابط music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com إلى روابط عادية."
+      },
+      "stripSIFromSharedLinks": {
+        "description": "يزيل معامل التتبع الخاص بـ YTM من الروابط المنسوخة عبر مربع حوار المشاركة."
+      },
+      "forceSmtc": {
+        "description": "يستبدل جلسة الوسائط الخاصة بـ Chromium بعناصر التحكم الأصلية في نظام التشغيل للوسائط."
+      },
+      "useYtmIcons": {
+        "description": "تستخدم النافذة ورمز النظام الفني ورسومات «حول» شعار YTM بدلاً من شعار Pear Desktop."
+      },
+      "hideDislikeButton": {
+        "description": "شريط المشغل القديم فقط هو الذي يحتوي على خيار للإخفاء."
+      },
+      "hideVideoCaptions": {
+        "description": "يخفي زر الترجمة في المشغل؛ بينما تظل الترجمات المعروضة بالفعل ظاهرة."
+      },
+      "overrideUserAgent": {
+        "description": "أخبر \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 أن هذا متصفح Chrome وليس تطبيقًا مبنيًا على Electron. ستظل خدمة تسجيل الدخول من Google ترى التطبيق كما هو دائمًا."
+      },
+      "flags": {
+        "label": "واجهة \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 أخف وزنًا",
+        "description": "تعطّل عناصر التصميم الثقيلة والحركة وعرض القوائم في \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063. لكن إعداداتك الخاصة ذات الأولوية دائمًا."
+      },
+      "css": {
+        "label": "تعطيل الرسوم المتحركة وتعتيم الخلفية",
+        "description": "تُحقن ورقة أنماط تقلّص الرسوم المتحركة والانتقالات وتُعطّل تعتيم الخلفية في جميع أنحاء الواجهة."
+      },
+      "animations": {
+        "label": "تقليل عبء الرسوم المتحركة على الخيط الرئيسي",
+        "description": "توقف تشغيل رسوم التخطيط المتحركة التي يُشغّلها \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 على الخيط الرئيسي بمجرد بدئها."
+      },
+      "plugins": {
+        "label": "تخطّي الإضافات البصرية الثقيلة",
+        "description": "لا تُشغّل جزء العرض في الوضع المحيطي، أو شريط التنقل المعتم، أو أداة التصور. تظل إعداداتها محفوظة."
+      },
+      "showButton": {
+        "description": "أوقف هذا الخيار للحفاظ على شريط الجانبي نظيفًا؛ لا يزال خيار الإعدادات موجودًا ضمن الخيارات › الإعدادات وعبر Ctrl/Cmd+,."
+      },
+      "separateWindow": {
+        "description": "تفتح نافذة الإعدادات المستقلة بدلًا من اللوحة داخل التطبيق."
+      },
+      "removeBackdropBlur": {
+        "label": "إزالة ضبابية خلفية الإعدادات",
+        "description": "تعطّل الضبابية خلف لوحة إعدادات التطبيق أثناء فتحها. تظل تأثيرات الضبابية الأخرى في التطبيق تعمل."
+      },
+      "restartOnConfigChanges": {
+        "description": "يطبّق كل تغييرات الإعدادات دفعة واحدة عن طريق إعادة تشغيل التطبيق بدلاً من الانتظار حتى تفعل ذلك."
+      },
+      "visualQuality": {
+        "label": "تقييد التأثيرات البصرية",
+        "description": "يحدّ من توهج البيئة إلى 15 إطارًا في الثانية مع عينة أصغر، ومن جهاز التصور إلى 30 إطارًا في الثانية. تظل العناصر البصرية موجودة، ولكن بتفاصيل أقل."
+      },
+      "lightAdblock": {
+        "label": "حظر إعلانات خفيف",
+        "description": "يحافظ على حظر الشبكة الخاص بخاصية «عدم التتبع»، لكنه يتخطى إخفاء العناصر التجميلية التي تراقب DOM الصفحة."
+      },
+      "disableHeavyObservers": {
+        "label": "تخطي مراقبي DOM في الخلفية",
+        "description": "يعطّل المراقبات الدائمة التي تستخدمها عملية تنقية الروابط في مربع الحوار للمشاركة، وإبقاء إشعار عدم النشاط نشطًا، وعناصر قائمة السياق المخفية، والإغلاق التلقائي للإشعارات، وإغلاق النوافذ المنبثقة على الأجهزة المتعددة؛ تتوقف هذه الميزات عن العمل عند تفعيل هذا الخيار. ويظل تشغيل المحتوى في الخلفية محميًا في كلتا الحالتين."
+      },
+      "backgroundThrottle": {
+        "label": "تقييد الأداء عند الإخفاء",
+        "description": "يُبطئ مؤقتات الصفحة وإطارات الرسوم المتحركة أثناء إخفاء النافذة أو تصغيرها. وتُحدَّث عمليات التكامل في الخلفية بشكل أقل تكرارًا."
+      },
+      "ecoPolling": {
+        "label": "استطلاع مُخفَّف",
+        "description": "يتحقق من الصمت، وانحراف التلاشي المتقاطع، وحالة التشغيل، وقوائم الصفحة بشكل أقل تكرارًا. وقد تستغرق التغييرات وقتًا أطول قليلًا للاستجابة."
+      },
+      "noLiveThemeWatch": {
+        "label": "تحميل السمات عند بدء التشغيل فقط",
+        "description": "يتوقف عن مراقبة مجلد السمات بحثًا عن التعديلات؛ وتُطبَّق تغييرات السمات عند التشغيل التالي أو بعد اختيار سمة."
+      },
+      "aggressiveMemoryRelease": {
+        "label": "تحرير الذاكرة عند التصغير",
+        "description": "يُفرغ ذاكرة التخزين المؤقت للصور المفككة والخطوط الخاصة بالصفحة عند تصغير النافذة، وليس فقط عند إخفائها في منطقة الإشعارات."
+      },
+      "lowMemory": {
+        "label": "تلاشي متقاطع منخفض استهلاك الذاكرة",
+        "description": "لا يخزّن المسار التالي مؤقتًا في الذاكرة؛ وبدلًا من ذلك، يقوم بتدفق نهايته أثناء التلاشي المتقاطع. وقد يحدث تقطع عند الانتقال بين المسارات."
+      }
+    },
+    "sections-label": "أقسام الإعدادات",
+    "show-config": "عرض config.json",
+    "restart-plugin-hint": "يتم تطبيق التفعيل أو التعطيل بعد إعادة التشغيل",
+    "error-pill": "خطأ",
+    "configure": "تكوين {{name}}",
+    "enable": "تفعيل {{name}}",
+    "add": "إضافة",
+    "remove": "إزالة {{item}}",
+    "entry": "عنصر {{number}}",
+    "decrease": "تقليل {{label}}",
+    "increase": "زيادة {{label}}",
+    "shortcut-recording": "اضغط على المفاتيح…",
+    "shortcut-unset": "لم يتم التعيين",
+    "shortcut-hint": "انقر، ثم اضغط على مجموعة من المفاتيح. يمسح مفتاح Backspace، ويلغي مفتاح Escape.",
+    "open": "إعدادات Pear Desktop",
+    "open-hint": "إعدادات Pear Desktop (Ctrl+,)",
+    "api-server-status": "يستمع على {{address}} · وثائق API على {{address}}/swagger",
+    "blocks": {
+      "tray": "شريط النظام",
+      "title-bar": "شريط العنوان",
+      "api-server": "خادم API",
+      "updates": "تحديثات",
+      "configuration": "إعدادات التكوين",
+      "settings-menu": "قائمة الإعدادات"
+    },
+    "toggle-devtools": "تبديل أدوات المطور",
+    "language-sync": {
+      "label": "مزامنة اللغة",
+      "from": "من \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
+      "to": "إلى \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
+    },
+    "themes": {
+      "description": "المظاهر هي مجلدات في دليل المظاهر، يحتوي كل منها على ملف مظهر theme.json. اختر واحدًا هنا أو من خلال خيارات › المظهر.",
+      "empty": "لا توجد مجلدات مظاهر بعد. أنشئ واحدًا في مجلد المظاهر، أو استورد ملف CSS.",
+      "js-blocked": "تم حظر سكربت هذا المظهر حتى تسمح به. تعمل سكربتات المظاهر مع وصول كامل إلى التطبيق.",
+      "allow": "السماح بالسكربت",
+      "declined": "لم يُسمح بسكربت المظهر.",
+      "author": "بواسطة {{author}}",
+      "no-variables": "لا يحتوي لوحة ألوان هذا المظهر على أي متغيرات لتعديلها."
+    },
+    "plugin-categories": {
+      "playback": "تشغيل",
+      "audio": "الصوت",
+      "interface": "الواجهة",
+      "lyrics": "الكلمات",
+      "integrations": "التكاملات",
+      "system": "النظام",
+      "other": "أخرى"
+    },
+    "boot-failed": {
+      "title": "فشل تحميل الإعدادات",
+      "message": "تعذر بدء نافذة الإعدادات: {{error}}",
+      "reload": "إعادة التحميل"
+    },
+    "audio-device": {
+      "system-default": "الإعداد الافتراضي للنظام",
+      "unnamed": "الإخراج {{number}}",
+      "refresh": "تحديث الأجهزة"
     }
   }
 }

@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "Плагины толорор кыаҕа суох {{pluginName}}::{{contextName}}",
-        "executed-at-ms": "Плагин {{pluginName}}::{{contextName}} толоруллубут {{ms}}мс",
-        "initialize-failed": "\"{{pluginName}}\" плагины инициализациялааһын кыаллыбата",
-        "load-all": "Плагиннары загрузкалыбыт",
-        "load-failed": "\"{{pluginName}}\" плагины загрузката кыаллыбата",
-        "loaded": "\"{{pluginName}}\" плагин загрузкаланна",
-        "unload-failed": "\"{{pluginName}}\" плагины туоратыы кыаллыбата",
-        "unloaded": "\"{{pluginName}}\" плагин туоратылынна"
-      }
-    }
-  },
   "language": {
     "code": "sah",
     "local-name": "Саха тыла",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "Загрузка түмүктэннэ. DevTools аһылынна"
-      },
-      "i18n": {
-        "loaded": "i18n загрузкаланна"
-      },
-      "second-instance": {
-        "receive-command": "Протоколунан хамаанда кэллэ: \"{{command}}\""
-      },
-      "theme": {
-        "css-file-not-found": "CSS билэ \"{{cssFile}}\" суох, аахпакка түһэрэбит"
-      },
       "unresponsive": {
         "details": "Эппиэттэммэт алҕас!\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "App кээһин ыраастыыбыт"
-      },
-      "window": {
-        "tried-to-render-offscreen": "Түннүк экраан таһыгар көстө сатаата, түннүкКээмэйэ={{windowSize}}, экраанКээмэйэ={{displaySize}}, миэстэтэ={{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "Кэлин",
           "restart-now": "Билигин Саҥаттан Саҕалаа"
-        },
-        "detail": "\"{{pluginName}}\" плагин үлэлииргэ саҥаттан саҕалааһыны ирдиир",
-        "message": "\"{{pluginName}}\" саҥаттан саҕаланыахтаах",
-        "title": "Саҥаттан Саҕалыыр Наадалаах"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "Табыллыбатахха бырастыы гыныҥ! Бука диэн, тугу гынаргын тал:",
         "message": "Приложение эппиэттэммэт",
-        "title": "Түннүк Эппиэттэммэт",
-        "details": "Төрүөтэ: {{error}}"
+        "title": "Түннүк Эппиэттэммэт"
       },
       "update-available": {
         "buttons": {
           "disable": "Саҥардыылары Араар",
-          "download": "Хачайдаа",
-          "ok": "Сөп"
+          "ok": "Сөп",
+          "install": "Хачайдаан туруор",
+          "release": "Бүтэрэллэни көр"
         },
         "detail": "Саҥа версия тахсыбыт, мантан хачайдыахха сөп {{downloadLink}}",
         "message": "Саҥа версия тахсыбыт",
@@ -98,6 +63,24 @@
         "detail": "Төннүү сорох туруоруулары сброска түһэриэн сөп: саҥа версияттан эргэ версияҕа көһөргө миграциялар үлэлээбэттэр уонна саҥа туруоруулар ааҕыллыбат буолуохтарын сөп.",
         "confirm": "Тогтуун версияҕа көс",
         "cancel": "Көтүр"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "Билигин хаттаан ыыт",
+          "later": "Кэлин"
+        },
+        "title": "Саҥардыы хачайдаммыт",
+        "message": "{{version}} версията хачайдаммыт.",
+        "detail": "Саҥардыыны туруорарга приложениены хаттаан ыыт."
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "OK",
+          "release": "Бүтэрэллэни көр"
+        },
+        "title": "Саҥардыыны хачайдыырга сатаммат",
+        "message": "Саҥардыыны хачайдыырга сатаммат.",
+        "detail": "Саҥардыыны GitHub бүтэрэллэни сириттэн бэйэҥ хачайдыаххын сөп."
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "Төнүн",
           "go-forward": "Иннигэр бар",
           "quit": "Тахсыы",
-          "restart": "App-ы Саҥаттан Саҕалаа",
-          "open-settings": "Туруоруулары арый"
+          "restart": "App-ы Саҥаттан Саҕалаа"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "Proxy-ны туруор",
                 "prompt": {
-                  "label": "Proxy аадырыһын киллэр: (араарарга кураанаҕынан хааллар)",
-                  "placeholder": "Холобур: SOCKS5://127.0.0.1:9999",
-                  "title": "Proxy-ны туруор"
+                  "placeholder": "Холобур: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "DevTools-у Арый/Сап",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "Куруук Үрдүгэр",
-          "auto-update": "Бэйэтинэн Саҥардыныы",
           "hide-menu": {
-            "dialog": {
-              "message": "Меню аныгыскы саҕаланыыга кистэнэр, көрдөрөргө [Alt] баттаа (эбэтэр app-иһинээҕи меню буоллаҕына [`])",
-              "title": "Менюну Кистээһин Холбонно"
-            },
             "label": "Менюну Кистээ"
           },
           "language": {
-            "dialog": {
-              "message": "Тыл саҥаттан саҕалаатахха уларыйыа",
-              "title": "Тыл Уларыйда"
-            },
-            "label": "Тыл",
-            "submenu": {
-              "to-help-translate": "Тылбааска көмөлөһүөххүн баҕараҕын? Манна баттаа",
-              "sync": {
-                "label": "Тылы синхроннаа",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065-тан",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065-ка"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "Тыл уларытыллыбата",
-                    "message": "Тыл эбэтэр локаль аппка өссө суох."
-                  }
-                }
-              }
-            }
+            "label": "Тыл"
           },
           "resume-on-start": "App саҕаланнаҕына тиһэх ырыаны салҕаа",
           "single-instance-lock": "Биирдии Экземпляры Тут",
@@ -175,24 +130,11 @@
             "label": "Саҕалыыр страница",
             "unset": "Туруоруллубатах"
           },
-          "tray": {
-            "label": "Трей",
-            "submenu": {
-              "disabled": "Араарыллыбыт",
-              "enabled-and-hide-app": "Холбонно уонна app-ы кистээ",
-              "enabled-and-show-app": "Холбонно уонна app-ы көрдөр",
-              "play-pause-on-click": "Баттаатахха Оонньоо/Тохтоо",
-              "move-to-current-desktop": "Көстүүгэ билиҥҥи виртуальнай рабочай остуолга көһөр",
-              "force-white-icons": "Бел иконаларын күч менен колдонуу"
-            }
-          },
           "visual-tweaks": {
-            "label": "Визуальнай Туруоруулар",
             "submenu": {
               "custom-window-title": {
                 "label": "Бэйэ түннүк аата",
                 "prompt": {
-                  "label": "Бэйэ түннүк аатын киллэр: (араарарга кураанаҕынан хааллар)",
                   "placeholder": "Холобур: {{applicationName}}"
                 }
               },
@@ -205,14 +147,6 @@
               },
               "remove-upgrade-button": "Туруорууну үрдэтии тимэҕин сот",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Тохтот",
-                    "remove": "Сот"
-                  },
-                  "remove-theme": "Бэйэ тиэмэҕин соторго кырдьыктааххыный?",
-                  "remove-theme-message": "Бу бэйэ тиэмэни сотуо"
-                },
                 "label": "Тиэмэ",
                 "submenu": {
                   "import-css-file": "Бэйэ CSS билэтин киллэр",
@@ -221,7 +155,6 @@
                     "label": "Өҥнөр"
                   },
                   "presets": {
-                    "label": "Бэлэмнэр",
                     "default": "Стандарт",
                     "custom": "Бэйэ"
                   },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "Саҥардыылар",
-            "check": "Саҥардыылары көр",
             "auto-update": "Саҥардыылары аптамааттык көр",
             "channel": {
               "label": "Саҥардыы канала",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "Үллэстэр сигэлэр",
             "submenu": {
               "strip-music": "'music.' сот",
               "strip-si": "'&si=' сот"
             }
-          }
+          },
+          "keep-shuffle": "Шеффлүгү тутуһ",
+          "settings": "Тэриллиилэр"
         }
       },
       "plugins": {
-        "enabled": "Холбоммут",
-        "label": "Плагиннар",
-        "new": "САҤА"
+        "label": "Плагиннар"
       },
       "view": {
         "label": "Көстүү",
@@ -282,7 +212,8 @@
       "like": "Sah",
       "dislike": "Хоб",
       "unlike": "Atas",
-      "undislike": "Сөбүлээбэти төнүн"
+      "undislike": "Сөбүлээбэти төнүн",
+      "hide": "Түннүгү кистээ"
     },
     "themes": {
       "consent": {
@@ -292,35 +223,26 @@
         "allow": "Бу теманы үлэлэт",
         "cancel": "Көтүр"
       }
+    },
+    "error-page": {
+      "message": "{{applicationName}}-ы киллэрэр кыаллыбат… Интернет быстыбыт дуо?",
+      "retry": "Хаттаан көр"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Реклама оонньуур буоллаҕына дорҕоону араарар уонна оонньуур түргэнин 16x-ка туруорар",
-      "name": "Реклама Түргэтэ"
-    },
-    "adblocker": {
-      "description": "Бары рекламалары уонна трекингнэри бүөлээ",
-      "menu": {
-        "blocker": "Бүөлүүр"
-      },
-      "name": "Реклама Бүөлээччи"
-    },
     "album-actions": {
       "description": "Undislike, Dislike, Like, Unlike тимэхтэрин эбэр, плейлист эбэтэр альбом бары ырыаларыгар туһанарга",
-      "name": "Альбом Дьайыылара"
+      "name": "Альбом Дьайыылара",
+      "like": "Барытын сөбүлээ",
+      "unlike": "Бары сөбүлээһини сот",
+      "dislike": "Барытын сөбүлээбэ",
+      "undislike": "Барыта сөбүлээбэт буолууну сот",
+      "progress": "{{action}} ({{pending}} — {{total}}-тан)",
+      "loading": "Толору испииһэги киллэрэбин… ({{loaded}} трек)",
+      "too-long": "Испииһэк толору киллэриигэ наһаа уһун. Бүтүүтүгэр диэри көһөрөн, хос тургут."
     },
     "album-color-theme": {
       "description": "Альбом өҥүн палитратыгар олоҕурбут динамикалаах тиэмэни уонна визуальнай эффектэри туруорар",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "Өҥ холбуутун кээмэйэ",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "Seekbar тиэмэлээһинин холбоо"
-      },
       "name": "Альбом Өҥүн Тиэмэтэ",
       "settings": {
         "ratio": {
@@ -329,62 +251,124 @@
         "enableSeekbar": {
           "label": "Seekbar тиэмэлээһинин холбоо"
         }
+      },
+      "menu": {
+        "open": "Альбом өҥө тиэмэтэ…"
       }
     },
     "ambient-mode": {
       "description": "Видеоттан сымнаҕас өҥнөрү экран кэтэҕэр түһэрэн, сырдатыы эффектын туруорар",
+      "name": "Ambient Режим",
       "menu": {
-        "blur-amount": {
-          "label": "Киирии кээмэйэ",
-          "submenu": {
-            "pixels": "{{blurAmount}} пиксел"
-          }
-        },
-        "buffer": {
-          "label": "Буфер",
-          "submenu": {
-            "buffer": "буфер"
-          }
-        },
-        "opacity": {
-          "label": "Сырдыга-хараҥата",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "Амбиент режимин туруоруулара"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "Көһүү сымнаҕастыга",
+          "description": "Туттуу видеоны хас кэм иһигэр батыһарын."
         },
         "quality": {
-          "label": "Хаачыстыба",
-          "submenu": {
-            "pixels": "{{quality}} пиксел"
-          }
+          "label": "Хаачыстыба"
         },
         "size": {
-          "label": "Кээмэй",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "Кээмэй"
+        },
+        "buffer": {
+          "label": "Кадр чаастотата"
+        },
+        "opacity": {
+          "label": "Хаһаҕас буолуу"
+        },
+        "blur": {
+          "label": "Болҕомтолоохтук"
+        },
+        "fullscreen": {
+          "label": "Түннүкү толору",
+          "description": "Видео туттуута плеер сирэйин бүтүннүү бүрүөҕү."
+        },
+        "extendSidebar": {
+          "label": "Сайдбары туора таһаар",
+          "description": "Туттуу сайдбар аттыгар буолбакка, аннынан барар, сайдбар фонун суох гынар."
+        },
+        "style": {
+          "label": "Стил",
+          "description": "Амбиент сырдык хайдах уруһуйданарын тал.",
+          "options": {
+            "standard": "Стандартнай",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "Көһүү сымнаҕаһа",
-          "submenu": {
-            "during": "{{interpolationTime}} с устата"
+        "barDetection": {
+          "label": "Хара тасмалары учуоттамат",
+          "description": "Ambilight-ы уруһуйдуу кэмҥэ хара letterbox уонна pillarbox тасмаларын туораан кэбиһэр."
+        },
+        "brightness": {
+          "label": "Яркость"
+        },
+        "contrast": {
+          "label": "Контраст"
+        },
+        "saturation": {
+          "label": "Тутуу"
+        },
+        "theme": {
+          "label": "Тема",
+          "description": "Сирэйи ааҕарга сөп буоларын хааччыйар туһугар Ambilight үрдүнэн халыҥнанар тус.",
+          "options": {
+            "auto": "Автомат",
+            "light": "Үҥкүү",
+            "dark": "Хараҥа"
           }
         },
-        "use-fullscreen": {
-          "label": "Толору экрааны туһаныы"
+        "dimming": {
+          "label": "Хараҥалааһын",
+          "description": "Тема туса Ambilight-ы хайдах күүскэ бүрүүрэ."
+        },
+        "fadeStart": {
+          "label": "Сүтэн барыы саҕаланыыта",
+          "description": "Ambilight сирэй кытылларыгар хайдах сүтэн барарын саҕаланыыта (100%: сүтүк суох)."
+        },
+        "fadeCurve": {
+          "label": "Сүтэн барыы ийриитэ",
+          "description": "Сирэй кытылларыгар сүтэн барыы формата."
+        },
+        "fadeIn": {
+          "label": "Киирэн кэлэр кэмэ"
+        },
+        "sync": {
+          "label": "Синхронизация",
+          "description": "Декодировкаламмыт: биир таймер. Экраан: экраан саҥардыыта. Видео: видео бэйэтин кадр callback-тара.",
+          "options": {
+            "decoded": "Декодта",
+            "display": "Көрдөр",
+            "video": "Видео"
+          }
+        },
+        "energySaver": {
+          "label": "Хамсаабат видеоларга энергияны харыстаа",
+          "description": "Видео кадры уларыйбатахха, хаттаан уруһуйдууну тохтотор."
         }
-      },
-      "name": "Ambient Режим"
+      }
     },
     "amuse": {
       "description": "6K Labs оҥорбут Amuse widget-ка {{applicationName}} өйөбүлүн эбэр",
       "name": "Amuse",
       "response": {
         "query": "Amuse API сервера үлэлии турар. GET /query ырыа информациятын ыларга."
+      },
+      "settings": {
+        "port": {
+          "label": "Порт",
+          "description": "Amuse 9863-ү кэтэһэр."
+        },
+        "hostname": {
+          "label": "Истиэх адрест",
+          "description": "127.0.0.1 — бу компьютерга эрэ. Босхо эбэтэр 0.0.0.0 бары адрестэн истэр, pear-desktop эмиэ маннык эйэ.",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "api-server": {
-      "description": "Оонньооччуну салайарга API сервер эбэр",
       "dialog": {
         "request": {
           "buttons": {
@@ -392,7 +376,8 @@
             "deny": "Бобуу"
           },
           "message": "{{ID}} ({{origin}}) API-га киириини көҥүллүүгүн?",
-          "title": "API авторизация көрдөбүлэ"
+          "title": "API авторизация көрдөбүлэ",
+          "detail": "API-сервер туруорууларыгар киириини тохтотуоххун сөп."
         }
       },
       "menu": {
@@ -411,17 +396,14 @@
           "label": "Хост аата"
         },
         "https": {
-          "label": "HTTPS & Сертификаттар",
           "submenu": {
             "cert": {
-              "dialogTitle": "HTTPS сертификат билэтин тал",
               "label": "Сертификат билэтэ (.crt/.pem)"
             },
             "enable-https": {
               "label": "HTTPS-ы холбоо"
             },
             "key": {
-              "dialogTitle": "HTTPS кистэлэҥ күлүүс билэтин тал",
               "label": "Кистэлэҥ күлүүс билэтэ (.key/.pem)"
             }
           }
@@ -433,76 +415,88 @@
           "label": "MCP сервер",
           "description": "v2 API-ны /mcp-ка MCP инструменнар быһыытынан биэрэр. API атын чааһын кытта биир аутентификацияны туһанар."
         }
-      },
-      "name": "API Сервер [Beta]",
-      "prompt": {
-        "hostname": {
-          "label": "API серверга хост аатын киллэр (холобур 0.0.0.0):",
-          "title": "Хост аата"
-        },
-        "port": {
-          "label": "API сервер пордун киллэр:",
-          "title": "Порт"
-        }
-      },
-      "settings": {
-        "choose-file": "Файл тал…"
       }
     },
     "audio-compressor": {
       "description": "Дорҕооҥҥо компрессияны туруорар (сигнал саамай күүстээх чаастарын дорҕоонун намтатар, саамай кыратын үрдэтэр)",
       "name": "Дорҕоон Компрессора",
       "menu": {
-        "auto-track-gain": "Трек тыаһын аптамааттык көтөҕ (намыһах тыастаах тректары күүһүрт)",
-        "maximum-gain": {
-          "label": "Саамай улахан күүһүрдүү"
+        "auto-track-gain": "Трек тыаһын аптамааттык көтөҕ (намыһах тыастаах тректары күүһүрт)"
+      },
+      "settings": {
+        "threshold": {
+          "label": "Түбэ"
+        },
+        "ratio": {
+          "label": "Сыһыан"
+        },
+        "knee": {
+          "label": "Тоҥ"
+        },
+        "attack": {
+          "label": "Киирии"
+        },
+        "release": {
+          "label": "Босхолонуу"
+        },
+        "autoTrackGain": {
+          "label": "Трек күүһүн тэҥнээ",
+          "description": "Компрессия кэнниттэн YTM бэлиэтээбит күүһүнэн тыныч ырыалары күүһүрдэр."
+        },
+        "maxTrackGainDb": {
+          "label": "Күүһүрдүү үрдүк кыраадыһа",
+          "description": "Ырыаны бу кыраадыстан ордук хаһан да күүһүрдүмэ."
         }
       }
     },
     "auth-proxy-adapter": {
       "description": "Авторизациялаах proxy сервистэри туһанарга өйөбүл",
-      "menu": {
-        "disable": "Proxy Адаптеры Араар",
-        "enable": "Proxy Адаптеры Холбоо",
-        "hostname": {
-          "label": "Хост аата"
-        },
-        "port": {
-          "label": "Порт"
-        }
-      },
       "name": "Auth Proxy Адаптер",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "Прокси-адрест",
+          "description": "http://, https://, socks4:// эбэтэр socks5://. Кириини да адрестэн кытта ситимнээн киллэриэххэ сөп.",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "Аатын"
+        },
+        "password": {
+          "label": "Паролун"
+        },
+        "bypass": {
+          "label": "Байпас тиһилигэ",
+          "description": "Түз холбонуур, комаҕа араарыллыбыт хостар. <local> диэн localhost курдук судургу хост ааттарын бэлиэтиир.",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "label": "Локальнай proxy серверга хост аатын киллэр (саҥаттан саҕалыыр наада):",
-          "title": "Proxy Хост Аата"
+          "label": "Адаптер адрессэ",
+          "description": "Chromium SOCKS-проксиларга киирэн кыайбат, онон Pear Desktop маны оҥорор локальнай адаптеры үлэлэтэр. Кини манна истибит."
         },
         "port": {
-          "label": "Локальнай proxy сервер пордун киллэр (саҥаттан саҕалыыр наада):",
-          "title": "Proxy Порт"
+          "label": "Адаптер порта",
+          "description": "0 диэн босхо порту талар."
         }
       }
     },
     "blur-nav-bar": {
       "description": "Навигация панелын көстүмтүө уонна киирбит гынар",
-      "name": "Навигация Панелын Кирдэрии"
-    },
-    "bypass-age-restrictions": {
-      "description": "Music Player сааһы бэрэбиэркэлиирин аһар",
-      "name": "Саас Хааччахтарын Аһар"
+      "name": "Навигация Панелын Кирдэрии",
+      "settings": {
+        "blur": {
+          "label": "Блура радиуһа"
+        },
+        "opacity": {
+          "label": "Фонун мөлтөхтүгэ"
+        }
+      }
     },
     "captions-selector": {
       "description": "{{applicationName}} дорҕоон тректарыгар тиитри талар",
-      "menu": {
-        "autoload": "Бүтэһик туттуллубут тиитри бэйэтинэн тал",
-        "disable-captions": "Көннөрүтүнэн тиитрэ суох"
-      },
       "name": "Тиитр Талыыта",
       "prompt": {
         "selector": {
-          "label": "Билиҥҥи тиитр тыла: {{language}}",
-          "none": "Суох",
-          "title": "Тиитр тылын тал"
+          "none": "Суох"
         }
       },
       "templates": {
@@ -515,69 +509,71 @@
       },
       "settings": {
         "autoload": {
-          "label": "Бүтэһик туттуллубут тиитри бэйэтинэн тал"
+          "label": "Бүтэһик туттуллубут тиитри бэйэтинэн тал",
+          "description": "Субтитрдээх хас биирдии треэккэ талыллыбыт тылы холбонор."
         },
         "disableCaptions": {
           "label": "Көннөрүтүнэн тиитрэ суох"
+        },
+        "lastCaptionsCode": {
+          "label": "Талыллыбыт тыл",
+          "description": "Тыл кода, субтитры таллахха өйдөнөн хаалар.",
+          "placeholder": "en"
         }
-      }
+      },
+      "menu": {
+        "settings": "Субтитр туруоруулара"
+      },
+      "heading": "Субтитр"
     },
     "clock": {
       "description": "Навигация панелыгар чаһы эбэр",
-      "menu": {
-        "format": {
-          "24-hour-format": "24-Чаастаах Формат",
-          "display-seconds": "Сөкүүндэлэри көрдөр",
-          "label": "Формат"
-        }
-      },
       "name": "Чаһы",
       "settings": {
-        "hour-12": "12 чаастаах формааты туһан",
         "displaySeconds": {
           "label": "Сөкүүндэлэри көрдөр"
         },
         "hour12": {
           "label": "12 чаастаах формааты туһан"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "Секундалары кыбыллыбыт-кыбыллыбатах оҥорор",
+        "toggle-24-hour-format": "24 чаас форматын кытта-суох туттуу"
       }
-    },
-    "compact-sidebar": {
-      "description": "Хаптал панели куруук компактнай режимҥэ тут",
-      "name": "Компактнай Хаптал Панель"
     },
     "crossfade": {
       "description": "Ырыалар ыккардыларыгар плавнай көһүү",
-      "menu": {
-        "advanced": "Кэҥэтиллибит"
-      },
       "name": "Кроссфейд [Бета]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "Киирии уһуна (мс)",
-            "fade-out-duration": "Тахсыы уһуна (мс)",
-            "fade-scaling": {
-              "label": "Көһүү масштаба",
-              "linear": "Линейнай",
-              "logarithmic": "Логарифмическай",
-              "equal-power": "Тэҥ кыах"
-            },
-            "seconds-before-end": "Бүтүөн N сөкүүндэ иннинэ көһүү"
-          },
-          "title": "Crossfade туруоруулара"
-        }
+      "menu": {
+        "options": "Хаста-хаста уларыйыы талбылара"
       },
       "settings": {
-        "fade-in": "Киирии fade",
-        "fade-out": "Таһаарыы fade",
-        "seconds-before-end": "Бүтүөн иннинэ саҕалаа",
-        "fade-scaling": "Fade масштаба",
-        "scaling": {
-          "linear": "Линейнэй",
-          "logarithmic": "Логарифмическай"
+        "fadeInDuration": {
+          "label": "Хаста киирии"
         },
-        "seconds-before-end-description": "Трек бүтүөн инниттэн атын трекка crossfade саҕаланар секундалара"
+        "fadeOutDuration": {
+          "label": "Хаста тахсыы"
+        },
+        "secondsBeforeEnd": {
+          "label": "Аныгы ырыаҕа көһөр",
+          "description": "Бүтүүтүн иннинэ секундалар; аныгы ырыаҕа онно көһөрүллэр."
+        },
+        "fadeScaling": {
+          "label": "Хаста ийрилинэр линията",
+          "options": {
+            "linear": "Линейнай",
+            "logarithmic": "Логарифмическай (тиилэр тэҥ)",
+            "equalPower": "Тэҥ күүстээх (ырыалар икки ардыларыгар түһүү суох)"
+          }
+        },
+        "dynamicRange": {
+          "label": "Логарифмическай диапазон"
+        },
+        "streamUrlOnly": {
+          "label": "Стрим URL-ын куруук туттун",
+          "description": "Бүтүн ырыаны өйгө хаһан да хачайдаама. Ол оннугар браузер стриминэн истиэр. Саҥа хачайдаммыт ырыаларга дьайар."
+        }
       }
     },
     "custom-output-device": {
@@ -588,8 +584,25 @@
       "name": "Анал Тахсыы Тэрилэ",
       "prompt": {
         "device-selector": {
-          "label": "Туттуллар тахсыы медиа тэрилин тал",
           "title": "Тахсыы Тэрилин Тал"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "Плеер панелыгар тэрил талар"
+        },
+        "output": {
+          "label": "Тахсыы тэрилэ",
+          "description": "Тэрил аата; плеер панелыгар баар динамик тимэҕиттэн биирин тал. Босхо хаалларыллыбыт буоллаҕына, системаның стандартнай тэрилэ туттуллар.",
+          "placeholder": "Системаның стандартнай тэрилэ"
+        }
+      },
+      "system-default": "Системаның стандартнай тэрилэ",
+      "unnamed-output": "Тахсыы {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "Тахсыы тэрилэ тал…",
+          "description": "Плеер панелиттэн тэриллэр испииһэгин арыйар."
         }
       }
     },
@@ -601,27 +614,20 @@
       "name": "Бэйэтинэн Оонньоону Араар",
       "settings": {
         "applyOnce": {
-          "label": "Саҕаланыыга эрэ үлэлиир"
+          "label": "Саҕаланыыга эрэ үлэлиир",
+          "description": "Приложение саҕаланнаҕына бастакы трек эрэ тохтот, онтон үксүн курдук оонньот."
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "Холбоммут ситимнээх туругунан холбоно сатаабыт",
         "connected": "Discord-ка холбонно",
         "disconnected": "Discord-тан арахсылынна"
       },
       "description": "Rich Presence көмөтүнэн доҕотторгор тугу истэргин көрдөр",
       "menu": {
-        "auto-reconnect": "Бэйэтинэн хат холбоо",
         "clear-activity": "Дьайыыны ыраастаа",
-        "clear-activity-after-timeout": "Таймаут кэнниттэн дьайыыны ыраастаа",
-        "connected": "Холбоммут",
-        "disconnected": "Арахсыбыт",
-        "hide-duration-left": "Хаалбыт кэми кистээ",
-        "hide-github-button": "GitHub сигэтин тимэҕин кистээ",
         "play-on-application": "{{applicationName}}-ка оонньоо",
-        "set-inactivity-timeout": "Тохтооһун таймаутун туруор",
         "set-status-display-type": {
           "label": "Статус текста",
           "submenu": {
@@ -632,12 +638,6 @@
         }
       },
       "name": "Discord Rich Presence",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "Тохтооһун таймаутун сөкүүндэнэн киллэр:",
-          "title": "Тохтооһун таймаутун туруор"
-        }
-      },
       "settings": {
         "auto-reconnect": "Аптамааттык холбон",
         "activity-timeout-enabled": "Паузаҕа статусу ыраастаа",
@@ -645,10 +645,12 @@
         "hide-github-button": "“View on GitHub” тимэҕи кистээ",
         "hide-duration-left": "Хаалбыт кэми кистээ",
         "autoReconnect": {
-          "label": "Аптамааттык холбон"
+          "label": "Аптамааттык холбон",
+          "description": "Discord саҕаланнаҕына эбэтэр хат саҕаланнаҕына, бэйэтэ хос холбонор."
         },
         "activityTimeoutEnabled": {
-          "label": "Паузаҕа статусу ыраастаа"
+          "label": "Паузаҕа статусу ыраастаа",
+          "description": "Оонньуу тохтообутунан хааллаҕына, дьайыыны сот."
         },
         "activityTimeoutSeconds": {
           "label": "Ыраастаа иннинэ"
@@ -668,104 +670,436 @@
             "name": "{{applicationName}} истэр",
             "state": "{artist} истэр",
             "details": "{song title} истэр"
+          },
+          "description": "Дьайыы көрүҥүттэн кэннэ чилиэннэр испииһэгэр туруккуҥ хайдах көстөрө."
+        },
+        "activityType": {
+          "label": "Дьайыы көрүҥэ",
+          "options": {
+            "listening": "Истэбин",
+            "playing": "Оонньуубун",
+            "watching": "Көрөбүн"
           }
+        },
+        "hideWhenPaused": {
+          "label": "Тохтообут кэмҥэ кистээ"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "Дьайыыны ыраастаа"
+          "label": "Дьайыыны ыраастаа",
+          "description": "Аныгыскы трекка диэри эбэтэр оонньуу хат саҕаланарыгар диэри дьайыыны сот."
+        },
+        "connect": {
+          "label": "Холбон",
+          "description": "Аныгыскы хос холбоһууну кэтэспэккэ, билигин Discord-ка холбон."
         }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "Сөп"
-            },
-            "message": "Argh! Maaf, unduhan gagal…",
-            "title": "Хачайдыырга алҕас!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "Сөп"
-            },
-            "detail": "({{playlistSize}} ырыалар)",
-            "message": "{{playlistTitle}} плейлисты хачайдааһын",
-            "title": "Хачайдааһын саҕаланна"
-          }
-        },
         "feedback": {
-          "conversion-progress": "Конвертация: {{percent}}%",
-          "converting": "Конвертациялааһын…",
-          "done": "Бэлэм: {{filePath}}",
-          "download-info": "{{artist}} - {{title}} [{{videoId}} хачайданыыта",
-          "download-progress": "Хачайдааһын: {{percent}}%",
-          "downloading": "Хачайдааһын…",
-          "downloading-counter": "{{current}}/{{total}} хачайданыыта…",
-          "downloading-playlist": "\"{{playlistTitle}}\" плейлисты хачайданыыта - {{playlistSize}} ырыалар ({{playlistId}})",
-          "error-while-downloading": "\"{{author}} - {{title}}\" хачайдыырга алҕас: {{error}}",
           "folder-already-exists": "{{playlistFolder}} паапката ханнык эрэ баар",
-          "getting-playlist-info": "Плейлист информациятын ылыы…",
-          "loading": "Загрузка…",
-          "playlist-has-only-one-song": "Плейлист биир эрэ ырыалаах, быһаччы хачайданыыта",
-          "playlist-id-not-found": "Плейлист ID көстүбэтэ",
           "playlist-is-empty": "Плейлист кураанах",
-          "playlist-is-mix-or-private": "Плейлист информациятын ыларга алҕас: кистэлэҥ эбэтэр \"Mixed for you\" плейлист буолбатын тургут\n\n{{error}}",
-          "preparing-file": "Билэни бэлэмнээһин…",
-          "saving": "Бигэргэтии…",
-          "trying-to-get-playlist-id": "Плейлист ID-тын ыла сатааһын: {{playlistId}}",
-          "video-id-not-found": "Видео көстүбэтэ",
-          "writing-id3": "ID3 тиэктэрин суруйуу…",
           "ffmpeg-missing": "FFmpeg булуллубата. Бу форматка хачайдыыр туһугар FFmpeg туруоран, `ffmpeg` PATH-ка баарын хааччый."
         }
       },
       "description": "MP3 / төрүт дорҕоону интерфейстэн быһа хачайдыыр",
       "menu": {
-        "choose-download-folder": "Хачайдыыр паапканы тал",
-        "download-finish-settings": {
-          "label": "Бүппүтүгэр хачайдаа",
-          "prompt": {
-            "last-percent": "X бырыһыан кэнниттэн",
-            "last-seconds": "Тиһэх x сөкүүндэ",
-            "title": "Хаһан хачайдыыргы туруор"
-          },
-          "submenu": {
-            "advanced": "Кэҥэтиллибит",
-            "enabled": "Холбоммут",
-            "mode": "Кэм режимэ",
-            "percent": "Бырыһыан",
-            "seconds": "Сөкүүндэ"
-          }
-        },
         "download-playlist": "Плейлисты хачайдаа",
-        "presets": "Бэлэмнэри",
-        "skip-existing": "Баар билэлэри көтүт"
+        "download-album": "Альбомы хачайдаа"
       },
       "name": "Хачайдааччы",
-      "renderer": {
-        "can-not-update-progress": "Прогрессы саҥардар кыаллыбат"
-      },
       "templates": {
         "button": "Хачайдаа"
       },
       "settings": {
-        "finish-folder": "Бүппүт хачайдыылар папкалара",
-        "finish-folder-description": "Үөһээ хачайдыыр папканы туһанарга босхо хааллар"
+        "format": {
+          "label": "Формат",
+          "options": {
+            "mp3": "MP3 (энэ көҥүллэһэр)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (кээмэйинэн саамай үрдүк хаачыстыба)",
+            "source": "Стрим курдук (уларытыы суох)",
+            "custom": "Бэйэҥ талбыт"
+          }
+        },
+        "template": {
+          "label": "Файл аата",
+          "description": "yt-dlp тахсыытын шаблона, холобур: %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "Альбомнар уонна плейлистар бэйэлэрин папкаларыгар угуу"
+        },
+        "skipExisting": {
+          "label": "Урукку хачайдаммыт ырыалары хааллар"
+        },
+        "squareCover": {
+          "label": "Обложканы квадратнай оҥор"
+        },
+        "autoDownload": {
+          "label": "Мин истэр барытым хачайдаа",
+          "description": "Хас биирдии ырыаны бүтүөн иннинэ кыра кэм хааллаҕына харайар."
+        },
+        "autoDownloadSeconds": {
+          "label": "…бүтүөн иннинэ маннык уһун кэм хааллаҕына"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "yt-dlp программатын суолата.",
+          "placeholder": "Автоматтыктык булулунна"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "ffmpeg эбэтэр кини паакатын суолата; yt-dlp-га тыаһы уларытарга бу наада.",
+          "placeholder": "Автоматтыктык булулунна"
+        },
+        "downloadFolder": {
+          "label": "Хачайдааһын пааката",
+          "description": "pear-desktop курдук, бэйэҥ Хачайдааһын паакатыгар туһаныаххын баҕардаххына, босхо хааллар.",
+          "placeholder": "Хачайдааһыннар"
+        },
+        "playlistMaxItems": {
+          "label": "Биир плейлистка ылыллар ырыалар ахсаана",
+          "description": "0 диэн хааччах суох диэн тыл."
+        },
+        "autoDownloadMode": {
+          "label": "Хас",
+          "options": {
+            "seconds": "Бүтүүтэ чугаһаатаҕына",
+            "percent": "Биирдэ сорҕото иһиллибитин кэннэ"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…бу кээмэй иһиллибитин кэннэ"
+        },
+        "autoDownloadFolder": {
+          "label": "Бу паакат",
+          "description": "Хачайдааһын паакатын туһаныаххын баҕардаххына, босхо хааллар.",
+          "placeholder": "Хачайдааһын пааката"
+        },
+        "customArgs": {
+          "label": "ffmpeg аргументтара",
+          "description": "Уларытыы кэмигэр ffmpeg-ҥа биэриллэр, холобур: -b:a 320k.",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "Кэҥэтэр",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis эбэтэр wav; босхо хааллардахха, стрим форматын уларыппат.",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "Мин аккаунтымнан хачайдаа",
+          "description": "pear-desktop курдук, хачайдааһын тус бэйэ плейлистарыгар, сөбүлэннэриллибит ырыаларга уонна саас быһыытынан хааччахтаммыт ырыаларга тиийэр кыах биэрэр."
+        },
+        "engine": {
+          "label": "Хачайдаа",
+          "description": "Иһигэр тутуллубут хачайдааччыга атын программа наадата суох; yt-dlp ылбат ырыалары бэйэтэ ылар. Custom формат куруук yt-dlp-ны туһанар.",
+          "options": {
+            "auto": "Бастатан иһигэр тутуллубут, онтон yt-dlp",
+            "yt-dlp": "Тэҥэ yt-dlp эрэ"
+          }
+        },
+        "lyrics": {
+          "label": "Файлларга текст эбэр",
+          "description": "Баар буоллаҕына synced-lyrics биэрээччитин эрээтин, онтон LRCLib-ы туһанар. Тексти иһигэр тутуллубут хачайдааччы эрэ эбэр."
+        },
+        "lyricsFile": {
+          "label": "Synced lyrics-ы эмиэ ырыа аттыгар .lrc файл быһыытынан харай"
+        },
+        "archive": {
+          "label": "…файлларын аатын уларыппыттар да буоллар",
+          "description": "Папкаҕа хачайдаммытын ырыа аатынан өйдүүр, онно испииһэк быһыытынан (yt-dlp хачайдааһын архива)."
+        },
+        "replayGain": {
+          "label": "ReplayGain тэги эбэр",
+          "description": "Хастаах ырыаның күүһүн өлчүүр, оччоҕо плеердар күүһүн тэҥниэхтэрин сөп; аудио бэйэтин курдук хаалар. MP3 уонна Opus, иһигэр тутуллубут хачайдааччыны туһанан."
+        },
+        "notifyWhenHidden": {
+          "label": "Түннүк кистэммит кэмҥэ хачайдааһын бүттэҕинэ миигин биллэр"
+        },
+        "offline": {
+          "label": "Хачайдаммыт ырыалары офлайн иһит",
+          "description": "Библиотекаҕа баар Хачайдааһын сирэйэ хачайдаммыт ырыалары интернетэ суох иһитэр (иһигэр тутуллубут хачайдааччы харайар ырыалары). Бу холбонноҕуна, сайт бэйэтин Premium хачайдааһына үлэлээбэт буолар."
+        },
+        "exportFiles": {
+          "label": "Ырыалары хачайдааһын папкаҕа харай",
+          "description": "Күлүмнээх буоллаҕына, хачайдаламмыт ырыалар приложениета хаалаллар: «Хачайдалаахтар» сирэйэ ону офлайн режимҥа истиэрэр, диэри эһиги кинилэри «Хачайдалаахтар» испииһэгиттэн таһаарыаххыт диэри. yt-dlp эрэ ылар ырыалар куруук папкаҕа харайыллаллар."
+        },
+        "showButton": {
+          "label": "«Хачайдалаахтар» көстүүтүн сайдбарга көрдөр",
+          "description": "Сайдбары ыраас тутарга маны күлүмнэт; Ctrl/Cmd+J уонна приложениени менюта «Хачайдалаахтары» аһарар кыахтаах."
+        },
+        "showPlayerButton": {
+          "label": "Хачайдалыыр тимэҕи плеер панелитигэр көрдөр",
+          "description": "Плеер салайыытын аттыгар баар тимэҕи кистээри маны күлүмнэт; хачайдалааһын приложениени менюттан эмиэ үлэлиир."
+        }
+      },
+      "errors": {
+        "starting": "хачайдалыыр ньымата эмиэ саҕаланар",
+        "nothing-playing": "холобур да истиллэбэт",
+        "yt-dlp-not-found": "yt-dlp “{{path}}” сиргэ булуллубата. Наҕараадыыга кини суолун көннөрүҥ эбэтэр суолу сотуҥ, оччоҕо yt-dlp бэйэтэ хачайдалыа.",
+        "ffmpeg-broken": "yt-dlp хачайдаламмыт ffmpeg-ы туһанар кыаҕа суох.",
+        "unsupported": "{{tool}} бу компьютерга бэйэтэ хачайдалыан сөп суох. Бэйэҕит туруоруҥ уонна хачайдалыыр ньыманы наҕараадыыга кини суолун туруоруҥ.",
+        "install-failed": "{{tool}} хачайдаланна суох ({{error}}).",
+        "offline": "Интернет холбоһугун тургутуҥ уонна хос тургутуҥ.",
+        "manual": "Кэлин хос тургутуҥ, эбэтэр {{tool}}-у бэйэҕит туруоруҥ уонна хачайдалыыр ньыманы наҕараадыыга кини суолун туруоруҥ.",
+        "ffmpeg-not-usable": "yt-dlp “{{path}}” сиргэ баар ffmpeg-ы туһанар кыаҕа суох. Наҕараадыыга кини суолун көннөрүҥ эбэтэр суолу сотуҥ.",
+        "update-missing": "yt-dlp билигин хачайдаламмата; маннык бастакы туһаныллар кэмигэр буолар.",
+        "update-external": "Бу yt-dlp — {{source}}; кини туруоруллубут ньыматынан саҥардыҥ."
+      },
+      "setup": {
+        "extracting": "{{tool}}-у распаковкалыыбыт…",
+        "verifying": "{{tool}}-у тургутуубут…",
+        "downloading": "{{tool}}-у хачайдалыыбыт… {{percent}}%",
+        "toast": "Ырыалары харайарга наадалаах {{tool}} хачайдаланар. Бу биирдэ эрэ буолар.",
+        "both-missing": "yt-dlp уонна ffmpeg туруоруллубатахтар; ырыаны бастакы төгүл хачайдааххытыгар кинилэр хачайдыллаллар.",
+        "missing": "{{tool}} туруоруллубатах; ырыаны бастакы төгүл хачайдааххытыгар кини хачайдылыа.",
+        "source-configured": "нарыытыктарга туруоруллубут",
+        "source-system": "бу компьютерга туруоруллубут",
+        "source-managed": "автоматтык хачайдыллыбыт",
+        "ready": "yt-dlp {{version}} ({{ytDlpSource}}) уонна ffmpeg ({{ffmpegSource}}) туттуллар.",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "иһигэр киирбит ffmpeg",
+        "fallback-ready": "ол үлэлээбэтэҕинэ yt-dlp ({{source}}) үлэни ылар",
+        "fallback-missing": "ол үлэлээбэтэҕинэ yt-dlp хачайдылыыр",
+        "ready-built-in": "Иһигэр киирбит хачайдааччынан хачайдыыбыт, {{converter}} көмөтүнөн уларытабыт; {{fallback}}."
+      },
+      "progress": {
+        "converting": "“{{title}}” уларытыллар – {{percent}}%",
+        "starting": "“{{title}}” саҕаланар",
+        "downloading": "“{{title}}” хачайдыллар – {{percent}}%",
+        "queued": "{{count}} эбии кэтэһэр тиһиккэ киирдэ"
+      },
+      "toast": {
+        "queued": "“{{title}}” кэтэһэр тиһиккэ киирдэ",
+        "cannot-download": "Хачайдыыр кыаллыбат: {{error}}",
+        "nothing-playing": "Хачайдыырга туох эмэ оонньоо",
+        "cancelled": "Хачайдыы туоратылынна",
+        "failed": "Хачайдыы сатаммата: {{error}}",
+        "saved-many": "«{{title}}»-тан {{count}} ырыаны харайдым",
+        "saved": "«{{title}}»-ы харайдым",
+        "show": "Көрдөр",
+        "downloads": "Хачайдааһыннар",
+        "cannot-export": "Кинини бу папкаҕа харайыахха сөп суох: {{error}}"
+      },
+      "labels": {
+        "album": "альбом",
+        "playlist": "плейлист"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "Хачайдааһын папкатын арый"
+        },
+        "updateYtDlp": {
+          "label": "yt-dlp-ы саҥардыҥ",
+          "description": "Билигин yt-dlp-ы саҥа версията баарын тургутар (хачайдааччы кинини хачайдаабытын кэннэ)."
+        },
+        "cancel": {
+          "label": "Бары хачайдааһыны тохтот"
+        },
+        "openDownloads": {
+          "label": "Хачайдааһыннары көрдөр"
+        },
+        "chooseFolder": {
+          "label": "Хачайдааһын папкатын тал",
+          "description": "Папка суолун суруйар оннугар папканы ыйытар."
+        },
+        "chooseFinishFolder": {
+          "label": "Автоматическай хачайдааһыннар папкатын тал",
+          "description": "Автоматическай хачайдааһыннар хараллар папканы суолун суруйар оннугар ыйытар."
+        }
+      },
+      "downloads": "Хачайдааһыннар",
+      "popover": {
+        "show": "Папкаҕа көрдөр",
+        "time": {
+          "seconds": "{{count}} с",
+          "minutes": "{{count}} мүн",
+          "hours": "{{hours}} h {{minutes}} min"
+        },
+        "exporting": "Хачайдыыр папкаҕа харайабын…",
+        "export": "Хачайдыыр папкаҕа харай"
+      },
+      "page": {
+        "queue": "Хачайдыыр кезек"
+      },
+      "queue": {
+        "count": "{{done}} — {{total}}-тан",
+        "waiting": "Кэтэһэбин",
+        "downloading": "Хачайдаабын",
+        "paused": "Тохтоппут",
+        "cancelled": "Хачайдыы туоратылынна",
+        "failed": "Хачайдыы сатаммата",
+        "all-done": "Бары хачайдааһын бүттэ",
+        "empty": "Билигин тугу да хачайдаабатах",
+        "failed-count": "{{count}} сатаммата",
+        "waiting-count": "{{count}} эбии кезеккэ киирдэ",
+        "view-all": "Барытын көр",
+        "resume-all": "Барытын салгыт",
+        "pause-all": "Барытын тохтот",
+        "resume": "Салгыт",
+        "pause": "Тохтот",
+        "dismiss": "Хаһыыт",
+        "collapse": "Хачаалары кистээ",
+        "expand": "Хачаалары көрдөр",
+        "open-folder": "Папканы арый",
+        "legend": {
+          "download": "Хачаа",
+          "convert": "Кэнники өрүм"
+        },
+        "retry-failed": "Ситэ суох буолбуту хатылаа",
+        "resume-hint": "Салгыырын саҕалаа",
+        "saved-one": "1 ырыа харайылла",
+        "saved-many": "{{count}} ырыа харайылла",
+        "starting": "Саҕаланар",
+        "converting": "Конвертациялана турар",
+        "left": "{{time}} хаалла",
+        "cancelled-short": "Тохтоонон кэбисиллэ",
+        "failed-short": "Ситиһиллибэтэ",
+        "retry": "Хос тургут",
+        "remove": "Көһөр",
+        "cancel": "Тохтот",
+        "album": "Альбом",
+        "playlist": "Плейлист",
+        "finished": "{{count}} бүттэ",
+        "hide": "Кистээ",
+        "show-finished": "Көрдөр",
+        "clear": "Ыраастаа",
+        "in-app": "Приложениета",
+        "cancel-list": "“{{title}}”-ы тохтот",
+        "downloading-title": "{{title}}-ы хачайдааһын"
       }
     },
     "equalizer": {
       "description": "Оонньооччуга эквалайзер эбэр",
       "menu": {
         "presets": {
-          "label": "Бэлэмнэри",
           "list": {
             "bass-booster": "Бас күүһүрдээччи"
           }
-        }
+        },
+        "bypass": "Эквалайзеры туораа"
       },
-      "name": "Эквалайзер"
+      "name": "Эквалайзер",
+      "settings": {
+        "preset": {
+          "label": "Бэлэм туруоруу"
+        },
+        "preamp": {
+          "label": "Преамп (эски версия)"
+        },
+        "band32": {
+          "label": "32 Hz (эски версия)"
+        },
+        "band64": {
+          "label": "64 Hz (эски версия)"
+        },
+        "band125": {
+          "label": "125 Hz (эски версия)"
+        },
+        "band250": {
+          "label": "250 Hz (эски версия)"
+        },
+        "band500": {
+          "label": "500 Hz (эски версия)"
+        },
+        "band1000": {
+          "label": "1 kHz (эски версия)"
+        },
+        "band2000": {
+          "label": "2 kHz (эски версия)"
+        },
+        "band4000": {
+          "label": "4 kHz (эски версия)"
+        },
+        "band8000": {
+          "label": "8 kHz (эски версия)"
+        },
+        "band16000": {
+          "label": "16 kHz (эски версия)"
+        },
+        "filters": {
+          "label": "Эбии фильтрдар (көҕүрдьүк)",
+          "description": "pear-desktop оҥорбутун курдук, диапазоннарга параллельдык эбиллибит биквад-фильтрдар JSON-лиистара, холобур: [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "Көҕүрүллүбүт",
+        "band-reset": "Диапазоны нөлтөө:",
+        "confirm-delete": "Бу пресетти сотуоххун баҕараҕын дуо?",
+        "confirm-replace": "Бу ааттаах пресет баар. Кинини солбуоххун баҕараҕын дуо?",
+        "curve-help": "Тарт: частота / усиление · Shift-уонна тарт: Q · Икки төгүл батта: диапазону нөлтөө",
+        "curve-label": "Эквалайзер кривойын көрдөрүүтэ",
+        "custom": "Бэйэҥ оҥорбут",
+        "delete": "Пресетти сот",
+        "deleted": "Сотуллубут пресет:",
+        "export": "Экспорт",
+        "exported": "Пресеттар экспорттаннылар.",
+        "flat": "Тэп-тэҥ",
+        "frequency": "Частота",
+        "gain": "Усиление",
+        "gain-number": "Усиление суолтата",
+        "gains-reset": "Бары диапазоннар усилениялара нөлтөөннүлэр.",
+        "high-shelf": "Үрдүк shelf",
+        "import": "Импорт",
+        "import-empty": "Файлга биир да дьайыылаах пресет суох этэ.",
+        "import-error": "Бу пресет файлын ааҕар кыаллыбата.",
+        "imported": "Кииртиллэр пресеттэр:",
+        "low-shelf": "Аллараа shelf",
+        "name-exists": "Маннык ааттаах пресет баар.",
+        "name-required": "Пресет аатын киллэр.",
+        "output-gain": "Тахсыы gain-а",
+        "peaking": "Peaking",
+        "preset-name": "Пресет аата",
+        "preset-name-placeholder": "холобур, Мин наушниктарым",
+        "q": "Q / bandwidth",
+        "recent": "Кэнники",
+        "rename": "Аатын уларыт",
+        "renamed": "Аата уларытыллыбыт пресет:",
+        "reset-band": "Бэндти нөлгө түһэр",
+        "reset-done": "Эквалайзер Flat режимигэр нөлгө түһэриллэр.",
+        "reset-eq": "EQ-ны нөлгө түһэр",
+        "reset-gains": "Gain-нэри нөлгө түһэр",
+        "reserved-name": "Бу аат ис пресеткэ анаммыт.",
+        "save-current": "Билиҥҥини харай",
+        "saved": "Хараммыт пресет:",
+        "select-user-preset": "Бастатан туран, харайбыт пресеттэргиттэн биирин талыҥ.",
+        "bypass": {
+          "label": "Байпас",
+          "description": "Тэрилтэлэргитин уларытбакка, аудиону уларытыллыбакка өтөрөр."
+        },
+        "outputGainDb": {
+          "label": "Тахсыы күүһүрдүүтэ",
+          "description": "Фильтрдар кэнниттэн dB-нан кыскартыҥ. Бандтары күүһүрдэргэ клиппинг тахсыбатын диэн маны кыччаттыҥ."
+        },
+        "bands": {
+          "label": "Бандтар"
+        },
+        "recentPresets": {
+          "label": "Кэнники пресеттэр"
+        },
+        "userPresets": {
+          "label": "Кыттааччы пресеттэрэ"
+        },
+        "output-gain-number": "Тахсыы күүһүрдүүтэ децибеллэрэнэн",
+        "close": "Эквалайзеры саа",
+        "presets-full": "Эһиги {{max}} пресеттэри диэри харайыаххыт сөп.",
+        "export-empty": "Экспорт гыныахха сөптөөх пресет билигин суох.",
+        "import-full": "Саҥа пресеттэргэ миэстэ суох.",
+        "low-pass": "Аллараа частоталары өтөрөр",
+        "high-pass": "Үрдүк частоталары өтөрөр",
+        "band-pass": "Банды өтөрөр",
+        "notch": "Нотч",
+        "all-pass": "Барытын өтөрөр",
+        "type": "Тибы"
+      },
+      "actions": {
+        "open": {
+          "label": "Эквалайзеры арый",
+          "description": "Кривааны уонна таспалары уларыт, пресеттары салай."
+        }
+      }
     },
     "exponential-volume": {
       "description": "Слайдер громкости экспоненциальнай буолан, намыһах громкостьтары талыы чэпчэки буолар.",
@@ -773,24 +1107,26 @@
     },
     "in-app-menu": {
       "description": "Меню панеллэригэр киэргэтиилээх, хараҥа эбэтэр альбом өҥүн көстүүтүн биэрэр",
+      "name": "App-Иһинээҕи Меню",
       "menu": {
-        "hide-dom-window-controls": "DOM түннүк салайааччыларын кистээ"
+        "application-menu": "Приложение менюта"
       },
-      "name": "App-Иһинээҕи Меню"
+      "settings": {
+        "windowControls": {
+          "label": "Түннүк тимэхтэрин көрдөр",
+          "description": "Linux-ка кыччат, улаатыт уонна саба. Түннүк менеджерэ бэйэтин тимэхтэрин биэрэр буоллаҕына, араар."
+        }
+      },
+      "window": {
+        "maximize": "Улаатыт",
+        "minimize": "Кыччат",
+        "close": "Саба",
+        "restore": "Сөргүт"
+      }
     },
     "lumiastream": {
       "description": "Lumia Stream өйөбүлүн эбэр",
       "name": "Lumia Stream [Бета]"
-    },
-    "lyrics-genius": {
-      "description": "Үгүс ырыаларга тылларын эбэр",
-      "menu": {
-        "romanized-lyrics": "Романизацияламмыт тыллар"
-      },
-      "name": "Genius Тыллара",
-      "renderer": {
-        "fetched-lyrics": "Genius-тан тыллар ылылыннылар"
-      }
     },
     "music-together": {
       "description": "Плейлисты атыттардыын үллэһин. Хост ырыаны оонньоттоҕуна, атыттар бары ити ырыаны истиэхтэрэ",
@@ -817,7 +1153,6 @@
         },
         "set-permission": "Салайыы көҥүлүн уларыт",
         "status": {
-          "disconnected": "Арахсыбыт",
           "guest": "Ыалдьыт курдук холбоммут",
           "host": "Хост курдук холбоммут"
         },
@@ -862,7 +1197,6 @@
       },
       "name": "Musik Bersama [Beta]",
       "toast": {
-        "add-song-failed": "Ырыаны эбии кыаллыбата",
         "closed": "Music Together сабылынна",
         "disconnected": "Music Together арахсылынна",
         "host-failed": "Music Together-ы хостуур кыаллыбата",
@@ -871,12 +1205,36 @@
         "join-failed": "Music Together-га холбоһор кыаллыбата",
         "joined": "Music Together-га холбостун",
         "permission-changed": "Music Together көҥүлэ \"{{permission}}\"-ка уларыйда",
-        "remove-song-failed": "Ырыаны сотуу кыаллыбата",
         "user-connected": "{{name}} Music Together-га холбостун",
         "user-disconnected": "{{name}} Music Together-тан таҕыста",
         "diagnostics-copied": "Диагностика кылгас отчуота буферга көһөрүлүннэ",
         "diagnostics-copy-failed": "Диагностика отчуота көһөрүллүбэтэ",
         "diagnostics-running": "Ситимнээһин тургутуута бүтүөр диэри күүт"
+      },
+      "settings": {
+        "displayName": {
+          "label": "Аатыҥ",
+          "description": "Сессияҕа киирбэтэххинэ атын дьон көрөр аатыҥ; киирбиккинэ — аккаунт аатыҥ.",
+          "placeholder": "Guest 1234"
+        },
+        "defaultPermission": {
+          "label": "Гостьтар тугу гыныахтарын сөп",
+          "description": "Саҥа сессияларга стандартнай; хостинг кэмигэр хас баҕарар уларыт.",
+          "options": {
+            "host-only": "Эмискэ исти",
+            "playlist": "Хардыыны уларыт",
+            "all": "Толору хонтуруол"
+          }
+        },
+        "iceServers": {
+          "label": "STUN уонна TURN сервердэрэ",
+          "description": "Биир линияҕа биир: `stun:host:port`, эбэтэр релэйга `turn:host:port|username|credential`. Саҥа сессияларга уонна ситим тестигэр туттуллар."
+        }
+      },
+      "ui": {
+        "close": "Саба",
+        "join": "Күөскэс",
+        "cancel": "Тохтот"
       }
     },
     "navigation": {
@@ -888,6 +1246,16 @@
         },
         "forward": {
           "title": "Аныгыскы страницаҕа бар"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "Бэлиир",
+          "description": "Кэлин уонна инники диэки тимэхтэр баар сирдэрэ. pear-desktop кинилэри үөһээги тас таспаның уҥа өттүгэр уур.",
+          "options": {
+            "left": "Үөһээги тас, хаҥас",
+            "right": "Үөһээги тас, уҥа"
+          }
         }
       }
     },
@@ -910,9 +1278,64 @@
         },
         "priority": "Биллэрии Приоритета",
         "toast-style": "Toast стилэ",
-        "unpause-notification": "Тохтообуту көһүттэххэ биллэриини көрдөр"
+        "unpause-notification": "Тохтообуту көһүттэххэ биллэриини көрдөр",
+        "title": "Биллэрии…"
       },
-      "name": "Биллэриилэр"
+      "name": "Биллэриилэр",
+      "settings": {
+        "unpauseNotification": {
+          "label": "Сөргүтүү кэмигэр эмиэ биллэр"
+        },
+        "urgency": {
+          "label": "Бастакы оруол",
+          "description": "Линокс эрэ: десктоп маны хас да көстөрүн көрдөрөр.",
+          "options": {
+            "low": "Күдэй",
+            "normal": "Көннөрү",
+            "critical": "Үрдүк"
+          }
+        },
+        "interactive": {
+          "label": "Хатылааһын тимэхтэрэ",
+          "description": "Windows уонна macOS: биллэриигэ инники, хатылаа/тохтот уонна кэлэр тимэхтэр."
+        },
+        "refreshOnPlayPause": {
+          "label": "Биллэрииттэн хатылааһын/тохтотуу кэнниттэн саҥардыҥ",
+          "description": "Хатылааһын/тохтотуу тимэҕин туттубут кэннэ, утары тимэхтээхтик хос көрдөр."
+        },
+        "toastStyle": {
+          "label": "Тост тиһигэ",
+          "description": "Тимэхтээх биллэрии хайдах көстөрө.",
+          "options": {
+            "logo": "Лого",
+            "banner_centered_top": "Үөһээ ортотугар баннер",
+            "hero": "Hero",
+            "banner_top_custom": "Banner top custom",
+            "banner_centered_bottom": "Banner centered bottom",
+            "banner_bottom": "Banner bottom",
+            "legacy": "Legacy"
+          }
+        },
+        "trayControls": {
+          "label": "Трейтэн аһаан-сабаҕын",
+          "description": "Трей иконкатын баттаатахха, биллэрии көстөр эбэтэр кистэнэр; икки төгүл баттаатахха, түннүк көстөр эбэтэр кистэнэр."
+        },
+        "hoverControls": {
+          "label": "Трей үрдүгэр курсор туруордахха мини-плеер",
+          "description": "Трей иконкатын үрдүгэр курсор туруор — искусство ойуутун, урукку ыстатыйаны, оонньуу/тохтотуу уонна аныгы ыстатыйа салайыыларын көр."
+        },
+        "hideButtonText": {
+          "label": "Кистээх тимэҕи тиэкисэ",
+          "description": "Windows: билдирии тимэхтэрин бэлиэлэрин эрэ көрдөр."
+        }
+      },
+      "playing": "Оонньуу",
+      "buttons": {
+        "previous": "Иннинээҕи",
+        "play": "Оонньот",
+        "pause": "Тохтот",
+        "next": "Кэлэр"
+      }
     },
     "performance-improvement": {
       "description": "Экспериментальнай скриптэри холбоон оҥорон таһаарыыны тупсар",
@@ -923,25 +1346,11 @@
       "menu": {
         "always-on-top": "Куруук Үрдүгэр",
         "hotkey": {
-          "label": "Түргэн кнопка",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "Түргэн кнопка"
-            },
-            "label": "Picture-in-picture-ы салайарга түргэн кнопканы тал",
-            "title": "Picture-in-picture Түргэн Кнопката"
-          }
+          "label": "Түргэн кнопка"
         },
         "save-window-position": "Түннүк миэстэтин бигэргэт",
         "save-window-size": "Түннүк кээмэйин бигэргэт",
-        "use-native-pip": "Браузер төрүт PiP-ын тут",
-        "prompt": {
-          "title": "Ойуу иһигэр ойуу",
-          "label": "Picture-in-Picture хоткитин көннөр",
-          "keybind-options": {
-            "hotkey": "Picture-in-Picture холбуур/аһарар хотки"
-          }
-        }
+        "use-native-pip": "Браузер төрүт PiP-ын тут"
       },
       "name": "Ойуу иһигэр ойуу",
       "templates": {
@@ -949,10 +1358,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "Түргэн кнопка"
+          "label": "Түргэн кнопка",
+          "description": "Түннүк фокустаах буоллаҕына үлэлиир."
         },
         "useNativePiP": {
-          "label": "Браузер төрүт PiP-ын тут"
+          "label": "Браузер төрүт PiP-ын тут",
+          "description": "Видеону эрэ таһаарар. Түннүгү уонна салайыыларын кыччатарга өчүктээ."
         },
         "alwaysOnTop": {
           "label": "Куруук Үрдүгэр"
@@ -968,42 +1379,31 @@
     "playback-speed": {
       "description": "Түргэнник иһит, бытааннык иһит! Ырыа түргэнин салайар слайдеры эбэр",
       "name": "Оонньоон Түргэнэ",
-      "templates": {
-        "button": "Түргэн"
-      },
       "menu": {
         "no-preserves-pitch": "Тыас үрдүгүн уларыппат режими араҥаччылаама"
-      }
+      },
+      "settings": {
+        "speed": {
+          "label": "Түргэн"
+        },
+        "preservePitch": {
+          "label": "Тыаһы уларытма",
+          "description": "Off: тэтимнээхтик тыас үрдүүр, пластинка курдук."
+        }
+      },
+      "title": "Этиллиитин тэтимэ"
     },
     "precise-volume": {
       "description": "Саҥаны мыыска көлөһөтүнэн/түргэн кнопкаларынан, анал HUD-ынан уонна туруорулуннарар саҥа хардыыларынан чуолкайдык салай",
       "menu": {
         "arrows-shortcuts": "Локальнай Стрелка-Кнопка Салайыылара",
-        "custom-volume-steps": "Анал Саҥа Хардыыларын Туруор",
-        "global-shortcuts": "Глобальнай Түргэн Кнопкалар"
+        "open": "Күүһү туруоруу…"
       },
       "name": "Чуолкай Саҥа",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "Саҥаны Намтатыы",
-            "increase": "Саҥаны Үрдэтии"
-          },
-          "label": "Глобальнай саҥа кнопкаларын холбоһугун тал:",
-          "title": "Глобальнай Саҥа Кнопкаларын Холбоһуга"
-        },
-        "volume-steps": {
-          "label": "Саҥаны Үрдэтии/Намтатыы Хардыыларын Тал",
-          "title": "Саҥа Хардыылара"
-        }
-      },
       "settings": {
         "steps": {
           "label": "Тыас кээмэйин хардыыта"
         },
-        "arrows-shortcut": "Стрелка кнопкалар кылгас суоллара",
-        "shortcut-up": "Глобальнай кылгас суол: тыаһы үрдэтии",
-        "shortcut-down": "Глобальнай кылгас суол: тыаһы намтатыы",
         "arrowsShortcut": {
           "label": "Стрелка кнопкалар кылгас суоллара"
         },
@@ -1012,25 +1412,30 @@
         },
         "volumeDown": {
           "label": "Глобальнай кылгас суол: тыаһы намтатыы"
+        },
+        "wheel": {
+          "label": "Күүһү уларытыахха плеер үрдүнэн көһөр"
+        },
+        "showHud": {
+          "label": "Күүһү уларытар кэмҥэ көрдөр"
+        },
+        "savedVolume": {
+          "label": "Харайыллыбыт күүс"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "Билиҥҥи хаачыстыба: {{quality}}",
-            "message": "Видео хаачыстыбатын тал:",
-            "title": "Видео Хаачыстыбатын Тал"
-          }
-        }
-      },
       "description": "Видео үрдүнээҕи тимэҕинэн видео хаачыстыбатын уларытар кыаҕы биэрэр",
       "name": "Видео Хаачыстыбатын Уларытааччы",
       "renderer": {
         "quality-settings-button": {
           "label": "Оонньооччу хаачыстыбатын уларытааччытын ас"
         }
+      },
+      "popover": {
+        "heading": "Хаачыстыба",
+        "auto": "Автомат",
+        "unavailable": "Бу трекка баар буолбатах"
       }
     },
     "scrobbler": {
@@ -1038,80 +1443,93 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "Last.fm нөҥүө авторизация кыаллыбата\nАныгыскы саҕаланыыга диэри попабы кистээ.",
             "title": "Авторизация Кыаллыбата"
+          },
+          "not-authorized": {
+            "message": "Pear Desktop Last.fm-ҥа авторизацияланбатах",
+            "detail": "Авторизацияламмакка Last.fm-ҥа скробблинг өчүгү буолар. Хос тургутарга Last.fm талбытын өчүттэн-өчүккэ уларыт."
           }
-        },
-        "invalid-regex": {
-          "title": "Алҕас регулярнай этии",
-          "message": "{{line}} строкаҕа регулярнай этии алҕастаах: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "Last.fm API Туруоруулара"
-        },
-        "listenbrainz": {
-          "token": "ListenBrainz туттааччы токенын киллэр",
-          "api-root": "ListenBrainz API URL"
-        },
         "scrobble-alternative-artist": "Альтернативнай артыыстары тут",
         "scrobble-alternative-title": "Альтернативнай ааттары тут",
         "scrobble-other-media": "Атын медиалары скроббллаа",
         "regex-filters": "Регулярнай этии фильтрдэрэ",
         "use-musicbrainz": "Метаданнайы көннөрөргө MusicBrainz туттун",
-        "musicbrainz-email": "MusicBrainz сибээс email"
+        "musicbrainz-email": "MusicBrainz сибээс email",
+        "toggle-lastfm": "Last.fm-ы кыбылдьыт",
+        "toggle-listenbrainz": "ListenBrainz-ы кыбылдьыт",
+        "open-settings": "Скробблер туруоруулара"
       },
       "name": "Скробблер",
-      "prompt": {
-        "lastfm": {
-          "api-key": "Last.fm API ключ",
-          "api-secret": "Last.fm API секрет"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "ListenBrainz туттуоччу куруҥҥун киллэр:",
-            "title": "ListenBrainz токена"
-          },
-          "api-root": {
-            "label": "API базальнай URL киллэр:",
-            "title": "ListenBrainz API URL"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "Строкаҕа биир регулярнай этии киллэр:"
-        },
-        "musicbrainz-email": {
-          "title": "MusicBrainz сибээс email",
-          "label": "MusicBrainz API-га email киллэр:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "Last.fm API URL",
-        "musicbrainz-email-description": "MusicBrainz API сибээс информациятын быһыытынан туттуллар; MusicBrainz метаданнайын көннөрөргө наадалаах"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "Күһүллүүтэ Pear Desktop-ы авторизациялыырга Last.fm түннүгүн арыйар."
+        },
+        "lastfmSessionKey": {
+          "label": "Last.fm сессията",
+          "description": "Авторизацияланнаҕына толоруллар. Хос авторизациялыахха буоллаҕына сот (холобур, атын аккаунт)."
+        },
+        "lastfmApiKey": {
+          "label": "Last.fm API ключа"
+        },
+        "lastfmSecret": {
+          "label": "Last.fm API сиикрета"
+        },
+        "lastfmApiRoot": {
+          "label": "Last.fm API төрүт сирэ"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "ListenBrainz туһанааччы токенэ",
+          "description": "listenbrainz.org/settings-тан."
+        },
+        "listenbrainzApiRoot": {
+          "label": "ListenBrainz API төрүт сирэ",
+          "description": "Сөп түбэһэр бэйэҥ хостингтаах сервергэ уларыт."
+        },
+        "scrobbleOtherMedia": {
+          "label": "Атын видеолары эмиэ скробблээ",
+          "description": "Подкасттары уонна туһанааччылар уктарбыт файлларын эмиэ скробблээ, ырыалары уонна официальнай музыкальнай видеолары эрэ буолбакка."
+        },
+        "alternativeTitles": {
+          "label": "Альтернативнай ааттары туттун",
+          "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 альтернативнай аата баар буоллаҕына, ону тал (холобур, оригинальнай сценарийдаах ааттары)."
+        },
+        "alternativeArtist": {
+          "label": "Каноническай автору туттун",
+          "description": "Трек бастакы тэги автор быһыытынан туттун (холобур, “DECO*27 & marasy” оннугар “DECO*27”)."
+        },
+        "customRegexFilters": {
+          "label": "Аат уонна автор фильтралара",
+          "description": "Скроббл оҥорор иннинэ ааттан да, автортан да регулярнай экспрессиялар сотуллуохтара. Компиляцияланар экспрессия суох буоллаҕына, кини сөҥүллүө."
+        },
+        "useMusicBrainz": {
+          "label": "MusicBrainz-тан тургут",
+          "description": "Ырыаны MusicBrainz-тан бул уонна кини аатын уонна авторун скробблээ. Түмүктэр кэшигэр угуллаллар; бытаан сервер скробблы уһуннук тутан турбат."
+        },
+        "musicBrainzEmail": {
+          "label": "MusicBrainz холбоһор электроннай почтатын аадырыһа",
+          "description": "MusicBrainz API туһанааччыларыттан бэйэлэрин холбоһор аадырыс көмөтүнэн билиһиннэриини көрдөһөр.",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "Pear Desktop-ы Last.fm-ҥа авторизациялаа"
       }
     },
     "shortcuts": {
       "description": "Оонньотууга глобальнай түргэн кнопкалары туруорар (оонньоо/тохтоо/аныгыскы/иннинээҕи) уонна медиа кнопкаларын уларытан медиа OSD-ны араарар, Ctrl/CMD + F-ы көрдөөһүҥҥэ холбуур, медиа кнопкаларыгар Linux MPRIS өйөбүлүн холбуур уонна анал түргэн кнопкалар",
       "menu": {
-        "override-media-keys": "Медиа Кнопкаларын Уларыт",
         "set-keybinds": "Глобальнай Ырыа Салайыыларын Туруор"
       },
       "name": "Түргэн товч (MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "Аныгыскы",
-            "play-pause": "Оонньоо / Тохтоо",
-            "previous": "Иннинээҕи"
-          },
-          "label": "Ырыалары салайарга глобальнай кнопка холбоһуктарын тал:",
-          "title": "Глобальнай Кнопка Холбоһуктара"
-        }
-      },
       "settings": {
-        "global-keybinds": "Глобальнай клавишалар (бүтүн программаҕа үлэлииллэр)",
-        "local-keybinds": "Локальнай клавишалар (түннүк фокустаах эрэ кэмигэр)",
         "playPause": {
           "label": "Оонньоо / Тохтоо"
         },
@@ -1131,15 +1549,39 @@
           "label": "Иннинээҕи"
         },
         "overrideMediaKeys": {
-          "label": "Медиа Кнопкаларын Уларыт"
+          "label": "Медиа Кнопкаларын Уларыт",
+          "description": "Оонньатыы/тохтотуу; аныгы уонна инники клавишалар атын плеер ону туттуннаҕына да бу аппы салайаллар."
+        },
+        "volumeUp": {
+          "label": "Күүскүтү үрдэт"
+        },
+        "volumeDown": {
+          "label": "Күүскүтү намтат"
+        },
+        "like": {
+          "label": "Билиҥҥи треки сөбүлэт"
+        },
+        "showWindow": {
+          "label": "Түннүгү көрдөр"
+        },
+        "dislike": {
+          "label": "Билиҥҥи треки сөбүлээбэт"
+        },
+        "localLike": {
+          "label": "Билиҥҥи треки сөбүлэт"
+        },
+        "localDislike": {
+          "label": "Билиҥҥи треки сөбүлээбэт"
         }
+      },
+      "status": {
+        "not-registered": "{{keys}}-ы регистрациялыыр кыаллыбата (сөптөөбөт эбэтэр атын апп туттар)"
       }
     },
     "skip-silences": {
       "description": "Ырыаларга уу-чуумпу чаастарын бэйэтинэн көтүтэр",
       "name": "Уу-чуумпуну Көтүт",
       "settings": {
-        "only-skip-beginning": "Ырыа саҕаланыытыгар эрэ саҥата суоҕу көтүт",
         "onlySkipBeginning": {
           "label": "Ырыа саҕаланыытыгар эрэ саҥата суоҕу көтүт"
         }
@@ -1149,7 +1591,6 @@
       "description": "Ырыа буолбатах чаастары бэйэтинэн көтүтэр, холобур интро/аутро эбэтэр ырыа оонньообот музыкальнай видео чаастарын",
       "name": "SponsorBlock",
       "settings": {
-        "categories": "Көтүтүллүөхтээх сегментэр",
         "category": {
           "sponsor": "Спонсор",
           "intro": "Киирии",
@@ -1158,27 +1599,45 @@
           "selfpromo": "Бэйэни рекламалааһын",
           "music_offtopic": "Музыкаҕа сыһыана суох түһүмэх"
         },
-        "api-url": "API URL",
         "sponsor": {
-          "label": "Спонсор"
+          "label": "Спонсор",
+          "description": "Төлөбүрдээх рекламалар."
         },
         "intro": {
-          "label": "Киирии"
+          "label": "Киирии",
+          "description": "Аралык уонна интро-анимациялар."
         },
         "outro": {
-          "label": "Түмүк"
+          "label": "Түмүк",
+          "description": "Түмүк карталара уонна титрдар."
         },
         "interaction": {
-          "label": "Хардалта өйдөтүүтэ"
+          "label": "Хардалта өйдөтүүтэ",
+          "description": "“Сөбүлэт уонна сурут”."
         },
         "selfpromo": {
-          "label": "Бэйэни рекламалааһын"
+          "label": "Бэйэни рекламалааһын",
+          "description": "Мерч, донейттар уонна ааттааһыннар."
         },
         "music_offtopic": {
-          "label": "Музыкаҕа сыһыана суох түһүмэх"
+          "label": "Музыкаҕа сыһыана суох түһүмэх",
+          "description": "Музыкальнай видеоларга кэпсэтии, скиттэр уонна интродар."
         },
         "apiURL": {
-          "label": "API URL"
+          "label": "API URL",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "Превьюлар уонна рекаптар",
+          "description": "Кэлэр туһунан превьюлар."
+        },
+        "filler": {
+          "label": "Толорууга эрэ киирэр тематтан туора кэпсэтии",
+          "description": "Тематтан туора күлүүлэр уонна кэпсэтии."
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "Прогресс-барга сегменттэри көрдөр",
+          "description": "Алыннык сегменттэри эзүүт тасмаларыгар өҥнөөхтүк суруйар, өҥө категорияларынан тутулуктаах."
         }
       }
     },
@@ -1189,217 +1648,6 @@
         "not-found": "⚠️ Бу ырыаҕа тыллар көстүбэтилэр."
       },
       "menu": {
-        "convert-chinese-character": {
-          "label": "Кытай бэлиэлэрин уларыт",
-          "submenu": {
-            "disabled": {
-              "label": "Араарыллыбыт",
-              "tooltip": "Кытай бэлиэлэрин уларытыытын араар"
-            },
-            "simplified-to-traditional": {
-              "label": "Судургутуттан Традиционнайга",
-              "tooltip": "Судургутуллубут кытайдыыттан традиционнай кытайдыыга уларыт"
-            },
-            "traditional-to-simplified": {
-              "label": "Традиционнайтан Судургутуллубутка",
-              "tooltip": "Традиционнай кытайдыыттан судургутуллубут кытайдыыга уларыт"
-            }
-          },
-          "tooltip": "Кытай бэлиэлэрин Традиционнай эбэтэр Судургутуллубут диэки уларыт"
-        },
-        "default-text-string": {
-          "label": "Тыллар ыккардыларыгар көннөрү бэлиэ",
-          "tooltip": "Тыллар ыккардыларынааҕы араҕаска туһаныллар көннөрү бэлиэни тал"
-        },
-        "line-effect": {
-          "label": "Устуруока эффекта",
-          "submenu": {
-            "fancy": {
-              "label": "Киэргэтиилээх",
-              "tooltip": "Билиҥҥи устуруокаҕа улахан, app-ка майгынныыр эффектэри тут"
-            },
-            "focus": {
-              "label": "Фокус",
-              "tooltip": "Билиҥҥи устуруоканы эрэ маҥан оҥор"
-            },
-            "offset": {
-              "label": "Көһөрүү",
-              "tooltip": "Билиҥҥи устуруоканы уҥа диэки көһөр"
-            },
-            "scale": {
-              "label": "Масштаб",
-              "tooltip": "Билиҥҥи устуруоканы масштабтаа"
-            }
-          },
-          "tooltip": "Билиҥҥи устуруокаҕа туттуллар эффекты тал"
-        },
-        "lyrics-font-size": {
-          "label": "Тыллар шрифт кээмэйдэрэ",
-          "submenu": {
-            "large": {
-              "label": "Улахан",
-              "tooltip": "Төрүт улахан тыл кээмэйин тут"
-            },
-            "medium": {
-              "label": "Орто",
-              "tooltip": "Тэҥнэһиилээх тыл кээмэйин тут"
-            },
-            "small": {
-              "label": "Кыра",
-              "tooltip": "Ордук компактнай тыл кээмэйин тут"
-            }
-          },
-          "tooltip": "Тыллар текстара хас улаханын тал"
-        },
-        "precise-timing": {
-          "label": "Тыллары идеальнайдык синхроннаа",
-          "tooltip": "Аныгыскы устуруока көстүүтүн миллисөкүүндэҕэ диэри ааҕар (оҥоһууга кыратык дьайыан сөп)"
-        },
-        "preferred-provider": {
-          "label": "Сөбүлүүр Провайдер",
-          "none": {
-            "label": "Суох",
-            "tooltip": "Сөбүлүүр провайдер суох"
-          },
-          "tooltip": "Туһанарга көннөрү провайдеры тал"
-        },
-        "romanization": {
-          "label": "Тыллары латыынныы суруй",
-          "tooltip": "Тыллар атын тылынан буоллахтарына, латыын версиятын көрдөрө сатаа."
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "Чопчута суох буоллар да тыллары көрдөр",
-          "tooltip": "Ырыа көстүбэтэҕинэ, плагин атын көрдөбүлүнэн хатылаан көрөр.\nИккис сырыы түмүгэ чопчута суох буолуон сөп."
-        },
-        "show-time-codes": {
-          "label": "Кэм кодтарын көрдөр",
-          "tooltip": "Тыллар аттыларыгар кэм кодтарын көрдөр"
-        },
-        "translation": {
-          "clear-cache": {
-            "label": "Тылбаас кээһин ыраастаа",
-            "tooltip": "Дискэ хараллыбыт бары кэшированнай тылбаастары сот."
-          },
-          "configure": {
-            "label": "API клюһун уонна моделы туруор…",
-            "tooltip": "Провайдерга аналлаах тылбаас туруорууларын ук."
-          },
-          "enabled": {
-            "label": "Тылбааһы холбоо",
-            "tooltip": "Хас биирдии төрүт тыл устуруокатын анныгар тылбаастаммыт устуруоканы көрдөр."
-          },
-          "label": "Тыллары тылбаастаа",
-          "provider": {
-            "label": "Провайдер",
-            "tooltip": "Тылбааска ханнык сервиһи туһаныахха."
-          },
-          "providers": {
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-label": "Төрүт Anthropic Messages API-ны туһанар.",
-              "prompt-title": "Anthropic туруоруулара"
-            },
-            "gemini": {
-              "name": "Google Gemini",
-              "prompt-label": "Google Generative Language API (generateContent) туһанар.",
-              "prompt-title": "Gemini туруоруулара"
-            },
-            "google-translate": {
-              "host": "Хост",
-              "name": "Google Translate",
-              "prompt-label": "Официальнайа суох босхо Google Translate конечнай точкатын туһанар. API күлүүс ирдэммэт, ол эрэн Google лимитириэн сөп.",
-              "prompt-title": "Google Translate туруоруулара"
-            },
-            "local-cli": {
-              "command": "Хамаанда",
-              "engine": "Локальнай CLI",
-              "engine-claude": "Claude Code",
-              "engine-codex": "Codex",
-              "engine-gemini": "Gemini CLI",
-              "name": "Локальнай CLI",
-              "prompt-label": "Локально авторизованнай Claude Code, Codex эбэтэр Gemini CLI-ны туһан. Хамаанда уонна модель бэйэтинэн; CLI бэйэтин авторизованнай көннөрүтүнэн туһанар.",
-              "prompt-title": "Локальнай CLI туруоруулара",
-              "timeout": "Кэтэһии сөкүүндэтэ (15-600)"
-            },
-            "openai-compatible": {
-              "api-mode": "API режимэ (responses / auto / chat-completions)",
-              "base-url": "Төрүт URL",
-              "name": "OpenAI-ны кытта сөптөөх",
-              "prompt-label": "OpenAI-ны кытта сөптөөх сервердары туһан, ол иһигэр Ollama (base URL http://127.0.0.1:11434/v1, API режимэ auto эбэтэр chat-completions).",
-              "prompt-title": "OpenAI-ны кытта сөптөөх туруоруулар"
-            },
-            "shared": {
-              "api-key": "API күлүүс",
-              "model": "Модель"
-            }
-          },
-          "target-language": {
-            "label": "Сыаллаах тыл",
-            "options": {
-              "ar": "العربية",
-              "auto": "App тылын батыс",
-              "bg": "Български",
-              "bn": "বাংলা",
-              "cs": "Čeština",
-              "da": "Dansk",
-              "de": "Deutsch",
-              "el": "Ελληνικά",
-              "en": "English",
-              "es": "Español",
-              "fa": "فارسی",
-              "fi": "Suomi",
-              "fil": "Filipino",
-              "fr": "Français",
-              "he": "עברית",
-              "hi": "हिन्दी",
-              "hr": "Hrvatski",
-              "hu": "Magyar",
-              "id": "Bahasa Indonesia",
-              "it": "Italiano",
-              "ja": "日本語",
-              "ko": "한국어",
-              "lt": "Lietuvių",
-              "mr": "मराठी",
-              "ms": "Bahasa Melayu",
-              "nl": "Nederlands",
-              "no": "Norsk",
-              "pl": "Polski",
-              "pt-BR": "Português (Brasil)",
-              "pt-PT": "Português (Portugal)",
-              "ro": "Română",
-              "ru": "Русский",
-              "sk": "Slovenčina",
-              "sr": "Српски",
-              "sv": "Svenska",
-              "sw": "Kiswahili",
-              "ta": "தமிழ்",
-              "te": "తెలుగు",
-              "th": "ไทย",
-              "tr": "Türkçe",
-              "uk": "Українська",
-              "ur": "اردو",
-              "vi": "Tiếng Việt",
-              "zh-CN": "简体中文",
-              "zh-TW": "繁體中文"
-            },
-            "tooltip": "Тыллары ханнык тылга тылбаастыыр."
-          },
-          "tooltip": "Тыллары тылбааста уонна тылбаастаммыт түмүгү устуруоканан көрдөр."
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "YTM ырыа тылын проксита суох туһан",
-          "tooltip": "YTM browse proxy-ны аһаран, \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063-ка аппын аутентификацияламмыт сессиятын туһанан түргэнник ыҥырар. Сетиҥ эбэтэр регионуҥ төлөппүөнүнэн көрүүнү көҥүллүүрүгэр эрэллээх буоллаҕына туһалаах."
-        },
-        "show-custom-search-button": {
-          "label": "Kukuna search custom button",
-          "tooltip": "Көрдөрүүчү ырыа талгыта көрдөрүүчү ырыанын издөө сураарын уонна ырыаһытын өзгөртүүгө мүмкүн болорун көрдөрүүчү издөө баскычын көрдөр."
-        },
-        "provider-priority": {
-          "tooltip": "Провайдердар бу бэрээдэккэ холонууллар: аныгыс ырыаҕа тыллаах бастакы провайдер кыайар. Бэрээдэги уларытарга стрелкалары туттун."
-        },
-        "prefer-synced": {
-          "tooltip": "Тыллаах бастакы провайдер оннугар, кэмҥэ сөптөөх тыллаах бастакы провайдеры тал."
-        },
         "previous-provider": {
           "tooltip": "Инники провайдер"
         },
@@ -1414,9 +1662,6 @@
         },
         "unstar-provider": {
           "tooltip": "Бу провайдеры бу ырыаҕа тирээн туруорууну тохтот."
-        },
-        "use-priority-list": {
-          "tooltip": "Провайдердары аллараа бэрээдэккэ холонун. Бу режими араҥаччылаама, тыллар бэйэлэрэ быһаарыахтарын: ырыаҕа саамай үчүгэй тыллаах провайдер кыайар."
         }
       },
       "name": "Синхроннаан Тыллар",
@@ -1424,31 +1669,385 @@
         "fetching": "Ылыы…",
         "normal": "Тыллары хат ыл"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Уһуна сөп түбэспэт буолан тыллар синхронизацияттан атын буолуохтарын сөп.",
-        "inexact": "⚠️ - Бу ырыа тыллара чопчута суох буолуохтарын сөп",
-        "instrumental": "⚠️ - Бу инструментальнай ырыа"
-      },
       "settings": {
-        "precise-timing": "Чопчу кэм",
-        "show-inexact": "Сөптөөҕө суох тыллары көрдөр",
-        "show-time-codes": "Кэм кодтарын көрдөр",
-        "romanization": "Тыллары латыынныы суруй",
-        "line-effect": "Строка эффекта",
-        "effect": {
-          "fancy": "Кэрэ",
-          "scale": "Кээмэй",
-          "offset": "Сыҕыы",
-          "focus": "Фокус"
+        "preferredProvider": {
+          "label": "Талбыллыбыт хааччыйааччы",
+          "description": "Текстэри тэҥник бай хааччыйааччылар икки ардыларынааҕы тэҥнэһиини быһаарар; тиһик көрүҥэ эмиэ өҥөллөр.",
+          "options": {
+            "auto": "Баарынан саамай үчүгэй",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "Синхроннай тыллары ордор",
-        "provider-priority": "Провайдердар приоритеттара",
-        "use-priority-list": "Приоритет испииһэгин туттун"
-      }
+        "lineEffect": {
+          "label": "Билиҥҥи линия эффектэ",
+          "options": {
+            "fancy": "Кэрэ (көҕүрүү)",
+            "scale": "Масштаб",
+            "offset": "Силлиниит",
+            "focus": "Көҥүл (атыннары бүдүрүтэр)"
+          }
+        },
+        "gapText": {
+          "label": "Инструментальнай быстыылар",
+          "options": {
+            "dots": "Анимациялаах чыҥкылар",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "Тус бэйэҥ"
+          }
+        },
+        "showTimeCodes": {
+          "label": "Кэм кодтарын көрдөр"
+        },
+        "offsetMs": {
+          "label": "Кэм силлиниитэ",
+          "description": "Позитивнай суолталар линиялары эрдэ көрдөрөллөр."
+        },
+        "romanization": {
+          "label": "Тексти риманизациялаа"
+        },
+        "convertChinese": {
+          "label": "Кытай иероглифтара",
+          "options": {
+            "off": "Баарынан хааллар",
+            "s2t": "Судургу → Сүрүн",
+            "t2s": "Сүрүн → Судургу"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "Точнай буолбатах да буоллар, текст көрдөр",
+          "description": "Эмиэ босхо көрдөөһүнү туттан көр; кээмэйинэн ырыаның атын барыйааныгар эмиэ сөп түбэһиэн сөп."
+        },
+        "usePriorityList": {
+          "label": "Бэлэччигин эрээтин тутуһуу",
+          "description": "Саамай бай түмүк оннугар аллараагы испиһэки туттун: эрээригэр бастакы тексттээх бэлэччи кыайар. Бэлэччилэр түмүктэрин хаачыстыбатынан (сөзүнэн синхронизацияламмыт, кэминэн синхронизацияламмыт, официальнай тылбаастар) эрээрдэнэллэр, тэҥ түмүктэри талбыт бэлэччи быһаарар."
+        },
+        "providerPriority": {
+          "label": "Бэлэччилэр эрээттэрэ",
+          "description": "Эрээт тутуһуллар буоллаҕына үөһэттэн аллара диэри тургутулаллар, онтон атын түгэҥҥэ тэҥ түмүктэри быһаарарга туттуллаллар. Испиһэккэ киирбэтэх бэлэччилэр бүтэһиктээхтик тургутулаллар.",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "Сызык кэмин чуолкайдык туруоруу",
+          "description": "Сызыгы бэйэтин бүтүү кэмигэр тохтот. Кыһаллыбатах буоллаҕына, аныгы сызык саҕаланарыгар диэри сырдык хаалларар, бу кэми кыскардыбыт бэлэччилэри сымнатар."
+        },
+        "lyricsFontSize": {
+          "label": "Текст кээмэйэ",
+          "options": {
+            "small": "Кыра",
+            "medium": "Орто",
+            "large": "Улахан"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "Бэйэҥ көрдөөһүнү көрдөр",
+          "description": "Тексти талар түннүккэ баар тимэх: билиҥҥи ырыаҕа бэйэҥ аатын уонна авторуҥ аатын көрдөөһүнү оҥорор, ырыа аайы өйдөнөн хаалар."
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "Прокси суох \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 текстэ",
+          "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 бэйэтин текстин аһаҕас көрүү проксийынан эбэтэр суох, тута ыл. Кыһаллыбатах буоллаҕына, бастатан прокситтан ыйытар, онтон тута ыытыыга көһөр."
+        },
+        "translationEnabled": {
+          "label": "Тексти тылбаастаа",
+          "description": "Текст табаҕар көрдөрүллэр тексти тылбаастаа, уонна ыйытыы кэллэҕинэ апп API-та тылбаастыырын көҥүллээ."
+        },
+        "translationProvider": {
+          "label": "Тылбаастааһын бэлэччитэ",
+          "options": {
+            "openai-compatible": "OpenAI-га сөп түбэһэр",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "Локальнай CLI",
+            "google-translate": "Google Translate"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "Тылга тылбаасдаа",
+          "description": "Приложениенын стандартнай тыла. Ол тылга эрэ баар ырыа тылларын тылбааслааһын уларытыллыбакка төннөрөр.",
+          "options": {
+            "auto": "Приложениенын тыла",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "OpenAI-га сөп түбэһэр сүрүн URL",
+          "description": "OpenAI-га сөп түбэһэр ханнык баҕарар сервер; /responses уонна /chat/completions өйөнөллөр."
+        },
+        "openaiApiKey": {
+          "label": "API кључа"
+        },
+        "openaiModel": {
+          "label": "Модель"
+        },
+        "openaiApiMode": {
+          "label": "API режимэ",
+          "options": {
+            "auto": "Автомат",
+            "responses": "Responses API",
+            "chat-completions": "Chat completions"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "Anthropic API кључа"
+        },
+        "anthropicModel": {
+          "label": "Anthropic модела"
+        },
+        "geminiApiKey": {
+          "label": "Gemini API кључа"
+        },
+        "geminiModel": {
+          "label": "Gemini модела"
+        },
+        "localCliEngine": {
+          "label": "Локальнай CLI",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "Команда",
+          "description": "Туттарыахтаах файл (стандартнай: эңинин командата)."
+        },
+        "localCliModel": {
+          "label": "Модель",
+          "description": "CLI-га биэриллиэр опциональнай модель."
+        },
+        "localCliTimeoutSeconds": {
+          "label": "Таймаут"
+        },
+        "googleTranslateHost": {
+          "label": "Google Translate хост",
+          "description": "translate.google.co.jp курдук региональнай хост эбэтэр бэйэҥ Google Translate көрүҥүҥ."
+        },
+        "lyricsTypePriority": {
+          "label": "Текст тиһигэ",
+          "description": "Текст тиһигинэн талыллар: тыл-тыллынан түмүк кэмҥэ синхронизацияламмыт түмүктэн, ол эбэтэр судургу текст блоктан ордук буолар. Биир көрүҥнээх тексттээх провайдердар провайдердар тиһиктэринэн талыллаллар.",
+          "options": {
+            "word": "Тыл-тыллынан",
+            "synced": "Кэмҥэ синхронизацияламмыт",
+            "plain": "Судургу"
+          }
+        },
+        "lyricsStyle": {
+          "label": "Текст стилин",
+          "description": "Apple Music тексты аппликация бэйэтин тыл-тыллынан караоке рендереринэн көрдөрөр. Линия эффекттара уонна текст кээмэйэ стандартнай стильгэ эрэ туттуллаллар.",
+          "options": {
+            "standard": "Стандартнай",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "Бэйэҥ оҥорбут быһаарыы текста",
+          "description": "Үөһээҥи талбыы ордуна, строкка ырыа тиэкиһэ суох буоллаҕына көрдөрүллэр; талбыыны хаалларарга босхо хааллар.",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "Япон тыла"
+        },
+        "romanizeKorean": {
+          "label": "Корей тыла"
+        },
+        "romanizeChinese": {
+          "label": "Кытай тыла"
+        },
+        "romanizeThai": {
+          "label": "Тайланд тыла"
+        },
+        "romanizeBengali": {
+          "label": "Бенгаль тыла"
+        },
+        "romanizeHindi": {
+          "label": "Хинди тыла"
+        },
+        "romanizeArabic": {
+          "label": "Арааб тыла"
+        },
+        "romanizeHebrew": {
+          "label": "Иврит тыла"
+        },
+        "romanizeCyrillic": {
+          "label": "Кириллица"
+        },
+        "romanizationMigrated": {
+          "label": "Романизация туруоруулара көһөрүлүннэ"
+        },
+        "romanizeTamil": {
+          "label": "Тамиль тыла"
+        },
+        "romanizeTelugu": {
+          "label": "Телугу тыла"
+        },
+        "romanizeKannada": {
+          "label": "Каннада тыла"
+        },
+        "romanizeMalayalam": {
+          "label": "Малайалам тыла"
+        },
+        "romanizeGujarati": {
+          "label": "Гуджарати тыла"
+        },
+        "romanizePunjabi": {
+          "label": "Пунжаби тыла"
+        },
+        "romanizeOdia": {
+          "label": "Одия тыла"
+        },
+        "romanizePersian": {
+          "label": "Перс тыла"
+        },
+        "romanizeUrdu": {
+          "label": "Урду тыла"
+        },
+        "romanizeGreek": {
+          "label": "Грек"
+        },
+        "romanizeArmenian": {
+          "label": "Армян"
+        },
+        "romanizeGeorgian": {
+          "label": "Грузин"
+        },
+        "romanizationScripts": {
+          "label": "Тыллар",
+          "description": "Бу суруктарынан суруллубут ырыа тылларыгар төрүт текст анныгар латин суругунан суруллубут хатын эбиллэр.",
+          "options": {
+            "ja": "Япон",
+            "ko": "Корей",
+            "zh": "Кытай",
+            "th": "Тай",
+            "bn": "Бенгал",
+            "hi": "Хинди",
+            "ta": "Тамил",
+            "te": "Телугу",
+            "kn": "Каннада",
+            "ml": "Малайалам",
+            "gu": "Гуджарати",
+            "pa": "Пунжаби",
+            "or": "Одия",
+            "ar": "Арааб",
+            "fa": "Перс",
+            "ur": "Урду",
+            "he": "Иврит",
+            "el": "Грек",
+            "hy": "Армян",
+            "ka": "Грузин",
+            "ru": "Кириллица"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "Романизациялаах тыллар көһөрүллүбүттэр"
+        },
+        "convertJapanese": {
+          "label": "Япон иероглифтар",
+          "description": "Kuroshiro каньджылары тылдьыт оҥоһуктарынан солбуйар. Ааттар уонна икки өйдөбүллээх тыллар сыыһа ааҕыллыан сөп; Япон тылдьыта (17 МБ саҕалаах) бастакы туһаныыга хачайтанан киирэр.",
+          "options": {
+            "off": "Хайдах баарынан хааллар",
+            "hiragana": "Каньджы → Хирагана",
+            "katakana": "Каньджы → Катакана"
+          }
+        }
+      },
+      "nothing-playing": "Тугу да иһиттэрбэт",
+      "found": {
+        "words": "Тылларга сөп түбэһиннэриллибит ырыа тыллара",
+        "synced": "Сөп түбэһиннэриллибит ырыа тыллара",
+        "plain": "Ырыа тыллара, кэмнэринэн сөп түбэһиннэриллибэтэх"
+      },
+      "picker": "Ырыа тылларын биэрээччи",
+      "star": "Бу ырыаҕа куруук {{provider}}-ы туһан",
+      "custom-search": {
+        "open": "Бэйэҥ аата уонна авторунан көрдөө",
+        "title": "Аат",
+        "artist": "Артист",
+        "clear": "Тас",
+        "cancel": "Тохтот",
+        "submit": "Искэ"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "Кэтиргэни кэшиһин тас",
+          "description": "Дискка харайыллыбыт бары кэтиргэни кэшиһин сот.",
+          "done": "{{count}} кэтиргэни кэшиһин сотулунна"
+        }
+      },
+      "resume": "Билиҥҥи строкка төннөөр",
+      "instrumental": "Инструментал"
     },
     "taskbar-mediacontrol": {
       "description": "Windows taskbar-тан оонньотууну салай",
-      "name": "Taskbar Медиа Салайыы"
+      "name": "Taskbar Медиа Салайыы",
+      "pause": "Тохтот",
+      "play": "Оонньот",
+      "dislike": "Сөбүлээбэ",
+      "like": "Сөбүлээ"
     },
     "touchbar": {
       "description": "macOS туттааччыларыгар TouchBar виджетын эбэр",
@@ -1456,33 +2055,11 @@
     },
     "transparent-player": {
       "description": "App түннүгүн көстүмтүө оҥорор",
-      "menu": {
-        "opacity": {
-          "label": "Сырдыга-хараҥата",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
-        },
-        "type": {
-          "label": "Көрүҥэ",
-          "submenu": {
-            "acrylic": "Акрил",
-            "mica": "Mica",
-            "none": "Суох",
-            "tabbed": "Вкладкалаах",
-            "content": "Контент",
-            "fullscreen-ui": "Толору экран UI",
-            "under-page": "Сирэй аннына",
-            "under-window": "Түннүк аннына",
-            "window": "Түннүк"
-          }
-        }
-      },
       "name": "Көстүмтүө Оонньооччу",
       "settings": {
-        "type-description": "Түннүк көстүүтүгэр туттуллар фон материал",
         "opacity": {
-          "label": "Сырдыга-хараҥата"
+          "label": "Сырдыга-хараҥата",
+          "description": "Окно ортотунан десктоп хас өлүм көстөр"
         },
         "type": {
           "label": "Көрүҥэ",
@@ -1499,11 +2076,20 @@
             "none": "Суох"
           }
         }
+      },
+      "menu": {
+        "settings": "Транспарентнай плеер туруоруулара…"
       }
     },
     "tuna-obs": {
       "description": "OBS Tuna плагинын кытта интеграция",
-      "name": "Tuna OBS"
+      "name": "Tuna OBS",
+      "settings": {
+        "port": {
+          "label": "Tuna порта",
+          "description": "OBS-ка Tuna веб-серверин төрүт порта."
+        }
+      }
     },
     "unobtrusive-player": {
       "description": "Ырыа оонньуур буоллаҕына оонньооччу тахсыбатын хааччыйар",
@@ -1511,29 +2097,11 @@
     },
     "video-toggle": {
       "description": "Видео/Ырыа режимнэрин ыккардыгар көһөргө тимэҕи эбэр. Опциональнайдык бары видео вкладкатын сотуон сөп",
-      "menu": {
-        "align": {
-          "label": "Тэҥнээһин",
-          "submenu": {
-            "left": "Хаҥас",
-            "middle": "Орто",
-            "right": "Уҥа"
-          }
-        },
-        "force-hide": "Видео вкладкатын күүстээн сот",
-        "mode": {
-          "label": "Режим",
-          "submenu": {
-            "custom": "Анал тумблер",
-            "disabled": "Араарыллыбыт",
-            "native": "Төрүт тумблер"
-          }
-        }
-      },
       "name": "Видео Тумблера",
       "templates": {
         "button-song": "Ырыа",
-        "button-video": "Видео"
+        "button-video": "Видео",
+        "group": "Көрдөр"
       },
       "settings": {
         "mode": {
@@ -1553,36 +2121,154 @@
           }
         },
         "forceHide": {
-          "label": "Видео вкладкатын күүстээн сот"
+          "label": "Видео вкладкатын күүстээн сот",
+          "description": "Кезек уонна ырыа тыллаахтара плеер сирэйин бүтүннүү ылан тураллар."
+        },
+        "hideVideo": {
+          "label": "Видео оннугар обложканы көрдөр",
+          "description": "Күлүүнү туһанаргар өйдөнөр."
         }
+      },
+      "menu": {
+        "open": "Видеону кыбыллыбыт туруоруулара…"
       }
     },
     "visualizer": {
       "description": "Оонньооччуга визуализаторы эбэр",
-      "menu": {
-        "visualizer-type": "Визуализатор Көрүҥэ"
-      },
       "name": "Визуализатор",
       "settings": {
         "preset": {
-          "label": "Пресет"
+          "label": "Пресет",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "Булуһуу кэмэ",
-        "effect": "Эффект",
-        "accuracy": "Чопчулуу",
-        "max-height": "Үрдүк муҥа",
-        "max-size": "Кээмэй муҥа",
-        "line-width": "Строка кэҥээһинэ",
-        "color": "Өҥ",
-        "shadow-blur": "Күлүк сымнааһына",
-        "shadow-color": "Күлүк өҥө",
-        "fade-side": "Кырыйдарын сымнатыы",
-        "prettify": "Кэрэттэн",
-        "prettify-description": "Баардар кырыйдар диэки синньииллэр",
-        "dottify": "Чуоскалаа",
-        "dottify-description": "Салҕаһан турар строка оннугар чуоскалары оҥор",
-        "horizontal-align": "Көнөтүк тэҥнээһин",
-        "vertical-align": "Вертикальнай тэҥнээһин",
         "blendTimeInSeconds": {
           "label": "Булуһуу кэмэ"
         },
@@ -1596,13 +2282,15 @@
           "label": "Строка кэҥээһинэ"
         },
         "vudioColor": {
-          "label": "Өҥ"
+          "label": "Өҥ",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "Күлүк сымнааһына"
         },
         "vudioShadowColor": {
-          "label": "Күлүк өҥө"
+          "label": "Күлүк өҥө",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "Кырыйдарын сымнатыы"
@@ -1616,11 +2304,112 @@
           "description": "Салҕаһан турар строка оннугар чуоскалары оҥор"
         },
         "vudioHorizontalAlign": {
-          "label": "Көнөтүк тэҥнээһин"
+          "label": "Көнөтүк тэҥнээһин",
+          "options": {
+            "left": "Хаҥас",
+            "center": "Орто",
+            "right": "Уҥа"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "Вертикальнай тэҥнээһин"
+          "label": "Вертикальнай тэҥнээһин",
+          "options": {
+            "top": "Үөһэ",
+            "middle": "Орто",
+            "bottom": "Аллараа"
+          }
+        },
+        "type": {
+          "label": "Визуализатор",
+          "options": {
+            "butterchurn": "Milkdrop (мас хамсааһына)",
+            "bars": "Тайахтар",
+            "wave": "Толкун",
+            "vudio": "Vudio",
+            "wavy": "Толкуннаах",
+            "circles": "Төгүрүктэр",
+            "experimental": "Экспериментальнай",
+            "spider-verse": "Spider-Verse",
+            "disco-ball": "Диско шар",
+            "snowfall": "Хаар түһүүтэ",
+            "retro-bars": "Ретро тайахтар"
+          }
+        },
+        "songTitle": {
+          "label": "Трек аата уларыйдахха көрдөр"
+        },
+        "vudioEffect": {
+          "label": "Эффект",
+          "options": {
+            "lighting": "Хаартыы",
+            "waveform": "Толкун формата",
+            "circlewave": "Төгүрүк толкун",
+            "circlebar": "Төгүрүк таяҕылар"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "Чопчулук",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "Анимациялар",
+          "description": "Wave анимацияларын JSON испииһэктэрэ ({ type, config }), pear-desktop-ка баар курдук: Cubes, Circles, Lines, Glob, Arcs, Flower, Square, Turntable, Wave, Shine."
+        },
+        "wavyLineWidth": {
+          "label": "Сызык кэтитэ"
+        },
+        "barsVariant": {
+          "label": "Вариант",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Акцент",
+            "palette": "Палитра",
+            "dancing-palette": "Бииһиргэнэр палитра"
+          }
+        },
+        "barsBarWidth": {
+          "label": "Таяҕы кэтитэ"
+        },
+        "barsGap": {
+          "label": "Таяҕылар икки ардыларыгар тэриһин"
+        },
+        "circlesVariant": {
+          "label": "Variant",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Accent",
+            "palette": "Palette",
+            "party": "Party",
+            "bubbles": "Bubbles",
+            "twice": "Twice",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "Variant",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "Сенситивность"
         }
+      },
+      "menu": {
+        "settings": "Визуализатор туруоруулара"
       }
     },
     "audio-only": {
@@ -1634,15 +2423,18 @@
       },
       "name": "Оонньоону Чөлүгэр Түһэрии",
       "settings": {
-        "stall-timeout": "Тохтоон хаалыы болдьоҕо",
-        "stall-timeout-description": "Сөпкө көннөрүү холонуон иннинэ оонньооһун хас устата инники барбатын болдьоҕо",
-        "max-retries": "Хатылааһын муҥа",
-        "max-retries-description": "Аныгыс ырыаҕа көһүөн иннинэ сөпкө көннөрүү холонуутун ахсаана"
+        "stallTimeoutMs": {
+          "label": "Тохтоон турар кэм",
+          "description": "Воспроизведение хас кэм устата инники барбат буоллаҕына, саҥалыы саҕаланыа."
+        },
+        "maxRetries": {
+          "label": "Скочка иннинэ хастахха үлэлэтэр",
+          "description": "Маннык элбэх төттөрү көрүүттэн кэннэ трек скочкалыыр; воспроизведения биир чыҥ секундата ахсааны нөлгө уларытар."
+        },
+        "logToConsole": {
+          "label": "Консольтарга лог суруй"
+        }
       }
-    },
-    "exponential-voltage": {
-      "description": "Саҥаны хонтуруоллааччы экспоненциальнай буолар, намтатыллыбыт саҥалары чэпчэкитик таларыгар.",
-      "name": "Экспоненциальнай Саҥа"
     },
     "playlist-search": {
       "description": "Сирдыкка уонна плэйлистка эбэр диалогка плэйлисттары көрдөрөргө көрдөбүл эбэр",
@@ -1658,20 +2450,76 @@
     },
     "do-not-track": {
       "description": "Бары трекингы уруттаан блоктаа",
-      "menu": {
-        "blocker": "Блоктааччы"
-      },
       "name": "Кэтиини тохтот",
-      "settings": {
-        "cache": "Блок-испииһэктэри кэштиир",
-        "disable-default-lists": "Стандарт блок-испииһэктэри араарт"
-      },
       "dialog": {
         "reload": {
           "title": "Сирэйи хаттаан арый",
           "message": "Кэтиини тохтотор туруоруулар уларыйдылар.",
           "detail": "Ситим быраабылалара программаны хаттаан олохтообокко саҥардыллар. Сирэй фильтрдэригэр уларыйыылары толору туһаныаххыт инниттэн сирэйи хаттаан арыйыҥ. Оонньооһун тохтуон сөп. Кэлин хаттаан арыйыаххыт сөп.",
           "reload-now": "Сирэйи билигин хаттаан арый"
+        }
+      },
+      "menu": {
+        "title": "Кэтэммэ…",
+        "custom-enabled": "Бэйэҥ оҥорбут испииһэктэри уонна быраабылалары туттун",
+        "no-files": "Блок-истииһэктэр папкаларыгар билигин файл суох",
+        "open-folder": "Блок-истииһэктэр папкаларын арый"
+      },
+      "settings": {
+        "blocker": {
+          "label": "Профиль",
+          "description": "Lite плеер дааннайыттан реклама уонна кэтээн көрүү миэстэлэрин сотор. Balanced киирбит тус бэйэни харыстыыр испииһэктэри эбэр; strict оонньууну уонна туттуу telemetry-тын эмиэ хааччахтыыр.",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "Тэҥнэммит",
+            "Strict": "Кытаанах"
+          }
+        },
+        "cache": {
+          "label": "Блок-списоктары кэшкэ ууруу",
+          "description": "Үлэни саҕалаатахха тута блоктааһын саҕаланар; списоктар фонна саҥардыллаллар."
+        },
+        "additionalBlockLists": {
+          "label": "Эбии блок-списоктар",
+          "description": "Adblock Plus / uBlock синтаксисынан эбии списоктар URL-дара.",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "Стандартнай блок-списоктары араар",
+          "description": "Профиль кытта киирбит списоктары уонна бэйэҥ списоктары эрэ туһан."
+        },
+        "skipAds": {
+          "label": "Өссө да үлэлиир рекламалары хааллар",
+          "description": "Кинилэри харах симэлийэринэн ааһар, саҥата суох, трек саҕаланыытын быспакка."
+        },
+        "cosmeticFilters": {
+          "label": "Косметическай фильтрдар",
+          "description": "Списоктар элементтэри кистииллэр; скриплеттар трек саҕаланыытын быһыан сөп.",
+          "options": {
+            "off": "Араар",
+            "styles": "Элементтэри кистээ",
+            "all": "Элементтэри кистээ уонна скриплеттары үлэлэт"
+          }
+        },
+        "customEnabled": {
+          "label": "Бэйэҥ списоктар уонна быраабылалар",
+          "description": "Профиль үрдүгэр бэйэҥ удалённый списоктары, инлайн-быраабылалары уонна локальнай списоктары туһан."
+        },
+        "additionalBlockListRules": {
+          "label": "Инлайн-быраабылалар",
+          "description": "Биирдии Adblock Plus / uBlock быраабылалара, биир киирииҥэр биирдэ.",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "Араарыллыбыт локальнай блок-списоктар",
+          "description": "Блок-списоктар папкатыгар киирэр, ол эрээри уктанарбатах файллар ааттара.",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "Сирдээҕи блок-списоктар…",
+          "description": "Блок-списоктар папкатыгар киирэр файллартан хайаларын уктараргын тал."
         }
       }
     },
@@ -1691,10 +2539,6 @@
       "description": "Командалары ыытарга булуу түннүгэр / суруй; аргуменнар автоматтык толоруулаахтар",
       "name": "Булуу командалара",
       "settings": {
-        "open-keybind": "Аһар кылгас суол",
-        "open-keybind-description": "Electron стилин accelerator, холобур CmdOrCtrl+/ эбэтэр Alt+Space",
-        "open-shortcut": "Ханнык баҕарар сиртэн булуу түннүгүн аһын",
-        "open-shortcut-description": "Spotlight курдук, булуу түннүгүн команда режимигэр аһар. Хатылаан баттахха сабыллар.",
         "openShortcut": {
           "label": "Ханнык баҕарар сиртэн булуу түннүгүн аһын",
           "description": "Spotlight курдук, булуу түннүгүн команда режимигэр аһар. Хатылаан баттахха сабыллар."
@@ -1719,38 +2563,183 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "Саҥарыыны киллэр",
         "includePronunciation": {
-          "label": "Саҥарыыны киллэр"
+          "label": "Саҥарыыны киллэр",
+          "description": "Текст романизацияламмыт линия баар буоллаҕына, ону туттун."
+        },
+        "maxLength": {
+          "label": "Уһуннук кыраайа",
+          "description": "Меню панелитигэр көстөр бэлиэлэр; 0 — ааты кистиир."
         }
+      },
+      "name": "Статус панелитигэр текст",
+      "description": "macOS меню панелитигэр билиҥҥи синхронизацияламмыт текст линиятын көрдөрөр. Синхронизацияламмыт текст наада.",
+      "menu": {
+        "max-length": "Уһуннук кыраайа"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "Элбэх тэрилтэ popup-ун сап",
       "description": "Атын тэрилтэҕэ оонньооһун саҕаламмытын кэнниттэн тахсар \"Бу тэрилтэҕэ истиэҥ\" диэн popup-у аптамаатынан сап."
     },
-    "memory-saver": {
-      "description": "Түннүк көстүбэт буоллаҕына, рендерер ресурс кээштэрин, кинилэр олохтуур өйдөрө бэриллибит таһымтан аһардаҕына, ыраастыыр",
-      "name": "Өйү харыстааччы",
+    "media-controls": {
+      "name": "Медианы салайыы",
+      "description": "Рабочай өйдөххүтүҥ медиа-виджеттэринэн уонна клавишаларынан (MPRIS) воспроизведениены салай."
+    },
+    "tray": {
+      "name": "Трей иконката",
+      "description": "Система трейигэр воспроизведение салайыыта уонна билиҥҥи трек.",
       "settings": {
-        "threshold": "Кэш таһыма",
-        "threshold-description": "Түннүк көстүбэт буоллаҕына, кээштэр олохтуур өйдөрө бу таһымтан аһардаҕына, кинилэри ыраастаа",
-        "thresholdMB": {
-          "label": "Кэш таһыма",
-          "description": "Түннүк көстүбэт буоллаҕына, кээштэр олохтуур өйдөрө бу таһымтан аһардаҕына, кинилэри ыраастаа"
+        "closeToTray": {
+          "label": "Трейгэ чугаһатыҥ",
+          "description": "Түннүкү саҕалаатахха, музыка фонҥа тыаһыы турар."
+        },
+        "clickToToggle": {
+          "label": "Тыгыстахха, түннүкү көрдөрөр/кистэрэр"
+        },
+        "clickPlayPause": {
+          "label": "Тыгыстахха, воспроизведение саҕаланар уонна тохтонуур"
+        },
+        "moveToCurrentDesktop": {
+          "label": "Түннүкү билиҥҥи десктопка көрдөр"
+        },
+        "forceWhiteIcons": {
+          "label": "Трей иконкаларын күрэхтээхтик көрдөр"
+        },
+        "clickAction": {
+          "label": "Тыгыһыы дьайыыта",
+          "description": "Трей иконкатын тыгыстахха тугу оҥороро.",
+          "options": {
+            "toggle": "Түннүкү көрдөр/кистэр",
+            "play-pause": "Воспроизвести эбэтэр тохтот"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "Тыгыһыы дьайыыта көһөрүллүбүт"
+        },
+        "showAtStartup": {
+          "label": "Программа саҕаланыытыгар түннүкү көрдөр",
+          "description": "Кистээх: трейгэ кистээн саҕаланар (Трей иконкатын плагины наада; онтон ураты түннүкү үгэскэ көрдөрүллэр)."
+        },
+        "startupMigrated": {
+          "label": "Саҕаланыы туруоруута көһөрүллүбүт"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "AI халыҥын быһаар",
+      "description": "Күлүү тылларын, бэйэҥ испииһэгин уонна бөлөх испииһэгин туһанан, AI оҥорбут треки быһааран кистиир.",
+      "settings": {
+        "hideInPages": {
+          "label": "Сирдэргэ кистээ",
+          "description": "Искүүргэ, дьиэ сиргэ, чинчийиигэ, библиотекаҕа уонна плейлисттарга бэлиэлэммит треки кистиир."
+        },
+        "reportFeedback": {
+          "label": "Сүбэлэргэ \"Интэриэһирбэппин\" диэни ыыт",
+          "description": "Дьиэ уонна чинчийии карталарыгар бэлиэлэммит буоллахтарына, бэртэйдик фидбэки ыытар. Хаһаайыстыбаннай, хааччахтаммыт уонна стандартнай туруктаахха өчүктээх."
+        },
+        "communityList": {
+          "label": "Бөлөх испииһэгин туттун",
+          "description": "Хачайдаммыт бэлиэлэммит каналлар уонна треки испииһэгин кытта сөп түбэһиннэрэр."
+        },
+        "keywords": {
+          "label": "Хааччахтаммыт күлүү тыллар",
+          "description": "Аатыгар эбэтэр канал аатыгар бу тыллар биирдэстэрэ бүтүн тыл быһыытынан баар треки быһаарар (холобур, “AI cover”).",
+          "placeholder": "AI cover"
+        },
+        "userBlock": {
+          "label": "Хааччахтаммыт каналлар",
+          "description": "Хаһан да фильтрдаммыт канал ID-лара (UC…), трек ID-лара эбэтэр канал толору ааттара.",
+          "placeholder": "UC…, трек ID эбэтэр канал аата"
+        },
+        "userAllow": {
+          "label": "Болҕомтолоох каналлар",
+          "description": "Канал ID-лара (UC…), трек ID-та эбэтэр хаһан да фильтрдамат каналлар толору ааттара. Бу тэрилтэлэр испииһэктэртэн уонна кылаачыылардан куруук өҥөлөөхтөр.",
+          "placeholder": "UC…, трек ID-та эбэтэр канал аата"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "Испииһэги билигин хачайдаа",
+          "description": "Бөлөх испииһэгин хос ылар."
+        },
+        "clearCache": {
+          "label": "Хачайдаммыт дааннайдары ыраастаа",
+          "description": "Хачайдаммыт испииһэги, кэлиҥҥи сөп түбэһиилэри уонна эппиэт историятын сотор."
+        },
+        "showRecent": {
+          "label": "Кэлиҥҥи фильтрдаммыттары көрдөр",
+          "description": "Кэлиҥҥи сөп түбэһиилэри, кинилэр ID-лэрин кытта, бу плагин статус линиятыгар уурар."
+        },
+        "allowRecent": {
+          "label": "Саамай кэлиҥҥи сөп түбэһиини көҥүллээ",
+          "description": "«Сүүскэ фильтрдаабыттары көрдөр» диэн саҥа киирии «Болҕомтолоох каналлар» иһигэр эбиллэр уонна умнуллар."
+        },
+        "removeRecent": {
+          "label": "Саҥа сөп түбэһиини умнун",
+          "description": "«Сүүскэ фильтрдаабыттары көрдөр» диэн саҥа киириини көҥүллээбэккэ соттор."
+        }
+      },
+      "status": {
+        "downloading": "Хачайдааһын…",
+        "none": "Билигин туох да испииһэк хачайдаммата.",
+        "summary": "Хачайдаммыт: {{channels}} канал, {{tracks}} трек (испииһэк датата — {{date}}).",
+        "recent-none": "Билигин диэри туох да фильтрдаммата.",
+        "recent": "Сүүскэ фильтрдаабыттар ({{count}}): {{entries}}",
+        "recent-unknown": "«{{id}}» сүүскэ фильтрдаабыттар испииһэгэр суох.",
+        "recent-allowed": "Болҕомтолоох {{name}} ({{id}}); кини хос фильтрдааһыннаспат.",
+        "recent-removed": "Соторутааҕыта фильтрдаммыт испиһектэн {{name}} ({{id}})-ы умнубут.",
+        "downloaded": "Хачайдаатыллыбыт. {{summary}}",
+        "download-failed": "Хачайдааһын сатаммата, эргэ испиһек хаалларыллыбыт (туһунан туһунан консолга).",
+        "cache-cleared": "Кэш ыраастатылынна. Бөлөх испиһэгэ \"Испииһэги билигин хачайдаа\" диэни баттааҥҥа диэри (эбэтэр приложениены хаттаан ыытыҥҥа) өчүктэнэринэн турар."
+      }
+    },
+    "audio-track": {
+      "name": "Аудио трек",
+      "description": "Видеонун ханнык аудио трега иһиллэрин уонна стандартнайдык ханныгы талбытын талар.",
+      "settings": {
+        "preferOriginal": {
+          "label": "Бастакы аудиону тал",
+          "description": "Трэк талыллыбатах буоллаҕына, автоматтык дубляжтанар трэк буолбатаххы тал."
+        },
+        "audioTrack": {
+          "label": "Аудио трек"
+        }
+      },
+      "menu": {
+        "label": "Аудио трэк…",
+        "automatic": "Автомат",
+        "message": "Ханнык аудио трэк иһиллиэхтээҕий?",
+        "prefer-original": "Бастакы аудиону тал"
+      },
+      "toast": {
+        "no-tracks": "Бу видеонун биир эрэ аудио трега баар."
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "Аудио треги тал…",
+          "description": "Билиҥҥи видеону талыаххын сөп, эбэтэр Автоматы тал."
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "Шеффлыгы салгыы",
+      "description": "Саҥа ыытыллыыга тиһик бүтэһик ырыата салҕаннаҕына, тиһиги хаттаан уларытар.",
+      "settings": {
+        "shuffled": {
+          "label": "Тиһик уларытылынна"
+        }
+      }
+    },
+    "needs": {
+      "status": "{{plugins}} наада"
     }
   },
   "settings-ui": {
-    "name": "Туруоруулар интерфейса",
-    "description": "Сайдбартан аһыллар апп иһигэр туруоруулар панелын эбэр",
     "title": "Туруоруулар",
     "settings": {
       "show-button": "Сайдбарга Туруоруулар киириитин көрдөр",
-      "show-button-description": "Сайдбары ыраас тутарга буну араар; Туруоруулар «Навигация → Туруоруулары ас» анныгар барыллаан баар.",
-      "separate-window": "Туруоруулары куруук тус түннүккэ ас",
-      "separate-window-description": "Апп иһинээҕи панель оннугар, трей киириитин курдук, туспа туруоруулар түннүгүн аһар."
+      "separate-window": "Туруоруулары куруук тус түннүккэ ас"
     },
     "search-placeholder": "Туруоруулары көрдөө",
     "search-results": "Көрдөөһүн түмүктэрэ",
@@ -1763,7 +2752,6 @@
     "later": "Кэлин",
     "restart-pill": "саҥардыы",
     "restart-pill-hint": "Саҥардыы наада",
-    "refresh-options": "Варианнары саҥарт",
     "move-up": "Үөһэ таһаар",
     "move-down": "Аллара түһэр",
     "about": {
@@ -1807,23 +2795,62 @@
       },
       "about": {
         "label": "Туһунан"
+      },
+      "performance": {
+        "label": "Үлэ кыаҕа"
       }
     },
     "groups": {
-      "updates-session": "Саҥардыылар уонна сессия",
-      "startup-language": "Саҕаланыы уонна тыл",
       "interface": "Интерфейс",
       "context-menu": "Контекст меню",
-      "window-title": "Түннүк",
       "window": "Түннүк",
       "system": "Система",
       "network": "Ситим",
       "performance": "Түргэнник үлэлээһин",
       "configuration": "Конфигурация",
-      "updates": "Саҥардыылар"
+      "updates": "Саҥардыылар",
+      "startup": "Саҕаланыы",
+      "language": "Тыл",
+      "access": "Киирии",
+      "https": "HTTPS",
+      "blocklists": "Блокластар",
+      "automatic-downloads": "Автоматическай хачайдааһын",
+      "programs": "Программалар",
+      "in-the-window": "Түннүк иһигэр",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "Бэйэҥ оҥорбут форматыҥ",
+      "lyrics": "Текст",
+      "site-features": "Сайт уратылара",
+      "equalizer": "Эквалайзер",
+      "advanced": "Көҥүллүк",
+      "filters": "Фильтрдар",
+      "translation": "Тылбаастааһын",
+      "openai-compatible": "OpenAI-га сөп түбэһэр",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "Локальнай CLI",
+      "google-translate": "Google Translate",
+      "wavy": "Wavy",
+      "bars": "Түбэлэр",
+      "circles": "Төгүрүктэр",
+      "experimental": "Экспериментальнай",
+      "disco-ball": "Диско шар",
+      "shared-links": "Болҕомтолоох сигэлэр",
+      "mcp": "MCP",
+      "rendering": "Рендеринг",
+      "theme": "Тема уонна өҥнөр",
+      "general": "Уопсай",
+      "ambilight": "Ambilight",
+      "romanization": "Романизация",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "Скробблинг",
+      "background": "Фон",
+      "memory": "Память"
     },
-    "stepper-decrement": "Аҕыйат",
-    "stepper-increment": "Эбэн биэр",
     "flags": {
       "warning": "Флагтар — \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 бэйэтин иһинээҕи переключателлэрэ. Кинилэри уларытыы оонньооһуну, оҥоһууну эбэтэр аккаунт кыахтарын алдьатыан сөп, уонна саппорт көрбөт. Уларытыылар эрэ уларыппыт флагтаргар хараллаллар, уонна «Төнүн» көмөтүнэн сотуллуохтарын сөп.",
       "search-placeholder": "Флагтары көрдөө",
@@ -1870,11 +2897,229 @@
       "theme-preset": "Бэрисин",
       "theme-variable-name": "Уларыйааччы",
       "theme-variable-value": "Суолта",
-      "theme-variable-add": "Уларыйааччыны эб",
-      "performance-mode": "Үлэлээһин режима",
-      "performance-mode-desc": "Көстүү хаачыстыбатын аҕыйатан, рендериҥҥэ аҕыйах ресурс туттуу.",
-      "in-process-gpu": "GPU процессы программа процессыгар холбоо",
-      "in-process-gpu-desc": "Экспериментальнай: биир процессы харайар, ол гынан баран GPU өйүн сүрүн процесска көһөрөр уонна софтуернай рендериҥҥэ төнүнүөн сөп."
+      "theme-variable-add": "Уларыйааччыны эб"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "Приложение саҕаланарыгар, эһиги бүтэһиктик тыаһыппыт ырыаҕы арыйар."
+      },
+      "startingPage": {
+        "description": "Приложение саҕаланарыгар көстөр сирэй, онно бүтэһиктик тохтоппут ырыа эмиэ саҕаланар.",
+        "options": {
+          "Home": "Дьиэ",
+          "Explore": "Билсиҥ",
+          "New Releases": "Саҥа тахсыылар",
+          "Charts": "Чарттар",
+          "Moods & Genres": "Симэйдэр уонна жанрдар",
+          "Library": "Библиотекэ",
+          "Playlists": "Плейлистар",
+          "Songs": "Ырыалар",
+          "Albums": "Альбомнар",
+          "Artists": "Артистар",
+          "Subscribed Artists": "Суруллубут артистар",
+          "Uploads": "Ыытыллыбыттар",
+          "Uploaded Playlists": "Ыытыллыбыт плейлистар",
+          "Uploaded Songs": "Ыытыллыбыт ырыалар",
+          "Uploaded Albums": "Ыытыллыбыт альбомнар",
+          "Uploaded Artists": "Ыытыллыбыт артистар",
+          "Mixed for you": "Эһиэхэ аналлаахтык булкуллубут"
+        }
+      },
+      "autoUpdates": {
+        "description": "Саҥа версия тахсыбытын биллэрэр."
+      },
+      "hideMenu": {
+        "description": "Көрдөрөргө Alt-ы баттаа."
+      },
+      "appVisible": {
+        "label": "Саҕаланыыга түннүгү көрдөр",
+        "description": "Өчүктээх: трейгэ кистэнэн саҕаланар (Tray icon плагины наада; онтон ураты түннүк үгэскэ кубулуйан көстөр)."
+      },
+      "disableHardwareAcceleration": {
+        "description": "Видео эбэтэр анимациялар чымырдыһаллар эбэтэр түннүк хара хааллаҕына, маны тургут."
+      },
+      "proxy": {
+        "description": "Аатын уонна паролин ирдиир проксиларга Proxy плагинын туһаныҥ."
+      },
+      "enabled": {
+        "label": "API серверин холбоо",
+        "description": "Атын аппларга воспроизведенияны салайарга уонна билиҥҥи ырыаны HTTP уонна WebSocket нөҥүө ааҕарга кыах биэрэр."
+      },
+      "hostname": {
+        "description": "127.0.0.1 холбону бу компьютертан эрэ ылар; 0.0.0.0 — ситимиттэн эмиэ."
+      },
+      "authorizedClients": {
+        "label": "Бигэргэтиллибит клиенттар",
+        "description": "API-ны туһаныан сөптөөх клиенттар ID-лара. Бигэргэтиини тохтоторго биирин сот."
+      },
+      "secret": {
+        "label": "Токен сиикрета",
+        "description": "Киирии токеннарын имсэтиир; уларыттахха бары клиенттар тахсаллар. Боос буоллаҕына автоматтык үөскүүр."
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "Плейер панела",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 сорох туһанааччыларга саҥа плейер панелын тургутар. Ол эйиэхэ талбатах панела үлэлиир, ол эрээри лайк кнопкалара суох: кини ону бэйэтэ талбытыгар эрэ ыытар.",
+        "options": {
+          "": "Сайт талбыта",
+          "classic": "Классикай",
+          "new": "Саҥа"
+        }
+      },
+      "siteFlags": {
+        "label": "Фичер флагтарын уларытыылар",
+        "description": "Киирии ахсын биир флаг, name=value курдук. Суолталар бэйэлэрин тииптэрин туталлар: true эбэтэр false, чыыһыла, текст, эбэтэр объекттар уонна испииһэктэр үчүн JSON. Биллибэт ааттар тугу да оҥорботтор.",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "Beta master-тан rolling build-ы ылар; stable версиялаах релизтэри ылар."
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com ссылкатын эмиэ көннөрү ссылканы оҥорор."
+      },
+      "stripSIFromSharedLinks": {
+        "description": "Share диалогунан көһөрүллүбүт ссылкаттан YTM-ның tracking параметрын сотор."
+      },
+      "forceSmtc": {
+        "description": "Chromium-ның media session-ын native System Media Transport Controls-ка солбуйар."
+      },
+      "useYtmIcons": {
+        "description": "Түннүк, tray уонна About ойууларыгар Pear Desktop логотипын оннугар YTM логотипа туттуллар."
+      },
+      "hideDislikeButton": {
+        "description": "Кистээри биир эски плеер барыгар эрэ баар."
+      },
+      "hideVideoCaptions": {
+        "description": "Плеер captions тимэҕин кистиир; хайаан да баар captions көстө тураллар."
+      },
+      "overrideUserAgent": {
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063-ка бу Electron апп буолбатах, Chrome диэн биллэр. Google sign-in аппы хайдах баарынан көрөр."
+      },
+      "flags": {
+        "label": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 интерфейһэ чэпчэки",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063-ның улахан ойууларын, хамсааһынын уонна испииһэктэри рендердээһинин функцияларын өчүктүүр. Бэйэҥ флагтарыҥ туруоруулара барыта үрдүк күүстээх."
+      },
+      "css": {
+        "label": "Анимациялары уонна backdrop blur-у өчүктээ",
+        "description": "Анимациялары уонна transition-нары кыччатар, интерфейс устата backdrop blur-у өчүктүүр stylesheet-ы киллэрэр."
+      },
+      "animations": {
+        "label": "Main-thread-тагы анимация үлэтин аччат",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 main-thread-тагы ыытар layout анимацияларын саҕаламмыттарын кытта тохтотор."
+      },
+      "plugins": {
+        "label": "Улахан визуальнай плагиҥнары сүүрбэт",
+        "description": "Ambient mode рендерер өттүн, Blur navigation бар-ы уонна Visualizer-ы саҕалыбат. Кинилэр туруоруулара хаалаллар."
+      },
+      "showButton": {
+        "description": "Sidebar-ы ыраас тутарга маны өчүктээ; Settings Options › Settings-ка уонна Ctrl/Cmd+, диэри баар."
+      },
+      "separateWindow": {
+        "description": "Апп иһинээҕи панель оннугар туспа settings түннүгүн арыйар."
+      },
+      "removeBackdropBlur": {
+        "label": "Настройканы фонун бүдүрүүнү сот",
+        "description": "Приложение иһинээҕи настройка панела аһаҕас турар кэмигэр кини кэннигэр бүдүрүүнү араарар. Приложение иһигэр баар атын бүдүрүүлэр үлэлээн хаалаллар."
+      },
+      "restartOnConfigChanges": {
+        "description": "Эн кэтэһэрин оннугар, приложениены хаттаан саҕалаан, настройкаҕа киирбит хас биирдии уларыйыыны тута туттарар."
+      },
+      "visualQuality": {
+        "label": "Көрүҥнээх эффекттэри хааччах",
+        "description": "Амбиентнай сырдыгы кыра үлгүлээхтик 15 fps-кэ, визуализаторы эбэтэр 30 fps-кэ хааччахтыыр. Көрүҥнэр хаалаллар, ол эрээри сиһилии өйдөбүллэрэ аччыыр."
+      },
+      "lightAdblock": {
+        "label": "Рекламаны чэпчэки хааччах",
+        "description": "Do Not Track-ың ситим хааччаҕын хаалларар, ол эрээри сирэй DOM-ун кэтээн көрөр косметическай элементтэри кистээһинин тохтотор."
+      },
+      "disableHeavyObservers": {
+        "label": "Фон DOM кэтээччилэрин тохтот",
+        "description": "Бөлөһүү диалогун ссылкаларын ыраастааһыныгар, хамсаабат буолуу туһунан сурахтыыны тута турарга, кистэммит контекст меню пунктыгар, toast автоматическай сабыытыгар уонна хас да тэрилгэ popup-ы сабыыга туттуллар куруук үлэлиир кэтээччилэри араарар; бу функция холбонор кэмигэр ол мүччүлэр үлэлээбэттэр. Фондагы воспроизведение хайдах да буоллар хамсаабат."
+      },
+      "backgroundThrottle": {
+        "label": "Кистэммит кэмигэр хааччах",
+        "description": "Түннүк кистэммит эбэтэр кыччатыллыбыт кэмигэр сирэй таймердарын уонна анимация кадрдарын бытаардар. Фон интеграциялара аҕыйахтык саҥардылаллар."
+      },
+      "ecoPolling": {
+        "label": "Чэпчэки опроска",
+        "description": "Тымныыны, кроссфейд хамсааһынын, воспроизведение туруктааҕын уонна сирэй кэтинэлэрин аҕыйахтык тургутар. Уларыйыыларга эппиэттээһин биир кыра уһуннук барыан сөп."
+      },
+      "noLiveThemeWatch": {
+        "label": "Темалары саҕаланыыга эрэ киллэр",
+        "description": "Темалар папкаларыгар уларыйыы баарын кэтээн көрүүнү тохтотор; тема уларыйыыта аныгыскы саҕаланыыга эбэтэр теманы талбыт кэннэ туттуллар."
+      },
+      "aggressiveMemoryRelease": {
+        "label": "Кыччатыллыбыт кэмигэр памятьы босхол",
+        "description": "Түннүк кыччатыллыбыт кэмигэр сирэй декодированнай ойууларын уонна шрифт кэшиин таһаарар, системнай трейгэ кистэммит кэмигэр эрэ буолбакка."
+      },
+      "lowMemory": {
+        "label": "Память аҕыйах кроссфейд",
+        "description": "Аныгыскы треки памятьга буфердаабат; оннугар кроссфейд кини бүтүүтүн стриминэн илдьэр. Переход кэмигэр тохтоон-тохтоон иһиэн сөп."
+      }
+    },
+    "sections-label": "Наҕараадалар салаалара",
+    "show-config": "config.json көрдөр",
+    "restart-plugin-hint": "Күһэртээн эбэтэр сотон кэбиһии хос саҕаланнаҕына эрэ дьайар",
+    "error-pill": "алҕас",
+    "configure": "{{name}}-ы туруоруу",
+    "enable": "{{name}}-ы күһэт",
+    "add": "Эбии",
+    "remove": "{{item}}-ы сот",
+    "entry": "киирии {{number}}",
+    "decrease": "{{label}}-ы аччат",
+    "increase": "{{label}}-ы үрдэт",
+    "shortcut-recording": "Кнопкалары баттаа…",
+    "shortcut-unset": "Туруоруллубатах",
+    "shortcut-hint": "Баттаа, онтон кнопкалар хос баттаа. Backspace сотор, Escape тохтотор.",
+    "open": "Pear Desktop наҕараадалара",
+    "open-hint": "Pear Desktop наҕараадалара (Ctrl+,)",
+    "api-server-status": "{{address}}-тан истэр · API докумуоннара: {{address}}/swagger",
+    "blocks": {
+      "tray": "Трей",
+      "title-bar": "Аатын баара",
+      "api-server": "API серверэ",
+      "updates": "Саҥардыылар",
+      "configuration": "Конфигурация",
+      "settings-menu": "Тэриллиилэр менюта"
+    },
+    "toggle-devtools": "Разработчик тэриллэрин холбоо-быһаар",
+    "language-sync": {
+      "label": "Тыл синхронизациятын",
+      "from": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065-тан",
+      "to": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065-ка"
+    },
+    "themes": {
+      "description": "Темалар — темалар каталогар баар папкалар, хастарыгар theme.json манифест баар. Манна эбэтэр Options › Theme анныгар биирин тал.",
+      "empty": "Тема папката билигин суох. themes папкаҕа биирин оҥор эбэтэр CSS файлы киллэр.",
+      "js-blocked": "Бу тема скрипта эйигиттэн көҥүл ыллыах диэри хааччахтанар. Тема скриптара приложениегэ толору киирии кыаҕынан үлэлииллэр.",
+      "allow": "Скрипкы көҥүллээ",
+      "declined": "Тема скрипта көҥүллэммэтэ.",
+      "author": "{{author}} тэрийиитинэн",
+      "no-variables": "Бу тема палиттатыгар уларытыллыахтаах переменнай суох."
+    },
+    "plugin-categories": {
+      "playback": "Этиини-истиини",
+      "audio": "Аудио",
+      "interface": "Интерфейс",
+      "lyrics": "Текст",
+      "integrations": "Интеграциялар",
+      "system": "Система",
+      "other": "Атын"
+    },
+    "boot-failed": {
+      "title": "Настройканы уктарыы сатаммата",
+      "message": "Настройка түннүгэ саҕаланна суох: {{error}}",
+      "reload": "Өссө уктар"
+    },
+    "audio-device": {
+      "system-default": "Системаның стандартнай",
+      "unnamed": "Тахсыы {{number}}",
+      "refresh": "Тэриллэри саҥардыҥ"
     }
   }
 }

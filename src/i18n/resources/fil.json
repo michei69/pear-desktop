@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "Nabigong patakbuin ang plugin {{pluginName}}::{{contextName}}",
-        "executed-at-ms": "Ang plugin na {{pluginName}}::{{contextName}} ay pinatakbo sa loob ng {{ms}}ms",
-        "initialize-failed": "Nabigo ang pagsimula ng plugin na \"{{pluginName}}\"",
-        "load-all": "Nilo-load lahat ng mga plugin",
-        "load-failed": "Nabigong i-load ang plugin na \"{{pluginName}}\"",
-        "loaded": "Na-load ang \"{{pluginName}}\" na plugin",
-        "unload-failed": "Nabigong i-unload ang plugin na \"{{pluginName}}\"",
-        "unloaded": "Na-unload ang \"{{pluginName}}\" na plugin"
-      }
-    }
-  },
   "language": {
     "code": "fil",
     "local-name": "Tagalog",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "Natapos ang pag-load. Nabuksan ang DevTools"
-      },
-      "i18n": {
-        "loaded": "na-load ang i18n"
-      },
-      "second-instance": {
-        "receive-command": "Natanggap ang command sa pamamagitan ng protocol: \"{{command}}\""
-      },
-      "theme": {
-        "css-file-not-found": "Ang CSS file na \"{{cssFile}}\" ay hindi umiiral, hindi papansin"
-      },
       "unresponsive": {
         "details": "Hindi tumutugon na Error!\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "Naglilinis ng app cache"
-      },
-      "window": {
-        "tried-to-render-offscreen": "Nasubukan ng window na mag-render sa labas ng screen, windowSize={{windowSize}}, displaySize={{displaySize}}, position={{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "Mamaya",
           "restart-now": "Mag-restart na"
-        },
-        "detail": "Ang plugin na \"{{pluginName}}\" ay kinakailangan ng restart para gumana ito",
-        "message": "Kinakailangan ng \"{{pluginName}}\" na mag-restart",
-        "title": "Kinakailangan ng Restart"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "Ikinalulungkot namin ang abala! piliin kung ano ang gagawin:",
         "message": "Ang Application ay Hindi Tumutugon",
-        "title": "Di tumutugon ang Window",
-        "details": "Dahilan: {{error}}"
+        "title": "Di tumutugon ang Window"
       },
       "update-available": {
         "buttons": {
           "disable": "Di-paganahin ang mga Update",
-          "download": "I-download",
-          "ok": "OK"
+          "ok": "OK",
+          "install": "I-download at I-install",
+          "release": "Tingnan ang Release"
         },
         "detail": "Ang isang bagong bersyon ay available at maaaring i-download sa {{downloadLink}}",
         "message": "Mayroong bagong version ay available",
@@ -98,6 +63,24 @@
         "detail": "Maaaring i-reset ng pagbalik ang ilang setting: walang migration na tumatakbo kapag mula sa mas bagong bersyon papunta sa mas luma, at maaaring maging hindi mabasa ang mas bagong mga setting.",
         "confirm": "Lumipat sa stable",
         "cancel": "Kanselahin"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "Mag-restart Ngayon",
+          "later": "Sa Huli"
+        },
+        "title": "Na-download na ang Update",
+        "message": "Na-download na ang bersyon na {{version}}.",
+        "detail": "I-restart ang application para ma-install ang update."
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "OK",
+          "release": "Tingnan ang Release"
+        },
+        "title": "Nabigo ang Pag-download ng Update",
+        "message": "Hindi ma-download ang update.",
+        "detail": "Maaari mong manu-manong i-download ang update mula sa pahina ng release ng GitHub."
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "Bumalik",
           "go-forward": "Pasulong",
           "quit": "Lumabas",
-          "restart": "I-restart ang App",
-          "open-settings": "Buksan ang Mga Setting"
+          "restart": "I-restart ang App"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "I-set ang proxy",
                 "prompt": {
-                  "label": "Ilagay ang Proxy Address: (iwanang walang laman para di-paganahin)",
-                  "placeholder": "Halimbawa: SOCKS5://127.0.0.1:9999",
-                  "title": "I-set ang proxy"
+                  "placeholder": "Halimbawa: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "I-toggle ang DevTools",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "Laging nasa ibabaw",
-          "auto-update": "Awto Update",
           "hide-menu": {
-            "dialog": {
-              "message": "Ang menu ay itatago sa susunod na pag-launch, gamitin ang [Alt] upang ipakita ito (o backtick [`] kung gumagamit ng in-app-menu)",
-              "title": "Pinagana ang Pagtatago ng Menu"
-            },
             "label": "Pagtatago ng Menu"
           },
           "language": {
-            "dialog": {
-              "message": "Ang wika ay mababago pagkatapos mag-restart",
-              "title": "Napalitan ang Wika"
-            },
-            "label": "Wika",
-            "submenu": {
-              "to-help-translate": "Gusto mong tumulong sa pagsasalin? Mag-click dito",
-              "sync": {
-                "label": "I-sync ang wika",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Mula sa \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Papunta sa \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "Hindi Nagbago ang Wika",
-                    "message": "Wala pa sa app ang wika o locale."
-                  }
-                }
-              }
-            }
+            "label": "Wika"
           },
           "resume-on-start": "Ipagpatuloy ang huling kanta kapag nagsisimula ang app",
           "single-instance-lock": "I-lock sa isang Instance",
@@ -175,24 +130,11 @@
             "label": "Simulang page",
             "unset": "I-unset"
           },
-          "tray": {
-            "label": "Tray",
-            "submenu": {
-              "disabled": "Di-napagana",
-              "enabled-and-hide-app": "Napagana at natago ang app",
-              "enabled-and-show-app": "Napagana at napakita ang app",
-              "play-pause-on-click": "Mag play/pause kada click",
-              "move-to-current-desktop": "Ilipat sa kasalukuyang virtual desktop kapag ipinakita",
-              "force-white-icons": "Pilitin ang paggamit ng mga puting icon"
-            }
-          },
           "visual-tweaks": {
-            "label": "Mga Biswal na Tweak",
             "submenu": {
               "custom-window-title": {
                 "label": "Custom na window title",
                 "prompt": {
-                  "label": "I-enter ang custom na window tile: (iwanang blanko para di-mapagana)",
                   "placeholder": "Halimbawa: {{applicationName}}"
                 }
               },
@@ -205,14 +147,6 @@
               },
               "remove-upgrade-button": "Tanggalin ang upgrade na button",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Kanselahin",
-                    "remove": "Tanggalin"
-                  },
-                  "remove-theme": "Sigurado ka bang gusto mong alisin ang custom na tema?",
-                  "remove-theme-message": "Aalisin nito ang custom na tema"
-                },
                 "label": "Tema",
                 "submenu": {
                   "import-css-file": "Mag-import ng custom na CSS file",
@@ -221,7 +155,6 @@
                     "label": "Mga Kulay"
                   },
                   "presets": {
-                    "label": "Mga preset",
                     "default": "Default",
                     "custom": "Custom"
                   },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "Mga Update",
-            "check": "Tingnan kung may update",
             "auto-update": "Awtomatikong tingnan kung may update",
             "channel": {
               "label": "Channel ng update",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "Mga ibinahaging link",
             "submenu": {
               "strip-music": "Alisin ang 'music.'",
               "strip-si": "Alisin ang '&si='"
             }
-          }
+          },
+          "keep-shuffle": "Panatilihin ang shuffle",
+          "settings": "Mga Setting"
         }
       },
       "plugins": {
-        "enabled": "Napagana",
-        "label": "Mga Plugin",
-        "new": "BAGO"
+        "label": "Mga Plugin"
       },
       "view": {
         "label": "View",
@@ -282,7 +212,8 @@
       "like": "Gusto",
       "dislike": "Hindi",
       "unlike": "Hindi",
-      "undislike": "I-undislike"
+      "undislike": "I-undislike",
+      "hide": "Itago ang window"
     },
     "themes": {
       "consent": {
@@ -292,28 +223,26 @@
         "allow": "Patakbuhin ang temang ito",
         "cancel": "Kanselahin"
       }
+    },
+    "error-page": {
+      "message": "Hindi ma-load ang {{applicationName}}… Walang koneksyon sa Internet?",
+      "retry": "Subukan ulit"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Pag mag-play ng ad, I-mute ang audio at i-set ang bilis ng playback ng 16x",
-      "name": "Pagbilis ng Ad"
-    },
     "album-actions": {
       "description": "Idadagdag ang Undislike, Dislike, Like, at Unlike na button para ilapat ito sa lahat ng kanta sa isang playlist o album",
-      "name": "Mga aksyon sa Album"
+      "name": "Mga aksyon sa Album",
+      "like": "I-like lahat",
+      "unlike": "Alisin ang lahat ng like",
+      "dislike": "I-dislike lahat",
+      "undislike": "Alisin ang lahat ng dislike",
+      "progress": "{{action}} ({{pending}} sa {{total}})",
+      "loading": "Iniloload ang buong listahan… ({{loaded}} na track)",
+      "too-long": "Masyadong mahaba ang listahan para ma-load nang buo. Mag-scroll hanggang sa dulo at subukan ulit."
     },
     "album-color-theme": {
       "description": "Naglalapat ng dynamic na tema at visual effect batay sa color palette ng album",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "Ratio ng paghahalo ng kulay",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "Paganahin ang seekbar theming"
-      },
       "name": "Tema ng Kulay ng Album",
       "settings": {
         "ratio": {
@@ -322,62 +251,124 @@
         "enableSeekbar": {
           "label": "Paganahin ang seekbar theming"
         }
+      },
+      "menu": {
+        "open": "Tema ng kulay ng album…"
       }
     },
     "ambient-mode": {
       "description": "Naglalapat ng lighting effect sa pamamagitan ng pag-cast ng mga magiliw na kulay mula sa video, sa background ng iyong screen",
+      "name": "Ambient Mode",
       "menu": {
-        "blur-amount": {
-          "label": "Dami ng blur",
-          "submenu": {
-            "pixels": "{{blurAmount}} na pixel"
-          }
-        },
-        "buffer": {
-          "label": "Buffer",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "Kalabuan (Opacity)",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "Mga setting ng ambient mode"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "Kinis ng transition",
+          "description": "Kung gaano katagal bago sumunod ang glow sa video."
         },
         "quality": {
-          "label": "Kalidad",
-          "submenu": {
-            "pixels": "{{quality}} na pixel"
-          }
+          "label": "Kalidad"
         },
         "size": {
-          "label": "Laki",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "Laki"
+        },
+        "buffer": {
+          "label": "Frame rate"
+        },
+        "opacity": {
+          "label": "Opacity"
+        },
+        "blur": {
+          "label": "Blur"
+        },
+        "fullscreen": {
+          "label": "Punuin ang window",
+          "description": "Hayaang takpan ng glow ng video ang buong pahina ng player."
+        },
+        "extendSidebar": {
+          "label": "Palawigin lampas sa sidebar",
+          "description": "Hayaang dumaan ang glow sa ilalim ng sidebar sa halip na sa tabi nito, at alisin ang background ng sidebar."
+        },
+        "style": {
+          "label": "Estilo",
+          "description": "Piliin kung paano iguguhit ang ambient light.",
+          "options": {
+            "standard": "Standard",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "Ayos ng Transisyon",
-          "submenu": {
-            "during": "Habang {{interpolationTime}} s"
+        "barDetection": {
+          "label": "Huwag pansinin ang mga itim na bar",
+          "description": "Nilalaktawan ang mga itim na letterbox at pillarbox bar kapag ginuguhit ang ambilight."
+        },
+        "brightness": {
+          "label": "Liwanag"
+        },
+        "contrast": {
+          "label": "Kontrasta"
+        },
+        "saturation": {
+          "label": "Saturation"
+        },
+        "theme": {
+          "label": "Tema",
+          "description": "Tone na hinahalo sa ambilight para manatiling nababasa ang pahina.",
+          "options": {
+            "auto": "Awtomatiko",
+            "light": "Magaan",
+            "dark": "Madilim"
           }
         },
-        "use-fullscreen": {
-          "label": "Gumamit ng fullscreen"
+        "dimming": {
+          "label": "Pagpapadilim",
+          "description": "Gaano kalakas na tinatakpan ng tone ng tema ang ambilight."
+        },
+        "fadeStart": {
+          "label": "Simula ng pag-fade out",
+          "description": "Kung saan nagsisimulang mag-fade out ang ambilight patungo sa mga gilid ng pahina (100%: walang fade)."
+        },
+        "fadeCurve": {
+          "label": "Curve ng pag-fade out",
+          "description": "Hugis ng pag-fade patungo sa mga gilid ng pahina."
+        },
+        "fadeIn": {
+          "label": "Tagal ng pag-fade in"
+        },
+        "sync": {
+          "label": "Pagsabayin",
+          "description": "Na-decode: isang timer. Display: ang pag-refresh ng screen. Video: ang sariling frame callbacks ng video.",
+          "options": {
+            "decoded": "Na-decode",
+            "display": "Display",
+            "video": "Video"
+          }
+        },
+        "energySaver": {
+          "label": "Magtipid ng enerhiya sa mga static na video",
+          "description": "Nilalaktawan ang mga redraw habang hindi nagbabago ang frame ng video."
         }
-      },
-      "name": "Ambient Mode"
+      }
     },
     "amuse": {
       "description": "Nagdaragdag ng suporta sa {{applicationName}} para sa Amuse now playing widget ng 6K Labs",
       "response": {
         "query": "Tumatakbo ang Amuse API server. Gamitin ang GET /query para makuha ang impo ng kanta."
       },
-      "name": "Aliwan"
+      "name": "Aliwan",
+      "settings": {
+        "port": {
+          "label": "Port",
+          "description": "Inaasahan ng Amuse ang 9863."
+        },
+        "hostname": {
+          "label": "Address na pakikinggan",
+          "description": "Pinapanatili ng 127.0.0.1 na sa computer na ito lang ito. Ang pag-iwan nito na walang laman o paggamit ng 0.0.0.0 ay nakikinig sa lahat ng address, tulad ng ginawa ng pear-desktop.",
+          "placeholder": "127.0.0.1"
+        }
+      }
     },
     "api-server": {
-      "description": "Nagdadagdag ng API Server upang kontrolin ang player",
       "dialog": {
         "request": {
           "buttons": {
@@ -385,7 +376,8 @@
             "deny": "Tanggihan"
           },
           "message": "Payagan ang {{ID}} ({{origin}}) upang ma-access ang API?",
-          "title": "Awtorisasyon ng API request"
+          "title": "Awtorisasyon ng API request",
+          "detail": "Maaari mong bawiin ang access sa mga setting ng API server."
         }
       },
       "menu": {
@@ -404,17 +396,14 @@
           "label": "Hostname"
         },
         "https": {
-          "label": "HTTPS at Mga Certificate",
           "submenu": {
             "cert": {
-              "dialogTitle": "Pumili ng HTTPS certificate file",
               "label": "Certificate file (.crt o .pem)"
             },
             "enable-https": {
               "label": "Paganahin ang HTTPS"
             },
             "key": {
-              "dialogTitle": "Pumili ng HTTPS private key file",
               "label": "Private key file (.key o .pem)"
             }
           }
@@ -426,76 +415,88 @@
           "label": "MCP server",
           "description": "Ihain ang v2 API bilang mga MCP tool sa /mcp. Gumagamit ng parehong awtorisasyon gaya ng ibang bahagi ng API."
         }
-      },
-      "name": "API Server [Beta]",
-      "prompt": {
-        "hostname": {
-          "label": "Itala ang hostname (tulad ng 0.0.0.0) para sa API server:",
-          "title": "Hostname"
-        },
-        "port": {
-          "label": "Itala ang port para sa API server:",
-          "title": "Port"
-        }
-      },
-      "settings": {
-        "choose-file": "Pumili ng file…"
       }
     },
     "audio-compressor": {
       "description": "Ilapat ang compression sa audio (pinababa ang volume ng pinakamalakas na bahagi ng signal at pinapataas ang volume ng pinakamalambot na bahagi)",
       "name": "Compressor ng Audio",
       "menu": {
-        "auto-track-gain": "Auto track gain (palakasin ang mahihinang track)",
-        "maximum-gain": {
-          "label": "Pinakamataas na gain"
+        "auto-track-gain": "Auto track gain (palakasin ang mahihinang track)"
+      },
+      "settings": {
+        "threshold": {
+          "label": "Threshold"
+        },
+        "ratio": {
+          "label": "Ratio"
+        },
+        "knee": {
+          "label": "Knee"
+        },
+        "attack": {
+          "label": "Attack"
+        },
+        "release": {
+          "label": "Release"
+        },
+        "autoTrackGain": {
+          "label": "Pantayin ang lakas ng tunog ng track",
+          "description": "Palakasin ang mga tahimik na kanta batay sa lakas ng tunog na iniuulat ng YTM para sa mga ito, pagkatapos ng compression."
+        },
+        "maxTrackGainDb": {
+          "label": "Pinakamataas na pagpapalakas",
+          "description": "Huwag kailanman palakasin ang isang kanta nang higit pa rito."
         }
       }
     },
     "auth-proxy-adapter": {
       "description": "Suporta para sa paggamit ng authentication proxy services",
-      "menu": {
-        "disable": "Huwag paganahin ang Proxy Adapter",
-        "enable": "Paganahin ang Proxy Adapter",
-        "port": {
-          "label": "Port"
-        },
-        "hostname": {
-          "label": "Hostname"
-        }
-      },
       "name": "Auth Proxy Adapter",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "Proxy address",
+          "description": "http://, https://, socks4:// o socks5://. Maaari ring maging bahagi ng address ang mga credentials.",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "Username"
+        },
+        "password": {
+          "label": "Password"
+        },
+        "bypass": {
+          "label": "Listahan ng bypass",
+          "description": "Mga host na pinaghihiwalay ng kuwit na direktang kumokonekta. Ang <local> ay nangangahulugang mga ordinaryong hostname tulad ng localhost.",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "label": "Ilagay ang pangalan ng host para sa local proxy server (kinailangang mag-restart):",
-          "title": "Hostname ng Proxy"
+          "label": "Address ng adapter",
+          "description": "Hindi makapag-log in ang Chromium sa mga SOCKS proxy, kaya nagpapatakbo ang Pear Desktop ng isang lokal na adapter na gumagawa nito. Dito ito nakikinig."
         },
         "port": {
-          "label": "Ilagay ang port para sa local proxy server (kinailangang mag-restart):",
-          "title": "Port ng Proxy"
+          "label": "Port ng adapter",
+          "description": "Ang 0 ay pipili ng isang bakanteng port."
         }
       }
     },
     "blur-nav-bar": {
       "description": "Gawing transparent at malabo ang bar ng nabigasyon",
-      "name": "Palabuin ang Bar ng Nabigasyon"
-    },
-    "bypass-age-restrictions": {
-      "description": "I-bypass ang pag-verify ng edad ng Music Player",
-      "name": "I-bypass ang Restriksyon sa Edad"
+      "name": "Palabuin ang Bar ng Nabigasyon",
+      "settings": {
+        "blur": {
+          "label": "Radius ng blur"
+        },
+        "opacity": {
+          "label": "Opacity ng background"
+        }
+      }
     },
     "captions-selector": {
       "description": "Tagapili ng caption para sa mga audio track ng {{applicationName}}",
-      "menu": {
-        "autoload": "Awtomatikong piliin ang huling ginamit na caption",
-        "disable-captions": "Walang mga caption bilang default"
-      },
       "name": "Tagapili ng Caption",
       "prompt": {
         "selector": {
-          "label": "Kasalukuyang wika ng caption:{{language}}",
-          "none": "Wala",
-          "title": "Pumili ng wika ng caption"
+          "none": "Wala"
         }
       },
       "templates": {
@@ -508,69 +509,71 @@
       },
       "settings": {
         "autoload": {
-          "label": "Awtomatikong piliin ang huling ginamit na caption"
+          "label": "Awtomatikong piliin ang huling ginamit na caption",
+          "description": "Binubuksan nito ang pinapaborang wika para sa bawat track na mayroon nito."
         },
         "disableCaptions": {
           "label": "Walang mga caption bilang default"
+        },
+        "lastCaptionsCode": {
+          "label": "Pinapaborang wika",
+          "description": "Code ng wika, na naaalala kapag pumili ka ng mga caption.",
+          "placeholder": "en"
         }
-      }
+      },
+      "menu": {
+        "settings": "Mga setting ng caption"
+      },
+      "heading": "Mga caption"
     },
     "clock": {
       "description": "Magdagdag ng orasan sa bar ng nabigasyon",
-      "menu": {
-        "format": {
-          "24-hour-format": "24-Oras na Format",
-          "display-seconds": "Ipakita ang Segundo",
-          "label": "Pormat"
-        }
-      },
       "name": "Orasan",
       "settings": {
-        "hour-12": "Gumamit ng 12-oras na format",
         "displaySeconds": {
           "label": "Ipakita ang Segundo"
         },
         "hour12": {
           "label": "Gumamit ng 12-oras na format"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "I-toggle ang mga segundo",
+        "toggle-24-hour-format": "I-toggle ang format na 24-oras"
       }
-    },
-    "compact-sidebar": {
-      "description": "Laging i-set ang sidebar sa compact mode",
-      "name": "Pinaliit na Sidebar"
     },
     "crossfade": {
       "description": "I-crossfade kada kanta",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "Tagal ng pag-fade in (ms)",
-            "fade-out-duration": "Tagal ng pag-fade out (ms)",
-            "fade-scaling": {
-              "label": "Scaling ng pag-fade",
-              "linear": "Linear",
-              "logarithmic": "Logarithmic",
-              "equal-power": "Equal Power"
-            },
-            "seconds-before-end": "I-crossfade sa loob ng N segundo bago ang katapusan"
-          },
-          "title": "Pagpipilian sa crossfade"
-        }
-      },
-      "menu": {
-        "advanced": "Advanced"
-      },
       "name": "Crossfade [Beta]",
+      "menu": {
+        "options": "Mga opsyon sa crossfade"
+      },
       "settings": {
-        "fade-in": "Fade in",
-        "fade-out": "Fade out",
-        "seconds-before-end": "Magsimula bago matapos",
-        "fade-scaling": "Fade scaling",
-        "scaling": {
-          "linear": "Linear",
-          "logarithmic": "Logarithmic"
+        "fadeInDuration": {
+          "label": "Fade-in"
         },
-        "seconds-before-end-description": "Mga segundong bago matapos ang isang track kung kailan magsisimula ang crossfade papunta sa susunod"
+        "fadeOutDuration": {
+          "label": "Fade-out"
+        },
+        "secondsBeforeEnd": {
+          "label": "Laktaw sa susunod na track",
+          "description": "Mga segundo bago matapos; doon magaganap ang paglipat sa susunod na track."
+        },
+        "fadeScaling": {
+          "label": "Curve ng fade",
+          "options": {
+            "linear": "Linear",
+            "logarithmic": "Logarithmic (pantay ang tunog)",
+            "equalPower": "Pantay na power (walang pagbaba sa pagitan ng mga track)"
+          }
+        },
+        "dynamicRange": {
+          "label": "Logarithmic range"
+        },
+        "streamUrlOnly": {
+          "label": "Laging gamitin ang URL ng stream",
+          "description": "Huwag kailanman mag-download ng buong track sa memory. Sa halip, i-stream ito ng browser. Naaangkop sa mga bagong load na track."
+        }
       }
     },
     "custom-output-device": {
@@ -581,8 +584,25 @@
       "name": "Custom na Output Device",
       "prompt": {
         "device-selector": {
-          "label": "Pumili ng output media device na gagamitin",
           "title": "Pumili ng Output Device"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "Pumipili ng device sa player bar"
+        },
+        "output": {
+          "label": "Output device",
+          "description": "Ang pangalan ng device; pumili ng isa mula sa button ng speaker sa player bar. Kung walang pipiliin, gagamitin ang default ng system.",
+          "placeholder": "Default ng system"
+        }
+      },
+      "system-default": "Default ng system",
+      "unnamed-output": "Output {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "Pumili ng output device…",
+          "description": "Binubuksan ang listahan ng mga device mula sa player bar."
         }
       }
     },
@@ -594,27 +614,20 @@
       "name": "Di-paganahin ang Autoplay",
       "settings": {
         "applyOnce": {
-          "label": "Nalalapat lamang sa startup"
+          "label": "Nalalapat lamang sa startup",
+          "description": "I-pause lang ang unang track pagkatapos magsimula ang app, pagkatapos ay magpatugtog nang normal."
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "Sinubukang kumonekta sa aktibong koneksyon",
         "connected": "Nakakonekta sa Discord",
         "disconnected": "Nadiskonekta sa Discord"
       },
       "description": "Ipakita sa iyong mga kaibigan kung ano ang pinapakinggan mo gamit ang Rich Presence",
       "menu": {
-        "auto-reconnect": "Awtomatikong kumonekta muli",
         "clear-activity": "I-clear ang aktibidad",
-        "clear-activity-after-timeout": "I-clear ang aktibidad pagkatapos ng timeout",
-        "connected": "Nakakonekta",
-        "disconnected": "Nadiskonekta",
-        "hide-duration-left": "Itago ang natitirang oras",
-        "hide-github-button": "Itago ang button na GitHub link",
         "play-on-application": "Patugtugin sa {{applicationName}}",
-        "set-inactivity-timeout": "I-set ang inactivity timeout",
         "set-status-display-type": {
           "submenu": {
             "application": "Kumikinig sa {{applicationName}}",
@@ -625,12 +638,6 @@
         }
       },
       "name": "Discord Rich Presence",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "Ilagay ang inactivity timeout sa ilang segundo:",
-          "title": "I-set ang inactivity timeout"
-        }
-      },
       "settings": {
         "auto-reconnect": "Auto-reconnect",
         "activity-timeout-enabled": "I-clear ang presence kapag naka-pause",
@@ -638,10 +645,12 @@
         "hide-github-button": "Itago ang “View on GitHub” na button",
         "hide-duration-left": "Itago ang natitirang oras",
         "autoReconnect": {
-          "label": "Auto-reconnect"
+          "label": "Auto-reconnect",
+          "description": "Awtomatikong kumonekta muli kapag nagsimula o nag-restart ang Discord."
         },
         "activityTimeoutEnabled": {
-          "label": "I-clear ang presence kapag naka-pause"
+          "label": "I-clear ang presence kapag naka-pause",
+          "description": "Alisin ang aktibidad kapag nanatiling naka-pause ang playback."
         },
         "activityTimeoutSeconds": {
           "label": "I-clear pagkatapos ng"
@@ -661,25 +670,35 @@
             "name": "Kumikinig sa {{applicationName}}",
             "state": "Nakikinig sa {artist}",
             "details": "Nakikinig sa {song title}"
+          },
+          "description": "Kung ano ang ipinapakita ng status ng iyong member list pagkatapos ng uri ng aktibidad."
+        },
+        "activityType": {
+          "label": "Uri ng aktibidad",
+          "options": {
+            "listening": "Nakikinig sa",
+            "playing": "Nagpapatugtog",
+            "watching": "Nanonood"
           }
+        },
+        "hideWhenPaused": {
+          "label": "Itago habang naka-pause"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "I-clear ang aktibidad"
+          "label": "I-clear ang aktibidad",
+          "description": "Alisin ang aktibidad hanggang sa susunod na track o hanggang sa magpatuloy muli ang playback."
+        },
+        "connect": {
+          "label": "Kumonekta",
+          "description": "Kumonekta sa Discord ngayon sa halip na maghintay sa susunod na pagsubok."
         }
       }
     },
     "do-not-track": {
       "description": "Harangan ang lahat ng pagsubaybay (tracking) nang tuluyan",
-      "menu": {
-        "blocker": "Tagaharang"
-      },
       "name": "Huwag Subaybayan",
-      "settings": {
-        "cache": "I-cache ang mga blocklist",
-        "disable-default-lists": "I-disable ang mga default na blocklist"
-      },
       "dialog": {
         "reload": {
           "title": "I-reload ang pahina",
@@ -687,97 +706,475 @@
           "detail": "Nag-a-update ang mga network rule nang hindi nire-restart ang app. I-reload ang pahina para ganap na mailapat ang mga pagbabago sa mga filter ng pahina. Maaaring maantala ang playback. Maaari kang mag-reload mamaya.",
           "reload-now": "I-reload ang pahina ngayon"
         }
+      },
+      "menu": {
+        "title": "Huwag I-track…",
+        "custom-enabled": "Gumamit ng mga custom na listahan at panuntunan",
+        "no-files": "Wala pang mga file sa folder ng mga blocklist",
+        "open-folder": "Buksan ang folder ng mga blocklist"
+      },
+      "settings": {
+        "blocker": {
+          "label": "Profile",
+          "description": "Inaalis ng Lite ang mga ad at tracking placement mula sa data ng player. Idinaragdag ng Balanced ang mga kasamang privacy list; hinaharangan din ng strict ang playback at behavioral telemetry.",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "Balansado",
+            "Strict": "Mahigpit"
+          }
+        },
+        "cache": {
+          "label": "I-cache ang mga blocklist",
+          "description": "Agad na magsisimulang mag-block pagbukas; magre-refresh ang mga listahan sa background."
+        },
+        "additionalBlockLists": {
+          "label": "Karagdagang mga blocklist",
+          "description": "Mga URL ng mga karagdagang listahan sa syntax ng Adblock Plus / uBlock.",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "I-disable ang mga default na blocklist",
+          "description": "Gamitin lamang ang mga kasamang listahan ng profile at ang sarili mong mga listahan."
+        },
+        "skipAds": {
+          "label": "Laktawan ang mga ad na tumatakbo pa rin",
+          "description": "Mabilis itong lalampasan, naka-mute, nang hindi pinuputol ang track."
+        },
+        "cosmeticFilters": {
+          "label": "Mga cosmetic filter",
+          "description": "Pagtatago ng mga elemento sa mga listahan; maaaring putulin ng mga scriptlet ang simula ng mga track.",
+          "options": {
+            "off": "Off",
+            "styles": "Itago ang mga elemento",
+            "all": "Itago ang mga elemento at patakbuhin ang mga scriptlet"
+          }
+        },
+        "customEnabled": {
+          "label": "Mga custom na listahan at rule",
+          "description": "Gamitin ang sarili mong mga remote na listahan, inline na rule, at lokal na listahan kasama ng profile."
+        },
+        "additionalBlockListRules": {
+          "label": "Mga inline na rule",
+          "description": "Mga indibidwal na rule ng Adblock Plus / uBlock, isa sa bawat entry.",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "Mga disabled na lokal na blocklist",
+          "description": "Mga pangalan ng file sa folder ng blocklist na hindi na-load.",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "Mga lokal na blocklist…",
+          "description": "Piliin kung aling mga file sa folder ng blocklist ang ilo-load."
+        }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "message": "Kainis! Paumanhin, nabigo ang pag-download…",
-            "title": "Nagkaroon ng error sa pag-download!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "detail": "({{playlistSize}} na mga kanta)",
-            "message": "Dina-download ang Playlist na {{playlistTitle}}",
-            "title": "Nasimulan na ang pag-download"
-          }
-        },
         "feedback": {
-          "conversion-progress": "Pag-convert: {{percent}}%",
-          "converting": "Kino-convert…",
-          "done": "Natapos na: {{filePath}}",
-          "download-info": "Dina-download ang {{artist}} - {{title}} [{{videoId}}",
-          "download-progress": "Dina-download: {{percent}}%",
-          "downloading": "Dina-download…",
-          "downloading-counter": "Dina-download {{current}}/{{total}}…",
-          "downloading-playlist": "Dina-download ang playlist \"{{playlistTitle}}\" - {{playlistSize}} na mga kanta ({{playlistId}})",
-          "error-while-downloading": "Error sa pag-download \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Ang folder na {{playlistFolder}} ay umiiral na",
-          "getting-playlist-info": "Kinukuha ang impo ng playlist…",
-          "loading": "Naglo-load…",
-          "playlist-has-only-one-song": "May isang aytem lang ang playlist, direktang dina-download na",
-          "playlist-id-not-found": "Walang playlist ID na nahanap",
           "playlist-is-empty": "Walang laman ang playlist",
-          "playlist-is-mix-or-private": "Error sa pagkuha ng impo ng playlist: tiyaking hindi ito pribado o \"Mixed para sa iyo\" na playlist\n\n{{error}}",
-          "preparing-file": "Inihahanda ang file…",
-          "saving": "Sine-save…",
-          "trying-to-get-playlist-id": "Sinusubukang makuha ang playlist ID: {{playlistId}}",
-          "video-id-not-found": "Hindi nahanap ang video",
-          "writing-id3": "Sinusulat ang mga ID3 na tag…",
           "ffmpeg-missing": "Hindi natagpuan ang FFmpeg. I-install ang FFmpeg at tiyaking nasa PATH mo ang `ffmpeg` para makapag-download sa format na ito."
         }
       },
       "description": "Dina-download ang mga MP3 / source audio direkta mula sa interface",
       "menu": {
-        "choose-download-folder": "Pumili ng download folder",
-        "download-finish-settings": {
-          "label": "Kung natapos ang download",
-          "prompt": {
-            "last-percent": "Tapos ng x na porsyento",
-            "last-seconds": "Huling x na segundo",
-            "title": "I-configure kung kailan magda-download"
-          },
-          "submenu": {
-            "enabled": "Napagana na",
-            "mode": "Sukatan ng oras",
-            "percent": "Porsyento",
-            "seconds": "Segundo",
-            "advanced": "Advanced"
-          }
-        },
         "download-playlist": "Dina-download ang playlist",
-        "presets": "Mga preset",
-        "skip-existing": "Laktawan ang mga kasalukuyang file"
+        "download-album": "I-download ang album"
       },
       "name": "Taga-download",
-      "renderer": {
-        "can-not-update-progress": "Hindi ma-update ang progress"
-      },
       "templates": {
         "button": "I-download"
       },
       "settings": {
-        "finish-folder": "Folder para sa mga natapos na download",
-        "finish-folder-description": "Iwanang hindi naka-set para gamitin ang download folder sa itaas."
+        "format": {
+          "label": "Format",
+          "options": {
+            "mp3": "MP3 (pinaka-compatible)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (pinakamahusay na kalidad para sa laki nito)",
+            "source": "Gaya ng stream (walang conversion)",
+            "custom": "Custom"
+          }
+        },
+        "template": {
+          "label": "Pangalan ng file",
+          "description": "Isang yt-dlp output template, hal. %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "Ilagay ang mga album at playlist sa sarili nilang folder"
+        },
+        "skipExisting": {
+          "label": "Laktawan ang mga kantang na-download na"
+        },
+        "squareCover": {
+          "label": "Gawing parisukat ang cover art"
+        },
+        "autoDownload": {
+          "label": "I-download ang lahat ng pinapakinggan ko",
+          "description": "Ini-save ang bawat kanta bago pa ito matapos."
+        },
+        "autoDownloadSeconds": {
+          "label": "…ganito kahaba bago matapos"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "Path sa yt-dlp program.",
+          "placeholder": "Awtomatikong natagpuan"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "Path sa ffmpeg o sa folder nito; kailangan ito ng yt-dlp para i-convert ang audio.",
+          "placeholder": "Awtomatikong natagpuan"
+        },
+        "downloadFolder": {
+          "label": "Folder ng download",
+          "description": "Iwanang blangko para gamitin ang iyong Downloads folder, tulad ng pear-desktop.",
+          "placeholder": "Downloads"
+        },
+        "playlistMaxItems": {
+          "label": "Pinakamaraming kanta bawat playlist",
+          "description": "Ang 0 ay nangangahulugang walang limitasyon."
+        },
+        "autoDownloadMode": {
+          "label": "Kapag",
+          "options": {
+            "seconds": "Malapit na sa dulo",
+            "percent": "Kapag may bahagi nang napatugtog"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…kapag ganito karami na ang napatugtog"
+        },
+        "autoDownloadFolder": {
+          "label": "Folder para sa mga ito",
+          "description": "Iwanang blangko para gamitin ang download folder.",
+          "placeholder": "Ang download folder"
+        },
+        "customArgs": {
+          "label": "Mga argumento ng ffmpeg",
+          "description": "Ipapasa sa ffmpeg kapag nagko-convert, hal. -b:a 320k.",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "Extension",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis o wav; kung walang pipiliin, mananatili ang streamed format.",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "I-download gamit ang account ko",
+          "description": "Pinahihintulutan nito ang mga download na maabot ang mga pribadong playlist, mga kantang nagustuhan, at mga kantang may age restriction, tulad ng ginawa ng pear-desktop."
+        },
+        "engine": {
+          "label": "I-download gamit ang",
+          "description": "Hindi na kailangan ng built-in downloader ng iba pang programa; gagamitin nito ang yt-dlp para sa mga kantang hindi nito makuha. Palaging ginagamit ng Custom format ang yt-dlp.",
+          "options": {
+            "auto": "Built-in, pagkatapos ay yt-dlp",
+            "yt-dlp": "yt-dlp lang"
+          }
+        },
+        "lyrics": {
+          "label": "Magdagdag ng lyrics sa mga file",
+          "description": "Ginagamit nito ang pagkakasunod-sunod ng provider ng synced-lyrics kung mayroon, at pagkatapos ay ang LRCLib. Ang built-in downloader lang ang nagdaragdag ng mga ito."
+        },
+        "lyricsFile": {
+          "label": "I-save din ang synced lyrics bilang .lrc file sa tabi ng kanta"
+        },
+        "archive": {
+          "label": "…kahit na pinalitan na ang pangalan ng kanilang mga file",
+          "description": "Naaalala nito kung ano ang na-download sa isang folder ayon sa kanta, sa isang listahan doon (ang download archive ng yt-dlp)."
+        },
+        "replayGain": {
+          "label": "Magdagdag ng mga ReplayGain tag",
+          "description": "Sinusukat nito ang lakas ng bawat kanta para maging pantay ang tunog sa mga player; mananatili naman ang orihinal na audio. Para sa MP3 at Opus, gamit ang built-in downloader."
+        },
+        "notifyWhenHidden": {
+          "label": "Abisuhan ako kapag natapos ang isang download habang nakatago ang window"
+        },
+        "offline": {
+          "label": "I-play ang mga na-download na kanta nang offline",
+          "description": "Pinapagana ng pahina ng Downloads sa iyong Library ang mga na-download na kanta kahit walang internet (ang mga kantang sine-save ng built-in downloader). Hindi gagana ang mga Premium download ng site habang naka-on ito."
+        },
+        "exportFiles": {
+          "label": "I-save ang mga kanta sa download folder",
+          "description": "Kapag naka-off, mananatili ang mga na-download na kanta sa app, kung saan pinapatugtog sila ng pahina ng Downloads kapag offline, hanggang sa i-export mo sila mula sa listahan ng Downloads. Ang mga kantang yt-dlp lang ang makakakuha ay palaging sine-save sa folder."
+        },
+        "showButton": {
+          "label": "Ipakita ang entry ng Downloads sa sidebar",
+          "description": "I-off ito para mapanatiling malinis ang sidebar; bubuksan pa rin ng Ctrl/Cmd+J at ng menu ng app ang Downloads."
+        },
+        "showPlayerButton": {
+          "label": "Ipakita ang download button sa player bar",
+          "description": "I-off ito para itago ang button sa tabi ng mga control ng player; gagana pa rin ang mga download mula sa menu ng app."
+        }
+      },
+      "errors": {
+        "starting": "kasalukuyan pang nagsisimula ang downloader",
+        "nothing-playing": "walang pinapatugtog",
+        "yt-dlp-not-found": "hindi natagpuan ang yt-dlp sa “{{path}}”. Itama ang path nito sa mga setting, o alisin ito para awtomatikong ma-download ang yt-dlp.",
+        "ffmpeg-broken": "hindi magamit ng yt-dlp ang na-download na ffmpeg.",
+        "unsupported": "hindi awtomatikong ma-download ang {{tool}} sa computer na ito. I-install ito nang mag-isa at itakda ang path nito sa mga setting ng downloader.",
+        "install-failed": "Hindi ma-download ang {{tool}} ({{error}}).",
+        "offline": "Suriin ang koneksyon mo sa internet at subukang muli.",
+        "manual": "Subukang muli mamaya, o i-install ang {{tool}} nang mag-isa at itakda ang path nito sa mga setting ng downloader.",
+        "ffmpeg-not-usable": "Hindi magamit ng yt-dlp ang ffmpeg sa “{{path}}”. Itama ang path nito sa mga setting, o alisin ito.",
+        "update-missing": "Hindi pa na-download ang yt-dlp; nangyayari ito sa unang pagkakataong kakailanganin ito.",
+        "update-external": "Ang yt-dlp na ito ay {{source}}; i-update ito sa paraang ginamit sa pag-install nito."
+      },
+      "setup": {
+        "extracting": "Ina-unpack ang {{tool}}…",
+        "verifying": "Sinusuri ang {{tool}}…",
+        "downloading": "Idino-download ang {{tool}}… {{percent}}%",
+        "toast": "Idino-download ang {{tool}}, na kailangan para sa pag-save ng mga kanta. Isang beses lang ito mangyayari.",
+        "both-missing": "Hindi naka-install ang yt-dlp at ffmpeg; ida-download ang mga ito sa unang pagkakataon na mag-download ka ng kanta.",
+        "missing": "Hindi naka-install ang {{tool}}; ida-download ito sa unang pagkakataon na mag-download ka ng kanta.",
+        "source-configured": "nakatakda sa mga setting",
+        "source-system": "naka-install sa computer na ito",
+        "source-managed": "awtomatikong na-download",
+        "ready": "Gumagamit ng yt-dlp {{version}} ({{ytDlpSource}}) at ffmpeg ({{ffmpegSource}}).",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "ang built-in na ffmpeg",
+        "fallback-ready": "pumapalit ang yt-dlp ({{source}}) kapag nabigo iyon",
+        "fallback-missing": "ida-download ang yt-dlp kapag nabigo iyon",
+        "ready-built-in": "Nagda-download gamit ang built-in na downloader, nagko-convert gamit ang {{converter}}; {{fallback}}."
+      },
+      "progress": {
+        "converting": "Nagko-convert ng “{{title}}” – {{percent}}%",
+        "starting": "Sinisimulan ang “{{title}}”",
+        "downloading": "Nagda-download ng “{{title}}” – {{percent}}%",
+        "queued": "{{count}} pa ang nasa queue"
+      },
+      "toast": {
+        "queued": "Nasa queue ang “{{title}}”",
+        "cannot-download": "Hindi ma-download: {{error}}",
+        "nothing-playing": "Mag-play ng kahit ano para ma-download ito",
+        "cancelled": "Kinansela ang pag-download",
+        "failed": "Nabigo ang pag-download: {{error}}",
+        "saved-many": "Nailigtas ang {{count}} na kanta mula sa “{{title}}”",
+        "saved": "Nailigtas ang “{{title}}”",
+        "show": "Ipakita",
+        "downloads": "Mga Download",
+        "cannot-export": "Hindi mailigtas sa folder na ito: {{error}}"
+      },
+      "labels": {
+        "album": "album",
+        "playlist": "playlist"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "Buksan ang download folder"
+        },
+        "updateYtDlp": {
+          "label": "I-update ang yt-dlp",
+          "description": "Naghahanap ngayon ng mas bagong bersyon ng yt-dlp (kapag na-download na ito ng downloader)."
+        },
+        "cancel": {
+          "label": "Kanselahin ang lahat ng download"
+        },
+        "openDownloads": {
+          "label": "Ipakita ang mga download"
+        },
+        "chooseFolder": {
+          "label": "Piliin ang download folder",
+          "description": "Hihingi ng folder sa halip na i-type ang path nito."
+        },
+        "chooseFinishFolder": {
+          "label": "Piliin ang folder para sa mga automatic download",
+          "description": "Hihingi ng folder kung saan ise-save ang mga automatic download sa halip na i-type ang path nito."
+        }
+      },
+      "downloads": "Mga Download",
+      "popover": {
+        "show": "Ipakita sa folder",
+        "time": {
+          "seconds": "{{count}} s",
+          "minutes": "{{count}} min",
+          "hours": "{{hours}} h {{minutes}} min"
+        },
+        "exporting": "Sinasave sa download folder…",
+        "export": "I-save sa download folder"
+      },
+      "page": {
+        "queue": "Pila ng download"
+      },
+      "queue": {
+        "count": "{{done}} sa {{total}}",
+        "waiting": "Naghihintay",
+        "downloading": "Nagda-download",
+        "paused": "Naka-pause",
+        "cancelled": "Kinansela ang download",
+        "failed": "Nabigo ang download",
+        "all-done": "Tapos na ang lahat ng download",
+        "empty": "Wala pang na-download",
+        "failed-count": "{{count}} ang nabigo",
+        "waiting-count": "{{count}} pa ang nasa pila",
+        "view-all": "Tingnan lahat",
+        "resume-all": "Ipagpatuloy lahat",
+        "pause-all": "I-pause lahat",
+        "resume": "Ipagpatuloy",
+        "pause": "I-pause",
+        "dismiss": "Isara",
+        "collapse": "Itago ang mga na-download",
+        "expand": "Ipakita ang mga na-download",
+        "open-folder": "Buksan ang folder",
+        "legend": {
+          "download": "I-download",
+          "convert": "Post-processing"
+        },
+        "retry-failed": "Subukan muli ang nabigo",
+        "resume-hint": "I-resume para magpatuloy",
+        "saved-one": "1 kanta ang na-save",
+        "saved-many": "{{count}} na kanta ang na-save",
+        "starting": "Nagsisimula na",
+        "converting": "Nagko-convert",
+        "left": "{{time}} ang natitira",
+        "cancelled-short": "Kinansela",
+        "failed-short": "Nabigo",
+        "retry": "Subukan muli",
+        "remove": "Alisin",
+        "cancel": "Kanselahin",
+        "album": "Album",
+        "playlist": "Playlist",
+        "finished": "{{count}} ang natapos",
+        "hide": "Itago",
+        "show-finished": "Ipakita",
+        "clear": "Linisin",
+        "in-app": "Sa app",
+        "cancel-list": "Kanselahin ang “{{title}}”",
+        "downloading-title": "Ina-download ang {{title}}"
       }
     },
     "equalizer": {
       "description": "Nagdaragdag ng equalizer sa player",
       "menu": {
         "presets": {
-          "label": "Mga Preset",
           "list": {
             "bass-booster": "Taga-boost ng Bass"
           }
-        }
+        },
+        "bypass": "Lampasan ang equalizer"
       },
-      "name": "Equalizer"
+      "name": "Equalizer",
+      "settings": {
+        "preset": {
+          "label": "Preset"
+        },
+        "preamp": {
+          "label": "Preamp (legacy)"
+        },
+        "band32": {
+          "label": "32 Hz (legacy)"
+        },
+        "band64": {
+          "label": "64 Hz (legacy)"
+        },
+        "band125": {
+          "label": "125 Hz (legacy)"
+        },
+        "band250": {
+          "label": "250 Hz (legacy)"
+        },
+        "band500": {
+          "label": "500 Hz (legacy)"
+        },
+        "band1000": {
+          "label": "1 kHz (legacy)"
+        },
+        "band2000": {
+          "label": "2 kHz (legacy)"
+        },
+        "band4000": {
+          "label": "4 kHz (legacy)"
+        },
+        "band8000": {
+          "label": "8 kHz (legacy)"
+        },
+        "band16000": {
+          "label": "16 kHz (legacy)"
+        },
+        "filters": {
+          "label": "Mga karagdagang filter (advanced)",
+          "description": "Isang JSON list ng mga biquad filter na idinagdag nang parallel sa mga band, tulad ng ginawa ng pear-desktop, hal. [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "Na-apply",
+        "band-reset": "I-reset ang band:",
+        "confirm-delete": "Burahin ba ang preset na ito?",
+        "confirm-replace": "Mayroon nang preset na may ganitong pangalan. Papalitan ba ito?",
+        "curve-help": "Drag: frequency / gain · Shift-drag: Q · Double-click: i-reset ang band",
+        "curve-label": "Preview ng curve ng equalizer",
+        "custom": "Custom",
+        "delete": "Burahin ang preset",
+        "deleted": "Naburang preset:",
+        "export": "I-export",
+        "exported": "Na-export na ang mga preset.",
+        "flat": "Flat",
+        "frequency": "Frequency",
+        "gain": "Gain",
+        "gain-number": "Halaga ng gain",
+        "gains-reset": "Na-reset na ang lahat ng gain ng band.",
+        "high-shelf": "High shelf",
+        "import": "I-import",
+        "import-empty": "Walang anumang valid na preset na nakapaloob sa file.",
+        "import-error": "Hindi mabasa ang preset file na iyan.",
+        "imported": "Mga na-import na preset:",
+        "low-shelf": "Low shelf",
+        "name-exists": "Mayroon nang preset na may ganyang pangalan.",
+        "name-required": "Maglagay ng pangalan ng preset.",
+        "output-gain": "Output gain",
+        "peaking": "Peaking",
+        "preset-name": "Pangalan ng preset",
+        "preset-name-placeholder": "hal. Ang aking headphones",
+        "q": "Q / bandwidth",
+        "recent": "Kamakailan",
+        "rename": "Palitan ang pangalan",
+        "renamed": "Preset na pinalitan ang pangalan:",
+        "reset-band": "I-reset ang band",
+        "reset-done": "Ire-reset ang Equalizer sa Flat.",
+        "reset-eq": "I-reset ang EQ",
+        "reset-gains": "I-reset ang mga gain",
+        "reserved-name": "Nakareserba ang pangalang iyan para sa isang built-in na preset.",
+        "save-current": "I-save ang kasalukuyan",
+        "saved": "Na-save na preset:",
+        "select-user-preset": "Pumili muna ng isa sa mga na-save mong preset.",
+        "bypass": {
+          "label": "Bypass",
+          "description": "Ipadaan ang audio nang walang pagbabago habang pinapanatili ang iyong mga setting."
+        },
+        "outputGainDb": {
+          "label": "Output gain",
+          "description": "I-trim pagkatapos ng mga filter, sa dB. Ibaba ito para maiwasan ang clipping kapag pinalalakas ang mga band."
+        },
+        "bands": {
+          "label": "Mga band"
+        },
+        "recentPresets": {
+          "label": "Mga kamakailang preset"
+        },
+        "userPresets": {
+          "label": "Mga preset ng user"
+        },
+        "output-gain-number": "Output gain sa decibels",
+        "close": "Isara ang equalizer",
+        "presets-full": "Maaari kang magtabi ng hanggang {{max}} na preset.",
+        "export-empty": "Wala pang preset na maaaring i-export.",
+        "import-full": "Walang puwang para sa karagdagang preset.",
+        "low-pass": "Low pass",
+        "high-pass": "High pass",
+        "band-pass": "Band pass",
+        "notch": "Notch",
+        "all-pass": "All pass",
+        "type": "Uri"
+      },
+      "actions": {
+        "open": {
+          "label": "Buksan ang equalizer",
+          "description": "I-edit ang curve at mga band, at pamahalaan ang mga preset."
+        }
+      }
     },
     "exponential-volume": {
       "description": "Ginagawang exponential ang volume slider para mas madaling pumili ng mas mababang volume.",
@@ -785,24 +1182,26 @@
     },
     "in-app-menu": {
       "description": "Nagbibigay sa mga menu-bar ng magarbo, madilim o kulay ng album",
+      "name": "In-App na Menu",
       "menu": {
-        "hide-dom-window-controls": "Itago ang mga DOM window control"
+        "application-menu": "Menu ng application"
       },
-      "name": "In-App na Menu"
+      "settings": {
+        "windowControls": {
+          "label": "Ipakita ang mga button ng window",
+          "description": "I-minimize, i-maximize, at isara sa Linux. I-off kung may sarili naman nito ang iyong window manager."
+        }
+      },
+      "window": {
+        "maximize": "Maximize",
+        "minimize": "Minimize",
+        "close": "Isara",
+        "restore": "Ibalik sa dati"
+      }
     },
     "lumiastream": {
       "description": "Nabibigay suporta sa Lumia Stream",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Nagdaragdag ng suporta sa lyrics para sa karamihan ng kanta",
-      "menu": {
-        "romanized-lyrics": "Romanized na mga Lyrics"
-      },
-      "name": "Lyrics Genius",
-      "renderer": {
-        "fetched-lyrics": "Kinuha ang lyrics para sa Genius"
-      }
     },
     "music-together": {
       "description": "Magbahagi ng playlist sa iba. Kapag nagpatugtog ang host ng isang kanta, maririnig ng lahat ang parehong kanta",
@@ -829,7 +1228,6 @@
         },
         "set-permission": "Palitan ng permiso ng pag-control",
         "status": {
-          "disconnected": "Nadiskonekta",
           "guest": "Nakakonekta bilang Guest",
           "host": "Nakakonekta bilang Host"
         },
@@ -874,7 +1272,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Nabigong magdagdag ng kanta",
         "closed": "Nakasara ang Music Together",
         "disconnected": "Nakadiskonekta ang Music Together",
         "host-failed": "Nabigong mag-host ng Music Together",
@@ -883,12 +1280,36 @@
         "join-failed": "Nabigong sumali sa Music Together",
         "joined": "Nakasali sa Music Together",
         "permission-changed": "Ang permiso ng Music Together ay nabago sa \"{{permission}}\"",
-        "remove-song-failed": "Nabigong natanggal ang kanta",
         "user-connected": "{{name}} ay sumali sa Music Together",
         "user-disconnected": "{{name}} ay umalis sa Music Together",
         "diagnostics-copied": "Nakopya sa clipboard ang buod ng diagnostics",
         "diagnostics-copy-failed": "Nabigong kopyahin ang buod ng diagnostics",
         "diagnostics-running": "Hintayin na matapos ang pagsubok sa koneksyon"
+      },
+      "settings": {
+        "displayName": {
+          "label": "Ang iyong pangalan",
+          "description": "Ipapakita sa iba sa isang session kapag hindi ka naka-sign in; kapag naka-sign in, pangalan ito ng iyong account.",
+          "placeholder": "Guest 1234"
+        },
+        "defaultPermission": {
+          "label": "Mga magagawa ng mga guest",
+          "description": "Default para sa mga bagong session; maaari itong baguhin anumang oras habang nagho-host.",
+          "options": {
+            "host-only": "Makinig lang",
+            "playlist": "Baguhin ang queue",
+            "all": "Buong kontrol"
+          }
+        },
+        "iceServers": {
+          "label": "Mga STUN at TURN server",
+          "description": "Isa bawat linya: `stun:host:port`, o `turn:host:port|username|credential` para sa isang relay. Ginagamit para sa mga bagong session at sa connection test."
+        }
+      },
+      "ui": {
+        "close": "Isara",
+        "join": "Sumali",
+        "cancel": "Kanselahin"
       }
     },
     "navigation": {
@@ -900,6 +1321,16 @@
         },
         "forward": {
           "title": "Pumunta sa susunod na page"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "Paglalagay",
+          "description": "Kung saan nakalagay ang mga button na back at forward. Inilagay sila ng pear-desktop sa kanan ng top bar.",
+          "options": {
+            "left": "Top bar, kaliwa",
+            "right": "Top bar, kanan"
+          }
         }
       }
     },
@@ -922,9 +1353,64 @@
         },
         "priority": "Prioridad ng Notification",
         "toast-style": "Estilo ng toast",
-        "unpause-notification": "Ipakita ang notification sa pag-unpause"
+        "unpause-notification": "Ipakita ang notification sa pag-unpause",
+        "title": "Mga abiso…"
       },
-      "name": "Mga Abiso"
+      "name": "Mga Abiso",
+      "settings": {
+        "unpauseNotification": {
+          "label": "Magpadala rin ng abiso kapag nagpatuloy"
+        },
+        "urgency": {
+          "label": "Priyoridad",
+          "description": "Para lang sa Linux: kung gaano ito kapansin-pansin sa desktop.",
+          "options": {
+            "low": "Mababa",
+            "normal": "Normal",
+            "critical": "Mataas"
+          }
+        },
+        "interactive": {
+          "label": "Mga button ng playback",
+          "description": "Windows at macOS: ang mga button na previous, play/pause, at next sa abiso."
+        },
+        "refreshOnPlayPause": {
+          "label": "I-update pagkatapos mag-play/pause mula sa abiso",
+          "description": "Ipakita itong muli gamit ang kabaligtarang button pagkatapos gamitin ang play/pause button nito."
+        },
+        "toastStyle": {
+          "label": "Estilo ng toast",
+          "description": "Kung ano ang itsura ng abiso na may mga button.",
+          "options": {
+            "logo": "Logo",
+            "banner_centered_top": "Banner na nakagitna sa itaas",
+            "hero": "Hero",
+            "banner_top_custom": "Custom na banner sa itaas",
+            "banner_centered_bottom": "Banner sa gitna ng ibaba",
+            "banner_bottom": "Banner sa ibaba",
+            "legacy": "Legacy"
+          }
+        },
+        "trayControls": {
+          "label": "Buksan at isara ito mula sa tray",
+          "description": "Ang pag-click sa icon ng tray ay nagpapakita o nagtatago ng notification; ang double-click ay nagpapakita o nagtatago ng window."
+        },
+        "hoverControls": {
+          "label": "Mini player kapag inilagay ang cursor sa tray",
+          "description": "Ilagay ang cursor sa icon ng tray para makita ang artwork at ang mga control para sa nakaraan, play/pause, at susunod."
+        },
+        "hideButtonText": {
+          "label": "Itago ang teksto ng button",
+          "description": "Windows: ipakita lamang ang mga icon sa mga button ng notification."
+        }
+      },
+      "playing": "Nagpe-play",
+      "buttons": {
+        "previous": "Nakaraan",
+        "play": "Play",
+        "pause": "Pause",
+        "next": "Susunod"
+      }
     },
     "performance-improvement": {
       "description": "Pagbutihin ang performance sa pamamagitan ng pagpapagana ng mga mapanganib na script",
@@ -935,25 +1421,11 @@
       "menu": {
         "always-on-top": "Laging sa itaas",
         "hotkey": {
-          "prompt": {
-            "label": "Pumili ng hotkey sa pag-toggle ng picture-in-picture",
-            "title": "Hotkey ng Picture-in-picture",
-            "keybind-options": {
-              "hotkey": "Hotkey"
-            }
-          },
           "label": "Hotkey"
         },
         "save-window-position": "I-save ang posisyon ng window",
         "save-window-size": "I-save ang laki ng window",
-        "use-native-pip": "Gamitin ang browser native na PiP",
-        "prompt": {
-          "title": "Picture-in-Picture",
-          "label": "I-configure ang hotkey ng Picture-in-Picture",
-          "keybind-options": {
-            "hotkey": "Hotkey para i-toggle ang Picture-in-Picture"
-          }
-        }
+        "use-native-pip": "Gamitin ang browser native na PiP"
       },
       "name": "Picture-na-picture",
       "templates": {
@@ -961,10 +1433,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "Hotkey"
+          "label": "Hotkey",
+          "description": "Gumagana habang nakatuon ang window."
         },
         "useNativePiP": {
-          "label": "Gamitin ang browser native na PiP"
+          "label": "Gamitin ang browser native na PiP",
+          "description": "Ang video lang ang lalabas. I-off para paliitin ang buong window, kasama na ang mga control."
         },
         "alwaysOnTop": {
           "label": "Laging sa itaas"
@@ -980,42 +1454,31 @@
     "playback-speed": {
       "description": "Makinig na mabilisan, makinig na mabagalan! Nagdaragdag ito ng slider upang makontrol ang bilis ng kanta",
       "name": "Bilis ng Playback",
-      "templates": {
-        "button": "Bilis"
-      },
       "menu": {
         "no-preserves-pitch": "I-disable ang pagpapanatili ng pitch"
-      }
+      },
+      "settings": {
+        "speed": {
+          "label": "Bilis"
+        },
+        "preservePitch": {
+          "label": "Panatilihin ang tono",
+          "description": "Off: mas mabilis, mas mataas ang tunog, parang record."
+        }
+      },
+      "title": "Bilis ng playback"
     },
     "precise-volume": {
       "description": "Kontrolin nang wasto ang volume gamit ang mousewheel/mga hotkey, na may custom HUD at customizable na volume step",
       "menu": {
         "arrows-shortcuts": "Lokal na Arrow-key na Kontrol",
-        "custom-volume-steps": "I-set ang custom na Volume Step",
-        "global-shortcuts": "Global na mga Hotkey"
+        "open": "Mga setting ng volume…"
       },
       "name": "Eksaktong Volume",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "Bawasan ang Volume",
-            "increase": "Dagdagan ang Volume"
-          },
-          "label": "Pumili ng Keybind para sa Global Volume:",
-          "title": "Pandaigdigang Volume Keybinds"
-        },
-        "volume-steps": {
-          "label": "Pumili ng Dagdagan/Bawasan ang volume step",
-          "title": "Hakbang ng Volume"
-        }
-      },
       "settings": {
         "steps": {
           "label": "Hakbang ng volume"
         },
-        "arrows-shortcut": "Mga shortcut sa arrow key",
-        "shortcut-up": "Global shortcut: lakasan ang volume",
-        "shortcut-down": "Global shortcut: hinaan ang volume",
         "arrowsShortcut": {
           "label": "Mga shortcut sa arrow key"
         },
@@ -1024,25 +1487,30 @@
         },
         "volumeDown": {
           "label": "Global shortcut: hinaan ang volume"
+        },
+        "wheel": {
+          "label": "I-scroll sa player para baguhin ang volume"
+        },
+        "showHud": {
+          "label": "Ipakita ang volume habang binabago ito"
+        },
+        "savedVolume": {
+          "label": "Naka-save na volume"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "Kasalukuyang Kalidad: {{quality}}",
-            "message": "Pumili ng Kalidad ng Video:",
-            "title": "Pumili ng Kalidad ng Video"
-          }
-        }
-      },
       "description": "Payagang mapapalitan ang kalidad ng video na may button sa video overlay",
       "name": "Taga-palit sa quality ng video",
       "renderer": {
         "quality-settings-button": {
           "label": "Buksan ang taga-palit ng quality"
         }
+      },
+      "popover": {
+        "heading": "Kalidad",
+        "auto": "Auto",
+        "unavailable": "Hindi available para sa track na ito"
       }
     },
     "scrobbler": {
@@ -1050,80 +1518,93 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "Nabigong mag-authenticate sa Last.fm\nItago ang popup hanggang sa susunod na pag-restart.",
             "title": "Nabigo ang Authentication"
+          },
+          "not-authorized": {
+            "message": "Hindi na-authorize ang Pear Desktop sa Last.fm",
+            "detail": "Mananatiling off ang pag-scrobble sa Last.fm hanggang sa mag-authorize ka. I-off at i-on muli ang opsyon ng Last.fm para subukan ulit."
           }
-        },
-        "invalid-regex": {
-          "title": "Di-wastong regular expression",
-          "message": "Di-wasto ang regular expression sa linya {{line}}: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "Mga setting ng API para sa Last.fm"
-        },
-        "listenbrainz": {
-          "token": "Ilagay ang user token ng ListenBrainz",
-          "api-root": "URL ng ListenBrainz API"
-        },
         "scrobble-alternative-artist": "Gumamit ng mga alternatibong artist",
         "scrobble-alternative-title": "Gumamit ng alternatibong mga title",
         "scrobble-other-media": "Mag-Scrobble ng ibang media",
         "regex-filters": "Mga filter na regular expression",
         "use-musicbrainz": "Gamitin ang MusicBrainz para iwasto ang metadata",
-        "musicbrainz-email": "Email ng contact ng MusicBrainz"
-      },
-      "prompt": {
-        "lastfm": {
-          "api-key": "API key ng Last.fm",
-          "api-secret": "API secret ng Last.fm"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "Ilagay ang ListenBrainz user token:",
-            "title": "Token ng ListenBrainz"
-          },
-          "api-root": {
-            "label": "Ilagay ang base API URL:",
-            "title": "URL ng ListenBrainz API"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "Maglagay ng isang regex bawat linya:"
-        },
-        "musicbrainz-email": {
-          "title": "Email ng Contact ng MusicBrainz",
-          "label": "Maglagay ng email para sa MusicBrainz API:"
-        }
+        "musicbrainz-email": "Email ng contact ng MusicBrainz",
+        "toggle-lastfm": "I-toggle ang Last.fm",
+        "toggle-listenbrainz": "I-toggle ang ListenBrainz",
+        "open-settings": "Mga setting ng scrobbler"
       },
       "name": "Scrobbler",
       "settings": {
         "lastfm-api-root": "URL ng Last.fm API",
-        "musicbrainz-email-description": "Ginagamit bilang impormasyon sa contact para sa MusicBrainz API; kailangan para sa pagwawasto ng metadata ng MusicBrainz"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "Ang pag-enable nito ay magbubukas ng window ng Last.fm para i-authorize ang Pear Desktop."
+        },
+        "lastfmSessionKey": {
+          "label": "Session ng Last.fm",
+          "description": "Mapupunan pagkatapos mag-authorize. Burahin ito para mag-authorize muli (hal. gamit ang ibang account)."
+        },
+        "lastfmApiKey": {
+          "label": "API key ng Last.fm"
+        },
+        "lastfmSecret": {
+          "label": "API secret ng Last.fm"
+        },
+        "lastfmApiRoot": {
+          "label": "Root ng Last.fm API"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "Token ng user ng ListenBrainz",
+          "description": "Mula sa listenbrainz.org/settings."
+        },
+        "listenbrainzApiRoot": {
+          "label": "Root ng ListenBrainz API",
+          "description": "Palitan ito ng katugmang self-hosted server."
+        },
+        "scrobbleOtherMedia": {
+          "label": "I-scrobble ang iba pang mga video",
+          "description": "I-scrobble din ang mga podcast at mga upload ng user, hindi lang mga kanta at opisyal na music video."
+        },
+        "alternativeTitles": {
+          "label": "Gumamit ng mga alternatibong pamagat",
+          "description": "Unahin ang alternatibong pamagat ng \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 kung mayroon ito (hal. mga pamagat mula sa orihinal na script)."
+        },
+        "alternativeArtist": {
+          "label": "Gumamit ng canonical na artist",
+          "description": "Unahin ang unang tag ng track bilang artist (hal. “DECO*27” sa halip na “DECO*27 & marasy”)."
+        },
+        "customRegexFilters": {
+          "label": "Mga filter para sa pamagat at artist",
+          "description": "Tinatatanggal ang mga regular expression mula sa pamagat at artist bago mag-scrobble. Lalaktawan ang expression na hindi makapag-compile."
+        },
+        "useMusicBrainz": {
+          "label": "I-verify gamit ang MusicBrainz",
+          "description": "Hanapin ang kanta sa MusicBrainz at i-scrobble ang pamagat at artist nito. Naka-cache ang mga resulta; hindi pinapatagal ng mabagal na server ang isang scrobble."
+        },
+        "musicBrainzEmail": {
+          "label": "Email na pang-ugnayan ng MusicBrainz",
+          "description": "Hinihiling ng MusicBrainz sa mga gumagamit ng API na kilalanin ang kanilang sarili gamit ang isang contact address.",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "Bigyan ng pahintulot ang Pear Desktop sa Last.fm"
       }
     },
     "shortcuts": {
       "description": "Nagbibigay-daan sa pagtatakda ng mga global hotkey para sa playback (play/pause/susunod/nakaraan) at pag-off ng media OSD sa pamamagitan ng pag-override sa mga media key, pag-on sa Ctrl/CMD + F para maghanap, pag-on sa suporta ng Linux MPRIS para sa mga media key, at mga custom na hotkey para sa mga advanced na user",
       "menu": {
-        "override-media-keys": "I-override ang mga Media Key",
         "set-keybinds": "I-set ang Global Song Control"
       },
       "name": "Mga shortcut (at MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "Susunod",
-            "play-pause": "Mag-play / Mag-pause",
-            "previous": "Nakaraan"
-          },
-          "label": "Pumili ng Global na Keybind para sa Songs Control:",
-          "title": "Global na mga Keybind"
-        }
-      },
       "settings": {
-        "global-keybinds": "Mga global keybind (gumagana sa buong app)",
-        "local-keybinds": "Mga lokal na keybind (habang naka-focus lang ang window)",
         "playPause": {
           "label": "Mag-play / Mag-pause"
         },
@@ -1143,19 +1624,39 @@
           "label": "Nakaraan"
         },
         "overrideMediaKeys": {
-          "label": "I-override ang mga Media Key"
+          "label": "I-override ang mga Media Key",
+          "description": "Play/pause; kinokontrol ng mga susi para sa susunod at nakaraang track ang app na ito kahit na ibang player ang dapat makakuha ng mga ito."
+        },
+        "volumeUp": {
+          "label": "Taasan ang volume"
+        },
+        "volumeDown": {
+          "label": "Babaan ang volume"
+        },
+        "like": {
+          "label": "I-like ang kasalukuyang track"
+        },
+        "showWindow": {
+          "label": "Ipakita ang window"
+        },
+        "dislike": {
+          "label": "I-dislike ang kasalukuyang track"
+        },
+        "localLike": {
+          "label": "I-like ang kasalukuyang track"
+        },
+        "localDislike": {
+          "label": "I-dislike ang kasalukuyang track"
         }
+      },
+      "status": {
+        "not-registered": "Hindi mairehistro ang {{keys}} (hindi wasto o ginagamit na ng ibang app)"
       }
-    },
-    "skip-disliked-songs": {
-      "description": "Laktawan ang na-dislike na kanta",
-      "name": "I-skip ang mga Na-dislike na Kanta"
     },
     "skip-silences": {
       "description": "Automatikong laktawan ang mga tahimik na mga seksyon sa kanta",
       "name": "I-skip ang mga Katahimikan",
       "settings": {
-        "only-skip-beginning": "Laktawan lamang ang katahimikan sa simula ng track",
         "onlySkipBeginning": {
           "label": "Laktawan lamang ang katahimikan sa simula ng track"
         }
@@ -1165,7 +1666,6 @@
       "description": "Automatikong Laktawan ang di part ng kanta tulad ng intro/outro o part ng mga music video na ang kanta ay di nagple-play",
       "name": "SponsorBlock",
       "settings": {
-        "categories": "Mga segment na lalaktawan",
         "category": {
           "sponsor": "Sponsor",
           "intro": "Intro",
@@ -1174,27 +1674,45 @@
           "selfpromo": "Sariling promosyon",
           "music_offtopic": "Seksyong walang musika"
         },
-        "api-url": "URL ng API",
         "sponsor": {
-          "label": "Sponsor"
+          "label": "Sponsor",
+          "description": "Mga bayad na promosyon."
         },
         "intro": {
-          "label": "Intro"
+          "label": "Intro",
+          "description": "Mga intermission at intro animation."
         },
         "outro": {
-          "label": "Outro"
+          "label": "Outro",
+          "description": "Mga end card at credit."
         },
         "interaction": {
-          "label": "Paalala sa interaksyon"
+          "label": "Paalala sa interaksyon",
+          "description": "“I-like at i-subscribe.”"
         },
         "selfpromo": {
-          "label": "Sariling promosyon"
+          "label": "Sariling promosyon",
+          "description": "Mga merchandise, donasyon, at shout-out."
         },
         "music_offtopic": {
-          "label": "Seksyong walang musika"
+          "label": "Seksyong walang musika",
+          "description": "Mga usapan, skit, at intro sa mga music video."
         },
         "apiURL": {
-          "label": "URL ng API"
+          "label": "URL ng API",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "Mga preview at recap",
+          "description": "Mga preview ng mga susunod na lalabas."
+        },
+        "filler": {
+          "label": "Mga filler tangent",
+          "description": "Mga biro at tangent na wala sa paksa."
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "Ipakita ang mga segment sa progress bar",
+          "description": "Pinipinturahan ang mga nakuha na segment sa seek bar, na may kulay ayon sa kategorya."
         }
       }
     },
@@ -1205,217 +1723,6 @@
         "not-found": "⚠️ Walang nakitang lyrics para sa kantang ito."
       },
       "menu": {
-        "convert-chinese-character": {
-          "label": "I-convert ang karakter na Chinese",
-          "submenu": {
-            "disabled": {
-              "label": "Di-napagana",
-              "tooltip": "Huwag paganahin ang conversion ng karakter na Chinese"
-            },
-            "simplified-to-traditional": {
-              "label": "Pinasimple sa Tradisyonal",
-              "tooltip": "I-convert ang Pinasimpleng Chinese patungong Tradisyunal na Chinese"
-            },
-            "traditional-to-simplified": {
-              "label": "Tradisyonal patungong Pinasimple",
-              "tooltip": "I-convert ang Tradisyunal na Chinese sa Pinasimpleng Chinese"
-            }
-          },
-          "tooltip": "I-convert ang karakter na Chinese sa Tradisyonal o Pinasimple"
-        },
-        "default-text-string": {
-          "label": "Default na character sa pagitan ng lyrics",
-          "tooltip": "Pumili ng default na character na gagamitin sa pagitan ng lyrics"
-        },
-        "line-effect": {
-          "label": "Effect ng Linya",
-          "submenu": {
-            "fancy": {
-              "label": "Magarbo",
-              "tooltip": "Gumamit ng malaki, mala-app na effect sa kasalukuyang linya"
-            },
-            "focus": {
-              "label": "Focus",
-              "tooltip": "Gawing puti lamang ang kasalukuyang linya"
-            },
-            "offset": {
-              "label": "Offset",
-              "tooltip": "I-offset sa kanan ang kasalukuyang linya"
-            },
-            "scale": {
-              "label": "Scale",
-              "tooltip": "I-scale ang kasalukuyang linya"
-            }
-          },
-          "tooltip": "Pumili ng effect na ilalapat sa kasalukuyang linya"
-        },
-        "precise-timing": {
-          "label": "Gawing perpektong naka-sync ang lyrics",
-          "tooltip": "Kalkulahin sa millisecond ang pagpapakita ng susunod na linya (maaaring magkaroon ng maliit na epekto sa performance)"
-        },
-        "preferred-provider": {
-          "label": "Napiling Provider",
-          "none": {
-            "label": "Wala",
-            "tooltip": "Walang napiling provider"
-          },
-          "tooltip": "Pumili ng default na provider para gagamitin"
-        },
-        "romanization": {
-          "label": "I-romanize ang lyrics",
-          "tooltip": "Kung ang lyrics ay nasa ibang wika, subukang magpakita ng latin na bersyon."
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "Ipakita ang lyrics kahit di-eksakto",
-          "tooltip": "Kung hindi matagpuan ang kanta, susubukan muli ng plugin gamit ang ibang query sa paghahanap.\nAng resulta mula sa pangalawang pagsubok ay maaaring hindi eksakto."
-        },
-        "show-time-codes": {
-          "label": "Ipakita ang mga time code",
-          "tooltip": "Ipakita ang mga time code kasunod sa lyrics"
-        },
-        "lyrics-font-size": {
-          "label": "Laki ng font ng lyrics",
-          "submenu": {
-            "small": {
-              "label": "Maliit",
-              "tooltip": "Gumamit ng mas siksik na laki ng lyrics"
-            },
-            "medium": {
-              "label": "Katamtaman",
-              "tooltip": "Gumamit ng balanseng laki ng lyrics"
-            },
-            "large": {
-              "label": "Malaki",
-              "tooltip": "Gumamit ng orihinal na mas malaking laki ng lyrics"
-            }
-          },
-          "tooltip": "Pumili kung gaano kalaki ang teksto ng lyrics"
-        },
-        "translation": {
-          "label": "Pagsasalin ng lyrics",
-          "tooltip": "Isalin ang lyrics at ipakita ang isinalin na resulta bawat linya para sa display.",
-          "enabled": {
-            "label": "Paganahin ang pagsasalin",
-            "tooltip": "Magpakita ng isinalin na linya sa ilalim ng bawat orihinal na linya ng liriko."
-          },
-          "provider": {
-            "label": "Provider",
-            "tooltip": "Aling serbisyo ang gagamitin para sa pagsasalin."
-          },
-          "target-language": {
-            "label": "Target na wika",
-            "tooltip": "Ang wika kung saan isasalin ang lyrics.",
-            "options": {
-              "auto": "Sundin ang wika ng app",
-              "zh-CN": "简体中文",
-              "zh-TW": "繁體中文",
-              "en": "English",
-              "ja": "日本語",
-              "ko": "한국어",
-              "fr": "Français",
-              "de": "Deutsch",
-              "es": "Español",
-              "pt-BR": "Português (Brasil)",
-              "pt-PT": "Português (Portugal)",
-              "it": "Italiano",
-              "nl": "Nederlands",
-              "ru": "Русский",
-              "uk": "Українська",
-              "pl": "Polski",
-              "tr": "Türkçe",
-              "ar": "العربية",
-              "he": "עברית",
-              "fa": "فارسی",
-              "hi": "हिन्दी",
-              "bn": "বাংলা",
-              "ur": "اردو",
-              "ta": "தமிழ்",
-              "te": "తెలుగు",
-              "mr": "मराठी",
-              "id": "Bahasa Indonesia",
-              "ms": "Bahasa Melayu",
-              "vi": "Tiếng Việt",
-              "th": "ไทย",
-              "fil": "Filipino",
-              "sw": "Kiswahili",
-              "sv": "Svenska",
-              "no": "Norsk",
-              "da": "Dansk",
-              "fi": "Suomi",
-              "cs": "Čeština",
-              "ro": "Română",
-              "hu": "Magyar",
-              "el": "Ελληνικά",
-              "bg": "Български",
-              "sr": "Српски",
-              "hr": "Hrvatski",
-              "sk": "Slovenčina",
-              "lt": "Lietuvių"
-            }
-          },
-          "configure": {
-            "label": "I-configure ang API key at modelo…",
-            "tooltip": "Itakda ang mga opsyon sa pagsasalin na tukoy sa provider."
-          },
-          "clear-cache": {
-            "label": "Burahin ang cache ng pagsasalin",
-            "tooltip": "Tanggalin ang lahat ng naka-cache na pagsasalin na nakaimbak sa disk."
-          },
-          "providers": {
-            "shared": {
-              "api-key": "API key",
-              "model": "Modelo"
-            },
-            "openai-compatible": {
-              "name": "OpenAI compatible",
-              "prompt-title": "Mga setting na compatible sa OpenAI",
-              "prompt-label": "Gumamit ng mga server na compatible sa OpenAI, kasama ang Ollama (base URL http://127.0.0.1:11434/v1, API mode auto o chat-completions).",
-              "base-url": "Base URL",
-              "api-mode": "API mode (mga tugon / awtomatiko / chat-completions)"
-            },
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-title": "Mga setting ng Anthropic",
-              "prompt-label": "Gumagamit ng native na Anthropic Messages API."
-            },
-            "gemini": {
-              "name": "Google Gemini",
-              "prompt-title": "Mga setting ng Gemini",
-              "prompt-label": "Gumagamit ng Generative Language API ng Google (generateContent)."
-            },
-            "local-cli": {
-              "name": "Lokal na CLI",
-              "prompt-title": "Mga setting ng lokal na CLI",
-              "prompt-label": "Gumamit ng lokal na naka-log in na Claude Code, Codex, o Gemini CLI. Ang command at modelo ay awtomatiko; ginagamit ng CLI ang sarili nitong default na naka-log in.",
-              "engine": "Lokal na CLI",
-              "engine-claude": "Claude Code",
-              "engine-codex": "Kodeks",
-              "engine-gemini": "Gemini CLI",
-              "command": "Utos",
-              "timeout": "Timeout na segundo (15-600)"
-            },
-            "google-translate": {
-              "name": "Google Translate",
-              "prompt-title": "Mga setting ng Google Translate",
-              "prompt-label": "Gumagamit ng hindi opisyal na libreng Google Translate endpoint. Hindi kailangan ng API key, ngunit maaaring i-rate-limit ito ng Google.",
-              "host": "Host"
-            }
-          }
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "Gamitin ang YTM lyrics nang walang proxy",
-          "tooltip": "Laktawan ang YTM browse proxy at direktang tumawag sa \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 gamit ang naka-authenticate na session ng app. Kapaki-pakinabang kung pinagkakatiwalaan mo ang iyong network/region na payagan ang direktang browse calls."
-        },
-        "show-custom-search-button": {
-          "label": "Ipakita ang custom na search button",
-          "tooltip": "Magpakita ng search button sa lyrics picker na nagbibigay-daan sa iyo na baguhin ang search query at artist para sa kasalukuyang kanta."
-        },
-        "provider-priority": {
-          "tooltip": "Sinusubukan ang mga provider sa ganitong pagkakasunod-sunod: ang unang may lyrics para sa kasalukuyang kanta ang mananalo. Gamitin ang mga arrow para muling ayusin."
-        },
-        "prefer-synced": {
-          "tooltip": "Piliin ang unang provider sa listahan na may time-synced na lyrics, sa halip na ang unang may kahit anong lyrics."
-        },
         "previous-provider": {
           "tooltip": "Nakaraang provider"
         },
@@ -1430,9 +1737,6 @@
         },
         "unstar-provider": {
           "tooltip": "Itigil ang pag-pin sa provider na ito para sa kantang ito."
-        },
-        "use-priority-list": {
-          "tooltip": "Subukan ang mga provider sa order sa ibaba. I-off ito para hayaang ang lyrics ang magpasya: kung aling provider ang may pinakamagandang lyrics para sa kanta ang mananalo."
         }
       },
       "name": "Pag-sync ng Lyrics",
@@ -1440,31 +1744,385 @@
         "fetching": "Nag-fe-fetch...",
         "normal": "I-fetch muli ang lyrics"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Maaaring hindi naka-sync ang lyrics dahil sa hindi pagkakatugma ng duration.",
-        "inexact": "⚠️ - Maaaring hindi eksakto ang lyrics para sa kantang ito",
-        "instrumental": "⚠️ - Ito ay isang instrumental na kanta"
-      },
       "settings": {
-        "precise-timing": "Tumpak na timing",
-        "show-inexact": "Ipakita ang hindi eksaktong lyrics",
-        "show-time-codes": "Ipakita ang time codes",
-        "romanization": "I-romanize ang lyrics",
-        "line-effect": "Epekto ng linya",
-        "effect": {
-          "fancy": "Magarbong",
-          "scale": "Iskala",
-          "offset": "Offset",
-          "focus": "Pokus"
+        "preferredProvider": {
+          "label": "Pinapaborang provider",
+          "description": "Nilulutas ang pagkakatabla sa pagitan ng mga provider na may parehong dami ng lyrics; nananaig pa rin ang pagkakasunod-sunod ng uri.",
+          "options": {
+            "auto": "Pinakamahusay na available",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "Mas gustuhin ang synced lyrics",
-        "provider-priority": "Priyoridad ng Provider",
-        "use-priority-list": "Gamitin ang listahan ng priyoridad"
-      }
+        "lineEffect": {
+          "label": "Kasalukuyang epekto ng linya",
+          "options": {
+            "fancy": "Fancy (kumikinang)",
+            "scale": "Scale",
+            "offset": "Offset",
+            "focus": "Focus (palabuin ang iba)"
+          }
+        },
+        "gapText": {
+          "label": "Mga instrumental break",
+          "options": {
+            "dots": "Mga animated na tuldok",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "Custom"
+          }
+        },
+        "showTimeCodes": {
+          "label": "Ipakita ang mga time code"
+        },
+        "offsetMs": {
+          "label": "Timing offset",
+          "description": "Ipinapakita ng mga positibong value ang mga linya nang mas maaga."
+        },
+        "romanization": {
+          "label": "I-Romanize ang lyrics"
+        },
+        "convertChinese": {
+          "label": "Mga Chinese character",
+          "options": {
+            "off": "Panatilihin ang kasalukuyang anyo",
+            "s2t": "Simplified → Traditional",
+            "t2s": "Traditional → Simplified"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "Ipakita ang lyrics kahit hindi eksakto",
+          "description": "Subukan din ang mas maluwag na paghahanap; paminsan-minsan, maaaring tumugma ito sa ibang bersyon ng kanta."
+        },
+        "usePriorityList": {
+          "label": "Sundin ang pagkakasunod-sunod ng provider",
+          "description": "Gamitin ang listahan sa ibaba sa halip na ang pinakamahusay na resulta: mananalo ang unang provider sa pagkakasunod-sunod na may lyrics. Inaayos nito ang mga provider batay sa kalidad ng resulta (word-synced, time-synced, opisyal na salin), at ang pinapaborang provider ang magpapasya kapag tabla."
+        },
+        "providerPriority": {
+          "label": "Pagkakasunod-sunod ng provider",
+          "description": "Sinusubukan mula sa itaas pababa kapag sinusunod ang pagkakasunod-sunod, at ginagamit para magpasya kapag tabla. Ang mga provider na wala sa listahan ay susubukan sa huli.",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "Eksaktong timing ng linya",
+          "description": "Tapusin ang isang linya sa sarili nitong oras ng pagtatapos. Pinapanatili itong naka-highlight hanggang magsimula ang susunod na linya, na nagpapakinis sa mga provider na may pinutol na timing."
+        },
+        "lyricsFontSize": {
+          "label": "Laki ng lyrics",
+          "options": {
+            "small": "Maliit",
+            "medium": "Katamtaman",
+            "large": "Malaki"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "Ipakita ang custom na paghahanap",
+          "description": "Isang button sa lyrics picker para maghanap gamit ang sarili mong pamagat at artist para sa kasalukuyang kanta, na naaalala para sa bawat kanta."
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "Lyrics ng \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 nang walang proxy",
+          "description": "Direktang kunin ang sariling lyrics ng \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 sa halip na dumaan sa public browse proxy. Tatanungin muna ng Off ang proxy at babalik sa direktang request kung hindi posible."
+        },
+        "translationEnabled": {
+          "label": "Isalin ang lyrics",
+          "description": "Isalin ang lyrics na ipinapakita sa Lyrics tab, at hayaan ang API ng app na magsagawa ng pagsasalin kapag hiniling."
+        },
+        "translationProvider": {
+          "label": "Provider ng salin",
+          "options": {
+            "openai-compatible": "Compatible sa OpenAI",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "Local CLI",
+            "google-translate": "Google Translate"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "Isalin sa",
+          "description": "Ang wika ng app bilang default. Ang pagsasalin ng mga liriko na nasa wikang iyon na ay hindi magbabago.",
+          "options": {
+            "auto": "Wika ng app",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "OpenAI-compatible na base URL",
+          "description": "Anumang OpenAI-compatible na server; sinusuportahan ang /responses at /chat/completions."
+        },
+        "openaiApiKey": {
+          "label": "API key"
+        },
+        "openaiModel": {
+          "label": "Modelo"
+        },
+        "openaiApiMode": {
+          "label": "API mode",
+          "options": {
+            "auto": "Auto",
+            "responses": "Responses API",
+            "chat-completions": "Chat completions"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "Anthropic API key"
+        },
+        "anthropicModel": {
+          "label": "Anthropic na modelo"
+        },
+        "geminiApiKey": {
+          "label": "Gemini API key"
+        },
+        "geminiModel": {
+          "label": "Gemini na modelo"
+        },
+        "localCliEngine": {
+          "label": "Local CLI",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "Command",
+          "description": "Ang executable na patatakbuhin (default: ang command ng engine)."
+        },
+        "localCliModel": {
+          "label": "Model",
+          "description": "Opsyonal na model na ipapasa sa CLI."
+        },
+        "localCliTimeoutSeconds": {
+          "label": "Timeout"
+        },
+        "googleTranslateHost": {
+          "label": "Host ng Google Translate",
+          "description": "Isang regional host tulad ng translate.google.co.jp, o ang sarili mong Google Translate mirror."
+        },
+        "lyricsTypePriority": {
+          "label": "Pagkakasunod-sunod ng uri ng lyrics",
+          "description": "Pinipili ang lyrics ayon sa uri sa ganitong pagkakasunod-sunod: mas inuuna ang word-by-word na resulta kaysa sa time-synced, at ito naman kaysa sa plain text block. Para sa mga provider na may parehong uri ng lyrics, pinipili sila ayon sa pagkakasunod-sunod ng provider.",
+          "options": {
+            "word": "Word-by-word",
+            "synced": "Time-synced",
+            "plain": "Plain"
+          }
+        },
+        "lyricsStyle": {
+          "label": "Estilo ng lyrics",
+          "description": "Ginagamit ng Apple Music ang sariling word-by-word karaoke renderer ng app para ipakita ang lyrics. Ang mga line effect at laki ng lyrics ay para lamang sa standard na estilo.",
+          "options": {
+            "standard": "Standard",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "Custom na text para sa break",
+          "description": "Ipapakita sa halip na pagpipilian sa itaas kapag ang isang linya ay walang liriko; iwanang blangko para panatilihin ang pagpipilian.",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "Hapon"
+        },
+        "romanizeKorean": {
+          "label": "Koreano"
+        },
+        "romanizeChinese": {
+          "label": "Tsino"
+        },
+        "romanizeThai": {
+          "label": "Thai"
+        },
+        "romanizeBengali": {
+          "label": "Bengali"
+        },
+        "romanizeHindi": {
+          "label": "Hindi"
+        },
+        "romanizeArabic": {
+          "label": "Arabo"
+        },
+        "romanizeHebrew": {
+          "label": "Hebreo"
+        },
+        "romanizeCyrillic": {
+          "label": "Syriliko"
+        },
+        "romanizationMigrated": {
+          "label": "Mga setting ng romanisasyon ay nailipat na"
+        },
+        "romanizeTamil": {
+          "label": "Tamil"
+        },
+        "romanizeTelugu": {
+          "label": "Telugu"
+        },
+        "romanizeKannada": {
+          "label": "Kannada"
+        },
+        "romanizeMalayalam": {
+          "label": "Malayalam"
+        },
+        "romanizeGujarati": {
+          "label": "Gujarati"
+        },
+        "romanizePunjabi": {
+          "label": "Punjabi"
+        },
+        "romanizeOdia": {
+          "label": "Odia"
+        },
+        "romanizePersian": {
+          "label": "Persian"
+        },
+        "romanizeUrdu": {
+          "label": "Urdu"
+        },
+        "romanizeGreek": {
+          "label": "Griyego"
+        },
+        "romanizeArmenian": {
+          "label": "Armenian"
+        },
+        "romanizeGeorgian": {
+          "label": "Georgian"
+        },
+        "romanizationScripts": {
+          "label": "Mga Wika",
+          "description": "Ang mga liriko na nakasulat sa mga script na ito ay may kasamang romanisadong linya sa ilalim ng orihinal.",
+          "options": {
+            "ja": "Hapon",
+            "ko": "Koreano",
+            "zh": "Tsino",
+            "th": "Thai",
+            "bn": "Bengali",
+            "hi": "Hindi",
+            "ta": "Tamil",
+            "te": "Telugu",
+            "kn": "Kannada",
+            "ml": "Malayalam",
+            "gu": "Gujarati",
+            "pa": "Punjabi",
+            "or": "Odia",
+            "ar": "Arabo",
+            "fa": "Persian",
+            "ur": "Urdu",
+            "he": "Hebrew",
+            "el": "Greek",
+            "hy": "Armenian",
+            "ka": "Georgian",
+            "ru": "Cyrillic"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "Mga wikang ginawang Romanization na inilipat"
+        },
+        "convertJapanese": {
+          "label": "Mga karakter na Hapon",
+          "description": "Pinapalitan ng Kuroshiro ang kanji ng mga pagbasa mula sa diksyunaryo. Maaaring maling mabasa ang mga pangalan at mga salitang may higit sa isang kahulugan; ida-download ang diksyunaryong Hapon (mga 17 MB) sa unang paggamit.",
+          "options": {
+            "off": "Panatilihin ang kasalukuyang anyo",
+            "hiragana": "Kanji → Hiragana",
+            "katakana": "Kanji → Katakana"
+          }
+        }
+      },
+      "nothing-playing": "Walang tumutugtog",
+      "found": {
+        "words": "Mga liriko na naka-sync sa salita",
+        "synced": "Mga liriko na naka-sync",
+        "plain": "Mga liriko na hindi naka-sync sa oras"
+      },
+      "picker": "Tagapagbigay ng liriko",
+      "star": "Laging gamitin ang {{provider}} para sa kantang ito",
+      "custom-search": {
+        "open": "Maghanap gamit ang sarili mong pamagat at artist",
+        "title": "Pamagat",
+        "artist": "Artist",
+        "clear": "Linisin",
+        "cancel": "Kanselahin",
+        "submit": "Maghanap"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "Linisin ang cache ng salin",
+          "description": "Burahin ang lahat ng naka-cache na salin na nakaimbak sa disk.",
+          "done": "Nabura ang {{count}} na naka-cache na salin"
+        }
+      },
+      "resume": "Balik sa kasalukuyang linya",
+      "instrumental": "Instrumental"
     },
     "taskbar-mediacontrol": {
       "description": "Kontrolin ang pag-play mula sa iyong taskbar ng Windows",
-      "name": "Taskbar Media Control"
+      "name": "Taskbar Media Control",
+      "pause": "I-pause",
+      "play": "I-play",
+      "dislike": "Hindi gusto",
+      "like": "Gusto"
     },
     "touchbar": {
       "description": "Idaragdag ang TouchBar na widget para sa mga user ng macOS",
@@ -1472,33 +2130,11 @@
     },
     "transparent-player": {
       "description": "Gawing transparent ang app window",
-      "menu": {
-        "type": {
-          "label": "Uri",
-          "submenu": {
-            "fullscreen-ui": "Fullscreen na UI",
-            "none": "Wala",
-            "tabbed": "Naka-tab",
-            "acrylic": "Akriliko",
-            "mica": "Mika",
-            "content": "Nilalaman",
-            "under-page": "Sa Ilalim ng Pahina",
-            "under-window": "Sa Ilalim ng Window",
-            "window": "Window"
-          }
-        },
-        "opacity": {
-          "label": "Kalabuan (Opacity)",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
-        }
-      },
       "name": "Transparent na Player",
       "settings": {
-        "type-description": "Materyal sa background na ginagamit para sa transparency ng window",
         "opacity": {
-          "label": "Kalabuan (Opacity)"
+          "label": "Kalabuan (Opacity)",
+          "description": "Gaano karami ng desktop ang makikita sa likod ng window"
         },
         "type": {
           "label": "Uri",
@@ -1515,11 +2151,20 @@
             "none": "Wala"
           }
         }
+      },
+      "menu": {
+        "settings": "Mga setting ng transparent na player…"
       }
     },
     "tuna-obs": {
       "description": "Integrasyon kasama ang Tuna na OBS plugin",
-      "name": "Tuna OBS"
+      "name": "Tuna OBS",
+      "settings": {
+        "port": {
+          "label": "Port ng Tuna",
+          "description": "Ang port ng source ng web server ng Tuna sa OBS."
+        }
+      }
     },
     "unobtrusive-player": {
       "description": "Pinipigilan ang player na mag-pop up kapag nagpe-play ng kanta",
@@ -1527,29 +2172,11 @@
     },
     "video-toggle": {
       "description": "Idaragdag ng button na magpalit sa Video/Kanta na mode. maaari ding opsyonal na alisin ang tab ng video",
-      "menu": {
-        "align": {
-          "label": "Pag-align",
-          "submenu": {
-            "left": "Kaliwa",
-            "middle": "Gitna",
-            "right": "Kanan"
-          }
-        },
-        "force-hide": "Piliting tanggalin ang video tab",
-        "mode": {
-          "submenu": {
-            "disabled": "Di-napagana",
-            "custom": "Custom na toggle",
-            "native": "Native na toggle"
-          },
-          "label": "Mode"
-        }
-      },
       "name": "Pag-toggle ng Video",
       "templates": {
         "button-song": "Kanta",
-        "button-video": "Video"
+        "button-video": "Video",
+        "group": "Ipakita"
       },
       "settings": {
         "mode": {
@@ -1569,36 +2196,154 @@
           }
         },
         "forceHide": {
-          "label": "Piliting tanggalin ang video tab"
+          "label": "Piliting tanggalin ang video tab",
+          "description": "Sakop ng pila at lyrics ang buong pahina ng player."
+        },
+        "hideVideo": {
+          "label": "Ipakita ang cover art sa halip na video",
+          "description": "Naaalala kapag ginamit mo ang switch."
         }
+      },
+      "menu": {
+        "open": "Mga setting ng video toggle…"
       }
     },
     "visualizer": {
       "description": "Idaragdag ng visualizer sa player",
-      "menu": {
-        "visualizer-type": "Uri ng Visualizer"
-      },
       "name": "Taga-visualize",
       "settings": {
         "preset": {
-          "label": "Preset"
+          "label": "Preset",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "Oras ng pag-blend",
-        "effect": "Epekto",
-        "accuracy": "Katumpakan",
-        "max-height": "Pinakamataas na taas",
-        "max-size": "Pinakamalaking sukat",
-        "line-width": "Lapad ng linya",
-        "color": "Kulay",
-        "shadow-blur": "Blur ng anino",
-        "shadow-color": "Kulay ng anino",
-        "fade-side": "Mga gilid ng fade",
-        "prettify": "Pagandahin",
-        "prettify-description": "Papanipisin ang mga bar patungo sa mga gilid",
-        "dottify": "Gawing tuldok",
-        "dottify-description": "Gumuhit ng mga tuldok sa halip na tuloy-tuloy na linya",
-        "horizontal-align": "Pahalang na pagkakahanay",
-        "vertical-align": "Patayong pagkakahanay",
         "blendTimeInSeconds": {
           "label": "Oras ng pag-blend"
         },
@@ -1612,13 +2357,15 @@
           "label": "Lapad ng linya"
         },
         "vudioColor": {
-          "label": "Kulay"
+          "label": "Kulay",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "Blur ng anino"
         },
         "vudioShadowColor": {
-          "label": "Kulay ng anino"
+          "label": "Kulay ng anino",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "Mga gilid ng fade"
@@ -1632,11 +2379,112 @@
           "description": "Gumuhit ng mga tuldok sa halip na tuloy-tuloy na linya"
         },
         "vudioHorizontalAlign": {
-          "label": "Pahalang na pagkakahanay"
+          "label": "Pahalang na pagkakahanay",
+          "options": {
+            "left": "Kaliwa",
+            "center": "Gitna",
+            "right": "Kanan"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "Patayong pagkakahanay"
+          "label": "Patayong pagkakahanay",
+          "options": {
+            "top": "Itaas",
+            "middle": "Gitnang bahagi",
+            "bottom": "Ibaba"
+          }
+        },
+        "type": {
+          "label": "Visualizer",
+          "options": {
+            "butterchurn": "Milkdrop (butterchurn)",
+            "bars": "Mga bar",
+            "wave": "Wave",
+            "vudio": "Vudio",
+            "wavy": "Wavy",
+            "circles": "Mga bilog",
+            "experimental": "Eksperimental",
+            "spider-verse": "Spider-Verse",
+            "disco-ball": "Disco ball",
+            "snowfall": "Pag-ulan ng niyebe",
+            "retro-bars": "Mga retro bar"
+          }
+        },
+        "songTitle": {
+          "label": "Ipakita ang pamagat ng track kapag nagbago"
+        },
+        "vudioEffect": {
+          "label": "Epekto",
+          "options": {
+            "lighting": "Pag-iilaw",
+            "waveform": "Waveform",
+            "circlewave": "Circle wave",
+            "circlebar": "Mga bilog na bar"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "Katumpakan",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "Mga animation",
+          "description": "Listahan ng JSON ng mga animation ng Wave ({ type, config }), tulad ng sa pear-desktop: Mga Cube, Bilog, Linya, Glob, Arc, Bulaklak, Kwadrado, Turntable, Wave, Shine."
+        },
+        "wavyLineWidth": {
+          "label": "Lapad ng linya"
+        },
+        "barsVariant": {
+          "label": "Baryante",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Accent",
+            "palette": "Palette",
+            "dancing-palette": "Sumasayaw na palette"
+          }
+        },
+        "barsBarWidth": {
+          "label": "Lapad ng bar"
+        },
+        "barsGap": {
+          "label": "Pagitan ng mga bar"
+        },
+        "circlesVariant": {
+          "label": "Variant",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Accent",
+            "palette": "Palette",
+            "party": "Party",
+            "bubbles": "Bubbles",
+            "twice": "Twice",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "Variant",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "Sensitivity"
         }
+      },
+      "menu": {
+        "settings": "Mga setting ng visualizer"
       }
     },
     "audio-only": {
@@ -1650,10 +2498,17 @@
       },
       "name": "Pagbawi ng Playback",
       "settings": {
-        "stall-timeout": "Stall timeout",
-        "stall-timeout-description": "Gaano katagal maaaring walang pag-usad ang pag-playback bago subukan ang pag-recover",
-        "max-retries": "Pinakamataas na bilang ng muling pagsubok",
-        "max-retries-description": "Bilang ng mga pagtatangkang mag-recover bago lumipat sa susunod na track"
+        "stallTimeoutMs": {
+          "label": "Stall timeout",
+          "description": "Gaano katagal maaaring walang pag-usad ang playback bago ito muling simulan."
+        },
+        "maxRetries": {
+          "label": "Mga pagsubok bago lumaktaw",
+          "description": "Pagkatapos ng ganitong dami ng pagsubok sa pag-recover, lalaktawan ang track; ang isang malinis na segundo ng playback ay magre-reset sa bilang."
+        },
+        "logToConsole": {
+          "label": "I-log sa console"
+        }
       }
     },
     "playlist-search": {
@@ -1684,10 +2539,6 @@
       "description": "I-type ang / sa search box para magpatakbo ng mga command, may autocomplete para sa mga argumento nito",
       "name": "Mga Search Command",
       "settings": {
-        "open-keybind": "Shortcut sa pagbukas",
-        "open-keybind-description": "Accelerator na Electron-style, hal. CmdOrCtrl+/ o Alt+Space",
-        "open-shortcut": "Buksan ang search box mula saanman",
-        "open-shortcut-description": "Tinatawag ang search box na nasa command mode na, tulad ng Spotlight. Isara ito kapag pinindot muli.",
         "openShortcut": {
           "label": "Buksan ang search box mula saanman",
           "description": "Tinatawag ang search box na nasa command mode na, tulad ng Spotlight. Isara ito kapag pinindot muli."
@@ -1712,38 +2563,183 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "Isama ang pagbigkas",
         "includePronunciation": {
-          "label": "Isama ang pagbigkas"
+          "label": "Isama ang pagbigkas",
+          "description": "Gamitin ang romanisadong linya kung mayroon nito ang lyrics."
+        },
+        "maxLength": {
+          "label": "Pinakamahabang haba",
+          "description": "Mga character na ipapakita sa menu bar; itatago ng 0 ang pamagat."
         }
+      },
+      "name": "Lyrics sa status bar",
+      "description": "Ipinapakita ang kasalukuyang naka-sync na linya ng lyrics sa menu bar ng macOS. Nangangailangan ng naka-sync na lyrics.",
+      "menu": {
+        "max-length": "Pinakamahabang haba"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "I-dismiss ang Multidevice Popup",
       "description": "Awtomatikong isinasara ang popup na \"Makinig sa device na ito\" na lumalabas kapag nagsimula ang playback sa ibang device."
     },
-    "memory-saver": {
-      "description": "Nililinis ang mga resource cache ng renderer habang nakatago ang window kapag lumampas na ang mga ito sa isang threshold",
-      "name": "Memory Saver",
+    "media-controls": {
+      "name": "Mga kontrol ng media",
+      "description": "Kontrolin ang playback mula sa mga media widget at key ng iyong desktop (MPRIS)."
+    },
+    "tray": {
+      "name": "Icon sa tray",
+      "description": "Mga kontrol sa playback at ang kasalukuyang track sa system tray.",
       "settings": {
-        "threshold": "Hangganan ng cache",
-        "threshold-description": "Linisin ang mga cache kapag lumampas ang live memory ng mga ito sa halagang ito habang nakatago ang window",
-        "thresholdMB": {
-          "label": "Hangganan ng cache",
-          "description": "Linisin ang mga cache kapag lumampas ang live memory ng mga ito sa halagang ito habang nakatago ang window"
+        "closeToTray": {
+          "label": "Isara sa tray",
+          "description": "Ang pagsasara ng window ay nagpapanatili ng pagpapatugtog ng musika sa background."
+        },
+        "clickToToggle": {
+          "label": "Ang pag-click ay nagto-toggle ng window"
+        },
+        "clickPlayPause": {
+          "label": "Ang pag-click ay nagpe-play at nagpa-pause"
+        },
+        "moveToCurrentDesktop": {
+          "label": "Ipakita ang window sa kasalukuyang desktop"
+        },
+        "forceWhiteIcons": {
+          "label": "Piliting puti ang mga icon sa tray"
+        },
+        "clickAction": {
+          "label": "Aksyon sa pag-click",
+          "description": "Ano ang ginagawa ng pag-click sa icon ng tray.",
+          "options": {
+            "toggle": "I-toggle ang window",
+            "play-pause": "I-play o i-pause"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "Inilipat ang aksyon sa pag-click"
+        },
+        "showAtStartup": {
+          "label": "Ipakita ang window sa pagsisimula",
+          "description": "Off: magsimulang nakatago sa tray (kailangan ang Tray icon plugin; kung hindi, ipapakita ang window gaya ng dati)."
+        },
+        "startupMigrated": {
+          "label": "Inilipat ang setting sa pagsisimula"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "Laktawan ang AI slop",
+      "description": "Nilalaktawan at itinatago ang mga track na gawa ng AI gamit ang mga keyword, sarili mong mga listahan, at isang listahan mula sa komunidad.",
+      "settings": {
+        "hideInPages": {
+          "label": "Itago sa mga pahina",
+          "description": "Itinatago ang mga track na may flag sa search, home, explore, library, at mga playlist."
+        },
+        "reportFeedback": {
+          "label": "Magpadala ng \"Hindi interesado\" para sa mga rekomendasyon",
+          "description": "Nagpapadala ng permanenteng feedback para sa mga card sa home at explore na may flag. Mabagal, limitado, at naka-off bilang default."
+        },
+        "communityList": {
+          "label": "Gamitin ang listahan ng komunidad",
+          "description": "Itutugma sa na-download na listahan ng mga channel at track na may flag."
+        },
+        "keywords": {
+          "label": "Mga blocked na keyword",
+          "description": "Nilalaktawan ang mga track na ang pamagat o pangalan ng channel ay naglalaman ng isa sa mga ito bilang isang buong salita (halimbawa, “AI cover”).",
+          "placeholder": "AI cover"
+        },
+        "userBlock": {
+          "label": "Mga blocked na channel",
+          "description": "Mga channel id (UC…), track id, o eksaktong pangalan ng channel na palaging ifi-filter.",
+          "placeholder": "UC…, track id o pangalan ng channel"
+        },
+        "userAllow": {
+          "label": "Mga pinahihintulutang channel",
+          "description": "Mga channel id (UC…), isang track id o eksaktong pangalan ng channel na hindi kailanman isasala. Palaging mas prayoridad ito kaysa sa mga listahan at keyword.",
+          "placeholder": "UC…, track id o pangalan ng channel"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "I-download ang listahan ngayon",
+          "description": "Muling kukunin ang listahan ng komunidad."
+        },
+        "clearCache": {
+          "label": "Linisin ang mga naka-save na data",
+          "description": "Aalisin ang naka-save na listahan, mga kamakailang tugma, at kasaysayan ng feedback."
+        },
+        "showRecent": {
+          "label": "Ipakita ang mga kamakailang sinala",
+          "description": "Ilalagay ang mga pinakabagong tugma, kasama ang kanilang mga id, sa status line ng plugin na ito."
+        },
+        "allowRecent": {
+          "label": "Payagan ang pinakabagong tugma",
+          "description": "Idadagdag ang pinakabagong entry ng “Ipakita ang mga kamakailang sinala” sa Mga pinahihintulutang channel at kakalimutan ito."
+        },
+        "removeRecent": {
+          "label": "Kalimutan ang pinakabagong tugma",
+          "description": "Aalisin ang pinakabagong entry ng “Ipakita ang mga kamakailang sinala” nang hindi ito pinapayagan."
+        }
+      },
+      "status": {
+        "downloading": "Nagda-download…",
+        "none": "Walang listahang nakakarga sa ngayon.",
+        "summary": "Nakakarga: {{channels}} na channel, {{tracks}} na track (listahan mula noong {{date}}).",
+        "recent-none": "Wala pang nasasala.",
+        "recent": "Mga kamakailang sinala ({{count}}): {{entries}}",
+        "recent-unknown": "Ang “{{id}}” ay wala sa listahan ng mga kamakailang sinala.",
+        "recent-allowed": "Pinahihintulutan ang {{name}} ({{id}}); hindi na ito muling isasala.",
+        "recent-removed": "Kalimutan ang {{name}} ({{id}}) mula sa listahang kakasala lang.",
+        "downloaded": "Na-download na. {{summary}}",
+        "download-failed": "Nabigo ang pag-download; pinanatili ang lumang listahan (ang mga detalye ay nasa console).",
+        "cache-cleared": "Nalinis na ang cache. Hindi aktibo ang listahan ng komunidad hangga't hindi mo pinipindot ang \"I-download ang listahan ngayon\" (o i-restart ang app)."
+      }
+    },
+    "audio-track": {
+      "name": "Audio track",
+      "description": "Pinipili kung aling audio track ng isang video ang patutugtog, at kung alin ang default na mas gusto.",
+      "settings": {
+        "preferOriginal": {
+          "label": "Mas gusto ang orihinal na audio",
+          "description": "Kapag walang napiling track, gamitin ang hindi auto-dub."
+        },
+        "audioTrack": {
+          "label": "Audio track"
+        }
+      },
+      "menu": {
+        "label": "Audio track…",
+        "automatic": "Awtomatiko",
+        "message": "Aling audio track ang dapat patugtugin?",
+        "prefer-original": "Mas gusto ang orihinal na audio"
+      },
+      "toast": {
+        "no-tracks": "Iisa lang ang audio track ng video na ito."
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "Pumili ng audio track…",
+          "description": "Piliin ang track para sa kasalukuyang video, o Awtomatiko."
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "Ipagpatuloy ang shuffle",
+      "description": "Muling ishi-shuffle ang queue kapag ipinagpatuloy ang huling kanta sa pagsisimula.",
+      "settings": {
+        "shuffled": {
+          "label": "Na-shuffle na ang queue"
+        }
+      }
+    },
+    "needs": {
+      "status": "Nangangailangan ng {{plugins}}"
     }
   },
   "settings-ui": {
-    "name": "UI ng Mga Setting",
-    "description": "Nagdadagdag ng panel ng mga setting sa loob ng app, na binubuksan mula sa sidebar",
     "title": "Mga Setting",
     "settings": {
       "show-button": "Ipakita ang entry ng mga setting sa sidebar",
-      "show-button-description": "I-off ito para manatiling malinis ang sidebar; makikita pa rin ang Settings sa Navigation → Open Settings.",
-      "separate-window": "Laging buksan ang Settings sa hiwalay na window",
-      "separate-window-description": "Binubuksan ang standalone na window ng settings, tulad ng ginagawa ng tray entry, sa halip na ang panel sa loob ng app."
+      "separate-window": "Laging buksan ang Settings sa hiwalay na window"
     },
     "search-placeholder": "Maghanap ng mga setting",
     "search-results": "Mga resulta ng paghahanap",
@@ -1756,7 +2752,6 @@
     "later": "Mamaya",
     "restart-pill": "i-restart",
     "restart-pill-hint": "Kailangan ng restart",
-    "refresh-options": "I-refresh ang mga opsyon",
     "move-up": "Ilipat pataas",
     "move-down": "Ilipat pababa",
     "about": {
@@ -1800,23 +2795,62 @@
       },
       "about": {
         "label": "Tungkol"
+      },
+      "performance": {
+        "label": "Performance"
       }
     },
     "groups": {
-      "updates-session": "Mga update at session",
-      "startup-language": "Startup at wika",
       "interface": "Interface",
       "context-menu": "Menu ng konteksto",
-      "window-title": "Bintana",
       "window": "Bintana",
       "system": "Sistema",
       "network": "Network",
       "performance": "Pagganap",
       "configuration": "Konfigurasyon",
-      "updates": "Mga update"
+      "updates": "Mga update",
+      "startup": "Pagsisimula",
+      "language": "Wika",
+      "access": "Access",
+      "https": "HTTPS",
+      "blocklists": "Mga blocklist",
+      "automatic-downloads": "Awtomatikong pag-download",
+      "programs": "Mga programa",
+      "in-the-window": "Sa window",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "Custom na format",
+      "lyrics": "Lyrics",
+      "site-features": "Mga feature ng site",
+      "equalizer": "Equalizer",
+      "advanced": "Advanced",
+      "filters": "Mga filter",
+      "translation": "Pagsasalin",
+      "openai-compatible": "Compatible sa OpenAI",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "Local CLI",
+      "google-translate": "Google Translate",
+      "wavy": "Wavy",
+      "bars": "Bars",
+      "circles": "Circles",
+      "experimental": "Experimental",
+      "disco-ball": "Disco ball",
+      "shared-links": "Shared links",
+      "mcp": "MCP",
+      "rendering": "Rendering",
+      "theme": "Theme & colors",
+      "general": "General",
+      "ambilight": "Ambilight",
+      "romanization": "Romanization",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "Scrobbling",
+      "background": "Background",
+      "memory": "Memory"
     },
-    "stepper-decrement": "Bawasan",
-    "stepper-increment": "Dagdagan",
     "flags": {
       "warning": "Ang mga feature flag ay sariling panloob na switch ng \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063. Ang pagbabago sa mga ito ay maaaring makasira ng playback, layout o mga feature ng account, at hindi ito saklaw ng suporta. Ang mga override ay pinapanatili lamang para sa mga flag na binago mo, at maaaring alisin gamit ang Undo.",
       "search-placeholder": "Maghanap ng flag",
@@ -1863,11 +2897,229 @@
       "theme-preset": "Preset",
       "theme-variable-name": "Variable",
       "theme-variable-value": "Halaga",
-      "theme-variable-add": "Magdagdag ng variable",
-      "performance-mode": "Performance mode",
-      "performance-mode-desc": "Ipagpalit ang bahagi ng visual fidelity para sa mas magaan na rendering.",
-      "in-process-gpu": "Pagsamahin ang GPU process sa app process",
-      "in-process-gpu-desc": "Eksperimental: nakakatipid ng isang process, pero inililipat ang GPU memory sa main process at maaaring bumalik sa software rendering."
+      "theme-variable-add": "Magdagdag ng variable"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "Binubuksan nito ang kantang huli mong pinatugtog kapag sinimulan ang app."
+      },
+      "startingPage": {
+        "description": "Ang pahinang ipinapakita kapag sinimulan ang app, kasama rin ang huling kantang ipinagpatuloy.",
+        "options": {
+          "Home": "Home",
+          "Explore": "Explore",
+          "New Releases": "Mga Bagong Labas",
+          "Charts": "Mga Chart",
+          "Moods & Genres": "Mga Mood at Genre",
+          "Library": "Library",
+          "Playlists": "Mga Playlist",
+          "Songs": "Mga Kanta",
+          "Albums": "Mga Album",
+          "Artists": "Mga Artist",
+          "Subscribed Artists": "Mga Artist na Subscribed",
+          "Uploads": "Mga Upload",
+          "Uploaded Playlists": "Mga Na-upload na Playlist",
+          "Uploaded Songs": "Mga Na-upload na Kanta",
+          "Uploaded Albums": "Mga Na-upload na Album",
+          "Uploaded Artists": "Mga Na-upload na Artist",
+          "Mixed for you": "Pinaghalo para sa iyo"
+        }
+      },
+      "autoUpdates": {
+        "description": "Inaabisuhan ka nito kapag may bagong bersyon na lumabas."
+      },
+      "hideMenu": {
+        "description": "Pindutin ang Alt para ipakita ito."
+      },
+      "appVisible": {
+        "label": "Ipakita ang window sa pagsisimula",
+        "description": "Off: magsimula nang nakatago sa tray (kailangan ang Tray icon plugin; kung hindi, ipapakita ang window gaya ng dati)."
+      },
+      "disableHardwareAcceleration": {
+        "description": "Subukan ito kung kumikislap ang video o mga animation, o kung nananatiling itim ang window."
+      },
+      "proxy": {
+        "description": "Para sa mga proxy na nangangailangan ng username at password, gamitin ang Proxy plugin."
+      },
+      "enabled": {
+        "label": "I-enable ang API server",
+        "description": "Hinahayaan nito ang ibang app na kontrolin ang playback at basahin ang kasalukuyang kanta sa pamamagitan ng HTTP at WebSocket."
+      },
+      "hostname": {
+        "description": "Ang 127.0.0.1 ay tumatanggap lamang ng mga koneksyon mula sa computer na ito; ang 0.0.0.0 ay tumatanggap din mula sa iyong network."
+      },
+      "authorizedClients": {
+        "label": "Mga awtorisadong client",
+        "description": "Mga client ID na maaaring gumamit ng API. Alisin ang isa para bawiin ang pahintulot nito."
+      },
+      "secret": {
+        "label": "Token secret",
+        "description": "Ginagamit ito para pirmahan ang mga access token; kapag binago, lahat ng client ay matatanggal sa session. Nabubuo kapag walang laman."
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "Player bar",
+        "description": "Sinusubukan ng \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 ang isang bagong player bar sa ilang user. Gumagana ang hindi pinili nito para sa iyo, ngunit wala itong mga like button: para lamang sa pinili nito ang mga ito ay ipinapadala.",
+        "options": {
+          "": "Pinili ng site",
+          "classic": "Classic",
+          "new": "Bago"
+        }
+      },
+      "siteFlags": {
+        "label": "Mga override ng feature flag",
+        "description": "Isang flag bawat entry, sa anyong name=value. Pinapanatili ng mga value ang kanilang type: true o false, numero, teksto, o JSON para sa mga object at list. Walang ginagawa ang mga hindi kilalang pangalan.",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "Ang Beta ay kumukuha ng rolling build mula sa master; ang stable naman ay kumukuha ng mga versioned release."
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "Ginagawang ordinaryong link muli ang mga link ng music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com."
+      },
+      "stripSIFromSharedLinks": {
+        "description": "Inaalis ang tracking parameter ng YTM mula sa mga link na kinopya ng share dialog."
+      },
+      "forceSmtc": {
+        "description": "Pinapalitan ng native na System Media Transport Controls ang media session ng Chromium."
+      },
+      "useYtmIcons": {
+        "description": "Ang window, tray, at About artwork ay gumagamit ng logo ng YTM sa halip na sa Pear Desktop."
+      },
+      "hideDislikeButton": {
+        "description": "Ang lumang player bar lang ang mayroon nito na maaaring itago."
+      },
+      "hideVideoCaptions": {
+        "description": "Itinatago ang captions button ng player; ang mga caption na nakabukas na ay patuloy pa ring ipapakita."
+      },
+      "overrideUserAgent": {
+        "description": "Sabihin sa \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 na Chrome ito sa halip na isang Electron app. Palaging makikita ng Google sign-in ang app kung ano talaga ito."
+      },
+      "flags": {
+        "label": "Mas magaan na interface ng \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+        "description": "Pinapatay ang mas mabibigat na artwork, motion, at list-rendering features ng \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063. Mananaig pa rin ang sarili mong flag override."
+      },
+      "css": {
+        "label": "I-disable ang mga animation at backdrop blur",
+        "description": "Nag-i-inject ng stylesheet na nagpapahinto sa mga animation at transition at nagpapapatay ng backdrop blur sa buong interface."
+      },
+      "animations": {
+        "label": "Bawasan ang trabaho ng animation sa main thread",
+        "description": "Pinapatigil ang mga layout animation na pinapatakbo ng \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 sa main thread sa sandaling magsimula ang mga ito."
+      },
+      "plugins": {
+        "label": "Laktawan ang mga heavy visual plugin",
+        "description": "Hindi sisimulan ang renderer half ng Ambient mode, Blur navigation bar, at Visualizer. Mananatili ang kanilang mga setting."
+      },
+      "showButton": {
+        "description": "I-off ito para mapanatiling malinis ang sidebar; ang Settings ay nasa ilalim pa rin ng Options › Settings at sa Ctrl/Cmd+,."
+      },
+      "separateWindow": {
+        "description": "Binubuksan ang hiwalay na settings window sa halip na ang in-app panel."
+      },
+      "removeBackdropBlur": {
+        "label": "Alisin ang paglabo ng backdrop ng mga setting",
+        "description": "Pinapatay nito ang paglabo sa likod ng panel ng mga setting sa app habang bukas ito. Patuloy pa ring gagana ang iba pang mga blur sa app."
+      },
+      "restartOnConfigChanges": {
+        "description": "Agad na ipinapatupad ang bawat pagbabago sa setting sa pamamagitan ng pag-restart ng app sa halip na hintayin kang gawin ito."
+      },
+      "visualQuality": {
+        "label": "Limitahan ang mga visual effect",
+        "description": "Nililimitahan nito ang ambient glow sa 15 fps gamit ang mas maliit na sample, at ang visualizer sa 30 fps. Mananatili ang mga visual, ngunit mas kaunti ang detalye."
+      },
+      "lightAdblock": {
+        "label": "Magaan na pag-block ng ad",
+        "description": "Pinapanatili nito ang pag-block ng network ng Do Not Track ngunit nilalaktawan ang pagtatago ng cosmetic element nito, na nagmamasid sa DOM ng page."
+      },
+      "disableHeavyObservers": {
+        "label": "Laktawan ang mga background DOM watcher",
+        "description": "Pinapatay nito ang mga laging aktibong watcher na ginagamit ng link cleaning sa share dialog, ng keep-alive ng inactivity prompt, ng mga nakatagong entry sa context-menu, ng auto-close ng toast, at ng pag-dismiss ng multi-device popup; hindi na gagana ang mga feature na ito habang naka-on ang opsyon. Patuloy pa rin ang proteksyon ng background playback anuman ang estado nito."
+      },
+      "backgroundThrottle": {
+        "label": "Pabagalin kapag nakatago",
+        "description": "Pinababagal nito ang mga timer at animation frame ng page habang nakatago o naka-minimize ang window. Mas madalang mag-update ang mga background integration."
+      },
+      "ecoPolling": {
+        "label": "Mas maluwag na polling",
+        "description": "Mas madalang nitong sinusuri ang katahimikan, crossfade drift, kalusugan ng playback, at mga queue ng page. Maaaring mas matagalan nang kaunti ang pagtugon sa mga pagbabago."
+      },
+      "noLiveThemeWatch": {
+        "label": "I-load lamang ang mga theme sa pagsisimula",
+        "description": "Hindi na nito sinusubaybayan ang folder ng mga theme para sa mga pagbabago; ipapataw ang mga pagbabago sa theme sa susunod na pag-startup o pagkatapos pumili ng theme."
+      },
+      "aggressiveMemoryRelease": {
+        "label": "Palayain ang memory kapag naka-minimize",
+        "description": "Tinatatanggal nito ang mga decoded image at font cache ng page kapag naka-minimize ang window, hindi lang kapag itinago sa tray."
+      },
+      "lowMemory": {
+        "label": "Crossfade para sa mababang memory",
+        "description": "Hindi nito iniimbak sa memory ang susunod na track; sa halip, ini-stream nito ang dulo ng kasalukuyang track. Maaaring magkaroon ng pagka-stutter sa paglipat."
+      }
+    },
+    "sections-label": "Mga seksyon ng Settings",
+    "show-config": "Ipakita ang config.json",
+    "restart-plugin-hint": "Ang pag-enable o pag-disable ay magkakabisa pagkatapos ng restart",
+    "error-pill": "error",
+    "configure": "I-configure ang {{name}}",
+    "enable": "I-enable ang {{name}}",
+    "add": "Magdagdag",
+    "remove": "Alisin ang {{item}}",
+    "entry": "entry {{number}}",
+    "decrease": "Bawasan ang {{label}}",
+    "increase": "Dagdagan ang {{label}}",
+    "shortcut-recording": "Pindutin ang mga key…",
+    "shortcut-unset": "Hindi nakatakda",
+    "shortcut-hint": "I-click, pagkatapos ay pindutin ang kombinasyon ng mga key. Binubura ng Backspace, kinakansela ng Escape.",
+    "open": "Mga setting ng Pear Desktop",
+    "open-hint": "Mga setting ng Pear Desktop (Ctrl+,)",
+    "api-server-status": "Nakikinig sa {{address}} · Mga dokumento ng API sa {{address}}/swagger",
+    "blocks": {
+      "tray": "Tray",
+      "title-bar": "Title bar",
+      "api-server": "API server",
+      "updates": "Mga Update",
+      "configuration": "Konpigurasyon",
+      "settings-menu": "Menu ng mga setting"
+    },
+    "toggle-devtools": "I-toggle ang mga developer tool",
+    "language-sync": {
+      "label": "I-sync ang wika",
+      "from": "Mula sa \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
+      "to": "Papunta sa \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
+    },
+    "themes": {
+      "description": "Ang mga theme ay mga folder sa themes directory, na bawat isa ay may theme.json manifest. Pumili ng isa rito o sa ilalim ng Options › Theme.",
+      "empty": "Wala pang mga theme folder. Gumawa ng isa sa themes folder, o mag-import ng CSS file.",
+      "js-blocked": "Hindi pinapayagan ang script ng theme na ito hangga't hindi mo ito pinahihintulutan. Ang mga script ng theme ay tumatakbo na may buong access sa app.",
+      "allow": "Payagan ang script",
+      "declined": "Hindi pinayagan ang script ng theme.",
+      "author": "ni {{author}}",
+      "no-variables": "Walang mga variable na maaaring i-edit sa palette ng theme na ito."
+    },
+    "plugin-categories": {
+      "playback": "Playback",
+      "audio": "Audio",
+      "interface": "Interface",
+      "lyrics": "Lyrics",
+      "integrations": "Mga Integration",
+      "system": "System",
+      "other": "Iba pa"
+    },
+    "boot-failed": {
+      "title": "Hindi nagawang i-load ang mga setting",
+      "message": "Hindi mabuksan ang window ng mga setting: {{error}}",
+      "reload": "I-reload"
+    },
+    "audio-device": {
+      "system-default": "Default ng system",
+      "unnamed": "Output {{number}}",
+      "refresh": "I-refresh ang mga device"
     }
   }
 }

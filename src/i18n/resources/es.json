@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "Error en executar el complement {{pluginName}}::{{contextName}}",
-        "executed-at-ms": "Complement {{pluginName}}::{{contextName}} executat a {{ms}}ms",
-        "initialize-failed": "Error en inicializar el complement \"{{pluginName}}\"",
-        "load-all": "Cargando todos los complementos",
-        "load-failed": "Error al cargar el complemento \"{{pluginName}}\"",
-        "loaded": "Complementos \"{{pluginName}}\" cargados",
-        "unload-failed": "No se ha podido descargar el complemento \"{{pluginName}}\"",
-        "unloaded": "Complemento \"{{pluginName}}\" descargado"
-      }
-    }
-  },
   "language": {
     "code": "es",
     "local-name": "Español",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "Carga finalizada. DevTools abierto"
-      },
-      "i18n": {
-        "loaded": "i18n cargado"
-      },
-      "second-instance": {
-        "receive-command": "Comando recibido sobre el protocolo: \"{{command}}\""
-      },
-      "theme": {
-        "css-file-not-found": "El archivo CSS \"{{cssFile}}\" no existe, ignorando"
-      },
       "unresponsive": {
         "details": "¡Error sin repuesta!\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "Borrando caché de la aplicación"
-      },
-      "window": {
-        "tried-to-render-offscreen": "La ventana intentó mostrarse fuera de la pantalla, windowSize={{windowSize}}, displaySize={{displaySize}}, posicion={{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "Más tarde",
           "restart-now": "Reiniciar ahora"
-        },
-        "detail": "El complemento \"{{pluginName}}\" requiere reiniciar para tomar efecto",
-        "message": "\"{{pluginName}}\" necesita reiniciar",
-        "title": "Se requiere reinicio"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "Sentimos las molestias. Por favor, elija qué hacer:",
         "message": "La aplicación no responde",
-        "title": "La ventana no responde",
-        "details": "Motivo: {{error}}"
+        "title": "La ventana no responde"
       },
       "update-available": {
         "buttons": {
           "disable": "Desactivar actualizaciones",
-          "download": "Descargar",
-          "ok": "OK"
+          "ok": "OK",
+          "install": "Descargar e instalar",
+          "release": "Ver versión"
         },
         "detail": "Una nueva versión está disponible y puede descargarse en {{downloadLink}}",
         "message": "Hay una nueva versión disponible",
@@ -98,6 +63,24 @@
         "detail": "Volver atrás puede restablecer algunos ajustes: pasar de una versión más reciente a una más antigua no ejecuta migraciones y puede dejar los ajustes más recientes ilegibles.",
         "confirm": "Cambiar a estable",
         "cancel": "Cancelar"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "Reiniciar ahora",
+          "later": "Más tarde"
+        },
+        "title": "Actualización descargada",
+        "message": "La versión {{version}} ha sido descargada.",
+        "detail": "Reinicia la aplicación para instalar la actualización."
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "OK",
+          "release": "Ver versión"
+        },
+        "title": "Error al descargar la actualización",
+        "message": "No se pudo descargar la actualización.",
+        "detail": "Puedes descargar la actualización manualmente desde la página de versiones de GitHub."
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "Atrás",
           "go-forward": "Adelante",
           "quit": "Salir",
-          "restart": "Reiniciar la aplicación",
-          "open-settings": "Abrir ajustes"
+          "restart": "Reiniciar la aplicación"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "Establecer proxy",
                 "prompt": {
-                  "label": "Introduzca la dirección del proxy: (déjela vacía para desactivarla)",
-                  "placeholder": "Ejemplo: SOCKS5://127.0.0.1:9999",
-                  "title": "Establecer proxy"
+                  "placeholder": "Ejemplo: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "Activar DevTools",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "Siempre al frente",
-          "auto-update": "Actualización automática",
           "hide-menu": {
-            "dialog": {
-              "message": "El menú se ocultará la próxima vez que inicies la aplicación, usa [Alt] para mostrarlo (o pulsa [`] si usas el menú dentro de la aplicación)",
-              "title": "Menú oculto habilitado"
-            },
             "label": "Ocultar menú"
           },
           "language": {
-            "dialog": {
-              "message": "El idioma se cambiará después de reiniciar",
-              "title": "Se cambió el idioma"
-            },
-            "label": "Idioma",
-            "submenu": {
-              "to-help-translate": "¿Quieres ayudar a traducir? Haz clic aquí",
-              "sync": {
-                "label": "Sincronizar idioma",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Desde \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "A \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "Idioma no cambiado",
-                    "message": "El idioma o la configuración regional aún no existe en la aplicación."
-                  }
-                }
-              }
-            }
+            "label": "Idioma"
           },
           "resume-on-start": "Reanudar la última canción reproducida al iniciar la aplicación",
           "single-instance-lock": "Limitar a una única instancia",
@@ -175,24 +130,11 @@
             "label": "Página de inicio",
             "unset": "Sin configurar"
           },
-          "tray": {
-            "label": "Bandeja",
-            "submenu": {
-              "disabled": "Desactivado",
-              "enabled-and-hide-app": "Habilitado y ocultar la aplicación",
-              "enabled-and-show-app": "Habilitado y mostrar aplicación",
-              "play-pause-on-click": "Reproducir/Pausar al hacer clic",
-              "move-to-current-desktop": "Mover al escritorio virtual actual al mostrar",
-              "force-white-icons": "Forzar el uso de iconos blancos"
-            }
-          },
           "visual-tweaks": {
-            "label": "Ajustes visuales",
             "submenu": {
               "custom-window-title": {
                 "label": "Título de ventana personalizado",
                 "prompt": {
-                  "label": "Ingresa un título de ventana personalizado: (déjalo vacío para desactivar)",
                   "placeholder": "Ejemplo: {{applicationName}}"
                 }
               },
@@ -205,14 +147,6 @@
               },
               "remove-upgrade-button": "Eliminar el botón de Actualización",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Cancelar",
-                    "remove": "Quitar"
-                  },
-                  "remove-theme": "¿Estás seguro de que quieres eliminar el tema personalizado?",
-                  "remove-theme-message": "Esto eliminará el tema personalizado"
-                },
                 "label": "Tema",
                 "submenu": {
                   "import-css-file": "Importar archivo CSS personalizado",
@@ -221,7 +155,6 @@
                     "label": "Colores"
                   },
                   "presets": {
-                    "label": "Preajustes",
                     "default": "Predeterminado",
                     "custom": "Personalizado"
                   },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "Actualizaciones",
-            "check": "Buscar actualizaciones",
             "auto-update": "Buscar actualizaciones automáticamente",
             "channel": {
               "label": "Canal de actualización",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "Enlaces compartidos",
             "submenu": {
               "strip-music": "Quitar 'music.'",
               "strip-si": "Quitar '&si='"
             }
-          }
+          },
+          "keep-shuffle": "Mantener aleatorio",
+          "settings": "Configuración"
         }
       },
       "plugins": {
-        "enabled": "Habilitado",
-        "label": "Complementos",
-        "new": "NUEVO"
+        "label": "Complementos"
       },
       "view": {
         "label": "Ver",
@@ -282,7 +212,8 @@
       "like": "Me gusta",
       "dislike": "No me gusta",
       "unlike": "A diferencia de",
-      "undislike": "No me gusta"
+      "undislike": "No me gusta",
+      "hide": "Ocultar ventana"
     },
     "themes": {
       "consent": {
@@ -292,28 +223,26 @@
         "allow": "Ejecutar este tema",
         "cancel": "Cancelar"
       }
+    },
+    "error-page": {
+      "message": "No se puede cargar {{applicationName}}… ¿Sin conexión a Internet?",
+      "retry": "Reintentar"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Si se reproduce un anuncio, silencia el audio y fija la velocidad de reproducción en 16x",
-      "name": "Aumento de la velocidad de anuncios"
-    },
     "album-actions": {
       "description": "Añade los botones \"Quitar no me gusta\", \"No me gusta\", \"Me gusta\" y \"Quitar me gusta\" para aplicarlos a todas las canciones de una lista de reproducción o un álbum",
-      "name": "Acciones en el álbum"
+      "name": "Acciones en el álbum",
+      "like": "Me gusta todo",
+      "unlike": "Eliminar todos los me gusta",
+      "dislike": "No me gusta todo",
+      "undislike": "Eliminar todos los no me gusta",
+      "progress": "{{action}} ({{pending}} de {{total}})",
+      "loading": "Cargando la lista completa… ({{loaded}} pistas)",
+      "too-long": "La lista es demasiado larga para cargarla por completo. Desplázate hasta el final e inténtalo de nuevo."
     },
     "album-color-theme": {
       "description": "Aplica un tema dinámico y efectos visuales basados en la paleta de colores del álbum",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "Proporción de la mezcla de colores",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "Habilitar temas a la barra de búsqueda"
-      },
       "name": "Tema de color del álbum",
       "settings": {
         "ratio": {
@@ -322,62 +251,124 @@
         "enableSeekbar": {
           "label": "Habilitar temas a la barra de búsqueda"
         }
+      },
+      "menu": {
+        "open": "Tema de color del álbum…"
       }
     },
     "ambient-mode": {
       "description": "Aplica un efecto de iluminación mediante la proyección de colores suaves extraídos del vídeo sobre el fondo de pantalla",
+      "name": "Modo ambiente",
       "menu": {
-        "blur-amount": {
-          "label": "Cantidad de desenfoque",
-          "submenu": {
-            "pixels": "{{blurAmount}} píxeles"
-          }
-        },
-        "buffer": {
-          "label": "Buffer",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "Opacidad",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "Configuración del modo ambiental"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "Suavidad de la transición",
+          "description": "Cuánto tarda el resplandor en seguir el vídeo."
         },
         "quality": {
-          "label": "Calidad",
-          "submenu": {
-            "pixels": "{{quality}} píxeles"
-          }
+          "label": "Calidad"
         },
         "size": {
-          "label": "Tamaño",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "Tamaño"
+        },
+        "buffer": {
+          "label": "Tasa de fotogramas"
+        },
+        "opacity": {
+          "label": "Opacidad"
+        },
+        "blur": {
+          "label": "Desenfoque"
+        },
+        "fullscreen": {
+          "label": "Rellenar la ventana",
+          "description": "Permite que el resplandor del vídeo cubra toda la página del reproductor."
+        },
+        "extendSidebar": {
+          "label": "Extender más allá de la barra lateral",
+          "description": "Permite que el resplandor pase por debajo de la barra lateral en lugar de junto a ella, ocultando su fondo."
+        },
+        "style": {
+          "label": "Estilo",
+          "description": "Elige cómo se dibuja la luz ambiental.",
+          "options": {
+            "standard": "Estándar",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "Transición suave",
-          "submenu": {
-            "during": "Durante {{interpolationTime}} s"
+        "barDetection": {
+          "label": "Ignorar barras negras",
+          "description": "Omite las barras negras de letterbox y pillarbox al dibujar el ambilight."
+        },
+        "brightness": {
+          "label": "Brillo"
+        },
+        "contrast": {
+          "label": "Contraste"
+        },
+        "saturation": {
+          "label": "Saturación"
+        },
+        "theme": {
+          "label": "Tema",
+          "description": "Tono aplicado sobre el ambilight para mantener la página legible.",
+          "options": {
+            "auto": "Auto",
+            "light": "Claro",
+            "dark": "Oscuro"
           }
         },
-        "use-fullscreen": {
-          "label": "Usando Pantalla Completa"
+        "dimming": {
+          "label": "Atenuación",
+          "description": "Intensidad con la que el tono del tema cubre el ambilight."
+        },
+        "fadeStart": {
+          "label": "Inicio de desvanecimiento",
+          "description": "Punto en el que el ambilight comienza a desvanecerse hacia los bordes de la página (100 %: sin desvanecimiento)."
+        },
+        "fadeCurve": {
+          "label": "Curva de desvanecimiento",
+          "description": "Forma del desvanecimiento hacia los bordes de la página."
+        },
+        "fadeIn": {
+          "label": "Duración de la aparición"
+        },
+        "sync": {
+          "label": "Sincronización",
+          "description": "Decodificado: un temporizador. Visualización: la actualización de la pantalla. Vídeo: las llamadas de vuelta de los fotogramas del propio vídeo.",
+          "options": {
+            "decoded": "Decodificado",
+            "display": "Pantalla",
+            "video": "Vídeo"
+          }
+        },
+        "energySaver": {
+          "label": "Ahorra energía en vídeos estáticos",
+          "description": "Omite los redibujos mientras el fotograma del vídeo no cambie."
         }
-      },
-      "name": "Modo ambiente"
+      }
     },
     "amuse": {
       "description": "Agrega soporte a {{applicationName}} para el widget \"reproduciendo\" de Amuse por 6K Labs",
       "name": "Amuse",
       "response": {
         "query": "El servidor API de Amuse se está ejecutando. Usa GET /query para obtener información de la canción."
+      },
+      "settings": {
+        "port": {
+          "label": "Puerto",
+          "description": "Amuse espera 9863."
+        },
+        "hostname": {
+          "label": "Dirección para escuchar",
+          "description": "127.0.0.1 lo limita a este ordenador. En blanco o 0.0.0.0 escucha en todas las direcciones, como hacía pear-desktop.",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "api-server": {
-      "description": "Añade un servidor API para controlar el reproductor",
       "dialog": {
         "request": {
           "buttons": {
@@ -385,7 +376,8 @@
             "deny": "Denegar"
           },
           "message": "¿Permitir que {{ID}} ({{origin}}) acceda a la API?",
-          "title": "Petición de autorización API"
+          "title": "Petición de autorización API",
+          "detail": "Puedes revocar el acceso en la configuración del servidor de la API."
         }
       },
       "menu": {
@@ -404,17 +396,14 @@
           "label": "Nombre del host"
         },
         "https": {
-          "label": "HTTPS y Certificados",
           "submenu": {
             "cert": {
-              "dialogTitle": "Seleccione el archivo de certificado HTTPS",
               "label": "Archivo de certificado (.crt/.pem)"
             },
             "enable-https": {
               "label": "Habilitar HTTPS"
             },
             "key": {
-              "dialogTitle": "Selecciona el archivo de clave privada HTTPS",
               "label": "Archivo de clave privada (.key/.pem)"
             }
           }
@@ -426,76 +415,88 @@
           "label": "Servidor MCP",
           "description": "Sirve la API v2 como herramientas MCP en /mcp. Usa la misma autorización que el resto de la API."
         }
-      },
-      "name": "Servidor API [Beta]",
-      "prompt": {
-        "hostname": {
-          "label": "Introduzca el nombre de host (como 0.0.0.0) para el servidor API:",
-          "title": "Nombre de host"
-        },
-        "port": {
-          "label": "Introduzca el puerto para el servidor API:",
-          "title": "Puerto"
-        }
-      },
-      "settings": {
-        "choose-file": "Elegir archivo…"
       }
     },
     "audio-compressor": {
       "description": "Aplicar compresión al audio (reduce la diferencia entre las partes más fuertes y más suaves de una pista para que tenga un nivel más consistente)",
       "name": "Compresor de audio",
       "menu": {
-        "auto-track-gain": "Ganancia automática por pista (realza las pistas silenciosas)",
-        "maximum-gain": {
-          "label": "Ganancia máxima"
+        "auto-track-gain": "Ganancia automática por pista (realza las pistas silenciosas)"
+      },
+      "settings": {
+        "threshold": {
+          "label": "Umbral"
+        },
+        "ratio": {
+          "label": "Relación"
+        },
+        "knee": {
+          "label": "Rodilla"
+        },
+        "attack": {
+          "label": "Ataque"
+        },
+        "release": {
+          "label": "Liberación"
+        },
+        "autoTrackGain": {
+          "label": "Iguala el volumen de la pista",
+          "description": "Aumenta el volumen de las canciones silenciosas hasta el nivel que YTM informe para ellas después de la compresión."
+        },
+        "maxTrackGainDb": {
+          "label": "Aumento máximo",
+          "description": "Nunca eleve una canción más que esto."
         }
       }
     },
     "auth-proxy-adapter": {
       "description": "Soporte para el uso de servicios de proxy de autenticación",
-      "menu": {
-        "disable": "Deshabilitar el adaptador proxy",
-        "enable": "Habilitar el adaptador proxy",
-        "hostname": {
-          "label": "Nombre de host"
-        },
-        "port": {
-          "label": "Puerto"
-        }
-      },
       "name": "Adaptador de proxy de autenticación",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "Dirección del proxy",
+          "description": "http://, https://, socks4:// o socks5://. Las credenciales también pueden formar parte de la dirección.",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "Nombre de usuario"
+        },
+        "password": {
+          "label": "Contraseña"
+        },
+        "bypass": {
+          "label": "Lista de exclusión",
+          "description": "Hosts separados por comas que se conectan directamente. <local> significa nombres de host simples como localhost.",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "label": "Ingrese el nombre de host del servidor proxy local (requiere reinicio):",
-          "title": "Nombre de host del proxy"
+          "label": "Dirección del adaptador",
+          "description": "Chromium no puede iniciar sesión en proxies SOCKS, por lo que Pear Desktop ejecuta un adaptador local que lo hace. Aquí es donde escucha."
         },
         "port": {
-          "label": "Ingrese el puerto para el servidor de proxy local (requiere reinicio):",
-          "title": "Puerto de proxy"
+          "label": "Puerto del adaptador",
+          "description": "0 selecciona un puerto libre."
         }
       }
     },
     "blur-nav-bar": {
       "description": "Hace que la barra de navegación se vea transparente y borrosa",
-      "name": "Desenfocar barra de navegación"
-    },
-    "bypass-age-restrictions": {
-      "description": "Saltarse la verificación de edad de Music Player",
-      "name": "Saltarse las restricciones de edad"
+      "name": "Desenfocar barra de navegación",
+      "settings": {
+        "blur": {
+          "label": "Radio de desenfoque"
+        },
+        "opacity": {
+          "label": "Opacidad del fondo"
+        }
+      }
     },
     "captions-selector": {
       "description": "Selector de subtítulos para pistas de audio de {{applicationName}}",
-      "menu": {
-        "autoload": "Seleccionar automáticamente el último subtítulo utilizado",
-        "disable-captions": "Sin subtítulos por defecto"
-      },
       "name": "Selector de subtítulos",
       "prompt": {
         "selector": {
-          "label": "Idioma actual de los subtítulos: {{language}}",
-          "none": "Ninguno",
-          "title": "Seleccionar idioma de los subtítulos"
+          "none": "Ninguno"
         }
       },
       "templates": {
@@ -508,69 +509,71 @@
       },
       "settings": {
         "autoload": {
-          "label": "Seleccionar automáticamente el último subtítulo utilizado"
+          "label": "Seleccionar automáticamente el último subtítulo utilizado",
+          "description": "Activa el idioma preferido para cada pista que lo tenga."
         },
         "disableCaptions": {
           "label": "Sin subtítulos por defecto"
+        },
+        "lastCaptionsCode": {
+          "label": "Idioma preferido",
+          "description": "Código del idioma, que se recuerda al seleccionar subtítulos.",
+          "placeholder": "en"
         }
-      }
+      },
+      "menu": {
+        "settings": "Configuración de subtítulos"
+      },
+      "heading": "Subtítulos"
     },
     "clock": {
       "description": "Añade un reloj a la barra de navegación",
-      "menu": {
-        "format": {
-          "24-hour-format": "Formato 24 horas",
-          "display-seconds": "Mostrar segundos",
-          "label": "Formato"
-        }
-      },
       "name": "Reloj",
       "settings": {
-        "hour-12": "Usar formato de 12 horas",
         "displaySeconds": {
           "label": "Mostrar segundos"
         },
         "hour12": {
           "label": "Usar formato de 12 horas"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "Alternar segundos",
+        "toggle-24-hour-format": "Alternar formato de 24 horas"
       }
-    },
-    "compact-sidebar": {
-      "description": "Establecer siempre la barra lateral en modo compacto",
-      "name": "Barra lateral compacta"
     },
     "crossfade": {
       "description": "Crossfade entre canciones",
-      "menu": {
-        "advanced": "Avanzado"
-      },
       "name": "Crossfade [Beta]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "Duración del fundido de entrada (ms)",
-            "fade-out-duration": "Duración del fundido de salida (ms)",
-            "fade-scaling": {
-              "label": "Escala del fundido",
-              "linear": "Lineal",
-              "logarithmic": "Logarítmico",
-              "equal-power": "Potencia equitativa"
-            },
-            "seconds-before-end": "Activar Crossfade N segundos antes del final"
-          },
-          "title": "Opciones de Crossfade"
-        }
+      "menu": {
+        "options": "Opciones de transición cruzada"
       },
       "settings": {
-        "fade-in": "Fundido de entrada",
-        "fade-out": "Fundido de salida",
-        "seconds-before-end": "Iniciar antes del final",
-        "fade-scaling": "Escalado del fundido",
-        "scaling": {
-          "linear": "Lineal",
-          "logarithmic": "Logarítmico"
+        "fadeInDuration": {
+          "label": "Entrada gradual"
         },
-        "seconds-before-end-description": "Segundos antes del final de una pista en los que comienza el fundido cruzado hacia la siguiente"
+        "fadeOutDuration": {
+          "label": "Salida gradual"
+        },
+        "secondsBeforeEnd": {
+          "label": "Saltar a la siguiente pista",
+          "description": "Segundos antes del final; ahí se produce la transición a la siguiente pista."
+        },
+        "fadeScaling": {
+          "label": "Curva de transición",
+          "options": {
+            "linear": "Lineal",
+            "logarithmic": "Logarítmica (suena más uniforme)",
+            "equalPower": "Potencia igual (sin caídas entre pistas)"
+          }
+        },
+        "dynamicRange": {
+          "label": "Rango logarítmico"
+        },
+        "streamUrlOnly": {
+          "label": "Usar siempre la URL de la transmisión",
+          "description": "Nunca descargues una pista completa en la memoria. En su lugar, el navegador la transmite. Se aplica a las pistas recién cargadas."
+        }
       }
     },
     "custom-output-device": {
@@ -581,8 +584,25 @@
       "name": "Dispositivo de audio personalizado",
       "prompt": {
         "device-selector": {
-          "label": "Escoge el dispositivo de salida de audio que se va a usar",
           "title": "Seleccionar un dispositivo de audio"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "Selector de dispositivo en la barra del reproductor"
+        },
+        "output": {
+          "label": "Dispositivo de salida",
+          "description": "El nombre del dispositivo; elige uno desde el botón de altavoz en la barra del reproductor. Si se deja vacío, se usará el predeterminado del sistema.",
+          "placeholder": "Predeterminado del sistema"
+        }
+      },
+      "system-default": "Predeterminado del sistema",
+      "unnamed-output": "Salida {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "Elegir dispositivo de salida…",
+          "description": "Abre la lista de dispositivos desde la barra del reproductor."
         }
       }
     },
@@ -594,27 +614,20 @@
       "name": "Desactivar reproducción automática",
       "settings": {
         "applyOnce": {
-          "label": "Sólo se aplica al inicio"
+          "label": "Sólo se aplica al inicio",
+          "description": "Pausa solo la primera pista después de iniciar la aplicación y luego reproduce con normalidad."
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "Se intentó conectar con una conexión activa",
         "connected": "Conectado a Discord",
         "disconnected": "Desconectado de Discord"
       },
       "description": "Muestra a tus amigos lo que escuchas con Rich Presence",
       "menu": {
-        "auto-reconnect": "Reconectar automáticamente",
         "clear-activity": "Borrar actividad",
-        "clear-activity-after-timeout": "Borrar actividad después de un tiempo",
-        "connected": "Conectado",
-        "disconnected": "Desconectado",
-        "hide-duration-left": "Ocultar la duración restante",
-        "hide-github-button": "Ocultar el botón de enlace a GitHub",
         "play-on-application": "Reproducir en {{applicationName}}",
-        "set-inactivity-timeout": "Establecer tiempo de inactividad",
         "set-status-display-type": {
           "label": "Texto de estado",
           "submenu": {
@@ -625,12 +638,6 @@
         }
       },
       "name": "Discord Rich Presence",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "Introduzca el tiempo de inactividad en segundos:",
-          "title": "Establecer tiempo de inactividad"
-        }
-      },
       "settings": {
         "auto-reconnect": "Reconexión automática",
         "activity-timeout-enabled": "Borrar la presencia al pausar",
@@ -638,10 +645,12 @@
         "hide-github-button": "Ocultar el botón “Ver en GitHub”",
         "hide-duration-left": "Ocultar el tiempo restante",
         "autoReconnect": {
-          "label": "Reconexión automática"
+          "label": "Reconexión automática",
+          "description": "Reconéctate automáticamente cuando Discord inicie o se reinicie."
         },
         "activityTimeoutEnabled": {
-          "label": "Borrar la presencia al pausar"
+          "label": "Borrar la presencia al pausar",
+          "description": "Elimina la actividad cuando la reproducción permanezca en pausa."
         },
         "activityTimeoutSeconds": {
           "label": "Borrar después de"
@@ -661,25 +670,35 @@
             "name": "Escuchando {{applicationName}}",
             "state": "Escuchando a {artist}",
             "details": "Escuchando {song title}"
+          },
+          "description": "Lo que muestra tu estado en la lista de miembros después del tipo de actividad."
+        },
+        "activityType": {
+          "label": "Tipo de actividad",
+          "options": {
+            "listening": "Escuchando",
+            "playing": "Reproduciendo",
+            "watching": "Viendo"
           }
+        },
+        "hideWhenPaused": {
+          "label": "Ocultar mientras esté en pausa"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "Borrar actividad"
+          "label": "Borrar actividad",
+          "description": "Elimina la actividad hasta la siguiente pista o hasta que se reanude la reproducción."
+        },
+        "connect": {
+          "label": "Conectar",
+          "description": "Conéctate a Discord ahora en lugar de esperar al siguiente intento."
         }
       }
     },
     "do-not-track": {
       "description": "Bloquea todo el rastreo de forma predeterminada",
-      "menu": {
-        "blocker": "Bloqueador"
-      },
       "name": "No rastrear",
-      "settings": {
-        "cache": "Guardar listas de bloqueo en caché",
-        "disable-default-lists": "Desactivar las listas de bloqueo predeterminadas"
-      },
       "dialog": {
         "reload": {
           "title": "Recargar página",
@@ -687,97 +706,475 @@
           "detail": "Las reglas de red se actualizan sin reiniciar la aplicación. Recarga la página para aplicar por completo los cambios en los filtros de página. La reproducción puede interrumpirse. Puedes recargar más tarde.",
           "reload-now": "Recargar página ahora"
         }
+      },
+      "menu": {
+        "title": "No rastrear…",
+        "custom-enabled": "Usar listas y reglas personalizadas",
+        "no-files": "Aún no hay archivos en la carpeta de listas de bloqueo",
+        "open-folder": "Abrir la carpeta de listas de bloqueo"
+      },
+      "settings": {
+        "blocker": {
+          "label": "Perfil",
+          "description": "Lite elimina los anuncios y los elementos de seguimiento de los datos del reproductor. Balanced añade las listas de privacidad incluidas; strict también bloquea la telemetría de reproducción y de comportamiento.",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "Equilibrado",
+            "Strict": "Estricto"
+          }
+        },
+        "cache": {
+          "label": "Almacenar en caché las listas de bloqueo",
+          "description": "Comienza a bloquear al instante al iniciar; las listas se actualizan en segundo plano."
+        },
+        "additionalBlockLists": {
+          "label": "Listas de bloqueo adicionales",
+          "description": "URLs de listas adicionales en la sintaxis de Adblock Plus / uBlock.",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "Deshabilitar las listas de bloqueo predeterminadas",
+          "description": "Solo usa las listas incluidas en el perfil y las tuyas propias."
+        },
+        "skipAds": {
+          "label": "Omitir los anuncios que aún se reproducen",
+          "description": "Los atraviesa en un instante, en silencio y sin interrumpir la pista."
+        },
+        "cosmeticFilters": {
+          "label": "Filtros cosméticos",
+          "description": "El ocultamiento de elementos de las listas; los scriptlets pueden interrumpir el inicio de las pistas.",
+          "options": {
+            "off": "Desactivado",
+            "styles": "Ocultar elementos",
+            "all": "Ocultar elementos y ejecutar scriptlets"
+          }
+        },
+        "customEnabled": {
+          "label": "Listas y reglas personalizadas",
+          "description": "Usa tus propias listas remotas, reglas en línea y listas locales además de las del perfil."
+        },
+        "additionalBlockListRules": {
+          "label": "Reglas en línea",
+          "description": "Reglas individuales de Adblock Plus / uBlock, una por entrada.",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "Listas de bloqueo locales deshabilitadas",
+          "description": "Nombres de los archivos en la carpeta de listas de bloqueo que no se han cargado.",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "Listas de bloqueo locales…",
+          "description": "Selecciona qué archivos de la carpeta de listas de bloqueo se cargarán."
+        }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "message": "¡Argh! Lo siento, la descarga falló…",
-            "title": "¡Error en la descarga!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "detail": "({{playlistSize}} canciones)",
-            "message": "Descargando lista de reproducción {{playlistTitle}}",
-            "title": "Descarga iniciada"
-          }
-        },
         "feedback": {
-          "conversion-progress": "Conversión: {{percent}}%",
-          "converting": "Convirtiendo…",
-          "done": "Listo: {{filePath}}",
-          "download-info": "Descargando {{artist}} - {{title}} [{{videoId}}",
-          "download-progress": "Descarga: {{percent}}%",
-          "downloading": "Descargando…",
-          "downloading-counter": "Descargando {{current}}/{{total}}…",
-          "downloading-playlist": "Descargando lista de reproducción \"{{playlistTitle}}\" - {{playlistSize}} canciones ({{playlistId}})",
-          "error-while-downloading": "Error al descargar \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "La carpeta {{playlistFolder}} ya existe",
-          "getting-playlist-info": "Obteniendo información de la lista de reproducción…",
-          "loading": "Cargando…",
-          "playlist-has-only-one-song": "La lista de reproducción sólo tiene un elemento, descargándolo directamente",
-          "playlist-id-not-found": "No se ha encontrado la ID de la lista de reproducción",
           "playlist-is-empty": "La lista de reproducción está vacía",
-          "playlist-is-mix-or-private": "Error obteniendo la información de la lista de reproducción: asegúrese de que no es una lista privada o \"Mixed for you\"\n\n{{error}}",
-          "preparing-file": "Preparando archivo…",
-          "saving": "Guardando…",
-          "trying-to-get-playlist-id": "Intentando obtener la ID de la lista de reproducción: {{playlistId}}",
-          "video-id-not-found": "Video no encontrado",
-          "writing-id3": "Escribiendo las etiquetas ID3…",
           "ffmpeg-missing": "No se encontró FFmpeg. Instala FFmpeg y asegúrate de que `ffmpeg` esté en tu PATH para descargar en este formato."
         }
       },
       "description": "Descarga audio MP3 / fuente directamente desde la interfaz",
       "menu": {
-        "choose-download-folder": "Elija la carpeta de descarga",
-        "download-finish-settings": {
-          "label": "Descargar al finalizar",
-          "prompt": {
-            "last-percent": "Después de x porcentaje",
-            "last-seconds": "Últimos x segundos",
-            "title": "Configurar cuándo descargar"
-          },
-          "submenu": {
-            "advanced": "Avanzado",
-            "enabled": "Habilitado",
-            "mode": "Modo de tiempo",
-            "percent": "Porcentaje",
-            "seconds": "Segundos"
-          }
-        },
         "download-playlist": "Descargar lista de reproducción",
-        "presets": "Ajustes preestablecidos",
-        "skip-existing": "Saltar archivos existentes"
+        "download-album": "Descargar álbum"
       },
       "name": "Gestor de descargas",
-      "renderer": {
-        "can-not-update-progress": "No se puede actualizar el progreso"
-      },
       "templates": {
         "button": "Descargar"
       },
       "settings": {
-        "finish-folder": "Carpeta para las descargas finalizadas",
-        "finish-folder-description": "Déjalo sin definir para usar la carpeta de descargas de arriba."
+        "format": {
+          "label": "Formato",
+          "options": {
+            "mp3": "MP3 (más compatible)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (mejor calidad para su tamaño)",
+            "source": "Como se transmite (sin conversión)",
+            "custom": "Personalizado"
+          }
+        },
+        "template": {
+          "label": "Nombre del archivo",
+          "description": "Una plantilla de salida de yt-dlp, p. ej., %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "Colocar álbumes y listas de reproducción en su propia carpeta"
+        },
+        "skipExisting": {
+          "label": "Omitir canciones ya descargadas"
+        },
+        "squareCover": {
+          "label": "Recortar la portada a un cuadrado"
+        },
+        "autoDownload": {
+          "label": "Descargar todo lo que escucho",
+          "description": "Guarda cada canción poco antes de que termine."
+        },
+        "autoDownloadSeconds": {
+          "label": "…tantos segundos antes del final"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "Ruta al programa yt-dlp.",
+          "placeholder": "Encontrado automáticamente"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "Ruta a ffmpeg o a su carpeta; yt-dlp lo necesita para convertir el audio.",
+          "placeholder": "Encontrado automáticamente"
+        },
+        "downloadFolder": {
+          "label": "Carpeta de descarga",
+          "description": "Déjalo vacío para usar tu carpeta de Descargas, como en pear-desktop.",
+          "placeholder": "Descargas"
+        },
+        "playlistMaxItems": {
+          "label": "Máximo de canciones por lista de reproducción",
+          "description": "0 significa sin límite."
+        },
+        "autoDownloadMode": {
+          "label": "Cuando",
+          "options": {
+            "seconds": "Cerca del final",
+            "percent": "Una vez que se haya reproducido parte"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…una vez que se haya reproducido esta cantidad"
+        },
+        "autoDownloadFolder": {
+          "label": "Carpeta para estos archivos",
+          "description": "Déjalo vacío para usar la carpeta de descarga.",
+          "placeholder": "La carpeta de descarga"
+        },
+        "customArgs": {
+          "label": "Argumentos de ffmpeg",
+          "description": "Se pasan a ffmpeg al convertir, p. ej., -b:a 320k.",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "Extensión",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis o wav; si se deja vacío, se mantiene el formato de transmisión.",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "Descargar con mi cuenta",
+          "description": "Permite que las descargas accedan a listas de reproducción privadas, canciones marcadas como favoritas y canciones con restricciones de edad, como hacía pear-desktop."
+        },
+        "engine": {
+          "label": "Descargar con",
+          "description": "El descargador integrado no necesita ningún otro programa; yt-dlp se encarga de las canciones que no puede obtener. El formato personalizado siempre utiliza yt-dlp.",
+          "options": {
+            "auto": "Integrado y luego yt-dlp",
+            "yt-dlp": "Solo yt-dlp"
+          }
+        },
+        "lyrics": {
+          "label": "Añadir letras a los archivos",
+          "description": "Utiliza el orden de proveedores de synced-lyrics cuando esté disponible y, a continuación, LRCLib. Solo el descargador integrado las añade."
+        },
+        "lyricsFile": {
+          "label": "También guardar las letras sincronizadas como un archivo .lrc junto a la canción"
+        },
+        "archive": {
+          "label": "…incluso si sus archivos han sido renombrados",
+          "description": "Recuerda qué se ha descargado en una carpeta por canción, en una lista allí (el archivo de descargas de yt-dlp)."
+        },
+        "replayGain": {
+          "label": "Añadir etiquetas ReplayGain",
+          "description": "Mide el volumen de cada canción para que los reproductores puedan equilibrarlo; el audio se mantiene tal como está. MP3 y Opus, con el descargador integrado."
+        },
+        "notifyWhenHidden": {
+          "label": "Notificarme cuando termine una descarga mientras la ventana esté oculta"
+        },
+        "offline": {
+          "label": "Reproducir canciones descargadas sin conexión",
+          "description": "La página de Descargas de tu Biblioteca reproduce las canciones descargadas sin internet (las canciones que guarda el descargador integrado). Las descargas Premium del propio sitio dejan de funcionar mientras esto esté activado."
+        },
+        "exportFiles": {
+          "label": "Guardar las canciones en la carpeta de descargas",
+          "description": "Desactivado: las canciones descargadas permanecen en la aplicación, donde la página de Descargas las reproduce sin conexión, hasta que las exportes de la lista de Descargas. Las canciones que solo puede obtener yt-dlp siempre se guardan en la carpeta."
+        },
+        "showButton": {
+          "label": "Mostrar la entrada de Descargas en la barra lateral",
+          "description": "Desactívalo para mantener limpia la barra lateral; Ctrl/Cmd+J y el menú de la aplicación siguen abriendo Descargas."
+        },
+        "showPlayerButton": {
+          "label": "Mostrar el botón de descarga en la barra del reproductor",
+          "description": "Desactívalo para ocultar el botón junto a los controles del reproductor; las descargas siguen funcionando desde el menú de la aplicación."
+        }
+      },
+      "errors": {
+        "starting": "el descargador aún se está iniciando",
+        "nothing-playing": "no se está reproduciendo nada",
+        "yt-dlp-not-found": "yt-dlp no se encontró en “{{path}}”. Corrige su ruta en la configuración o límpiala para que yt-dlp se descargue automáticamente.",
+        "ffmpeg-broken": "yt-dlp no puede usar el ffmpeg descargado.",
+        "unsupported": "{{tool}} no se puede descargar automáticamente en este ordenador. Instálalo tú mismo y establece su ruta en la configuración del descargador.",
+        "install-failed": "No se pudo descargar {{tool}} ({{error}}).",
+        "offline": "Comprueba tu conexión a internet e inténtalo de nuevo.",
+        "manual": "Inténtalo más tarde, o instala {{tool}} tú mismo y establece su ruta en la configuración del descargador.",
+        "ffmpeg-not-usable": "yt-dlp no puede usar el ffmpeg en “{{path}}”. Corrige su ruta en la configuración o límpiala.",
+        "update-missing": "yt-dlp aún no se ha descargado; esto ocurre la primera vez que se necesita.",
+        "update-external": "Este yt-dlp es de {{source}}; actualízalo de la misma forma en que se instaló."
+      },
+      "setup": {
+        "extracting": "Desempaquetando {{tool}}…",
+        "verifying": "Comprobando {{tool}}…",
+        "downloading": "Descargando {{tool}}… {{percent}}%",
+        "toast": "Descargando {{tool}}, que es necesario para guardar canciones. Esto solo ocurre una vez.",
+        "both-missing": "yt-dlp y ffmpeg no están instalados; se descargarán la primera vez que descargues una canción.",
+        "missing": "{{tool}} no está instalado; se descargará la primera vez que descargues una canción.",
+        "source-configured": "configurado en la configuración",
+        "source-system": "instalado en este ordenador",
+        "source-managed": "descargado automáticamente",
+        "ready": "Usando yt-dlp {{version}} ({{ytDlpSource}}) y ffmpeg ({{ffmpegSource}}).",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "el ffmpeg integrado",
+        "fallback-ready": "yt-dlp ({{source}}) toma el relevo si falla",
+        "fallback-missing": "yt-dlp se descarga si falla",
+        "ready-built-in": "Descargando con el descargador integrado, convirtiendo con {{converter}}; {{fallback}}."
+      },
+      "progress": {
+        "converting": "Convirtiendo “{{title}}” – {{percent}}%",
+        "starting": "Iniciando “{{title}}”",
+        "downloading": "Descargando “{{title}}” – {{percent}}%",
+        "queued": "{{count}} más en la cola"
+      },
+      "toast": {
+        "queued": "“{{title}}” en la cola",
+        "cannot-download": "No se puede descargar: {{error}}",
+        "nothing-playing": "Reproduce algo para descargarlo",
+        "cancelled": "Descarga cancelada",
+        "failed": "Descarga fallida: {{error}}",
+        "saved-many": "Guardadas {{count}} canciones de «{{title}}»",
+        "saved": "Guardado «{{title}}»",
+        "show": "Mostrar",
+        "downloads": "Descargas",
+        "cannot-export": "No se puede guardar en la carpeta: {{error}}"
+      },
+      "labels": {
+        "album": "álbum",
+        "playlist": "lista de reproducción"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "Abrir la carpeta de descargas"
+        },
+        "updateYtDlp": {
+          "label": "Actualizar yt-dlp",
+          "description": "Busca una versión más reciente de yt-dlp ahora (cuando el descargador lo haya descargado)."
+        },
+        "cancel": {
+          "label": "Cancelar todas las descargas"
+        },
+        "openDownloads": {
+          "label": "Mostrar descargas"
+        },
+        "chooseFolder": {
+          "label": "Elegir la carpeta de descargas",
+          "description": "Pide una carpeta en lugar de escribir su ruta."
+        },
+        "chooseFinishFolder": {
+          "label": "Elegir la carpeta para las descargas automáticas",
+          "description": "Pide la carpeta en la que se guardan las descargas automáticas en lugar de escribir su ruta."
+        }
+      },
+      "downloads": "Descargas",
+      "popover": {
+        "show": "Mostrar en la carpeta",
+        "time": {
+          "seconds": "{{count}} s",
+          "minutes": "{{count}} min",
+          "hours": "{{hours}} h {{minutes}} min"
+        },
+        "exporting": "Guardando en la carpeta de descargas…",
+        "export": "Guardar en la carpeta de descargas"
+      },
+      "page": {
+        "queue": "Cola de descargas"
+      },
+      "queue": {
+        "count": "{{done}} de {{total}}",
+        "waiting": "Esperando",
+        "downloading": "Descargando",
+        "paused": "En pausa",
+        "cancelled": "Descarga cancelada",
+        "failed": "Descarga fallida",
+        "all-done": "Todas las descargas finalizadas",
+        "empty": "Aún no se ha descargado nada",
+        "failed-count": "{{count}} fallidas",
+        "waiting-count": "{{count}} más en cola",
+        "view-all": "Ver todas",
+        "resume-all": "Reanudar todas",
+        "pause-all": "Pausar todas",
+        "resume": "Reanudar",
+        "pause": "Pausar",
+        "dismiss": "Descartar",
+        "collapse": "Ocultar las descargas",
+        "expand": "Mostrar las descargas",
+        "open-folder": "Abrir carpeta",
+        "legend": {
+          "download": "Descargar",
+          "convert": "Postprocesamiento"
+        },
+        "retry-failed": "Reintentar fallido",
+        "resume-hint": "Reanudar para continuar",
+        "saved-one": "1 canción guardada",
+        "saved-many": "{{count}} canciones guardadas",
+        "starting": "Iniciando",
+        "converting": "Convirtiendo",
+        "left": "{{time}} restantes",
+        "cancelled-short": "Cancelado",
+        "failed-short": "Fallido",
+        "retry": "Reintentar",
+        "remove": "Eliminar",
+        "cancel": "Cancelar",
+        "album": "Álbum",
+        "playlist": "Lista de reproducción",
+        "finished": "{{count}} finalizadas",
+        "hide": "Ocultar",
+        "show-finished": "Mostrar",
+        "clear": "Borrar",
+        "in-app": "En la app",
+        "cancel-list": "Cancelar “{{title}}”",
+        "downloading-title": "Descargando {{title}}"
       }
     },
     "equalizer": {
       "description": "Añade un ecualizador al reproductor",
       "menu": {
         "presets": {
-          "label": "Ajustes preestablecidos",
           "list": {
             "bass-booster": "Amplificador de graves"
           }
-        }
+        },
+        "bypass": "Saltar ecualizador"
       },
-      "name": "Ecualizador"
+      "name": "Ecualizador",
+      "settings": {
+        "preset": {
+          "label": "Preajuste"
+        },
+        "preamp": {
+          "label": "Preamplificador (heredado)"
+        },
+        "band32": {
+          "label": "32 Hz (heredado)"
+        },
+        "band64": {
+          "label": "64 Hz (heredado)"
+        },
+        "band125": {
+          "label": "125 Hz (heredado)"
+        },
+        "band250": {
+          "label": "250 Hz (heredado)"
+        },
+        "band500": {
+          "label": "500 Hz (heredado)"
+        },
+        "band1000": {
+          "label": "1 kHz (heredado)"
+        },
+        "band2000": {
+          "label": "2 kHz (heredado)"
+        },
+        "band4000": {
+          "label": "4 kHz (heredado)"
+        },
+        "band8000": {
+          "label": "8 kHz (heredado)"
+        },
+        "band16000": {
+          "label": "16 kHz (heredado)"
+        },
+        "filters": {
+          "label": "Filtros adicionales (avanzado)",
+          "description": "Una lista JSON de filtros biquádicos añadidos en paralelo a las bandas, como hacía pear-desktop, p. ej. [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "Aplicado",
+        "band-reset": "Restablecer banda:",
+        "confirm-delete": "¿Eliminar este preajuste?",
+        "confirm-replace": "Ya existe un preajuste con este nombre. ¿Reemplazarlo?",
+        "curve-help": "Arrastrar: frecuencia / ganancia · Arrastrar con Mayús: Q · Doble clic: restablecer banda",
+        "curve-label": "Vista previa de la curva del ecualizador",
+        "custom": "Personalizado",
+        "delete": "Eliminar preajuste",
+        "deleted": "Preajuste eliminado:",
+        "export": "Exportar",
+        "exported": "Preajustes exportados.",
+        "flat": "Plano",
+        "frequency": "Frecuencia",
+        "gain": "Ganancia",
+        "gain-number": "Valor de ganancia",
+        "gains-reset": "Todas las ganancias de las bandas se han restablecido.",
+        "high-shelf": "Estante alto",
+        "import": "Importar",
+        "import-empty": "El archivo no contenía ningún preajuste válido.",
+        "import-error": "No se pudo leer ese archivo de preajuste.",
+        "imported": "Preajustes importados:",
+        "low-shelf": "Bajador de frecuencia",
+        "name-exists": "Ya existe un preajuste con ese nombre.",
+        "name-required": "Introduce un nombre para el preajuste.",
+        "output-gain": "Ganancia de salida",
+        "peaking": "Pico",
+        "preset-name": "Nombre del preajuste",
+        "preset-name-placeholder": "p. ej., Mis auriculares",
+        "q": "Q / ancho de banda",
+        "recent": "Recientes",
+        "rename": "Renombrar",
+        "renamed": "Preajuste renombrado:",
+        "reset-band": "Restablecer banda",
+        "reset-done": "Ecualizador restablecido a Plano.",
+        "reset-eq": "Restablecer ecualizador",
+        "reset-gains": "Restablecer ganancias",
+        "reserved-name": "Ese nombre está reservado para un preajuste integrado.",
+        "save-current": "Guardar actual",
+        "saved": "Preajuste guardado:",
+        "select-user-preset": "Selecciona primero uno de tus preajustes guardados.",
+        "bypass": {
+          "label": "Bypass",
+          "description": "Pasa el audio sin cambios mientras mantienes tus ajustes."
+        },
+        "outputGainDb": {
+          "label": "Ganancia de salida",
+          "description": "Ajusta después de los filtros, en dB. Redúcela para evitar la saturación al realzar las bandas."
+        },
+        "bands": {
+          "label": "Bandas"
+        },
+        "recentPresets": {
+          "label": "Preajustes recientes"
+        },
+        "userPresets": {
+          "label": "Preajustes de usuario"
+        },
+        "output-gain-number": "Ganancia de salida en decibelios",
+        "close": "Cerrar ecualizador",
+        "presets-full": "Puedes guardar hasta {{max}} preajustes.",
+        "export-empty": "Aún no hay preajustes para exportar.",
+        "import-full": "No hay espacio para más preajustes.",
+        "low-pass": "Pase bajo",
+        "high-pass": "Pase alto",
+        "band-pass": "Pase de banda",
+        "notch": "Notch",
+        "all-pass": "All pass",
+        "type": "Tipo"
+      },
+      "actions": {
+        "open": {
+          "label": "Abrir ecualizador",
+          "description": "Editar la curva y las bandas, y administrar los preajustes."
+        }
+      }
     },
     "exponential-volume": {
       "description": "Hace que la barra de volumen sea exponencial para que sea más fácil seleccionar volúmenes más bajos.",
@@ -785,24 +1182,26 @@
     },
     "in-app-menu": {
       "description": "Da a las barras de menú un aspecto elegante, oscuro o del color de un álbum",
+      "name": "Menú de aplicación",
       "menu": {
-        "hide-dom-window-controls": "Ocultar controles de ventana DOM"
+        "application-menu": "Menú de la aplicación"
       },
-      "name": "Menú de aplicación"
+      "settings": {
+        "windowControls": {
+          "label": "Mostrar botones de la ventana",
+          "description": "Minimizar, maximizar y cerrar en Linux. Desactívalo si tu gestor de ventanas ofrece sus propias opciones."
+        }
+      },
+      "window": {
+        "maximize": "Maximizar",
+        "minimize": "Minimizar",
+        "close": "Cerrar",
+        "restore": "Restaurar"
+      }
     },
     "lumiastream": {
       "description": "Agrega soporte para Lumia Stream",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Añade soporte para letras para la mayoría de las canciones",
-      "menu": {
-        "romanized-lyrics": "Letras Romanizadas"
-      },
-      "name": "Letras Genius",
-      "renderer": {
-        "fetched-lyrics": "Letras obtenidas de Genius"
-      }
     },
     "music-together": {
       "description": "Comparte una lista de reproducción con los demás. Cuando el anfitrión reproduzca una canción, todos los demás escucharán la misma",
@@ -829,7 +1228,6 @@
         },
         "set-permission": "Permiso de control de cambios",
         "status": {
-          "disconnected": "Desconectado",
           "guest": "Conectado como invitado",
           "host": "Conectado como anfitrión"
         },
@@ -874,7 +1272,6 @@
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "No se puede añadir la canción",
         "closed": "Music Together cerrado",
         "disconnected": "Music Together desconectado",
         "host-failed": "Fallo al hostear Music Together",
@@ -883,12 +1280,36 @@
         "join-failed": "Fallo al unirse a Music Together",
         "joined": "Unido a Music Together",
         "permission-changed": "Permiso de Music Together cambiado a \"{{permission}}\"",
-        "remove-song-failed": "Error al eliminar la canción",
         "user-connected": "{{name}} se unió a Music Together",
         "user-disconnected": "{{name}} dejó Music Together",
         "diagnostics-copied": "Resumen del diagnóstico copiado al portapapeles",
         "diagnostics-copy-failed": "No se pudo copiar el resumen del diagnóstico",
         "diagnostics-running": "Espera a que termine la prueba de conexión"
+      },
+      "settings": {
+        "displayName": {
+          "label": "Tu nombre",
+          "description": "Se muestra a otros en una sesión cuando no has iniciado sesión; si has iniciado sesión, se muestra el nombre de tu cuenta.",
+          "placeholder": "Invitado 1234"
+        },
+        "defaultPermission": {
+          "label": "Lo que pueden hacer los invitados",
+          "description": "Opción predeterminada para las sesiones nuevas; cámbiala en cualquier momento mientras actúes como anfitrión.",
+          "options": {
+            "host-only": "Solo escuchar",
+            "playlist": "Cambiar la cola",
+            "all": "Control total"
+          }
+        },
+        "iceServers": {
+          "label": "Servidores STUN y TURN",
+          "description": "Uno por línea: `stun:host:port`, o `turn:host:port|username|credential` para un retransmisor. Se utiliza para sesiones nuevas y la prueba de conexión."
+        }
+      },
+      "ui": {
+        "close": "Cerrar",
+        "join": "Unirse",
+        "cancel": "Cancelar"
       }
     },
     "navigation": {
@@ -900,6 +1321,16 @@
         },
         "forward": {
           "title": "Ir a la siguiente página"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "Posición",
+          "description": "Donde aparecen los botones de atrás y adelante. pear-desktop los coloca a la derecha de la barra superior.",
+          "options": {
+            "left": "Barra superior, izquierda",
+            "right": "Barra superior, derecha"
+          }
         }
       }
     },
@@ -922,9 +1353,64 @@
         },
         "priority": "Prioridad de notificación",
         "toast-style": "Estilo de mensaje emergente",
-        "unpause-notification": "Mostrar notificación al reanudar"
+        "unpause-notification": "Mostrar notificación al reanudar",
+        "title": "Notificaciones…"
       },
-      "name": "Notificaciones"
+      "name": "Notificaciones",
+      "settings": {
+        "unpauseNotification": {
+          "label": "También notificar al reanudar"
+        },
+        "urgency": {
+          "label": "Prioridad",
+          "description": "Solo en Linux: con qué prominencia lo muestra el escritorio.",
+          "options": {
+            "low": "Baja",
+            "normal": "Normal",
+            "critical": "Alta"
+          }
+        },
+        "interactive": {
+          "label": "Botones de reproducción",
+          "description": "Windows y macOS: botones de anterior, reproducción/pausa y siguiente en la notificación."
+        },
+        "refreshOnPlayPause": {
+          "label": "Actualizar tras reproducir/pausar desde la notificación",
+          "description": "Muéstrala de nuevo con el botón opuesto tras usar su botón de reproducción/pausa."
+        },
+        "toastStyle": {
+          "label": "Estilo de notificación",
+          "description": "Apariencia de la notificación con botones.",
+          "options": {
+            "logo": "Logotipo",
+            "banner_centered_top": "Banner centrado en la parte superior",
+            "hero": "Héroe",
+            "banner_top_custom": "Banner superior personalizado",
+            "banner_centered_bottom": "Banner centrado inferior",
+            "banner_bottom": "Banner inferior",
+            "legacy": "Legado"
+          }
+        },
+        "trayControls": {
+          "label": "Ábrelo y ciérralo desde la bandeja",
+          "description": "Al hacer clic en el icono de la bandeja se muestra u oculta la notificación; al hacer doble clic se muestra u oculta la ventana."
+        },
+        "hoverControls": {
+          "label": "Reproductor miniatura al pasar el cursor sobre la bandeja",
+          "description": "Pasa el cursor sobre el icono de la bandeja para ver la portada y los controles anterior, reproducir/pausar y siguiente."
+        },
+        "hideButtonText": {
+          "label": "Ocultar texto de los botones",
+          "description": "Windows: muestra solo los iconos en los botones de la notificación."
+        }
+      },
+      "playing": "Reproduciendo",
+      "buttons": {
+        "previous": "Anterior",
+        "play": "Reproducir",
+        "pause": "Pausar",
+        "next": "Siguiente"
+      }
     },
     "performance-improvement": {
       "description": "Mejore el rendimiento habilitando scripts experimentales",
@@ -935,25 +1421,11 @@
       "menu": {
         "always-on-top": "Siempre encima",
         "hotkey": {
-          "label": "Tecla de acceso rápido",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "Tecla de acceso rápido"
-            },
-            "label": "Elige una tecla de acceso rápido para activar la función picture-in-picture",
-            "title": "Tecla de acceso directo a picture-in-picture"
-          }
+          "label": "Tecla de acceso rápido"
         },
         "save-window-position": "Guardar la posición de la ventana",
         "save-window-size": "Guardar tamaño de la ventana",
-        "use-native-pip": "Utilizar PiP nativo del navegador",
-        "prompt": {
-          "title": "Imagen en imagen",
-          "label": "Configura el atajo de imagen en imagen",
-          "keybind-options": {
-            "hotkey": "Atajo para activar o desactivar imagen en imagen"
-          }
-        }
+        "use-native-pip": "Utilizar PiP nativo del navegador"
       },
       "name": "Picture-in-picture",
       "templates": {
@@ -961,10 +1433,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "Tecla de acceso rápido"
+          "label": "Tecla de acceso rápido",
+          "description": "Funciona mientras la ventana esté enfocada."
         },
         "useNativePiP": {
-          "label": "Utilizar PiP nativo del navegador"
+          "label": "Utilizar PiP nativo del navegador",
+          "description": "Solo muestra el vídeo. Desactívalo para reducir toda la ventana, incluidos los controles."
         },
         "alwaysOnTop": {
           "label": "Siempre encima"
@@ -980,42 +1454,31 @@
     "playback-speed": {
       "description": "Escucha rápido, escucha despacio! Añade un control deslizante que ajusta la velocidad de la canción",
       "name": "Velocidad de reproducción",
-      "templates": {
-        "button": "Velocidad"
-      },
       "menu": {
         "no-preserves-pitch": "Desactivar la conservación del tono"
-      }
+      },
+      "settings": {
+        "speed": {
+          "label": "Velocidad"
+        },
+        "preservePitch": {
+          "label": "Conservar el tono",
+          "description": "Desactivado: los sonidos más rápidos suenan más agudos, como un disco."
+        }
+      },
+      "title": "Velocidad de reproducción"
     },
     "precise-volume": {
       "description": "Controla el volumen de manera precisa utilizando la rueda del ratón/teclas de acceso rápido, con una interfaz personalizada y niveles de volumen personalizables",
       "menu": {
         "arrows-shortcuts": "Controles de teclas de flechas locales",
-        "custom-volume-steps": "Establecer niveles de volumen personalizados",
-        "global-shortcuts": "Teclas de acceso rápido globales"
+        "open": "Ajustes de volumen…"
       },
       "name": "Volumen preciso",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "Disminuir el volumen",
-            "increase": "Aumentar el volumen"
-          },
-          "label": "Elija combinaciones de teclas para el volumen:",
-          "title": "Combinaciones de teclas para el volumen"
-        },
-        "volume-steps": {
-          "label": "Escoge los niveles de aumento o disminución del volumen",
-          "title": "Niveles de volumen"
-        }
-      },
       "settings": {
         "steps": {
           "label": "Paso de volumen"
         },
-        "arrows-shortcut": "Atajos de teclas de flecha",
-        "shortcut-up": "Atajo global: subir volumen",
-        "shortcut-down": "Atajo global: bajar volumen",
         "arrowsShortcut": {
           "label": "Atajos de teclas de flecha"
         },
@@ -1024,25 +1487,30 @@
         },
         "volumeDown": {
           "label": "Atajo global: bajar volumen"
+        },
+        "wheel": {
+          "label": "Desliza sobre el reproductor para cambiar el volumen"
+        },
+        "showHud": {
+          "label": "Mostrar el volumen mientras se cambia"
+        },
+        "savedVolume": {
+          "label": "Volumen guardado"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "Calidad actual: {{quality}}",
-            "message": "Elija la calidad de vídeo:",
-            "title": "Elija la calidad de vídeo"
-          }
-        }
-      },
       "description": "Permite cambiar la calidad del vídeo con un botón sobre puesto en el vídeo",
       "name": "Ajustador de calidad de vídeo",
       "renderer": {
         "quality-settings-button": {
           "label": "Abrir selector de calidad del reproductor"
         }
+      },
+      "popover": {
+        "heading": "Calidad",
+        "auto": "Automático",
+        "unavailable": "No disponible para esta pista"
       }
     },
     "scrobbler": {
@@ -1050,80 +1518,93 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "Error al autenticar con Last.fm\nOcultar la ventana emergente hasta el próximo reinicio.",
             "title": "Error de autenticación"
+          },
+          "not-authorized": {
+            "message": "Pear Desktop no estaba autorizado en Last.fm",
+            "detail": "El scrobbling a Last.fm permanecerá desactivado hasta que lo autorices. Desactiva y vuelve a activar la opción de Last.fm para intentarlo de nuevo."
           }
-        },
-        "invalid-regex": {
-          "title": "Expresión regular no válida",
-          "message": "La expresión regular de la línea {{line}} no es válida: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "Ajustes de la API de Last.fm"
-        },
-        "listenbrainz": {
-          "token": "Introduzca el token de usuario de ListenBrainz",
-          "api-root": "URL de la API de ListenBrainz"
-        },
         "scrobble-alternative-artist": "Usar artistas alternativos",
         "scrobble-alternative-title": "Usar títulos alternativos",
         "scrobble-other-media": "Hacer Scrobble sobre otros medios",
         "regex-filters": "Filtros de expresiones regulares",
         "use-musicbrainz": "Usar MusicBrainz para corregir los metadatos",
-        "musicbrainz-email": "Correo de contacto de MusicBrainz"
+        "musicbrainz-email": "Correo de contacto de MusicBrainz",
+        "toggle-lastfm": "Alternar Last.fm",
+        "toggle-listenbrainz": "Alternar ListenBrainz",
+        "open-settings": "Ajustes del scrobbler"
       },
       "name": "Scrobbler",
-      "prompt": {
-        "lastfm": {
-          "api-key": "Clave de la API de Last.fm",
-          "api-secret": "Clave secreta de la API de Last.fm"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "Introduzca su token de usuario de ListenBrainz:",
-            "title": "Token de ListenBrainz"
-          },
-          "api-root": {
-            "label": "Introduce la URL base de la API:",
-            "title": "URL de la API de ListenBrainz"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "Introduce una expresión regular por línea:"
-        },
-        "musicbrainz-email": {
-          "title": "Correo de contacto de MusicBrainz",
-          "label": "Introduce un correo para la API de MusicBrainz:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "URL de la API de Last.fm",
-        "musicbrainz-email-description": "Se usa como información de contacto para la API de MusicBrainz; es necesario para corregir los metadatos con MusicBrainz"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "Al activarlo, se abrirá una ventana de Last.fm para autorizar Pear Desktop."
+        },
+        "lastfmSessionKey": {
+          "label": "Sesión de Last.fm",
+          "description": "Se completa tras la autorización. Bórrala para autorizar de nuevo (p. ej., con otra cuenta)."
+        },
+        "lastfmApiKey": {
+          "label": "Clave API de Last.fm"
+        },
+        "lastfmSecret": {
+          "label": "Secreto API de Last.fm"
+        },
+        "lastfmApiRoot": {
+          "label": "Raíz de la API de Last.fm"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "Token de usuario de ListenBrainz",
+          "description": "Desde listenbrainz.org/settings."
+        },
+        "listenbrainzApiRoot": {
+          "label": "Raíz de la API de ListenBrainz",
+          "description": "Cámbialo por un servidor autoalojado compatible."
+        },
+        "scrobbleOtherMedia": {
+          "label": "Grabar otros vídeos",
+          "description": "También graba podcasts y cargas de usuarios, no solo canciones y vídeos musicales oficiales."
+        },
+        "alternativeTitles": {
+          "label": "Usar títulos alternativos",
+          "description": "Prefiere el título alternativo de \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 cuando lo tenga (p. ej., títulos del guion original)."
+        },
+        "alternativeArtist": {
+          "label": "Usar el artista canónico",
+          "description": "Prefiere la primera etiqueta de la pista como artista (p. ej., “DECO*27” en lugar de “DECO*27 & marasy”)."
+        },
+        "customRegexFilters": {
+          "label": "Filtros de título y artista",
+          "description": "Se eliminan las expresiones regulares tanto del título como del artista antes de grabar. Se omiten las expresiones que no se compilen."
+        },
+        "useMusicBrainz": {
+          "label": "Verificar con MusicBrainz",
+          "description": "Busca la canción en MusicBrainz y graba su título y artista. Los resultados se almacenan en caché; un servidor lento nunca retendrá una grabación por mucho tiempo."
+        },
+        "musicBrainzEmail": {
+          "label": "Correo electrónico de contacto de MusicBrainz",
+          "description": "MusicBrainz pide a los usuarios de la API que se identifiquen con una dirección de contacto.",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "Autorizar Pear Desktop en Last.fm"
       }
     },
     "shortcuts": {
       "description": "Permite configurar teclas de acceso rápido globales para la reproducción (reproducir/pausa/siguiente/anterior) y desactivar el OSD multimedia anulando las teclas multimedia, activar Ctrl/CMD + F para buscar, activar la compatibilidad con MPRIS de Linux para las teclas multimedia y teclas de acceso rápido personalizadas para usuarios avanzados",
       "menu": {
-        "override-media-keys": "Anular teclas de medios",
         "set-keybinds": "Configurar controles globales de canciones"
       },
       "name": "Atajos (& MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "Siguiente",
-            "play-pause": "Reproducir / Pausa",
-            "previous": "Anterior"
-          },
-          "label": "Elija combinaciones de teclas para el control de las canciones:",
-          "title": "Atajos de teclado globales"
-        }
-      },
       "settings": {
-        "global-keybinds": "Atajos globales (funcionan en toda la aplicación)",
-        "local-keybinds": "Atajos locales (solo mientras la ventana tiene el foco)",
         "playPause": {
           "label": "Reproducir / Pausa"
         },
@@ -1143,19 +1624,39 @@
           "label": "Anterior"
         },
         "overrideMediaKeys": {
-          "label": "Anular teclas de medios"
+          "label": "Anular teclas de medios",
+          "description": "Reproducir/pausar; las teclas de pista siguiente y anterior controlan esta aplicación incluso cuando otro reproductor las recibiría."
+        },
+        "volumeUp": {
+          "label": "Subir volumen"
+        },
+        "volumeDown": {
+          "label": "Bajar volumen"
+        },
+        "like": {
+          "label": "Dar «me gusta» a la pista actual"
+        },
+        "showWindow": {
+          "label": "Mostrar ventana"
+        },
+        "dislike": {
+          "label": "Dar «no me gusta» a la pista actual"
+        },
+        "localLike": {
+          "label": "Dar «me gusta» a la pista actual"
+        },
+        "localDislike": {
+          "label": "Dar «no me gusta» a la pista actual"
         }
+      },
+      "status": {
+        "not-registered": "No se pudieron registrar {{keys}} (no son válidas o las usa otra aplicación)"
       }
-    },
-    "skip-disliked-songs": {
-      "description": "Omite las canciones que no le gustan",
-      "name": "Saltar canciones que no me gustan"
     },
     "skip-silences": {
       "description": "Salta automáticamente las secciones silenciosas de las canciones",
       "name": "Saltar silencios",
       "settings": {
-        "only-skip-beginning": "Omitir solo el silencio al principio de una pista",
         "onlySkipBeginning": {
           "label": "Omitir solo el silencio al principio de una pista"
         }
@@ -1165,7 +1666,6 @@
       "description": "Salta automáticamente las partes no musicales como la introducción/final o secciones de videos musicales donde la canción no está sonando",
       "name": "SponsorBlock",
       "settings": {
-        "categories": "Segmentos que omitir",
         "category": {
           "sponsor": "Patrocinio",
           "intro": "Introducción",
@@ -1174,27 +1674,45 @@
           "selfpromo": "Autopromoción",
           "music_offtopic": "Sección no musical"
         },
-        "api-url": "URL de la API",
         "sponsor": {
-          "label": "Patrocinio"
+          "label": "Patrocinio",
+          "description": "Promociones de pago."
         },
         "intro": {
-          "label": "Introducción"
+          "label": "Introducción",
+          "description": "Intermedios y animaciones de introducción."
         },
         "outro": {
-          "label": "Cierre"
+          "label": "Cierre",
+          "description": "Tarjetas finales y créditos."
         },
         "interaction": {
-          "label": "Recordatorio de interacción"
+          "label": "Recordatorio de interacción",
+          "description": "«Dar «me gusta» y suscribirse»."
         },
         "selfpromo": {
-          "label": "Autopromoción"
+          "label": "Autopromoción",
+          "description": "Merchandising, donaciones y menciones."
         },
         "music_offtopic": {
-          "label": "Sección no musical"
+          "label": "Sección no musical",
+          "description": "Habla, sketches e introducciones en los vídeos musicales."
         },
         "apiURL": {
-          "label": "URL de la API"
+          "label": "URL de la API",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "Avances y resúmenes",
+          "description": "Avances de lo que está por venir."
+        },
+        "filler": {
+          "label": "Desvíos innecesarios",
+          "description": "Chistes y desvíos fuera de tema."
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "Mostrar segmentos en la barra de progreso",
+          "description": "Pinta los segmentos obtenidos en la barra de desplazamiento, con colores por categoría."
         }
       }
     },
@@ -1205,217 +1723,6 @@
         "not-found": "⚠️ No se han encontrado letras para esta canción."
       },
       "menu": {
-        "convert-chinese-character": {
-          "label": "Convertir carácter Chino",
-          "submenu": {
-            "disabled": {
-              "label": "Deshabilitado",
-              "tooltip": "Deshabilitar conversión de caracteres Chinos"
-            },
-            "simplified-to-traditional": {
-              "label": "Simplificar a Tradicional",
-              "tooltip": "Convertir Chino Simplifcado en Chino Tradicional"
-            },
-            "traditional-to-simplified": {
-              "label": "Tradicional a Simplificado",
-              "tooltip": "Convertir Chino Tradicional a Chino Simplificado"
-            }
-          },
-          "tooltip": "Convertir carácter Chino a Tradicional o Simplificado"
-        },
-        "default-text-string": {
-          "label": "Carácter predeterminado entre letras",
-          "tooltip": "Elige el carácter predeterminado que se utilizará para el espacio entre letras"
-        },
-        "line-effect": {
-          "label": "Efecto de la línea",
-          "submenu": {
-            "fancy": {
-              "label": "Elegante",
-              "tooltip": "Usar efectos grandes, similares a los de una aplicación, en la línea actual"
-            },
-            "focus": {
-              "label": "Enfoque",
-              "tooltip": "Mostrar solo la línea actual en blanco"
-            },
-            "offset": {
-              "label": "Desplazamiento",
-              "tooltip": "Desplazamiento a la derecha de la línea actual"
-            },
-            "scale": {
-              "label": "Escala",
-              "tooltip": "Escalar la línea actual"
-            }
-          },
-          "tooltip": "Elige el efecto que deseas aplicar a la línea actual"
-        },
-        "precise-timing": {
-          "label": "Haz que la letra esté perfectamente sincronizada",
-          "tooltip": "Calcular al milisegundo la visualización de la siguiente línea (puede tener un pequeño impacto en el rendimiento)"
-        },
-        "preferred-provider": {
-          "label": "Proveedor preferido",
-          "none": {
-            "label": "Ninguno",
-            "tooltip": "Ningún proveedor preferido"
-          },
-          "tooltip": "Elige el proveedor predeterminado que deseas usar"
-        },
-        "romanization": {
-          "label": "Romanizar letras",
-          "tooltip": "Si la letra está en un idioma diferente, intenta mostrar una versión en latín."
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "Mostrar la letra aunque sea inexacta",
-          "tooltip": "Si no se encuentra la canción, el plugin vuelve a intentarlo con una búsqueda diferente.\nEl resultado del segundo intento puede no ser exacto."
-        },
-        "show-time-codes": {
-          "label": "Visualización del código de tiempo",
-          "tooltip": "Mostrar los códigos de tiempo junto a la letra"
-        },
-        "lyrics-font-size": {
-          "label": "Tamaño de fuente de letras",
-          "submenu": {
-            "large": {
-              "label": "Grande",
-              "tooltip": "Usar el tamaño de letras original más grande"
-            },
-            "medium": {
-              "label": "Mediano",
-              "tooltip": "Usar un tamaño de letras equilibrado"
-            },
-            "small": {
-              "label": "Pequeño",
-              "tooltip": "Usar un tamaño de letras más compacto"
-            }
-          },
-          "tooltip": "Elige qué tan grande debe ser el texto de las letras"
-        },
-        "translation": {
-          "clear-cache": {
-            "label": "Limpiar caché de traducción",
-            "tooltip": "Eliminar todas las traducciones en caché almacenadas en disco."
-          },
-          "configure": {
-            "label": "Configurar clave API y modelo…",
-            "tooltip": "Establecer opciones de traducción específicas del proveedor."
-          },
-          "enabled": {
-            "label": "Activar traducción",
-            "tooltip": "Mostrar una línea traducida debajo de cada línea original de la letra."
-          },
-          "label": "Traducción de letras",
-          "provider": {
-            "label": "Proveedor",
-            "tooltip": "Qué servicio usar para la traducción."
-          },
-          "providers": {
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-label": "Usa la API nativa de Mensajes de Anthropic.",
-              "prompt-title": "Configuración de Anthropic"
-            },
-            "gemini": {
-              "name": "Google Gemini",
-              "prompt-label": "Usa la API de Lenguaje Generativo de Google (generateContent).",
-              "prompt-title": "Configuración de Gemini"
-            },
-            "google-translate": {
-              "host": "Anfitrión",
-              "name": "Google Traductor",
-              "prompt-label": "Usa el endpoint gratuito no oficial de Google Translate. No se requiere clave API, pero Google puede limitar la frecuencia.",
-              "prompt-title": "Configuración de Google Translate"
-            },
-            "local-cli": {
-              "command": "Comando",
-              "engine": "CLI local",
-              "engine-claude": "Claude Code",
-              "engine-codex": "Codex",
-              "engine-gemini": "Gemini CLI",
-              "name": "CLI local",
-              "prompt-label": "Usa una CLI de Claude Code, Codex o Gemini con sesión iniciada localmente. El comando y modelo son automáticos; la CLI usa su propio valor predeterminado.",
-              "prompt-title": "Configuración de CLI local",
-              "timeout": "Tiempo de espera en segundos (15-600)"
-            },
-            "openai-compatible": {
-              "api-mode": "Modo API (responses / auto / chat-completions)",
-              "base-url": "URL base",
-              "name": "Compatible con OpenAI",
-              "prompt-label": "Usar servidores compatibles con OpenAI, incluyendo Ollama (URL base http://127.0.0.1:11434/v1, modo API auto o chat-completions).",
-              "prompt-title": "Configuración compatible con OpenAI"
-            },
-            "shared": {
-              "api-key": "Clave API",
-              "model": "Modelo"
-            }
-          },
-          "target-language": {
-            "label": "Idioma de destino",
-            "options": {
-              "ar": "العربية",
-              "auto": "Seguir el idioma de la aplicación",
-              "bg": "Български",
-              "bn": "বাংলা",
-              "cs": "Čeština",
-              "da": "Dansk",
-              "de": "Deutsch",
-              "el": "Ελληνικά",
-              "en": "English",
-              "es": "Español",
-              "fa": "فارسی",
-              "fi": "Suomi",
-              "fil": "Filipino",
-              "fr": "Français",
-              "he": "עברית",
-              "hi": "हिन्दी",
-              "hr": "Hrvatski",
-              "hu": "Magyar",
-              "id": "Bahasa Indonesia",
-              "it": "Italiano",
-              "ja": "日本語",
-              "ko": "한국어",
-              "lt": "Lietuvių",
-              "mr": "मराठी",
-              "ms": "Bahasa Melayu",
-              "nl": "Nederlands",
-              "no": "Norsk",
-              "pl": "Polski",
-              "pt-BR": "Português (Brasil)",
-              "pt-PT": "Português (Portugal)",
-              "ro": "Română",
-              "ru": "Русский",
-              "sk": "Slovenčina",
-              "sr": "Српски",
-              "sv": "Svenska",
-              "sw": "Kiswahili",
-              "ta": "தமிழ்",
-              "te": "తెలుగు",
-              "th": "ไทย",
-              "tr": "Türkçe",
-              "uk": "Українська",
-              "ur": "اردو",
-              "vi": "Tiếng Việt",
-              "zh-CN": "简体中文",
-              "zh-TW": "繁體中文"
-            },
-            "tooltip": "El idioma al que traducir las letras."
-          },
-          "tooltip": "Traducir letras y mostrar el resultado traducido línea por línea."
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "Usar letras de YTM sin proxy",
-          "tooltip": "Omitir el proxy de navegación de YTM y llamar a \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 directamente usando la sesión autenticada de la app. Útil si confías en tu red/región para permitir llamadas de navegación directas."
-        },
-        "show-custom-search-button": {
-          "label": "Mostrar botón de búsqueda personalizado",
-          "tooltip": "Mostrar un botón de búsqueda en el selector de letras que permita anular la consulta de búsqueda y el artista de la canción actual."
-        },
-        "provider-priority": {
-          "tooltip": "Los proveedores se prueban en este orden: gana el primero que tenga la letra de la canción actual. Usa las flechas para reordenar."
-        },
-        "prefer-synced": {
-          "tooltip": "Elige el primer proveedor de la lista con letras sincronizadas, en lugar del primero que tenga cualquier letra."
-        },
         "previous-provider": {
           "tooltip": "Proveedor anterior"
         },
@@ -1430,9 +1737,6 @@
         },
         "unstar-provider": {
           "tooltip": "Deja de fijar este proveedor a esta canción."
-        },
-        "use-priority-list": {
-          "tooltip": "Prueba los proveedores en el orden indicado abajo. Desactívalo para dejar que decidan las letras: gana el proveedor que tenga la mejor letra para la canción."
         }
       },
       "name": "Letras sincronizadas",
@@ -1440,31 +1744,385 @@
         "fetching": "Obteniendo...",
         "normal": "Volver a buscar letras"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - La letra puede estar desincronizada debido a un desajuste en la duración.",
-        "inexact": "⚠️ - La letra de esta canción puede no ser exacta",
-        "instrumental": "⚠️ - Esta es una canción instrumental"
-      },
       "settings": {
-        "precise-timing": "Sincronización precisa",
-        "show-inexact": "Mostrar letras no exactas",
-        "show-time-codes": "Mostrar códigos de tiempo",
-        "romanization": "Romanizar las letras",
-        "line-effect": "Efecto de línea",
-        "effect": {
-          "fancy": "Elegante",
-          "scale": "Escala",
-          "offset": "Desplazamiento",
-          "focus": "Enfoque"
+        "preferredProvider": {
+          "label": "Proveedor preferido",
+          "description": "Resuelve los empates entre proveedores con letras igualmente completas; el orden por tipo sigue siendo prioritario.",
+          "options": {
+            "auto": "Mejor opción disponible",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "Preferir letras sincronizadas",
-        "provider-priority": "Prioridad de proveedores",
-        "use-priority-list": "Usar lista de prioridad"
-      }
+        "lineEffect": {
+          "label": "Efecto de línea actual",
+          "options": {
+            "fancy": "Estilizado (resplandor)",
+            "scale": "Escala",
+            "offset": "Desplazamiento",
+            "focus": "Enfoque (desenfocar otros)"
+          }
+        },
+        "gapText": {
+          "label": "Pausas instrumentales",
+          "options": {
+            "dots": "Puntos animados",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "Personalizado"
+          }
+        },
+        "showTimeCodes": {
+          "label": "Mostrar códigos de tiempo"
+        },
+        "offsetMs": {
+          "label": "Desplazamiento de tiempo",
+          "description": "Los valores positivos muestran las líneas antes."
+        },
+        "romanization": {
+          "label": "Romanizar letras"
+        },
+        "convertChinese": {
+          "label": "Caracteres chinos",
+          "options": {
+            "off": "Mantener como está",
+            "s2t": "Simplificados → Tradicionales",
+            "t2s": "Tradicionales → Simplificados"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "Mostrar la letra aunque no sea exacta",
+          "description": "También prueba con búsquedas más flexibles; a veces pueden coincidir con una versión diferente de la canción."
+        },
+        "usePriorityList": {
+          "label": "Seguir el orden de los proveedores",
+          "description": "Usa la lista de abajo en lugar del resultado más completo: gana el primer proveedor del orden que tenga letra. Desactivado ordena los proveedores por la calidad del resultado (sincronización de palabras, sincronización temporal, traducciones oficiales) y el proveedor preferido desempata."
+        },
+        "providerPriority": {
+          "label": "Orden de los proveedores",
+          "description": "Se prueban de arriba hacia abajo cuando se sigue el orden, y se usan para desempatar en caso contrario. Los proveedores que no estén en la lista se prueban al final.",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "Sincronización precisa de las líneas",
+          "description": "Termina una línea en su propio tiempo final. Desactivado la mantiene resaltada hasta que comience la siguiente línea, lo que suaviza el comportamiento de los proveedores con sincronizaciones recortadas."
+        },
+        "lyricsFontSize": {
+          "label": "Tamaño de la letra",
+          "options": {
+            "small": "Pequeño",
+            "medium": "Mediano",
+            "large": "Grande"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "Mostrar búsqueda personalizada",
+          "description": "Un botón en el selector de letras para buscar con tu propio título y artista para la canción actual, guardado por canción."
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "Letras de \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 sin proxy",
+          "description": "Obtiene directamente las letras de \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 en lugar de a través del proxy público de navegación. Desactivado consulta primero el proxy y, si no es posible, recurre a la solicitud directa."
+        },
+        "translationEnabled": {
+          "label": "Traducir la letra",
+          "description": "Traduce la letra que se muestra en la pestaña Letras y permite que la API de la aplicación la traduzca a petición."
+        },
+        "translationProvider": {
+          "label": "Proveedor de traducción",
+          "options": {
+            "openai-compatible": "Compatible con OpenAI",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "CLI local",
+            "google-translate": "Google Translate"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "Traducir a",
+          "description": "Idioma de la aplicación por defecto. Traducir letras que ya estén en ese idioma no las modifica.",
+          "options": {
+            "auto": "Idioma de la aplicación",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "URL base compatible con OpenAI",
+          "description": "Cualquier servidor compatible con OpenAI; se admiten /responses y /chat/completions."
+        },
+        "openaiApiKey": {
+          "label": "Clave de API"
+        },
+        "openaiModel": {
+          "label": "Modelo"
+        },
+        "openaiApiMode": {
+          "label": "Modo de API",
+          "options": {
+            "auto": "Auto",
+            "responses": "API de respuestas",
+            "chat-completions": "Completados de chat"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "Clave de API de Anthropic"
+        },
+        "anthropicModel": {
+          "label": "Modelo de Anthropic"
+        },
+        "geminiApiKey": {
+          "label": "Clave de API de Gemini"
+        },
+        "geminiModel": {
+          "label": "Modelo de Gemini"
+        },
+        "localCliEngine": {
+          "label": "CLI local",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "Comando",
+          "description": "El ejecutable que se va a usar (por defecto: el comando del motor)."
+        },
+        "localCliModel": {
+          "label": "Modelo",
+          "description": "Modelo opcional que se pasa a la CLI."
+        },
+        "localCliTimeoutSeconds": {
+          "label": "Tiempo de espera"
+        },
+        "googleTranslateHost": {
+          "label": "Servidor de Google Translate",
+          "description": "Un servidor regional como translate.google.co.jp, o tu propio espejo de Google Translate."
+        },
+        "lyricsTypePriority": {
+          "label": "Orden de los tipos de letra",
+          "description": "Las letras se seleccionan por tipo en este orden: un resultado palabra por palabra tiene prioridad sobre uno sincronizado con el tiempo, que a su vez tiene prioridad sobre un bloque de texto plano. Los proveedores del mismo tipo de letras se seleccionan según su orden.",
+          "options": {
+            "word": "Palabra por palabra",
+            "synced": "Sincronizado con el tiempo",
+            "plain": "Plano"
+          }
+        },
+        "lyricsStyle": {
+          "label": "Estilo de las letras",
+          "description": "Apple Music muestra las letras con su propio renderizador de karaoke palabra por palabra. Los efectos de línea y el tamaño de las letras solo se aplican al estilo estándar.",
+          "options": {
+            "standard": "Estándar",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "Texto de pausa personalizado",
+          "description": "Se muestra en lugar de la opción anterior cuando una línea no tiene letra; déjalo vacío para mantener la opción.",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "Japonés"
+        },
+        "romanizeKorean": {
+          "label": "Coreano"
+        },
+        "romanizeChinese": {
+          "label": "Chino"
+        },
+        "romanizeThai": {
+          "label": "Tailandés"
+        },
+        "romanizeBengali": {
+          "label": "Bengalí"
+        },
+        "romanizeHindi": {
+          "label": "Hindi"
+        },
+        "romanizeArabic": {
+          "label": "Árabe"
+        },
+        "romanizeHebrew": {
+          "label": "Hebreo"
+        },
+        "romanizeCyrillic": {
+          "label": "Cirílico"
+        },
+        "romanizationMigrated": {
+          "label": "Configuración de romanización migrada"
+        },
+        "romanizeTamil": {
+          "label": "Tamil"
+        },
+        "romanizeTelugu": {
+          "label": "Telugu"
+        },
+        "romanizeKannada": {
+          "label": "Kannada"
+        },
+        "romanizeMalayalam": {
+          "label": "Malayalam"
+        },
+        "romanizeGujarati": {
+          "label": "Gujarati"
+        },
+        "romanizePunjabi": {
+          "label": "Punjabi"
+        },
+        "romanizeOdia": {
+          "label": "Odia"
+        },
+        "romanizePersian": {
+          "label": "Persa"
+        },
+        "romanizeUrdu": {
+          "label": "Urdu"
+        },
+        "romanizeGreek": {
+          "label": "Griego"
+        },
+        "romanizeArmenian": {
+          "label": "Armenio"
+        },
+        "romanizeGeorgian": {
+          "label": "Georgiano"
+        },
+        "romanizationScripts": {
+          "label": "Idiomas",
+          "description": "Las letras escritas en estas escrituras muestran una línea romanizada debajo del original.",
+          "options": {
+            "ja": "Japonés",
+            "ko": "Coreano",
+            "zh": "Chino",
+            "th": "Tailandés",
+            "bn": "Bengalí",
+            "hi": "Hindi",
+            "ta": "Tamil",
+            "te": "Telugu",
+            "kn": "Kannada",
+            "ml": "Malayalam",
+            "gu": "Gujarati",
+            "pa": "Punjabi",
+            "or": "Odia",
+            "ar": "Árabe",
+            "fa": "Persa",
+            "ur": "Urdu",
+            "he": "Hebreo",
+            "el": "Griego",
+            "hy": "Armenio",
+            "ka": "Georgiano",
+            "ru": "Cirílico"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "Idiomas de romanización migrados"
+        },
+        "convertJapanese": {
+          "label": "Caracteres japoneses",
+          "description": "Kuroshiro sustituye los kanji por lecturas de diccionario. Los nombres y las palabras ambiguas pueden leerse incorrectamente; el diccionario japonés (de unos 17 MB) se descarga en el primer uso.",
+          "options": {
+            "off": "Mantener tal cual",
+            "hiragana": "Kanji → Hiragana",
+            "katakana": "Kanji → Katakana"
+          }
+        }
+      },
+      "nothing-playing": "No se está reproduciendo nada",
+      "found": {
+        "words": "Letras sincronizadas con la palabra",
+        "synced": "Letras sincronizadas",
+        "plain": "Letras sin sincronización temporal"
+      },
+      "picker": "Proveedor de letras",
+      "star": "Usar siempre {{provider}} para esta canción",
+      "custom-search": {
+        "open": "Buscar con tu propio título y artista",
+        "title": "Título",
+        "artist": "Artista",
+        "clear": "Borrar",
+        "cancel": "Cancelar",
+        "submit": "Buscar"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "Borrar caché de traducciones",
+          "description": "Eliminar todas las traducciones almacenadas en caché en el disco.",
+          "done": "Se eliminaron {{count}} traducciones almacenadas en caché"
+        }
+      },
+      "resume": "Volver a la línea actual",
+      "instrumental": "Instrumental"
     },
     "taskbar-mediacontrol": {
       "description": "Controla la reproducción desde la barra de tareas de Windows",
-      "name": "Control de medios desde la barra de tareas"
+      "name": "Control de medios desde la barra de tareas",
+      "pause": "Pausar",
+      "play": "Reproducir",
+      "dislike": "No me gusta",
+      "like": "Me gusta"
     },
     "touchbar": {
       "description": "Añade un widget TouchBar para los usuarios de macOS",
@@ -1472,33 +2130,11 @@
     },
     "transparent-player": {
       "description": "Hace que la ventana de la aplicación sea transparente",
-      "menu": {
-        "opacity": {
-          "label": "Opacidad",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
-        },
-        "type": {
-          "label": "Tipo",
-          "submenu": {
-            "acrylic": "Acrílico",
-            "content": "Contenido",
-            "fullscreen-ui": "Interfaz en pantalla completa",
-            "mica": "Mica",
-            "none": "Ninguno",
-            "tabbed": "Con pestañas",
-            "under-page": "Pié de pagina",
-            "under-window": "Debajo de ventana",
-            "window": "Ventana"
-          }
-        }
-      },
       "name": "Reproductor transparente",
       "settings": {
-        "type-description": "Material de fondo usado para la transparencia de la ventana",
         "opacity": {
-          "label": "Opacidad"
+          "label": "Opacidad",
+          "description": "Cuánto del escritorio se muestra a través de la ventana"
         },
         "type": {
           "label": "Tipo",
@@ -1515,11 +2151,20 @@
             "none": "Ninguno"
           }
         }
+      },
+      "menu": {
+        "settings": "Configuración del reproductor transparente…"
       }
     },
     "tuna-obs": {
       "description": "Integración con el complemento Tuna de OBS",
-      "name": "Tuna OBS"
+      "name": "Tuna OBS",
+      "settings": {
+        "port": {
+          "label": "Puerto de Tuna",
+          "description": "El puerto del servidor web de Tuna en OBS."
+        }
+      }
     },
     "unobtrusive-player": {
       "description": "Evita que el reproductor aparezca al reproducir una canción",
@@ -1527,29 +2172,11 @@
     },
     "video-toggle": {
       "description": "Añade un botón para cambiar entre el modo Vídeo/Canción. También puede eliminar opcionalmente toda la pestaña de vídeo",
-      "menu": {
-        "align": {
-          "label": "Alineación",
-          "submenu": {
-            "left": "Izquierda",
-            "middle": "Centro",
-            "right": "Derecha"
-          }
-        },
-        "force-hide": "Forzar eliminación de la pestaña de vídeo",
-        "mode": {
-          "label": "Modo",
-          "submenu": {
-            "custom": "Alternador personalizado",
-            "disabled": "Desactivado",
-            "native": "Alternador nativo"
-          }
-        }
-      },
       "name": "Alternador de vídeo",
       "templates": {
         "button-song": "Canción",
-        "button-video": "Vídeo"
+        "button-video": "Vídeo",
+        "group": "Mostrar"
       },
       "settings": {
         "mode": {
@@ -1569,36 +2196,154 @@
           }
         },
         "forceHide": {
-          "label": "Forzar eliminación de la pestaña de vídeo"
+          "label": "Forzar eliminación de la pestaña de vídeo",
+          "description": "La cola y la letra ocupan toda la página del reproductor."
+        },
+        "hideVideo": {
+          "label": "Mostrar la portada en lugar del vídeo",
+          "description": "Lo recuerda cuando usas el interruptor."
         }
+      },
+      "menu": {
+        "open": "Configuración de alternancia de vídeo…"
       }
     },
     "visualizer": {
       "description": "Añadir un visualizador al reproductor",
-      "menu": {
-        "visualizer-type": "Tipo de visualizador"
-      },
       "name": "Visualizador",
       "settings": {
         "preset": {
-          "label": "Preajuste"
+          "label": "Preajuste",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "Tiempo de mezcla",
-        "effect": "Efecto",
-        "accuracy": "Precisión",
-        "max-height": "Altura máxima",
-        "max-size": "Tamaño máximo",
-        "line-width": "Ancho de línea",
-        "color": "Color",
-        "shadow-blur": "Desenfoque de sombra",
-        "shadow-color": "Color de sombra",
-        "fade-side": "Desvanecer los lados",
-        "prettify": "Embellecer",
-        "prettify-description": "Estrecha las barras hacia los bordes",
-        "dottify": "Convertir en puntos",
-        "dottify-description": "Dibuja puntos en lugar de una línea continua",
-        "horizontal-align": "Alineación horizontal",
-        "vertical-align": "Alineación vertical",
         "blendTimeInSeconds": {
           "label": "Tiempo de mezcla"
         },
@@ -1612,13 +2357,15 @@
           "label": "Ancho de línea"
         },
         "vudioColor": {
-          "label": "Color"
+          "label": "Color",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "Desenfoque de sombra"
         },
         "vudioShadowColor": {
-          "label": "Color de sombra"
+          "label": "Color de sombra",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "Desvanecer los lados"
@@ -1632,11 +2379,112 @@
           "description": "Dibuja puntos en lugar de una línea continua"
         },
         "vudioHorizontalAlign": {
-          "label": "Alineación horizontal"
+          "label": "Alineación horizontal",
+          "options": {
+            "left": "Izquierda",
+            "center": "Centro",
+            "right": "Derecha"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "Alineación vertical"
+          "label": "Alineación vertical",
+          "options": {
+            "top": "Arriba",
+            "middle": "Medio",
+            "bottom": "Abajo"
+          }
+        },
+        "type": {
+          "label": "Visualizador",
+          "options": {
+            "butterchurn": "Milkdrop (butterchurn)",
+            "bars": "Barras",
+            "wave": "Onda",
+            "vudio": "Vudio",
+            "wavy": "Ondulado",
+            "circles": "Círculos",
+            "experimental": "Experimental",
+            "spider-verse": "Spider-Verse",
+            "disco-ball": "Bola de discoteca",
+            "snowfall": "Nieve",
+            "retro-bars": "Barras retro"
+          }
+        },
+        "songTitle": {
+          "label": "Mostrar el título de la pista al cambiar"
+        },
+        "vudioEffect": {
+          "label": "Efecto",
+          "options": {
+            "lighting": "Iluminación",
+            "waveform": "Forma de onda",
+            "circlewave": "Onda circular",
+            "circlebar": "Barras circulares"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "Precisión",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "Animaciones",
+          "description": "Lista JSON de animaciones de onda ({ type, config }), como en pear-desktop: Cubos, Círculos, Líneas, Glob, Arcos, Flor, Cuadrado, Disco giratorio, Onda, Brillo."
+        },
+        "wavyLineWidth": {
+          "label": "Ancho de línea"
+        },
+        "barsVariant": {
+          "label": "Variante",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Acento",
+            "palette": "Paleta",
+            "dancing-palette": "Paleta danzante"
+          }
+        },
+        "barsBarWidth": {
+          "label": "Ancho de barra"
+        },
+        "barsGap": {
+          "label": "Espaciado entre barras"
+        },
+        "circlesVariant": {
+          "label": "Variante",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Acento",
+            "palette": "Paleta",
+            "party": "Fiesta",
+            "bubbles": "Burbujas",
+            "twice": "Doble",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "Variante",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "Sensibilidad"
         }
+      },
+      "menu": {
+        "settings": "Configuración del visualizador"
       }
     },
     "audio-only": {
@@ -1650,10 +2498,17 @@
       },
       "name": "Recuperación de reproducción",
       "settings": {
-        "stall-timeout": "Tiempo de espera por estancamiento",
-        "stall-timeout-description": "Cuánto tiempo puede transcurrir sin que la reproducción avance antes de intentar una recuperación",
-        "max-retries": "Reintentos máximos",
-        "max-retries-description": "Número de intentos de recuperación antes de pasar a la siguiente pista"
+        "stallTimeoutMs": {
+          "label": "Tiempo de espera por inactividad",
+          "description": "Durante cuánto tiempo puede no avanzar la reproducción antes de reiniciarse."
+        },
+        "maxRetries": {
+          "label": "Intentos antes de omitir",
+          "description": "Después de este número de intentos de recuperación, se omitirá la pista; un segundo limpio de reproducción reinicia el contador."
+        },
+        "logToConsole": {
+          "label": "Registrar en la consola"
+        }
       }
     },
     "playlist-search": {
@@ -1684,10 +2539,6 @@
       "description": "Escribe / en el cuadro de búsqueda para ejecutar comandos, con autocompletado para sus argumentos",
       "name": "Comandos de búsqueda",
       "settings": {
-        "open-keybind": "Atajo para abrir",
-        "open-keybind-description": "Acelerador al estilo de Electron, p. ej. CmdOrCtrl+/ o Alt+Space",
-        "open-shortcut": "Abrir el cuadro de búsqueda desde cualquier lugar",
-        "open-shortcut-description": "Abre el cuadro de búsqueda ya en modo comando, como Spotlight. Si lo pulsas de nuevo, se cierra.",
         "openShortcut": {
           "label": "Abrir el cuadro de búsqueda desde cualquier lugar",
           "description": "Abre el cuadro de búsqueda ya en modo comando, como Spotlight. Si lo pulsas de nuevo, se cierra."
@@ -1712,38 +2563,183 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "Incluir pronunciación",
         "includePronunciation": {
-          "label": "Incluir pronunciación"
+          "label": "Incluir pronunciación",
+          "description": "Usa la línea romanizada cuando la letra tenga una."
+        },
+        "maxLength": {
+          "label": "Longitud máxima",
+          "description": "Caracteres que se muestran en la barra de menú; 0 oculta el título."
         }
+      },
+      "name": "Letra en la barra de estado",
+      "description": "Muestra la línea actual de la letra sincronizada en la barra de menú de macOS. Requiere letras sincronizadas.",
+      "menu": {
+        "max-length": "Longitud máxima"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "Descartar ventana emergente multidispositivo",
       "description": "Cierra automáticamente la ventana emergente \"Escuchar en este dispositivo\" que aparece cuando la reproducción se inicia en otro dispositivo."
     },
-    "memory-saver": {
-      "description": "Limpia las cachés de recursos del renderizador mientras la ventana está oculta una vez que superan un umbral",
-      "name": "Ahorro de memoria",
+    "media-controls": {
+      "name": "Controles multimedia",
+      "description": "Controla la reproducción desde los widgets multimedia y las teclas de tu escritorio (MPRIS)."
+    },
+    "tray": {
+      "name": "Icono de la bandeja",
+      "description": "Controles de reproducción y la pista actual en la bandeja del sistema.",
       "settings": {
-        "threshold": "Umbral de caché",
-        "threshold-description": "Limpia las cachés cuando su memoria activa supere este valor mientras la ventana está oculta",
-        "thresholdMB": {
-          "label": "Umbral de caché",
-          "description": "Limpia las cachés cuando su memoria activa supere este valor mientras la ventana está oculta"
+        "closeToTray": {
+          "label": "Cercano a la bandeja",
+          "description": "Cerrar la ventana mantiene la música reproduciéndose en segundo plano."
+        },
+        "clickToToggle": {
+          "label": "Haz clic para mostrar u ocultar la ventana"
+        },
+        "clickPlayPause": {
+          "label": "Haz clic para reproducir o pausar"
+        },
+        "moveToCurrentDesktop": {
+          "label": "Muestra la ventana en el escritorio actual"
+        },
+        "forceWhiteIcons": {
+          "label": "Forzar iconos blancos en la bandeja"
+        },
+        "clickAction": {
+          "label": "Acción al hacer clic",
+          "description": "Qué ocurre al hacer clic en el icono de la bandeja.",
+          "options": {
+            "toggle": "Mostrar u ocultar la ventana",
+            "play-pause": "Reproducir o pausar"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "Acción al hacer clic migrada"
+        },
+        "showAtStartup": {
+          "label": "Muestra la ventana al iniciar",
+          "description": "Desactivado: se inicia oculto en la bandeja (requiere el complemento del icono de la bandeja; de lo contrario, la ventana se muestra como de costumbre)."
+        },
+        "startupMigrated": {
+          "label": "Configuración de inicio migrada"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "Omitir contenido generado por IA",
+      "description": "Omite y oculta las pistas generadas por IA, utilizando palabras clave, tus propias listas y una lista de la comunidad.",
+      "settings": {
+        "hideInPages": {
+          "label": "Ocultar en páginas",
+          "description": "Oculta las pistas marcadas en la búsqueda, la página de inicio, Explorar, la biblioteca y las listas de reproducción."
+        },
+        "reportFeedback": {
+          "label": "Enviar \"No me interesa\" para las recomendaciones",
+          "description": "Envía comentarios permanentes para las tarjetas marcadas en la página de inicio y en Explorar. Es lento, limitado y está desactivado por defecto."
+        },
+        "communityList": {
+          "label": "Usar la lista de la comunidad",
+          "description": "Coincide con la lista descargada de canales y pistas marcados."
+        },
+        "keywords": {
+          "label": "Palabras clave bloqueadas",
+          "description": "Omite las pistas cuyo título o nombre de canal contenga una de estas como palabra completa (por ejemplo, “cover de IA”).",
+          "placeholder": "cover de IA"
+        },
+        "userBlock": {
+          "label": "Canales bloqueados",
+          "description": "IDs de canal (UC…), IDs de pista o nombres exactos de canal que siempre se filtran.",
+          "placeholder": "UC…, ID de pista o nombre de canal"
+        },
+        "userAllow": {
+          "label": "Canales permitidos",
+          "description": "IDs de canal (UC…), un ID de pista o nombres exactos de canal que nunca se filtren. Esto siempre tiene prioridad sobre las listas y las palabras clave.",
+          "placeholder": "UC…, ID de pista o nombre de canal"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "Descargar lista ahora",
+          "description": "Recupera de nuevo la lista de la comunidad."
+        },
+        "clearCache": {
+          "label": "Borrar datos guardados",
+          "description": "Elimina la lista guardada, las coincidencias recientes y el historial de comentarios."
+        },
+        "showRecent": {
+          "label": "Mostrar los elementos filtrados recientemente",
+          "description": "Muestra las coincidencias más recientes, con sus IDs, en la línea de estado de este complemento."
+        },
+        "allowRecent": {
+          "label": "Permitir la coincidencia más reciente",
+          "description": "Agrega la entrada más reciente de «Mostrar los elementos filtrados recientemente» a los canales permitidos y la olvida."
+        },
+        "removeRecent": {
+          "label": "Olvidar la coincidencia más reciente",
+          "description": "Elimina la entrada más reciente de «Mostrar los elementos filtrados recientemente» sin permitirla."
+        }
+      },
+      "status": {
+        "downloading": "Descargando…",
+        "none": "No hay ninguna lista cargada en este momento.",
+        "summary": "Cargado: {{channels}} canales, {{tracks}} pistas (lista con fecha de {{date}}).",
+        "recent-none": "Aún no se ha filtrado nada.",
+        "recent": "Filtrados recientemente ({{count}}): {{entries}}",
+        "recent-unknown": "«{{id}}» no está en la lista de elementos filtrados recientemente.",
+        "recent-allowed": "«{{name}}» ({{id}}) está permitido; no se volverá a filtrar.",
+        "recent-removed": "Olvidar {{name}} ({{id}}) de la lista filtrada recientemente.",
+        "downloaded": "Descargado. {{summary}}",
+        "download-failed": "La descarga falló; se mantuvo la lista antigua (detalles en la consola).",
+        "cache-cleared": "Buzón vaciado. La lista de la comunidad está desactivada hasta que pulses \"Descargar lista ahora\" (o reinicies la app)."
+      }
+    },
+    "audio-track": {
+      "name": "Pista de audio",
+      "description": "Selecciona qué pista de audio de un vídeo se reproduce y cuál se prefiere por defecto.",
+      "settings": {
+        "preferOriginal": {
+          "label": "Preferir el audio original",
+          "description": "Cuando no se seleccione ninguna pista, usa la que no sea una doblaje automático."
+        },
+        "audioTrack": {
+          "label": "Pista de audio"
+        }
+      },
+      "menu": {
+        "label": "Pista de audio…",
+        "automatic": "Automático",
+        "message": "¿Qué pista de audio debe reproducirse?",
+        "prefer-original": "Preferir el audio original"
+      },
+      "toast": {
+        "no-tracks": "Este vídeo solo tiene una pista de audio."
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "Elegir pista de audio…",
+          "description": "Selecciona la pista para el vídeo actual o Automático."
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "Reanudar la reproducción aleatoria",
+      "description": "Vuelve a barajar la cola cuando se reanude la última canción al iniciar.",
+      "settings": {
+        "shuffled": {
+          "label": "La cola se barajó"
+        }
+      }
+    },
+    "needs": {
+      "status": "Requiere {{plugins}}"
     }
   },
   "settings-ui": {
-    "name": "Interfaz de ajustes",
-    "description": "Añade un panel de ajustes dentro de la aplicación, que se abre desde la barra lateral",
     "title": "Ajustes",
     "settings": {
       "show-button": "Mostrar la entrada de ajustes en la barra lateral",
-      "show-button-description": "Desactívalo para mantener limpia la barra lateral; Ajustes sigue estando en Navegación → Abrir ajustes.",
-      "separate-window": "Abrir siempre Ajustes en una ventana separada",
-      "separate-window-description": "Abre la ventana de ajustes independiente, como hace la entrada de la bandeja, en lugar del panel dentro de la aplicación."
+      "separate-window": "Abrir siempre Ajustes en una ventana separada"
     },
     "search-placeholder": "Buscar ajustes",
     "search-results": "Resultados de búsqueda",
@@ -1756,7 +2752,6 @@
     "later": "Más tarde",
     "restart-pill": "reiniciar",
     "restart-pill-hint": "Requiere reinicio",
-    "refresh-options": "Actualizar opciones",
     "move-up": "Subir",
     "move-down": "Bajar",
     "about": {
@@ -1800,23 +2795,62 @@
       },
       "about": {
         "label": "Acerca de"
+      },
+      "performance": {
+        "label": "Rendimiento"
       }
     },
     "groups": {
-      "updates-session": "Actualizaciones y sesión",
-      "startup-language": "Inicio e idioma",
       "interface": "Interfaz",
       "context-menu": "Menú contextual",
-      "window-title": "Ventana",
       "window": "Ventana",
       "system": "Sistema",
       "network": "Red",
       "performance": "Rendimiento",
       "configuration": "Configuración",
-      "updates": "Actualizaciones"
+      "updates": "Actualizaciones",
+      "startup": "Inicio",
+      "language": "Idioma",
+      "access": "Acceso",
+      "https": "HTTPS",
+      "blocklists": "Listas de bloqueo",
+      "automatic-downloads": "Descargas automáticas",
+      "programs": "Programas",
+      "in-the-window": "En la ventana",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "Formato personalizado",
+      "lyrics": "Letras",
+      "site-features": "Características del sitio",
+      "equalizer": "Ecualizador",
+      "advanced": "Avanzado",
+      "filters": "Filtros",
+      "translation": "Traducción",
+      "openai-compatible": "Compatible con OpenAI",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "CLI local",
+      "google-translate": "Traductor de Google",
+      "wavy": "Ondulado",
+      "bars": "Barras",
+      "circles": "Círculos",
+      "experimental": "Experimental",
+      "disco-ball": "Bola de discoteca",
+      "shared-links": "Enlaces compartidos",
+      "mcp": "MCP",
+      "rendering": "Renderizado",
+      "theme": "Tema y colores",
+      "general": "General",
+      "ambilight": "Ambilight",
+      "romanization": "Romanización",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "Scrobbling",
+      "background": "Fondo",
+      "memory": "Memoria"
     },
-    "stepper-decrement": "Disminuir",
-    "stepper-increment": "Aumentar",
     "flags": {
       "warning": "Los flags de funciones son interruptores internos de \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063. Cambiarlos puede romper la reproducción, el diseño o funciones de la cuenta, y no están cubiertos por el soporte. Los reemplazos solo se guardan para los flags que cambies y se pueden eliminar con Deshacer.",
       "search-placeholder": "Buscar flags",
@@ -1863,11 +2897,229 @@
       "theme-preset": "Preajuste",
       "theme-variable-name": "Variable",
       "theme-variable-value": "Valor",
-      "theme-variable-add": "Añadir variable",
-      "performance-mode": "Modo de rendimiento",
-      "performance-mode-desc": "Intercambia algo de fidelidad visual por un renderizado más económico.",
-      "in-process-gpu": "Fusionar el proceso de la GPU con el proceso de la aplicación",
-      "in-process-gpu-desc": "Experimental: ahorra un proceso, pero traslada la memoria de la GPU al proceso principal y puede recurrir al renderizado por software."
+      "theme-variable-add": "Añadir variable"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "Abre la canción que reprodujiste por última vez al iniciar la aplicación."
+      },
+      "startingPage": {
+        "description": "La página que se muestra al iniciar la aplicación, también con la última canción reanudada.",
+        "options": {
+          "Home": "Inicio",
+          "Explore": "Explorar",
+          "New Releases": "Nuevos lanzamientos",
+          "Charts": "Listas de éxitos",
+          "Moods & Genres": "Estados de ánimo y géneros",
+          "Library": "Biblioteca",
+          "Playlists": "Listas de reproducción",
+          "Songs": "Canciones",
+          "Albums": "Álbumes",
+          "Artists": "Artistas",
+          "Subscribed Artists": "Artistas suscritos",
+          "Uploads": "Cargas",
+          "Uploaded Playlists": "Listas de reproducción cargadas",
+          "Uploaded Songs": "Canciones cargadas",
+          "Uploaded Albums": "Álbumes cargados",
+          "Uploaded Artists": "Artistas cargados",
+          "Mixed for you": "Mezclado para ti"
+        }
+      },
+      "autoUpdates": {
+        "description": "Te avisa cuando sale una nueva versión."
+      },
+      "hideMenu": {
+        "description": "Presiona Alt para mostrarlo."
+      },
+      "appVisible": {
+        "label": "Mostrar la ventana al iniciar",
+        "description": "Desactivado: se inicia oculto en la bandeja (requiere el complemento del icono de la bandeja; de lo contrario, la ventana se muestra como de costumbre)."
+      },
+      "disableHardwareAcceleration": {
+        "description": "Prueba esto si el vídeo o las animaciones parpadean o si la ventana permanece en negro."
+      },
+      "proxy": {
+        "description": "Para los proxies que requieren un nombre de usuario y una contraseña, utiliza el complemento de Proxy."
+      },
+      "enabled": {
+        "label": "Habilitar el servidor de la API",
+        "description": "Permite que otras aplicaciones controlen la reproducción y lean la canción actual a través de HTTP y WebSocket."
+      },
+      "hostname": {
+        "description": "127.0.0.1 solo acepta conexiones desde este ordenador; 0.0.0.0 también desde tu red."
+      },
+      "authorizedClients": {
+        "label": "Clientes autorizados",
+        "description": "Identificadores de cliente que pueden usar la API. Elimina uno para revocar el permiso."
+      },
+      "secret": {
+        "label": "Secreto del token",
+        "description": "Firma los tokens de acceso; cambiarlo cierra la sesión de todos los clientes. Se genera cuando está vacío."
+      },
+      "certPath": {
+        "placeholder": "/ruta/a/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/ruta/a/key.pem"
+      },
+      "playerBar": {
+        "label": "Barra de reproducción",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 está probando una nueva barra de reproducción con algunos usuarios. La que no eligió para ti funciona, pero sin botones de «Me gusta»: solo los envía para la opción que eligió.",
+        "options": {
+          "": "Opción del sitio",
+          "classic": "Clásica",
+          "new": "Nueva"
+        }
+      },
+      "siteFlags": {
+        "label": "Sobrescrituras de la bandera de características",
+        "description": "Una bandera por entrada, en formato nombre=valor. Los valores conservan su tipo: true o false, un número, texto o JSON para objetos y listas. Los nombres desconocidos no hacen nada.",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "La versión beta recibe la compilación en curso desde master; la estable recibe lanzamientos versionados."
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "Convierte los enlaces de music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com de nuevo en enlaces normales."
+      },
+      "stripSIFromSharedLinks": {
+        "description": "Elimina el parámetro de seguimiento de YTM de los enlaces copiados mediante el diálogo de compartir."
+      },
+      "forceSmtc": {
+        "description": "Reemplaza la sesión multimedia de Chromium con los controles nativos de transporte multimedia del sistema."
+      },
+      "useYtmIcons": {
+        "description": "La ventana, el área de notificación y los gráficos de Acerca de usan el logotipo de YTM en lugar del de Pear Desktop."
+      },
+      "hideDislikeButton": {
+        "description": "Solo la barra del reproductor antiguo tiene una opción para ocultarla."
+      },
+      "hideVideoCaptions": {
+        "description": "Oculte el botón de subtítulos del reproductor; los subtítulos ya activos siguen mostrándose."
+      },
+      "overrideUserAgent": {
+        "description": "Indica a \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 que esto es Chrome y no una aplicación Electron. El inicio de sesión de Google siempre ve la aplicación como es."
+      },
+      "flags": {
+        "label": "Interfaz más ligera de \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+        "description": "Desactiva los gráficos más pesados, los efectos de movimiento y las funciones de renderizado de listas de \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063. Tus propias banderas de configuración siguen teniendo prioridad."
+      },
+      "css": {
+        "label": "Desactivar animaciones y desenfoque de fondo",
+        "description": "Inyecta una hoja de estilos que colapsa las animaciones y transiciones y desactiva el desenfoque de fondo en toda la interfaz."
+      },
+      "animations": {
+        "label": "Reducir el trabajo de animación en el hilo principal",
+        "description": "Termina las animaciones de diseño que \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 ejecuta en el hilo principal tan pronto como comienzan."
+      },
+      "plugins": {
+        "label": "Omitir complementos visuales pesados",
+        "description": "No inicia la parte del renderizador del modo ambiental, la barra de navegación con desenfoque ni el visualizador. Sus ajustes se conservan."
+      },
+      "showButton": {
+        "description": "Desactívalo para mantener limpia la barra lateral; la configuración sigue estando en Opciones › Configuración y en Ctrl/Cmd+,."
+      },
+      "separateWindow": {
+        "description": "Abre la ventana de configuración independiente en lugar del panel dentro de la aplicación."
+      },
+      "removeBackdropBlur": {
+        "label": "Eliminar el desenfoque de fondo de la configuración",
+        "description": "Desactiva el desenfoque detrás del panel de configuración de la aplicación mientras está abierto. Otros efectos de desenfoque de la aplicación siguen funcionando."
+      },
+      "restartOnConfigChanges": {
+        "description": "Aplica todos los cambios de configuración a la vez reiniciando la aplicación en lugar de esperar a que lo hagas tú."
+      },
+      "visualQuality": {
+        "label": "Limitar efectos visuales",
+        "description": "Limita el resplandor ambiental a 15 fps con una muestra más pequeña, y el visualizador a 30 fps. Los elementos visuales permanecen, pero con menos detalle."
+      },
+      "lightAdblock": {
+        "label": "Bloqueo ligero de anuncios",
+        "description": "Mantiene el bloqueo de red de «No rastrear», pero omite el ocultado de sus elementos cosméticos, que supervisa el DOM de la página."
+      },
+      "disableHeavyObservers": {
+        "label": "Omitir supervisores de DOM en segundo plano",
+        "description": "Desactiva los supervisores siempre activos que utiliza la limpieza de enlaces del diálogo de compartir, el mantenimiento de la sesión del aviso de inactividad, las entradas ocultas del menú contextual, el cierre automático de los mensajes emergentes y el cierre del cuadro emergente multidispositivo; estas funciones dejan de funcionar mientras esté activado. La reproducción en segundo plano mantiene su protección en cualquier caso."
+      },
+      "backgroundThrottle": {
+        "label": "Reducir rendimiento cuando esté oculta",
+        "description": "Ralentiza los temporizadores y los fotogramas de animación de la página mientras la ventana esté oculta o minimizada. Las integraciones en segundo plano se actualizan con menos frecuencia."
+      },
+      "ecoPolling": {
+        "label": "Sondeo relajado",
+        "description": "Comprueba el silencio, la desviación del fundido cruzado, el estado de la reproducción y las colas de la página con menos frecuencia. Los cambios pueden tardar un poco más en aplicarse."
+      },
+      "noLiveThemeWatch": {
+        "label": "Cargar temas solo al iniciar",
+        "description": "Deja de supervisar la carpeta de temas en busca de modificaciones; los cambios de tema se aplican en el siguiente inicio o después de seleccionar un tema."
+      },
+      "aggressiveMemoryRelease": {
+        "label": "Liberar memoria al minimizar",
+        "description": "Libera las cachés de imágenes y fuentes decodificadas de la página cuando la ventana se minimiza, no solo cuando se oculta en la bandeja del sistema."
+      },
+      "lowMemory": {
+        "label": "Fundido cruzado de bajo consumo de memoria",
+        "description": "No almacena en búfer la siguiente pista en memoria; en su lugar, el fundido cruzado transmite su parte final. Puede producirse un entrecorte durante la transición."
+      }
+    },
+    "sections-label": "Secciones de configuración",
+    "show-config": "Mostrar config.json",
+    "restart-plugin-hint": "La activación o desactivación se aplicará tras reiniciar",
+    "error-pill": "error",
+    "configure": "Configurar {{name}}",
+    "enable": "Activar {{name}}",
+    "add": "Añadir",
+    "remove": "Eliminar {{item}}",
+    "entry": "entrada {{number}}",
+    "decrease": "Disminuir {{label}}",
+    "increase": "Aumentar {{label}}",
+    "shortcut-recording": "Pulsa teclas…",
+    "shortcut-unset": "No configurado",
+    "shortcut-hint": "Haz clic y luego pulsa una combinación de teclas. Retroceso borra, Escape cancela.",
+    "open": "Configuración de Pear Desktop",
+    "open-hint": "Configuración de Pear Desktop (Ctrl+,)",
+    "api-server-status": "Escuchando en {{address}} · Documentación de la API en {{address}}/swagger",
+    "blocks": {
+      "tray": "Bandeja",
+      "title-bar": "Barra de título",
+      "api-server": "Servidor de la API",
+      "updates": "Actualizaciones",
+      "configuration": "Configuración",
+      "settings-menu": "Menú de ajustes"
+    },
+    "toggle-devtools": "Activar/desactivar las herramientas de desarrollador",
+    "language-sync": {
+      "label": "Sincronizar idioma",
+      "from": "Desde \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
+      "to": "A \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
+    },
+    "themes": {
+      "description": "Los temas son carpetas en el directorio de temas, cada una con un manifiesto theme.json. Elige uno aquí o en Opciones › Tema.",
+      "empty": "Aún no hay carpetas de temas. Crea una en la carpeta de temas o importa un archivo CSS.",
+      "js-blocked": "El script de este tema está bloqueado hasta que lo permitas. Los scripts de los temas se ejecutan con acceso completo a la aplicación.",
+      "allow": "Permitir script",
+      "declined": "No se permitió el script del tema.",
+      "author": "por {{author}}",
+      "no-variables": "La paleta de este tema no tiene variables para editar."
+    },
+    "plugin-categories": {
+      "playback": "Reproducción",
+      "audio": "Audio",
+      "interface": "Interfaz",
+      "lyrics": "Letras",
+      "integrations": "Integraciones",
+      "system": "Sistema",
+      "other": "Otros"
+    },
+    "boot-failed": {
+      "title": "No se pudieron cargar la configuración",
+      "message": "La ventana de configuración no se pudo iniciar: {{error}}",
+      "reload": "Recargar"
+    },
+    "audio-device": {
+      "system-default": "Predeterminado del sistema",
+      "unnamed": "Salida {{number}}",
+      "refresh": "Actualizar dispositivos"
     }
   }
 }

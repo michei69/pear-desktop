@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "Dështoi në ekzekutimin e plugin-it {{pluginName}}::{{contextName}}",
-        "executed-at-ms": "Shtojca {{pluginName}}::{{contextName}} u ekzekutua në {{ms}}ms",
-        "initialize-failed": "Dështoi ekzekutimi i plugin-it \"{{pluginName}}\"",
-        "load-all": "Duke ngarkuar të gjithe plugins",
-        "load-failed": "Dështoi në ngarkimin e plugin-it \"{{pluginName}}\"",
-        "loaded": "Plugin \"{{pluginName}}\" u ngarkua",
-        "unload-failed": "Shkarkimi i plugin-it \"{{pluginName}}\" dështoi",
-        "unloaded": "Plugin \"{{pluginName}}\" u shkarkua"
-      }
-    }
-  },
   "language": {
     "code": "sq",
     "local-name": "Shqip",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "Ngarkimi përfundoi. DevTools u hap."
-      },
-      "i18n": {
-        "loaded": "i18n i ngarkuar"
-      },
-      "second-instance": {
-        "receive-command": "U mor komanda mbi protokollin: \"{{command}}\""
-      },
-      "theme": {
-        "css-file-not-found": "Skedari CSS \"{{cssFile}}\" nuk ekziston, duke u injoruar"
-      },
       "unresponsive": {
         "details": "Gabim i Papërgjigjes!\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "Duke pastruar memorien e përkohshme të aplikacionit"
-      },
-      "window": {
-        "tried-to-render-offscreen": "Dritarja u përpoq të renderohej jashtë ekranit, windowSize={{windowSize}}, displaySize={{displaySize}}, position={{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "Më vonë",
           "restart-now": "Rinisni Tani"
-        },
-        "detail": "\"{{pluginName}}\" kërkon një restart që të hyjë në fuqi",
-        "message": "\"{{pluginName}}\" kerkon restart",
-        "title": "Kërkohet Rinisja"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "Na vjen keq për shqetësimin! Ju lutemi zgjidhni çfarë të bëhet:",
         "message": "Aplikacioni nuk përgjigjet",
-        "title": "Dritarja nuk përgjigjet",
-        "details": "Arsyeja: {{error}}"
+        "title": "Dritarja nuk përgjigjet"
       },
       "update-available": {
         "buttons": {
           "disable": "Çaktivizo përditësimet",
-          "download": "Shkarko",
-          "ok": "Mirë"
+          "ok": "Mirë",
+          "install": "Shkarko dhe instalo",
+          "release": "Shiko publikimin"
         },
         "detail": "Një version i ri është i gatshëm dhe mund të shkarkohet në {{downloadLink}}",
         "message": "Një version i ri është i gatshëm",
@@ -98,6 +63,24 @@
         "detail": "Kthimi mund të rivendosë disa cilësime: kalimi nga një version më i ri në një më të vjetër nuk ekzekuton migrime dhe mund t'i lërë cilësimet më të reja të palexueshme.",
         "confirm": "Kalo në stabil",
         "cancel": "Anulo"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "Rimëkëput tani",
+          "later": "Më vonë"
+        },
+        "title": "Përditësimi u shkarkua",
+        "message": "Versioni {{version}} u shkarkua.",
+        "detail": "Rimëkëput aplikacionin për të instaluar përditësimin."
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "OK",
+          "release": "Shiko publikimin"
+        },
+        "title": "Shkarkimi i përditësimit dështoi",
+        "message": "Përditësimi nuk mund të shkarkohej.",
+        "detail": "Mund ta shkarkosh përditësimin manualisht nga faqja e publikimeve e GitHub-it."
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "Kthehu",
           "go-forward": "Përpara",
           "quit": "Dil",
-          "restart": "Rinis Aplikacionin",
-          "open-settings": "Hap cilësimet"
+          "restart": "Rinis Aplikacionin"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "Cakto proxy-në",
                 "prompt": {
-                  "label": "Vendos adresen e proxy-it: (bosh per çaktivizim)",
-                  "placeholder": "Shembull: SOCKS5://127.0.0.1:9999",
-                  "title": "Vendos proxy-in"
+                  "placeholder": "Shembull: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "Aktivizo/Çaktivizo DevTools",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "Gjithmonë në krye",
-          "auto-update": "Përditësim Automatik",
           "hide-menu": {
-            "dialog": {
-              "message": "Menu-ja do të fshihet në nisjen tjetër, përdor [Alt] për ta shfaqur (ose [`] nëse jeni në menu-në)",
-              "title": "Fshehja e menu-së është aktivizuar"
-            },
             "label": "Fshih menu-në"
           },
           "language": {
-            "dialog": {
-              "message": "Gjuha do të ndryshojë pas rinisjes",
-              "title": "Gjuha u ndryshua"
-            },
-            "label": "Gjuhë",
-            "submenu": {
-              "to-help-translate": "Dëshironi të ndihmoni me përkthimin? Kilkoni këtu",
-              "sync": {
-                "label": "Sinkronizo gjuhën",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Nga \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Në \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "Gjuha nuk u ndryshua",
-                    "message": "Gjuha ose lokalizimi nuk ekziston ende në aplikacion."
-                  }
-                }
-              }
-            }
+            "label": "Gjuhë"
           },
           "resume-on-start": "Vazhdo këngën e fundit kur aplikacioni fillon",
           "single-instance-lock": "Kyçja e një instance të vetme",
@@ -175,24 +130,11 @@
             "label": "Faqe fillimi",
             "unset": "Çpërcakto"
           },
-          "tray": {
-            "label": "Zona e sistemit",
-            "submenu": {
-              "disabled": "E çaktivizuar",
-              "enabled-and-hide-app": "Aktivizuar dhe fshih dritaren",
-              "enabled-and-show-app": "Aktivizuar dhe shfaq dritaren",
-              "play-pause-on-click": "Luaj/Pezo me klikim",
-              "move-to-current-desktop": "Zhvendose në desktopin virtual aktual kur shfaqet",
-              "force-white-icons": "Detyro përdorimin e ikonave të bardha"
-            }
-          },
           "visual-tweaks": {
-            "label": "Ndryshime vizuale",
             "submenu": {
               "custom-window-title": {
                 "label": "Titull i personalizuar i dritares",
                 "prompt": {
-                  "label": "Fut titullin e personalizuar të dritares: (lëre bosh për çaktivizim)",
                   "placeholder": "Shembull: {{applicationName}}"
                 }
               },
@@ -205,14 +147,6 @@
               },
               "remove-upgrade-button": "Hiq butonin e përmirësimit",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Anulo",
-                    "remove": "Hiq"
-                  },
-                  "remove-theme": "A jeni të sigurt që doni ta hiqni temën e personalizuar?",
-                  "remove-theme-message": "Kjo do të heqë temën e personalizuar"
-                },
                 "label": "Tema",
                 "submenu": {
                   "import-css-file": "Importo skedar CSS të personalizuar",
@@ -221,7 +155,6 @@
                     "label": "Ngjyrat"
                   },
                   "presets": {
-                    "label": "Paravendosje",
                     "default": "Parazgjedhur",
                     "custom": "I personalizuar"
                   },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "Përditësimet",
-            "check": "Kontrollo për përditësime",
             "auto-update": "Kontrollo automatikisht për përditësime",
             "channel": {
               "label": "Kanali i përditësimit",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "Lidhje të ndara",
             "submenu": {
               "strip-music": "Hiq 'music.'",
               "strip-si": "Hiq '&si='"
             }
-          }
+          },
+          "keep-shuffle": "Vazhdo përzgjedhjen e rastësishme",
+          "settings": "Cilësimet"
         }
       },
       "plugins": {
-        "enabled": "Aktivizuar",
-        "label": "Plugins",
-        "new": "E RE"
+        "label": "Plugins"
       },
       "view": {
         "label": "Shiko",
@@ -282,7 +212,8 @@
       "like": "Pëlqe",
       "dislike": "Nuk pëlqej",
       "unlike": "Hiq pëlqimin",
-      "undislike": "Hiq mospëlqimin"
+      "undislike": "Hiq mospëlqimin",
+      "hide": "Fshi dritaren"
     },
     "themes": {
       "consent": {
@@ -292,28 +223,26 @@
         "allow": "Ekzekuto këtë temë",
         "cancel": "Anulo"
       }
+    },
+    "error-page": {
+      "message": "Nuk mund të ngarkohet {{applicationName}}… A është ndërprerë interneti?",
+      "retry": "Përpiqu sërish"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Nëse luan një reklamë, e hesht zërin dhe e vendos shpejtësinë e luajtjes në 16x",
-      "name": "Përshpejtimi i reklamave"
-    },
     "album-actions": {
       "description": "Shton butonat \"Nuk më pëlqen\", \"Nuk e pëlqej\", \"Pëlqej\" dhe \"E pëlqej\" për t'i zbatuar këto në të gjitha këngët në një playlist ose album",
-      "name": "Veprimet e albumit"
+      "name": "Veprimet e albumit",
+      "like": "Pëlqej të gjitha",
+      "unlike": "Hiq të gjitha pëlqimet",
+      "dislike": "Mos pëlqej të gjitha",
+      "undislike": "Hiq të gjitha mospëlqimet",
+      "progress": "{{action}} ({{pending}} nga {{total}})",
+      "loading": "Po ngarkohet lista e plotë… ({{loaded}} këngë)",
+      "too-long": "Lista është tepër e gjatë për të u ngarkuar plotësisht. Rrotulloju deri në fund dhe provo sërish."
     },
     "album-color-theme": {
       "description": "Aplikon një temë dinamike dhe efekte vizuale bazuar në paletën e ngjyrave të albumit",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "Raporti i përzierjes së ngjyrave",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "Aktivizo tematizimin e shiritit"
-      },
       "name": "Tema e ngjyrave të albumit",
       "settings": {
         "ratio": {
@@ -322,62 +251,124 @@
         "enableSeekbar": {
           "label": "Aktivizo tematizimin e shiritit"
         }
+      },
+      "menu": {
+        "open": "Temë ngjyrash e albumit…"
       }
     },
     "ambient-mode": {
       "description": "Aplikon një efekt ndriçimi duke hedhur ngjyra të buta nga videoja, në sfondin e ekranit tuaj",
+      "name": "Modaliteti Ambient",
       "menu": {
-        "blur-amount": {
-          "label": "Sasia e turbullimit",
-          "submenu": {
-            "pixels": "{{blurAmount}} pikselë"
-          }
-        },
-        "buffer": {
-          "label": "Bufer",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "Opaciteti",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "Cilësimet e mënyrës ambientale"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "Lëvizja e butë",
+          "description": "Sa kohë i duhet shkëlqimit për të ndjekur videon."
         },
         "quality": {
-          "label": "Kualiteti",
-          "submenu": {
-            "pixels": "{{quality}} pikselë"
-          }
+          "label": "Cilësia"
         },
         "size": {
-          "label": "Madhësia",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "Madhësia"
+        },
+        "buffer": {
+          "label": "Shpejtësia e kuadrove"
+        },
+        "opacity": {
+          "label": "Opaciteti"
+        },
+        "blur": {
+          "label": "Të turbullta"
+        },
+        "fullscreen": {
+          "label": "Plotëso dritaren",
+          "description": "Lëre shkëlqimin e videos të mbulojë të gjithë faqen e riprodhuesit."
+        },
+        "extendSidebar": {
+          "label": "Zgjero përtej panelit anësor",
+          "description": "Lëre shkëlqimin të shtrihet nën panelin anësor në vend që të jetë pranë tij, duke hequr sfondin e tij."
+        },
+        "style": {
+          "label": "Stili",
+          "description": "Zgjidh mënyrën se si vizatohet drita ambientale.",
+          "options": {
+            "standard": "Standard",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "Tranzicion i lëmuar",
-          "submenu": {
-            "during": "Gjatë {{interpolationTime}} s"
+        "barDetection": {
+          "label": "Shmang barret e zeza",
+          "description": "Harkon barret e zeza të letterbox-it dhe pillarbox-it gjatë vizatimit të ambilight-it."
+        },
+        "brightness": {
+          "label": "Ndriçimi"
+        },
+        "contrast": {
+          "label": "Kontrasti"
+        },
+        "saturation": {
+          "label": "Ngopja"
+        },
+        "theme": {
+          "label": "Temë",
+          "description": "Njoma e përzier mbi ambilight për ta mbajtur faqen të lexueshme.",
+          "options": {
+            "auto": "Automatik",
+            "light": "E lehtë",
+            "dark": "E errët"
           }
         },
-        "use-fullscreen": {
-          "label": "Duke përdorur ekranin e plotë"
+        "dimming": {
+          "label": "Zbehja",
+          "description": "Sa fort mbulon njoma e temës ambilight-un."
+        },
+        "fadeStart": {
+          "label": "Fillimi i zbehjes",
+          "description": "Ku fillon të zbehet ambilight-u drejt skajeve të faqes (100%: pa zbehje)."
+        },
+        "fadeCurve": {
+          "label": "Kurba e zbehjes",
+          "description": "Forma e zbehjes drejt skajeve të faqes."
+        },
+        "fadeIn": {
+          "label": "Koha e hyrjes"
+        },
+        "sync": {
+          "label": "Sinkronizimi",
+          "description": "I dekoduar: një timer. Shfaqja: rizgavja e ekranit. Videoja: thirrjet e kornizave të vetë videos.",
+          "options": {
+            "decoded": "I dekoduar",
+            "display": "Shfaqje",
+            "video": "Video"
+          }
+        },
+        "energySaver": {
+          "label": "Kursej energji me videot statike",
+          "description": "Harkon rishqisjet kur kuadri i videos nuk ndryshon."
         }
-      },
-      "name": "Modaliteti Ambient"
+      }
     },
     "amuse": {
       "description": "Shton mbështetje për {{applicationName}} te widget-i \"Now Playing\" i Amuse nga 6K Labs",
       "name": "Amuse",
       "response": {
         "query": "Serveri API i Amuse është në punë. Përdor GET /query për të marrë informacionin e këngës."
+      },
+      "settings": {
+        "port": {
+          "label": "Portë",
+          "description": "Amuse pret 9863."
+        },
+        "hostname": {
+          "label": "Adresa për të dëgjuar",
+          "description": "127.0.0.1 e kufizon atë në këtë kompjuter. Bosh ose 0.0.0.0 dëgjon në çdo adresë, siç bënte pear-desktop.",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "api-server": {
-      "description": "Shton një server API për të kontrolluar luajtësin",
       "dialog": {
         "request": {
           "buttons": {
@@ -385,7 +376,8 @@
             "deny": "Refuzo"
           },
           "message": "Të lejohet {{ID}} ({{origin}}) të ketë akses në API?",
-          "title": "Kërkesë autorizimi API"
+          "title": "Kërkesë autorizimi API",
+          "detail": "Mund ta revokosh qasjen në cilësimet e serverit API."
         }
       },
       "menu": {
@@ -404,17 +396,14 @@
           "label": "Emri i hostit"
         },
         "https": {
-          "label": "HTTPS dhe Certifikatat",
           "submenu": {
             "cert": {
-              "dialogTitle": "Zgjidh skedarin e certifikatës HTTPS",
               "label": "Skedari i certifikatës (.crt/.pem)"
             },
             "enable-https": {
               "label": "Aktivizo HTTPS"
             },
             "key": {
-              "dialogTitle": "Zgjidh skedarin e çelësit privat HTTPS",
               "label": "Skedari i çelësit privat (.key/.pem)"
             }
           }
@@ -426,83 +415,88 @@
           "label": "Server MCP",
           "description": "Ofron API-n v2 si mjete MCP në /mcp. Përdor të njëjtin autorizim si pjesa tjetër e API-së."
         }
-      },
-      "name": "Serveri API [Beta]",
-      "prompt": {
-        "hostname": {
-          "label": "Shkruaj emrin e hostit (si 0.0.0.0) për serverin API:",
-          "title": "Emri i hostit"
-        },
-        "port": {
-          "label": "Shkruaj portën për serverin API:",
-          "title": "Porta"
-        }
-      },
-      "settings": {
-        "choose-file": "Zgjidh skedar…"
       }
-    },
-    "adblocker": {
-      "description": "Blloko të gjitha reklamat dhe gjurmimin menjëherë",
-      "menu": {
-        "blocker": "Bllokuesi"
-      },
-      "name": "Bllokuesi i Reklamave"
     },
     "audio-compressor": {
       "description": "Apliko kompresim në audio (ul volumin e pjesëve më të larta të sinjalit dhe rrit volumin e pjesëve më të ulëta)",
       "name": "Kompresori i Audios",
       "menu": {
-        "auto-track-gain": "Fitim automatik i këngës (përforco këngët e qeta)",
-        "maximum-gain": {
-          "label": "Fitimi maksimal"
+        "auto-track-gain": "Fitim automatik i këngës (përforco këngët e qeta)"
+      },
+      "settings": {
+        "threshold": {
+          "label": "Prag"
+        },
+        "ratio": {
+          "label": "Raport"
+        },
+        "knee": {
+          "label": "Shtyllë"
+        },
+        "attack": {
+          "label": "Sulm"
+        },
+        "release": {
+          "label": "Çlirim"
+        },
+        "autoTrackGain": {
+          "label": "Barazoji intensitetin e gjallesës së pistës",
+          "description": "Rrit këngët e qeta sipas nivelit të gjallesës që YTM raporton për to pas kompresimit."
+        },
+        "maxTrackGainDb": {
+          "label": "Rritja maksimale",
+          "description": "Mos e rrit kurrë një këngë më shumë se kjo."
         }
       }
     },
     "auth-proxy-adapter": {
       "description": "Mbështetje për përdorimin e shërbimeve të proxy-t të vërtetimit",
-      "menu": {
-        "disable": "Çaktivizo Përshtatësin e Proxy-t",
-        "enable": "Aktivizo Përshtatësin e Proxy-t",
-        "hostname": {
-          "label": "Emri i hostit"
-        },
-        "port": {
-          "label": "Porta"
-        }
-      },
       "name": "Përshtatësi i Proxy-t të Vërtetimit",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "Adresa e proksit",
+          "description": "http://, https://, socks4:// ose socks5://. Kredencialet mund të jenë gjithashtu pjesë e adresës.",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "Emër përdoruesi"
+        },
+        "password": {
+          "label": "Fjalëkalim"
+        },
+        "bypass": {
+          "label": "Listë përshkimi",
+          "description": "Hostë të ndarë me koma që lidhen drejtpërdrejt. <local> do të thotë emra hostesh të zakonshëm, si localhost.",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "label": "Shkruaj emrin e hostit për serverin lokal të proxy-t (kërkon rinisje):",
-          "title": "Emri i hostit të Proxy-t"
+          "label": "Adresë adapteri",
+          "description": "Chromium nuk mund të hyjë në proxy-t SOCKS, prandaj Pear Desktop ekzekuton një adapter lokal që e bën këtë. Këtu ai dëgjon lidhjet."
         },
         "port": {
-          "label": "Shkruaj portën për serverin lokal të proxy-t (kërkon rinisje):",
-          "title": "Porta e Proxy-t"
+          "label": "Portë adapteri",
+          "description": "0 zgjedh një portë të lirë."
         }
       }
     },
     "blur-nav-bar": {
       "description": "E bën shiritin e navigimit transparent dhe të turbullt",
-      "name": "Turbullimi i Shiritit të Navigimit"
-    },
-    "bypass-age-restrictions": {
-      "description": "Anashkalo verifikimin e moshës së Luajtësit të Muzikës",
-      "name": "Anashkalo Kufizimet e Moshës"
+      "name": "Turbullimi i Shiritit të Navigimit",
+      "settings": {
+        "blur": {
+          "label": "Rrezja e turbullimit"
+        },
+        "opacity": {
+          "label": "Opaciteti i sfondit"
+        }
+      }
     },
     "captions-selector": {
       "description": "Zgjedhësi i titrave për gjurmët audio të {{applicationName}}",
-      "menu": {
-        "autoload": "Zgjidh automatikisht titrat e fundit të përdorur",
-        "disable-captions": "Pa titra si parazgjedhje"
-      },
       "name": "Zgjedhësi i Titrave",
       "prompt": {
         "selector": {
-          "label": "Gjuha aktuale e titrave: {{language}}",
-          "none": "Asnjë",
-          "title": "Zgjidh gjuhën e titrave"
+          "none": "Asnjë"
         }
       },
       "templates": {
@@ -515,69 +509,71 @@
       },
       "settings": {
         "autoload": {
-          "label": "Zgjidh automatikisht titrat e fundit të përdorur"
+          "label": "Zgjidh automatikisht titrat e fundit të përdorur",
+          "description": "Aktivizon gjuhën e parapëlqyer për çdo pistë që e ka."
         },
         "disableCaptions": {
           "label": "Pa titra si parazgjedhje"
+        },
+        "lastCaptionsCode": {
+          "label": "Gjuhë e parapëlqyer",
+          "description": "Kodi i gjuhës, që mbahet mend kur zgjidhni titrat.",
+          "placeholder": "en"
         }
-      }
+      },
+      "menu": {
+        "settings": "Cilësimet e titrave"
+      },
+      "heading": "Titra"
     },
     "clock": {
       "description": "Shto një orë në shiritin e navigimit",
-      "menu": {
-        "format": {
-          "24-hour-format": "Formati 24-Orësh",
-          "display-seconds": "Shfaq Sekondat",
-          "label": "Formati"
-        }
-      },
       "name": "Ora",
       "settings": {
-        "hour-12": "Përdor formatin 12-orësh",
         "displaySeconds": {
           "label": "Shfaq Sekondat"
         },
         "hour12": {
           "label": "Përdor formatin 12-orësh"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "Aktivizo sekondat",
+        "toggle-24-hour-format": "Këpusni formatin 24-orësh"
       }
-    },
-    "compact-sidebar": {
-      "description": "Vendos gjithmonë shiritin anësor në modalitetin kompakt",
-      "name": "Shiriti Anësor Kompakt"
     },
     "crossfade": {
       "description": "Kryqëzim midis këngëve",
-      "menu": {
-        "advanced": "E avancuar"
-      },
       "name": "Kryqëzimi [Beta]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "Kohëzgjatja e hyrjes (ms)",
-            "fade-out-duration": "Kohëzgjatja e daljes (ms)",
-            "fade-scaling": {
-              "label": "Shkallëzimi i zbehjes",
-              "linear": "Lineare",
-              "logarithmic": "Logaritmik",
-              "equal-power": "Fuqi e barabartë"
-            },
-            "seconds-before-end": "Kryqëzo N sekonda para fundit"
-          },
-          "title": "Opsionet e kryqëzimit"
-        }
+      "menu": {
+        "options": "Opsionet e kalimit të gradual"
       },
       "settings": {
-        "fade-in": "Zbehje në hyrje",
-        "fade-out": "Zbehje në dalje",
-        "seconds-before-end": "Nis përpara fundit",
-        "fade-scaling": "Shkallëzimi i zbehjes",
-        "scaling": {
-          "linear": "Lineare",
-          "logarithmic": "Logaritmik"
+        "fadeInDuration": {
+          "label": "Hyrje graduale"
         },
-        "seconds-before-end-description": "Sekondat përpara fundit të një kënge kur fillon kalimi gradual drejt këngës tjetër"
+        "fadeOutDuration": {
+          "label": "Dalje graduale"
+        },
+        "secondsBeforeEnd": {
+          "label": "Kaloni te pista tjetër",
+          "description": "Sekonda para fundit; kalimi te pista tjetër bëhet aty."
+        },
+        "fadeScaling": {
+          "label": "Kurbë e kalimit gradual",
+          "options": {
+            "linear": "Lineare",
+            "logarithmic": "Logaritmike (tingëllon njësoj)",
+            "equalPower": "Fuqi e barabartë (pa rënie ndërmjet pistave)"
+          }
+        },
+        "dynamicRange": {
+          "label": "Interval logaritmik"
+        },
+        "streamUrlOnly": {
+          "label": "Përdorni gjithmonë URL-në e transmetimit",
+          "description": "Mos shkarkoni kurrë një pistë të plotë në memorie. Në vend të kësaj, shfletuesi e transmeton. Vlen për pistat e sapo ngarkuara."
+        }
       }
     },
     "custom-output-device": {
@@ -588,8 +584,25 @@
       "name": "Pajisja Dalëse e Personalizuar",
       "prompt": {
         "device-selector": {
-          "label": "Zgjidh pajisjen dalëse mediatike që do të përdoret",
           "title": "Zgjidh Pajisjen Dalëse"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "Zgjedhësi i pajisjes në shiritin e riprodhuesit"
+        },
+        "output": {
+          "label": "Pajisja e daljes",
+          "description": "Emri i pajisjes; zgjidhni një nga butoni i altoparlantëve në shiritin e riprodhuesit. Nëse lihet bosh, përdoret parazgjedhja e sistemit.",
+          "placeholder": "Parazgjedhja e sistemit"
+        }
+      },
+      "system-default": "Parazgjedhja e sistemit",
+      "unnamed-output": "Dalja {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "Zgjidhni pajisjen e daljes…",
+          "description": "Hap listën e pajisjeve nga shiriti i riprodhuesit."
         }
       }
     },
@@ -601,27 +614,20 @@
       "name": "Çaktivizo Luajtjen Automatike",
       "settings": {
         "applyOnce": {
-          "label": "Zbatohet vetëm në nisje"
+          "label": "Zbatohet vetëm në nisje",
+          "description": "Ndal vetëm këngën e parë pasi të nisë aplikacioni, pastaj vazhdo riprodhimin normalisht."
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "U përpoq të lidhej me një lidhje aktive",
         "connected": "U lidh me Discord",
         "disconnected": "U shkëput nga Discord"
       },
       "description": "Tregoju miqve të tu çfarë po dëgjon me Rich Presence",
       "menu": {
-        "auto-reconnect": "Rilidhje automatike",
         "clear-activity": "Pastro aktivitetin",
-        "clear-activity-after-timeout": "Pastro aktivitetin pas skadimit të kohës",
-        "connected": "I lidhur",
-        "disconnected": "I shkëputur",
-        "hide-duration-left": "Fshih kohëzgjatjen e mbetur",
-        "hide-github-button": "Fshih butonin e lidhjes GitHub",
         "play-on-application": "Luaj në {{applicationName}}",
-        "set-inactivity-timeout": "Vendos kohën e pasivitetit",
         "set-status-display-type": {
           "label": "Teksti i statusit",
           "submenu": {
@@ -632,12 +638,6 @@
         }
       },
       "name": "Prania e Pasurisë së Discord",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "Shkruaj kohën e pasivitetit në sekonda:",
-          "title": "Vendos kohën e pasivitetit"
-        }
-      },
       "settings": {
         "auto-reconnect": "Rilidhje automatike",
         "activity-timeout-enabled": "Pastro praninë kur pauzohet",
@@ -645,10 +645,12 @@
         "hide-github-button": "Fshih butonin “Shiko në GitHub”",
         "hide-duration-left": "Fshih kohën e mbetur",
         "autoReconnect": {
-          "label": "Rilidhje automatike"
+          "label": "Rilidhje automatike",
+          "description": "Rilidhu automatikisht kur Discord-i nis ose riniset."
         },
         "activityTimeoutEnabled": {
-          "label": "Pastro praninë kur pauzohet"
+          "label": "Pastro praninë kur pauzohet",
+          "description": "Hiq veprimtarinë kur riprodhimi mbetet i ndalur."
         },
         "activityTimeoutSeconds": {
           "label": "Pastro pas"
@@ -668,104 +670,436 @@
             "name": "Duke dëgjuar {{applicationName}}",
             "state": "Duke dëgjuar {artist}",
             "details": "Duke dëgjuar {song title}"
+          },
+          "description": "Ajo që tregon statusi yt në listën e anëtarëve pas llojit të veprimtarisë."
+        },
+        "activityType": {
+          "label": "Lloji i veprimtarisë",
+          "options": {
+            "listening": "Dëgjon",
+            "playing": "Riprodhon",
+            "watching": "Shikon"
           }
+        },
+        "hideWhenPaused": {
+          "label": "Fshihe gjatë ndalimit"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "Pastro aktivitetin"
+          "label": "Pastro aktivitetin",
+          "description": "Hiq veprimtarinë deri në këngën e radhës ose derisa të rifillojë riprodhimi."
+        },
+        "connect": {
+          "label": "Lidhu",
+          "description": "Lidhu me Discord-in tani në vend që të presësh ripërpjekjen e radhës."
         }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "message": "Oh! Na vjen keq, shkarkimi dështoi...",
-            "title": "Gabim në shkarkim!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "detail": "({{playlistSize}} këngë)",
-            "message": "Duke shkarkuar listën e dëgjimit {{playlistTitle}}",
-            "title": "Shkarkimi filloi"
-          }
-        },
         "feedback": {
-          "conversion-progress": "Konvertimi: {{percent}}%",
-          "converting": "Duke konvertuar...",
-          "done": "U krye: {{filePath}}",
-          "download-info": "Duke shkarkuar {{artist}} - {{title}} [{{videoId}}",
-          "download-progress": "Shkarkimi: {{percent}}%",
-          "downloading": "Duke shkarkuar...",
-          "downloading-counter": "Duke shkarkuar {{current}}/{{total}}...",
-          "downloading-playlist": "Duke shkarkuar listën e dëgjimit \"{{playlistTitle}}\" - {{playlistSize}} këngë ({{playlistId}})",
-          "error-while-downloading": "Gabim gjatë shkarkimit të \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Dosja {{playlistFolder}} tashmë ekziston",
-          "getting-playlist-info": "Duke marrë informacionin e listës së dëgjimit...",
-          "loading": "Duke ngarkuar...",
-          "playlist-has-only-one-song": "Lista e dëgjimit ka vetëm një artikull, duke e shkarkuar drejtpërdrejt",
-          "playlist-id-not-found": "Nuk u gjet ID e listës së dëgjimit",
           "playlist-is-empty": "Lista e dëgjimit është bosh",
-          "playlist-is-mix-or-private": "Gabim gjatë marrjes së informacionit të listës së dëgjimit: sigurohu që nuk është private ose listë \"E përzier për ty\"\n\n{{error}}",
-          "preparing-file": "Duke përgatitur skedarin...",
-          "saving": "Duke ruajtur...",
-          "trying-to-get-playlist-id": "Duke u përpjekur të marr ID-në e listës së dëgjimit: {{playlistId}}",
-          "video-id-not-found": "Videoja nuk u gjet",
-          "writing-id3": "Duke shkruar etiketat ID3...",
           "ffmpeg-missing": "FFmpeg nuk u gjet. Instalo FFmpeg dhe sigurohu që `ffmpeg` është në PATH për të shkarkuar në këtë format."
         }
       },
       "description": "Shkarkon MP3 / audio burimore drejtpërdrejt nga ndërfaqja",
       "menu": {
-        "choose-download-folder": "Zgjidh dosjen e shkarkimit",
-        "download-finish-settings": {
-          "label": "Shkarko në përfundim",
-          "prompt": {
-            "last-percent": "Pas x përqind",
-            "last-seconds": "X sekondat e fundit",
-            "title": "Konfiguro kur të shkarkohet"
-          },
-          "submenu": {
-            "advanced": "E avancuar",
-            "enabled": "Aktivizuar",
-            "mode": "Modaliteti i kohës",
-            "percent": "Përqindje",
-            "seconds": "Sekonda"
-          }
-        },
         "download-playlist": "Shkarko listën e dëgjimit",
-        "presets": "Paracaktimet",
-        "skip-existing": "Kalo skedarët ekzistues"
+        "download-album": "Shkarko albumin"
       },
       "name": "Shkarkuesi",
-      "renderer": {
-        "can-not-update-progress": "Nuk mund të përditësohet progresi"
-      },
       "templates": {
         "button": "Shkarko"
       },
       "settings": {
-        "finish-folder": "Dosja për shkarkimet e përfunduara",
-        "finish-folder-description": "Lëre të paplotësuar për të përdorur dosjen e shkarkimeve më sipër."
+        "format": {
+          "label": "Formati",
+          "options": {
+            "mp3": "MP3 (më i përputhshmi)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (cilësia më e mirë për përmasën)",
+            "source": "Siç transmetohet (pa konvertim)",
+            "custom": "I përshtatshëm"
+          }
+        },
+        "template": {
+          "label": "Emri i skedarit",
+          "description": "Një shabllon daljeje yt-dlp, p.sh. %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "Vendos albumet dhe listat e riprodhimit në dosjet e tyre të veçanta"
+        },
+        "skipExisting": {
+          "label": "Shmang këngët që janë tashmë të shkarkuara"
+        },
+        "squareCover": {
+          "label": "Pjesëso artin e kopertinës në një katror"
+        },
+        "autoDownload": {
+          "label": "Shkarko gjithçka që dëgjoj",
+          "description": "Ruaj çdo këngë pak para se të përfundojë."
+        },
+        "autoDownloadSeconds": {
+          "label": "…kaq shumë kohë para fundit"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "Shtegu për programin yt-dlp.",
+          "placeholder": "U gjet automatikisht"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "Shtegu për ffmpeg ose dosjen e tij; yt-dlp e ka nevojë për të konvertuar audion.",
+          "placeholder": "U gjet automatikisht"
+        },
+        "downloadFolder": {
+          "label": "Dosja e shkarkimeve",
+          "description": "Lëreni bosh për dosjen tuaj të Shkarkimeve, si pear-desktop.",
+          "placeholder": "Shkarkime"
+        },
+        "playlistMaxItems": {
+          "label": "Numri maksimal i këngëve për çdo listë luajtjeje",
+          "description": "0 do të thotë pa kufi."
+        },
+        "autoDownloadMode": {
+          "label": "Kur",
+          "options": {
+            "seconds": "Afër fundit",
+            "percent": "Pasi të jetë luajtur pjesërisht"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…pasi të jetë luajtur kaq shumë"
+        },
+        "autoDownloadFolder": {
+          "label": "Dosja për këto",
+          "description": "Lëreni bosh për të përdorur dosjen e shkarkimeve.",
+          "placeholder": "Dosja e shkarkimeve"
+        },
+        "customArgs": {
+          "label": "Argumentet e ffmpeg",
+          "description": "I kalojnë ffmpeg gjatë konvertimit, p.sh. -b:a 320k.",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "Shtesë",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis ose wav; lënia bosh e ruan formatin e transmetuar.",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "Shkarko me llogarinë time",
+          "description": "Lejon që shkarkimet të arrijnë te listat e riprodhimit private, këngët e pëlqyera dhe këngët me kufizim moshe, ashtu siç bënte pear-desktop."
+        },
+        "engine": {
+          "label": "Shkarko me",
+          "description": "Shkarkuesi i integruar nuk ka nevojë për asnjë program tjetër; yt-dlp merr përsipër këngët që ai nuk mund t’i marrë. Formatia e Përshtatur përdor gjithmonë yt-dlp.",
+          "options": {
+            "auto": "I integruar, pastaj yt-dlp",
+            "yt-dlp": "Vetëm yt-dlp"
+          }
+        },
+        "lyrics": {
+          "label": "Shto tekstet në skedarë",
+          "description": "Përdor rendin e ofruesve të synced-lyrics kur është i disponueshëm, pastaj LRCLib. Vetëm shkarkuesi i integruar i shton ato."
+        },
+        "lyricsFile": {
+          "label": "Ruaj gjithashtu tekstet e sinkronizuara si skedar .lrc pranë këngës"
+        },
+        "archive": {
+          "label": "…edhe kur skedarët e tyre janë rinumëruar",
+          "description": "Mbaj mend çfarë është shkarkuar në një dosje sipas këngës, në një listë atje (arkivi i shkarkimeve të yt-dlp)."
+        },
+        "replayGain": {
+          "label": "Shto etiketat ReplayGain",
+          "description": "Mat zërin e çdo kënge që riprodhuesit ta barazojnë atë; audios i mbetet e njëjtë. MP3 dhe Opus, me shkarkuesin e integruar."
+        },
+        "notifyWhenHidden": {
+          "label": "Njofo më kur përfundon një shkarkim ndërsa dritarja është e fshehur"
+        },
+        "offline": {
+          "label": "Riprodho këngët e shkarkuara jashtë internetit",
+          "description": "Faqa e Shkarkimeve në Bibliotekën tuaj riprodhon këngët e shkarkuara pa internet (këngët që ruan shkarkuesi i integruar). Shkarkimet Premium të vetë faqes nuk funksionojnë kur kjo është e aktivizuar."
+        },
+        "exportFiles": {
+          "label": "Ruaj këngët në dosjen e shkarkimeve",
+          "description": "Kur është çaktivizuar, këngët e shkarkuara mbeten në aplikacion, ku faqja Shkarkime i luan jashtë internetit, derisa t’i eksportoni nga lista Shkarkime. Këngët që mund të sigurojë vetëm yt-dlp ruhen gjithmonë në dosje."
+        },
+        "showButton": {
+          "label": "Shfaqeni hyrjen Shkarkime në shtyllën anësore",
+          "description": "Çaktivizojeni për ta mbajtur shtyllën anësore të pastruar; Ctrl/Cmd+J dhe menua e aplikacionit vazhdojnë ta hapin Shkarkimet."
+        },
+        "showPlayerButton": {
+          "label": "Shfaqeni butonin e shkarkimit në shiritin e riprodhuesit",
+          "description": "Çaktivizojeni për ta fshehur butonin pranë kontrolleve të riprodhuesit; shkarkimet vazhdojnë të funksionojnë nga menua e aplikacionit."
+        }
+      },
+      "errors": {
+        "starting": "shkarkuesi po fillon ende",
+        "nothing-playing": "asgjë nuk po luhet",
+        "yt-dlp-not-found": "yt-dlp nuk u gjet në “{{path}}”. Korrigjoni shtegun e tij në cilësimet ose pastroni për ta shkarkuar automatikisht yt-dlp.",
+        "ffmpeg-broken": "yt-dlp nuk mund ta përdorë ffmpeg-në e shkarkuar.",
+        "unsupported": "{{tool}} nuk mund të shkarkohet automatikisht në këtë kompjuter. Instalojeni vetë dhe caktoni shtegun e tij në cilësimet e shkarkuesit.",
+        "install-failed": "Nuk u arrit të shkarkohej {{tool}} ({{error}}).",
+        "offline": "Kontrolloni lidhjen tuaj me internetin dhe provoni sërish.",
+        "manual": "Provoni më vonë, ose instalojeni vetë {{tool}} dhe caktoni shtegun e tij në cilësimet e shkarkuesit.",
+        "ffmpeg-not-usable": "yt-dlp nuk mund ta përdorë ffmpeg-në në “{{path}}”. Korrigjoni shtegun e tij në cilësimet ose pastroni atë.",
+        "update-missing": "yt-dlp ende nuk është shkarkuar; kjo ndodh herën e parë që nevojitet.",
+        "update-external": "Ky yt-dlp është {{source}}; përditësoni siç u instalua."
+      },
+      "setup": {
+        "extracting": "Zhbërja e {{tool}}…",
+        "verifying": "Kontrollimi i {{tool}}…",
+        "downloading": "Shkarkimi i {{tool}}… {{percent}}%",
+        "toast": "Shkarkimi i {{tool}}, i nevojshëm për ruajtjen e këngëve. Kjo ndodh vetëm një herë.",
+        "both-missing": "yt-dlp dhe ffmpeg nuk janë instaluar; ato do të shkarkohen herën e parë që shkarkoni një këngë.",
+        "missing": "{{tool}} nuk është instaluar; do të shkarkohet herën e parë që shkarkoni një këngë.",
+        "source-configured": "e caktuar në cilësimet",
+        "source-system": "i instaluar në këtë kompjuter",
+        "source-managed": "i shkarkuar automatikisht",
+        "ready": "Duke përdorur yt-dlp {{version}} ({{ytDlpSource}}) dhe ffmpeg ({{ffmpegSource}}).",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "ffmpeg i integruar",
+        "fallback-ready": "yt-dlp ({{source}}) merr vendin kur ai dështon",
+        "fallback-missing": "yt-dlp shkarkohet kur ai dështon",
+        "ready-built-in": "Shkarkim me mjetin e integruar të shkarkimit, konvertim me {{converter}}; {{fallback}}."
+      },
+      "progress": {
+        "converting": "Konvertimi i “{{title}}” – {{percent}}%",
+        "starting": "Fillimi i “{{title}}”",
+        "downloading": "Shkarkimi i “{{title}}” – {{percent}}%",
+        "queued": "{{count}} të tjerë në radhë"
+      },
+      "toast": {
+        "queued": "“{{title}}” u shtua në radhë",
+        "cannot-download": "Nuk mund të shkarkohet: {{error}}",
+        "nothing-playing": "Luani diçka për ta shkarkuar",
+        "cancelled": "Shkarkimi u anulua",
+        "failed": "Shkarkimi dështoi: {{error}}",
+        "saved-many": "U ruajtën {{count}} këngë nga “{{title}}”",
+        "saved": "U ruajt “{{title}}”",
+        "show": "Shfaq",
+        "downloads": "Shkarkimet",
+        "cannot-export": "Nuk mund të ruhet në dosjen: {{error}}"
+      },
+      "labels": {
+        "album": "album",
+        "playlist": "listë riprodhimi"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "Hap dosjen e shkarkimeve"
+        },
+        "updateYtDlp": {
+          "label": "Përditëso yt-dlp",
+          "description": "Kërkon tani një version më të ri të yt-dlp (kur programi i shkarkimit e ka shkarkuar)."
+        },
+        "cancel": {
+          "label": "Anulo të gjitha shkarkimet"
+        },
+        "openDownloads": {
+          "label": "Shfaq shkarkimet"
+        },
+        "chooseFolder": {
+          "label": "Zgjidh dosjen e shkarkimeve",
+          "description": "Kërkon një dosje në vend që të shkruash shtegun e saj."
+        },
+        "chooseFinishFolder": {
+          "label": "Zgjidh dosjen për shkarkimet automatike",
+          "description": "Kërkon dosjen ku ruhen shkarkimet automatike, në vend që të shkruash shtegun e saj."
+        }
+      },
+      "downloads": "Shkarkimet",
+      "popover": {
+        "show": "Shfaq në dosje",
+        "time": {
+          "seconds": "{{count}} s",
+          "minutes": "{{count}} min",
+          "hours": "{{hours}} h {{minutes}} min"
+        },
+        "exporting": "Po ruhet në dosjen e shkarkimeve…",
+        "export": "Ruaje në dosjen e shkarkimeve"
+      },
+      "page": {
+        "queue": "Rreshti i shkarkimeve"
+      },
+      "queue": {
+        "count": "{{done}} nga {{total}}",
+        "waiting": "Duke pritur",
+        "downloading": "Duke u shkarkuar",
+        "paused": "Në pritje",
+        "cancelled": "Shkarkimi u anulua",
+        "failed": "Shkarkimi dështoi",
+        "all-done": "Të gjitha shkarkimet përfunduan",
+        "empty": "Ende nuk është shkarkuar asgjë",
+        "failed-count": "{{count}} dështuan",
+        "waiting-count": "{{count}} të tjera në rresht",
+        "view-all": "Shiko të gjitha",
+        "resume-all": "Vazhdo të gjitha",
+        "pause-all": "Vendose të gjitha në pritje",
+        "resume": "Vazhdo",
+        "pause": "Vendos në pritje",
+        "dismiss": "Mbylle",
+        "collapse": "Fshihe shkarkimet",
+        "expand": "Shfaq shkarkimet",
+        "open-folder": "Hap folderin",
+        "legend": {
+          "download": "Shkarko",
+          "convert": "Përpunim pas shkarkimit"
+        },
+        "retry-failed": "Përsëri nëse dështoi",
+        "resume-hint": "Vazhdo për të rinisur",
+        "saved-one": "1 këngë e ruajtur",
+        "saved-many": "{{count}} këngë të ruajtura",
+        "starting": "Duke filluar",
+        "converting": "Duke konvertuar",
+        "left": "{{time}} mbetën",
+        "cancelled-short": "Anuluar",
+        "failed-short": "Dështoi",
+        "retry": "Përsëri",
+        "remove": "Hiq",
+        "cancel": "Anulo",
+        "album": "Album",
+        "playlist": "Listë luajtjesh",
+        "finished": "{{count}} të përfunduara",
+        "hide": "Fshihe",
+        "show-finished": "Shoqe",
+        "clear": "Pastro",
+        "in-app": "Në aplikacion",
+        "cancel-list": "Anulo “{{title}}”",
+        "downloading-title": "Po shkarkohet {{title}}"
       }
     },
     "equalizer": {
       "description": "Shton një barazues në luajtës",
       "menu": {
         "presets": {
-          "label": "Paracaktimet",
           "list": {
             "bass-booster": "Përforcuesi i basit"
           }
-        }
+        },
+        "bypass": "Anashkalimi i ekualizatorit"
       },
-      "name": "Barazuesi"
+      "name": "Barazuesi",
+      "settings": {
+        "preset": {
+          "label": "Paracaktim"
+        },
+        "preamp": {
+          "label": "Preamp (i vjetër)"
+        },
+        "band32": {
+          "label": "32 Hz (i vjetër)"
+        },
+        "band64": {
+          "label": "64 Hz (i vjetër)"
+        },
+        "band125": {
+          "label": "125 Hz (i vjetër)"
+        },
+        "band250": {
+          "label": "250 Hz (i vjetër)"
+        },
+        "band500": {
+          "label": "500 Hz (i vjetër)"
+        },
+        "band1000": {
+          "label": "1 kHz (i vjetër)"
+        },
+        "band2000": {
+          "label": "2 kHz (i vjetër)"
+        },
+        "band4000": {
+          "label": "4 kHz (i vjetër)"
+        },
+        "band8000": {
+          "label": "8 kHz (i vjetër)"
+        },
+        "band16000": {
+          "label": "16 kHz (i vjetër)"
+        },
+        "filters": {
+          "label": "Filtër shtesë (i avancuar)",
+          "description": "Një listë JSON me filtra biquad të shtuar në paralel me brezat, siç bënte pear-desktop, p.sh. [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "U zbatua",
+        "band-reset": "Risetim i brezit:",
+        "confirm-delete": "Hiqni këtë preset?",
+        "confirm-replace": "Ekziston një preset me këtë emër. Ta zëvendësoni?",
+        "curve-help": "Zvarritni: frekuencë / amplifikim · Zvarritni duke shtypur Shift: Q · Klikoni dy herë: resetoni brezin",
+        "curve-label": "Parapamje e kurbesë së ekualizatorit",
+        "custom": "E personalizuar",
+        "delete": "Hiqni preset-in",
+        "deleted": "Preset-i i hequr:",
+        "export": "Eksportoni",
+        "exported": "Preset-et u eksportuan.",
+        "flat": "E sheshtë",
+        "frequency": "Frekuencë",
+        "gain": "Amplifikim",
+        "gain-number": "Vlera e amplifikimit",
+        "gains-reset": "Amplifikimi i të gjitha brezave u resetua.",
+        "high-shelf": "High shelf",
+        "import": "Importoni",
+        "import-empty": "Skedarit nuk i përmbahej asnjë preset i vlefshëm.",
+        "import-error": "Nuk u mund të lexohej ky skedar paracaktimi.",
+        "imported": "Paracaktimet e importuara:",
+        "low-shelf": "Rrafsh i ulët",
+        "name-exists": "Një paracaktim me këtë emër ekziston tashmë.",
+        "name-required": "Hyrni një emër paracaktimi.",
+        "output-gain": "Forcimi i daljes",
+        "peaking": "Maksimumizim",
+        "preset-name": "Emri i paracaktimit",
+        "preset-name-placeholder": "p.sh. Kufjet e mia",
+        "q": "Q / gjerësia e brezit",
+        "recent": "Të fundit",
+        "rename": "Rimëquaje",
+        "renamed": "Paracaktimi i rimëquar:",
+        "reset-band": "Risetoni brezin",
+        "reset-done": "Ekualizatori u resetua në të Sheshtë.",
+        "reset-eq": "Risetoni EQ-në",
+        "reset-gains": "Risetoni forcimet",
+        "reserved-name": "Ky emër është i rezervuar për një paracaktim të integruar.",
+        "save-current": "Ruaje të tanishmen",
+        "saved": "Paracaktimi i ruajtur:",
+        "select-user-preset": "Zgjidhni fillimisht një nga presetet e ruajtura.",
+        "bypass": {
+          "label": "Bypass",
+          "description": "Kaloni audion pa e ndryshuar, duke ruajtur cilësimet tuaja."
+        },
+        "outputGainDb": {
+          "label": "Forcimi i daljes",
+          "description": "Rregullojeni pas filtrave, në dB. Uljeni për të shmangur prerjen kur rrisni brezat."
+        },
+        "bands": {
+          "label": "Brezat"
+        },
+        "recentPresets": {
+          "label": "Presetet e fundit"
+        },
+        "userPresets": {
+          "label": "Presetet e përdoruesit"
+        },
+        "output-gain-number": "Forcimi i daljes në decibelë",
+        "close": "Mbyllni ekualizatorin",
+        "presets-full": "Mund të ruani deri në {{max}} presetë.",
+        "export-empty": "Ende nuk ka presetë për të eksportuar.",
+        "import-full": "Nuk ka hapësirë për më shumë presetë.",
+        "low-pass": "Kalim i ulët",
+        "high-pass": "Kalim i lartë",
+        "band-pass": "Kalim brezi",
+        "notch": "Notch",
+        "all-pass": "Kalim i plotë",
+        "type": "Lloji"
+      },
+      "actions": {
+        "open": {
+          "label": "Hapni ekualizatorin",
+          "description": "Redakto kurvën dhe brezat, dhe administro paraqitjet paracaktuar."
+        }
+      }
     },
     "exponential-volume": {
       "description": "E bën rrëshqitësin e volumit eksponencial, kështu që është më e lehtë të zgjedhësh volume më të ulëta.",
@@ -773,24 +1107,26 @@
     },
     "in-app-menu": {
       "description": "I jep shiritave të menusë një pamje elegante, të errët ose me ngjyrat e albumit",
+      "name": "Menuja brenda Aplikacionit",
       "menu": {
-        "hide-dom-window-controls": "Fshih kontrollet DOM të dritares"
+        "application-menu": "Menyu e aplikacionit"
       },
-      "name": "Menuja brenda Aplikacionit"
+      "settings": {
+        "windowControls": {
+          "label": "Shfaq butonat e dritares",
+          "description": "Zvogëlo, zmadho dhe mbyll në Linux. Çaktivizo nëse menaxheri yt i dritareve ofron funksione të tilla."
+        }
+      },
+      "window": {
+        "maximize": "Zmadho",
+        "minimize": "Zvogëlo",
+        "close": "Mbyll",
+        "restore": "Rikthe"
+      }
     },
     "lumiastream": {
       "description": "Shton mbështetjen për Lumia Stream",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Shton mbështetjen e teksteve për shumicën e këngëve",
-      "menu": {
-        "romanized-lyrics": "Tekste të Romanizuara"
-      },
-      "name": "Teksti Genius",
-      "renderer": {
-        "fetched-lyrics": "U morën tekstet për Genius"
-      }
     },
     "music-together": {
       "description": "Ndaj një listë dëgjimi me të tjerët. Kur hosti luan një këngë, të gjithë të tjerët do të dëgjojnë të njëjtën këngë",
@@ -817,7 +1153,6 @@
         },
         "set-permission": "Ndrysho Lejen e Kontrollit",
         "status": {
-          "disconnected": "I shkëputur",
           "guest": "I lidhur si i ftuar",
           "host": "I lidhur si host"
         },
@@ -862,7 +1197,6 @@
       },
       "name": "Muzikë Së Bashku [Beta]",
       "toast": {
-        "add-song-failed": "Dështoi shtimi i këngës",
         "closed": "Music Together u mbyll",
         "disconnected": "Music Together u shkëput",
         "host-failed": "Dështoi pritja e Music Together",
@@ -871,12 +1205,36 @@
         "join-failed": "Dështoi bashkimi me Music Together",
         "joined": "U bashkua me Music Together",
         "permission-changed": "Leja e Music Together u ndryshua në \"{{permission}}\"",
-        "remove-song-failed": "Dështoi heqja e këngës",
         "user-connected": "{{name}} u bashkua me Music Together",
         "user-disconnected": "{{name}} u largua nga Music Together",
         "diagnostics-copied": "Përmbledhja e diagnostikimit u kopjua në clipboard",
         "diagnostics-copy-failed": "Kopjimi i përmbledhjes së diagnostikimit dështoi",
         "diagnostics-running": "Prisni që testi i lidhjes të përfundojë"
+      },
+      "settings": {
+        "displayName": {
+          "label": "Emri yt",
+          "description": "Shfaqet për të tjerët gjatë një sesi kur nuk je i regjistruar; pasi të regjistrohesh, shfaqet emri i llogarisë sate.",
+          "placeholder": "Guest 1234"
+        },
+        "defaultPermission": {
+          "label": "Çfarë mund të bëjnë të ftuarit",
+          "description": "Vlera paracaktuar për sesionet e reja; mund ta ndryshosh në çdo kohë gjatë pritjes.",
+          "options": {
+            "host-only": "Vetëm dëgjo",
+            "playlist": "Ndrysho radhën",
+            "all": "Kontroll i plotë"
+          }
+        },
+        "iceServers": {
+          "label": "Serverët STUN dhe TURN",
+          "description": "Një në çdo rresht: `stun:host:port`, ose `turn:host:port|username|credential` për një rele. Përdoret për sesionet e reja dhe testin e lidhjes."
+        }
+      },
+      "ui": {
+        "close": "Mbyll",
+        "join": "Bashkohu",
+        "cancel": "Anulo"
       }
     },
     "navigation": {
@@ -888,6 +1246,16 @@
         },
         "forward": {
           "title": "Shko në faqen tjetër"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "Vendosja",
+          "description": "Ku ndodhen butonat e prapë dhe përpara. pear-desktop i vendos në të djathtë të shiritit të sipërm.",
+          "options": {
+            "left": "Shiriti i sipërm, majtas",
+            "right": "Shiriti i sipërm, djathtas"
+          }
         }
       }
     },
@@ -910,9 +1278,64 @@
         },
         "priority": "Prioriteti i Njoftimit",
         "toast-style": "Stili i njoftimit",
-        "unpause-notification": "Shfaq njoftim kur vazhdon luajtja"
+        "unpause-notification": "Shfaq njoftim kur vazhdon luajtja",
+        "title": "Njoftime…"
       },
-      "name": "Njoftimet"
+      "name": "Njoftimet",
+      "settings": {
+        "unpauseNotification": {
+          "label": "Njofto edhe gjatë rifillimit"
+        },
+        "urgency": {
+          "label": "Prioriteti",
+          "description": "Vetëm në Linux: sa dukshëm e shfaq desktopi.",
+          "options": {
+            "low": "I ulët",
+            "normal": "Normal",
+            "critical": "I lartë"
+          }
+        },
+        "interactive": {
+          "label": "Butonat e riprodhimit",
+          "description": "Windows dhe macOS: butonat e mëparshëm, luajtje/pauzë dhe të mëvonshëm në njoftim."
+        },
+        "refreshOnPlayPause": {
+          "label": "Përditëso pas luajtjes/pauzës nga njoftimi",
+          "description": "Shfaqe sërish me butonin e kundërt pasi të përdoret butoni i tij i luajtjes/pauzës."
+        },
+        "toastStyle": {
+          "label": "Stili i njoftimit të shkurtër",
+          "description": "Si duket njoftimi me butona.",
+          "options": {
+            "logo": "Logo",
+            "banner_centered_top": "Banner i qendëruar në pjesën e sipërme",
+            "hero": "Hero",
+            "banner_top_custom": "Banner i personalizuar sipër",
+            "banner_centered_bottom": "Banner i qendërsuar poshtë",
+            "banner_bottom": "Banner poshtë",
+            "legacy": "Legacy"
+          }
+        },
+        "trayControls": {
+          "label": "Hape dhe mbylle atë nga tregu",
+          "description": "Klikimi në ikonën e tregut tregon ose fshih njoftimin; klikimi i dyfishtë tregon ose fshih dritaren."
+        },
+        "hoverControls": {
+          "label": "Luidhësi mini kur kaloresh mbi treg",
+          "description": "Kalore mbi ikonën e tregut për të parë artin dhe kontrollet e parës, luajtjes/pauzës dhe të pasmes."
+        },
+        "hideButtonText": {
+          "label": "Fshi tekstin e butonit",
+          "description": "Windows: trego vetëm ikonat në butonat e njoftimit."
+        }
+      },
+      "playing": "Duke luajtur",
+      "buttons": {
+        "previous": "E mëparshme",
+        "play": "Luaje",
+        "pause": "Pauzë",
+        "next": "E pasme"
+      }
     },
     "performance-improvement": {
       "description": "Përmirëso performancën duke aktivizuar skriptet eksperimentale",
@@ -923,25 +1346,11 @@
       "menu": {
         "always-on-top": "Gjithmonë mbi të tjerat",
         "hotkey": {
-          "label": "Shkurtore",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "Shkurtore"
-            },
-            "label": "Zgjidh një shkurtore për të aktivizuar fotografi-në-fotografi",
-            "title": "Shkurtorja e fotografisë-në-fotografi"
-          }
+          "label": "Shkurtore"
         },
         "save-window-position": "Ruaj pozicionin e dritares",
         "save-window-size": "Ruaj madhësinë e dritares",
-        "use-native-pip": "Përdor PiP-në vendase të shfletuesit",
-        "prompt": {
-          "title": "Foto në foto",
-          "label": "Konfiguro shkurtoren e Foto në foto",
-          "keybind-options": {
-            "hotkey": "Shkurtorja për të aktivizuar/çaktivizuar Foto në foto"
-          }
-        }
+        "use-native-pip": "Përdor PiP-në vendase të shfletuesit"
       },
       "name": "Fotografi-në-fotografi",
       "templates": {
@@ -949,10 +1358,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "Shkurtore"
+          "label": "Shkurtore",
+          "description": "Funcionon ndërsa dritara është e fokusuar."
         },
         "useNativePiP": {
-          "label": "Përdor PiP-në vendase të shfletuesit"
+          "label": "Përdor PiP-në vendase të shfletuesit",
+          "description": "Shfaq vetëm videon. Çakto për të zvogëluar të gjithë dritaren, përfshirë kontrollet."
         },
         "alwaysOnTop": {
           "label": "Gjithmonë mbi të tjerat"
@@ -968,42 +1379,31 @@
     "playback-speed": {
       "description": "Dëgjo shpejt, dëgjo ngadalë! Shton një rrëshqitës që kontrollon shpejtësinë e këngës",
       "name": "Shpejtësia e Luajtjes",
-      "templates": {
-        "button": "Shpejtësia"
-      },
       "menu": {
         "no-preserves-pitch": "Çaktivizo ruajtjen e tonalitetit"
-      }
+      },
+      "settings": {
+        "speed": {
+          "label": "Shpejtësia"
+        },
+        "preservePitch": {
+          "label": "Ruaje tonin",
+          "description": "Off: sa më i shpejtë, aq më i lartë tingulli, si një pllakë."
+        }
+      },
+      "title": "Shpejtësia e riprodhimit"
     },
     "precise-volume": {
       "description": "Kontrollo volumin me saktësi duke përdorur rrotën e miut/shkurtoret, me një HUD të personalizuar dhe hapa të personalizueshëm të volumit",
       "menu": {
         "arrows-shortcuts": "Kontrollet Lokale me Shigjeta",
-        "custom-volume-steps": "Vendos Hapat e Personalizuar të Volumit",
-        "global-shortcuts": "Shkurtoret Globale"
+        "open": "Cilësimet e volumit…"
       },
       "name": "Volumi i Saktë",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "Ul Volumin",
-            "increase": "Rrit Volumin"
-          },
-          "label": "Zgjidh Shkurtoret Globale të Volumit:",
-          "title": "Shkurtoret Globale të Volumit"
-        },
-        "volume-steps": {
-          "label": "Zgjidh Hapat e Rritjes/Zbritjes së Volumit",
-          "title": "Hapat e Volumit"
-        }
-      },
       "settings": {
         "steps": {
           "label": "Hapi i volumit"
         },
-        "arrows-shortcut": "Shkurtoret e tasteve të shigjetave",
-        "shortcut-up": "Shkurtore globale: rrit volumin",
-        "shortcut-down": "Shkurtore globale: ul volumin",
         "arrowsShortcut": {
           "label": "Shkurtoret e tasteve të shigjetave"
         },
@@ -1012,25 +1412,30 @@
         },
         "volumeDown": {
           "label": "Shkurtore globale: ul volumin"
+        },
+        "wheel": {
+          "label": "Shtyrni mbi riprodhues për të ndryshuar volumin"
+        },
+        "showHud": {
+          "label": "Shfaqni volumin gjatë ndryshimit të tij"
+        },
+        "savedVolume": {
+          "label": "Volumi i ruajtur"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "Cilësia Aktuale: {{quality}}",
-            "message": "Zgjidh Cilësinë e Videos:",
-            "title": "Zgjidh Cilësinë e Videos"
-          }
-        }
-      },
       "description": "Lejon ndryshimin e cilësisë së videos me një buton në mbivendosjen e videos",
       "name": "Ndryshuesi i Cilësisë së Videos",
       "renderer": {
         "quality-settings-button": {
           "label": "Hap ndryshuesin e cilësisë së luajtësit"
         }
+      },
+      "popover": {
+        "heading": "Cilësia",
+        "auto": "Automatikisht",
+        "unavailable": "Jo i disponueshëm për këtë këngë"
       }
     },
     "scrobbler": {
@@ -1038,80 +1443,93 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "Dështoi vërtetimi me Last.fm\nFshih dritaren kërcyese deri në rinisjen tjetër.",
             "title": "Vërtetimi Dështoi"
+          },
+          "not-authorized": {
+            "message": "Pear Desktop nuk u autorizua në Last.fm",
+            "detail": "Scrobbling-u në Last.fm mbetet i çaktivizuar derisa ta autorizoni. Çaktivizoni dhe riaktivizoni opsionin Last.fm për të provuar sërish."
           }
-        },
-        "invalid-regex": {
-          "title": "Shprehje e rregullt e pavlefshme",
-          "message": "Shprehja e rregullt në rreshtin {{line}} është e pavlefshme: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "Cilësimet e API-së Last.fm"
-        },
-        "listenbrainz": {
-          "token": "Shkruaj token-in e përdoruesit ListenBrainz",
-          "api-root": "URL e API-së së ListenBrainz"
-        },
         "scrobble-alternative-artist": "Përdor artistë alternativë",
         "scrobble-alternative-title": "Përdor tituj alternativë",
         "scrobble-other-media": "Scrobble media të tjera",
         "regex-filters": "Filtrat e shprehjeve të rregullta",
         "use-musicbrainz": "Përdor MusicBrainz për të korrigjuar metadata-n",
-        "musicbrainz-email": "Email kontakti i MusicBrainz"
+        "musicbrainz-email": "Email kontakti i MusicBrainz",
+        "toggle-lastfm": "Aktivizo/çaktivizo Last.fm",
+        "toggle-listenbrainz": "Aktivizo/çaktivizo ListenBrainz",
+        "open-settings": "Cilësimet e scrobbler-it"
       },
       "name": "Scrobbler",
-      "prompt": {
-        "lastfm": {
-          "api-key": "Çelësi API i Last.fm",
-          "api-secret": "Sekreti API i Last.fm"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "Shkruaj token-in tënd të përdoruesit ListenBrainz:",
-            "title": "Token-i ListenBrainz"
-          },
-          "api-root": {
-            "label": "Futni URL-në bazë të API-së:",
-            "title": "URL e API-së së ListenBrainz"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "Futni një regex për rresht:"
-        },
-        "musicbrainz-email": {
-          "title": "Email Kontakti i MusicBrainz",
-          "label": "Futni një email për API-në e MusicBrainz:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "URL e API-së së Last.fm",
-        "musicbrainz-email-description": "Përdoret si info kontakti për API-në e MusicBrainz; kërkohet për korrigjimin e metadata-s nga MusicBrainz"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "Aktivizimi hap një dritare Last.fm për të autorizuar Pear Desktop."
+        },
+        "lastfmSessionKey": {
+          "label": "Sesioni Last.fm",
+          "description": "Mbushet pas autorizimit. Pastrojeni për të autorizuar sërish (p.sh., me një llogari tjetër)."
+        },
+        "lastfmApiKey": {
+          "label": "Çelësi API i Last.fm"
+        },
+        "lastfmSecret": {
+          "label": "Fjala e fshehtë API e Last.fm"
+        },
+        "lastfmApiRoot": {
+          "label": "Rrënjja e API-së së Last.fm"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "Tokeni i përdoruesit të ListenBrainz",
+          "description": "Nga listenbrainz.org/settings."
+        },
+        "listenbrainzApiRoot": {
+          "label": "Rrënjja e API-së së ListenBrainz",
+          "description": "Ndërroni me një server të vetëpërmbajtur të pajtueshëm."
+        },
+        "scrobbleOtherMedia": {
+          "label": "Bëni scrobble të videove të tjera",
+          "description": "Bëni scrobble edhe të podcasteve dhe ngarkesave të përdoruesve, jo vetëm të këngëve dhe videove zyrtare muzikore."
+        },
+        "alternativeTitles": {
+          "label": "Përdorni titujt alternativë",
+          "description": "Përparësi jepni titullit alternativ të \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 kur ekziston (p.sh., titujt me skenarin origjinal)."
+        },
+        "alternativeArtist": {
+          "label": "Përdorni artistin kanonik",
+          "description": "Përparësi jepni etiketës së parë të parimit si artist (p.sh., “DECO*27” në vend të “DECO*27 & marasy”)."
+        },
+        "customRegexFilters": {
+          "label": "Filtret e titullit dhe të artistit",
+          "description": "Shprehjet e rregullta hiqen si nga titulli, ashtu edhe nga artisti para scrobblimit. Një shprehje që nuk kompilohet harrohet."
+        },
+        "useMusicBrainz": {
+          "label": "Verifikoni me MusicBrainz",
+          "description": "Kërkoni këngën në MusicBrainz dhe bëni scrobble të titullit dhe artistit të saj. Rezultatet ruhen në cache; një server i ngadaltë nuk e vë në pritje një scrobble për shumë kohë."
+        },
+        "musicBrainzEmail": {
+          "label": "Adresa e emailit për kontakt me MusicBrainz",
+          "description": "MusicBrainz u kërkon përdoruesve të API-së të identifikohen me një adresë kontakti.",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "Autorizoni Pear Desktop në Last.fm"
       }
     },
     "shortcuts": {
       "description": "Lejon vendosjen e shkurtoreve globale për luajtjen (luaj/pauzo/tjetra/e mëparshmja) dhe fikjen e OSD-së mediatike duke mbishkruar tastet mediatike, aktivizimin e Ctrl/CMD + F për kërkim, aktivizimin e mbështetjes Linux MPRIS për tastet mediatike dhe shkurtore të personalizuara për përdoruesit e avancuar",
       "menu": {
-        "override-media-keys": "Mbishkruaj Tastet Mediatike",
         "set-keybinds": "Vendos Kontrollet Globale të Këngëve"
       },
       "name": "Shkurtoret (& MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "Tjetra",
-            "play-pause": "Luaj / Pauzo",
-            "previous": "E Mëparshmja"
-          },
-          "label": "Zgjidh Shkurtoret Globale për Kontrollin e Këngëve:",
-          "title": "Shkurtoret Globale"
-        }
-      },
       "settings": {
-        "global-keybinds": "Shkurtoret globale (funksionojnë në të gjithë aplikacionin)",
-        "local-keybinds": "Shkurtoret lokale (vetëm kur dritarja është në fokus)",
         "playPause": {
           "label": "Luaj / Pauzo"
         },
@@ -1131,15 +1549,39 @@
           "label": "E Mëparshmja"
         },
         "overrideMediaKeys": {
-          "label": "Mbishkruaj Tastet Mediatike"
+          "label": "Mbishkruaj Tastet Mediatike",
+          "description": "Luaj/pauzë; tastet për këngën tjetër dhe të mëparshmen kontrollojnë këtë aplikacion edhe kur një riprodhues tjetër do t’i merrte."
+        },
+        "volumeUp": {
+          "label": "Rrit zërin"
+        },
+        "volumeDown": {
+          "label": "Ulet zërin"
+        },
+        "like": {
+          "label": "Pëlqej këngën aktuale"
+        },
+        "showWindow": {
+          "label": "Shfaq dritaren"
+        },
+        "dislike": {
+          "label": "Mos pëlqej këngën aktuale"
+        },
+        "localLike": {
+          "label": "Pëlqej këngën aktuale"
+        },
+        "localDislike": {
+          "label": "Mos pëlqej këngën aktuale"
         }
+      },
+      "status": {
+        "not-registered": "Nuk u regjistruan {{keys}} (të pavlefshme ose në përdorim nga një aplikacion tjetër)"
       }
     },
     "skip-silences": {
       "description": "Kalo automatikisht pjesët e heshtura në këngë",
       "name": "Kalo Heshtjet",
       "settings": {
-        "only-skip-beginning": "Kap vetëm heshtjen në fillim të këngës",
         "onlySkipBeginning": {
           "label": "Kap vetëm heshtjen në fillim të këngës"
         }
@@ -1149,7 +1591,6 @@
       "description": "Kalon automatikisht pjesët jo-muzikore si hyrja/dalja ose pjesët e videove muzikore ku kënga nuk po luan",
       "name": "SponsorBlock",
       "settings": {
-        "categories": "Segmentet për t'u kapur",
         "category": {
           "sponsor": "Sponsor",
           "intro": "Hyrje",
@@ -1158,27 +1599,45 @@
           "selfpromo": "Vetëpromovim",
           "music_offtopic": "Seksion jo-muzikor"
         },
-        "api-url": "URL e API-së",
         "sponsor": {
-          "label": "Sponsor"
+          "label": "Sponsor",
+          "description": "Promocione me pagesë."
         },
         "intro": {
-          "label": "Hyrje"
+          "label": "Hyrje",
+          "description": "Interlude dhe animacione hyrëse."
         },
         "outro": {
-          "label": "Dalje"
+          "label": "Dalje",
+          "description": "Kartë përfundimtare dhe kredite."
         },
         "interaction": {
-          "label": "Kujtesë interaksioni"
+          "label": "Kujtesë interaksioni",
+          "description": "“Pëlqej dhe abonohu”."
         },
         "selfpromo": {
-          "label": "Vetëpromovim"
+          "label": "Vetëpromovim",
+          "description": "Produkte të markës, donacione dhe përmendje."
         },
         "music_offtopic": {
-          "label": "Seksion jo-muzikor"
+          "label": "Seksion jo-muzikor",
+          "description": "Biseda, skeçe dhe hyrje në videot muzikore."
         },
         "apiURL": {
-          "label": "URL e API-së"
+          "label": "URL e API-së",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "Parashikime dhe përmbledhje",
+          "description": "Parashikime për çfarë do të vijë."
+        },
+        "filler": {
+          "label": "Devijime mbushëse",
+          "description": "Shaka dhe devijime jashtë temës."
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "Shfaq segmentet në shiritin e përparimit",
+          "description": "Ngjyros segmentet e marrë në shiritin e kërkimit, sipas kategorisë."
         }
       }
     },
@@ -1189,217 +1648,6 @@
         "not-found": "⚠️ Nuk u gjetën tekste për këtë këngë."
       },
       "menu": {
-        "convert-chinese-character": {
-          "label": "Konverto karakteret kineze",
-          "submenu": {
-            "disabled": {
-              "label": "Çaktivizuar",
-              "tooltip": "Çaktivizo konvertimin e karaktereve kineze"
-            },
-            "simplified-to-traditional": {
-              "label": "E thjeshtuar në Tradicionale",
-              "tooltip": "Konverto kinezishten e thjeshtuar në kinezishten tradicionale"
-            },
-            "traditional-to-simplified": {
-              "label": "Tradicionale në të Thjeshtuar",
-              "tooltip": "Konverto kinezishten tradicionale në kinezishten e thjeshtuar"
-            }
-          },
-          "tooltip": "Konverto karakteret kineze në Tradicionale ose të Thjeshtuara"
-        },
-        "default-text-string": {
-          "label": "Karakteri i parazgjedhur midis teksteve",
-          "tooltip": "Zgjidh karakterin e parazgjedhur për hapësirën midis teksteve"
-        },
-        "line-effect": {
-          "label": "Efekti i rreshtit",
-          "submenu": {
-            "fancy": {
-              "label": "Elegant",
-              "tooltip": "Përdor efekte të mëdha, si të aplikacionit në rreshtin aktual"
-            },
-            "focus": {
-              "label": "Fokus",
-              "tooltip": "Bëj vetëm rreshtin aktual të bardhë"
-            },
-            "offset": {
-              "label": "Zhvendosje",
-              "tooltip": "Zhvendos në të djathtë rreshtin aktual"
-            },
-            "scale": {
-              "label": "Shkallë",
-              "tooltip": "Shkallëzo rreshtin aktual"
-            }
-          },
-          "tooltip": "Zgjidh efektin për të aplikuar në rreshtin aktual"
-        },
-        "lyrics-font-size": {
-          "label": "Madhësia e shkrimit të teksteve",
-          "submenu": {
-            "large": {
-              "label": "E madhe",
-              "tooltip": "Përdor madhësinë origjinale më të madhe të teksteve"
-            },
-            "medium": {
-              "label": "E mesme",
-              "tooltip": "Përdor një madhësi të balancuar të teksteve"
-            },
-            "small": {
-              "label": "E vogël",
-              "tooltip": "Përdor një madhësi më kompakte të teksteve"
-            }
-          },
-          "tooltip": "Zgjidh sa të mëdha duhet të jenë tekstet"
-        },
-        "precise-timing": {
-          "label": "Bëji tekstet plotësisht të sinkronizuara",
-          "tooltip": "Llogarit në milisekondë shfaqjen e rreshtit tjetër (mund të ketë një ndikim të vogël në performancë)"
-        },
-        "preferred-provider": {
-          "label": "Ofruesi i Preferuar",
-          "none": {
-            "label": "Asnjë",
-            "tooltip": "Asnjë ofrues i preferuar"
-          },
-          "tooltip": "Zgjidh ofruesin e parazgjedhur për t'u përdorur"
-        },
-        "romanization": {
-          "label": "Romanizo tekstet",
-          "tooltip": "Nëse tekstet janë në një gjuhë tjetër, provo të shfaqësh një version latin."
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "Shfaq tekstet edhe nëse janë të pasakta",
-          "tooltip": "Nëse kënga nuk gjendet, shtojca provon përsëri me një pyetje tjetër kërkimi.\nRezultati i përpjekjes së dytë mund të mos jetë i saktë."
-        },
-        "show-time-codes": {
-          "label": "Shfaq kodet kohore",
-          "tooltip": "Shfaq kodet kohore pranë teksteve"
-        },
-        "translation": {
-          "clear-cache": {
-            "label": "Pastro memorien e përkohshme të përkthimeve",
-            "tooltip": "Fshi të gjitha përkthimet e ruajtura në disk."
-          },
-          "configure": {
-            "label": "Konfiguro çelësin API dhe modelin...",
-            "tooltip": "Vendos opsionet e përkthimit specifike për ofruesin."
-          },
-          "enabled": {
-            "label": "Aktivizo përkthimin",
-            "tooltip": "Shfaq një rresht të përkthyer nën çdo rresht origjinal të tekstit."
-          },
-          "label": "Përkthimi i teksteve",
-          "provider": {
-            "label": "Ofruesi",
-            "tooltip": "Cilin shërbim të përdoret për përkthim."
-          },
-          "providers": {
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-label": "Përdor API-në vendase Anthropic Messages.",
-              "prompt-title": "Cilësimet Anthropic"
-            },
-            "gemini": {
-              "name": "Google Gemini",
-              "prompt-label": "Përdor API-në e Gjuhës Gjenerative të Google (generateContent).",
-              "prompt-title": "Cilësimet Gemini"
-            },
-            "google-translate": {
-              "host": "Hosti",
-              "name": "Përkthimi Google",
-              "prompt-label": "Përdor pikën fundore jozyrtare falas të Google Translate. Nuk kërkohet çelës API, por Google mund ta kufizojë atë.",
-              "prompt-title": "Cilësimet e Google Translate"
-            },
-            "local-cli": {
-              "command": "Komanda",
-              "engine": "CLI Lokale",
-              "engine-claude": "Kodi i Claude",
-              "engine-codex": "Codex",
-              "engine-gemini": "Gemini CLI",
-              "name": "CLI Lokale",
-              "prompt-label": "Përdor një Claude Code, Codex ose Gemini CLI të identifikuar lokalisht. Komanda dhe modeli janë automatike; CLI përdor parazgjedhjet e veta të identifikuara.",
-              "prompt-title": "Cilësimet e CLI-së Lokale",
-              "timeout": "Koha e skadimit në sekonda (15-600)"
-            },
-            "openai-compatible": {
-              "api-mode": "Modaliteti API (responses / auto / chat-completions)",
-              "base-url": "URL bazë",
-              "name": "I pajtueshëm me OpenAI",
-              "prompt-label": "Përdor serverë të pajtueshëm me OpenAI, duke përfshirë Ollama (URL bazë http://127.0.0.1:11434/v1, modaliteti API auto ose chat-completions).",
-              "prompt-title": "Cilësimet e pajtueshme me OpenAI"
-            },
-            "shared": {
-              "api-key": "Çelësi API",
-              "model": "Modeli"
-            }
-          },
-          "target-language": {
-            "label": "Gjuha e synuar",
-            "options": {
-              "ar": "العربية",
-              "auto": "Ndjek gjuhën e aplikacionit",
-              "bg": "Български",
-              "bn": "বাংলা",
-              "cs": "Čeština",
-              "da": "Dansk",
-              "de": "Deutsch",
-              "el": "Ελληνικά",
-              "en": "English",
-              "es": "Español",
-              "fa": "فارسی",
-              "fi": "Suomi",
-              "fil": "Filipino",
-              "fr": "Français",
-              "he": "עברית",
-              "hi": "हिन्दी",
-              "hr": "Hrvatski",
-              "hu": "Magyar",
-              "id": "Bahasa Indonesia",
-              "it": "Italiano",
-              "ja": "日本語",
-              "ko": "한국어",
-              "lt": "Lietuvių",
-              "mr": "मराठी",
-              "ms": "Bahasa Melayu",
-              "nl": "Nederlands",
-              "no": "Norsk",
-              "pl": "Polski",
-              "pt-BR": "Português (Brasil)",
-              "pt-PT": "Português (Portugal)",
-              "ro": "Română",
-              "ru": "Русский",
-              "sk": "Slovenčina",
-              "sr": "Српски",
-              "sv": "Svenska",
-              "sw": "Kiswahili",
-              "ta": "தமிழ்",
-              "te": "తెలుగు",
-              "th": "ไทย",
-              "tr": "Türkçe",
-              "uk": "Українська",
-              "ur": "اردو",
-              "vi": "Tiếng Việt",
-              "zh-CN": "简体中文",
-              "zh-TW": "繁體中文"
-            },
-            "tooltip": "Gjuha në të cilën do të përkthehen tekstet."
-          },
-          "tooltip": "Përkthe tekstet dhe shfaq rezultatin e përkthyer rresht pas rreshti."
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "Përdor tekstet e YTM pa proxy",
-          "tooltip": "Anasho përfaqësuesin e shfletimit YTM dhe thirr \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 direkt duke përdorur sesionin e autentikuar të aplikacionit. E dobishme nëse i besoni rrjetit/rajonit tuaj për të lejuar thirrje të drejtpërdrejta shfletimi."
-        },
-        "show-custom-search-button": {
-          "label": "Trego butonin e personalizuar të kërkimit",
-          "tooltip": "Shfaq një buton kërkimi në zgjedhësin e teksteve që ju lejon të anashkaloni pyetjen e kërkimit dhe artistin për këngën aktuale."
-        },
-        "provider-priority": {
-          "tooltip": "Ofruesit provohen në këtë rend: fiton i pari që ka tekste për këngën aktuale. Përdorni shigjetat për t'i rirenditur."
-        },
-        "prefer-synced": {
-          "tooltip": "Zgjidh ofruesin e parë në listë me tekste të sinkronizuara me kohën, në vend të të parit me çdo tekst."
-        },
         "previous-provider": {
           "tooltip": "Ofruesi i mëparshëm"
         },
@@ -1414,9 +1662,6 @@
         },
         "unstar-provider": {
           "tooltip": "Ndalo fiksimin e këtij ofruesi për këtë këngë."
-        },
-        "use-priority-list": {
-          "tooltip": "Provo ofruesit në rendin më poshtë. Çaktivizoje që të vendosin tekstet: fiton ofruesi me tekstet më të mira për këngën."
         }
       },
       "name": "Tekste të Sinkronizuara",
@@ -1424,31 +1669,385 @@
         "fetching": "Duke marrë...",
         "normal": "Rimerr tekstet"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Tekstet mund të jenë jashtë sinkronizimit për shkak të një mospërputhjeje në kohëzgjatje.",
-        "inexact": "⚠️ - Tekstet për këtë këngë mund të mos jenë të sakta",
-        "instrumental": "⚠️ - Kjo është një këngë instrumentale"
-      },
       "settings": {
-        "precise-timing": "Kohëmatje e saktë",
-        "show-inexact": "Shfaq tekstet e pasakta",
-        "show-time-codes": "Shfaq kodet kohore",
-        "romanization": "Romanizo tekstet",
-        "line-effect": "Efekti i rreshtit",
-        "effect": {
-          "fancy": "I zbukuruar",
-          "scale": "Shkallëzim",
-          "offset": "Zhvendosje",
-          "focus": "Fokus"
+        "preferredProvider": {
+          "label": "Ofruesi i parapëlqyer",
+          "description": "Zgjidh barazimin mes ofruesve me tekst këngësh po aq të pasur; rendi i llojit vazhdon të ketë përparësi.",
+          "options": {
+            "auto": "Më i miri i disponueshëm",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "Prefero tekstet e sinkronizuara",
-        "provider-priority": "Prioriteti i ofruesve",
-        "use-priority-list": "Përdor listën e prioriteteve"
-      }
+        "lineEffect": {
+          "label": "Efekti i vijës aktuale",
+          "options": {
+            "fancy": "Shtrenjtë (rrëfehim)",
+            "scale": "Shkallë",
+            "offset": "Zhvogëlim",
+            "focus": "Fokusi (turbullimi i të tjerëve)"
+          }
+        },
+        "gapText": {
+          "label": "Pushime instrumentale",
+          "options": {
+            "dots": "Pika të animuara",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "Personalizuar"
+          }
+        },
+        "showTimeCodes": {
+          "label": "Shfaq kodet e kohës"
+        },
+        "offsetMs": {
+          "label": "Zhvogëlimi i kohëzgjatjes",
+          "description": "Vlerat pozitive i shfaqin vijat më herët."
+        },
+        "romanization": {
+          "label": "Romanizimi i tekstit të këngës"
+        },
+        "convertChinese": {
+          "label": "Shenjat kineze",
+          "options": {
+            "off": "Ruaje siç është",
+            "s2t": "E thjeshtuar → Tradicionale",
+            "t2s": "Tradicionale → E thjeshtuar"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "Shfaq tekstet edhe nëse nuk janë të sakta",
+          "description": "Provoni edhe kërkime më të lirshme; herë pas here mund të përputhen me një version tjetër të këngës."
+        },
+        "usePriorityList": {
+          "label": "Ndiqni rendin e ofruesve",
+          "description": "Përdorni listën më poshtë në vend të rezultatit më të pasur: fiton ofruesi i parë në rend që ka tekst. Çaktivizimi i rendit i klasifikon ofruesit sipas cilësisë së rezultatit (me synim me fjalët, me synim me kohën, përkthime zyrtare), ndërsa ofruesi i parapëlqyer zgjidh barazimin."
+        },
+        "providerPriority": {
+          "label": "Rendi i ofruesve",
+          "description": "Kur ndiqet rendi, provohen nga lart poshtë; përndryshe, përdoret për të zgjidhur barazimin. Ofruesit që mungojnë në listë provohen të fundit.",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "Kohëzgjatja e saktë e rreshtave",
+          "description": "Përfundoni një rresht në kohën e përfundimit të vet. Çaktivizimi e mbajnë të theksuar deri në fillimin e rreshtit tjetër, çka e buton paraqitjen te ofruesit me kohëzgjatje të prerë."
+        },
+        "lyricsFontSize": {
+          "label": "Madhësia e tekstit",
+          "options": {
+            "small": "E vogël",
+            "medium": "E mesme",
+            "large": "E madhe"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "Shfaqni kërkimin e personalizuar",
+          "description": "Një buton në përzgjedhësin e teksteve për të kërkuar me titullin dhe artistin tuaj për këngën aktuale; këto të dhëna ruhen veçmas për çdo këngë."
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "Tekstet e \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 pa proxy",
+          "description": "Merrni drejtpërdrejt tekstet e \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063-it, në vend që t’i merrni nëpërmjet proxy-t publik të shfletimit. Çaktivizimi pyet fillimisht proxy-n dhe vetëm pastaj kalon te kërkesa e drejtpërdrejtë."
+        },
+        "translationEnabled": {
+          "label": "Përktheni tekstet",
+          "description": "Përktheni tekstet e shfaqura në skedën Tekste dhe lejoni API-në e aplikacionit t’i përkthiejë me kërkesë."
+        },
+        "translationProvider": {
+          "label": "Ofruesi i përkthimit",
+          "options": {
+            "openai-compatible": "I pajtueshëm me OpenAI",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "CLI lokal",
+            "google-translate": "Google Translate"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "Përktheje në",
+          "description": "Gjuha e aplikacionit në mënyrë të parazgjedhur. Përkthimi i teksteve të këngëve që tashmë janë në atë gjuhë i kthen ato pa ndryshime.",
+          "options": {
+            "auto": "Gjuha e aplikacionit",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "URL bazë i pajtueshëm me OpenAI",
+          "description": "Çdo server i pajtueshëm me OpenAI; mbështeten /responses dhe /chat/completions."
+        },
+        "openaiApiKey": {
+          "label": "Çelësi API"
+        },
+        "openaiModel": {
+          "label": "Modeli"
+        },
+        "openaiApiMode": {
+          "label": "Mënyra API",
+          "options": {
+            "auto": "Automatikisht",
+            "responses": "API-ja e përgjigjeve",
+            "chat-completions": "Plotësimet e bisedës"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "Çelësi API i Anthropic"
+        },
+        "anthropicModel": {
+          "label": "Modeli i Anthropic"
+        },
+        "geminiApiKey": {
+          "label": "Çelësi API i Gemini"
+        },
+        "geminiModel": {
+          "label": "Modeli i Gemini"
+        },
+        "localCliEngine": {
+          "label": "CLI lokal",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "Komandë",
+          "description": "Programi ekzekutues që do të përdoret (paradhorësisht: komanda e motorit)."
+        },
+        "localCliModel": {
+          "label": "Model",
+          "description": "Modeli opsional që i përcillet CLI-së."
+        },
+        "localCliTimeoutSeconds": {
+          "label": "Kohëkufi"
+        },
+        "googleTranslateHost": {
+          "label": "Serveri i përkthimit të Google-it",
+          "description": "Një server rajonal si translate.google.co.jp, ose pasqyra juaj e përkthimit të Google-it."
+        },
+        "lyricsTypePriority": {
+          "label": "Renditja e llojeve të teksteve",
+          "description": "Tekstet zgjidhen sipas llojit në këtë rend: një rezultat fjalë për fjalë paraprijë një të sinkronizuar kohërisht, i cili më pas paraprijë një bllok teksti të thjeshtë. Ofruesit me të njëjtin lloj tekstesh zgjidhen sipas rendit të ofruesve.",
+          "options": {
+            "word": "Fjalë për fjalë",
+            "synced": "I sinkronizuar kohërisht",
+            "plain": "I thjeshtë"
+          }
+        },
+        "lyricsStyle": {
+          "label": "Stili i tekstit",
+          "description": "Apple Music i paraqet tekstet me mjetin e vet të aplikacionit për paraqitjen karaoke fjalë për fjalë. Efektet e rreshtave dhe madhësia e tekstit vlejnë vetëm për stilin standard.",
+          "options": {
+            "standard": "Standard",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "Tekst personalizim i ndërprerjeve",
+          "description": "Shfaqet në vend të zgjedhjes së mësipërme kur një rresht nuk ka tekst këngë; lini bosh për të ruajtur zgjedhjen.",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "Japanisht"
+        },
+        "romanizeKorean": {
+          "label": "Koreanisht"
+        },
+        "romanizeChinese": {
+          "label": "Kinezisht"
+        },
+        "romanizeThai": {
+          "label": "Tajlandisht"
+        },
+        "romanizeBengali": {
+          "label": "Bengalisht"
+        },
+        "romanizeHindi": {
+          "label": "Hindi"
+        },
+        "romanizeArabic": {
+          "label": "Arabisht"
+        },
+        "romanizeHebrew": {
+          "label": "Hebrenisht"
+        },
+        "romanizeCyrillic": {
+          "label": "Kirilikë"
+        },
+        "romanizationMigrated": {
+          "label": "Cilësimet e romanizimit u transferuan"
+        },
+        "romanizeTamil": {
+          "label": "Tamilisht"
+        },
+        "romanizeTelugu": {
+          "label": "Telugu"
+        },
+        "romanizeKannada": {
+          "label": "Kannada"
+        },
+        "romanizeMalayalam": {
+          "label": "Malajalam"
+        },
+        "romanizeGujarati": {
+          "label": "Gujarati"
+        },
+        "romanizePunjabi": {
+          "label": "Punjabi"
+        },
+        "romanizeOdia": {
+          "label": "Odia"
+        },
+        "romanizePersian": {
+          "label": "Persisht"
+        },
+        "romanizeUrdu": {
+          "label": "Urdu"
+        },
+        "romanizeGreek": {
+          "label": "Greqisht"
+        },
+        "romanizeArmenian": {
+          "label": "Armenisht"
+        },
+        "romanizeGeorgian": {
+          "label": "Gjeorgjisht"
+        },
+        "romanizationScripts": {
+          "label": "Gjuhë",
+          "description": "Tekstet e këngëve të shkruara me këto shkrime marrin një rresht të romanizuar poshtë origjinalit.",
+          "options": {
+            "ja": "Japanisht",
+            "ko": "Koreanisht",
+            "zh": "Kinezisht",
+            "th": "Tajlandisht",
+            "bn": "Bengalisht",
+            "hi": "Hindi",
+            "ta": "Tamilisht",
+            "te": "Telugu",
+            "kn": "Kannada",
+            "ml": "Malajalam",
+            "gu": "Gujarati",
+            "pa": "Punjabi",
+            "or": "Odia",
+            "ar": "Arabisht",
+            "fa": "Persisht",
+            "ur": "Urdu",
+            "he": "Hebrenisht",
+            "el": "Greqisht",
+            "hy": "Armenisht",
+            "ka": "Gjeorgjianisht",
+            "ru": "Kirilikë"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "Gjuhët e romanizimit janë migruar"
+        },
+        "convertJapanese": {
+          "label": "Shenjat japoneze",
+          "description": "Kuroshiro i zëvendëson kanjitë me leximet e fjalorit. Emrat dhe fjalët e dykuptimshme mund të lexohen gabim; fjalori japonez (rreth 17 MB) shkarkohet në përdorimin e parë.",
+          "options": {
+            "off": "Mbaj siç është",
+            "hiragana": "Kanji → Hiragana",
+            "katakana": "Kanji → Katakana"
+          }
+        }
+      },
+      "nothing-playing": "Asgjë nuk po luhet",
+      "found": {
+        "words": "Tekste të sinkronizuara me fjalët",
+        "synced": "Tekste të sinkronizuara",
+        "plain": "Tekste, jo të sinkronizuara kohërisht"
+      },
+      "picker": "Ofruesi i teksteve",
+      "star": "Përdor gjithmonë {{provider}} për këtë këngë",
+      "custom-search": {
+        "open": "Kërko me titullin dhe emrin e artistit tënd",
+        "title": "Titulli",
+        "artist": "Artist",
+        "clear": "Pastrim",
+        "cancel": "Anulim",
+        "submit": "Kërkim"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "Pastrim i memorës së përkthimeve",
+          "description": "Fshini të gjitha përkthimet e memorizuara në disk.",
+          "done": "U fshinë {{count}} përkthime të memorizuara"
+        }
+      },
+      "resume": "Kthim te rreshti aktual",
+      "instrumental": "Instrumental"
     },
     "taskbar-mediacontrol": {
       "description": "Kontrollo luajtjen nga shiriti i detyrave të Windows",
-      "name": "Kontrolli Mediatik i Shiritit të Detyrave"
+      "name": "Kontrolli Mediatik i Shiritit të Detyrave",
+      "pause": "Pauzë",
+      "play": "Luajtje",
+      "dislike": "Mosmëpëlqim",
+      "like": "Pëlqim"
     },
     "touchbar": {
       "description": "Shton një widget TouchBar për përdoruesit e macOS",
@@ -1456,33 +2055,11 @@
     },
     "transparent-player": {
       "description": "E bën dritaren e aplikacionit transparente",
-      "menu": {
-        "opacity": {
-          "label": "Opaciteti",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
-        },
-        "type": {
-          "label": "Lloji",
-          "submenu": {
-            "acrylic": "Akrilik",
-            "mica": "Mika",
-            "none": "Asnjë",
-            "tabbed": "Me skeda",
-            "content": "Përmbajtja",
-            "fullscreen-ui": "Ndërfaqja e ekranit të plotë",
-            "under-page": "Nën faqe",
-            "under-window": "Nën dritare",
-            "window": "Dritare"
-          }
-        }
-      },
       "name": "Luajtësi Transparent",
       "settings": {
-        "type-description": "Materiali i sfondit i përdorur për transparencën e dritares",
         "opacity": {
-          "label": "Opaciteti"
+          "label": "Opaciteti",
+          "description": "Sa pjesë e desktopit shfaqet nëpër dritare"
         },
         "type": {
           "label": "Lloji",
@@ -1499,11 +2076,20 @@
             "none": "Asnjë"
           }
         }
+      },
+      "menu": {
+        "settings": "Cilësimet transparente të riprodhuesit…"
       }
     },
     "tuna-obs": {
       "description": "Integrimi me shtojcën Tuna të OBS",
-      "name": "Tuna OBS"
+      "name": "Tuna OBS",
+      "settings": {
+        "port": {
+          "label": "Porta e Tunës",
+          "description": "Porta e burimit të serverit web të Tunës në OBS."
+        }
+      }
     },
     "unobtrusive-player": {
       "description": "Parandalon shfaqjen e luajtësit kur luan një këngë",
@@ -1511,29 +2097,11 @@
     },
     "video-toggle": {
       "description": "Shton një buton për të kaluar midis modalitetit Video/Këngë. Gjithashtu mund të heqë opsionalisht të gjithë skedën e videos",
-      "menu": {
-        "align": {
-          "label": "Rreshtimi",
-          "submenu": {
-            "left": "Majtas",
-            "middle": "Mes",
-            "right": "Djathtas"
-          }
-        },
-        "force-hide": "Hiq me forcë skedën e videos",
-        "mode": {
-          "label": "Modaliteti",
-          "submenu": {
-            "custom": "Ndryshim i personalizuar",
-            "disabled": "Çaktivizuar",
-            "native": "Ndryshim vendor"
-          }
-        }
-      },
       "name": "Ndryshimi i Videos",
       "templates": {
         "button-song": "Këngë",
-        "button-video": "Video"
+        "button-video": "Video",
+        "group": "Shfaq"
       },
       "settings": {
         "mode": {
@@ -1553,36 +2121,154 @@
           }
         },
         "forceHide": {
-          "label": "Hiq me forcë skedën e videos"
+          "label": "Hiq me forcë skedën e videos",
+          "description": "Rreshti dhe teksti i këngës zënë të gjithë faqen e riprodhuesit."
+        },
+        "hideVideo": {
+          "label": "Shfaq artin e kopertinës në vend të videos",
+          "description": "Mbaj mend kur përdor komutatorin."
         }
+      },
+      "menu": {
+        "open": "Cilësimet për aktivizimin e videos…"
       }
     },
     "visualizer": {
       "description": "Shton një vizualizues në luajtës",
-      "menu": {
-        "visualizer-type": "Lloji i Vizualizuesit"
-      },
       "name": "Vizualizuesi",
       "settings": {
         "preset": {
-          "label": "Paracaktim"
+          "label": "Paracaktim",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "Koha e përzierjes",
-        "effect": "Efekt",
-        "accuracy": "Saktësi",
-        "max-height": "Lartësia maksimale",
-        "max-size": "Madhësia maksimale",
-        "line-width": "Gjerësia e vijës",
-        "color": "Ngjyra",
-        "shadow-blur": "Turbullimi i hijes",
-        "shadow-color": "Ngjyra e hijes",
-        "fade-side": "Anët e zbehjes",
-        "prettify": "Zbukuro",
-        "prettify-description": "Zvogëlo shiritat drejt skajeve",
-        "dottify": "Dottify",
-        "dottify-description": "Vizato pika në vend të një vije të vazhdueshme",
-        "horizontal-align": "Rreshtim horizontal",
-        "vertical-align": "Rreshtim vertikal",
         "blendTimeInSeconds": {
           "label": "Koha e përzierjes"
         },
@@ -1596,13 +2282,15 @@
           "label": "Gjerësia e vijës"
         },
         "vudioColor": {
-          "label": "Ngjyra"
+          "label": "Ngjyra",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "Turbullimi i hijes"
         },
         "vudioShadowColor": {
-          "label": "Ngjyra e hijes"
+          "label": "Ngjyra e hijes",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "Anët e zbehjes"
@@ -1616,11 +2304,112 @@
           "description": "Vizato pika në vend të një vije të vazhdueshme"
         },
         "vudioHorizontalAlign": {
-          "label": "Rreshtim horizontal"
+          "label": "Rreshtim horizontal",
+          "options": {
+            "left": "E majtë",
+            "center": "Qendër",
+            "right": "E djathtë"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "Rreshtim vertikal"
+          "label": "Rreshtim vertikal",
+          "options": {
+            "top": "Sipër",
+            "middle": "Mes",
+            "bottom": "Poshtë"
+          }
+        },
+        "type": {
+          "label": "Vizualizuesi",
+          "options": {
+            "butterchurn": "Milkdrop (butterchurn)",
+            "bars": "Shiritë",
+            "wave": "Valë",
+            "vudio": "Vudio",
+            "wavy": "Valëzuar",
+            "circles": "Rrethë",
+            "experimental": "Eksperimental",
+            "spider-verse": "Spider-Verse",
+            "disco-ball": "Topi i diskos",
+            "snowfall": "Rënie dëbore",
+            "retro-bars": "Shiritë retro"
+          }
+        },
+        "songTitle": {
+          "label": "Shfaq titullin e këngës kur ndryshon"
+        },
+        "vudioEffect": {
+          "label": "Efekt",
+          "options": {
+            "lighting": "Ndriçim",
+            "waveform": "Formë vale",
+            "circlewave": "Valë rrethore",
+            "circlebar": "Shiritat rrethorë"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "Saktësia",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "Animacionet",
+          "description": "Listë JSON e animacioneve Wave ({ type, config }), si në pear-desktop: Kubë, Rrethe, Vija, Glob, Harkë, Lule, Katror, Tavolinë rrotulluese, Valë, Shkëlqim."
+        },
+        "wavyLineWidth": {
+          "label": "Gjerësia e vijës"
+        },
+        "barsVariant": {
+          "label": "Varianti",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Akcenti",
+            "palette": "Paleta",
+            "dancing-palette": "Paleta vallëzuese"
+          }
+        },
+        "barsBarWidth": {
+          "label": "Gjerësia e shiritit"
+        },
+        "barsGap": {
+          "label": "Hapësira ndërmjet shiritave"
+        },
+        "circlesVariant": {
+          "label": "Variant",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Accent",
+            "palette": "Palette",
+            "party": "Party",
+            "bubbles": "Bubbles",
+            "twice": "Twice",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "Variant",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "Sensitivity"
         }
+      },
+      "menu": {
+        "settings": "Cilësimet e vizualizuesit"
       }
     },
     "audio-only": {
@@ -1634,10 +2423,17 @@
       },
       "name": "Rikuperimi i Luajtjes",
       "settings": {
-        "stall-timeout": "Afati i ngecjes",
-        "stall-timeout-description": "Sa kohë mund të mos përparojë riprodhimi përpara një përpjekjeje për rikuperim",
-        "max-retries": "Numri maksimal i ripërpjekjeve",
-        "max-retries-description": "Numri i përpjekjeve për rikuperim përpara se të kalohet në këngën tjetër"
+        "stallTimeoutMs": {
+          "label": "Koha e pritjes për bllokim",
+          "description": "Sa kohë mund të mos përparojë riprodhimi para se të rifillohet."
+        },
+        "maxRetries": {
+          "label": "Përpjekjet para kalimit të këngës",
+          "description": "Pas kaq shumë përpjekjesh rikuperimi, kënga kalohet; një sekondë e pa ndërprerë e riprodhimit e reseton numërimin."
+        },
+        "logToConsole": {
+          "label": "Regjistron në konsolë"
+        }
       }
     },
     "playlist-search": {
@@ -1654,20 +2450,76 @@
     },
     "do-not-track": {
       "description": "Blloko të gjithë gjurmimin që në fillim",
-      "menu": {
-        "blocker": "Bllokues"
-      },
       "name": "Mos më gjurmo",
-      "settings": {
-        "cache": "Ruaj listat e bllokimit në cache",
-        "disable-default-lists": "Çaktivizo listat e parazgjedhura të bllokimit"
-      },
       "dialog": {
         "reload": {
           "title": "Ringarko faqen",
           "message": "Cilësimet e \"Do Not Track\" kanë ndryshuar.",
           "detail": "Rregullat e rrjetit përditësohen pa rinisur aplikacionin. Ringarko faqen për t'i aplikuar plotësisht ndryshimet te filtrat e faqes. Riprodhimi mund të ndërpritet. Mund ta ringarkosh më vonë.",
           "reload-now": "Ringarko faqen tani"
+        }
+      },
+      "menu": {
+        "title": "Mos ndiq…",
+        "custom-enabled": "Përdor lista dhe rregulla të përshtatshme",
+        "no-files": "Ende nuk ka skedarë në dosjen e listave të bllokimit",
+        "open-folder": "Hap dosjen e listave të bllokimit"
+      },
+      "settings": {
+        "blocker": {
+          "label": "Profil",
+          "description": "Lite heq vendosjet e reklamave dhe të gjurmimit nga të dhënat e riprodhuesit. Balanced shton listat e privatësisë të përfshira; strict bllokon gjithashtu riprodhimin dhe telemetrinë e sjelljes.",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "E ekuilibruar",
+            "Strict": "Strikte"
+          }
+        },
+        "cache": {
+          "label": "Ruaj listat e bllokimit në cache",
+          "description": "Fillon bllokimin menjëherë me hapjen; listat përditësohen në sfond."
+        },
+        "additionalBlockLists": {
+          "label": "Lista shtesë bllokimi",
+          "description": "URL-të e listave shtesë në sintaksën e Adblock Plus / uBlock.",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "Çaktivizo listat e bllokimit parësore",
+          "description": "Përdor vetëm listat e përfshira në profil dhe ato të tua."
+        },
+        "skipAds": {
+          "label": "Shmang reklamat që vazhdojnë të luhen",
+          "description": "I kalon ato në çast, të heshtura, pa ndërprerë këngën."
+        },
+        "cosmeticFilters": {
+          "label": "Filtër kozmetikë",
+          "description": "Fshehja e elementeve nga listat; skriptletet mund të ndërprisin fillimin e këngëve.",
+          "options": {
+            "off": "Çaktivizuar",
+            "styles": "Fsheh elementet",
+            "all": "Fsheh elementet dhe ekzekuto skriptletet"
+          }
+        },
+        "customEnabled": {
+          "label": "Lista dhe rregulla të përshtatura",
+          "description": "Përdor listat e tua të largëta, rregullat në vijë dhe listat lokale mbi profilin ekzistues."
+        },
+        "additionalBlockListRules": {
+          "label": "Rregulla në vijë",
+          "description": "Rregulla të veçanta Adblock Plus / uBlock, nga një për çdo hyrje.",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "Lista të çaktivizuara të bllokimit lokale",
+          "description": "Emrat e skedarëve në dosjen e listave të bllokimit që nuk janë ngarkuar.",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "Listat e bllokimit lokale…",
+          "description": "Zgjidhni cilat skedarë në dosjen e listave të bllokimit do të ngarkohen."
         }
       }
     },
@@ -1687,10 +2539,6 @@
       "description": "Shkruani / në kutinë e kërkimit për të ekzekutuar komanda, me autocomplete për argumentet e tyre",
       "name": "Komandat e Kërkimit",
       "settings": {
-        "open-keybind": "Shkurtore për hapje",
-        "open-keybind-description": "Shkurtore në stil Electron, p.sh. CmdOrCtrl+/ ose Alt+Space",
-        "open-shortcut": "Hap kutinë e kërkimit nga kudo",
-        "open-shortcut-description": "Thirr kutinë e kërkimit tashmë në modalitetin e komandave, si Spotlight. Shtypja përsëri e mbyll atë.",
         "openShortcut": {
           "label": "Hap kutinë e kërkimit nga kudo",
           "description": "Thirr kutinë e kërkimit tashmë në modalitetin e komandave, si Spotlight. Shtypja përsëri e mbyll atë."
@@ -1715,38 +2563,183 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "Përfshi shqiptimin",
         "includePronunciation": {
-          "label": "Përfshi shqiptimin"
+          "label": "Përfshi shqiptimin",
+          "description": "Përdorni rreshtin e romanizuar kur teksti ka një të tillë."
+        },
+        "maxLength": {
+          "label": "Gjatësia maksimale",
+          "description": "Shenjat që shfaqen në shiritin e menysë; 0 fshin titullin."
         }
+      },
+      "name": "Teksti në shiritin e statusit",
+      "description": "Shfaq rreshtin aktual të tekstit të sinkronizuar në shiritin e menysë të macOS. Kërkon tekst të sinkronizuar.",
+      "menu": {
+        "max-length": "Gjatësia maksimale"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "Mbyll dritaren e shumë pajisjeve",
       "description": "Mbyll automatikisht dritaren \"Dëgjo në këtë pajisje\" që shfaqet kur riprodhimi fillon në një pajisje tjetër."
     },
-    "memory-saver": {
-      "description": "Kur dritarja është e fshehur, pastron cache-t e burimeve të renderer-it sapo ato kalojnë një prag",
-      "name": "Kursyesi i memories",
+    "media-controls": {
+      "name": "Kontrolli i medias",
+      "description": "Kontrolloi riprodhimin nga widget-et dhe tastet e medias në desktopin tënd (MPRIS)."
+    },
+    "tray": {
+      "name": "Ikona e treguesit të sistemit",
+      "description": "Kontrolli i riprodhimit dhe kënga aktuale në tepsinë e sistemit.",
       "settings": {
-        "threshold": "Pragu i cache-s",
-        "threshold-description": "Pastro cache-t sapo memoria e tyre aktive e kalon këtë prag ndërsa dritarja është e fshehur",
-        "thresholdMB": {
-          "label": "Pragu i cache-s",
-          "description": "Pastro cache-t sapo memoria e tyre aktive e kalon këtë prag ndërsa dritarja është e fshehur"
+        "closeToTray": {
+          "label": "Larg tepsisë",
+          "description": "Mbyllja e dritares e lë muzikën të vazhdojë të luajë në sfond."
+        },
+        "clickToToggle": {
+          "label": "Klikimi e hap e mbyll dritaren"
+        },
+        "clickPlayPause": {
+          "label": "Klikimi fillon ose ndalon përkohësisht riprodhimin"
+        },
+        "moveToCurrentDesktop": {
+          "label": "Shfaq dritaren në desktopin aktual"
+        },
+        "forceWhiteIcons": {
+          "label": "Detyro ikonat e bardha të tepsisë"
+        },
+        "clickAction": {
+          "label": "Veprimi i klikimit",
+          "description": "Çfarë bëhet kur klikohet ikona e tepsisë.",
+          "options": {
+            "toggle": "Hap ose mbyll dritaren",
+            "play-pause": "Luaj ose ndal përkohësisht"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "Veprimi i klikimit u shpërngul"
+        },
+        "showAtStartup": {
+          "label": "Shfaq dritaren në nisje",
+          "description": "Të çaktivizuar: nis e fshehur në tepsinë (duhet shtojça e ikonës së tepsisë; përndryshe dritara shfaqet si zakonisht)."
+        },
+        "startupMigrated": {
+          "label": "Cilësimi i nisjes u shpërngul"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "Shmangni mbetjet e AI-së",
+      "description": "Shmang dhe fshin këngët e krijuara nga AI-ja, duke përdorur fjalë kyçe, listat tuaja dhe një listë të komunitetit.",
+      "settings": {
+        "hideInPages": {
+          "label": "Fshini në faqe",
+          "description": "Fshin këngët e shënuara në kërkim, faqen kryesore, eksplorim, bibliotekë dhe listat e riprodhimit."
+        },
+        "reportFeedback": {
+          "label": "Dërgoni \"Jo i interesuar\" për rekomandime",
+          "description": "Dërgon reagim të përhershëm për kartat e shënuara në faqen kryesore dhe në eksplorim. Është i ngadaltë, i kufizuar dhe i çaktivizuar si parazgjedhje."
+        },
+        "communityList": {
+          "label": "Përdorni listën e komunitetit",
+          "description": "Përshtatet me listën e shkarkuar të kanaleve dhe këngëve të shënuara."
+        },
+        "keywords": {
+          "label": "Fjalë kyçe të bllokuara",
+          "description": "Shmang këngët që titulli ose emri i kanalit përmban njërin prej këtyre si fjalë të plotë (për shembull, “AI cover”).",
+          "placeholder": "AI cover"
+        },
+        "userBlock": {
+          "label": "Kanale të bllokuara",
+          "description": "ID-të e kanaleve (UC…), ID-të e këngëve ose emrat e saktë të kanaleve që filtrohen gjithmonë.",
+          "placeholder": "UC…, ID-ja e këngës ose emri i kanalit"
+        },
+        "userAllow": {
+          "label": "Kanale të lejuara",
+          "description": "ID-të e kanaleve (UC…), një ID të parimit ose emrat e saktë të kanaleve që nuk filtrohen kurrë. Kjo ka përparësi mbi listat dhe fjalët kyçe.",
+          "placeholder": "UC…, ID e parimit ose emri i kanalit"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "Shkarko listën tani",
+          "description": "Merr sërish listën e komunitetit."
+        },
+        "clearCache": {
+          "label": "Pastroni të dhënat e ruajtura",
+          "description": "Heq listën e ruajtur, përputhjet e fundit dhe historikun e reagimeve."
+        },
+        "showRecent": {
+          "label": "Shfaq përputhjet e filtruara së fundmi",
+          "description": "Vendos përputhjet më të fundit, me ID-të e tyre, në vijën e statusit të këtij shtojce."
+        },
+        "allowRecent": {
+          "label": "Lejo përputhjen më të re të fundit",
+          "description": "Shton hyrjen më të re të “Shfaq përputhjet e filtruara së fundmi” në Kanale të lejuara dhe e harron atë."
+        },
+        "removeRecent": {
+          "label": "Harro përputhjen më të re të fundit",
+          "description": "Heq hyrjen më të re të “Shfaq përputhjet e filtruara së fundmi” pa e lejuar atë."
+        }
+      },
+      "status": {
+        "downloading": "Duke u shkarkuar…",
+        "none": "Aktualisht nuk është ngarkuar asnjë listë.",
+        "summary": "Të ngarkuara: {{channels}} kanale, {{tracks}} parime (lista e datës {{date}}).",
+        "recent-none": "Ende nuk është filtruar asgjë.",
+        "recent": "Të filtruara së fundmi ({{count}}): {{entries}}",
+        "recent-unknown": "“{{id}}” nuk gjendet në listën e filtruarëve së fundmi.",
+        "recent-allowed": "{{name}} i lejuar ({{id}}); nuk do të filtrohet sërish.",
+        "recent-removed": "Harroni {{name}} ({{id}}) nga lista e filtruar kohët e fundit.",
+        "downloaded": "U shkarkua. {{summary}}",
+        "download-failed": "Shkarkimi dështoi; lista e vjetër u ruajt (hollësitë në konsolë).",
+        "cache-cleared": "Memorja e parandalimit u pastrua. Lista e komunitetit është e çaktivizuar derisa të shtypni \"Shkarkoni listën tani\" (ose të rinisni aplikacionin)."
+      }
+    },
+    "audio-track": {
+      "name": "Kanali audio",
+      "description": "Zgjedh se cili kanal audio i një videoje do të luajë dhe cili preferohet si parazgjedhje.",
+      "settings": {
+        "preferOriginal": {
+          "label": "Preferoni audion origjinale",
+          "description": "Kur nuk zgjidhet asnjë kanal, përdorni atë që nuk është dublim automatik."
+        },
+        "audioTrack": {
+          "label": "Kanali audio"
+        }
+      },
+      "menu": {
+        "label": "Kanali audio…",
+        "automatic": "Automatik",
+        "message": "Cili kanal audio duhet të luajë?",
+        "prefer-original": "Preferoni audion origjinale"
+      },
+      "toast": {
+        "no-tracks": "Kjo video ka vetëm një kanal audio."
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "Zgjidhni kanalin audio…",
+          "description": "Zgjidhni kanalin për videon aktuale ose zgjidhni Automatik."
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "Vazhdoni përzienjen",
+      "description": "Përzien sërish radhën kur kënga e fundit rifillohet gjatë nisjes.",
+      "settings": {
+        "shuffled": {
+          "label": "Radha u përzie"
+        }
+      }
+    },
+    "needs": {
+      "status": "Kërkon {{plugins}}"
     }
   },
   "settings-ui": {
-    "name": "Ndërfaqja e cilësimeve",
-    "description": "Shton një panel cilësimesh brenda aplikacionit, që hapet nga shiriti anësor",
     "title": "Cilësimet",
     "settings": {
       "show-button": "Shfaq hyrjen e cilësimeve në shiritin anësor",
-      "show-button-description": "Fike këtë për ta mbajtur shiritin anësor të pastër; Cilësimet gjenden ende te Navigimi → Hap cilësimet.",
-      "separate-window": "Hap gjithmonë Cilësimet në një dritare të veçantë",
-      "separate-window-description": "Hap dritaren e pavarur të cilësimeve, ashtu siç bën hyrja e tabaka, në vend të panelit brenda aplikacionit."
+      "separate-window": "Hap gjithmonë Cilësimet në një dritare të veçantë"
     },
     "search-placeholder": "Kërko cilësime",
     "search-results": "Rezultatet e kërkimit",
@@ -1759,7 +2752,6 @@
     "later": "Më vonë",
     "restart-pill": "rinisje",
     "restart-pill-hint": "Kërkon rinisje",
-    "refresh-options": "Rifresko opsionet",
     "move-up": "Lëviz lart",
     "move-down": "Lëviz poshtë",
     "about": {
@@ -1803,23 +2795,62 @@
       },
       "about": {
         "label": "Rreth"
+      },
+      "performance": {
+        "label": "Performancë"
       }
     },
     "groups": {
-      "updates-session": "Përditësimet dhe sesioni",
-      "startup-language": "Nisja dhe gjuha",
       "interface": "Ndërfaqja",
       "context-menu": "Menuja e kontekstit",
-      "window-title": "Dritarja",
       "window": "Dritarja",
       "system": "Sistemi",
       "network": "Rrjeti",
       "performance": "Performanca",
       "configuration": "Konfigurimi",
-      "updates": "Përditësimet"
+      "updates": "Përditësimet",
+      "startup": "Nisje",
+      "language": "Gjuhë",
+      "access": "Qasje",
+      "https": "HTTPS",
+      "blocklists": "Listat e bllokimit",
+      "automatic-downloads": "Shkarkime automatike",
+      "programs": "Programet",
+      "in-the-window": "Në dritare",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "Format i personalizuar",
+      "lyrics": "Tekstet e këngëve",
+      "site-features": "Veçoritë e faqes",
+      "equalizer": "Ekualizatori",
+      "advanced": "I avancuar",
+      "filters": "Filtrot",
+      "translation": "Përkthimi",
+      "openai-compatible": "I pajtueshëm me OpenAI",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "CLI lokal",
+      "google-translate": "Përkthimi Google",
+      "wavy": "Wavy",
+      "bars": "Shiritë",
+      "circles": "Rrethë",
+      "experimental": "Eksperimental",
+      "disco-ball": "Topi i diskos",
+      "shared-links": "Lidhje të përbashkëta",
+      "mcp": "MCP",
+      "rendering": "Renditje",
+      "theme": "Temë & ngjyra",
+      "general": "Përgjithshme",
+      "ambilight": "Ambilight",
+      "romanization": "Romanizim",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "Scrobbling",
+      "background": "Sfond",
+      "memory": "Memori"
     },
-    "stepper-decrement": "Zvogëlo",
-    "stepper-increment": "Rrit",
     "flags": {
       "warning": "Flamujt e veçorive janë çelësat e brendshëm të \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063. Ndryshimi i tyre mund të prishë riprodhimin, paraqitjen ose veçoritë e llogarisë, dhe nuk mbulohen nga mbështetja. Anashkalimet mbahen vetëm për flamujt që ndryshoni dhe mund të hiqen me Zhbëj.",
       "search-placeholder": "Kërko flamuj",
@@ -1866,11 +2897,229 @@
       "theme-preset": "Paraprake",
       "theme-variable-name": "Variabli",
       "theme-variable-value": "Vlera",
-      "theme-variable-add": "Shto variabël",
-      "performance-mode": "Modaliteti i performancës",
-      "performance-mode-desc": "Shkëmbe një pjesë të besnikërisë vizuale për një rendering më efikas.",
-      "in-process-gpu": "Bashko procesin GPU me procesin e aplikacionit",
-      "in-process-gpu-desc": "Eksperimentale: kursen një proces, por zhvendos memorien e GPU-së në procesin kryesor dhe mund të bjerë në rendering me softuer."
+      "theme-variable-add": "Shto variabël"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "Hap këngën që luajtën fundit kur nis aplikacioni."
+      },
+      "startingPage": {
+        "description": "Faqja që shfaqet kur nis aplikacioni, së bashku me këngën e fundit të vazhduar.",
+        "options": {
+          "Home": "Në krye",
+          "Explore": "Shkollo",
+          "New Releases": "Daljet e reja",
+          "Charts": "Tabelat",
+          "Moods & Genres": "Shtatjet dhe zhanret",
+          "Library": "Biblioteka",
+          "Playlists": "Listat e riprodhimit",
+          "Songs": "Këngët",
+          "Albums": "Albumet",
+          "Artists": "Artistët",
+          "Subscribed Artists": "Artistët e abonuar",
+          "Uploads": "Ngarkesat",
+          "Uploaded Playlists": "Listat e riprodhimit të ngarkuara",
+          "Uploaded Songs": "Këngët e ngarkuara",
+          "Uploaded Albums": "Albumet e ngarkuara",
+          "Uploaded Artists": "Artistët e ngarkuar",
+          "Mixed for you": "I përzgjedhur për ju"
+        }
+      },
+      "autoUpdates": {
+        "description": "Ju njofton kur del një version i ri."
+      },
+      "hideMenu": {
+        "description": "Shtypni Alt për ta treguar."
+      },
+      "appVisible": {
+        "label": "Shfaqni dritaren në nisje",
+        "description": "Jo: niseni e fshehur në treg (duhet shtegu i ikonës së tregut; përndryshe dritarja shfaqet si zakonisht)."
+      },
+      "disableHardwareAcceleration": {
+        "description": "Provoni këtë nëse videoja ose animacionet pulsojnë ose dritarja mbetet e zezë."
+      },
+      "proxy": {
+        "description": "Për prokset që kërkojnë emër përdoruesi dhe fjalëkalim, përdorni shtegun Proxy."
+      },
+      "enabled": {
+        "label": "Aktivizoni serverin API",
+        "description": "U lejon aplikacioneve të tjera të kontrollojnë riprodhimin dhe të lexojnë këngën aktuale përmes HTTP dhe WebSocket."
+      },
+      "hostname": {
+        "description": "127.0.0.1 pranon lidhje vetëm nga ky kompjuter; 0.0.0.0 edhe nga rrjeti juaj."
+      },
+      "authorizedClients": {
+        "label": "Klientët e autorizuar",
+        "description": "ID-të e klientëve që mund të përdorin API-në. Hiqni njërin për t’ia revokuar autorizimin."
+      },
+      "secret": {
+        "label": "Sekreti i tokenit",
+        "description": "Nënshkruan tokenat e aksesit; ndryshimi i tij del nga sistemi çdo klient. Gjenerohet kur është bosh."
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "Shiriti i riprodhuesit",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 po provon një shirit të ri riprodhuesi te disa përdorues. Ai që nuk u zgjodh për ju funksionon, por pa butona pëlqimi: ai i dërgon vetëm për zgjedhjen e vet.",
+        "options": {
+          "": "Zgjedhja e faqes",
+          "classic": "Klasik",
+          "new": "I ri"
+        }
+      },
+      "siteFlags": {
+        "label": "Mbivendosjet e flamujve të veçorive",
+        "description": "Një flag për çdo hyrje, në formatin name=value. Vlerat ruajnë llojin e tyre: true ose false, një numër, tekst ose JSON për objektet dhe listat. Emrat e panjohur nuk bëjnë asgjë.",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "Versioni Beta merr ndërtimin në zhvillim nga master; versioni stable merr lëshimet me version."
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "I kthen lidhjet e music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com në lidhje të zakonshme."
+      },
+      "stripSIFromSharedLinks": {
+        "description": "Hiq parametrin e gjurmimit të YTM-së nga lidhjet e kopjuara nga dritarja e ndarjes."
+      },
+      "forceSmtc": {
+        "description": "Zëvendëson sesionin multimediale të Chromium-it me Kontrollin Nativ të Transportit Multimediale të Sistemit."
+      },
+      "useYtmIcons": {
+        "description": "Dritarja, ikonat në treg dhe grafikat e informacionit mbi programin përdorin logon e YTM-së në vend të asaj të Pear Desktop."
+      },
+      "hideDislikeButton": {
+        "description": "Vetëm shiriti i vjetër i riprodhuesit ka një të tillë për t'u fshehur."
+      },
+      "hideVideoCaptions": {
+        "description": "Fshin butonin e titrave të riprodhuesit; titrat që tashmë janë aktivizuar vazhdojnë të shfaqen."
+      },
+      "overrideUserAgent": {
+        "description": "I thotë \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063-se se ky është Chrome dhe jo një aplikacion Electron. Hyrja në llogarinë Google e sheh gjithmonë aplikacionin siç është."
+      },
+      "flags": {
+        "label": "Interfejs më i lehtë i \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+        "description": "Çaktivizon grafikët më të rëndë, lëvizjet dhe veçoritë e paraqitjes së listave të \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063. Flag-ët tuaj mbeten gjithmonë mbi këto cilësime."
+      },
+      "css": {
+        "label": "Çaktivizon animacionet dhe turbullimin e sfondit",
+        "description": "Fut një fletëstil që i shkurton animacionet dhe kalimet dhe çaktivizon turbullimin e sfondit në të gjithë interfejsin."
+      },
+      "animations": {
+        "label": "Redukton punën e animacioneve në fijen kryesore",
+        "description": "I ndërpret animacionet e formatimit që \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 i ekzekuton në fijen kryesore sapo fillojnë."
+      },
+      "plugins": {
+        "label": "Harkon shtojcat e rënda vizuale",
+        "description": "Nuk e nis pjesën e renderimit të modalitetit Ambient, shiritit të navigimit me turbullim dhe Visualizer-it. Cilësimet e tyre ruhen."
+      },
+      "showButton": {
+        "description": "Çaktivizo këtë për ta mbajtur shiritin anësor të pastër; Settings mbetet në Options › Settings dhe në Ctrl/Cmd+,."
+      },
+      "separateWindow": {
+        "description": "Hap dritaren e veçantë të cilësimeve në vend të panelit brenda aplikacionit."
+      },
+      "removeBackdropBlur": {
+        "label": "Hiq turbullimin e sfondit në cilësimet",
+        "description": "Çaktivizon turbullimin pas panelit të cilësimeve të aplikacionit ndërsa ai është i hapur. Turbullimet e tjera në aplikacion vazhdojnë të funksionojnë."
+      },
+      "restartOnConfigChanges": {
+        "description": "Zbaton menjëherë çdo ndryshim në cilësimet duke riaktivizuar aplikacionin, në vend që të presë që ti ta bësh."
+      },
+      "visualQuality": {
+        "label": "Kufizo efektet vizuale",
+        "description": "Kufizon shkëlqimin ambjentale në 15 fps me një kampion më të vogël dhe vizualizatorin në 30 fps. Pamjet mbeten të njëjta, por me më pak hollësi."
+      },
+      "lightAdblock": {
+        "label": "Bllokim i lehtë i reklamave",
+        "description": "Ruan bllokimin e rrjetit të funksionit “Mos ndiq”, por shmanget fshehja e elementeve kozmetike, e cila monitoron DOM-in e faqes."
+      },
+      "disableHeavyObservers": {
+        "label": "Shmang monitoruesit e DOM-it në sfond",
+        "description": "Çaktivizon monitoruesit që funksionojnë gjithmonë dhe përdoren për pastrimin e lidhjeve në dialogun e shpërndarjes, ruajtjen e sesionit nga njoftimi për inaktivitet, hyrjet e fshehura të menusë kontekstuale, mbylljen automatike të njoftimeve toast dhe mbylljen e dritares pop-up në disa pajisje; këto funksione nuk funksionojnë kur ky opsion është i aktivizuar. Ripërtëritja në sfond mbetet e mbrojtur në çdo rast."
+      },
+      "backgroundThrottle": {
+        "label": "Kufizo shpejtësinë kur është e fshehur",
+        "description": "Ngadalëson kronometrat dhe kuadrot e animacioneve të faqes ndërsa dritarja është e fshehur ose e minimizuar. Integrimet në sfond përditësohen më rrallë."
+      },
+      "ecoPolling": {
+        "label": "Kontroll më i pakët",
+        "description": "Kontrollon më rrallë heshtjen, shmangien e kalimit të ngadalshëm, gjendjen e ripërtëritjes dhe radhët e faqes. Ndryshimet mund të duan pak më shumë kohë për të reaguar."
+      },
+      "noLiveThemeWatch": {
+        "label": "Ngarko temat vetëm në nisje",
+        "description": "Ndalon monitorimin e dosjes së temave për ndryshime; ndryshimet e temave zbatohen në nisjen e ardhshme ose pasi të zgjidhësh një temë."
+      },
+      "aggressiveMemoryRelease": {
+        "label": "Çliro memorien kur është e minimizuar",
+        "description": "Lëviz në prapaskenë cache-t e imazheve të dekodsuara dhe të fonteve të faqes kur dritarja minimizohet, jo vetëm kur fshihet në tregun e sistemit."
+      },
+      "lowMemory": {
+        "label": "Kalim i ngadalshëm me memorie të pakët",
+        "description": "Nuk ruan në memorie këngën e ardhshme; në vend të kësaj, kalimi i ngadalshëm transmeton pjesën e fundit të saj. Mund të ketë ngecje gjatë kalimit."
+      }
+    },
+    "sections-label": "Seksione të cilësimeve",
+    "show-config": "Shfaq config.json",
+    "restart-plugin-hint": "Aktivizimi ose çaktivizimi hyn në fuqi pas ribërjes",
+    "error-pill": "gabim",
+    "configure": "Konfiguro {{name}}",
+    "enable": "Aktivizo {{name}}",
+    "add": "Shto",
+    "remove": "Hiq {{item}}",
+    "entry": "hyrje {{number}}",
+    "decrease": "Ulhise {{label}}",
+    "increase": "Rrit {{label}}",
+    "shortcut-recording": "Shtyp tastet…",
+    "shortcut-unset": "Jo i caktuar",
+    "shortcut-hint": "Kliko, pastaj shtyp një kombinim tastesh. Backspace pastron, Escape anulojnë.",
+    "open": "Cilësimet e Pear Desktop",
+    "open-hint": "Cilësimet e Pear Desktop (Ctrl+,)",
+    "api-server-status": "Dëgjon në {{address}} · Dokumentacioni i API-së në {{address}}/swagger",
+    "blocks": {
+      "tray": "Tavani",
+      "title-bar": "Shiriti i titullit",
+      "api-server": "Serveri API",
+      "updates": "Përditësime",
+      "configuration": "Konfigurim",
+      "settings-menu": "Menyu e cilësimeve"
+    },
+    "toggle-devtools": "Aktivizo/deaktivizo mjetet e zhvilluesve",
+    "language-sync": {
+      "label": "Sinkronizo gjuhën",
+      "from": "Nga \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
+      "to": "Në \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
+    },
+    "themes": {
+      "description": "Temat janë dosje në direktorinë e temave, secila me një manifest theme.json. Zgjidhni një këtu ose në Opsione › Temë.",
+      "empty": "Ende nuk ka dosje temash. Krijoni një në dosjen e temave ose importoni një skedar CSS.",
+      "js-blocked": "Skripti i kësaj teme është bllokuar derisa ta lejoni. Skriptet e temave ekzekutohen me qasje të plotë në aplikacion.",
+      "allow": "Lejo skriptin",
+      "declined": "Skripti i temës nuk u lejua.",
+      "author": "nga {{author}}",
+      "no-variables": "Paleta e kësaj teme nuk ka ndryshues për të redaktuar."
+    },
+    "plugin-categories": {
+      "playback": "Ripërdorim",
+      "audio": "Audio",
+      "interface": "Interfejs",
+      "lyrics": "Tekste këngësh",
+      "integrations": "Integrimet",
+      "system": "Sistemi",
+      "other": "Të tjera"
+    },
+    "boot-failed": {
+      "title": "Rregullimet nuk u ngarkuan",
+      "message": "Dritarja e rregullimeve nuk mund të nisej: {{error}}",
+      "reload": "Rikarko"
+    },
+    "audio-device": {
+      "system-default": "Paradhënia e sistemit",
+      "unnamed": "Dalja {{number}}",
+      "refresh": "Fresko pajisjet"
     }
   }
 }

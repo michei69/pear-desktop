@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "Fejl ved udføring af plugin {{pluginName}}::{{contextName}}",
-        "executed-at-ms": "Plugin {{pluginName}}::{{contextName}} udført på {{ms}}ms",
-        "initialize-failed": "Fejl ved igangsætning af plugin \"{{pluginName}}\"",
-        "load-all": "Indlæser alle plugins",
-        "load-failed": "Fejl ved indlæsning af plugin \"{{pluginName}}\"",
-        "loaded": "Plugin \"{{pluginName}}\" indlæst",
-        "unload-failed": "Fejl ved aflæsning af plugin \"{{pluginNavn}}\"",
-        "unloaded": "Plugin \"{{pluginNavn}}\" aflæssede"
-      }
-    }
-  },
   "language": {
     "code": "dk",
     "local-name": "Dansk",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "Indlæsning færdig. DevTools åbnet"
-      },
-      "i18n": {
-        "loaded": "i18n indlæst"
-      },
-      "second-instance": {
-        "receive-command": "Modtog kommando over protokol: \"{{command}}\""
-      },
-      "theme": {
-        "css-file-not-found": "CSS fil \"{{cssFile}}\" eksisterer ikke, ignorere"
-      },
       "unresponsive": {
         "details": "Uresponsiv fejl!\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "Rydder op i appens cache"
-      },
-      "window": {
-        "tried-to-render-offscreen": "Windows forsøgte at indlæse uden for skærmen, windowSize={{windowSize}}, displaySize={{displaySize}}, position={{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "Senere",
           "restart-now": "Genstart nu"
-        },
-        "detail": "\"{{pluginName}}\" plugin kræver en genstart for at have en effekt",
-        "message": "\"{{pluginName}}\" skal genstarte",
-        "title": "Genstart krævet"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "Vi undskylder for ubelejligheden! Vælg næste handling:",
         "message": "Appen svarer ikke",
-        "title": "Vindue svarer ikke",
-        "details": "Årsag: {{error}}"
+        "title": "Vindue svarer ikke"
       },
       "update-available": {
         "buttons": {
           "disable": "Slå opdateringer fra",
-          "download": "Hent",
-          "ok": "OK"
+          "ok": "OK",
+          "install": "Download og installer",
+          "release": "Vis udgivelse"
         },
         "detail": "En ny version er tilgængelig og kan downloades her: {{downloadLink}}",
         "message": "En ny version er tilgængelig",
@@ -98,6 +63,24 @@
         "detail": "Hvis du skifter tilbage, kan nogle indstillinger blive nulstillet: når man går fra en nyere version til en ældre, køres ingen migreringer, og nyere indstillinger kan blive ulæselige.",
         "confirm": "Skift til stabil",
         "cancel": "Annuller"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "Genstart nu",
+          "later": "Senere"
+        },
+        "title": "Opdatering downloadet",
+        "message": "Version {{version}} er blevet downloadet.",
+        "detail": "Genstart applikationen for at installere opdateringen."
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "OK",
+          "release": "Vis udgivelse"
+        },
+        "title": "Download af opdatering mislykkedes",
+        "message": "Opdateringen kunne ikke downloades.",
+        "detail": "Du kan downloade opdateringen manuelt fra GitHub-udgivelsessiden."
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "Tilbage",
           "go-forward": "Frem",
           "quit": "Afslut",
-          "restart": "Genstart Appen",
-          "open-settings": "Åbn indstillinger"
+          "restart": "Genstart Appen"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "Indstil proxy",
                 "prompt": {
-                  "label": "Skriv proxy adresse: (Efterlad tom for at deaktivere)",
-                  "placeholder": "Eksempel: SOCKS5://127.0.0.1:9999",
-                  "title": "Sæt proxy"
+                  "placeholder": "Eksempel: SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "Skift DevTools",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "Altid øverst",
-          "auto-update": "Automatisk opdatering",
           "hide-menu": {
-            "dialog": {
-              "message": "Menuen vil være lukket næste gang appen starter. Brug [Alt] for at vise den (Eller backtick [`] hvis in-app-menu bruges)",
-              "title": "Gemt menu aktiveret"
-            },
             "label": "Skjul menu"
           },
           "language": {
-            "dialog": {
-              "message": "Sproget vil blive ændret efter genstart",
-              "title": "Sprog ændret"
-            },
-            "label": "Sprog",
-            "submenu": {
-              "to-help-translate": "Vil du hjælpe med at oversætte? Klik her",
-              "sync": {
-                "label": "Synkroniser sprog",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Fra \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "Til \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "Sproget blev ikke ændret",
-                    "message": "Sproget eller landestandarden findes ikke i appen endnu."
-                  }
-                }
-              }
-            }
+            "label": "Sprog"
           },
           "resume-on-start": "Genoptag sidste sang når appen starter",
           "single-instance-lock": "Enkeltinstans lås",
@@ -175,24 +130,11 @@
             "label": "Startside",
             "unset": "Ikke valgt"
           },
-          "tray": {
-            "label": "Bakke",
-            "submenu": {
-              "disabled": "Deaktiveret",
-              "enabled-and-hide-app": "Bakke aktiveret, og skjul programvindue",
-              "enabled-and-show-app": "Aktiver og vis app",
-              "play-pause-on-click": "Start/Stop ved klik",
-              "move-to-current-desktop": "Flyt til det aktuelle virtuelle skrivebord, når den vises",
-              "force-white-icons": "Tving brug af hvide ikoner"
-            }
-          },
           "visual-tweaks": {
-            "label": "Visuelle Justeringer",
             "submenu": {
               "custom-window-title": {
                 "label": "Tilpasset vindues titel",
                 "prompt": {
-                  "label": "Indtast tilpasset vindues titel: (lad være top for deaktiveret)",
                   "placeholder": "Eksempel: {{applicationName}}"
                 }
               },
@@ -205,14 +147,6 @@
               },
               "remove-upgrade-button": "Fjern opgrader knappen",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "Annuller",
-                    "remove": "Fjern"
-                  },
-                  "remove-theme": "Er du sikker på at du til fjerne det brugerdefinerede tema?",
-                  "remove-theme-message": "Dette vil fjerne det brugerdefinerede tema"
-                },
                 "label": "Tema",
                 "submenu": {
                   "import-css-file": "Importer brugerdefinerede CSS fil",
@@ -221,7 +155,6 @@
                     "label": "Farver"
                   },
                   "presets": {
-                    "label": "Forudindstillinger",
                     "default": "Standard",
                     "custom": "Brugerdefineret"
                   },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "Opdateringer",
-            "check": "Søg efter opdateringer",
             "auto-update": "Søg automatisk efter opdateringer",
             "channel": {
               "label": "Opdateringskanal",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "Delte links",
             "submenu": {
               "strip-music": "Fjern 'music.'",
               "strip-si": "Fjern '&si='"
             }
-          }
+          },
+          "keep-shuffle": "Behold shuffle",
+          "settings": "Indstillinger"
         }
       },
       "plugins": {
-        "enabled": "Aktiveret",
-        "label": "Plugins",
-        "new": "NY"
+        "label": "Plugins"
       },
       "view": {
         "label": "Vis",
@@ -282,7 +212,8 @@
       "like": "Synes godt om",
       "dislike": "Synes ikke godt om",
       "unlike": "Fjern synes godt om",
-      "undislike": "Fjern synes ikke godt om"
+      "undislike": "Fjern synes ikke godt om",
+      "hide": "Skjul vindue"
     },
     "themes": {
       "consent": {
@@ -292,23 +223,14 @@
         "allow": "Kør dette tema",
         "cancel": "Annuller"
       }
+    },
+    "error-page": {
+      "message": "Kan ikke indlæse {{applicationName}}… Er internetforbindelsen afbrudt?",
+      "retry": "Prøv igen"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "Hvis en reklame afspilles, slår den lyden fra og sætter hastigheden til 16x",
-      "name": "Spol igennem reklamen"
-    },
     "album-color-theme": {
-      "menu": {
-        "color-mix-ratio": {
-          "submenu": {
-            "percent": "{{ratio}}%"
-          },
-          "label": "Farveblandingsforhold"
-        },
-        "enable-seekbar": "Aktivér tematisering af seekbar"
-      },
       "name": "Albummets farve tema",
       "description": "Anvender et dynamisk tema og visuelle effekter baseret på albummets farvepalet",
       "settings": {
@@ -318,52 +240,104 @@
         "enableSeekbar": {
           "label": "Aktivér tematisering af seekbar"
         }
+      },
+      "menu": {
+        "open": "Albummets farvetema…"
       }
     },
     "ambient-mode": {
+      "description": "Anvender en lyseffekt ved at kaste blide farver fra videoen ind i skærmens baggrund",
+      "name": "Ambient-tilstand",
       "menu": {
-        "blur-amount": {
-          "label": "Sløringsmængde",
-          "submenu": {
-            "pixels": "{{blurAmount}} pixel"
-          }
-        },
-        "buffer": {
-          "label": "Buffer",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "Gennemsigtighed",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "Indstillinger for ambienttilstand"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "Overgangens glathed",
+          "description": "Hvor lang tid det tager for gløden at følge videoen."
         },
         "quality": {
-          "label": "Kvalitet",
-          "submenu": {
-            "pixels": "{{quality}} pixel"
-          }
+          "label": "Kvalitet"
         },
         "size": {
-          "label": "Størrelse",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "Størrelse"
+        },
+        "buffer": {
+          "label": "Billedhastighed"
+        },
+        "opacity": {
+          "label": "Gennemsigtighed"
+        },
+        "blur": {
+          "label": "Sløring"
+        },
+        "fullscreen": {
+          "label": "Udfyld vinduet",
+          "description": "Lad videoens glød dække hele afspillerens side."
+        },
+        "extendSidebar": {
+          "label": "Stræk ud over sidepanelet",
+          "description": "Lad gløden løbe under sidepanelet i stedet for ved siden af det, så sidepanelets baggrund fjernes."
+        },
+        "style": {
+          "label": "Stil",
+          "description": "Vælg, hvordan ambientlyset tegnes.",
+          "options": {
+            "standard": "Standard",
+            "ambilight": "Ambilight"
           }
         },
-        "use-fullscreen": {
-          "label": "Bruger fuldskærm"
+        "barDetection": {
+          "label": "Ignorer sorte bjælker",
+          "description": "Springer sorte letterbox- og pillarbox-bjælker over ved tegning af ambilight."
         },
-        "smoothness-transition": {
-          "label": "Blød overgang",
-          "submenu": {
-            "during": "I {{interpolationTime}} s"
+        "brightness": {
+          "label": "Lysstyrke"
+        },
+        "contrast": {
+          "label": "Kontrast"
+        },
+        "saturation": {
+          "label": "Mætning"
+        },
+        "theme": {
+          "label": "Tema",
+          "description": "Farvetone blandet ind i ambilight for at holde siden læselig.",
+          "options": {
+            "auto": "Auto",
+            "light": "Lys",
+            "dark": "Mørk"
           }
+        },
+        "dimming": {
+          "label": "Dæmpning",
+          "description": "Hvor stærkt temafarven dækker over ambilight."
+        },
+        "fadeStart": {
+          "label": "Start på udtoning",
+          "description": "Hvor ambilight begynder at falme mod sidens kanter (100 %: ingen udtoning)."
+        },
+        "fadeCurve": {
+          "label": "Udtoningskurve",
+          "description": "Formen på udtoningen mod sidens kanter."
+        },
+        "fadeIn": {
+          "label": "Indtoningens varighed"
+        },
+        "sync": {
+          "label": "Synkronisering",
+          "description": "Afkodet: én timer. Visning: skærmens opdatering. Video: videoens egne frame-callbacks.",
+          "options": {
+            "decoded": "Afkodet",
+            "display": "Visning",
+            "video": "Video"
+          }
+        },
+        "energySaver": {
+          "label": "Spar energi ved statiske videoer",
+          "description": "Udelader genoptegninger, mens videobilledet ikke ændrer sig."
         }
-      },
-      "description": "Anvender en lyseffekt ved at kaste blide farver fra videoen ind i skærmens baggrund",
-      "name": "Ambient-tilstand"
+      }
     },
     "api-server": {
       "dialog": {
@@ -373,7 +347,8 @@
             "deny": "Afvis"
           },
           "message": "Tillad at {{ID}} ({{origin}}) får adgang til API'en?",
-          "title": "Anmodning om API-godkendelse"
+          "title": "Anmodning om API-godkendelse",
+          "detail": "Du kan tilbagekalde adgangen i API-serverens indstillinger."
         }
       },
       "menu": {
@@ -399,63 +374,69 @@
           "description": "Gør v2-API'en tilgængelig som MCP-værktøjer på /mcp. Bruger samme godkendelse som resten af API'en."
         },
         "https": {
-          "label": "HTTPS og certifikater",
           "submenu": {
             "enable-https": {
               "label": "Aktivér HTTPS"
             },
             "cert": {
-              "label": "Certifikatfil (.crt/.pem)",
-              "dialogTitle": "Vælg HTTPS-certifikatfil"
+              "label": "Certifikatfil (.crt/.pem)"
             },
             "key": {
-              "label": "Privat nøglefil (.key/.pem)",
-              "dialogTitle": "Vælg privat HTTPS-nøglefil"
+              "label": "Privat nøglefil (.key/.pem)"
             }
           }
         }
-      },
-      "name": "API Server [Beta]",
-      "prompt": {
-        "hostname": {
-          "label": "Skriv API serverens hostname (f. eks. 0.0.0.0):",
-          "title": "Hostname"
-        },
-        "port": {
-          "label": "Skriv API serverens port:",
-          "title": "Port"
-        }
-      },
-      "description": "Tilføjer en API-server til at styre afspilleren",
-      "settings": {
-        "choose-file": "Vælg fil…"
       }
     },
     "audio-compressor": {
       "name": "Lyd kompressor",
       "description": "Anvender komprimering på lyden (sænker lydstyrken for de kraftigste dele af signalet og hæver lydstyrken for de svageste dele)",
       "menu": {
-        "auto-track-gain": "Automatisk sporgeforstærkning (forstærk stille numre)",
-        "maximum-gain": {
-          "label": "Maksimal forstærkning"
+        "auto-track-gain": "Automatisk sporgeforstærkning (forstærk stille numre)"
+      },
+      "settings": {
+        "threshold": {
+          "label": "Tærskel"
+        },
+        "ratio": {
+          "label": "Forhold"
+        },
+        "knee": {
+          "label": "Knæ"
+        },
+        "attack": {
+          "label": "Attack"
+        },
+        "release": {
+          "label": "Release"
+        },
+        "autoTrackGain": {
+          "label": "Udlign sporernes lydstyrke",
+          "description": "Forstærk stille sange med den lydstyrke, som YTM rapporterer for dem efter kompression."
+        },
+        "maxTrackGainDb": {
+          "label": "Maksimal forstærkning",
+          "description": "Forstærk aldrig en sang mere end dette."
         }
       }
     },
     "blur-nav-bar": {
       "description": "Gør navigationsbaren gennemsigtig og sløret",
-      "name": "Slør navigationsbar"
+      "name": "Slør navigationsbar",
+      "settings": {
+        "blur": {
+          "label": "Sløringradius"
+        },
+        "opacity": {
+          "label": "Baggrundsopacitet"
+        }
+      }
     },
     "captions-selector": {
-      "menu": {
-        "disable-captions": "Ingen undertekster som standard",
-        "autoload": "Vælg automatisk den senest brugte undertekst"
-      },
       "name": "Vælg undertekster",
       "prompt": {
         "selector": {
-          "label": "Nuværende sprog på undertekster: {{language}}",
-          "none": "Ingen",
-          "title": "Vælg underteksternes sprog"
+          "none": "Ingen"
         }
       },
       "description": "Undertekstvælger til {{applicationName}} lydspor",
@@ -469,50 +450,67 @@
       },
       "settings": {
         "autoload": {
-          "label": "Vælg automatisk den senest brugte undertekst"
+          "label": "Vælg automatisk den senest brugte undertekst",
+          "description": "Aktiverer det foretrukne sprog for hvert spor, der har undertekster."
         },
         "disableCaptions": {
           "label": "Ingen undertekster som standard"
+        },
+        "lastCaptionsCode": {
+          "label": "Foretrukket sprog",
+          "description": "Sprogkode, som huskes, når du vælger undertekster.",
+          "placeholder": "en"
         }
-      }
+      },
+      "menu": {
+        "settings": "Undertekstindstillinger"
+      },
+      "heading": "Undertekster"
     },
     "crossfade": {
       "description": "Fade imellem sange",
-      "menu": {
-        "advanced": "Avanceret"
-      },
       "name": "Fade [Beta]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "Varighed for indtoning (ms)",
-            "fade-out-duration": "Varighed for udtoning (ms)",
-            "fade-scaling": {
-              "equal-power": "Equal Power",
-              "label": "Fade-skalering",
-              "linear": "Lineær",
-              "logarithmic": "Logaritmisk"
-            },
-            "seconds-before-end": "Krydsfade N sekunder før slutningen"
-          },
-          "title": "Indstillinger for krydsfade"
-        }
+      "menu": {
+        "options": "Muligheder for krydsfade"
       },
       "settings": {
-        "fade-in": "Indtoning",
-        "fade-out": "Udtoning",
-        "seconds-before-end": "Start før slutningen",
-        "fade-scaling": "Fade-skalering",
-        "scaling": {
-          "linear": "Lineær",
-          "logarithmic": "Logaritmisk"
+        "fadeInDuration": {
+          "label": "Fade-in"
         },
-        "seconds-before-end-description": "Sekunder før slutningen af et spor, hvor krydsfadet til det næste starter"
+        "fadeOutDuration": {
+          "label": "Fade-out"
+        },
+        "secondsBeforeEnd": {
+          "label": "Spring til næste nummer",
+          "description": "Sekunder før slutningen; overgangen til næste nummer finder sted dér."
+        },
+        "fadeScaling": {
+          "label": "Fadekurve",
+          "options": {
+            "linear": "Lineær",
+            "logarithmic": "Logaritmisk (lyder ensartet)",
+            "equalPower": "Lig strømstyrke (ingen dykning mellem numre)"
+          }
+        },
+        "dynamicRange": {
+          "label": "Logaritmisk rækkevidde"
+        },
+        "streamUrlOnly": {
+          "label": "Brug altid stream-URL'en",
+          "description": "Download aldrig et helt nummer til hukommelsen. Browseren streamer det i stedet. Gælder for nyt indlæste numre."
+        }
       }
     },
     "album-actions": {
       "description": "Tilføjer knapperne Fjern 'synes ikke godt om', 'Synes ikke godt om', 'Synes godt om' og Fjern 'synes godt om' for at anvende dette på alle sange i en playliste eller et album",
-      "name": "Albumhandlinger"
+      "name": "Albumhandlinger",
+      "like": "Kan godt lide alle",
+      "unlike": "Fjern alle kan godt lide",
+      "dislike": "Kan ikke lide alle",
+      "undislike": "Fjern alle mislikinger",
+      "progress": "{{action}} ({{pending}} af {{total}})",
+      "loading": "Indlæser hele listen… ({{loaded}} spor)",
+      "too-long": "Listen er for lang til at blive indlæst helt. Rul til slutningen og prøv igen."
     },
     "audio-only": {
       "description": "Tvinger lydkun-tilstand — blokerer alle videostreams på netværks- og afspillerniveau for at spare RAM og båndbredde",
@@ -527,59 +525,64 @@
       "name": "Amuse",
       "response": {
         "query": "Amuse API-serveren kører. Brug GET /query for at hente sangoplysninger."
+      },
+      "settings": {
+        "port": {
+          "label": "Port",
+          "description": "Amuse forventer 9863."
+        },
+        "hostname": {
+          "label": "Adresse at lytte på",
+          "description": "127.0.0.1 begrænser det til denne computer. Tom eller 0.0.0.0 lytter på alle adresser, som pear-desktop gjorde.",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "auth-proxy-adapter": {
       "description": "Understøttelse af brug af godkendelsesproxytjenester",
-      "menu": {
-        "disable": "Deaktivér proxyadapter",
-        "enable": "Aktivér proxyadapter",
-        "hostname": {
-          "label": "Værtsnavn"
-        },
-        "port": {
-          "label": "Port"
-        }
-      },
       "name": "Godkendelsesproxyadapter",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "Proxyadresse",
+          "description": "http://, https://, socks4:// eller socks5://. Oplysninger om brugeren kan også være en del af adressen.",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "Brugernavn"
+        },
+        "password": {
+          "label": "Adgangskode"
+        },
+        "bypass": {
+          "label": "Bypassliste",
+          "description": "Kommaadskilte værter, der opretter forbindelse direkte. <local> betyder almindelige værtnavne såsom localhost.",
+          "placeholder": "<local>, *.example.com"
+        },
         "hostname": {
-          "title": "Proxyværtsnavn",
-          "label": "Indtast værtsnavn for lokal proxyserver (kræver genstart):"
+          "label": "Adapteradresse",
+          "description": "Chromium kan ikke logge ind på SOCKS-proxyer, så Pear Desktop kører en lokal adapter, der gør det. Her lytter den."
         },
         "port": {
-          "title": "Proxyport",
-          "label": "Indtast port for lokal proxyserver (kræver genstart):"
+          "label": "Adapterport",
+          "description": "0 vælger en ledig port."
         }
       }
-    },
-    "bypass-age-restrictions": {
-      "description": "Omgå Music Players aldersverifikation",
-      "name": "Omgå aldersbegrænsninger"
     },
     "clock": {
       "description": "Tilføj et ur til navigationslinjen",
       "name": "Ur",
-      "menu": {
-        "format": {
-          "label": "Format",
-          "display-seconds": "Vis sekunder",
-          "24-hour-format": "24-timersformat"
-        }
-      },
       "settings": {
-        "hour-12": "Brug 12-timersformat",
         "displaySeconds": {
           "label": "Vis sekunder"
         },
         "hour12": {
           "label": "Brug 12-timersformat"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "Skift sekunder",
+        "toggle-24-hour-format": "Skift til 24-timersformat"
       }
-    },
-    "compact-sidebar": {
-      "description": "Sæt altid sidebjælken i kompakt tilstand",
-      "name": "Kompakt sidebjælke"
     },
     "custom-output-device": {
       "description": "Konfigurer en brugerdefineret medieenhed til output for sange",
@@ -589,8 +592,25 @@
       "name": "Brugerdefineret outputenhed",
       "prompt": {
         "device-selector": {
-          "label": "Vælg den outputmedieenhed, der skal bruges",
           "title": "Vælg outputenhed"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "Enhedsudvælger i afspillerlinjen"
+        },
+        "output": {
+          "label": "Udgangsenhed",
+          "description": "Enhedens navn; vælg en via højttalerknappen i afspillerlinjen. Hvis feltet er tomt, bruges systemets standardindstilling.",
+          "placeholder": "Systemets standardindstilling"
+        }
+      },
+      "system-default": "Systemets standardindstilling",
+      "unnamed-output": "Udgang {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "Vælg udgangsenhed…",
+          "description": "Åbner enhedslisten fra afspillerlinjen."
         }
       }
     },
@@ -602,27 +622,20 @@
       "name": "Deaktiver autoplay",
       "settings": {
         "applyOnce": {
-          "label": "Anvendes kun ved opstart"
+          "label": "Anvendes kun ved opstart",
+          "description": "Pausér kun det første nummer, efter at appen er startet, og afspil derefter normalt."
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "Forsøgte at oprette forbindelse, mens der allerede var en aktiv forbindelse",
         "connected": "Forbundet til Discord",
         "disconnected": "Afbrudt fra Discord"
       },
       "description": "Vis dine venner, hvad du lytter til, med Rich Presence",
       "menu": {
-        "auto-reconnect": "Genopret automatisk forbindelse",
         "clear-activity": "Ryd aktivitet",
-        "clear-activity-after-timeout": "Ryd aktivitet efter timeout",
-        "connected": "Forbundet",
-        "disconnected": "Afbrudt",
-        "hide-duration-left": "Skjul resterende varighed",
-        "hide-github-button": "Skjul GitHub-linkknap",
         "play-on-application": "Afspil på {{applicationName}}",
-        "set-inactivity-timeout": "Indstil timeout for inaktivitet",
         "set-status-display-type": {
           "label": "Statustekst",
           "submenu": {
@@ -633,12 +646,6 @@
         }
       },
       "name": "Discord Rich Presence",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "Indtast timeout for inaktivitet i sekunder:",
-          "title": "Indstil timeout for inaktivitet"
-        }
-      },
       "settings": {
         "auto-reconnect": "Automatisk genopret forbindelse",
         "activity-timeout-enabled": "Ryd tilstedeværelse ved pause",
@@ -646,10 +653,12 @@
         "hide-github-button": "Skjul knappen “Se på GitHub”",
         "hide-duration-left": "Skjul resterende tid",
         "autoReconnect": {
-          "label": "Automatisk genopret forbindelse"
+          "label": "Automatisk genopret forbindelse",
+          "description": "Opret forbindelse automatisk, når Discord starter eller genstarter."
         },
         "activityTimeoutEnabled": {
-          "label": "Ryd tilstedeværelse ved pause"
+          "label": "Ryd tilstedeværelse ved pause",
+          "description": "Fjern aktiviteten, når afspilningen forbliver på pause."
         },
         "activityTimeoutSeconds": {
           "label": "Ryd efter"
@@ -669,25 +678,35 @@
             "name": "Lytter til {{applicationName}}",
             "state": "Lytter til {artist}",
             "details": "Lytter til {song title}"
+          },
+          "description": "Hvad din status i medlemslisten viser efter aktivitetstypen."
+        },
+        "activityType": {
+          "label": "Aktivitetstype",
+          "options": {
+            "listening": "Lytter til",
+            "playing": "Afspiller",
+            "watching": "Ser på"
           }
+        },
+        "hideWhenPaused": {
+          "label": "Skjul, mens det er på pause"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "Ryd aktivitet"
+          "label": "Ryd aktivitet",
+          "description": "Fjern aktiviteten indtil næste nummer eller indtil afspilningen genoptages."
+        },
+        "connect": {
+          "label": "Opret forbindelse",
+          "description": "Opret forbindelse til Discord nu i stedet for at vente på næste genforsøg."
         }
       }
     },
     "do-not-track": {
       "description": "Bloker al sporing fra starten",
-      "menu": {
-        "blocker": "Blokering"
-      },
       "name": "Do Not Track",
-      "settings": {
-        "cache": "Cache blokeringslister",
-        "disable-default-lists": "Deaktiver standardblokeringslister"
-      },
       "dialog": {
         "reload": {
           "title": "Genindlæs siden",
@@ -695,97 +714,475 @@
           "detail": "Netværksregler opdateres uden at genstarte appen. Genindlæs siden for at anvende ændringer i sidefiltre fuldt ud. Afspilning kan blive afbrudt. Du kan genindlæse senere.",
           "reload-now": "Genindlæs siden nu"
         }
+      },
+      "menu": {
+        "title": "Spor ikke…",
+        "custom-enabled": "Brug brugerdefinerede lister og regler",
+        "no-files": "Der er endnu ingen filer i mappen med bloklistes",
+        "open-folder": "Åbn mappen med bloklistes"
+      },
+      "settings": {
+        "blocker": {
+          "label": "Profil",
+          "description": "Lite fjerner reklame- og sporingsplaceringer fra afspillerens data. Balanced tilføjer de medfølgende privatlivslister; strict blokerer også afspilnings- og adfærdsmæssig telemetri.",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "Balanceret",
+            "Strict": "Streng"
+          }
+        },
+        "cache": {
+          "label": "Gem bloklisterne i cachen",
+          "description": "Blokering starter med det samme ved opstart; listerne opdateres i baggrunden."
+        },
+        "additionalBlockLists": {
+          "label": "Yderligere bloklistes",
+          "description": "URL'er til ekstra lister i Adblock Plus / uBlock-syntaks.",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "Deaktiver standardbloklisterne",
+          "description": "Brug kun profilens medfølgende lister og dine egne."
+        },
+        "skipAds": {
+          "label": "Spring reklamer over, der stadig afspilles",
+          "description": "Går forbi dem på et øjeblik, dempet, uden at afbryde nummeret."
+        },
+        "cosmeticFilters": {
+          "label": "Kosmetiske filtre",
+          "description": "Listernes elementskjulinger; scriptlets kan afbryde starten af numre.",
+          "options": {
+            "off": "Fra",
+            "styles": "Skjul elementer",
+            "all": "Skjul elementer og afspil scriptlets"
+          }
+        },
+        "customEnabled": {
+          "label": "Brugerdefinerede lister og regler",
+          "description": "Brug dine egne eksterne lister, inline-regler og lokale lister oven på profilen."
+        },
+        "additionalBlockListRules": {
+          "label": "Inline-regler",
+          "description": "Enkelte Adblock Plus / uBlock-regler, én pr. post.",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "Deaktiverede lokale bloklistes",
+          "description": "Navne på filer i bloklistemappen, som ikke er indlæst.",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "Lokale bloklister…",
+          "description": "Vælg, hvilke filer i bloklistemappen der skal indlæses."
+        }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "message": "Av! Beklager, downloadet mislykkedes…",
-            "title": "Fejl under download!"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "OK"
-            },
-            "detail": "({{playlistSize}} sange)",
-            "message": "Downloader spillelisten {{playlistTitle}}",
-            "title": "Download startet"
-          }
-        },
         "feedback": {
-          "conversion-progress": "Konvertering: {{percent}}%",
-          "converting": "Konverterer…",
-          "done": "Færdig: {{filePath}}",
-          "download-info": "Downloader {{artist}} - {{title}} [{{videoId}}",
-          "download-progress": "Download: {{percent}}%",
-          "downloading": "Downloader…",
-          "downloading-counter": "Downloader {{current}}/{{total}}…",
-          "downloading-playlist": "Downloader spillelisten \"{{playlistTitle}}\" - {{playlistSize}} sange ({{playlistId}})",
-          "error-while-downloading": "Fejl ved download af \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "Mappen {{playlistFolder}} findes allerede",
-          "getting-playlist-info": "Henter oplysninger om spillelisten…",
-          "loading": "Indlæser…",
-          "playlist-has-only-one-song": "Spillelisten har kun ét element, downloader det direkte",
-          "playlist-id-not-found": "Intet spilleliste-ID fundet",
           "playlist-is-empty": "Spillelisten er tom",
-          "playlist-is-mix-or-private": "Fejl ved hentning af spillelisteoplysninger: Sørg for, at det ikke er en privat spilleliste eller en \"Mixed for you\"-spilleliste\n\n{{error}}",
-          "preparing-file": "Forbereder fil…",
-          "saving": "Gemmer…",
-          "trying-to-get-playlist-id": "Forsøger at hente spilleliste-ID: {{playlistId}}",
-          "video-id-not-found": "Videoen blev ikke fundet",
-          "writing-id3": "Skriver ID3-tags…",
           "ffmpeg-missing": "FFmpeg blev ikke fundet. Installer FFmpeg, og sørg for, at `ffmpeg` er i din PATH for at downloade i dette format."
         }
       },
       "description": "Downloader MP3 / kildelyd direkte fra brugerfladen",
       "menu": {
-        "choose-download-folder": "Vælg downloadmappe",
-        "download-finish-settings": {
-          "label": "Download ved afslutning",
-          "prompt": {
-            "last-percent": "Efter x procent",
-            "last-seconds": "Sidste x sekunder",
-            "title": "Konfigurer, hvornår der skal downloades"
-          },
-          "submenu": {
-            "advanced": "Avanceret",
-            "enabled": "Aktiveret",
-            "mode": "Tidstilstand",
-            "percent": "Procent",
-            "seconds": "Sekunder"
-          }
-        },
         "download-playlist": "Download spilleliste",
-        "presets": "Forudindstillinger",
-        "skip-existing": "Spring eksisterende filer over"
+        "download-album": "Download album"
       },
       "name": "Downloader",
-      "renderer": {
-        "can-not-update-progress": "Kan ikke opdatere fremdrift"
-      },
       "templates": {
         "button": "Download"
       },
       "settings": {
-        "finish-folder": "Mappe til færdige downloads",
-        "finish-folder-description": "Lad den stå tom for at bruge downloadmappen ovenfor."
+        "format": {
+          "label": "Format",
+          "options": {
+            "mp3": "MP3 (mest kompatibel)",
+            "m4a": "M4A / AAC",
+            "opus": "Opus (bedste kvalitet i forhold til størrelse)",
+            "source": "Som streamet (ingen konvertering)",
+            "custom": "Brugerdefineret"
+          }
+        },
+        "template": {
+          "label": "Filnavn",
+          "description": "En yt-dlp-outputskabelon, f.eks. %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "Læg albums og afspilningslister i deres egen mappe"
+        },
+        "skipExisting": {
+          "label": "Spring numre over, der allerede er downloadet"
+        },
+        "squareCover": {
+          "label": "Beskær omslagsbilledet til en firkant"
+        },
+        "autoDownload": {
+          "label": "Download alt, hvad jeg lytter til",
+          "description": "Gemmer hvert nummer kort før det slutter."
+        },
+        "autoDownloadSeconds": {
+          "label": "…så langt her før slutningen"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "Sti til yt-dlp-programmet.",
+          "placeholder": "Fundet automatisk"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "Sti til ffmpeg eller dets mappe; yt-dlp har brug for det til at konvertere lyd.",
+          "placeholder": "Fundet automatisk"
+        },
+        "downloadFolder": {
+          "label": "Downloadmappe",
+          "description": "Lad stå tomt for at bruge din Downloads-mappe, som ved pear-desktop.",
+          "placeholder": "Downloads"
+        },
+        "playlistMaxItems": {
+          "label": "Flest numre pr. afspilningsliste",
+          "description": "0 betyder ingen grænse."
+        },
+        "autoDownloadMode": {
+          "label": "Når",
+          "options": {
+            "seconds": "Mod slutningen",
+            "percent": "Når en del er afspillet"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…når så meget her er afspillet"
+        },
+        "autoDownloadFolder": {
+          "label": "Mappe til disse",
+          "description": "Lad stå tomt for at bruge downloadmappen.",
+          "placeholder": "Downloadmappen"
+        },
+        "customArgs": {
+          "label": "ffmpeg-argumenter",
+          "description": "Sendes til ffmpeg ved konvertering, f.eks. -b:a 320k.",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "Udvidelse",
+          "description": "aac, alac, flac, m4a, mp3, opus, vorbis eller wav; tom værdi bevarer det streamede format.",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "Download med min konto",
+          "description": "Lader downloads få adgang til private afspilningslister, favoritsange og aldersbegrænsede sange, ligesom pear-desktop gjorde."
+        },
+        "engine": {
+          "label": "Download med",
+          "description": "Den indbyggede downloader kræver intet andet program; yt-dlp tager over for sange, som den ikke kan hente. Det tilpassede format bruger altid yt-dlp.",
+          "options": {
+            "auto": "Indbygget, derefter yt-dlp",
+            "yt-dlp": "Kun yt-dlp"
+          }
+        },
+        "lyrics": {
+          "label": "Tilføj tekst til filerne",
+          "description": "Bruger synced-lyrics' udbyderorden, når den er tilgængelig, og derefter LRCLib. Kun den indbyggede downloader tilføjer dem."
+        },
+        "lyricsFile": {
+          "label": "Gem også synkroniseret tekst som en .lrc-fil ved siden af sangen"
+        },
+        "archive": {
+          "label": "…selv når deres filer er blevet omdøbt",
+          "description": "Husker, hvad der blev downloadet til en mappe pr. sang, i en liste dér (yt-dlps downloadarkiv)."
+        },
+        "replayGain": {
+          "label": "Tilføj ReplayGain-tags",
+          "description": "Måler hver sangs lydstyrke, så afspillere kan udjævne den; lyden forbliver uændret. MP3 og Opus med den indbyggede downloader."
+        },
+        "notifyWhenHidden": {
+          "label": "Giv mig besked, når en download er færdig, mens vinduet er skjult"
+        },
+        "offline": {
+          "label": "Afspil downloadede sange offline",
+          "description": "Downloads-siden i dit Bibliotek afspiller downloadede sange uden internetforbindelse (de sange, som den indbyggede downloader gemmer). Sitet egne Premium-downloads holder op med at fungere, mens denne funktion er aktiveret."
+        },
+        "exportFiles": {
+          "label": "Gem sange i downloadmappen",
+          "description": "Fra, downloadede sange bliver liggende i appen, hvor Downloads-siden afspiller dem offline, indtil du eksporterer dem fra Downloads-listen. Sangene, som kun yt-dlp kan hente, gemmes altid i mappen."
+        },
+        "showButton": {
+          "label": "Vis Downloads-posten i sidepanelet",
+          "description": "Slå dette fra for at holde sidepanelet ryddeligt; Ctrl/Cmd+J og appmenuen åbner stadig Downloads."
+        },
+        "showPlayerButton": {
+          "label": "Vis downloadknappen i afspillerlinjen",
+          "description": "Slå dette fra for at skjule knappen ved siden af afspillerens kontroller; downloads fungerer stadig via appmenuen."
+        }
+      },
+      "errors": {
+        "starting": "downloaderen er stadig ved at starte",
+        "nothing-playing": "intet afspilles",
+        "yt-dlp-not-found": "yt-dlp blev ikke fundet på “{{path}}”. Ret dens sti i indstillingerne, eller slet den, så yt-dlp bliver downloadet automatisk.",
+        "ffmpeg-broken": "yt-dlp kan ikke bruge den downloadede ffmpeg.",
+        "unsupported": "{{tool}} kan ikke downloades automatisk på denne computer. Installer den selv, og angiv dens sti i downloaderens indstillinger.",
+        "install-failed": "Det lykkedes ikke at downloade {{tool}} ({{error}}).",
+        "offline": "Kontroller din internetforbindelse, og prøv igen.",
+        "manual": "Prøv igen senere, eller installer {{tool}} selv, og angiv dens sti i downloaderens indstillinger.",
+        "ffmpeg-not-usable": "yt-dlp kan ikke bruge ffmpeg på “{{path}}”. Ret dens sti i indstillingerne, eller slet den.",
+        "update-missing": "yt-dlp er ikke blevet downloadet endnu; det sker første gang, den bliver brugt.",
+        "update-external": "Denne yt-dlp er {{source}}; opdater den på samme måde, som den blev installeret."
+      },
+      "setup": {
+        "extracting": "Pakker {{tool}} ud…",
+        "verifying": "Kontrollerer {{tool}}…",
+        "downloading": "Downloader {{tool}}… {{percent}}%",
+        "toast": "Downloader {{tool}}, som er nødvendigt for at gemme sange. Dette sker kun én gang.",
+        "both-missing": "yt-dlp og ffmpeg er ikke installeret; de bliver hentet første gang, du henter en sang.",
+        "missing": "{{tool}} er ikke installeret; det bliver hentet første gang, du henter en sang.",
+        "source-configured": "angivet i indstillingerne",
+        "source-system": "installeret på denne computer",
+        "source-managed": "hentet automatisk",
+        "ready": "Bruger yt-dlp {{version}} ({{ytDlpSource}}) og ffmpeg ({{ffmpegSource}}).",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "den indbyggede ffmpeg",
+        "fallback-ready": "yt-dlp ({{source}}) træder til, hvis det mislykkes",
+        "fallback-missing": "yt-dlp hentes, hvis det mislykkes",
+        "ready-built-in": "Henter med den indbyggede downloader og konverterer med {{converter}}; {{fallback}}."
+      },
+      "progress": {
+        "converting": "Konverterer “{{title}}” – {{percent}}%",
+        "starting": "Starter “{{title}}”",
+        "downloading": "Henter “{{title}}” – {{percent}}%",
+        "queued": "{{count}} mere i kø"
+      },
+      "toast": {
+        "queued": "Sætter “{{title}}” i kø",
+        "cannot-download": "Kan ikke hente: {{error}}",
+        "nothing-playing": "Afspil noget for at hente det",
+        "cancelled": "Hentning afbrudt",
+        "failed": "Hentning mislykkedes: {{error}}",
+        "saved-many": "Gemte {{count}} sange fra “{{title}}”",
+        "saved": "Gemte “{{title}}”",
+        "show": "Vis",
+        "downloads": "Downloads",
+        "cannot-export": "Kan ikke gemme den i mappen: {{error}}"
+      },
+      "labels": {
+        "album": "album",
+        "playlist": "afspilningsliste"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "Åbn downloadmappen"
+        },
+        "updateYtDlp": {
+          "label": "Opdater yt-dlp",
+          "description": "Kontrollerer nu efter en nyere version af yt-dlp (når downloaderen har hentet den)."
+        },
+        "cancel": {
+          "label": "Annuller alle downloads"
+        },
+        "openDownloads": {
+          "label": "Vis downloads"
+        },
+        "chooseFolder": {
+          "label": "Vælg downloadmappen",
+          "description": "Bedder om en mappe i stedet for at skrive dens sti."
+        },
+        "chooseFinishFolder": {
+          "label": "Vælg mappen til automatiske downloads",
+          "description": "Bedder om mappen, hvor automatiske downloads gemmes, i stedet for at skrive dens sti."
+        }
+      },
+      "downloads": "Downloads",
+      "popover": {
+        "show": "Vis i mappe",
+        "time": {
+          "seconds": "{{count}} s",
+          "minutes": "{{count}} min",
+          "hours": "{{hours}} t {{minutes}} min"
+        },
+        "exporting": "Gemmer i downloadmappen…",
+        "export": "Gem i downloadmappen"
+      },
+      "page": {
+        "queue": "Downloadkø"
+      },
+      "queue": {
+        "count": "{{done}} af {{total}}",
+        "waiting": "Venter",
+        "downloading": "Downloader",
+        "paused": "Pauseret",
+        "cancelled": "Download afbrudt",
+        "failed": "Download mislykkedes",
+        "all-done": "Alle downloads er afsluttet",
+        "empty": "Ingenting er downloadet endnu",
+        "failed-count": "{{count}} mislykkedes",
+        "waiting-count": "{{count}} mere i kø",
+        "view-all": "Vis alle",
+        "resume-all": "Genoptag alle",
+        "pause-all": "Pausér alle",
+        "resume": "Genoptag",
+        "pause": "Pausér",
+        "dismiss": "Afvis",
+        "collapse": "Skjul downloads",
+        "expand": "Vis downloads",
+        "open-folder": "Åbn mappe",
+        "legend": {
+          "download": "Download",
+          "convert": "Efterbehandling"
+        },
+        "retry-failed": "Prøv igen, hvis det mislykkedes",
+        "resume-hint": "Genoptag for at fortsætte",
+        "saved-one": "1 sang gemt",
+        "saved-many": "{{count}} sange gemt",
+        "starting": "Starter",
+        "converting": "Konverterer",
+        "left": "{{time}} tilbage",
+        "cancelled-short": "Afbrydt",
+        "failed-short": "Mislykkedes",
+        "retry": "Prøv igen",
+        "remove": "Fjern",
+        "cancel": "Afbryd",
+        "album": "Album",
+        "playlist": "Afspilningsliste",
+        "finished": "{{count}} færdige",
+        "hide": "Skjul",
+        "show-finished": "Vis",
+        "clear": "Ryd",
+        "in-app": "I appen",
+        "cancel-list": "Annuller “{{title}}”",
+        "downloading-title": "Henter {{title}}"
       }
     },
     "equalizer": {
       "description": "Tilføjer en equalizer til afspilleren",
       "menu": {
         "presets": {
-          "label": "Forudindstillinger",
           "list": {
             "bass-booster": "Basforstærker"
           }
-        }
+        },
+        "bypass": "Bypass for equalizer"
       },
-      "name": "Equalizer"
+      "name": "Equalizer",
+      "settings": {
+        "preset": {
+          "label": "Forindstilling"
+        },
+        "preamp": {
+          "label": "Forforstærker (ældre version)"
+        },
+        "band32": {
+          "label": "32 Hz (ældre version)"
+        },
+        "band64": {
+          "label": "64 Hz (ældre version)"
+        },
+        "band125": {
+          "label": "125 Hz (ældre version)"
+        },
+        "band250": {
+          "label": "250 Hz (ældre version)"
+        },
+        "band500": {
+          "label": "500 Hz (ældre version)"
+        },
+        "band1000": {
+          "label": "1 kHz (ældre version)"
+        },
+        "band2000": {
+          "label": "2 kHz (ældre version)"
+        },
+        "band4000": {
+          "label": "4 kHz (ældre version)"
+        },
+        "band8000": {
+          "label": "8 kHz (ældre version)"
+        },
+        "band16000": {
+          "label": "16 kHz (ældre version)"
+        },
+        "filters": {
+          "label": "Ekstra filtre (avanceret)",
+          "description": "En JSON-liste over biquad-filter, der er tilføjet parallelt til båndene, som pear-desktop gjorde, f.eks. [{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}].",
+          "placeholder": "[]"
+        },
+        "applied": "Anvendt",
+        "band-reset": "Nulstil bånd:",
+        "confirm-delete": "Slet denne forindstilling?",
+        "confirm-replace": "Der findes allerede en forindstilling med dette navn. Vil du erstatte den?",
+        "curve-help": "Træk: frekvens / forstærkning · Træk med Skift: Q · Dobbeltklik: nulstil bånd",
+        "curve-label": "Forhåndsvise equalizerkurve",
+        "custom": "Brugerdefineret",
+        "delete": "Slet forindstilling",
+        "deleted": "Slettet forindstilling:",
+        "export": "Eksporter",
+        "exported": "Forindstillinger eksporteret.",
+        "flat": "Flad",
+        "frequency": "Frekvens",
+        "gain": "Forstærkning",
+        "gain-number": "Forstærkningsværdi",
+        "gains-reset": "Alle båndes forstærkning er nulstillet.",
+        "high-shelf": "Høj hyld",
+        "import": "Importer",
+        "import-empty": "Filen indeholdt ingen gyldige forindstillinger.",
+        "import-error": "Kan ikke læse den forudindstillede fil.",
+        "imported": "Importerede forudindstillinger:",
+        "low-shelf": "Lav hyld",
+        "name-exists": "Der findes allerede en forudindstilling med det navn.",
+        "name-required": "Indtast et navn på forudindstillingen.",
+        "output-gain": "Udgangsförstærkning",
+        "peaking": "Toppeffekt",
+        "preset-name": "Navn på forudindstilling",
+        "preset-name-placeholder": "f.eks. Mine hovedtelefoner",
+        "q": "Q / båndbredde",
+        "recent": "Seneste",
+        "rename": "Omdøb",
+        "renamed": "Omdøbt forudindstilling:",
+        "reset-band": "Nulstil bånd",
+        "reset-done": "Equalizer nulstillet til Flad.",
+        "reset-eq": "Nulstil EQ",
+        "reset-gains": "Nulstil forstærkninger",
+        "reserved-name": "Det navn er reserveret til en indbygget forudindstilling.",
+        "save-current": "Gem nuværende",
+        "saved": "Gemt forudindstilling:",
+        "select-user-preset": "Vælg først et af dine gemte forindstillinger.",
+        "bypass": {
+          "label": "Bypass",
+          "description": "Send lyden igennem uændret, mens dine indstillinger bevares."
+        },
+        "outputGainDb": {
+          "label": "Udgangsförstærkning",
+          "description": "Justér efter filtrene, i dB. Sænk værdien for at undgå klipning, når du øger båndene."
+        },
+        "bands": {
+          "label": "Bånd"
+        },
+        "recentPresets": {
+          "label": "Seneste forindstillinger"
+        },
+        "userPresets": {
+          "label": "Brugerforindstillinger"
+        },
+        "output-gain-number": "Udgangsförstærkning i decibel",
+        "close": "Luk equalizer",
+        "presets-full": "Du kan gemme op til {{max}} forindstillinger.",
+        "export-empty": "Der er endnu ingen forindstillinger at eksportere.",
+        "import-full": "Der er ikke plads til flere forindstillinger.",
+        "low-pass": "Lavfrekvensfilter",
+        "high-pass": "Højfrekvensfilter",
+        "band-pass": "Båndfilter",
+        "notch": "Notchfilter",
+        "all-pass": "Allefrekvensfilter",
+        "type": "Type"
+      },
+      "actions": {
+        "open": {
+          "label": "Åbn equalizer",
+          "description": "Rediger kurven og båndene, og administrér forudindstillinger."
+        }
+      }
     },
     "exponential-volume": {
       "description": "Gør lydstyrkeskyderen eksponentiel, så det er nemmere at vælge lavere lydstyrker.",
@@ -797,24 +1194,26 @@
     },
     "in-app-menu": {
       "description": "Giver menulinjer et flot, mørkt eller albumfarvet udseende",
+      "name": "Menu i appen",
       "menu": {
-        "hide-dom-window-controls": "Skjul DOM-vindueskontroller"
+        "application-menu": "Applikationsmenu"
       },
-      "name": "Menu i appen"
+      "settings": {
+        "windowControls": {
+          "label": "Vis vinduesknapper",
+          "description": "Minimer, maksimer og luk på Linux. Slå fra, hvis din vindueshåndterer har sine egne."
+        }
+      },
+      "window": {
+        "maximize": "Maksimer",
+        "minimize": "Minimer",
+        "close": "Luk",
+        "restore": "Gendan"
+      }
     },
     "lumiastream": {
       "description": "Tilføjer understøttelse for Lumia Stream",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "Tilføjer sangtekster til de fleste sange",
-      "menu": {
-        "romanized-lyrics": "Romaniserede sangtekster"
-      },
-      "name": "Lyrics Genius",
-      "renderer": {
-        "fetched-lyrics": "Hentede sangtekster til Genius"
-      }
     },
     "music-together": {
       "description": "Del en spilleliste med andre. Når værten afspiller en sang, hører alle andre den samme sang",
@@ -879,14 +1278,12 @@
         },
         "set-permission": "Skift kontroltilladelse",
         "status": {
-          "disconnected": "Afbrudt",
           "guest": "Tilsluttet som gæst",
           "host": "Tilsluttet som vært"
         }
       },
       "name": "Music Together [Beta]",
       "toast": {
-        "add-song-failed": "Kunne ikke tilføje sang",
         "closed": "Music Together er lukket",
         "diagnostics-copied": "Diagnostikoversigt kopieret til udklipsholderen",
         "diagnostics-copy-failed": "Kunne ikke kopiere diagnostikoversigten",
@@ -898,9 +1295,33 @@
         "join-failed": "Kunne ikke deltage i Music Together",
         "joined": "Tilsluttet Music Together",
         "permission-changed": "Music Together-tilladelsen er ændret til \"{{permission}}\"",
-        "remove-song-failed": "Kunne ikke fjerne sang",
         "user-connected": "{{name}} deltog i Music Together",
         "user-disconnected": "{{name}} forlod Music Together"
+      },
+      "settings": {
+        "displayName": {
+          "label": "Dit navn",
+          "description": "Vises for andre under en session, når du ikke er logget ind; når du er logget ind, vises din kontos navn.",
+          "placeholder": "Gæst 1234"
+        },
+        "defaultPermission": {
+          "label": "Hvad gæster kan gøre",
+          "description": "Standard for nye sessioner; ændr det når som helst, mens du er vært.",
+          "options": {
+            "host-only": "Kun lyt",
+            "playlist": "Ændr køen",
+            "all": "Fuld kontrol"
+          }
+        },
+        "iceServers": {
+          "label": "STUN- og TURN-servere",
+          "description": "Én pr. linje: `stun:host:port`, eller `turn:host:port|username|credential` for et relæ. Bruges til nye sessioner og forbindelsestesten."
+        }
+      },
+      "ui": {
+        "close": "Luk",
+        "join": "Deltag",
+        "cancel": "Annuller"
       }
     },
     "navigation": {
@@ -912,6 +1333,16 @@
         },
         "forward": {
           "title": "Gå til næste side"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "Placering",
+          "description": "Hvor tilbage- og frem-knapperne sidder. pear-desktop placerer dem til højre for den øverste linje.",
+          "options": {
+            "left": "Øverste linje, venstre",
+            "right": "Øverste linje, højre"
+          }
         }
       }
     },
@@ -928,14 +1359,70 @@
           "submenu": {
             "hide-button-text": "Skjul knaptekst",
             "hover-controls": "Vis mini-afspiller, når musen holdes over statusikonet",
-            "refresh-on-play-pause": "Opdater ved afspilning/pause"
+            "refresh-on-play-pause": "Opdater ved afspilning/pause",
+            "tray-controls": "Åbn/luk ved klik på systembakken"
           }
         },
         "priority": "Notifikationsprioritet",
         "toast-style": "Toast-stil",
-        "unpause-notification": "Vis notifikation ved genoptagelse"
+        "unpause-notification": "Vis notifikation ved genoptagelse",
+        "title": "Notifikationer…"
       },
-      "name": "Notifikationer"
+      "name": "Notifikationer",
+      "settings": {
+        "unpauseNotification": {
+          "label": "Send også en notifikation ved genoptagelse"
+        },
+        "urgency": {
+          "label": "Prioritet",
+          "description": "Kun Linux: hvor fremtrædende skrivebordet viser den.",
+          "options": {
+            "low": "Lav",
+            "normal": "Normal",
+            "critical": "Høj"
+          }
+        },
+        "interactive": {
+          "label": "Afspilningsknapper",
+          "description": "Windows og macOS: knapperne for tidligere, afspil/pause og næste i notifikationen."
+        },
+        "refreshOnPlayPause": {
+          "label": "Opdater efter afspilning/pause fra notifikationen",
+          "description": "Vis den igen med den modsatte knap efter brug af dens afspil/pause-knap."
+        },
+        "toastStyle": {
+          "label": "Toast-stil",
+          "description": "Hvordan notifikationen med knapper ser ud.",
+          "options": {
+            "logo": "Logo",
+            "banner_centered_top": "Banner centreret øverst",
+            "hero": "Hovedbanner",
+            "banner_top_custom": "Brugerdefineret banner øverst",
+            "banner_centered_bottom": "Banner centreret nederst",
+            "banner_bottom": "Banner nederst",
+            "legacy": "Legacy"
+          }
+        },
+        "trayControls": {
+          "label": "Åbn og luk det fra systembakken",
+          "description": "Et klik på systembakkeikonet viser eller skjuler notifikationen; et dobbeltklik viser eller skjuler vinduet."
+        },
+        "hoverControls": {
+          "label": "Miniafspiller ved hover over systembakken",
+          "description": "Hold musemarkøren over systembakkeikonet for at se omslagsbilledet samt knapperne for forrige, afspil/pause og næste."
+        },
+        "hideButtonText": {
+          "label": "Skjul tekst på knapperne",
+          "description": "Windows: Vis kun ikonerne på notifikationens knapper."
+        }
+      },
+      "playing": "Afspiller",
+      "buttons": {
+        "previous": "Forrige",
+        "play": "Afspil",
+        "pause": "Pause",
+        "next": "Næste"
+      }
     },
     "performance-improvement": {
       "description": "Forbedr ydeevnen ved at aktivere eksperimentelle scripts",
@@ -948,10 +1435,17 @@
       },
       "name": "Afspilningsgendannelse",
       "settings": {
-        "stall-timeout": "Stilstandstimeout",
-        "stall-timeout-description": "Hvor længe afspilning må gå uden fremskridt, før der gøres et gendannelsesforsøg",
-        "max-retries": "Maks. antal forsøg",
-        "max-retries-description": "Antal gendannelsesforsøg, før der springes til næste nummer"
+        "stallTimeoutMs": {
+          "label": "Ventetid ved blokering",
+          "description": "Hvor længe afspilningen må gå uden fremskridt, før den genstartes."
+        },
+        "maxRetries": {
+          "label": "Genprøvninger før overspring",
+          "description": "Efter så mange genoprettelsesforsøg springes nummeret over; et rent sekund af afspilning nulstiller tællingen."
+        },
+        "logToConsole": {
+          "label": "Log til konsollen"
+        }
       }
     },
     "picture-in-picture": {
@@ -959,25 +1453,11 @@
       "menu": {
         "always-on-top": "Altid øverst",
         "hotkey": {
-          "label": "Hurtigtast",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "Hurtigtast"
-            },
-            "label": "Vælg en hurtigtast til at skifte billede-i-billede",
-            "title": "Hurtigtast til billede-i-billede"
-          }
+          "label": "Hurtigtast"
         },
         "save-window-position": "Gem vinduesposition",
         "save-window-size": "Gem vinduesstørrelse",
-        "use-native-pip": "Brug browserens indbyggede PiP",
-        "prompt": {
-          "title": "Billede-i-billede",
-          "label": "Konfigurer hurtigtasten til billede-i-billede",
-          "keybind-options": {
-            "hotkey": "Hurtigtast til at skifte billede-i-billede"
-          }
-        }
+        "use-native-pip": "Brug browserens indbyggede PiP"
       },
       "name": "Billede-i-billede",
       "templates": {
@@ -985,10 +1465,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "Hurtigtast"
+          "label": "Hurtigtast",
+          "description": "Fungerer, mens vinduet er i fokus."
         },
         "useNativePiP": {
-          "label": "Brug browserens indbyggede PiP"
+          "label": "Brug browserens indbyggede PiP",
+          "description": "Viser kun videoen. Slå det fra for at reducere hele vinduets størrelse, inklusive styringselementerne."
         },
         "alwaysOnTop": {
           "label": "Altid øverst"
@@ -1007,9 +1489,16 @@
         "no-preserves-pitch": "Deaktiver bevarelse af tonehøjde"
       },
       "name": "Afspilningshastighed",
-      "templates": {
-        "button": "Hastighed"
-      }
+      "settings": {
+        "speed": {
+          "label": "Hastighed"
+        },
+        "preservePitch": {
+          "label": "Bevar tonenhøjde",
+          "description": "Fra: hurtigere lyde er højere, som på en plade."
+        }
+      },
+      "title": "Afspilningshastighed"
     },
     "playlist-search": {
       "description": "Tilføjer et søgefelt til at filtrere playlister i sidepanelet og i dialogboksen Føj til playliste",
@@ -1023,31 +1512,13 @@
       "description": "Styr lydstyrken præcist med mussehjulet/hurtigtaster, med en brugerdefineret HUD og tilpasselige lydstyrketrin",
       "menu": {
         "arrows-shortcuts": "Lokale piletaststyringer",
-        "custom-volume-steps": "Indstil brugerdefinerede lydstyrketrin",
-        "global-shortcuts": "Globale hurtigtaster"
+        "open": "Lydstyrkeindstillinger…"
       },
       "name": "Præcis lydstyrke",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "Skru ned for lydstyrken",
-            "increase": "Skru op for lydstyrken"
-          },
-          "label": "Vælg globale lydstyrkehurtigtaster:",
-          "title": "Globale lydstyrkehurtigtaster"
-        },
-        "volume-steps": {
-          "label": "Vælg trin til at øge/sænke lydstyrken",
-          "title": "Lydstyrketrin"
-        }
-      },
       "settings": {
         "steps": {
           "label": "Lydstyrketrin"
         },
-        "arrows-shortcut": "Piletastgenveje",
-        "shortcut-up": "Global genvej: lydstyrke op",
-        "shortcut-down": "Global genvej: lydstyrke ned",
         "arrowsShortcut": {
           "label": "Piletastgenveje"
         },
@@ -1056,6 +1527,15 @@
         },
         "volumeDown": {
           "label": "Global genvej: lydstyrke ned"
+        },
+        "wheel": {
+          "label": "Rul hen over afspilleren for at ændre lydstyrken"
+        },
+        "showHud": {
+          "label": "Vis lydstyrken, mens den ændres"
+        },
+        "savedVolume": {
+          "label": "Gemt lydstyrke"
         }
       }
     },
@@ -1064,21 +1544,17 @@
       "name": "Foretræk sang"
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "Aktuel kvalitet: {{quality}}",
-            "message": "Vælg videokvalitet:",
-            "title": "Vælg videokvalitet"
-          }
-        }
-      },
       "description": "Gør det muligt at ændre videokvaliteten med en knap på videooverlejringen",
       "name": "Videokvalitetsskifter",
       "renderer": {
         "quality-settings-button": {
           "label": "Åbn afspillerens kvalitetsskifter"
         }
+      },
+      "popover": {
+        "heading": "Kvalitet",
+        "auto": "Auto",
+        "unavailable": "Ikke tilgængeligt for dette nummer"
       }
     },
     "scrobbler": {
@@ -1086,57 +1562,84 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "Godkendelse med Last.fm mislykkedes\nSkjul pop op-vinduet indtil næste genstart.",
             "title": "Godkendelse mislykkedes"
+          },
+          "not-authorized": {
+            "message": "Pear Desktop blev ikke autoriseret på Last.fm",
+            "detail": "Scrobbling til Last.fm forbliver slået fra, indtil du autoriserer det. Slå Last.fm-indstillingen fra og til igen for at prøve på ny."
           }
-        },
-        "invalid-regex": {
-          "title": "Ugyldigt regulært udtryk",
-          "message": "Det regulære udtryk på linje {{line}} er ugyldigt: {{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "Last.fm API-indstillinger"
-        },
-        "listenbrainz": {
-          "token": "Indtast ListenBrainz-brugertoken",
-          "api-root": "ListenBrainz API-URL"
-        },
         "scrobble-alternative-title": "Brug alternative titler",
         "scrobble-alternative-artist": "Brug alternative kunstnere",
         "scrobble-other-media": "Scrobbl andre medier",
         "regex-filters": "Filtre med regulære udtryk",
         "use-musicbrainz": "Brug MusicBrainz til at rette metadata",
-        "musicbrainz-email": "MusicBrainz-kontakt-e-mail"
+        "musicbrainz-email": "MusicBrainz-kontakt-e-mail",
+        "toggle-lastfm": "Slå Last.fm til/fra",
+        "toggle-listenbrainz": "Slå ListenBrainz til/fra",
+        "open-settings": "Scrobbler-indstillinger"
       },
       "name": "Scrobbler",
-      "prompt": {
-        "lastfm": {
-          "api-key": "Last.fm API-nøgle",
-          "api-secret": "Last.fm API-hemmelighed"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "Indtast din ListenBrainz-brugertoken:",
-            "title": "ListenBrainz-token"
-          },
-          "api-root": {
-            "label": "Indtast basis-API-URL:",
-            "title": "ListenBrainz API-URL"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "Indtast ét regulært udtryk pr. linje:"
-        },
-        "musicbrainz-email": {
-          "title": "MusicBrainz-kontakt-e-mail",
-          "label": "Indtast en e-mail til MusicBrainz API:"
-        }
-      },
       "settings": {
         "lastfm-api-root": "Last.fm API-URL",
-        "musicbrainz-email-description": "Bruges som kontaktinfo til MusicBrainz API; påkrævet for metadata-rettelse via MusicBrainz"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "Aktivering åbner et Last.fm-vindue, så Pear Desktop kan autoriseres."
+        },
+        "lastfmSessionKey": {
+          "label": "Last.fm-session",
+          "description": "Udfyldes efter autorisering. Ryd feltet for at autorisere på ny (f.eks. med en anden konto)."
+        },
+        "lastfmApiKey": {
+          "label": "Last.fm API-nøgle"
+        },
+        "lastfmSecret": {
+          "label": "Last.fm API-hemmelig nøgle"
+        },
+        "lastfmApiRoot": {
+          "label": "Last.fm API-rodsmappe"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "ListenBrainz-brugertoken",
+          "description": "Fra listenbrainz.org/settings."
+        },
+        "listenbrainzApiRoot": {
+          "label": "ListenBrainz API-rodsmappe",
+          "description": "Erstat den med en kompatibel selvhostet server."
+        },
+        "scrobbleOtherMedia": {
+          "label": "Scrobble andre videoer",
+          "description": "Scrobble også podcasts og brugeruploads, ikke kun sange og officielle musikvideoer."
+        },
+        "alternativeTitles": {
+          "label": "Brug alternative titler",
+          "description": "Præferer \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063s alternative titel, når den findes (f.eks. titler fra originalmanuskriptet)."
+        },
+        "alternativeArtist": {
+          "label": "Brug den kanoniske kunstner",
+          "description": "Præferer sporets første tag som kunstner (f.eks. “DECO*27” i stedet for “DECO*27 & marasy”)."
+        },
+        "customRegexFilters": {
+          "label": "Titel- og kunstnerfiltre",
+          "description": "Regulære udtryk fjernes fra både titlen og kunstneren før scrobbling. Et udtryk, der ikke kan kompileres, springes over."
+        },
+        "useMusicBrainz": {
+          "label": "Bekræft med MusicBrainz",
+          "description": "Opslå sangen på MusicBrainz, og scrobble dens titel og kunstner. Resultaterne cachelagres; en langsom server holder aldrig en scrobble tilbage i længere tid."
+        },
+        "musicBrainzEmail": {
+          "label": "MusicBrainz-kontaktemail",
+          "description": "MusicBrainz beder API-brugere om at identificere sig med en kontaktadresse.",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "Godkend Pear Desktop på Last.fm"
       }
     },
     "search-commands": {
@@ -1147,10 +1650,6 @@
       "description": "Skriv / i søgefeltet for at køre kommandoer, med autofuldførelse af deres argumenter",
       "name": "Søgekommandoer",
       "settings": {
-        "open-keybind": "Åbn genvej",
-        "open-keybind-description": "Accelerator i Electron-stil, f.eks. CmdOrCtrl+/ eller Alt+Space",
-        "open-shortcut": "Åbn søgefeltet fra hvor som helst",
-        "open-shortcut-description": "Fremkalder søgefeltet allerede i kommandotilstand, ligesom Spotlight. Når du trykker på den igen, lukkes det.",
         "openShortcut": {
           "label": "Åbn søgefeltet fra hvor som helst",
           "description": "Fremkalder søgefeltet allerede i kommandotilstand, ligesom Spotlight. Når du trykker på den igen, lukkes det."
@@ -1172,24 +1671,10 @@
     "shortcuts": {
       "description": "Gør det muligt at indstille globale hurtigtaster til afspilning (afspil/pause/næste/forrige) og slå medie-OSD fra ved at tilsidesætte medietaster, slå Ctrl/CMD + F til for søgning, slå Linux MPRIS-understøttelse til for medietaster og brugerdefinerede hurtigtaster for avancerede brugere",
       "menu": {
-        "override-media-keys": "Tilsidesæt medietaster",
         "set-keybinds": "Indstil globale sangkontroller"
       },
       "name": "Genveje (& MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "Næste",
-            "play-pause": "Afspil / pause",
-            "previous": "Forrige"
-          },
-          "label": "Vælg globale tastaturgenveje til sangstyring:",
-          "title": "Globale tastaturgenveje"
-        }
-      },
       "settings": {
-        "global-keybinds": "Globale tastaturgenveje (virker i hele appen)",
-        "local-keybinds": "Lokale tastaturgenveje (kun når vinduet er i fokus)",
         "playPause": {
           "label": "Afspil / pause"
         },
@@ -1209,15 +1694,39 @@
           "label": "Forrige"
         },
         "overrideMediaKeys": {
-          "label": "Tilsidesæt medietaster"
+          "label": "Tilsidesæt medietaster",
+          "description": "Afspil/pause; tasterne til næste og forrige styrer denne app, selv når en anden afspiller normalt ville modtage dem."
+        },
+        "volumeUp": {
+          "label": "Højere lydstyrke"
+        },
+        "volumeDown": {
+          "label": "Lavere lydstyrke"
+        },
+        "like": {
+          "label": "Kan den aktuelle titel"
+        },
+        "showWindow": {
+          "label": "Vis vindue"
+        },
+        "dislike": {
+          "label": "Kan ikke lide den aktuelle titel"
+        },
+        "localLike": {
+          "label": "Kan lide den aktuelle titel"
+        },
+        "localDislike": {
+          "label": "Kan ikke lide den aktuelle titel"
         }
+      },
+      "status": {
+        "not-registered": "Kunne ikke registrere {{keys}} (ugyldige eller allerede brugt af en anden app)"
       }
     },
     "skip-silences": {
       "description": "Spring automatisk stille sektioner over i sange",
       "name": "Spring stilhed over",
       "settings": {
-        "only-skip-beginning": "Spring kun stilhed over i begyndelsen af et nummer",
         "onlySkipBeginning": {
           "label": "Spring kun stilhed over i begyndelsen af et nummer"
         }
@@ -1227,7 +1736,6 @@
       "description": "Springer automatisk ikke-musikdele over, som f.eks. intro/outro eller dele af musikvideoer, hvor sangen ikke afspilles",
       "name": "SponsorBlock",
       "settings": {
-        "categories": "Segmenter der skal springes over",
         "category": {
           "sponsor": "Sponsor",
           "intro": "Intro",
@@ -1236,27 +1744,45 @@
           "selfpromo": "Egenreklame",
           "music_offtopic": "Ikke-musikafsnit"
         },
-        "api-url": "API-URL",
         "sponsor": {
-          "label": "Sponsor"
+          "label": "Sponsor",
+          "description": "Betalte reklamer."
         },
         "intro": {
-          "label": "Intro"
+          "label": "Intro",
+          "description": "Mellemsekvenser og introanimationer."
         },
         "outro": {
-          "label": "Outro"
+          "label": "Outro",
+          "description": "Afslutningskort og eftertekster."
         },
         "interaction": {
-          "label": "Påmindelse om interaktion"
+          "label": "Påmindelse om interaktion",
+          "description": "“Kan lide og abonnér”."
         },
         "selfpromo": {
-          "label": "Egenreklame"
+          "label": "Egenreklame",
+          "description": "Merch, donationer og omtale."
         },
         "music_offtopic": {
-          "label": "Ikke-musikafsnit"
+          "label": "Ikke-musikafsnit",
+          "description": "Tal, sketches og introer i musikvideoer."
         },
         "apiURL": {
-          "label": "API-URL"
+          "label": "API-URL",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "Forhåndsvisninger og sammenfatninger",
+          "description": "Forhåndsvisninger af, hvad der kommer næste gang."
+        },
+        "filler": {
+          "label": "Udfyldende afsporing",
+          "description": "Ud-af-emnet vittigheder og afsporing."
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "Vis segmenter på fremdriftslisten",
+          "description": "Tegner de hentede segmenter på søgelinjen, farvet efter kategori."
         }
       }
     },
@@ -1267,162 +1793,6 @@
         "not-found": "⚠️ Der blev ikke fundet nogen sangtekst til denne sang."
       },
       "menu": {
-        "default-text-string": {
-          "label": "Standardtegn mellem sangtekstlinjer",
-          "tooltip": "Vælg det standardtegn, der skal bruges til mellemrummet mellem sangtekstlinjer"
-        },
-        "line-effect": {
-          "label": "Linjeeffekt",
-          "submenu": {
-            "fancy": {
-              "label": "Flot",
-              "tooltip": "Brug store app-lignende effekter på den aktuelle linje"
-            },
-            "focus": {
-              "label": "Fokus",
-              "tooltip": "Gør kun den aktuelle linje hvid"
-            },
-            "offset": {
-              "label": "Forskydning",
-              "tooltip": "Forskyd den aktuelle linje mod højre"
-            },
-            "scale": {
-              "label": "Skalering",
-              "tooltip": "Skalér den aktuelle linje"
-            }
-          },
-          "tooltip": "Vælg den effekt, der skal anvendes på den aktuelle linje"
-        },
-        "lyrics-font-size": {
-          "label": "Skriftstørrelse for sangtekst",
-          "submenu": {
-            "small": {
-              "label": "Lille",
-              "tooltip": "Brug en mere kompakt størrelse til sangteksten"
-            },
-            "medium": {
-              "label": "Mellem",
-              "tooltip": "Brug en afbalanceret størrelse til sangteksten"
-            },
-            "large": {
-              "label": "Stor",
-              "tooltip": "Brug den oprindelige større størrelse til sangteksten"
-            }
-          },
-          "tooltip": "Vælg, hvor stor sangteksten skal være"
-        },
-        "precise-timing": {
-          "label": "Gør sangteksterne perfekt synkroniserede",
-          "tooltip": "Beregn visningen af næste linje til millisekundet (kan have en lille påvirkning af ydeevnen)"
-        },
-        "romanization": {
-          "label": "Romanisér sangtekster",
-          "tooltip": "Hvis sangteksterne er på et andet sprog, så prøv at vise en latinsk version."
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "Vis sangtekster, selvom de ikke er præcise",
-          "tooltip": "Hvis sangen ikke findes, prøver pluginnet igen med en anden søgeforespørgsel.\nResultatet fra det andet forsøg er muligvis ikke præcist."
-        },
-        "show-time-codes": {
-          "label": "Vis tidskoder",
-          "tooltip": "Vis tidskoderne ved siden af sangteksterne"
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "Brug YTM-sangtekster uden proxy",
-          "tooltip": "Spring YTM-browse-proxyen over, og kald \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 direkte ved hjælp af appens godkendte session. Nyttigt, hvis du stoler på, at dit netværk/din region tillader direkte browse-kald."
-        },
-        "convert-chinese-character": {
-          "label": "Konvertér kinesiske tegn",
-          "submenu": {
-            "disabled": {
-              "label": "Deaktiveret",
-              "tooltip": "Deaktiver konvertering af kinesiske tegn"
-            },
-            "simplified-to-traditional": {
-              "label": "Forenklet til traditionelt",
-              "tooltip": "Konvertér forenklet kinesisk til traditionelt kinesisk"
-            },
-            "traditional-to-simplified": {
-              "label": "Traditionelt til forenklet",
-              "tooltip": "Konvertér traditionelt kinesisk til forenklet kinesisk"
-            }
-          },
-          "tooltip": "Konvertér kinesiske tegn til traditionelt eller forenklet"
-        },
-        "translation": {
-          "label": "Oversættelse af sangtekster",
-          "tooltip": "Oversæt sangtekster, og vis det oversatte resultat linje for linje.",
-          "enabled": {
-            "label": "Aktivér oversættelse",
-            "tooltip": "Vis en oversat linje under hver original sangtekstlinje."
-          },
-          "provider": {
-            "label": "Udbyder",
-            "tooltip": "Hvilken tjeneste der skal bruges til oversættelse."
-          },
-          "target-language": {
-            "label": "Målsprog",
-            "tooltip": "Sproget, som sangteksterne skal oversættes til."
-          },
-          "configure": {
-            "label": "Konfigurér API-nøgle og model…",
-            "tooltip": "Indstil udbyderspecifikke oversættelsesindstillinger."
-          },
-          "clear-cache": {
-            "label": "Ryd oversættelsescache",
-            "tooltip": "Slet alle cachelagrede oversættelser, der er gemt på disken."
-          },
-          "providers": {
-            "shared": {
-              "api-key": "API-nøgle",
-              "model": "Model"
-            },
-            "openai-compatible": {
-              "name": "OpenAI-kompatibel",
-              "prompt-title": "Indstillinger for OpenAI-kompatibel",
-              "prompt-label": "Brug OpenAI-kompatible servere, inklusive Ollama (basis-URL http://127.0.0.1:11434/v1, API-tilstand auto eller chat-completions).",
-              "base-url": "Basis-URL",
-              "api-mode": "API-tilstand (responses / auto / chat-completions)"
-            },
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-title": "Anthropic-indstillinger",
-              "prompt-label": "Bruger den native Anthropic Messages API."
-            },
-            "gemini": {
-              "name": "Google Gemini",
-              "prompt-title": "Gemini-indstillinger",
-              "prompt-label": "Bruger Googles Generative Language API (generateContent)."
-            },
-            "local-cli": {
-              "name": "Lokal CLI",
-              "prompt-title": "Indstillinger for lokal CLI",
-              "prompt-label": "Brug en lokalt logget ind Claude Code, Codex eller Gemini CLI. Kommandoen og modellen er automatiske; CLI'en bruger sin egen indloggede standard.",
-              "engine": "Lokal CLI",
-              "engine-claude": "Claude Code",
-              "engine-codex": "Codex",
-              "engine-gemini": "Gemini CLI",
-              "command": "Kommando",
-              "timeout": "Timeout i sekunder (15-600)"
-            },
-            "google-translate": {
-              "name": "Google Translate",
-              "prompt-title": "Google Translate-indstillinger",
-              "prompt-label": "Bruger det uofficielle gratis Google Translate-endpoint. Der kræves ingen API-nøgle, men Google kan begrænse antallet af kald.",
-              "host": "Vært"
-            }
-          }
-        },
-        "show-custom-search-button": {
-          "label": "Vis knap til brugerdefineret søgning",
-          "tooltip": "Vis en søgeknap i sangtekstvælgeren, så du kan tilsidesætte søgeforespørgslen og kunstneren for den aktuelle sang."
-        },
-        "provider-priority": {
-          "tooltip": "Udbydere prøves i denne rækkefølge: den første med sangtekst til den aktuelle sang vinder. Brug pilene til at ændre rækkefølgen."
-        },
-        "prefer-synced": {
-          "tooltip": "Vælg den første udbyder på listen med tidssynkroniserede sangtekster i stedet for den første med en hvilken som helst sangtekst."
-        },
         "previous-provider": {
           "tooltip": "Forrige udbyder"
         },
@@ -1437,9 +1807,6 @@
         },
         "unstar-provider": {
           "tooltip": "Stop med at fastgøre denne udbyder til denne sang."
-        },
-        "use-priority-list": {
-          "tooltip": "Prøv udbyderne i rækkefølgen nedenfor. Slå dette fra for at lade sangteksterne afgøre det i stedet: den udbyder, der har den bedste sangtekst til sangen, vinder."
         }
       },
       "name": "Synkroniserede sangtekster",
@@ -1447,31 +1814,385 @@
         "fetching": "Henter...",
         "normal": "Hent sangtekst igen"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️ - Sangteksten er muligvis ikke synkroniseret på grund af en varighedsforskel.",
-        "inexact": "⚠️ - Sangteksten til denne sang er muligvis ikke nøjagtig",
-        "instrumental": "⚠️ - Dette er en instrumentalsang"
-      },
       "settings": {
-        "precise-timing": "Præcis timing",
-        "show-inexact": "Vis unøjagtige sangtekster",
-        "show-time-codes": "Vis tidskoder",
-        "romanization": "Romanisér sangtekster",
-        "line-effect": "Linjeeffekt",
-        "effect": {
-          "fancy": "Flot",
-          "scale": "Skalering",
-          "offset": "Forskydning",
-          "focus": "Fokus"
+        "preferredProvider": {
+          "label": "Præfereret udbyder",
+          "description": "Løser uafklarede tilfælde mellem udbydere med lige så omfattende tekster; rækkefølgen af typer har stadig forrang.",
+          "options": {
+            "auto": "Bedst tilgængelig",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "Foretræk synkroniserede sangtekster",
-        "provider-priority": "Udbyderprioritet",
-        "use-priority-list": "Brug prioritetsliste"
-      }
+        "lineEffect": {
+          "label": "Effekt for aktuelle linjer",
+          "options": {
+            "fancy": "Elegant (glød)",
+            "scale": "Skala",
+            "offset": "Forskydning",
+            "focus": "Fokus (slib andre ud)"
+          }
+        },
+        "gapText": {
+          "label": "Instrumentale pauser",
+          "options": {
+            "dots": "Animerede prikker",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "Brugerdefineret"
+          }
+        },
+        "showTimeCodes": {
+          "label": "Vis tidskoder"
+        },
+        "offsetMs": {
+          "label": "Tidsforskydning",
+          "description": "Positive værdier viser linjer tidligere."
+        },
+        "romanization": {
+          "label": "Romaniser tekst"
+        },
+        "convertChinese": {
+          "label": "Kinesiske tegn",
+          "options": {
+            "off": "Behold som er",
+            "s2t": "Forenklet → traditionelt",
+            "t2s": "Traditionel → Forenklet"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "Vis tekster, selv hvis de ikke er helt præcise",
+          "description": "Prøv også løsere søgninger; af og til kan de matche en anden version af sangen."
+        },
+        "usePriorityList": {
+          "label": "Følg udbydernes rækkefølge",
+          "description": "Brug listen nedenfor i stedet for det mest omfattende resultat: Den første udbyder i rækkefølgen, der har en tekst, vinder. Funktionen rangerer udbydere efter resultatets kvalitet (ordsynkroniseret, tidssynkroniseret, officielle oversættelser), og den foretrukne udbyder afgør ligheder."
+        },
+        "providerPriority": {
+          "label": "Udbydernes rækkefølge",
+          "description": "Prøves fra øverst til nederst, når rækkefølgen følges, og bruges ellers til at afgøre ligheder. Udbydere, der mangler på listen, prøves som sidst.",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "Præcis tidssynkronisering af linjer",
+          "description": "Afslut en linje ved dens egen sluttid. Funktionen holder den markeret, indtil den næste linje begynder, hvilket glatter udbydere med afklippede tidspunkter."
+        },
+        "lyricsFontSize": {
+          "label": "Tekststørrelse",
+          "options": {
+            "small": "Lille",
+            "medium": "Mellemstor",
+            "large": "Stor"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "Vis brugerdefineret søgning",
+          "description": "En knap i tekstudvælgeren til at søge efter den aktuelle sang med din egen titel og kunstner; indstillingerne huskes pr. sang."
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063-tekster uden proxy",
+          "description": "Hent \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063s egne tekster direkte i stedet for via den offentlige browse-proxy. Funktionen spørger først proxyen og falder ellers tilbage til den direkte anmodning."
+        },
+        "translationEnabled": {
+          "label": "Oversæt tekster",
+          "description": "Oversæt teksterne, der vises i fanen Tekster, og lad appens API oversætte dem på anmodning."
+        },
+        "translationProvider": {
+          "label": "Oversættelsesudbyder",
+          "options": {
+            "openai-compatible": "OpenAI-kompatibel",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "Lokal CLI",
+            "google-translate": "Google Translate"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "Oversæt til",
+          "description": "Appens standardsprog. Når tekst, der allerede er på det sprog, oversættes, forbliver den uændret.",
+          "options": {
+            "auto": "Appsprog",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "OpenAI-kompatibel basis-URL",
+          "description": "Enhver OpenAI-kompatibel server; /responses og /chat/completions understøttes."
+        },
+        "openaiApiKey": {
+          "label": "API-nøgle"
+        },
+        "openaiModel": {
+          "label": "Model"
+        },
+        "openaiApiMode": {
+          "label": "API-tilstand",
+          "options": {
+            "auto": "Auto",
+            "responses": "Responses API",
+            "chat-completions": "Chat-completions"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "Anthropic API-nøgle"
+        },
+        "anthropicModel": {
+          "label": "Anthropic-model"
+        },
+        "geminiApiKey": {
+          "label": "Gemini API-nøgle"
+        },
+        "geminiModel": {
+          "label": "Gemini-model"
+        },
+        "localCliEngine": {
+          "label": "Lokal CLI",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "Kommando",
+          "description": "Den eksekverbare fil, der skal køres (standard: motorens kommando)."
+        },
+        "localCliModel": {
+          "label": "Model",
+          "description": "Valfri model, der sendes til CLI'en."
+        },
+        "localCliTimeoutSeconds": {
+          "label": "Tidsgrænse"
+        },
+        "googleTranslateHost": {
+          "label": "Google Translate-vært",
+          "description": "En regional vært såsom translate.google.co.jp eller din egen Google Translate-spejlsite."
+        },
+        "lyricsTypePriority": {
+          "label": "Rækkefølge for teksttyper",
+          "description": "Tekster vælges efter type i denne rækkefølge: et ord-for-ord-resultat går foran et tidssynkroniseret resultat, som igen går foran en almindelig tekstblok. Udbydere med samme type tekst vælges efter udbydernes rækkefølge.",
+          "options": {
+            "word": "Ord-for-ord",
+            "synced": "Tidssynkroniseret",
+            "plain": "Almindelig"
+          }
+        },
+        "lyricsStyle": {
+          "label": "Tekststil",
+          "description": "Apple Music viser teksterne med appens egen ord-for-ord-karaokevisning. Linjeeffekter og tekststørrelse gælder kun for standardstilen.",
+          "options": {
+            "standard": "Standard",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "Brugertilpasset pause tekst",
+          "description": "Vises i stedet for valget ovenfor, når en linje ikke har tekst; lad feltet stå tomt for at beholde valget.",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "Japansk"
+        },
+        "romanizeKorean": {
+          "label": "Koreansk"
+        },
+        "romanizeChinese": {
+          "label": "Kinesisk"
+        },
+        "romanizeThai": {
+          "label": "Thailandsk"
+        },
+        "romanizeBengali": {
+          "label": "Bengalsk"
+        },
+        "romanizeHindi": {
+          "label": "Hindi"
+        },
+        "romanizeArabic": {
+          "label": "Arabisk"
+        },
+        "romanizeHebrew": {
+          "label": "Hebraisk"
+        },
+        "romanizeCyrillic": {
+          "label": "Kirillisk"
+        },
+        "romanizationMigrated": {
+          "label": "Romaniseringsopstillinger migreret"
+        },
+        "romanizeTamil": {
+          "label": "Tamilsk"
+        },
+        "romanizeTelugu": {
+          "label": "Telugu"
+        },
+        "romanizeKannada": {
+          "label": "Kannada"
+        },
+        "romanizeMalayalam": {
+          "label": "Malayalam"
+        },
+        "romanizeGujarati": {
+          "label": "Gujarati"
+        },
+        "romanizePunjabi": {
+          "label": "Punjabi"
+        },
+        "romanizeOdia": {
+          "label": "Odia"
+        },
+        "romanizePersian": {
+          "label": "Persisk"
+        },
+        "romanizeUrdu": {
+          "label": "Urdu"
+        },
+        "romanizeGreek": {
+          "label": "Græsk"
+        },
+        "romanizeArmenian": {
+          "label": "Armenisk"
+        },
+        "romanizeGeorgian": {
+          "label": "Georgisk"
+        },
+        "romanizationScripts": {
+          "label": "Sprog",
+          "description": "Tekster skrevet i disse skriftsystemer får en romaniseret linje under originalteksten.",
+          "options": {
+            "ja": "Japansk",
+            "ko": "Koreansk",
+            "zh": "Kinesisk",
+            "th": "Thailandsk",
+            "bn": "Bengalsk",
+            "hi": "Hindi",
+            "ta": "Tamil",
+            "te": "Telugu",
+            "kn": "Kannada",
+            "ml": "Malayalam",
+            "gu": "Gujarati",
+            "pa": "Punjabi",
+            "or": "Odia",
+            "ar": "Arabisk",
+            "fa": "Persisk",
+            "ur": "Urdu",
+            "he": "Hebraisk",
+            "el": "Græsk",
+            "hy": "Armenisk",
+            "ka": "Georgisk",
+            "ru": "Kirillisk"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "Romaniserede sprog migreret"
+        },
+        "convertJapanese": {
+          "label": "Japanske tegn",
+          "description": "Kuroshiro erstatter kanji med ordbogsudtalelser. Navne og tvetydige ord kan blive fejllæst; den japanske ordbog (ca. 17 MB) downloades ved første brug.",
+          "options": {
+            "off": "Behold som den er",
+            "hiragana": "Kanji → Hiragana",
+            "katakana": "Kanji → Katakana"
+          }
+        }
+      },
+      "nothing-playing": "Intet afspilles",
+      "found": {
+        "words": "Tekst synkroniseret med ord",
+        "synced": "Synkroniseret tekst",
+        "plain": "Tekst, ikke tidssynkroniseret"
+      },
+      "picker": "Tekstleverandør",
+      "star": "Brug altid {{provider}} til denne sang",
+      "custom-search": {
+        "open": "Søg med din egen titel og kunstner",
+        "title": "Titel",
+        "artist": "Kunstner",
+        "clear": "Ryd",
+        "cancel": "Annuller",
+        "submit": "Søg"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "Ryd oversættelsesbufferen",
+          "description": "Slet alle bufferede oversættelser, der er gemt på disken.",
+          "done": "{{count}} bufferede oversættelser slettet"
+        }
+      },
+      "resume": "Tilbage til nuværende linje",
+      "instrumental": "Instrumental"
     },
     "taskbar-mediacontrol": {
       "description": "Styr afspilningen fra din Windows-proceslinje",
-      "name": "Mediekontrol i proceslinjen"
+      "name": "Mediekontrol i proceslinjen",
+      "pause": "Pausér",
+      "play": "Afspil",
+      "dislike": "Misliker",
+      "like": "Kan lide"
     },
     "toast-autoclose": {
       "description": "Luk automatisk \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063-toasts efter tre sekunder",
@@ -1484,32 +2205,10 @@
     "transparent-player": {
       "description": "Gør appvinduet gennemsigtigt",
       "name": "Gennemsigtig afspiller",
-      "menu": {
+      "settings": {
         "opacity": {
           "label": "Uigennemsigtighed",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
-        },
-        "type": {
-          "label": "Type",
-          "submenu": {
-            "acrylic": "Akryl",
-            "content": "Indhold",
-            "fullscreen-ui": "Fuldskærms-UI",
-            "mica": "Mica",
-            "tabbed": "Faneblade",
-            "under-page": "Under side",
-            "under-window": "Under vindue",
-            "window": "Vindue",
-            "none": "Ingen"
-          }
-        }
-      },
-      "settings": {
-        "type-description": "Baggrundsmateriale brugt til vinduesgennemsigtighed",
-        "opacity": {
-          "label": "Uigennemsigtighed"
+          "description": "Hvor meget af skrivebordet ses gennem vinduet"
         },
         "type": {
           "label": "Type",
@@ -1526,11 +2225,20 @@
             "none": "Ingen"
           }
         }
+      },
+      "menu": {
+        "settings": "Gennemsigtige afspillerindstillinger…"
       }
     },
     "tuna-obs": {
       "description": "Integration med OBS-pluginnet Tuna",
-      "name": "Tuna OBS"
+      "name": "Tuna OBS",
+      "settings": {
+        "port": {
+          "label": "Tuna-port",
+          "description": "Porten til Tuna's webserverkilde i OBS."
+        }
+      }
     },
     "unobtrusive-player": {
       "description": "Forhindrer, at afspilleren popper op, når der afspilles en sang",
@@ -1538,29 +2246,11 @@
     },
     "video-toggle": {
       "description": "Tilføjer en knap til at skifte mellem video- og sangtilstand. Kan også valgfrit fjerne hele videofanen",
-      "menu": {
-        "align": {
-          "label": "Justering",
-          "submenu": {
-            "left": "Venstre",
-            "middle": "Midt",
-            "right": "Højre"
-          }
-        },
-        "force-hide": "Tving fjernelse af videofanen",
-        "mode": {
-          "label": "Tilstand",
-          "submenu": {
-            "custom": "Brugerdefineret skift",
-            "disabled": "Deaktiveret",
-            "native": "Indbygget skift"
-          }
-        }
-      },
       "name": "Video-skift",
       "templates": {
         "button-song": "Sang",
-        "button-video": "Video"
+        "button-video": "Video",
+        "group": "Vis"
       },
       "settings": {
         "mode": {
@@ -1580,36 +2270,154 @@
           }
         },
         "forceHide": {
-          "label": "Tving fjernelse af videofanen"
+          "label": "Tving fjernelse af videofanen",
+          "description": "Køen og teksten fylder hele afspillerens side."
+        },
+        "hideVideo": {
+          "label": "Vis omslagsgrafik i stedet for video",
+          "description": "Huskes, når du bruger skifteren."
         }
+      },
+      "menu": {
+        "open": "Video-til/fra-indstillinger…"
       }
     },
     "visualizer": {
       "description": "Tilføjer en visualisering til afspilleren",
-      "menu": {
-        "visualizer-type": "Visualiseringstype"
-      },
       "name": "Visualisering",
       "settings": {
         "preset": {
-          "label": "Forudindstilling"
+          "label": "Forudindstilling",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "Blandingstid",
-        "effect": "Effekt",
-        "accuracy": "Nøjagtighed",
-        "max-height": "Maks. højde",
-        "max-size": "Maks. størrelse",
-        "line-width": "Linjebredde",
-        "color": "Farve",
-        "shadow-blur": "Skyggesløring",
-        "shadow-color": "Skyggefarve",
-        "fade-side": "Udtone sider",
-        "prettify": "Forskønnelse",
-        "prettify-description": "Gør søjlerne smallere mod kanterne",
-        "dottify": "Prikdannelse",
-        "dottify-description": "Tegn prikker i stedet for en sammenhængende linje",
-        "horizontal-align": "Vandret justering",
-        "vertical-align": "Lodret justering",
         "blendTimeInSeconds": {
           "label": "Blandingstid"
         },
@@ -1623,13 +2431,15 @@
           "label": "Linjebredde"
         },
         "vudioColor": {
-          "label": "Farve"
+          "label": "Farve",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "Skyggesløring"
         },
         "vudioShadowColor": {
-          "label": "Skyggefarve"
+          "label": "Skyggefarve",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "Udtone sider"
@@ -1643,47 +2453,293 @@
           "description": "Tegn prikker i stedet for en sammenhængende linje"
         },
         "vudioHorizontalAlign": {
-          "label": "Vandret justering"
+          "label": "Vandret justering",
+          "options": {
+            "left": "Venstre",
+            "center": "Midten",
+            "right": "Højre"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "Lodret justering"
+          "label": "Lodret justering",
+          "options": {
+            "top": "Øverst",
+            "middle": "Midt",
+            "bottom": "Nederst"
+          }
+        },
+        "type": {
+          "label": "Visualiser",
+          "options": {
+            "butterchurn": "Milkdrop (smørchurn)",
+            "bars": "Stænger",
+            "wave": "Bølge",
+            "vudio": "Vudio",
+            "wavy": "Bølget",
+            "circles": "Cirkler",
+            "experimental": "Eksperimentel",
+            "spider-verse": "Spider-Verse",
+            "disco-ball": "Diskokugle",
+            "snowfall": "Snefald",
+            "retro-bars": "Retrostænger"
+          }
+        },
+        "songTitle": {
+          "label": "Vis titlen, når den ændres"
+        },
+        "vudioEffect": {
+          "label": "Effekt",
+          "options": {
+            "lighting": "Belysning",
+            "waveform": "Bølgeform",
+            "circlewave": "Cirkelbølge",
+            "circlebar": "Cirkelstænger"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "Præcision",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "Animationer",
+          "description": "JSON-liste over bølgeanimationer ({ type, config }), som i pear-desktop: Kuber, cirkler, linjer, Glob, buer, blomst, firkant, drejeskive, bølge, glans."
+        },
+        "wavyLineWidth": {
+          "label": "Linjebredde"
+        },
+        "barsVariant": {
+          "label": "Variant",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Accent",
+            "palette": "Palet",
+            "dancing-palette": "Dansende palet"
+          }
+        },
+        "barsBarWidth": {
+          "label": "Stængbredde"
+        },
+        "barsGap": {
+          "label": "Stangabstand"
+        },
+        "circlesVariant": {
+          "label": "Variant",
+          "options": {
+            "rgb": "RGB",
+            "accent": "Accent",
+            "palette": "Palet",
+            "party": "Fest",
+            "bubbles": "Bobler",
+            "twice": "To gange",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "Variant",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "Følsomhed"
         }
+      },
+      "menu": {
+        "settings": "Visualiseringsindstillinger"
       }
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "Medtag udtale",
         "includePronunciation": {
-          "label": "Medtag udtale"
+          "label": "Medtag udtale",
+          "description": "Brug den romaniserede linje, når teksten har en."
+        },
+        "maxLength": {
+          "label": "Maksimal længde",
+          "description": "Antal tegn, der vises i menulinjen; 0 skjuler titlen."
         }
+      },
+      "name": "Tekst i statuslinjen",
+      "description": "Viser den aktuelle synkroniserede tekstlinje i macOS’ menulinje. Kræver synkroniseret tekst.",
+      "menu": {
+        "max-length": "Maksimal længde"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "Luk popup for flere enheder",
       "description": "Lukker automatisk popup-vinduet \"Lyt på denne enhed\", der vises, når afspilningen starter på en anden enhed."
     },
-    "memory-saver": {
-      "description": "Rydder rendererens ressourcecaches, mens vinduet er skjult, når de overstiger en tærskel",
-      "name": "Hukommelsesbesparelse",
+    "media-controls": {
+      "name": "Mediekontroller",
+      "description": "Styr afspilningen fra skrivebordets mediewidgets og tastaturknappe (MPRIS)."
+    },
+    "tray": {
+      "name": "Trayikon",
+      "description": "Afspilningskontrol og det aktuelle nummer i systembakken.",
       "settings": {
-        "threshold": "Cachetærskel",
-        "threshold-description": "Ryd caches, når deres aktive hukommelse overstiger denne værdi, mens vinduet er skjult",
-        "thresholdMB": {
-          "label": "Cachetærskel",
-          "description": "Ryd caches, når deres aktive hukommelse overstiger denne værdi, mens vinduet er skjult"
+        "closeToTray": {
+          "label": "Luk til tray",
+          "description": "Når vinduet lukkes, fortsætter musikken med at afspilles i baggrunden."
+        },
+        "clickToToggle": {
+          "label": "Klik skifter vinduet frem og tilbage"
+        },
+        "clickPlayPause": {
+          "label": "Klik afspiller og sætter på pause"
+        },
+        "moveToCurrentDesktop": {
+          "label": "Vis vinduet på den aktuelle skrivebord"
+        },
+        "forceWhiteIcons": {
+          "label": "Tving hvide trayikoner"
+        },
+        "clickAction": {
+          "label": "Klikhandling",
+          "description": "Hvad der sker, når du klikker på trayikonet.",
+          "options": {
+            "toggle": "Skift vinduet frem og tilbage",
+            "play-pause": "Afspil eller sæt på pause"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "Klikhandling migreret"
+        },
+        "showAtStartup": {
+          "label": "Vis vinduet ved opstart",
+          "description": "Fra: start skjult i tray (kræver Tray icon-pluginet; ellers vises vinduet som normalt)."
+        },
+        "startupMigrated": {
+          "label": "Opstartsindstilling migreret"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "Spring AI-affald over",
+      "description": "Springer og skjuler AI-genererede spor ved hjælp af nøgleord, dine egne lister og en fællesskabsliste.",
+      "settings": {
+        "hideInPages": {
+          "label": "Skjul på sider",
+          "description": "Skjuler markerede spor i søgning, startside, udforskning, bibliotek og afspilningslister."
+        },
+        "reportFeedback": {
+          "label": "Send \"Ikke interesseret\" til anbefalinger",
+          "description": "Sender permanent feedback for markerede kort på startside og udforskning. Langsomt, begrænset og slået fra som standard."
+        },
+        "communityList": {
+          "label": "Brug fællesskabslisten",
+          "description": "Svarer til den downloadede liste over markerede kanaler og spor."
+        },
+        "keywords": {
+          "label": "Blokerede nøgleord",
+          "description": "Springer spor over, hvis titlen eller kanalnavnet indeholder et af disse som et helt ord (for eksempel “AI-cover”).",
+          "placeholder": "AI-cover"
+        },
+        "userBlock": {
+          "label": "Blokerede kanaler",
+          "description": "Kanal-id’er (UC…), spor-id’er eller præcise kanalnavne, der altid filtreres.",
+          "placeholder": "UC…, spor-id eller kanalnavn"
+        },
+        "userAllow": {
+          "label": "Tilladte kanaler",
+          "description": "Kanal-id'er (UC…), et spor-id eller præcise kanalnavne, der aldrig filtreres. Disse har altid forrang over listerne og nøgleordene.",
+          "placeholder": "UC…, spor-id eller kanalnavn"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "Download listen nu",
+          "description": "Henter fællesskabslisten igen."
+        },
+        "clearCache": {
+          "label": "Rens gemte data",
+          "description": "Fjerner den gemte liste, de seneste matches og feedbackhistorikken."
+        },
+        "showRecent": {
+          "label": "Vis senest filtrerede",
+          "description": "Viser de seneste matches med deres id'er på dette plugins statuslinje."
+        },
+        "allowRecent": {
+          "label": "Tillad det seneste match",
+          "description": "Tilføjer den nyeste post fra “Vis senest filtrerede” til Tilladte kanaler og glemmer den."
+        },
+        "removeRecent": {
+          "label": "Glem det seneste match",
+          "description": "Fjerner den nyeste post fra “Vis senest filtrerede” uden at tillade den."
+        }
+      },
+      "status": {
+        "downloading": "Downloader…",
+        "none": "Der er ingen liste indlæst lige nu.",
+        "summary": "Indlæst: {{channels}} kanaler, {{tracks}} spor (listen dateret {{date}}).",
+        "recent-none": "Der er endnu ikke blevet filtreret noget.",
+        "recent": "Senest filtrerede ({{count}}): {{entries}}",
+        "recent-unknown": "“{{id}}” er ikke på listen over senest filtrerede.",
+        "recent-allowed": "Tilladt {{name}} ({{id}}); det bliver ikke filtreret igen.",
+        "recent-removed": "Glemte {{name}} ({{id}}) fra listen over nyligt filtrerede elementer.",
+        "downloaded": "Downloadet. {{summary}}",
+        "download-failed": "Download mislykkedes; den gamle liste blev bevaret (detaljer i konsollen).",
+        "cache-cleared": "Cacheen blev tømt. Fællesskabslisten er deaktiveret, indtil du trykker på \"Download liste nu\" (eller genstarter appen)."
+      }
+    },
+    "audio-track": {
+      "name": "Lydspor",
+      "description": "Vælger, hvilket lydspor i en video der afspilles, og hvilket der er standardvalg.",
+      "settings": {
+        "preferOriginal": {
+          "label": "Præferer originallyden",
+          "description": "Når intet spor er valgt, bruges det spor, som ikke er en automatisk dub."
+        },
+        "audioTrack": {
+          "label": "Lydspor"
+        }
+      },
+      "menu": {
+        "label": "Lydspor…",
+        "automatic": "Automatisk",
+        "message": "Hvilket lydspor skal afspilles?",
+        "prefer-original": "Præferer originallyden"
+      },
+      "toast": {
+        "no-tracks": "Denne video har kun ét lydspor."
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "Vælg lydspor…",
+          "description": "Vælg sporet til den aktuelle video, eller vælg Automatisk."
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "Genoptag randomisering",
+      "description": "Tilfældiggør køen igen, når den sidste sang genoptages ved opstart.",
+      "settings": {
+        "shuffled": {
+          "label": "Køen blev tilfældiggjort"
+        }
+      }
+    },
+    "needs": {
+      "status": "Kræver {{plugins}}"
     }
   },
   "settings-ui": {
-    "name": "Indstillings-UI",
-    "description": "Tilføjer et indstillingspanel i appen, som åbnes fra sidepanelet",
     "title": "Indstillinger",
     "settings": {
       "show-button": "Vis indstillingspunktet i sidepanelet",
-      "show-button-description": "Slå dette fra for at holde sidepanelet rent; Indstillinger findes stadig under Navigation → Åbn indstillinger.",
-      "separate-window": "Åbn altid Indstillinger i et separat vindue",
-      "separate-window-description": "Åbner det separate indstillingsvindue, ligesom punktet i statusområdet gør, i stedet for panelet i appen."
+      "separate-window": "Åbn altid Indstillinger i et separat vindue"
     },
     "search-placeholder": "Søg i indstillinger",
     "search-results": "Søgeresultater",
@@ -1696,7 +2752,6 @@
     "later": "Senere",
     "restart-pill": "genstart",
     "restart-pill-hint": "Kræver genstart",
-    "refresh-options": "Opdater valgmuligheder",
     "move-up": "Flyt op",
     "move-down": "Flyt ned",
     "about": {
@@ -1740,23 +2795,62 @@
       },
       "about": {
         "label": "Om"
+      },
+      "performance": {
+        "label": "Ydeevne"
       }
     },
     "groups": {
-      "updates-session": "Opdateringer og session",
-      "startup-language": "Opstart og sprog",
       "interface": "Grænseflade",
       "context-menu": "Kontekstmenu",
-      "window-title": "Vindue",
       "window": "Vindue",
       "system": "System",
       "network": "Netværk",
       "performance": "Ydeevne",
       "configuration": "Konfiguration",
-      "updates": "Opdateringer"
+      "updates": "Opdateringer",
+      "startup": "Start",
+      "language": "Sprog",
+      "access": "Adgang",
+      "https": "HTTPS",
+      "blocklists": "Sortlister",
+      "automatic-downloads": "Automatiske downloads",
+      "programs": "Programmer",
+      "in-the-window": "I vinduet",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "Brugerdefineret format",
+      "lyrics": "Tekster",
+      "site-features": "Sidesfunktioner",
+      "equalizer": "Equalizer",
+      "advanced": "Avanceret",
+      "filters": "Filtre",
+      "translation": "Oversættelse",
+      "openai-compatible": "OpenAI-kompatibel",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "Lokal CLI",
+      "google-translate": "Google Translate",
+      "wavy": "Wavy",
+      "bars": "Stænger",
+      "circles": "Cirkler",
+      "experimental": "Eksperimentel",
+      "disco-ball": "Diskokugle",
+      "shared-links": "Delte links",
+      "mcp": "MCP",
+      "rendering": "Rendering",
+      "theme": "Tema & farver",
+      "general": "Generelt",
+      "ambilight": "Ambilight",
+      "romanization": "Romanisering",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "Scrobbling",
+      "background": "Baggrund",
+      "memory": "Hukommelse"
     },
-    "stepper-decrement": "Formindsk",
-    "stepper-increment": "Forøg",
     "flags": {
       "warning": "Funktionsflag er \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063s egne interne omskiftere. Ændring af dem kan ødelægge afspilning, layout eller kontofunktioner, og de er ikke dækket af support. Overstyringer gemmes kun for de flag, du ændrer, og kan fjernes med Fortryd.",
       "search-placeholder": "Søg i flag",
@@ -1803,11 +2897,229 @@
       "theme-preset": "Forudindstilling",
       "theme-variable-name": "Variabel",
       "theme-variable-value": "Værdi",
-      "theme-variable-add": "Tilføj variabel",
-      "performance-mode": "Ydelsestilstand",
-      "performance-mode-desc": "Udskift noget visuel kvalitet med billigere rendering.",
-      "in-process-gpu": "Flet GPU-processen ind i appprocessen",
-      "in-process-gpu-desc": "Eksperimentel: sparer en proces, men flytter GPU-hukommelse ind i hovedprocessen og kan falde tilbage til software-rendering."
+      "theme-variable-add": "Tilføj variabel"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "Åbner den sang, du afspillede sidst, når appen starter."
+      },
+      "startingPage": {
+        "description": "Siden, der vises, når appen starter, også med den sidst afspillede sang, hvor du slap fra.",
+        "options": {
+          "Home": "Hjem",
+          "Explore": "Udforsk",
+          "New Releases": "Nye udgivelser",
+          "Charts": "Hitlister",
+          "Moods & Genres": "Stemninger & genrer",
+          "Library": "Bibliotek",
+          "Playlists": "Afspilningslister",
+          "Songs": "Sange",
+          "Albums": "Albummer",
+          "Artists": "Artister",
+          "Subscribed Artists": "Abonnerede artister",
+          "Uploads": "Uploads",
+          "Uploaded Playlists": "Uploadede afspilningslister",
+          "Uploaded Songs": "Uploadede sange",
+          "Uploaded Albums": "Uploadede albummer",
+          "Uploaded Artists": "Uploadede artister",
+          "Mixed for you": "Blandet til dig"
+        }
+      },
+      "autoUpdates": {
+        "description": "Fortæller dig, når en ny version er tilgængelig."
+      },
+      "hideMenu": {
+        "description": "Tryk på Alt for at vise den."
+      },
+      "appVisible": {
+        "label": "Vis vinduet ved opstart",
+        "description": "Fra: Start skjult i systembakken (kræver Tray icon-pluginet; ellers vises vinduet som normalt)."
+      },
+      "disableHardwareAcceleration": {
+        "description": "Prøv dette, hvis video eller animationer flimrer, eller hvis vinduet forbliver sort."
+      },
+      "proxy": {
+        "description": "Brug Proxy-pluginet til proxyer, der kræver et brugernavn og en adgangskode."
+      },
+      "enabled": {
+        "label": "Aktivér API-serveren",
+        "description": "Lader andre apps styre afspilningen og læse den aktuelle sang via HTTP og WebSocket."
+      },
+      "hostname": {
+        "description": "127.0.0.1 accepterer kun forbindelser fra denne computer; 0.0.0.0 accepterer også forbindelser fra dit netværk."
+      },
+      "authorizedClients": {
+        "label": "Autoriserede klienter",
+        "description": "Klient-ID'er, der kan bruge API'et. Fjern én for at inddrage den."
+      },
+      "secret": {
+        "label": "Tokenhemmelighed",
+        "description": "Underskriver adgangstokens; ændrer du den, bliver alle klienter udlogget. Genereres, når feltet er tomt."
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "Afspillerlinje",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 tester en ny afspillerlinje hos nogle brugere. Den, som den ikke valgte for dig, fungerer, men uden like-knapper: den sender dem kun for sin egen valgmulighed.",
+        "options": {
+          "": "Sitet valg",
+          "classic": "Klassisk",
+          "new": "Ny"
+        }
+      },
+      "siteFlags": {
+        "label": "Funktionflags-overskrivninger",
+        "description": "Ét flag pr. post, som navn=værdi. Værdierne beholder deres type: true eller false, et tal, tekst eller JSON for objekter og lister. Ukendte navne gør ingenting.",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "Beta får den løbende build fra master; stable får versionerede udgivelser."
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "Gør links til music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com igen til almindelige links."
+      },
+      "stripSIFromSharedLinks": {
+        "description": "Fjerner YTM's sporingsparameter fra links, der kopieres af delingsdialogen."
+      },
+      "forceSmtc": {
+        "description": "Erstatte Chromiums mediesession med de indbyggede System Media Transport Controls."
+      },
+      "useYtmIcons": {
+        "description": "Vinduet, systembakken og om-billederne bruger YTM's logo i stedet for Pear Desktops."
+      },
+      "hideDislikeButton": {
+        "description": "Kun den gamle afspillerlinje har en, der kan skjules."
+      },
+      "hideVideoCaptions": {
+        "description": "Skjuler afspillerens tekstningsknap; tekstning, der allerede er aktiveret, fortsætter med at blive vist."
+      },
+      "overrideUserAgent": {
+        "description": "Sig til \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063, at dette er Chrome i stedet for en Electron-app. Google-indlogging ser altid appen, som den er."
+      },
+      "flags": {
+        "label": "Lettere \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063-grænseflade",
+        "description": "Deaktiverer \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063's mere ressourcekrævende funktioner til billedkunst, bevægelse og listegengivelse. Dine egne flag-overskrivninger har stadig forrang."
+      },
+      "css": {
+        "label": "Deaktiver animationer og baggrundslusning",
+        "description": "Indsprøjter et stylesheet, der deaktiverer animationer og overgange samt fjerner baggrundslusning i hele grænsefladen."
+      },
+      "animations": {
+        "label": "Reducer animationsarbejdet på hovedtråden",
+        "description": "Stopper layoutanimationerne, som \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 kører på hovedtråden, så snart de starter."
+      },
+      "plugins": {
+        "label": "Spring tunge visuelle plugins over",
+        "description": "Starter ikke renderer-delen af Ambient mode, Blur navigation bar og Visualizer. Deres indstillinger bevares."
+      },
+      "showButton": {
+        "description": "Deaktiver dette for at holde sidepanelet rent; Indstillinger findes stadig under Muligheder › Indstillinger og på Ctrl/Cmd+,."
+      },
+      "separateWindow": {
+        "description": "Åbner det selvstændige indstillingsvindue i stedet for panelet i appen."
+      },
+      "removeBackdropBlur": {
+        "label": "Fjern sløring af baggrunden i indstillingerne",
+        "description": "Slår sløringen bag indstillingspanelet i appen fra, mens det er åbent. Andre sløringer i appen fortsætter med at fungere."
+      },
+      "restartOnConfigChanges": {
+        "description": "Anvender alle ændringer i indstillingerne på én gang ved at genstarte appen i stedet for at vente på, at du gør det."
+      },
+      "visualQuality": {
+        "label": "Begræns visuelle effekter",
+        "description": "Begrænser den omgivende glød til 15 fps med en mindre prøve, og visualisatoren til 30 fps. Billederne bevares, men med færre detaljer."
+      },
+      "lightAdblock": {
+        "label": "Lysbaseret reklameblokering",
+        "description": "Bevarer Do Not Tracks netværksblokering, men springer over dens kosmetiske elementskjuling, som overvåger sidens DOM."
+      },
+      "disableHeavyObservers": {
+        "label": "Spring baggrunds-DOM-observatører over",
+        "description": "Slår de konstant aktive observatører fra, som bruges til linkrensning i delingsdialogen, inaktivitetspåmindelsens keep-alive, skjulte kontekstmenuindgange, automatisk lukning af toast-meddelelser og lukning af popups på flere enheder; disse funktioner holder op med at virke, mens denne indstilling er aktiveret. Baggrundsafspilning bevarer sin beskyttelse uanset hvad."
+      },
+      "backgroundThrottle": {
+        "label": "Begræns ydeevnen, når vinduet er skjult",
+        "description": "Sænker sidens timers og animationsrammer, mens vinduet er skjult eller minimeret. Baggrundsintegrationer opdateres sjældnere."
+      },
+      "ecoPolling": {
+        "label": "Mere afslappet polling",
+        "description": "Kontrollerer stilhed, crossfade-drift, afspilningens status og sidekøer sjældnere. Ændringer kan derfor tage lidt længere tid at reagere på."
+      },
+      "noLiveThemeWatch": {
+        "label": "Indlæs kun temaer ved opstart",
+        "description": "Stopper overvågningen af temamappen for ændringer; temændringer træder i kraft ved næste opstart eller efter at et tema er blevet valgt."
+      },
+      "aggressiveMemoryRelease": {
+        "label": "Frigør hukommelse ved minimering",
+        "description": "Fjernsiderens dekodede billede- og skrifttypecaches, når vinduet minimeres, ikke kun når det skjules i systembakken."
+      },
+      "lowMemory": {
+        "label": "Crossfade ved lavt hukommelsesforbrug",
+        "description": "Bufferer ikke det næste nummer i hukommelsen; crossfadeen streamer i stedet dets slutning. Overgangen kan hakke."
+      }
+    },
+    "sections-label": "Indstillingssektioner",
+    "show-config": "Vis config.json",
+    "restart-plugin-hint": "Aktivering eller deaktivering træder i kraft efter en genstart",
+    "error-pill": "fejl",
+    "configure": "Konfigurer {{name}}",
+    "enable": "Aktivér {{name}}",
+    "add": "Tilføj",
+    "remove": "Fjern {{item}}",
+    "entry": "post {{number}}",
+    "decrease": "Reducér {{label}}",
+    "increase": "Øg {{label}}",
+    "shortcut-recording": "Tryk på taster…",
+    "shortcut-unset": "Ikke indstillet",
+    "shortcut-hint": "Klik, og tryk derefter på en tastekombination. Backspace rydder, Escape afbryder.",
+    "open": "Pear Desktop-indstillinger",
+    "open-hint": "Pear Desktop-indstillinger (Ctrl+,)",
+    "api-server-status": "Lytter på {{address}} · API-dokumentation på {{address}}/swagger",
+    "blocks": {
+      "tray": "Systembakke",
+      "title-bar": "Titellinje",
+      "api-server": "API-server",
+      "updates": "Opdateringer",
+      "configuration": "Konfiguration",
+      "settings-menu": "Indstillingsmenu"
+    },
+    "toggle-devtools": "Aktivér/deaktiver udviklerværktøjer",
+    "language-sync": {
+      "label": "Synkroniser sprog",
+      "from": "Fra \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
+      "to": "Til \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
+    },
+    "themes": {
+      "description": "Temaer er mapper i temamappen, hver med en theme.json-manifest. Vælg et her eller under Indstillinger › Tema.",
+      "empty": "Der er endnu ingen temamapper. Opret en i temamappen, eller importer en CSS-fil.",
+      "js-blocked": "Dette temas skript er blokeret, indtil du tillader det. Temaskripter køres med fuld adgang til appen.",
+      "allow": "Tillad skript",
+      "declined": "Temas skript blev ikke tilladt.",
+      "author": "af {{author}}",
+      "no-variables": "Dette temas palet har ingen variabler at redigere."
+    },
+    "plugin-categories": {
+      "playback": "Afspilning",
+      "audio": "Lyd",
+      "interface": "Grænseflade",
+      "lyrics": "Tekster",
+      "integrations": "Integrationer",
+      "system": "System",
+      "other": "Andet"
+    },
+    "boot-failed": {
+      "title": "Indstillinger kunne ikke indlæses",
+      "message": "Indstillingsvinduet kunne ikke starte: {{error}}",
+      "reload": "Indlæs igen"
+    },
+    "audio-device": {
+      "system-default": "Systemstandard",
+      "unnamed": "Udskud {{number}}",
+      "refresh": "Opdater enheder"
     }
   }
 }

@@ -1,18 +1,4 @@
 {
-  "common": {
-    "console": {
-      "plugins": {
-        "execute-failed": "外掛 {{pluginName}} 無法執行::{{contextName}}",
-        "executed-at-ms": "外掛 {{pluginName}}::{{contextName}} 用了 {{ms}} 毫秒來執行",
-        "initialize-failed": "無法初始化外掛「{{pluginName}}」",
-        "load-all": "正在載入所有外掛",
-        "load-failed": "無法載入外掛「{{pluginName}}」",
-        "loaded": "外掛「{{pluginName}}」已載入",
-        "unload-failed": "無法移除外掛「{{pluginName}}」",
-        "unloaded": "外掛「{{pluginName}}」已移除"
-      }
-    }
-  },
   "language": {
     "code": "zh-TW",
     "local-name": "正體中文",
@@ -20,26 +6,8 @@
   },
   "main": {
     "console": {
-      "did-finish-load": {
-        "dev-tools": "載入完成。開發人員工具已開啟"
-      },
-      "i18n": {
-        "loaded": "i18n 已載入"
-      },
-      "second-instance": {
-        "receive-command": "使用通訊協定來接收指令：「{{command}}」"
-      },
-      "theme": {
-        "css-file-not-found": "CSS 檔案「{{cssFile}}」不存在，已忽略"
-      },
       "unresponsive": {
         "details": "沒有回應錯誤！\n{{error}}"
-      },
-      "when-ready": {
-        "clearing-cache-after-20s": "正在清除應用程式快取"
-      },
-      "window": {
-        "tried-to-render-offscreen": "視窗正嘗試在螢幕外繪製，視窗大小 = {{windowSize}}，螢幕大小 = {{displaySize}}，位置 = {{position}}"
       }
     },
     "dialog": {
@@ -52,10 +20,7 @@
         "buttons": {
           "later": "稍後",
           "restart-now": "立即重啟"
-        },
-        "detail": "外掛「{{pluginName}}」需要重新啟動應用程式才會生效",
-        "message": "「{{pluginName}}」需要重新啟動應用程式",
-        "title": "需要重新啟動應用程式"
+        }
       },
       "unresponsive": {
         "buttons": {
@@ -65,14 +30,14 @@
         },
         "detail": "造成不便我們深表歉意！請選擇動作：",
         "message": "應用程式沒有回應",
-        "title": "視窗沒有回應",
-        "details": "原因：{{error}}"
+        "title": "視窗沒有回應"
       },
       "update-available": {
         "buttons": {
           "disable": "停用新版本通知",
-          "download": "前往下載",
-          "ok": "確定"
+          "ok": "確定",
+          "install": "下載與安裝",
+          "release": "查看發布版本"
         },
         "detail": "新版本已經推出，前往下載 {{downloadLink}}",
         "message": "有新版本可用",
@@ -98,6 +63,24 @@
         "detail": "切回穩定版可能會重設部分設定：從較新版本降回較舊版本時不會執行任何移轉，可能導致較新的設定無法讀取。",
         "confirm": "切換至穩定版",
         "cancel": "取消"
+      },
+      "update-downloaded": {
+        "buttons": {
+          "restart": "立即重開",
+          "later": "稍後"
+        },
+        "title": "更新已下載",
+        "message": "版本 {{version}} 已下載。",
+        "detail": "重開應用程式以安裝更新。"
+      },
+      "update-download-failed": {
+        "buttons": {
+          "ok": "確定",
+          "release": "查看發布版本"
+        },
+        "title": "下載更新失敗",
+        "message": "無法下載更新。",
+        "detail": "您可以從 GitHub 發布頁面手動下載更新。"
       }
     },
     "menu": {
@@ -109,8 +92,7 @@
           "go-back": "返回上一頁",
           "go-forward": "前往下一頁",
           "quit": "結束",
-          "restart": "重新啟動應用程式",
-          "open-settings": "開啟設定"
+          "restart": "重新啟動應用程式"
         }
       },
       "options": {
@@ -127,9 +109,7 @@
               "set-proxy": {
                 "label": "設定代理伺服器",
                 "prompt": {
-                  "label": "輸入代理伺服器位址：（留空以停用本設定）",
-                  "placeholder": "範例：SOCKS5://127.0.0.1:9999",
-                  "title": "設定代理伺服器"
+                  "placeholder": "範例：SOCKS5://127.0.0.1:9999"
                 }
               },
               "toggle-dev-tools": "切換開發人員工具",
@@ -137,36 +117,11 @@
             }
           },
           "always-on-top": "最上層顯示",
-          "auto-update": "自動更新",
           "hide-menu": {
-            "dialog": {
-              "message": "選單列會在程式下次啟動時隱藏，使用 Alt 鍵來重新顯示（或是使用 ` 鍵）",
-              "title": "隱藏選單列已啟用"
-            },
             "label": "隱藏選單列"
           },
           "language": {
-            "dialog": {
-              "message": "語言會在重新啟動後變更",
-              "title": "語言已變更"
-            },
-            "label": "語言",
-            "submenu": {
-              "to-help-translate": "想協助翻譯？按一下這裡",
-              "sync": {
-                "label": "同步語言",
-                "submenu": {
-                  "from-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "從 \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
-                  "to-\u0079\u006f\u0075\u0074\u0075\u0062\u0065": "至 \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
-                },
-                "failure": {
-                  "dialog": {
-                    "title": "語言未變更",
-                    "message": "應用程式中尚無此語言或地區設定。"
-                  }
-                }
-              }
-            }
+            "label": "語言"
           },
           "resume-on-start": "應用開啟時繼續播放上次的歌曲",
           "single-instance-lock": "單實例模式",
@@ -175,24 +130,11 @@
             "label": "啟動頁面",
             "unset": "不指定"
           },
-          "tray": {
-            "label": "系統匣",
-            "submenu": {
-              "disabled": "已停用",
-              "enabled-and-hide-app": "啟用並最小化應用程式",
-              "enabled-and-show-app": "啟用並顯示應用程式",
-              "play-pause-on-click": "點選時播放／暫停",
-              "move-to-current-desktop": "顯示時移動到目前虛擬桌面",
-              "force-white-icons": "強制使用白色圖示"
-            }
-          },
           "visual-tweaks": {
-            "label": "介面設定",
             "submenu": {
               "custom-window-title": {
                 "label": "自訂窗口標題",
                 "prompt": {
-                  "label": "輸入自訂視窗標題：（留空將其停用）",
                   "placeholder": "範例：{{applicationName}}"
                 }
               },
@@ -205,14 +147,6 @@
               },
               "remove-upgrade-button": "移除升級按鈕",
               "theme": {
-                "dialog": {
-                  "button": {
-                    "cancel": "取消",
-                    "remove": "確定移除"
-                  },
-                  "remove-theme": "確定要移除自訂主題嗎？",
-                  "remove-theme-message": "這會移除自訂主題"
-                },
                 "label": "主題",
                 "submenu": {
                   "import-css-file": "匯入自訂 CSS 檔案",
@@ -221,7 +155,6 @@
                     "label": "顏色"
                   },
                   "presets": {
-                    "label": "預設集",
                     "default": "預設",
                     "custom": "自訂"
                   },
@@ -233,8 +166,6 @@
             }
           },
           "updates": {
-            "label": "更新",
-            "check": "檢查更新",
             "auto-update": "自動檢查更新",
             "channel": {
               "label": "更新頻道",
@@ -243,18 +174,17 @@
             }
           },
           "shared-links": {
-            "label": "分享連結",
             "submenu": {
               "strip-music": "移除「music.」",
               "strip-si": "移除「&si=」"
             }
-          }
+          },
+          "keep-shuffle": "繼續隨機播放",
+          "settings": "設定"
         }
       },
       "plugins": {
-        "enabled": "已啟用",
-        "label": "外掛功能",
-        "new": "新的ｃ"
+        "label": "外掛功能"
       },
       "view": {
         "label": "檢視",
@@ -282,7 +212,8 @@
       "like": "喜歡",
       "dislike": "不喜歡",
       "unlike": "不像",
-      "undislike": "取消不喜歡"
+      "undislike": "取消不喜歡",
+      "hide": "隱藏視窗"
     },
     "themes": {
       "consent": {
@@ -292,28 +223,25 @@
         "allow": "執行此主題",
         "cancel": "取消"
       }
+    },
+    "error-page": {
+      "message": "無法載入 {{applicationName}}… 網路斷線了嗎？",
+      "retry": "重新嘗試"
     }
   },
   "plugins": {
-    "ad-speedup": {
-      "description": "使用 16 倍速播放及靜音來跳過廣告片段",
-      "name": "加速略過"
-    },
     "album-actions": {
       "description": "新增支援對整個播放清單或專輯\"喜歡／不喜歡\"\"取消喜歡／取消不喜歡\"的按鈕",
-      "name": "進階專輯操作"
+      "name": "進階專輯操作",
+      "like": "全部點讚",
+      "unlike": "移除所有讚",
+      "dislike": "全部點踩",
+      "undislike": "移除所有不喜",
+      "loading": "正在載入完整清單…（{{loaded}} 首曲目）",
+      "too-long": "清單太長，無法完整載入。請滑動到結尾後再試一次。"
     },
     "album-color-theme": {
       "description": "根據專輯封面色調更改應用程式主題顏色",
-      "menu": {
-        "color-mix-ratio": {
-          "label": "顏色混合程度",
-          "submenu": {
-            "percent": "{{ratio}}%"
-          }
-        },
-        "enable-seekbar": "啟用進度條主題樣式"
-      },
       "name": "隨歌曲色調變更主題",
       "settings": {
         "ratio": {
@@ -322,62 +250,124 @@
         "enableSeekbar": {
           "label": "啟用進度條主題樣式"
         }
+      },
+      "menu": {
+        "open": "專輯色彩主題…"
       }
     },
     "ambient-mode": {
       "description": "影片周圍背景根據影片內容改變顏色，讓觀眾在觀賞影片時更有臨場感",
+      "name": "微光效果",
       "menu": {
-        "blur-amount": {
-          "label": "模糊等級",
-          "submenu": {
-            "pixels": "{{blurAmount}} 像素"
-          }
-        },
-        "buffer": {
-          "label": "緩衝",
-          "submenu": {
-            "buffer": "{{buffer}}"
-          }
-        },
-        "opacity": {
-          "label": "不透明度",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
+        "open-settings": "環境模式設定"
+      },
+      "settings": {
+        "interpolationTime": {
+          "label": "過渡平滑度",
+          "description": "光暈跟隨影片所需的時間。"
         },
         "quality": {
-          "label": "品質",
-          "submenu": {
-            "pixels": "{{quality}} 像素"
-          }
+          "label": "品質"
         },
         "size": {
-          "label": "大小",
-          "submenu": {
-            "percent": "{{size}}%"
+          "label": "大小"
+        },
+        "buffer": {
+          "label": "幀率"
+        },
+        "opacity": {
+          "label": "透明度"
+        },
+        "blur": {
+          "label": "模糊度"
+        },
+        "fullscreen": {
+          "label": "填滿視窗",
+          "description": "讓影片的光暈覆蓋整個播放器頁面。"
+        },
+        "extendSidebar": {
+          "label": "延伸至側邊欄之外",
+          "description": "讓光暈從側邊欄下方延伸，而非從旁經過，並隱藏側邊欄的背景。"
+        },
+        "style": {
+          "label": "樣式",
+          "description": "選擇環境光的繪製方式。",
+          "options": {
+            "standard": "標準",
+            "ambilight": "Ambilight"
           }
         },
-        "smoothness-transition": {
-          "label": "微光轉換時長",
-          "submenu": {
-            "during": "{{interpolationTime}} 秒"
+        "barDetection": {
+          "label": "忽略黑邊",
+          "description": "繪製 Ambilight 時會跳過黑邊與側邊黑條。"
+        },
+        "brightness": {
+          "label": "亮度"
+        },
+        "contrast": {
+          "label": "對比度"
+        },
+        "saturation": {
+          "label": "飽和度"
+        },
+        "theme": {
+          "label": "主題",
+          "description": "疊加在 Ambilight 上的色調，以維持頁面可讀性。",
+          "options": {
+            "auto": "自動",
+            "light": "明亮",
+            "dark": "深色"
           }
         },
-        "use-fullscreen": {
-          "label": "使用全螢幕"
+        "dimming": {
+          "label": "調暗",
+          "description": "主題色調覆蓋 Ambilight 的強度。"
+        },
+        "fadeStart": {
+          "label": "漸隱開始位置",
+          "description": "Ambilight 開始向頁面邊緣漸隱的位置（100%：無漸隱）。"
+        },
+        "fadeCurve": {
+          "label": "漸隱曲線",
+          "description": "向頁面邊緣漸隱的形狀。"
+        },
+        "fadeIn": {
+          "label": "漸現持續時間"
+        },
+        "sync": {
+          "label": "同步",
+          "description": "解碼：一個計時器。顯示：螢幕刷新。影片：影片自身的幀回呼。",
+          "options": {
+            "decoded": "已解碼",
+            "display": "顯示",
+            "video": "影片"
+          }
+        },
+        "energySaver": {
+          "label": "靜態影片可節省能源",
+          "description": "當影片幀未改變時，會跳過重新繪製。"
         }
-      },
-      "name": "微光效果"
+      }
     },
     "amuse": {
       "description": "加入支援 6K Labs 的 Amuse OBS 外掛以取得 {{applicationName}} 現正播放資訊",
       "name": "Amuse",
       "response": {
         "query": "Amuse API 伺服器正在運作中，使用 /query 以取得歌曲資訊。"
+      },
+      "settings": {
+        "port": {
+          "label": "埠",
+          "description": "Amuse 預期為 9863。"
+        },
+        "hostname": {
+          "label": "要聆聽的位址",
+          "description": "127.0.0.1 會限制在本機電腦上。若為空白或 0.0.0.0，則會在所有位址上聆聽，這也是 pear-desktop 的做法。",
+          "placeholder": "127.0.0.1"
+        }
       }
     },
     "api-server": {
-      "description": "新增伺服器以使用 API 控制播放器",
       "dialog": {
         "request": {
           "buttons": {
@@ -385,7 +375,8 @@
             "deny": "拒絕"
           },
           "message": "允許 {{ID}} ({{origin}}) 存取 API 嗎？",
-          "title": "API 驗證請求"
+          "title": "API 驗證請求",
+          "detail": "您可以在 API 伺服器設定中撤銷存取權限。"
         }
       },
       "menu": {
@@ -404,17 +395,14 @@
           "label": "主機名稱"
         },
         "https": {
-          "label": "HTTPS 及憑證",
           "submenu": {
             "cert": {
-              "dialogTitle": "選擇憑證檔案",
               "label": "憑證檔案（.crt/.pem）"
             },
             "enable-https": {
               "label": "啟用 HTTPS"
             },
             "key": {
-              "dialogTitle": "選擇私人金鑰檔案",
               "label": "私人金鑰檔案（.key/.pem）"
             }
           }
@@ -426,76 +414,86 @@
           "label": "MCP 伺服器",
           "description": "在 /mcp 以 MCP 工具形式提供 v2 API。使用與其他 API 相同的授權。"
         }
-      },
-      "name": "API 伺服器 [Beta]",
-      "prompt": {
-        "hostname": {
-          "label": "輸入 API 伺服器的主機名稱 例 (0.0.0.0)：",
-          "title": "主機名稱"
-        },
-        "port": {
-          "label": "輸入 API 伺服器連接埠：",
-          "title": "連接埠"
-        }
-      },
-      "settings": {
-        "choose-file": "選擇檔案…"
       }
     },
     "audio-compressor": {
       "description": "使用音效壓縮 (大聲部份的音量降低，柔和部份的音量提高)",
       "name": "音效壓縮器",
       "menu": {
-        "auto-track-gain": "自動曲目增益（提高安靜曲目音量）",
-        "maximum-gain": {
-          "label": "最大增益"
+        "auto-track-gain": "自動曲目增益（提高安靜曲目音量）"
+      },
+      "settings": {
+        "threshold": {
+          "label": "閾值"
+        },
+        "ratio": {
+          "label": "比例"
+        },
+        "knee": {
+          "label": "膝點"
+        },
+        "attack": {
+          "label": "攻擊"
+        },
+        "release": {
+          "label": "釋放"
+        },
+        "autoTrackGain": {
+          "label": "平衡音軌的音量大小",
+          "description": "壓縮後，根據 \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 報告的音量大小，提升安靜歌曲的音量。"
+        },
+        "maxTrackGainDb": {
+          "label": "最大提升",
+          "description": "歌曲的音量提升絕不會超過此數值。"
         }
       }
     },
     "auth-proxy-adapter": {
       "description": "支援使用 Proxy 驗證服務",
-      "menu": {
-        "disable": "中斷 Proxy 連線",
-        "enable": "啟用 Proxy 連線",
-        "hostname": {
-          "label": "主機名稱"
-        },
-        "port": {
-          "label": "連接埠"
-        }
-      },
       "name": "Proxy 連線驗證",
-      "prompt": {
+      "settings": {
+        "url": {
+          "label": "代理位址",
+          "placeholder": "socks5://127.0.0.1:1080"
+        },
+        "username": {
+          "label": "使用者名稱"
+        },
+        "password": {
+          "label": "密碼"
+        },
+        "bypass": {
+          "label": "繞過清單",
+          "description": "以逗號分隔、會直接連線的主機。<local> 表示像 localhost 這樣的純主機名。"
+        },
         "hostname": {
-          "label": "本地 Proxy 伺服器主機名稱（需要重啟應用）：",
-          "title": "Proxy 主機名稱"
+          "label": "適配器地址",
+          "description": "Chromium 無法登入 SOCKS 代理，因此 Pear Desktop 會運行一個本地適配器來處理。這便是其聆聽的位置。"
         },
         "port": {
-          "label": "本地 Proxy 伺服器連接埠（需要重新啟動應用程式）：",
-          "title": "Proxy 連接埠"
+          "label": "適配器埠",
+          "description": "0 會選擇一個空閒的埠。"
         }
       }
     },
     "blur-nav-bar": {
       "description": "使導覽列透明及模糊",
-      "name": "模糊導覽列"
-    },
-    "bypass-age-restrictions": {
-      "description": "繞過年齡驗證",
-      "name": "繞過年齡驗證"
+      "name": "模糊導覽列",
+      "settings": {
+        "blur": {
+          "label": "模糊半徑"
+        },
+        "opacity": {
+          "label": "背景透明度"
+        }
+      }
     },
     "captions-selector": {
       "description": "{{applicationName}} 音軌字幕選項",
-      "menu": {
-        "autoload": "自動選擇上次使用的字幕",
-        "disable-captions": "預設無字幕"
-      },
       "name": "字幕選項",
       "prompt": {
         "selector": {
-          "label": "目前字幕語言：{{language}}",
-          "none": "無",
-          "title": "選擇字幕語言"
+          "none": "無"
         }
       },
       "templates": {
@@ -508,69 +506,71 @@
       },
       "settings": {
         "autoload": {
-          "label": "自動選擇上次使用的字幕"
+          "label": "自動選擇上次使用的字幕",
+          "description": "為每個支援此功能的音軌啟用預選語言。"
         },
         "disableCaptions": {
           "label": "預設無字幕"
+        },
+        "lastCaptionsCode": {
+          "label": "預選語言",
+          "description": "語言代碼，選擇字幕時會記住。",
+          "placeholder": "en"
         }
-      }
+      },
+      "menu": {
+        "settings": "字幕設定"
+      },
+      "heading": "字幕"
     },
     "clock": {
       "description": "新增時鐘至應用程式上方",
-      "menu": {
-        "format": {
-          "24-hour-format": "24 小時制",
-          "display-seconds": "顯示秒數",
-          "label": "時間格式"
-        }
-      },
       "name": "時鐘",
       "settings": {
-        "hour-12": "使用 12 小時制",
         "displaySeconds": {
           "label": "顯示秒數"
         },
         "hour12": {
           "label": "使用 12 小時制"
         }
+      },
+      "menu": {
+        "toggle-display-seconds": "切換秒數",
+        "toggle-24-hour-format": "切換 24 小時格式"
       }
-    },
-    "compact-sidebar": {
-      "description": "永遠讓側邊欄保持收合狀態",
-      "name": "收合側邊欄"
     },
     "crossfade": {
       "description": "在歌曲之間使用交叉淡化",
-      "menu": {
-        "advanced": "進階"
-      },
       "name": "交叉淡化 [Beta]",
-      "prompt": {
-        "options": {
-          "multi-input": {
-            "fade-in-duration": "淡入時間（毫秒）",
-            "fade-out-duration": "淡出時間（毫秒）",
-            "fade-scaling": {
-              "label": "淡化計算方式",
-              "linear": "線性",
-              "logarithmic": "對數",
-              "equal-power": "等功率"
-            },
-            "seconds-before-end": "交叉淡化持續時間 (秒)"
-          },
-          "title": "交叉淡化選項"
-        }
+      "menu": {
+        "options": "漸變淡入淡出選項"
       },
       "settings": {
-        "fade-in": "淡入",
-        "fade-out": "淡出",
-        "seconds-before-end": "在結束前開始",
-        "fade-scaling": "淡入淡出縮放",
-        "scaling": {
-          "linear": "線性",
-          "logarithmic": "對數"
+        "fadeInDuration": {
+          "label": "漸變淡入"
         },
-        "seconds-before-end-description": "在曲目結束前幾秒開始交叉淡入至下一首"
+        "fadeOutDuration": {
+          "label": "漸變淡出"
+        },
+        "secondsBeforeEnd": {
+          "label": "跳至下一首曲目",
+          "description": "距曲末的秒數；此時會切換至下一首曲目。"
+        },
+        "fadeScaling": {
+          "label": "漸變曲線",
+          "options": {
+            "linear": "線性",
+            "logarithmic": "對數（聲音較均勻）",
+            "equalPower": "等功率（曲目之間無音量下降）"
+          }
+        },
+        "dynamicRange": {
+          "label": "對數範圍"
+        },
+        "streamUrlOnly": {
+          "label": "始終使用串流 URL",
+          "description": "絕不將整首曲目下載到記憶體中，而是由瀏覽器進行串流。此設定適用於新載入的曲目。"
+        }
       }
     },
     "custom-output-device": {
@@ -581,8 +581,25 @@
       "name": "自訂輸出裝置",
       "prompt": {
         "device-selector": {
-          "label": "選擇要使用的輸出媒體裝置",
           "title": "選擇輸出裝置"
+        }
+      },
+      "settings": {
+        "showPicker": {
+          "label": "播放器工具列中的裝置選擇器"
+        },
+        "output": {
+          "label": "輸出裝置",
+          "description": "裝置名稱；請從播放器工具列的喇叭按鈕中選擇一個。若未選擇，則使用系統預設值。",
+          "placeholder": "系統預設"
+        }
+      },
+      "system-default": "系統預設",
+      "unnamed-output": "輸出 {{number}}",
+      "actions": {
+        "chooseDevice": {
+          "label": "選擇輸出裝置…",
+          "description": "從播放器工具列開啟裝置清單。"
         }
       }
     },
@@ -594,27 +611,20 @@
       "name": "停用自動播放",
       "settings": {
         "applyOnce": {
-          "label": "只在啟動程式時套用"
+          "label": "只在啟動程式時套用",
+          "description": "應用程式啟動後，僅暫停第一首曲目，之後恢復正常播放。"
         }
       }
     },
     "discord": {
       "backend": {
-        "already-connected": "已嘗試可用連線",
         "connected": "已連線至 Discord",
         "disconnected": "已與 Discord 中斷連線"
       },
       "description": "使用 Discord 狀態與你的好友分享你正在收聽的音樂",
       "menu": {
-        "auto-reconnect": "自動重新連線",
         "clear-activity": "清除狀態",
-        "clear-activity-after-timeout": "在音樂暫停後清除狀態",
-        "connected": "已連線",
-        "disconnected": "已斷開連線",
-        "hide-duration-left": "隱藏音樂剩餘時間狀態",
-        "hide-github-button": "隱藏 GitHub 頁面按鈕",
         "play-on-application": "顯示 Play on {{applicationName}} 按鈕",
-        "set-inactivity-timeout": "設定閒置狀態時長",
         "set-status-display-type": {
           "label": "狀態樣式",
           "submenu": {
@@ -625,12 +635,6 @@
         }
       },
       "name": "Discord 狀態",
-      "prompt": {
-        "set-inactivity-timeout": {
-          "label": "設定多少秒後清除狀態：",
-          "title": "設定閒置狀態時長"
-        }
-      },
       "settings": {
         "auto-reconnect": "自動重新連線",
         "activity-timeout-enabled": "暫停時清除線上狀態",
@@ -638,10 +642,12 @@
         "hide-github-button": "隱藏「在 GitHub 上檢視」按鈕",
         "hide-duration-left": "隱藏剩餘時間",
         "autoReconnect": {
-          "label": "自動重新連線"
+          "label": "自動重新連線",
+          "description": "Discord 啟動或重啟時自動重新連線。"
         },
         "activityTimeoutEnabled": {
-          "label": "暫停時清除線上狀態"
+          "label": "暫停時清除線上狀態",
+          "description": "當播放持續暫停時，移除此活動。"
         },
         "activityTimeoutSeconds": {
           "label": "之後清除"
@@ -661,25 +667,35 @@
             "name": "正在聆聽 {{applicationName}}",
             "state": "正在聆聽 {artist} 的歌曲",
             "details": "正在聆聽 {song title}"
+          },
+          "description": "活動類型後顯示的會員清單狀態。"
+        },
+        "activityType": {
+          "label": "活動類型",
+          "options": {
+            "listening": "正在收聽",
+            "playing": "正在播放",
+            "watching": "正在觀看"
           }
+        },
+        "hideWhenPaused": {
+          "label": "暫停時隱藏"
         }
       },
       "actions": {
         "clearActivity": {
-          "label": "清除狀態"
+          "label": "清除狀態",
+          "description": "移除此活動，直到下一首曲目開始或播放恢復為止。"
+        },
+        "connect": {
+          "label": "連線",
+          "description": "立即連線至 Discord，而非等待下一次重試。"
         }
       }
     },
     "do-not-track": {
       "description": "啟動時阻擋所有追蹤",
-      "menu": {
-        "blocker": "內容阻擋器"
-      },
       "name": "請勿追蹤",
-      "settings": {
-        "cache": "快取封鎖清單",
-        "disable-default-lists": "停用預設封鎖清單"
-      },
       "dialog": {
         "reload": {
           "title": "重新載入頁面",
@@ -687,97 +703,475 @@
           "detail": "網路規則會在不重新啟動應用程式的情況下更新。重新載入頁面即可完整套用頁面篩選條件的變更。播放可能會中斷。你也可以稍後再重新載入。",
           "reload-now": "立即重新載入頁面"
         }
+      },
+      "menu": {
+        "title": "不要追蹤…",
+        "custom-enabled": "使用自訂清單與規則",
+        "no-files": "封鎖清單資料夾中尚未有任何檔案",
+        "open-folder": "開啟封鎖清單資料夾"
+      },
+      "settings": {
+        "blocker": {
+          "label": "個人資料",
+          "description": "Lite 會從播放器資料中移除廣告與追蹤元件。Balanced 會加入內建的隱私權清單；Strict 還會封鎖播放與行為遙測資料。",
+          "options": {
+            "Lite": "Lite",
+            "Balanced": "平衡模式",
+            "Strict": "嚴格模式"
+          }
+        },
+        "cache": {
+          "label": "快取封鎖清單",
+          "description": "啟動時立即開始封鎖；清單會在背景中更新。"
+        },
+        "additionalBlockLists": {
+          "label": "額外封鎖清單",
+          "description": "Adblock Plus / uBlock 語法中的額外清單 URL。",
+          "placeholder": "https://…/filters.txt"
+        },
+        "disableDefaultLists": {
+          "label": "停用預設封鎖清單",
+          "description": "僅使用該個人資料預裝的清單與您自己的清單。"
+        },
+        "skipAds": {
+          "label": "跳過仍會播放的廣告",
+          "description": "會在一瞬間靜音略過廣告，而不會中斷音樂軌道。"
+        },
+        "cosmeticFilters": {
+          "label": "外觀濾鏡",
+          "description": "清單中的元素隱藏功能；腳本片段可能會切斷音樂軌道的開頭。",
+          "options": {
+            "off": "關閉",
+            "styles": "隱藏元素",
+            "all": "隱藏元素並執行腳本片段"
+          }
+        },
+        "customEnabled": {
+          "label": "自訂清單與規則",
+          "description": "在該個人資料的基礎上，使用您自己的遠端清單、內聯規則與本地清單。"
+        },
+        "additionalBlockListRules": {
+          "label": "內聯規則",
+          "description": "單個 Adblock Plus / uBlock 規則，每個項目一個。",
+          "placeholder": "||example.com^"
+        },
+        "disabledLocalBlockLists": {
+          "label": "已停用之本地封鎖清單",
+          "description": "封鎖清單資料夾中尚未載入的檔案名稱。",
+          "placeholder": "blocklist.txt"
+        }
+      },
+      "actions": {
+        "localBlockLists": {
+          "label": "本地封鎖清單…",
+          "description": "選擇封鎖清單資料夾中要載入的檔案。"
+        }
       }
     },
     "downloader": {
       "backend": {
-        "dialog": {
-          "error": {
-            "buttons": {
-              "ok": "完成"
-            },
-            "message": "啊！抱歉，下載失敗了…",
-            "title": "下載出現錯誤！"
-          },
-          "start-download-playlist": {
-            "buttons": {
-              "ok": "完成"
-            },
-            "detail": "({{playlistSize}} 首歌曲)",
-            "message": "正在下載播放清單 {{playlistTitle}}",
-            "title": "開始下載"
-          }
-        },
         "feedback": {
-          "conversion-progress": "轉檔進度：{{percent}}%",
-          "converting": "轉檔中…",
-          "done": "完成下載：{{filePath}}",
-          "download-info": "正在下載 {{artist}} - {{title}} [{{videoId}}",
-          "download-progress": "下載進度：{{percent}}%",
-          "downloading": "下載中…",
-          "downloading-counter": "正在下載第 {{current}}/{{total}}…",
-          "downloading-playlist": "正在下載播放清單 \"{{playlistTitle}}\" - 共 {{playlistSize}} 首歌 ({{playlistId}})",
-          "error-while-downloading": "無法下載 \"{{author}} - {{title}}\": {{error}}",
           "folder-already-exists": "資料夾 {{playlistFolder}} 已經存在",
-          "getting-playlist-info": "正在取得播放清單資訊…",
-          "loading": "載入中…",
-          "playlist-has-only-one-song": "播放清單內只有一首歌曲，將直接下載",
-          "playlist-id-not-found": "沒有找到播放清單 ID",
           "playlist-is-empty": "播放清單是空的",
-          "playlist-is-mix-or-private": "取得播放清單資訊時發生錯誤：請確認非私人播放清單或是\"為你推薦的合輯\"\n\n{{error}}",
-          "preparing-file": "正在準備檔案…",
-          "saving": "儲存中…",
-          "trying-to-get-playlist-id": "正在嘗試取得播放清單 ID：{{playlistId}}",
-          "video-id-not-found": "未能找到該影片",
-          "writing-id3": "正在寫入 ID3 標籤…",
           "ffmpeg-missing": "找不到 FFmpeg。請安裝 FFmpeg 並確認 `ffmpeg` 位於你的 PATH 中，才能以此格式下載。"
         }
       },
       "description": "開啟應用程式內下載 MP3／原始音檔功能",
       "menu": {
-        "choose-download-folder": "選擇下載位置",
-        "download-finish-settings": {
-          "label": "智慧下載",
-          "prompt": {
-            "last-percent": "歌曲剩餘多少 % 時下載",
-            "last-seconds": "歌曲剩餘多少秒時下載",
-            "title": "智慧下載進階設定"
-          },
-          "submenu": {
-            "advanced": "進階",
-            "enabled": "啟用",
-            "mode": "判斷方式",
-            "percent": "百分比",
-            "seconds": "秒數"
-          }
-        },
         "download-playlist": "下載播放清單",
-        "presets": "預設格式",
-        "skip-existing": "跳過已存在的檔案"
+        "download-album": "下載專輯"
       },
       "name": "歌曲下載",
-      "renderer": {
-        "can-not-update-progress": "無法更新進度"
-      },
       "templates": {
         "button": "下載"
       },
       "settings": {
-        "finish-folder": "完成下載的資料夾",
-        "finish-folder-description": "留空以使用上方的下載資料夾。"
+        "format": {
+          "label": "格式",
+          "options": {
+            "mp3": "MP3（相容性最佳）",
+            "m4a": "M4A / AAC",
+            "opus": "Opus（體積與品質的最佳平衡）",
+            "source": "依串流方式（不轉換）",
+            "custom": "自訂"
+          }
+        },
+        "template": {
+          "label": "檔案名稱",
+          "description": "yt-dlp 輸出範本，例如 %(album)s/%(title)s.%(ext)s",
+          "placeholder": "%(artist,creator,uploader)s - %(title)s.%(ext)s"
+        },
+        "playlistFolders": {
+          "label": "將專輯與播放清單放入各自的資料夾"
+        },
+        "skipExisting": {
+          "label": "跳過已下載的曲目"
+        },
+        "squareCover": {
+          "label": "將封面圖裁切為正方形"
+        },
+        "autoDownload": {
+          "label": "下載我聽過的所有內容",
+          "description": "在每首曲目結束前稍早儲存。"
+        },
+        "autoDownloadSeconds": {
+          "label": "…在結束前這麼久"
+        },
+        "ytDlpPath": {
+          "label": "yt-dlp",
+          "description": "yt-dlp 程式的路徑。",
+          "placeholder": "自動找到"
+        },
+        "ffmpegPath": {
+          "label": "ffmpeg",
+          "description": "ffmpeg 或其資料夾的路徑；yt-dlp 需要它來轉換音訊。",
+          "placeholder": "自動找到"
+        },
+        "downloadFolder": {
+          "label": "下載資料夾",
+          "description": "若為空，則使用您的下載資料夾，例如 pear-desktop。",
+          "placeholder": "下載"
+        },
+        "playlistMaxItems": {
+          "label": "每個播放清單最多可下載的歌曲數",
+          "description": "0 表示無限制。"
+        },
+        "autoDownloadMode": {
+          "label": "當",
+          "options": {
+            "seconds": "接近結尾時",
+            "percent": "部分播放後"
+          }
+        },
+        "autoDownloadPercent": {
+          "label": "…播放至此長度後"
+        },
+        "autoDownloadFolder": {
+          "label": "這些檔案的資料夾",
+          "description": "若為空，則使用下載資料夾。",
+          "placeholder": "下載資料夾"
+        },
+        "customArgs": {
+          "label": "ffmpeg 參數",
+          "description": "轉換時傳遞給 ffmpeg，例如 -b:a 320k。",
+          "placeholder": "-b:a 320k"
+        },
+        "customExtension": {
+          "label": "延伸功能",
+          "description": "aac、alac、flac、m4a、mp3、opus、vorbis 或 wav；若為空，則維持串流格式。",
+          "placeholder": "mp3"
+        },
+        "useSession": {
+          "label": "使用我的帳號下載",
+          "description": "讓下載內容能存取私人播放清單、已點讚的歌曲與有限制年齡的歌曲，就像 pear-desktop 一樣。"
+        },
+        "engine": {
+          "label": "使用以下帳號下載",
+          "description": "內建下載器無需其他程式；對於無法取得的歌曲，會由 yt-dlp 接手處理。自訂格式會始終使用 yt-dlp。",
+          "options": {
+            "auto": "內建下載器，其次為 yt-dlp",
+            "yt-dlp": "僅使用 yt-dlp"
+          }
+        },
+        "lyrics": {
+          "label": "將歌詞加入檔案中",
+          "description": "若有可用來源，會先使用 synced-lyrics 的提供者順序，其次使用 LRCLib。僅內建下載器會加入歌詞。"
+        },
+        "lyricsFile": {
+          "label": "也將同步歌詞儲存為歌曲旁的 .lrc 檔案"
+        },
+        "archive": {
+          "label": "…即使其檔案已被重新命名",
+          "description": "會記住每首歌曲在資料夾中已下載的內容，並顯示在該處的清單中（yt-dlp 的下載記錄）。"
+        },
+        "replayGain": {
+          "label": "加入 ReplayGain 標籤",
+          "description": "測量每首歌曲的音量大小的，讓播放器能統一音量；音軌本身則維持原樣。僅限 MP3 與 Opus，且須使用內建下載器。"
+        },
+        "notifyWhenHidden": {
+          "label": "當下載完成而視窗為隱藏狀態時，通知我"
+        },
+        "offline": {
+          "label": "離線播放已下載的歌曲",
+          "description": "您的「樂庫」中的「下載」頁面可離線播放已下載的歌曲（由內建下載器儲存的歌曲）。此功能開啟時，該網站自身的 Premium 下載功能會停止運作。"
+        },
+        "exportFiles": {
+          "label": "將歌曲儲存至下載資料夾",
+          "description": "關閉後，已下載的歌曲會保留在應用程式中，並可在「下載」頁面離線播放，直到您從「下載」清單中匯出為止。只有 yt-dlp 才能取得的歌曲會始終儲存到該資料夾中。"
+        },
+        "showButton": {
+          "label": "在側邊欄顯示「下載」項目",
+          "description": "關閉此選項可保持側邊欄整潔；Ctrl/Cmd+J 和應用程式選單仍可開啟「下載」。"
+        },
+        "showPlayerButton": {
+          "label": "在播放器工具列顯示下載按鈕",
+          "description": "關閉此選項可隱藏播放器控制元件旁的按鈕；下載功能仍可由應用程式選單使用。"
+        }
+      },
+      "errors": {
+        "starting": "下載工具仍正在啟動",
+        "nothing-playing": "目前沒有任何內容正在播放",
+        "yt-dlp-not-found": "未找到位於「{{path}}」的 yt-dlp。請在設定中修正其路徑，或清除路徑以自動下載 yt-dlp。",
+        "ffmpeg-broken": "yt-dlp 無法使用已下載的 ffmpeg。",
+        "unsupported": "此電腦無法自動下載 {{tool}}。請自行安裝，並在下載工具的設定中設定其路徑。",
+        "install-failed": "無法下載 {{tool}}（{{error}}）。",
+        "offline": "請檢查您的網路連線並再試一次。",
+        "manual": "請稍後再試，或自行安裝 {{tool}}，並在下載工具的設定中設定其路徑。",
+        "ffmpeg-not-usable": "yt-dlp 無法使用位於「{{path}}」的 ffmpeg。請在設定中修正其路徑，或將其清除。",
+        "update-missing": "yt-dlp 尚未下載；首次需要時會自動下載。",
+        "update-external": "此 yt-dlp 的來源為 {{source}}；請以安裝時所用的方式更新它。"
+      },
+      "setup": {
+        "extracting": "正在.unpacking {{tool}}…",
+        "verifying": "正在檢查 {{tool}}…",
+        "downloading": "正在下載 {{tool}}… {{percent}}%",
+        "toast": "正在下載 {{tool}}，這是儲存歌曲所必需的。此動作只會執行一次。",
+        "both-missing": "yt-dlp 和 ffmpeg 尚未安裝；首次下載歌曲時會自動下載。",
+        "missing": "{{tool}} 尚未安裝；首次下載歌曲時會自動下載。",
+        "source-configured": "在設定中設定",
+        "source-system": "已安裝在本機上",
+        "source-managed": "已自動下載",
+        "ready": "使用 yt-dlp {{version}} ({{ytDlpSource}}) 和 ffmpeg ({{ffmpegSource}})。",
+        "converter-ffmpeg": "ffmpeg ({{source}})",
+        "converter-built-in": "內建的 ffmpeg",
+        "fallback-ready": "若失敗，會由 yt-dlp ({{source}}) 接手",
+        "fallback-missing": "若失敗，會下載 yt-dlp",
+        "ready-built-in": "使用內建下載器下載，並以 {{converter}} 轉換；{{fallback}}。"
+      },
+      "progress": {
+        "converting": "正在轉換「{{title}}」– {{percent}}%",
+        "starting": "正在開始「{{title}}」",
+        "downloading": "正在下載「{{title}}」– {{percent}}%",
+        "queued": "還有 {{count}} 個在佇列中"
+      },
+      "toast": {
+        "queued": "已將「{{title}}」加入佇列",
+        "cannot-download": "無法下載：{{error}}",
+        "nothing-playing": "播放某個內容以下載它",
+        "cancelled": "下載已取消",
+        "failed": "下載失敗：{{error}}",
+        "saved-many": "已儲存「{{title}}」中的 {{count}} 首歌曲",
+        "saved": "已儲存「{{title}}」",
+        "show": "顯示",
+        "downloads": "下載",
+        "cannot-export": "無法儲存至資料夾：{{error}}"
+      },
+      "labels": {
+        "album": "專輯",
+        "playlist": "播放清單"
+      },
+      "actions": {
+        "openFolder": {
+          "label": "開啟下載資料夾"
+        },
+        "updateYtDlp": {
+          "label": "更新 yt-dlp",
+          "description": "立即檢查是否有更新的 yt-dlp（當下載工具已下載該版本時）。"
+        },
+        "cancel": {
+          "label": "取消所有下載"
+        },
+        "openDownloads": {
+          "label": "顯示下載內容"
+        },
+        "chooseFolder": {
+          "label": "選擇下載資料夾",
+          "description": "提示選擇資料夾，而非輸入其路徑。"
+        },
+        "chooseFinishFolder": {
+          "label": "選擇自動下載的資料夾",
+          "description": "提示選擇自動下載要儲存的資料夾，而非輸入其路徑。"
+        }
+      },
+      "downloads": "下載",
+      "popover": {
+        "show": "顯示於資料夾中",
+        "time": {
+          "seconds": "{{count}} 秒",
+          "minutes": "{{count}} 分鐘",
+          "hours": "{{hours}} 小時 {{minutes}} 分鐘"
+        },
+        "exporting": "正在儲存到下載資料夾…",
+        "export": "儲存到下載資料夾"
+      },
+      "page": {
+        "queue": "下載佇列"
+      },
+      "queue": {
+        "count": "已完成 {{done}} / 共 {{total}}",
+        "waiting": "等待中",
+        "downloading": "下載中",
+        "paused": "暫停中",
+        "cancelled": "下載已取消",
+        "failed": "下載失敗",
+        "all-done": "所有下載已完成",
+        "empty": "尚未下載任何內容",
+        "failed-count": "{{count}} 個失敗",
+        "waiting-count": "還有 {{count}} 個在佇列中",
+        "view-all": "查看全部",
+        "resume-all": "全部繼續",
+        "pause-all": "全部暫停",
+        "resume": "繼續",
+        "pause": "暫停",
+        "dismiss": "關閉",
+        "collapse": "隱藏下載項目",
+        "expand": "顯示下載項目",
+        "open-folder": "開啟資料夾",
+        "legend": {
+          "download": "下載",
+          "convert": "後處理"
+        },
+        "retry-failed": "重新嘗試失敗項目",
+        "resume-hint": "繼續播放",
+        "saved-one": "已儲存 1 首歌曲",
+        "saved-many": "已儲存 {{count}} 首歌曲",
+        "starting": "正在開始",
+        "converting": "正在轉換",
+        "left": "剩餘 {{time}}",
+        "cancelled-short": "已取消",
+        "failed-short": "失敗",
+        "retry": "重新嘗試",
+        "remove": "移除",
+        "cancel": "取消",
+        "album": "專輯",
+        "playlist": "播放清單",
+        "finished": "已完成 {{count}} 項",
+        "hide": "隱藏",
+        "show-finished": "顯示",
+        "clear": "清除",
+        "in-app": "在應用程式中",
+        "cancel-list": "取消「{{title}}」",
+        "downloading-title": "正在下載 {{title}}"
       }
     },
     "equalizer": {
       "description": "為播放器加入等化器",
       "menu": {
         "presets": {
-          "label": "預設格式",
           "list": {
             "bass-booster": "低音增強器"
           }
-        }
+        },
+        "bypass": "繞過音頻均衡器"
       },
-      "name": "等化器"
+      "name": "等化器",
+      "settings": {
+        "preset": {
+          "label": "預設"
+        },
+        "preamp": {
+          "label": "前級放大器（舊版）"
+        },
+        "band32": {
+          "label": "32 Hz（舊版）"
+        },
+        "band64": {
+          "label": "64 Hz（舊版）"
+        },
+        "band125": {
+          "label": "125 Hz（舊版）"
+        },
+        "band250": {
+          "label": "250 Hz（舊版）"
+        },
+        "band500": {
+          "label": "500 Hz（舊版）"
+        },
+        "band1000": {
+          "label": "1 kHz（舊版）"
+        },
+        "band2000": {
+          "label": "2 kHz（舊版）"
+        },
+        "band4000": {
+          "label": "4 kHz（舊版）"
+        },
+        "band8000": {
+          "label": "8 kHz（舊版）"
+        },
+        "band16000": {
+          "label": "16 kHz（舊版）"
+        },
+        "filters": {
+          "label": "額外濾波器（進階）",
+          "description": "與 pear-desktop 一樣，以平行方式加入各頻段的二階濾波器之 JSON 列表，例如：[{\"type\":\"lowshelf\",\"frequency\":80,\"Q\":100,\"gain\":12}]。",
+          "placeholder": "[]"
+        },
+        "applied": "已套用",
+        "band-reset": "重設頻段：",
+        "confirm-delete": "要刪除此預設嗎？",
+        "confirm-replace": "已存在同名預設。要取代它嗎？",
+        "curve-help": "拖曳：頻率／增益 · Shift+拖曳：Q · 雙擊：重設頻段",
+        "curve-label": "均衡器曲線預覽",
+        "custom": "自訂",
+        "delete": "刪除預設",
+        "deleted": "已刪除的預設：",
+        "export": "匯出",
+        "exported": "預設已匯出。",
+        "flat": "平直",
+        "frequency": "頻率",
+        "gain": "增益",
+        "gain-number": "增益值",
+        "gains-reset": "所有頻段的增益均已重設。",
+        "high-shelf": "高頻架高",
+        "import": "匯入",
+        "import-empty": "此檔案不包含任何有效的預設。",
+        "import-error": "無法讀取該預設檔。",
+        "imported": "已匯入的預設：",
+        "low-shelf": "低頻架",
+        "name-exists": "已存在名稱相同的預設。",
+        "name-required": "輸入預設名稱。",
+        "output-gain": "輸出增益",
+        "peaking": "峰值",
+        "preset-name": "預設名稱",
+        "preset-name-placeholder": "例如：我的耳機",
+        "q": "Q / 頻寬",
+        "recent": "最近",
+        "rename": "重新命名",
+        "renamed": "已重新命名的預設：",
+        "reset-band": "重設頻段",
+        "reset-done": "將均衡器重設為平直。",
+        "reset-eq": "重設 EQ",
+        "reset-gains": "重設增益",
+        "reserved-name": "此名稱已保留給內建預設。",
+        "save-current": "儲存目前設定",
+        "saved": "已儲存的預設：",
+        "select-user-preset": "請先選擇您已儲存的前置設定之一。",
+        "bypass": {
+          "label": "繞過",
+          "description": "在維持您設定不變的同時，讓音訊直接通過。"
+        },
+        "outputGainDb": {
+          "label": "輸出增益",
+          "description": "在濾波器後進行調整，單位為 dB。降低此數值可避免提升頻帶時產生削波。"
+        },
+        "bands": {
+          "label": "頻帶"
+        },
+        "recentPresets": {
+          "label": "近期前置設定"
+        },
+        "userPresets": {
+          "label": "使用者前置設定"
+        },
+        "output-gain-number": "輸出增益（分貝）",
+        "close": "關閉均衡器",
+        "presets-full": "您最多可儲存 {{max}} 個前置設定。",
+        "export-empty": "目前尚未有可匯出的前置設定。",
+        "import-full": "無足夠空間儲存更多前置設定。",
+        "low-pass": "低通",
+        "high-pass": "高通",
+        "band-pass": "帶通",
+        "notch": "陷波",
+        "all-pass": "全通",
+        "type": "類型"
+      },
+      "actions": {
+        "open": {
+          "label": "開啟均衡器",
+          "description": "編輯曲線與頻帶，並管理預設設定。"
+        }
+      }
     },
     "exponential-volume": {
       "description": "使音量滑桿指數化，以便更容易選擇較低的音量。",
@@ -785,24 +1179,26 @@
     },
     "in-app-menu": {
       "description": "使選單列變更為黑色或隨主題變色",
+      "name": "程式內選單列",
       "menu": {
-        "hide-dom-window-controls": "隱藏 DOM 視窗控制"
+        "application-menu": "應用程式選單"
       },
-      "name": "程式內選單列"
+      "settings": {
+        "windowControls": {
+          "label": "顯示視窗按鈕",
+          "description": "在 Linux 上執行最小化、最大化與關閉。如果您的視窗管理器已提供相應功能，則可關閉此選項。"
+        }
+      },
+      "window": {
+        "maximize": "最大化",
+        "minimize": "最小化",
+        "close": "關閉",
+        "restore": "恢復"
+      }
     },
     "lumiastream": {
       "description": "新增對 Lumia Stream 的支援",
       "name": "Lumia Stream [Beta]"
-    },
-    "lyrics-genius": {
-      "description": "為更多歌曲新增字幕支援",
-      "menu": {
-        "romanized-lyrics": "羅馬拼音字幕"
-      },
-      "name": "第三方字幕",
-      "renderer": {
-        "fetched-lyrics": "為 Genius 取得字幕"
-      }
     },
     "music-together": {
       "description": "與他人共享播放清單。當主持人播放歌曲時，其他成員也會同步收聽",
@@ -829,7 +1225,6 @@
         },
         "set-permission": "切換共享音樂播放許可權",
         "status": {
-          "disconnected": "已斷開連線",
           "guest": "以訪客身份加入",
           "host": "以主持人身份加入"
         },
@@ -874,7 +1269,6 @@
       },
       "name": "共享音樂 [Beta]",
       "toast": {
-        "add-song-failed": "歌曲加入失敗",
         "closed": "關閉共享音樂",
         "disconnected": "共享音樂已斷開連線",
         "host-failed": "發起共享音樂失敗",
@@ -883,12 +1277,36 @@
         "join-failed": "加入共享音樂失敗",
         "joined": "已加入共享音樂",
         "permission-changed": "共享音樂播放權限已切換至 \"{{permission}}\"",
-        "remove-song-failed": "歌曲移除失敗",
         "user-connected": "{{name}} 已加入共享音樂",
         "user-disconnected": "{{name}} 離開了共享音樂",
         "diagnostics-copied": "診斷摘要已複製到剪貼簿",
         "diagnostics-copy-failed": "無法複製診斷摘要",
         "diagnostics-running": "請等待連線測試完成"
+      },
+      "settings": {
+        "displayName": {
+          "label": "您的名稱",
+          "description": "未登入時，會在此處顯示給同一會話中的其他人；登入後，則會顯示您的帳號名稱。",
+          "placeholder": "Guest 1234"
+        },
+        "defaultPermission": {
+          "label": "來賓可執行的動作",
+          "description": "新會話的預設設定；在主持期間可隨時更改。",
+          "options": {
+            "host-only": "僅收聽",
+            "playlist": "更改佇列",
+            "all": "完整控制"
+          }
+        },
+        "iceServers": {
+          "label": "STUN 與 TURN 伺服器",
+          "description": "每行一個：`stun:host:port`，或用於中繼的 `turn:host:port|username|credential`。用於新會話與連線測試。"
+        }
+      },
+      "ui": {
+        "close": "關閉",
+        "join": "加入",
+        "cancel": "取消"
       }
     },
     "navigation": {
@@ -900,6 +1318,16 @@
         },
         "forward": {
           "title": "前往下一頁"
+        }
+      },
+      "settings": {
+        "placement": {
+          "label": "位置",
+          "description": "後退與前進按鈕所在之處。pear-desktop 將其置於頂部工具列的右側。",
+          "options": {
+            "left": "頂部工具列，左側",
+            "right": "頂部工具列，右側"
+          }
         }
       }
     },
@@ -922,9 +1350,64 @@
         },
         "priority": "通知優先權",
         "toast-style": "通知樣式",
-        "unpause-notification": "在取消暫停時傳送通知"
+        "unpause-notification": "在取消暫停時傳送通知",
+        "title": "通知…"
       },
-      "name": "歌曲播放通知"
+      "name": "歌曲播放通知",
+      "settings": {
+        "unpauseNotification": {
+          "label": "恢復時也進行通知"
+        },
+        "urgency": {
+          "label": "優先級",
+          "description": "僅限 Linux：桌面的顯示明顯程度。",
+          "options": {
+            "low": "低",
+            "normal": "一般",
+            "critical": "高"
+          }
+        },
+        "interactive": {
+          "label": "播放控制按鈕",
+          "description": "Windows 與 macOS：通知中的上一首、播放/暫停與下一首按鈕。"
+        },
+        "refreshOnPlayPause": {
+          "label": "從通知播放/暫停後更新",
+          "description": "使用其播放/暫停按鈕後，會以相反的按鈕再次顯示。"
+        },
+        "toastStyle": {
+          "label": "Toast 樣式",
+          "description": "帶有按鈕的通知外觀。",
+          "options": {
+            "logo": "Logo",
+            "banner_centered_top": "橫幅置於頂部中央",
+            "hero": "英雄",
+            "banner_top_custom": "自訂頂部橫幅",
+            "banner_centered_bottom": "底部中央橫幅",
+            "banner_bottom": "底部橫幅",
+            "legacy": "經典版"
+          }
+        },
+        "trayControls": {
+          "label": "從系統托盤開啟與關閉",
+          "description": "點擊托盤圖示會顯示或隱藏通知；雙擊會顯示或隱藏視窗。"
+        },
+        "hoverControls": {
+          "label": "將滑鼠懸停在托盤上時顯示迷你播放器",
+          "description": "將滑鼠懸停在托盤圖示上，即可看到封面藝術圖，以及上一首、播放/暫停和下一首控制鍵。"
+        },
+        "hideButtonText": {
+          "label": "隱藏按鈕文字",
+          "description": "Windows：僅顯示通知按鈕上的圖示。"
+        }
+      },
+      "playing": "正在播放",
+      "buttons": {
+        "previous": "上一首",
+        "play": "播放",
+        "pause": "暫停",
+        "next": "下一首"
+      }
     },
     "performance-improvement": {
       "description": "使用實驗性的腳本以優化效能",
@@ -935,25 +1418,11 @@
       "menu": {
         "always-on-top": "最上層顯示",
         "hotkey": {
-          "label": "快捷鍵",
-          "prompt": {
-            "keybind-options": {
-              "hotkey": "快捷鍵"
-            },
-            "label": "選擇一個快捷鍵來切換子母畫面模式",
-            "title": "子母畫面模式快捷鍵"
-          }
+          "label": "快捷鍵"
         },
         "save-window-position": "記住視窗位置",
         "save-window-size": "記住視窗大小",
-        "use-native-pip": "使用瀏覽器原生子母畫面模式",
-        "prompt": {
-          "title": "子母畫面",
-          "label": "設定子母畫面快速鍵",
-          "keybind-options": {
-            "hotkey": "切換子母畫面的快速鍵"
-          }
-        }
+        "use-native-pip": "使用瀏覽器原生子母畫面模式"
       },
       "name": "子母畫面",
       "templates": {
@@ -961,10 +1430,12 @@
       },
       "settings": {
         "hotkey": {
-          "label": "快捷鍵"
+          "label": "快捷鍵",
+          "description": "視窗為聚焦狀態時也能使用。"
         },
         "useNativePiP": {
-          "label": "使用瀏覽器原生子母畫面模式"
+          "label": "使用瀏覽器原生子母畫面模式",
+          "description": "僅彈出影片。關閉此選項後，整個視窗（含控制鍵）都會縮小。"
         },
         "alwaysOnTop": {
           "label": "最上層顯示"
@@ -980,42 +1451,31 @@
     "playback-speed": {
       "description": "傷心的人別聽慢歌，新增一個滑桿控制歌曲速度",
       "name": "控制歌曲速度",
-      "templates": {
-        "button": "速度"
-      },
       "menu": {
         "no-preserves-pitch": "停用音高保持"
-      }
+      },
+      "settings": {
+        "speed": {
+          "label": "速度"
+        },
+        "preservePitch": {
+          "label": "維持音高",
+          "description": "關閉：聲音較快時會較高，就像黑膠唱片一樣。"
+        }
+      },
+      "title": "播放速度"
     },
     "precise-volume": {
       "description": "讓你可使用滑鼠滾輪／快捷鍵控制音量，並顯示目前音量大小",
       "menu": {
         "arrows-shortcuts": "方向鍵音量控制",
-        "custom-volume-steps": "自訂音量調整時層級",
-        "global-shortcuts": "全域快捷鍵"
+        "open": "音量大小的設定…"
       },
       "name": "進階音量控制",
-      "prompt": {
-        "global-shortcuts": {
-          "keybind-options": {
-            "decrease": "降低音量",
-            "increase": "增加音量"
-          },
-          "label": "選擇全域音量控制快捷鍵：",
-          "title": "全域音量控制快捷鍵"
-        },
-        "volume-steps": {
-          "label": "設定音量每一次增加／降低的層級",
-          "title": "自訂音量調整時層級"
-        }
-      },
       "settings": {
         "steps": {
           "label": "音量調整幅度"
         },
-        "arrows-shortcut": "方向鍵快速鍵",
-        "shortcut-up": "全域快速鍵：提高音量",
-        "shortcut-down": "全域快速鍵：降低音量",
         "arrowsShortcut": {
           "label": "方向鍵快速鍵"
         },
@@ -1024,25 +1484,30 @@
         },
         "volumeDown": {
           "label": "全域快速鍵：降低音量"
+        },
+        "wheel": {
+          "label": "滑動播放器以調整音量"
+        },
+        "showHud": {
+          "label": "調整音量時顯示音量"
+        },
+        "savedVolume": {
+          "label": "已儲存之音量"
         }
       }
     },
     "quality-changer": {
-      "backend": {
-        "dialog": {
-          "quality-changer": {
-            "detail": "目前畫質：{{quality}}",
-            "message": "選擇影片畫質：",
-            "title": "選擇影片畫質"
-          }
-        }
-      },
       "description": "允許在影片內進行畫質更改",
       "name": "允許變更影片畫質",
       "renderer": {
         "quality-settings-button": {
           "label": "開啟畫質調整器"
         }
+      },
+      "popover": {
+        "heading": "品質",
+        "auto": "自動",
+        "unavailable": "此曲目無法使用"
       }
     },
     "scrobbler": {
@@ -1050,80 +1515,93 @@
       "dialog": {
         "lastfm": {
           "auth-failed": {
-            "message": "Last.fm 認證失敗\n將隱藏彈出視窗直到重啟。",
             "title": "認證失敗"
+          },
+          "not-authorized": {
+            "message": "Pear Desktop 尚未在 Last.fm 上獲得授權",
+            "detail": "在 Last.fm 上的 Scrobbling 功能會保持關閉，直到您授權為止。請關閉再重新開啟 Last.fm 選項以再次嘗試。"
           }
-        },
-        "invalid-regex": {
-          "title": "無效的正規表示式",
-          "message": "第 {{line}} 行的正規表示式無效：{{error}}"
         }
       },
       "menu": {
-        "lastfm": {
-          "api-settings": "Last.fm API 設定"
-        },
-        "listenbrainz": {
-          "token": "輸入 ListenBrainz 使用者憑證",
-          "api-root": "ListenBrainz API URL"
-        },
         "scrobble-alternative-artist": "使用替代的藝人",
         "scrobble-alternative-title": "使用替代歌曲標題",
         "scrobble-other-media": "紀錄其他媒體檔案",
         "regex-filters": "正規表示式篩選條件",
         "use-musicbrainz": "使用 MusicBrainz 修正中繼資料",
-        "musicbrainz-email": "MusicBrainz 聯絡電子郵件"
+        "musicbrainz-email": "MusicBrainz 聯絡電子郵件",
+        "toggle-lastfm": "切換 Last.fm",
+        "toggle-listenbrainz": "切換 ListenBrainz",
+        "open-settings": "Scrobbler 設定"
       },
       "name": "Scrobbler",
-      "prompt": {
-        "lastfm": {
-          "api-key": "Last.fm API 金鑰",
-          "api-secret": "Last.fm API 密鑰"
-        },
-        "listenbrainz": {
-          "token": {
-            "label": "輸入您的 ListenBrainz 使用者憑證：",
-            "title": "ListenBrainz 使用者憑證"
-          },
-          "api-root": {
-            "label": "輸入基礎 API URL：",
-            "title": "ListenBrainz API URL"
-          }
-        },
-        "regex-filter-multi": {
-          "label": "每行輸入一個正規表示式："
-        },
-        "musicbrainz-email": {
-          "title": "MusicBrainz 聯絡電子郵件",
-          "label": "輸入 MusicBrainz API 使用的電子郵件："
-        }
-      },
       "settings": {
         "lastfm-api-root": "Last.fm API URL",
-        "musicbrainz-email-description": "用作 MusicBrainz API 的聯絡資訊；修正 MusicBrainz 中繼資料時必須提供"
+        "lastfmEnabled": {
+          "label": "Last.fm",
+          "description": "啟用後會開啟 Last.fm 視窗以授權 Pear Desktop。"
+        },
+        "lastfmSessionKey": {
+          "label": "Last.fm 會話",
+          "description": "授權後會填入。清除此欄位即可重新授權（例如使用另一個帳號）。"
+        },
+        "lastfmApiKey": {
+          "label": "Last.fm API 鍵"
+        },
+        "lastfmSecret": {
+          "label": "Last.fm API 秘密鍵"
+        },
+        "lastfmApiRoot": {
+          "label": "Last.fm API 根路徑"
+        },
+        "listenbrainzEnabled": {
+          "label": "ListenBrainz"
+        },
+        "listenbrainzToken": {
+          "label": "ListenBrainz 使用者代碼",
+          "description": "來自 listenbrainz.org/settings。"
+        },
+        "listenbrainzApiRoot": {
+          "label": "ListenBrainz API 根路徑",
+          "description": "請改為相容的自托管伺服器。"
+        },
+        "scrobbleOtherMedia": {
+          "label": "記錄其他影片的播放",
+          "description": "也會記錄播客與使用者上傳內容的播放，而不僅限於歌曲與官方音樂影片。"
+        },
+        "alternativeTitles": {
+          "label": "使用替代歌名",
+          "description": "若有替代歌名（例如原始腳本歌名），則優先使用 \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 的替代歌名。"
+        },
+        "alternativeArtist": {
+          "label": "使用標準藝人名稱",
+          "description": "優先使用該曲目第一個標籤作為藝人名稱（例如使用「DECO*27」，而非「DECO*27 & marasy」）。"
+        },
+        "customRegexFilters": {
+          "label": "歌名與藝人過濾器",
+          "description": "記錄播放前，會從歌名與藝人名稱中移除正規表示式。無法編譯的表示式將會被跳過。"
+        },
+        "useMusicBrainz": {
+          "label": "以 MusicBrainz 進行核實",
+          "description": "在 MusicBrainz 中搜尋該歌曲，並記錄其歌名與藝人名稱。結果會進行快取；即使伺服器反應緩慢，記錄播放的動作也絕不會長時間被佔用。"
+        },
+        "musicBrainzEmail": {
+          "label": "MusicBrainz 聯絡電子郵件",
+          "description": "MusicBrainz 要求 API 使用者以聯絡信箱進行身分驗證。",
+          "placeholder": "you@example.com"
+        }
+      },
+      "auth-window": {
+        "title": "在 Last.fm 上授權 Pear Desktop"
       }
     },
     "shortcuts": {
       "description": "使用全域快捷鍵控制音樂 (播放／暫停／下一首／上一首) + 透過覆寫媒體快捷鍵停用媒體 OSD + 允許 Ctrl/CMD + F 來搜尋 + 支援 Linux MPRIS 媒體快捷鍵 + 更多自訂快捷鍵給進階使用者",
       "menu": {
-        "override-media-keys": "覆寫媒體快捷鍵",
         "set-keybinds": "設定全域歌曲控制"
       },
       "name": "快捷鍵 (& MPRIS)",
-      "prompt": {
-        "keybind": {
-          "keybind-options": {
-            "next": "下一首",
-            "play-pause": "播放／暫停",
-            "previous": "上一首"
-          },
-          "label": "選擇全域音樂控制快捷鍵：",
-          "title": "全域快捷鍵"
-        }
-      },
       "settings": {
-        "global-keybinds": "全域按鍵綁定（整個應用程式皆有效）",
-        "local-keybinds": "本機按鍵綁定（僅在視窗取得焦點時有效）",
         "playPause": {
           "label": "播放／暫停"
         },
@@ -1143,19 +1621,39 @@
           "label": "上一首"
         },
         "overrideMediaKeys": {
-          "label": "覆寫媒體快捷鍵"
+          "label": "覆寫媒體快捷鍵",
+          "description": "播放/暫停；即使其他播放器佔用這些鍵，下一曲、上一曲鍵仍會控制本應用程式。"
+        },
+        "volumeUp": {
+          "label": "音量加高"
+        },
+        "volumeDown": {
+          "label": "音量降低"
+        },
+        "like": {
+          "label": "為目前曲目按讚"
+        },
+        "showWindow": {
+          "label": "顯示視窗"
+        },
+        "dislike": {
+          "label": "為目前曲目點踩"
+        },
+        "localLike": {
+          "label": "為目前曲目按讚"
+        },
+        "localDislike": {
+          "label": "為目前曲目點踩"
         }
+      },
+      "status": {
+        "not-registered": "無法註冊 {{keys}}（無效或已被其他應用程式使用）"
       }
-    },
-    "skip-disliked-songs": {
-      "description": "自動跳過不喜歡的歌曲",
-      "name": "自動跳過不喜歡的歌曲"
     },
     "skip-silences": {
       "description": "自動跳過音樂無聲片段",
       "name": "自動跳過無聲片段",
       "settings": {
-        "only-skip-beginning": "僅略過曲目開頭的靜音",
         "onlySkipBeginning": {
           "label": "僅略過曲目開頭的靜音"
         }
@@ -1165,7 +1663,6 @@
       "description": "自動跳過贊助片段",
       "name": "SponsorBlock",
       "settings": {
-        "categories": "要略過的片段",
         "category": {
           "sponsor": "贊助",
           "intro": "片頭",
@@ -1174,27 +1671,45 @@
           "selfpromo": "自我宣傳",
           "music_offtopic": "非音樂片段"
         },
-        "api-url": "API URL",
         "sponsor": {
-          "label": "贊助"
+          "label": "贊助",
+          "description": "付費推廣內容。"
         },
         "intro": {
-          "label": "片頭"
+          "label": "片頭",
+          "description": "中間插播與開頭動畫。"
         },
         "outro": {
-          "label": "片尾"
+          "label": "片尾",
+          "description": "結尾畫面與製作名單。"
         },
         "interaction": {
-          "label": "互動提醒"
+          "label": "互動提醒",
+          "description": "「按讚與訂閱」。"
         },
         "selfpromo": {
-          "label": "自我宣傳"
+          "label": "自我宣傳",
+          "description": "周邊商品、捐款與感謝提及。"
         },
         "music_offtopic": {
-          "label": "非音樂片段"
+          "label": "非音樂片段",
+          "description": "音樂影片中的對白、短劇與開頭介紹。"
         },
         "apiURL": {
-          "label": "API URL"
+          "label": "API URL",
+          "placeholder": "https://sponsor.ajay.app"
+        },
+        "preview": {
+          "label": "預覽與回顧",
+          "description": "即將內容的預覽。"
+        },
+        "filler": {
+          "label": "無關的閒聊",
+          "description": "離題的玩笑與閒聊。"
+        },
+        "showSegmentsOnProgressBar": {
+          "label": "在進度條上顯示分段",
+          "description": "將取得的片段繪製在搜尋條上，並依類別著色。"
         }
       }
     },
@@ -1205,217 +1720,6 @@
         "not-found": "⚠️未找到該首歌曲的歌詞。"
       },
       "menu": {
-        "convert-chinese-character": {
-          "label": "繁簡轉換",
-          "submenu": {
-            "disabled": {
-              "label": "已停用",
-              "tooltip": "停用繁簡轉換"
-            },
-            "simplified-to-traditional": {
-              "label": "簡體轉繁體",
-              "tooltip": "轉換簡體中文至繁體中文"
-            },
-            "traditional-to-simplified": {
-              "label": "繁體轉簡體",
-              "tooltip": "轉換繁體中文至簡體中文"
-            }
-          },
-          "tooltip": "轉換中文字符至繁體或簡體"
-        },
-        "default-text-string": {
-          "label": "預設歌詞中間隔的符號",
-          "tooltip": "選擇歌詞中間隔要使用的符號"
-        },
-        "line-effect": {
-          "label": "歌詞顯示效果",
-          "submenu": {
-            "fancy": {
-              "label": "絢麗",
-              "tooltip": "使用較為接近原生樣式並且放大目前該行歌詞"
-            },
-            "focus": {
-              "label": "聚焦",
-              "tooltip": "聚焦目前的歌詞"
-            },
-            "offset": {
-              "label": "凸行",
-              "tooltip": "凸行目前的歌詞"
-            },
-            "scale": {
-              "label": "放大",
-              "tooltip": "放大目前的歌詞"
-            }
-          },
-          "tooltip": "選擇要使用的歌詞顯示效果"
-        },
-        "precise-timing": {
-          "label": "使歌詞完美同步",
-          "tooltip": "更精確的計算下一行歌詞的顯示 (將會降低些許效能)"
-        },
-        "preferred-provider": {
-          "label": "偏好提供者",
-          "none": {
-            "label": "無",
-            "tooltip": "沒有偏好的提供者"
-          },
-          "tooltip": "選擇預設的歌詞提供者"
-        },
-        "romanization": {
-          "label": "羅馬拼音化歌詞",
-          "tooltip": "如果歌詞使用不同語言，嘗試使用拉丁文顯示。"
-        },
-        "show-lyrics-even-if-inexact": {
-          "label": "即使不精確依然強制顯示歌詞",
-          "tooltip": "當找不到符合該歌曲的歌詞時，該功能會嘗試不同的搜尋方式。\n使用不同的搜尋方式會導致不精確的結果。"
-        },
-        "show-time-codes": {
-          "label": "顯示時間線",
-          "tooltip": "在歌詞旁顯示時間線"
-        },
-        "lyrics-font-size": {
-          "label": "歌詞字體大小",
-          "submenu": {
-            "small": {
-              "label": "小",
-              "tooltip": "使用更緊縮的歌詞大小"
-            },
-            "medium": {
-              "label": "中",
-              "tooltip": "使用均衡的歌詞大小"
-            },
-            "large": {
-              "label": "大",
-              "tooltip": "使用較大的原始歌詞大小"
-            }
-          },
-          "tooltip": "選擇歌詞文字的大小"
-        },
-        "translation": {
-          "label": "歌詞翻譯",
-          "tooltip": "翻譯歌詞並逐行顯示翻譯結果。",
-          "enabled": {
-            "label": "啟用翻譯",
-            "tooltip": "在每行原始歌詞下方顯示翻譯行。"
-          },
-          "provider": {
-            "label": "提供者",
-            "tooltip": "使用哪個服務進行翻譯。"
-          },
-          "target-language": {
-            "label": "目標語言",
-            "tooltip": "將歌詞翻譯為的目標語言。",
-            "options": {
-              "auto": "跟隨應用語言",
-              "zh-CN": "简体中文",
-              "zh-TW": "繁體中文",
-              "en": "English",
-              "ja": "日本語",
-              "ko": "한국어",
-              "fr": "Français",
-              "de": "Deutsch",
-              "es": "Español",
-              "pt-BR": "Português (Brasil)",
-              "pt-PT": "Português (Portugal)",
-              "it": "Italiano",
-              "nl": "Nederlands",
-              "ru": "Русский",
-              "uk": "Українська",
-              "pl": "Polski",
-              "tr": "Türkçe",
-              "ar": "العربية",
-              "he": "עברית",
-              "fa": "فارسی",
-              "hi": "हिन्दी",
-              "bn": "বাংলা",
-              "ur": "اردو",
-              "ta": "தமிழ்",
-              "te": "తెలుగు",
-              "mr": "मराठी",
-              "id": "Bahasa Indonesia",
-              "ms": "Bahasa Melayu",
-              "vi": "Tiếng Việt",
-              "th": "ไทย",
-              "fil": "Filipino",
-              "sw": "Kiswahili",
-              "sv": "Svenska",
-              "no": "Norsk",
-              "da": "Dansk",
-              "fi": "Suomi",
-              "cs": "Čeština",
-              "ro": "Română",
-              "hu": "Magyar",
-              "el": "Ελληνικά",
-              "bg": "Български",
-              "sr": "Српски",
-              "hr": "Hrvatski",
-              "sk": "Slovenčina",
-              "lt": "Lietuvių"
-            }
-          },
-          "configure": {
-            "label": "設定 API 金鑰與模型…",
-            "tooltip": "設定特定提供者的翻譯選項。"
-          },
-          "clear-cache": {
-            "label": "清除翻譯快取",
-            "tooltip": "刪除磁碟上儲存的所有已快取翻譯。"
-          },
-          "providers": {
-            "shared": {
-              "api-key": "API 金鑰",
-              "model": "模型"
-            },
-            "openai-compatible": {
-              "name": "兼容 OpenAI",
-              "prompt-title": "OpenAI 相容設定",
-              "prompt-label": "使用相容 OpenAI 的伺服器，包括 Ollama（基礎 URL http://127.0.0.1:11434/v1，API 模式為 auto 或 chat-completions）。",
-              "base-url": "基礎 URL",
-              "api-mode": "API 模式 (responses / auto / chat-completions)"
-            },
-            "anthropic": {
-              "name": "Anthropic Claude",
-              "prompt-title": "Anthropic 設定",
-              "prompt-label": "使用 Anthropic 原生 Messages API。"
-            },
-            "gemini": {
-              "name": "Google Gemini",
-              "prompt-title": "Gemini 設定",
-              "prompt-label": "使用 Google 的 Generative Language API (generateContent)。"
-            },
-            "local-cli": {
-              "name": "本地 CLI",
-              "prompt-title": "本地 CLI 設定",
-              "prompt-label": "使用已本地登入的 Claude Code、Codex 或 Gemini CLI。命令和模型為自動；CLI 使用其自己的登入默認值。",
-              "engine": "本地 CLI",
-              "engine-claude": "Claude Code",
-              "engine-codex": "Codex",
-              "engine-gemini": "Gemini CLI",
-              "command": "命令",
-              "timeout": "超時秒數 (15-600)"
-            },
-            "google-translate": {
-              "name": "Google 翻譯",
-              "prompt-title": "Google 翻譯設定",
-              "prompt-label": "使用非官方的免費 Google 翻譯端點。無需 API 金鑰，但 Google 可能會限制速率。",
-              "host": "主機"
-            }
-          }
-        },
-        "use-ytm-lyrics-without-proxy": {
-          "label": "使用YTM歌詞，無需代理",
-          "tooltip": "跳過YTM瀏覽代理，直接使用應用程式的已驗證會話呼叫\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063。若您信任您的網路/地區允許直接瀏覽呼叫，此功能將很有用。"
-        },
-        "show-custom-search-button": {
-          "label": "顯示自訂搜尋按鈕",
-          "tooltip": "在歌詞選擇器中顯示搜尋按鈕，讓您可以覆蓋目前歌曲的搜尋查詢與演出者。"
-        },
-        "provider-priority": {
-          "tooltip": "會依此順序嘗試提供者：第一個有目前歌曲歌詞的提供者勝出。使用箭頭重新排序。"
-        },
-        "prefer-synced": {
-          "tooltip": "選擇清單中第一個有時間同步歌詞的提供者，而不是第一個有任何歌詞的提供者。"
-        },
         "previous-provider": {
           "tooltip": "上一個提供者"
         },
@@ -1430,9 +1734,6 @@
         },
         "unstar-provider": {
           "tooltip": "停止將此提供者固定到這首歌。"
-        },
-        "use-priority-list": {
-          "tooltip": "依下方順序嘗試提供者。關閉此選項後，改由歌詞決定：哪個提供者為這首歌提供最佳歌詞，就由它勝出。"
         }
       },
       "name": "歌詞同步",
@@ -1440,31 +1741,385 @@
         "fetching": "擷取中...",
         "normal": "重新擷取歌詞"
       },
-      "warnings": {
-        "duration-mismatch": "⚠️歌詞可能會出現不同步的情況。",
-        "inexact": "⚠️該歌曲的歌詞可能並不精確",
-        "instrumental": "⚠️該首歌曲為純音樂"
-      },
       "settings": {
-        "precise-timing": "精確時間",
-        "show-inexact": "顯示不精確的歌詞",
-        "show-time-codes": "顯示時間碼",
-        "romanization": "歌詞羅馬拼音",
-        "line-effect": "行效果",
-        "effect": {
-          "fancy": "華麗",
-          "scale": "縮放",
-          "offset": "位移",
-          "focus": "聚焦"
+        "preferredProvider": {
+          "label": "預選供應商",
+          "description": "當多個供應商的歌詞同樣豐富時，用於打破平局；類型順序仍會優先。",
+          "options": {
+            "auto": "最佳可用選項",
+            "LRCLib": "LRCLIB",
+            "YTMusic": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
         },
-        "prefer-synced": "偏好同步歌詞",
-        "provider-priority": "提供者優先順序",
-        "use-priority-list": "使用優先順序清單"
-      }
+        "lineEffect": {
+          "label": "目前歌詞行效果",
+          "options": {
+            "fancy": "華麗（發光）",
+            "scale": "比例",
+            "offset": "偏移",
+            "focus": "聚焦（模糊其他歌詞行）"
+          }
+        },
+        "gapText": {
+          "label": "器樂間奏",
+          "options": {
+            "dots": "動態點點",
+            "note": "♪",
+            "dash": "———",
+            "none": "Nothing",
+            "bullets": "•••",
+            "custom": "自訂"
+          }
+        },
+        "showTimeCodes": {
+          "label": "顯示時間碼"
+        },
+        "offsetMs": {
+          "label": "時間偏移",
+          "description": "正值會使歌詞行提早顯示。"
+        },
+        "romanization": {
+          "label": "將歌詞羅馬化"
+        },
+        "convertChinese": {
+          "label": "中文字符",
+          "options": {
+            "off": "保持原樣",
+            "s2t": "簡體→繁體",
+            "t2s": "繁體→簡體"
+          }
+        },
+        "showLyricsEvenIfInexact": {
+          "label": "即使歌詞不準確也要顯示",
+          "description": "也嘗試較寬鬆的搜尋；偶爾可能會匹配到歌曲的不同版本。"
+        },
+        "usePriorityList": {
+          "label": "遵循提供者順序",
+          "description": "使用下方的清單取代最佳結果：順序中第一個有歌詞的提供者會優先顯示。此設定會根據結果品質（歌詞與歌詞對齊、時間對齊、官方翻譯）對提供者排序，若有多個提供者品質相同，則會使用預設優先提供者。"
+        },
+        "providerPriority": {
+          "label": "提供者順序",
+          "description": "遵循順序時會從上到下嘗試；否則會用此順序來決定優先順序。清單中未列出的提供者會最後嘗試。",
+          "options": {
+            "YTMusic": "YTMusic",
+            "LRCLib": "LRCLib",
+            "Megalobiz": "Megalobiz",
+            "NetEase": "NetEase",
+            "LrcRed": "lrc.red",
+            "LRCHub": "LRCHub",
+            "SimpMusic": "SimpMusic",
+            "KuGou": "KuGou",
+            "BetterLyrics": "BetterLyrics",
+            "Paxsenix": "Paxsenix"
+          }
+        },
+        "preciseTiming": {
+          "label": "精確的唱詞時間點",
+          "description": "在每行歌詞的結束時間點結束顯示。關閉此設定後，歌詞會持續高亮顯示直到下一行開始，這能讓時間點被截斷的提供者顯示得更順暢。"
+        },
+        "lyricsFontSize": {
+          "label": "歌詞大小",
+          "options": {
+            "small": "小",
+            "medium": "中",
+            "large": "大"
+          }
+        },
+        "showCustomSearchButton": {
+          "label": "顯示自訂搜尋",
+          "description": "在歌詞選擇器中新增一個按鈕，可用您自己輸入的歌名和歌手名稱搜尋目前這首歌，且會針對每首歌記憶搜尋條件。"
+        },
+        "useYTMLyricsWithoutProxy": {
+          "label": "不使用代理的 \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 歌詞",
+          "description": "直接取得 \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 本身的歌詞，而非透過公開瀏覽代理。關閉此設定後，會先向代理請求，若無法取得則改用直接請求。"
+        },
+        "translationEnabled": {
+          "label": "翻譯歌詞",
+          "description": "翻譯顯示在「歌詞」分頁中的歌詞，並可透過應用程式的 API 在需要時進行翻譯。"
+        },
+        "translationProvider": {
+          "label": "翻譯提供者",
+          "options": {
+            "openai-compatible": "相容於 OpenAI",
+            "anthropic": "Anthropic",
+            "gemini": "Gemini",
+            "local-cli": "本地 CLI",
+            "google-translate": "Google 翻譯"
+          }
+        },
+        "translationTargetLanguage": {
+          "label": "翻譯成",
+          "description": "預設為應用程式的語言。若歌詞已為該語言，翻譯後會保持不變。",
+          "options": {
+            "auto": "應用程式語言",
+            "zh-CN": "zh-CN",
+            "zh-TW": "zh-TW",
+            "en": "en",
+            "ja": "ja",
+            "ko": "ko",
+            "fr": "fr",
+            "de": "de",
+            "es": "es",
+            "pt-BR": "pt-BR",
+            "pt-PT": "pt-PT",
+            "it": "it",
+            "nl": "nl",
+            "ru": "ru",
+            "uk": "uk",
+            "pl": "pl",
+            "tr": "tr",
+            "ar": "ar",
+            "he": "he",
+            "fa": "fa",
+            "hi": "hi",
+            "bn": "bn",
+            "ur": "ur",
+            "ta": "ta",
+            "te": "te",
+            "mr": "mr",
+            "id": "id",
+            "ms": "ms",
+            "vi": "vi",
+            "th": "th",
+            "fil": "fil",
+            "sw": "sw",
+            "sv": "sv",
+            "no": "no",
+            "da": "da",
+            "fi": "fi",
+            "cs": "cs",
+            "ro": "ro",
+            "hu": "hu",
+            "el": "el",
+            "bg": "bg",
+            "sr": "sr",
+            "hr": "hr",
+            "sk": "sk",
+            "lt": "lt"
+          }
+        },
+        "openaiBaseUrl": {
+          "label": "相容於 OpenAI 的基礎 URL",
+          "description": "任何相容於 OpenAI 的伺服器；支援 /responses 和 /chat/completions。"
+        },
+        "openaiApiKey": {
+          "label": "API 鍵"
+        },
+        "openaiModel": {
+          "label": "模型"
+        },
+        "openaiApiMode": {
+          "label": "API 模式",
+          "options": {
+            "auto": "自動",
+            "responses": "Responses API",
+            "chat-completions": "Chat completions"
+          }
+        },
+        "anthropicApiKey": {
+          "label": "Anthropic API 鍵"
+        },
+        "anthropicModel": {
+          "label": "Anthropic 模型"
+        },
+        "geminiApiKey": {
+          "label": "Gemini API 鍵"
+        },
+        "geminiModel": {
+          "label": "Gemini 模型"
+        },
+        "localCliEngine": {
+          "label": "本地 CLI",
+          "options": {
+            "claude": "Claude Code",
+            "codex": "Codex",
+            "gemini": "Gemini CLI"
+          }
+        },
+        "localCliCommand": {
+          "label": "指令",
+          "description": "要執行的指令（預設：引擎的指令）。"
+        },
+        "localCliModel": {
+          "label": "模型",
+          "description": "傳送至 CLI 的選選模型。"
+        },
+        "localCliTimeoutSeconds": {
+          "label": "時限"
+        },
+        "googleTranslateHost": {
+          "label": "Google Translate 主機",
+          "description": "地區性主機，例如 translate.google.co.jp，或您自己的 Google Translate 鏡像網站。"
+        },
+        "lyricsTypePriority": {
+          "label": "歌詞類型順序",
+          "description": "歌詞會依類型按此順序選擇：逐詞結果優先於時間同步結果，時間同步結果又優先於純文字區塊。類型相同的歌詞供應商會依供應商順序選擇。",
+          "options": {
+            "word": "逐詞",
+            "synced": "時間同步",
+            "plain": "純文字"
+          }
+        },
+        "lyricsStyle": {
+          "label": "歌詞樣式",
+          "description": "Apple Music 會使用應用程式自身的逐詞卡拉歐克渲染器來顯示歌詞。行效果與歌詞大小僅適用於標準樣式。",
+          "options": {
+            "standard": "標準",
+            "apple-music": "Apple Music"
+          }
+        },
+        "gapTextCustom": {
+          "label": "自訂斷行文字",
+          "description": "當歌詞行沒有歌詞時，會顯示此處內容，而非上方的選項；若留空則會保留該選項。",
+          "placeholder": "♪"
+        },
+        "romanizeJapanese": {
+          "label": "日語"
+        },
+        "romanizeKorean": {
+          "label": "韓語"
+        },
+        "romanizeChinese": {
+          "label": "中文"
+        },
+        "romanizeThai": {
+          "label": "泰語"
+        },
+        "romanizeBengali": {
+          "label": "孟加拉語"
+        },
+        "romanizeHindi": {
+          "label": "印地語"
+        },
+        "romanizeArabic": {
+          "label": "阿拉伯語"
+        },
+        "romanizeHebrew": {
+          "label": "希伯來語"
+        },
+        "romanizeCyrillic": {
+          "label": "西里爾字母"
+        },
+        "romanizationMigrated": {
+          "label": "羅馬化設定已遷移"
+        },
+        "romanizeTamil": {
+          "label": "泰米爾語"
+        },
+        "romanizeTelugu": {
+          "label": "泰盧固語"
+        },
+        "romanizeKannada": {
+          "label": "卡納達語"
+        },
+        "romanizeMalayalam": {
+          "label": "马拉雅拉姆語"
+        },
+        "romanizeGujarati": {
+          "label": "古吉拉特語"
+        },
+        "romanizePunjabi": {
+          "label": "旁遮普語"
+        },
+        "romanizeOdia": {
+          "label": "奧迪亞語"
+        },
+        "romanizePersian": {
+          "label": "波斯語"
+        },
+        "romanizeUrdu": {
+          "label": "烏爾都語"
+        },
+        "romanizeGreek": {
+          "label": "希臘語"
+        },
+        "romanizeArmenian": {
+          "label": "亞美尼亞語"
+        },
+        "romanizeGeorgian": {
+          "label": "喬治亞語"
+        },
+        "romanizationScripts": {
+          "label": "語言",
+          "description": "使用這些書寫系統撰寫的歌詞，會在原文下方顯示羅馬化版本。",
+          "options": {
+            "ja": "日語",
+            "ko": "韓語",
+            "zh": "中文",
+            "th": "泰語",
+            "bn": "孟加拉語",
+            "hi": "印地語",
+            "ta": "泰米爾語",
+            "te": "泰盧固語",
+            "kn": "卡納達語",
+            "ml": "马拉雅拉姆語",
+            "gu": "古吉拉特語",
+            "pa": "旁遮普語",
+            "or": "奧迪亞語",
+            "ar": "阿拉伯語",
+            "fa": "波斯語",
+            "ur": "烏爾都語",
+            "he": "希伯來語",
+            "el": "希臘語",
+            "hy": "亞美尼亞語",
+            "ka": "喬治亞語",
+            "ru": "西里爾字母"
+          }
+        },
+        "romanizationScriptsMigrated": {
+          "label": "已遷移的羅馬化語言"
+        },
+        "convertJapanese": {
+          "label": "日語字元",
+          "description": "Kuroshiro 會用字典讀音取代漢字。名稱與多義詞可能會被讀錯；日語字典（約 17 MB）會在首次使用時下載。",
+          "options": {
+            "off": "保持原樣",
+            "hiragana": "漢字 → 平假名",
+            "katakana": "漢字 → 片假名"
+          }
+        }
+      },
+      "nothing-playing": "目前無播放",
+      "found": {
+        "words": "與歌詞同步的單詞",
+        "synced": "已同步的歌詞",
+        "plain": "歌詞，但未與時間同步"
+      },
+      "picker": "歌詞提供者",
+      "star": "此歌曲一律使用 {{provider}}",
+      "custom-search": {
+        "open": "使用您自己的歌名與歌手搜尋",
+        "title": "歌名",
+        "artist": "藝術家",
+        "clear": "清除",
+        "cancel": "取消",
+        "submit": "搜尋"
+      },
+      "actions": {
+        "clearTranslationCache": {
+          "label": "清除翻譯緩存",
+          "description": "刪除所有儲存在磁碟上的已緩存翻譯。",
+          "done": "已刪除 {{count}} 個已緩存的翻譯"
+        }
+      },
+      "resume": "返回目前這行",
+      "instrumental": "純音樂"
     },
     "taskbar-mediacontrol": {
       "description": "允許工作列應用程式預覽介面顯示媒體控制相關按鈕",
-      "name": "工作列媒體控制"
+      "name": "工作列媒體控制",
+      "pause": "暫停",
+      "play": "播放",
+      "dislike": "不喜歡",
+      "like": "喜歡"
     },
     "touchbar": {
       "description": "為 macOS 使用者新增觸控列支援",
@@ -1472,33 +2127,11 @@
     },
     "transparent-player": {
       "description": "讓視窗背景變為透明糢糊",
-      "menu": {
-        "opacity": {
-          "label": "不透明度",
-          "submenu": {
-            "percent": "{{opacity}}%"
-          }
-        },
-        "type": {
-          "label": "樣式",
-          "submenu": {
-            "acrylic": "壓克力(Acrylic)",
-            "content": "內容",
-            "fullscreen-ui": "全螢幕界面",
-            "mica": "雲母(Mica)",
-            "none": "無",
-            "tabbed": "分頁式(Tabbed)",
-            "under-page": "在頁面底下",
-            "under-window": "在視窗底下",
-            "window": "視窗"
-          }
-        }
-      },
       "name": "透明糢糊效果",
       "settings": {
-        "type-description": "用於視窗透明效果的背景材質",
         "opacity": {
-          "label": "不透明度"
+          "label": "不透明度",
+          "description": "顯示多少桌面內容於視窗後方"
         },
         "type": {
           "label": "樣式",
@@ -1515,11 +2148,20 @@
             "none": "無"
           }
         }
+      },
+      "menu": {
+        "settings": "透明播放器設定…"
       }
     },
     "tuna-obs": {
       "description": "與 OBS 的 Tuna 外掛連線",
-      "name": "Tuna OBS"
+      "name": "Tuna OBS",
+      "settings": {
+        "port": {
+          "label": "Tuna 埠",
+          "description": "Tuna 網頁伺服器原始碼在 OBS 中的埠。"
+        }
+      }
     },
     "unobtrusive-player": {
       "description": "防止播放器介面在點選歌曲後彈出",
@@ -1527,29 +2169,11 @@
     },
     "video-toggle": {
       "description": "新增一個按鈕可以控制影片／歌曲切換和完全移除整個影片頁面的功能",
-      "menu": {
-        "align": {
-          "label": "按鈕位置",
-          "submenu": {
-            "left": "靠左",
-            "middle": "中間",
-            "right": "靠右"
-          }
-        },
-        "force-hide": "強制移除整個影片頁面",
-        "mode": {
-          "label": "模式",
-          "submenu": {
-            "custom": "自訂樣式",
-            "disabled": "停用",
-            "native": "原生樣式"
-          }
-        }
-      },
       "name": "歌曲／影片切換",
       "templates": {
         "button-song": "歌曲",
-        "button-video": "影片"
+        "button-video": "影片",
+        "group": "顯示"
       },
       "settings": {
         "mode": {
@@ -1569,36 +2193,154 @@
           }
         },
         "forceHide": {
-          "label": "強制移除整個影片頁面"
+          "label": "強制移除整個影片頁面",
+          "description": "佇列與歌詞會佔用整個播放器頁面。"
+        },
+        "hideVideo": {
+          "label": "顯示封面藝術圖，而非影片",
+          "description": "切換後會記住您的設定。"
         }
+      },
+      "menu": {
+        "open": "影片切換設定…"
       }
     },
     "visualizer": {
       "description": "在播放器新增視覺化效果",
-      "menu": {
-        "visualizer-type": "視覺化效果樣式"
-      },
       "name": "視覺化效果",
       "settings": {
         "preset": {
-          "label": "預設集"
+          "label": "預設集",
+          "options": {
+            "martin [shadow harlequins shape code] - fata morgana": "martin [shadow harlequins shape code] - fata morgana",
+            "_Aderrasi - Wanderer in Curved Space - mash0000 - faclempt kibitzing meshuggana schmaltz (Geiss color mix)": "_Aderrasi - Wanderer in Curved Space - mash0000 - faclemp…",
+            "_Mig_085": "_Mig_085",
+            "$$$ Royal - Mashup (197)": "$$$ Royal - Mashup (197)",
+            "$$$ Royal - Mashup (431)": "$$$ Royal - Mashup (431)",
+            "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks Diffrent Today - AdamFx n Martin Infusion - Tack Tile Disfunction B": "An AdamFX n Martin Infusion 2 flexi - Why The Sky Looks D…",
+            "Flexi - alien fish pond": "Flexi - alien fish pond",
+            "flexi - bouncing balls [double mindblob neon mix]": "flexi - bouncing balls [double mindblob neon mix]",
+            "Flexi - mindblob [shiny mix]": "Flexi - mindblob [shiny mix]",
+            "Flexi, fishbrain, Geiss + Martin - tokamak witchery": "Flexi, fishbrain, Geiss + Martin - tokamak witchery",
+            "Flexi, martin + geiss - dedicated to the sherwin maxawow": "Flexi, martin + geiss - dedicated to the sherwin maxawow",
+            "Geiss - Cauldron - painterly 2 (saturation remix)": "Geiss - Cauldron - painterly 2 (saturation remix)",
+            "Geiss - Reaction Diffusion 2": "Geiss - Reaction Diffusion 2",
+            "Geiss - Thumb Drum": "Geiss - Thumb Drum",
+            "Halfbreak - Funny Madness": "Halfbreak - Funny Madness",
+            "Martin - acid wiring": "Martin - acid wiring",
+            "martin - chain breaker": "martin - chain breaker",
+            "martin - extreme heat": "martin - extreme heat",
+            "martin - mandelbox explorer - high speed demo version": "martin - mandelbox explorer - high speed demo version",
+            "martin - reflections on black tiles": "martin - reflections on black tiles",
+            "martin - witchcraft reloaded": "martin - witchcraft reloaded",
+            "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Martin - HD CosmoFX": "Milk Artist At our Best - FED - SlowFast Ft AdamFX n Mart…",
+            "MilkDrop2077": {
+              "R002": "MilkDrop2077.R002",
+              "R033": "MilkDrop2077.R033"
+            },
+            "ShadowHarlequin - LovelyShinySquares [ liquid starburst rmx ] - unchained + rovaster - luckless - martin - starfield sector": "ShadowHarlequin - LovelyShinySquares [ liquid starburst r…",
+            "shifter - liquid circuitry - conjugoth": "shifter - liquid circuitry - conjugoth",
+            "suksma - uninitialized variabowl (hydroponic chronic)": "suksma - uninitialized variabowl (hydroponic chronic)",
+            "Unchained - Rewop": "Unchained - Rewop",
+            "yin - 191 - Temporal singularities": "yin - 191 - Temporal singularities",
+            "Zylot - Paint Spill (Music Reactive Paint Mix)": "Zylot - Paint Spill (Music Reactive Paint Mix)",
+            "_Geiss - Artifact 01": "_Geiss - Artifact 01",
+            "_Geiss - Desert Rose 2": "_Geiss - Desert Rose 2",
+            "_Geiss - untitled": "_Geiss - untitled",
+            "_Mig_049": "_Mig_049",
+            "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)": "_Rovastar + Geiss - Hurricane Nightmare (Posterize Mix)",
+            "$$$ Royal - Mashup (220)": "$$$ Royal - Mashup (220)",
+            "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (Overload Mix 2) EATIT4 hypno": "AdamFx 2 Geiss, Zylot and Flexi - Reaction Diffusion 3 (O…",
+            "Aderrasi - Potion of Spirits": "Aderrasi - Potion of Spirits",
+            "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi pseudo meta concentrics": "Aderrasi - Storm of the Eye (Thunder) - mash0000 - quasi …",
+            "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix": "Aderrasi + Geiss - Airhandler (Kali Mix) - Canvas Mix",
+            "Cope - The Neverending Explosion of Red Liquid Fire": "Cope - The Neverending Explosion of Red Liquid Fire",
+            "cope + flexi - colorful marble (ghost mix)": "cope + flexi - colorful marble (ghost mix)",
+            "cope + martin - mother-of-pearl": "cope + martin - mother-of-pearl",
+            "Eo": {
+              "S": {
+                " - glowsticks v2 05 and proton lights (+Krash′s beat code) _Phat_remix02b": "Eo.S. - glowsticks v2 05 and proton lights (+Krash′s beat…",
+                " + Zylot - skylight (Stained Glass Majesty mix)": "Eo.S. + Zylot - skylight (Stained Glass Majesty mix)"
+              }
+            },
+            "fiShbRaiN + Flexi - witchcraft 2": {
+              "0": "fiShbRaiN + Flexi - witchcraft 2.0"
+            },
+            "Flexi - area 51": "Flexi - area 51",
+            "Flexi - infused with the spiral": "Flexi - infused with the spiral",
+            "Flexi - mindblob mix": "Flexi - mindblob mix",
+            "flexi - mom, why the sky looks different today": "flexi - mom, why the sky looks different today",
+            "flexi - patternton, district of media, capitol of the united abstractions of fractopia": "flexi - patternton, district of media, capitol of the uni…",
+            "Flexi - predator-prey-spirals": "Flexi - predator-prey-spirals",
+            "Flexi - smashing fractals [acid etching mix]": "Flexi - smashing fractals [acid etching mix]",
+            "flexi - swing out on the spiral": "flexi - swing out on the spiral",
+            "Flexi - truly soft piece of software - this is generic texturing (Jelly) ": "Flexi - truly soft piece of software - this is generic te…",
+            "flexi - what is the matrix": "flexi - what is the matrix",
+            "flexi + amandio c - organic [random mashup]": "flexi + amandio c - organic [random mashup]",
+            "flexi + amandio c - organic12-3d-2": {
+              "milk": "flexi + amandio c - organic12-3d-2.milk"
+            },
+            "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie": "Flexi + amandio c - piercing 05 - Kopie (2) - Kopie",
+            "flexi + fishbrain - neon mindblob grafitti": "flexi + fishbrain - neon mindblob grafitti",
+            "flexi + geiss - pogo cubes vs": {
+              " tokamak vs": {
+                " game of life [stahls jelly 4": {
+                  "5 finish]": "flexi + geiss - pogo cubes vs. tokamak vs. game of life […"
+                }
+              }
+            },
+            "Flexi + Martin - astral projection": "Flexi + Martin - astral projection",
+            "Flexi + Martin - cascading decay swing": "Flexi + Martin - cascading decay swing",
+            "Flexi + stahlregen - jelly showoff parade": "Flexi + stahlregen - jelly showoff parade",
+            "Fumbling_Foo + En D & Martin - Mandelverse": "Fumbling_Foo + En D & Martin - Mandelverse",
+            "Geiss - Spiral Artifact": "Geiss - Spiral Artifact",
+            "Geiss + Flexi + Martin - disconnected": "Geiss + Flexi + Martin - disconnected",
+            "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfiring aftermath jelly mashup]": "Geiss, Flexi + Stahlregen - Thumbdrum Tokamak [crossfirin…",
+            "Goody - The Wild Vort": "Goody - The Wild Vort",
+            "gunthry is out back bloodying up the pine trees - adm atomising (v) the disintigrate (n)": "gunthry is out back bloodying up the pine trees - adm ato…",
+            "Halfbreak - Light of Breakers": "Halfbreak - Light of Breakers",
+            "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Premeditative Urination Clause": "Hexcollie, Pieturp, Orb, Flexi, Geiss n Demon Lord - Prem…",
+            "high-altitude basket unraveling - singh grooves nitrogen argon nz+": "high-altitude basket unraveling - singh grooves nitrogen …",
+            "LuxXx - Play v3 (the war within all of us)": "LuxXx - Play v3 (the war within all of us)",
+            "martin - angel flight": "martin - angel flight",
+            "martin - another kind of groove": "martin - another kind of groove",
+            "martin - bombyx mori": "martin - bombyx mori",
+            "martin - castle in the air": "martin - castle in the air",
+            "Martin - charisma": "Martin - charisma",
+            "martin - disco mix 4": "martin - disco mix 4",
+            "martin - frosty caves 2": "martin - frosty caves 2",
+            "martin - fruit machine": "martin - fruit machine",
+            "martin - glass corridor": "martin - glass corridor",
+            "Martin - liquid arrows": "Martin - liquid arrows",
+            "martin - mucus cervix": "martin - mucus cervix",
+            "martin - stormy sea (2010 update)": "martin - stormy sea (2010 update)",
+            "martin - The Bridge of Khazad-Dum": "martin - The Bridge of Khazad-Dum",
+            "martin + flexi - diamond cutter [prismaticvortex": {
+              "com] - camille - i wish i wish i wish i was constrained": "martin + flexi - diamond cutter [prismaticvortex.com] - c…"
+            },
+            "martin, flexi, fishbrain + sto - enterstate [random mashup]": "martin, flexi, fishbrain + sto - enterstate [random mashup]",
+            "ORB - Waaa": "ORB - Waaa",
+            "Phat+fiShbRaiN+Eo": {
+              "S_Mandala_Chasers_remix": "Phat+fiShbRaiN+Eo.S_Mandala_Chasers_remix"
+            },
+            "Rovastar - Oozing Resistance": "Rovastar - Oozing Resistance",
+            "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)": "Rovastar + Loadus + Geiss - FractalDrop (Triple Mix)",
+            "sawtooth grin roam": "sawtooth grin roam",
+            "shifter - dark tides bdrv mix 2": "shifter - dark tides bdrv mix 2",
+            "shifter - escape (sigur ros)": "shifter - escape (sigur ros)",
+            "suksma - ed geining hateops - squeakers": "suksma - ed geining hateops - squeakers",
+            "suksma - heretical crosscut playpen": "suksma - heretical crosscut playpen",
+            "suksma - Hexcollie - Julian Carnival - shimmy dumb grid": "suksma - Hexcollie - Julian Carnival - shimmy dumb grid",
+            "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_Phat_edit + flexi und martin shaders - circumflex in character classes in regular expression": "suksma - Rovastar - Sunflower Passion (Enlightment Mix)_P…",
+            "suksma - vector exp 1 - couldn′t not": "suksma - vector exp 1 - couldn′t not",
+            "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry-go-round + techstyle]": "TonyMilkdrop - Leonardo Da Vinci's Balloon [Flexi - merry…",
+            "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first + multiverse]": "TonyMilkdrop - Magellan's Nebula [Flexi - you enter first…",
+            "Unchained - Unified Drag 2": "Unchained - Unified Drag 2",
+            "yin - 393 - Artificial Inspiration (music driven - outward)": "yin - 393 - Artificial Inspiration (music driven - outward)",
+            "Zylot - Star Ornament": "Zylot - Star Ornament",
+            "Zylot - True Visionary (Final Mix)": "Zylot - True Visionary (Final Mix)"
+          }
         },
-        "blend-time": "混合時間",
-        "effect": "效果",
-        "accuracy": "準確度",
-        "max-height": "最大高度",
-        "max-size": "最大尺寸",
-        "line-width": "線條寬度",
-        "color": "顏色",
-        "shadow-blur": "陰影模糊",
-        "shadow-color": "陰影顏色",
-        "fade-side": "淡化側邊",
-        "prettify": "美化",
-        "prettify-description": "讓長條朝邊緣逐漸變細",
-        "dottify": "點狀化",
-        "dottify-description": "繪製圓點而非連續線條",
-        "horizontal-align": "水平對齊",
-        "vertical-align": "垂直對齊",
         "blendTimeInSeconds": {
           "label": "混合時間"
         },
@@ -1612,13 +2354,15 @@
           "label": "線條寬度"
         },
         "vudioColor": {
-          "label": "顏色"
+          "label": "顏色",
+          "placeholder": "#49f3f7"
         },
         "vudioShadowBlur": {
           "label": "陰影模糊"
         },
         "vudioShadowColor": {
-          "label": "陰影顏色"
+          "label": "陰影顏色",
+          "placeholder": "rgba(244,244,244,.5)"
         },
         "vudioFadeSide": {
           "label": "淡化側邊"
@@ -1632,11 +2376,112 @@
           "description": "繪製圓點而非連續線條"
         },
         "vudioHorizontalAlign": {
-          "label": "水平對齊"
+          "label": "水平對齊",
+          "options": {
+            "left": "左側",
+            "center": "中間",
+            "right": "右側"
+          }
         },
         "vudioVerticalAlign": {
-          "label": "垂直對齊"
+          "label": "垂直對齊",
+          "options": {
+            "top": "頂端",
+            "middle": "中間",
+            "bottom": "底部"
+          }
+        },
+        "type": {
+          "label": "視覺化",
+          "options": {
+            "butterchurn": "Milkdrop (butterchurn)",
+            "bars": "條狀圖",
+            "wave": "波形",
+            "vudio": "Vudio",
+            "wavy": "波浪",
+            "circles": "圓形",
+            "experimental": "實驗性",
+            "spider-verse": "蜘蛛宇宙",
+            "disco-ball": "迪斯科球",
+            "snowfall": "雪花飄落",
+            "retro-bars": "復古條狀圖"
+          }
+        },
+        "songTitle": {
+          "label": "曲目變更時顯示曲目名稱"
+        },
+        "vudioEffect": {
+          "label": "效果",
+          "options": {
+            "lighting": "燈光",
+            "waveform": "波形圖",
+            "circlewave": "圓形波形",
+            "circlebar": "圓形條"
+          }
+        },
+        "vudioAccuracy": {
+          "label": "準確度",
+          "options": {
+            "32": "32",
+            "64": "64",
+            "128": "128",
+            "256": "256",
+            "512": "512",
+            "1024": "1024"
+          }
+        },
+        "waveAnimations": {
+          "label": "動畫",
+          "description": "Wave 動畫的 JSON 列表 ({ type, config })，格式如 pear-desktop：立方體、圓形、線條、Glob、弧線、花朵、正方形、轉盤、Wave、光暈。"
+        },
+        "wavyLineWidth": {
+          "label": "線寬"
+        },
+        "barsVariant": {
+          "label": "變體",
+          "options": {
+            "rgb": "RGB",
+            "accent": "強調色",
+            "palette": "色板",
+            "dancing-palette": "舞動色板"
+          }
+        },
+        "barsBarWidth": {
+          "label": "條寬"
+        },
+        "barsGap": {
+          "label": "條間距"
+        },
+        "circlesVariant": {
+          "label": "變體",
+          "options": {
+            "rgb": "RGB",
+            "accent": "強調色",
+            "palette": "色盤",
+            "party": "派對",
+            "bubbles": "氣泡",
+            "twice": "兩次",
+            "stayc": "STAYC"
+          }
+        },
+        "experimentalVariant": {
+          "label": "變體",
+          "options": {
+            "e1": "E1",
+            "e2": "E2",
+            "e4": "E4",
+            "e5": "E5",
+            "e7": "E7",
+            "e8": "E8",
+            "e14": "E14"
+          }
+        },
+        "discoBallSensitivity": {
+          "label": "靈敏度"
         }
+      },
+      "menu": {
+        "settings": "視覺化設定"
       }
     },
     "audio-only": {
@@ -1650,10 +2495,17 @@
       },
       "name": "播放復原",
       "settings": {
-        "stall-timeout": "停滯逾時",
-        "stall-timeout-description": "播放停滯多久後才嘗試復原",
-        "max-retries": "最大重試次數",
-        "max-retries-description": "在跳到下一首前嘗試復原的次數"
+        "stallTimeoutMs": {
+          "label": "延遲時限",
+          "description": "重播無進展的最長允許時間，超過後會重新啟動。"
+        },
+        "maxRetries": {
+          "label": "跳過前的重試次數",
+          "description": "經過此數量的恢復嘗試後，該軌道將會被跳過；重播一完整秒後會重設計數。"
+        },
+        "logToConsole": {
+          "label": "記錄到控制台"
+        }
       }
     },
     "playlist-search": {
@@ -1684,10 +2536,6 @@
       "description": "在搜尋框中輸入 / 來執行命令，並可自動完成其引數",
       "name": "搜尋命令",
       "settings": {
-        "open-keybind": "開啟快速鍵",
-        "open-keybind-description": "Electron 樣式的快速鍵，例如 CmdOrCtrl+/ 或 Alt+Space",
-        "open-shortcut": "從任何地方開啟搜尋框",
-        "open-shortcut-description": "叫出已處於命令模式的搜尋框，類似 Spotlight。再按一次即可關閉。",
         "openShortcut": {
           "label": "從任何地方開啟搜尋框",
           "description": "叫出已處於命令模式的搜尋框，類似 Spotlight。再按一次即可關閉。"
@@ -1712,38 +2560,183 @@
     },
     "statusbar-lyrics": {
       "settings": {
-        "include-pronunciation": "包含發音",
         "includePronunciation": {
-          "label": "包含發音"
+          "label": "包含發音",
+          "description": "歌詞有羅馬化版本時，請使用該行。"
+        },
+        "maxLength": {
+          "label": "最大長度",
+          "description": "顯示在選單列中的字數；0 會隱藏標題。"
         }
+      },
+      "name": "狀態列歌詞",
+      "description": "在 macOS 選單列中顯示目前同步的歌詞行。需要已同步的歌詞。",
+      "menu": {
+        "max-length": "最大長度"
       }
     },
     "dismiss-multidevice-popup": {
       "name": "關閉多裝置彈出視窗",
       "description": "自動關閉在其他裝置開始播放時出現的「在此裝置收聽」彈出視窗。"
     },
-    "memory-saver": {
-      "description": "當視窗隱藏且渲染程序的資源快取超過閾值時，將其清除",
-      "name": "記憶體節省",
+    "media-controls": {
+      "name": "媒體控制",
+      "description": "從桌面上的媒體小工具與鍵位控制播放 (MPRIS)。"
+    },
+    "tray": {
+      "name": "系統托盤圖示",
+      "description": "系統托盘中的重播控制與目前軌道。",
       "settings": {
-        "threshold": "快取閾值",
-        "threshold-description": "當視窗隱藏時，若快取的即時記憶體用量超過此值，便清除快取",
-        "thresholdMB": {
-          "label": "快取閾值",
-          "description": "當視窗隱藏時，若快取的即時記憶體用量超過此值，便清除快取"
+        "closeToTray": {
+          "label": "靠近托盤",
+          "description": "關閉視窗後，音樂仍會繼續在背景播放。"
+        },
+        "clickToToggle": {
+          "label": "點擊可切換視窗"
+        },
+        "clickPlayPause": {
+          "label": "點擊可播放與暫停"
+        },
+        "moveToCurrentDesktop": {
+          "label": "在目前的桌面上顯示視窗"
+        },
+        "forceWhiteIcons": {
+          "label": "強制使用白色托盤圖示"
+        },
+        "clickAction": {
+          "label": "點擊動作",
+          "description": "點擊托盤圖示時會執行什麼動作。",
+          "options": {
+            "toggle": "切換視窗",
+            "play-pause": "播放或暫停"
+          }
+        },
+        "clickActionMigrated": {
+          "label": "點擊動作已遷移"
+        },
+        "showAtStartup": {
+          "label": "啟動時顯示視窗",
+          "description": "關閉：啟動時隱藏於托盤中（需要托盤圖示外掛程式；否則視窗會如常顯示）。"
+        },
+        "startupMigrated": {
+          "label": "啟動設定已遷移"
         }
       }
+    },
+    "skip-ai-slop": {
+      "name": "跳過 AI 雜音",
+      "description": "使用關鍵詞、您自己的清單以及社群清單，跳過並隱藏由 AI 生成的曲目。",
+      "settings": {
+        "hideInPages": {
+          "label": "在頁面中隱藏",
+          "description": "在搜尋、首頁、探索、音樂庫和播放清單中隱藏已標記的曲目。"
+        },
+        "reportFeedback": {
+          "label": "對推薦內容傳送「不感興趣」",
+          "description": "對已標記的首頁與探索卡片傳送永久回饋。此功能反應較慢、功能有限，且預設關閉。"
+        },
+        "communityList": {
+          "label": "使用社群清單",
+          "description": "與已下載的已標記頻道和曲目清單相匹配。"
+        },
+        "keywords": {
+          "label": "被阻擋的關鍵詞",
+          "description": "跳過標題或頻道名稱中包含其中一個詞作為完整單字的曲目（例如「AI 翻唱」）。",
+          "placeholder": "AI 翻唱"
+        },
+        "userBlock": {
+          "label": "被阻擋的頻道",
+          "description": "會一律篩除的頻道 ID（UC…）、曲目 ID 或精確的頻道名稱。",
+          "placeholder": "UC…、曲目 ID 或頻道名稱"
+        },
+        "userAllow": {
+          "label": "允許的頻道",
+          "description": "頻道 ID (UC…)、曲目 ID 或精確的頻道名稱，這些項目永遠不會被篩除。此設定優先於清單和關鍵詞。",
+          "placeholder": "UC…、曲目 ID 或頻道名稱"
+        }
+      },
+      "actions": {
+        "refreshList": {
+          "label": "立即下載清單",
+          "description": "重新取得社群清單。"
+        },
+        "clearCache": {
+          "label": "清除已儲存資料",
+          "description": "移除已儲存的清單、最近的匹配項目和回饋記錄。"
+        },
+        "showRecent": {
+          "label": "顯示最近篩除的項目",
+          "description": "將最新的匹配項目及其 ID 顯示在此外掛程式的狀態列上。"
+        },
+        "allowRecent": {
+          "label": "允許最新的最近匹配項目",
+          "description": "將「顯示最近篩除的項目」中的最新條目加入「允許的頻道」，並將其遺忘。"
+        },
+        "removeRecent": {
+          "label": "遺忘最新的最近匹配項目",
+          "description": "移除「顯示最近篩除的項目」中的最新條目，但不允許其加入。"
+        }
+      },
+      "status": {
+        "downloading": "正在下載…",
+        "none": "目前尚未載入任何清單。",
+        "summary": "已載入：{{channels}} 個頻道、{{tracks}} 首曲目（清單日期：{{date}}）。",
+        "recent-none": "目前尚未篩除任何項目。",
+        "recent": "最近篩除的項目（{{count}}）：{{entries}}",
+        "recent-unknown": "“{{id}}”不在最近篩除的清單中。",
+        "recent-allowed": "{{name}}（{{id}}）已被允許；它不會再被篩除。",
+        "recent-removed": "從最近篩選後的清單中移除 {{name}} ({{id}})。",
+        "downloaded": "已下載。{{summary}}",
+        "download-failed": "下載失敗，舊清單已保留（詳細資訊請參閱控制台）。",
+        "cache-cleared": "緩存已清除。社群清單目前處於關閉狀態，直到您按下「立即下載清單」（或重新啟動應用程式）為止。"
+      }
+    },
+    "audio-track": {
+      "name": "音軌",
+      "description": "選擇影片要播放的音軌，以及預設偏好的音軌。",
+      "settings": {
+        "preferOriginal": {
+          "label": "優先使用原始音訊",
+          "description": "當未選擇任何音軌時，會使用非自動配音的音軌。"
+        },
+        "audioTrack": {
+          "label": "音軌"
+        }
+      },
+      "menu": {
+        "label": "音軌…",
+        "automatic": "自動",
+        "message": "要播放哪條音軌？",
+        "prefer-original": "優先使用原始音訊"
+      },
+      "toast": {
+        "no-tracks": "此影片僅有一條音軌。"
+      },
+      "actions": {
+        "selectTrack": {
+          "label": "選擇音軌…",
+          "description": "選擇目前影片的音軌，或選擇自動。"
+        }
+      }
+    },
+    "resume-shuffle": {
+      "name": "繼續隨機播放",
+      "description": "在啟動時恢復最後一首歌曲時，會再次隨機播放佇列。",
+      "settings": {
+        "shuffled": {
+          "label": "佇列已隨機播放"
+        }
+      }
+    },
+    "needs": {
+      "status": "需要 {{plugins}}"
     }
   },
   "settings-ui": {
-    "name": "設定介面",
-    "description": "新增應用程式內設定面板，可從側邊欄開啟",
     "title": "設定",
     "settings": {
       "show-button": "在側邊欄顯示設定項目",
-      "show-button-description": "關閉此選項可保持側邊欄簡潔；設定仍位於「導覽 → 開啟設定」。",
-      "separate-window": "一律在獨立視窗中開啟設定",
-      "separate-window-description": "開啟獨立設定視窗（與系統匣項目相同的方式），而非應用程式內面板。"
+      "separate-window": "一律在獨立視窗中開啟設定"
     },
     "search-placeholder": "搜尋設定",
     "search-results": "搜尋結果",
@@ -1756,7 +2749,6 @@
     "later": "稍後",
     "restart-pill": "重新啟動",
     "restart-pill-hint": "需要重新啟動",
-    "refresh-options": "重新整理選項",
     "move-up": "上移",
     "move-down": "下移",
     "about": {
@@ -1800,23 +2792,62 @@
       },
       "about": {
         "label": "關於"
+      },
+      "performance": {
+        "label": "效能"
       }
     },
     "groups": {
-      "updates-session": "更新與工作階段",
-      "startup-language": "啟動與語言",
       "interface": "介面",
       "context-menu": "右鍵選單",
-      "window-title": "視窗",
       "window": "視窗",
       "system": "系統",
       "network": "網路",
       "performance": "效能",
       "configuration": "設定",
-      "updates": "更新"
+      "updates": "更新",
+      "startup": "啟動",
+      "language": "語言",
+      "access": "存取",
+      "https": "HTTPS",
+      "blocklists": "封鎖清單",
+      "automatic-downloads": "自動下載",
+      "programs": "程式",
+      "in-the-window": "在視窗中",
+      "milkdrop": "Milkdrop",
+      "vudio": "Vudio",
+      "wave": "Wave",
+      "custom-format": "自訂格式",
+      "lyrics": "歌詞",
+      "site-features": "網站功能",
+      "equalizer": "均衡器",
+      "advanced": "進階",
+      "filters": "過濾器",
+      "translation": "翻譯",
+      "openai-compatible": "相容 OpenAI",
+      "anthropic": "Anthropic",
+      "gemini": "Gemini",
+      "local-cli": "本地 CLI",
+      "google-translate": "Google 翻譯",
+      "wavy": "Wavy",
+      "bars": "條狀",
+      "circles": "圓形",
+      "experimental": "實驗性",
+      "disco-ball": "迪斯科球",
+      "shared-links": "分享連結",
+      "mcp": "MCP",
+      "rendering": "渲染",
+      "theme": "主題與顏色",
+      "general": "一般",
+      "ambilight": "Ambilight",
+      "romanization": "羅馬化",
+      "last-fm": "Last.fm",
+      "listenbrainz": "ListenBrainz",
+      "musicbrainz": "MusicBrainz",
+      "scrobbling": "Scrobbling",
+      "background": "背景",
+      "memory": "記憶體"
     },
-    "stepper-decrement": "減少",
-    "stepper-increment": "增加",
     "flags": {
       "warning": "功能旗標是 \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 內部的開關. 變更它們可能導致播放, 版面或帳戶功能故障, 且不受支援服務涵蓋. 覆寫設定只會保留您變更的旗標, 並可用復原移除.",
       "search-placeholder": "搜尋旗標",
@@ -1863,11 +2894,229 @@
       "theme-preset": "預設集",
       "theme-variable-name": "變數",
       "theme-variable-value": "值",
-      "theme-variable-add": "新增變數",
-      "performance-mode": "效能模式",
-      "performance-mode-desc": "犧牲部分視覺精緻度，換取更低的渲染成本。",
-      "in-process-gpu": "將 GPU 程序合併至應用程式程序",
-      "in-process-gpu-desc": "實驗性：可節省一個程序，但會把 GPU 記憶體移入主程序，且可能退回軟體渲染。"
+      "theme-variable-add": "新增變數"
+    },
+    "core": {
+      "resumeOnStart": {
+        "description": "開啟您上次播放的歌曲，當應用程式啟動時。"
+      },
+      "startingPage": {
+        "description": "應用程式啟動時顯示的頁面，也會顯示上次繼續播放的歌曲。",
+        "options": {
+          "Home": "首頁",
+          "Explore": "探索",
+          "New Releases": "最新發行",
+          "Charts": "排行榜",
+          "Moods & Genres": "心情與類型",
+          "Library": "樂庫",
+          "Playlists": "播放清單",
+          "Songs": "歌曲",
+          "Albums": "專輯",
+          "Artists": "藝人",
+          "Subscribed Artists": "已訂閱的藝人",
+          "Uploads": "上傳內容",
+          "Uploaded Playlists": "已上傳的播放清單",
+          "Uploaded Songs": "已上傳的歌曲",
+          "Uploaded Albums": "已上傳的專輯",
+          "Uploaded Artists": "已上傳的藝人",
+          "Mixed for you": "為您混合"
+        }
+      },
+      "autoUpdates": {
+        "description": "有新版本推出時會通知您。"
+      },
+      "hideMenu": {
+        "description": "按 Alt 鍵顯示它。"
+      },
+      "appVisible": {
+        "label": "開機時顯示視窗",
+        "description": "關閉：於系統托盘中隱藏啟動（需要托盤圖示外掛程式；否則視窗會如常顯示）。"
+      },
+      "disableHardwareAcceleration": {
+        "description": "如果影片或動畫會閃爍，或視窗保持黑色，請嘗試此設定。"
+      },
+      "proxy": {
+        "description": "對於需要使用者名稱與密碼的代理伺服器，請使用代理外掛程式。"
+      },
+      "enabled": {
+        "label": "啟用 API 伺服器",
+        "description": "讓其他應用程式可透過 HTTP 和 WebSocket 控制播放並讀取目前歌曲。"
+      },
+      "hostname": {
+        "description": "127.0.0.1 只會接受來自本電腦的連線；0.0.0.0 也會接受來自您網絡的連線。"
+      },
+      "authorizedClients": {
+        "label": "已授權的客戶端",
+        "description": "可使用 API 的客戶端 ID。移除一個即可取消授權。"
+      },
+      "secret": {
+        "label": "令牌密鑰",
+        "description": "用於簽署存取令牌；更改後所有客戶端都會登出。為空時會自動產生。"
+      },
+      "certPath": {
+        "placeholder": "/path/to/cert.pem"
+      },
+      "keyPath": {
+        "placeholder": "/path/to/key.pem"
+      },
+      "playerBar": {
+        "label": "播放器列",
+        "description": "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 正在針對部分使用者測試新的播放器列。未為您選擇的那個版本也能使用，但沒有「喜歡」按鈕：它只會為自己選擇的版本傳送這些按鈕。",
+        "options": {
+          "": "網站選擇",
+          "classic": "經典版",
+          "new": "新版"
+        }
+      },
+      "siteFlags": {
+        "label": "功能旗幟覆蓋設定",
+        "description": "每個項目只能設定一個旗標，格式為 name=value。數值會保留其類型：true 或 false、數值、文字，或是用於物件與清單的 JSON。未知名稱不會產生任何效果。",
+        "placeholder": "flag_name=false"
+      },
+      "updateChannel": {
+        "description": "Beta 版會從 master 取得滾動式建置版本；穩定版則會取得有版本號的釋出版本。"
+      },
+      "stripMusicFromSharedLinks": {
+        "description": "將 music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com 的連結轉回一般連結。"
+      },
+      "stripSIFromSharedLinks": {
+        "description": "從分享對話框複製的連結中移除 YTM 的追蹤參數。"
+      },
+      "forceSmtc": {
+        "description": "以原生系統媒體傳輸控制取代 Chromium 的媒體會話。"
+      },
+      "useYtmIcons": {
+        "description": "視窗、系統托盤與關於畫面會使用 YTM 的標誌，而非 Pear Desktop 的標誌。"
+      },
+      "hideDislikeButton": {
+        "description": "只有舊版播放器工具列有可隱藏的項目。"
+      },
+      "hideVideoCaptions": {
+        "description": "隱藏播放器的字幕按鈕；已開啟的字幕會繼續顯示。"
+      },
+      "overrideUserAgent": {
+        "description": "告知 \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 這是一款 Chrome 瀏覽器，而非 Electron 應用程式。Google 登入時會始終顯示實際的應用程式樣貌。"
+      },
+      "flags": {
+        "label": "較輕量的 \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 介面",
+        "description": "關閉 \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 中較耗資源的封面、動態效果與清單渲染功能。您自行設定的旗標仍會優先生效。"
+      },
+      "css": {
+        "label": "停用動畫與背景模糊效果",
+        "description": "注入樣式表，收縮所有動畫與過場效果，並關閉整個介面的背景模糊。"
+      },
+      "animations": {
+        "label": "減少主執行緒的動畫運算負擔",
+        "description": "在佈局動畫啟動後，立即終止 \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 在主執行緒上運行的佈局動畫。"
+      },
+      "plugins": {
+        "label": "跳過耗資源的視覺化元件",
+        "description": "不會啟動環境模式、模糊導覽列與視覺化器的渲染部分，但相關設定仍會保留。"
+      },
+      "showButton": {
+        "description": "關閉此選項可保持側邊欄乾淨；設定項目仍位於「選項」＞「設定」，以及 Ctrl/Cmd+, 快捷鍵下。"
+      },
+      "separateWindow": {
+        "description": "開啟獨立的設定視窗，而非應用程式內的面板。"
+      },
+      "removeBackdropBlur": {
+        "label": "移除設定背景模糊效果",
+        "description": "在應用程式內設定面板開啟時，關閉其後方的模糊效果。應用程式內的其他模糊效果仍會正常運作。"
+      },
+      "restartOnConfigChanges": {
+        "description": "重新啟動應用程式以立即套用所有設定變更，無須等待您自行操作。"
+      },
+      "visualQuality": {
+        "label": "限制視覺效果",
+        "description": "將環境光暈的幀率上限設為 15 fps，並使用較小的樣本；視覺化效果則設為 30 fps。視覺效果仍會呈現，但細節會較少。"
+      },
+      "lightAdblock": {
+        "label": "輕度廣告阻擋",
+        "description": "維持「請勿追蹤」的網路阻擋功能，但會跳過其會偵測頁面 DOM 的美化元素隱藏功能。"
+      },
+      "disableHeavyObservers": {
+        "label": "跳過背景 DOM 觀察器",
+        "description": "關閉分享對話框的連結清理、無活動提示的維持活性、隱藏的上下文選單項目、吐司自動關閉以及多裝置彈窗關閉等功能所使用的全時觀察器；開啟此功能後，這些功能將停止運作。背景播放的保護功能則無論如何都會維持。"
+      },
+      "backgroundThrottle": {
+        "label": "隱藏時降頻",
+        "description": "當視窗被隱藏或最小化時，會減緩頁面的計時器和動畫幀。背景整合功能也會較少更新。"
+      },
+      "ecoPolling": {
+        "label": "放寬輪詢頻率",
+        "description": "較少檢查靜音狀態、過渡效果漂移、播放狀態和頁面佇列。變更可能需要較長一點的時間才能反應。"
+      },
+      "noLiveThemeWatch": {
+        "label": "僅在啟動時載入主題",
+        "description": "停止監視主題資料夾的修訂；主題變更會在下一次啟動時，或選擇主題後才適用。"
+      },
+      "aggressiveMemoryRelease": {
+        "label": "最小化時釋放記憶體",
+        "description": "當視窗被最小化時，會釋放頁面的解碼影像和字體快取，而不僅僅是在視窗被隱藏到系統托盤時。"
+      },
+      "lowMemory": {
+        "label": "低記憶體過渡效果",
+        "description": "不會在記憶體中緩存下一首曲目；過渡效果會直接串流其尾端內容。切換時可能會出現卡頓。"
+      }
+    },
+    "sections-label": "設定區塊",
+    "show-config": "顯示 config.json",
+    "restart-plugin-hint": "啟用或停用將於重新啟動後生效",
+    "error-pill": "error",
+    "configure": "設定 {{name}}",
+    "enable": "啟用 {{name}}",
+    "add": "新增",
+    "remove": "移除 {{item}}",
+    "entry": "項目 {{number}}",
+    "decrease": "減少 {{label}}",
+    "increase": "增加 {{label}}",
+    "shortcut-recording": "按鍵…",
+    "shortcut-unset": "尚未設定",
+    "shortcut-hint": "先點擊，然後按鍵組合。Backspace 會清除，Escape 會取消。",
+    "open": "Pear Desktop 設定",
+    "open-hint": "Pear Desktop 設定 (Ctrl+,)",
+    "api-server-status": "聆聽於 {{address}} · API 文件位於 {{address}}/swagger",
+    "blocks": {
+      "tray": "系統托盤",
+      "title-bar": "標題列",
+      "api-server": "API 伺服器",
+      "updates": "更新",
+      "configuration": "配置",
+      "settings-menu": "設定選單"
+    },
+    "toggle-devtools": "切換開發者工具",
+    "language-sync": {
+      "label": "同步語言",
+      "from": "從 \u0059\u006f\u0075\u0054\u0075\u0062\u0065",
+      "to": "至 \u0059\u006f\u0075\u0054\u0075\u0062\u0065"
+    },
+    "themes": {
+      "description": "主題是主題目錄中的資料夾，每個資料夾都包含一個 theme.json 宣告檔案。在此處或於「選項 › 主題」中選擇一個。",
+      "empty": "目前尚未有任何主題資料夾。請在主題資料夾中建立一個，或匯入 CSS 檔案。",
+      "js-blocked": "此主題的腳本目前被阻擋，直到您允許為止。主題腳本運行時可完全存取應用程式。",
+      "allow": "允許腳本",
+      "declined": "此主題的腳本未被允許。",
+      "author": "由 {{author}}",
+      "no-variables": "此主題的色板中沒有可編輯的變量。"
+    },
+    "plugin-categories": {
+      "playback": "播放",
+      "audio": "音訊",
+      "interface": "介面",
+      "lyrics": "歌詞",
+      "integrations": "整合",
+      "system": "系統",
+      "other": "其他"
+    },
+    "boot-failed": {
+      "title": "設定載入失敗",
+      "message": "設定視窗無法啟動：{{error}}",
+      "reload": "重新載入"
+    },
+    "audio-device": {
+      "system-default": "系統預設",
+      "unnamed": "輸出 {{number}}",
+      "refresh": "重新整理裝置"
     }
   }
 }
