@@ -627,6 +627,26 @@ describe("Listen Together rooms", () => {
     expect(host.roomCode).toBe("");
   });
 
+  test("room members join the same connected-users list, without duplicating the host", async () => {
+    const room = new FakeRoom();
+    const host = new Together(environment(new Network(), "host-id", fakeQueue(["a"], 0), [], { room }));
+    await host.host();
+    await settle();
+
+    // The FakeRoom's host has the same display name as the PeerJS profile.
+    expect(host.participants.map((person) => person.name)).toEqual(["host-id"]);
+
+    room.users = [...room.users, { userId: "metrolist-guest", username: "Metrolist Guest", isHost: false, isConnected: true }];
+    room.emit("members", room.users);
+    expect(host.participants.map((person) => person.name)).toEqual(["host-id", "Metrolist Guest"]);
+    expect(host.participants[1]).toMatchObject({ roomUserId: "metrolist-guest", host: false, connected: true });
+
+    room.users = room.users.map((member) => (member.userId === "metrolist-guest" ? { ...member, isConnected: false } : member));
+    room.emit("members", room.users);
+    expect(host.participants[1]).toMatchObject({ connected: false });
+    host.stop();
+  });
+
   test("the host is prompted for room joins and decides them", async () => {
     const room = new FakeRoom();
     const host = new Together(environment(new Network(), "host-id", fakeQueue(["a"], 0), [], { room }));
@@ -727,7 +747,7 @@ describe("Listen Together rooms", () => {
     expect(room.left).toBe(true);
   });
 
-  test("a room guest follows the host and sends its own controls", async () => {
+  test("a room guest follows the host", async () => {
     const player = new FakePlayer();
     const guestQueue = fakeQueue();
     const room = new FakeRoom();
@@ -749,15 +769,8 @@ describe("Listen Together rooms", () => {
     await settle();
     expect(guestQueue.ids()).toEqual(["c"]);
     expect(player.time).toBe(10);
-
-    // YTM's own row change becomes a change_track request to the room's host.
-    guestQueue.store.dispatch({ type: "SET_INDEX", payload: 0 });
-    await settle();
-    expect(room.actions.at(-1)).toMatchObject({ action: "change_track", trackId: "c" });
-
-    player.state = 2;
-    player.emit("onStateChange");
-    expect(room.actions.at(-1)).toMatchObject({ action: "pause" });
+    // The host owns playback: a room guest follows and sends no actions.
+    expect(room.actions).toEqual([]);
 
     guest.stop();
   });

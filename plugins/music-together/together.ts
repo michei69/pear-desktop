@@ -7,7 +7,7 @@ import type { Translate } from "@pear/sdk/i18n";
 import type { ConnectionLike } from "./connection.ts";
 import { createIgnoreGate } from "./ignore-gate.ts";
 import { roomCodeFromInput, roomInviteLink } from "./listen-together/invitation.ts";
-import { guestEvent, playbackAction, queueAction, roomQueue, roomRequest, trackInfo, upcomingTracks } from "./listen-together/mapping.ts";
+import { guestEvent, playbackAction, queueAction, roomQueue, trackInfo, upcomingTracks } from "./listen-together/mapping.ts";
 import type { PlaybackActionPayload, RoomState, SyncStatePayload, TrackInfo, UserInfo } from "./listen-together/protocol.ts";
 import type { ConnectionState, RoomEvents } from "./listen-together/room.ts";
 import { Queue, type QueueElement } from "./queue.ts";
@@ -44,6 +44,17 @@ export interface RoomLike {
 
 /** A peer on either transport: only its id is used, for queue ownership. */
 type RemotePeer = { peer: string };
+
+/** One person in the session, whichever transport they came in on. */
+export interface Participant {
+  id: string;
+  name: string;
+  thumbnail: string;
+  host: boolean;
+  connected: boolean;
+  /** Set for metroserver members, so the host can remove them; absent for PeerJS peers. */
+  roomUserId?: string;
+}
 
 export interface TogetherEnvironment {
   createConnection(): ConnectionLike;
@@ -141,6 +152,40 @@ export class Together {
 
   get isRoomHost() {
     return this.room?.isHost ?? false;
+  }
+
+  /**
+   * Everyone in the session: PeerJS peers first, then room members the Peers
+   * list does not already name (the same person hosts both transports).
+   */
+  get participants(): Participant[] {
+    const people: Participant[] = [];
+    const names = new Set<string>();
+    for (const profile of Object.values(this.profiles)) {
+      const name = profile.name.trim();
+      if (name) names.add(name.toLowerCase());
+      people.push({
+        id: profile.id,
+        name: profile.name,
+        thumbnail: profile.thumbnail,
+        host: profile.id === this.connection?.id,
+        connected: true,
+      });
+    }
+    for (const member of this.roomMembers) {
+      const name = member.username.trim();
+      if (name && names.has(name.toLowerCase())) continue;
+      if (name) names.add(name.toLowerCase());
+      people.push({
+        id: member.userId,
+        name: member.username,
+        thumbnail: `https://ui-avatars.com/api/?name=${encodeURIComponent(member.username)}&background=random`,
+        host: member.isHost,
+        connected: member.isConnected,
+        roomUserId: member.userId,
+      });
+    }
+    return people;
   }
 
   subscribe(listener: () => void) {
@@ -451,14 +496,9 @@ export class Together {
       }
       this.queue = queue;
       queue.injection();
-      // YTM changes in this window become room requests to the host.
-      const queueListener = (event: ConnectionEventUnion) => {
-        if (this.room !== room) return;
-        const action = roomRequest(event, queue.trackInfos());
-        if (action) room.guestAction(action);
-      };
-      queue.on(queueListener);
-      this.#watchSeeks();
+      // The host owns the room's playback; a guest only follows it. Local YTM
+      // edits stay swallowed by injection instead of being sent as actions
+      // the server rejects.
 
       await withTimeout(room.connect(), CONNECT_TIMEOUT_MS);
       if (attempt !== this.#attempt) return this.#abandonRoom(room);
@@ -467,7 +507,6 @@ export class Together {
       queue.setOwner(this.#profile(room.userId ?? "guest"));
       queue.initQueue();
       this.#applyRoomSnapshot(state);
-      this.#startSync();
       return true;
     } catch (error) {
       this.#env.log.warn("couldn't join the Listen Together room", error);
@@ -523,7 +562,15 @@ export class Together {
   #roomEvents(current: () => RoomLike | undefined): Partial<RoomEvents> {
     return {
       state: () => this.#emit(),
-      members: () => this.#emit(),
+      members: () => {
+        const room = current();
+        // A guest that just joined may have missed the approval-time snapshot.
+        if (room && this.room === room && room.isHost) {
+          this.#publishRoomTrack(true);
+          this.#publishRoomQueue(true);
+        }
+        this.#emit();
+      },
       room: (state) => {
         const room = current();
         if (room && this.room === room && !room.isHost) this.#applyRoomSnapshot(state);
@@ -629,7 +676,8 @@ export class Together {
   }
 
   #displayName() {
-    return this.#env.account()?.name || this.#env.name().trim() || "Guest";
+    // The same name the PeerJS profile shows, so the host is one person on both transports.
+    return this.#profile(this.connection?.id ?? "room").name;
   }
 
   /** The player's current track as the room describes it. */
@@ -700,11 +748,6 @@ export class Together {
     const track = this.#currentTrack();
     if (!track) return;
     room.hostPublish({ action: "seek", trackId: track.id, position: Math.max(0, Math.round(seconds * 1000)) });
-  }
-
-  /** A pear guest's control change to the room's host. */
-  #roomAction(action: PlaybackActionPayload) {
-    if (this.room && !this.room.isHost) this.room.guestAction(action);
   }
 
   /** A guest's action from the room, applied by the host through the usual event path. */
@@ -987,9 +1030,8 @@ export class Together {
         const now = args[0];
         const player = this.#env.player();
         const seeked = typeof now === "number" && !!player && Math.abs(now - player.getCurrentTime()) > SEEK_TOLERANCE_S;
-        if ((this.permission === "all" || this.room) && seeked) {
+        if (this.permission === "all" && seeked) {
           void this.connection?.broadcast("SYNC_PROGRESS", { progress: now, state: player.getPlayerState() });
-          this.#roomAction({ action: "seek", position: Math.round(now * 1000) });
         }
         original.call(progress, ...args);
       };
@@ -1017,9 +1059,6 @@ export class Together {
       }
       if (this.connection?.mode === "guest" && this.permission === "all") {
         void this.connection.broadcast("SYNC_PROGRESS", { state });
-      }
-      if (this.room && !this.room.isHost) {
-        this.#roomAction({ action: state === PLAYING ? "play" : "pause", position: Math.round(player.getCurrentTime() * 1000) });
       }
     };
     // Paused playback reports progress too, but nothing needs syncing then.
@@ -1052,7 +1091,7 @@ export class Together {
       queue.syncQueueOwner();
       if (connection?.mode === "host") {
         void connection.broadcast("SYNC_QUEUE", { videoList });
-        // \`selectedIndex\` is -1 when YTM has no current row; sending that
+        // `selectedIndex` is -1 when YTM has no current row; sending that
         // would clear the guest's selection, so only a real row is synced.
         const { index } = this.#indexPayload();
         if (index !== undefined) void connection.broadcast("SYNC_PROGRESS", { index });

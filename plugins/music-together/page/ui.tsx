@@ -4,8 +4,8 @@ import type { Translate } from "@pear/sdk/i18n";
 import { runDiagnostics } from "../diagnostics.ts";
 import type { CheckId, DiagnosticCheck, DiagnosticResult, NatType } from "../diagnostics-analysis.ts";
 import { parseIceServers } from "../ice.ts";
-import type { Together } from "../together.ts";
-import { type Account, PERMISSIONS, type Profile } from "../types.ts";
+import type { Participant, Together } from "../together.ts";
+import { type Account, PERMISSIONS } from "../types.ts";
 
 function useTogether(together: Together) {
   const [, setTick] = useState(0);
@@ -14,7 +14,7 @@ function useTogether(together: Together) {
 
 export function LauncherButton({ together, open, onClick }: { together: Together; open: boolean; onClick(): void }) {
   useTogether(together);
-  const count = Math.max(Object.keys(together.profiles).length, together.roomMembers.length);
+  const count = together.participants.length;
   const active = together.mode !== "disconnected";
   return (
     <button
@@ -141,7 +141,7 @@ function Start({ together, t, account, name, setName, copy, toast }: PanelProps)
 
 function Connected({ together, t, copy, toast }: PanelProps) {
   const host = together.mode === "host";
-  const users = Object.values(together.profiles);
+  const people = together.participants;
   return (
     <>
       <div class="status">
@@ -154,42 +154,44 @@ function Connected({ together, t, copy, toast }: PanelProps) {
       </div>
       {host && (
         <div class="code-card">
-          <span class="label">{t("plugins.music-together.menu.click-to-copy-id", "Copy Host ID")}</span>
-          <div class="code-row">
-            <code class="host-id">{together.id}</code>
-            <button type="button" class="button small" onClick={() => copy(together.id)}>
-              {t("plugins.music-together.menu.click-to-copy-id", "Copy Host ID")}
-            </button>
-          </div>
-        </div>
-      )}
-      {host && together.roomCode && (
-        <div class="code-card">
-          <span class="label">{t("plugins.music-together.menu.listen-together-code", "Listen Together room code")}</span>
-          <div class="code-row">
-            <code class="host-id">{together.roomCode}</code>
-            <button
-              type="button"
-              class="button small"
-              onClick={() => copy(together.roomCode, t("plugins.music-together.toast.room-code-copied", "Room code copied to clipboard"))}
-            >
-              {t("plugins.music-together.menu.copy-room-code", "Copy code")}
-            </button>
-          </div>
-          {together.roomInviteLink && (
+          <div class="code-block">
+            <span class="label">{t("plugins.music-together.menu.click-to-copy-id", "Copy Host ID")}</span>
             <div class="code-row">
-              <button
-                type="button"
-                class="button small"
-                onClick={() =>
-                  copy(
-                    together.roomInviteLink as string,
-                    t("plugins.music-together.toast.invite-link-copied", "Invite link copied to clipboard"),
-                  )
-                }
-              >
-                {t("plugins.music-together.menu.copy-invite-link", "Copy invite link")}
+              <code class="host-id">{together.id}</code>
+              <button type="button" class="button small" onClick={() => copy(together.id)}>
+                {t("plugins.music-together.menu.click-to-copy-id", "Copy Host ID")}
               </button>
+            </div>
+          </div>
+          {together.roomCode && (
+            <div class="code-block">
+              <span class="label">{t("plugins.music-together.menu.listen-together-code", "Listen Together room code")}</span>
+              <div class="code-row">
+                <code class="host-id">{together.roomCode}</code>
+                <button
+                  type="button"
+                  class="button small"
+                  onClick={() =>
+                    copy(together.roomCode, t("plugins.music-together.toast.room-code-copied", "Room code copied to clipboard"))
+                  }
+                >
+                  {t("plugins.music-together.menu.copy-room-code", "Copy code")}
+                </button>
+              </div>
+              {together.roomInviteLink && (
+                <button
+                  type="button"
+                  class="button small"
+                  onClick={() =>
+                    copy(
+                      together.roomInviteLink as string,
+                      t("plugins.music-together.toast.invite-link-copied", "Invite link copied to clipboard"),
+                    )
+                  }
+                >
+                  {t("plugins.music-together.menu.copy-invite-link", "Copy invite link")}
+                </button>
+              )}
             </div>
           )}
         </div>
@@ -207,25 +209,6 @@ function Connected({ together, t, copy, toast }: PanelProps) {
                 <button type="button" class="button small" onClick={() => together.rejectJoin(request.userId)}>
                   {t("plugins.music-together.ui.reject", "Reject")}
                 </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      {together.roomMembers.length > 0 && (
-        <div class="field">
-          <span>{t("plugins.music-together.menu.room-members", "Listen Together room")}</span>
-          <ul class="people">
-            {together.roomMembers.map((member) => (
-              <li key={member.userId}>
-                <span class="name">{member.username}</span>
-                {member.isHost && <span class="tag host">host</span>}
-                {!member.isConnected && <span class="tag">{t("plugins.music-together.ui.offline", "offline")}</span>}
-                {host && !member.isHost && (
-                  <button type="button" class="button small" onClick={() => together.kickUser(member.userId)}>
-                    {t("plugins.music-together.ui.kick", "Remove")}
-                  </button>
-                )}
               </li>
             ))}
           </ul>
@@ -250,20 +233,23 @@ function Connected({ together, t, copy, toast }: PanelProps) {
         ) : null}
         <p class="hint">{together.permissionLabel(together.permission)}</p>
       </div>
-      {(users.length > 0 || !together.room) && (
-        <div class="field">
-          <span>{t("plugins.music-together.menu.connected-users", "Connected Users")}</span>
-          {users.length === 0 ? (
-            <p class="hint">{t("plugins.music-together.menu.empty-user", "No connected users")}</p>
-          ) : (
-            <ul class="people">
-              {users.map((user) => (
-                <User user={user} host={user.id === (host ? together.id : undefined)} />
-              ))}
-            </ul>
-          )}
-        </div>
-      )}
+      <div class="field">
+        <span>{t("plugins.music-together.menu.connected-users", "Connected Users")}</span>
+        {people.length === 0 ? (
+          <p class="hint">{t("plugins.music-together.menu.empty-user", "No connected users")}</p>
+        ) : (
+          <ul class="people">
+            {people.map((person) => (
+              <User
+                key={`${person.id}-${person.roomUserId ?? "peer"}`}
+                user={person}
+                t={t}
+                onKick={host && person.roomUserId && !person.host ? () => together.kickUser(person.roomUserId as string) : undefined}
+              />
+            ))}
+          </ul>
+        )}
+      </div>
       <button
         type="button"
         class="button danger wide"
@@ -457,12 +443,18 @@ function PublicIp({ ip, t }: { ip: string; t: Translate }) {
   );
 }
 
-function User({ user, host }: { user: Profile; host: boolean }) {
+function User({ user, t, onKick }: { user: Participant; t: Translate; onKick?: (() => void) | undefined }) {
   return (
     <li>
       <img class="avatar" src={user.thumbnail} alt="" />
       <span class="name">{user.name}</span>
-      {host && <span class="tag host">host</span>}
+      {user.host && <span class="tag host">host</span>}
+      {!user.connected && <span class="tag">{t("plugins.music-together.ui.offline", "offline")}</span>}
+      {onKick && (
+        <button type="button" class="button small" onClick={onKick}>
+          {t("plugins.music-together.ui.kick", "Remove")}
+        </button>
+      )}
     </li>
   );
 }

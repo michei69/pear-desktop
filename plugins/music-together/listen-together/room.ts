@@ -230,9 +230,9 @@ export class ListenTogetherRoom {
     this.#send(MESSAGE.BUFFER_READY, { trackId, trackRevision });
   }
 
-  /** Host -> everyone: a playback/queue update. */
+  /** Host -> everyone: a playback/queue update. The server relays it as SYNC_PLAYBACK. */
   hostPublish(action: PlaybackActionPayload) {
-    this.#send(MESSAGE.SYNC_PLAYBACK, action);
+    this.#send(MESSAGE.PLAYBACK_ACTION, action);
   }
 
   /** Guest -> host: a playback/queue request. */

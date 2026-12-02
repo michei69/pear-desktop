@@ -159,8 +159,10 @@ describe("ListenTogetherRoom", () => {
 
   test("relays host publications and guest actions with their direction", async () => {
     const { room, socket, seen } = await connected();
+    // The server rejects SYNC_PLAYBACK from a client and relays a host's
+    // playback_action to the room as SYNC_PLAYBACK.
     room.hostPublish({ action: "seek", position: 5000, revision: 2 });
-    expect(socket.last()).toMatchObject({ type: MESSAGE.SYNC_PLAYBACK, payload: { action: "seek", position: 5000 } });
+    expect(socket.last()).toMatchObject({ type: MESSAGE.PLAYBACK_ACTION, payload: { action: "seek", position: 5000 } });
     room.guestAction({ action: "play" });
     expect(socket.last()).toMatchObject({ type: MESSAGE.PLAYBACK_ACTION, payload: { action: "play" } });
 

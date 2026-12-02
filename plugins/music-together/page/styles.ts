@@ -338,6 +338,15 @@ export const panelStyles = css`
     font-size: 12px;
     color: var(--muted);
   }
+  .code-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .code-block + .code-block {
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
   .code-row {
     display: flex;
     align-items: center;

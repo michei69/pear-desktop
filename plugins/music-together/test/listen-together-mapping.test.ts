@@ -6,7 +6,6 @@ import {
   queueAction,
   queueTracks,
   roomQueue,
-  roomRequest,
   trackInfo,
   upcomingTracks,
 } from "../listen-together/mapping.ts";
@@ -76,22 +75,5 @@ describe("listen together mapping", () => {
       action: "seek",
       position: 4200,
     });
-  });
-
-  test("a pear guest's changes become room requests", () => {
-    expect(roomRequest({ type: "SET_INDEX", payload: { index: 1 } }, [current, next])).toMatchObject({
-      action: "change_track",
-      trackId: "b",
-      trackInfo: trackInfo(next),
-    });
-    expect(roomRequest({ type: "SYNC_PROGRESS", payload: { progress: 4.2 } }, [current])).toEqual({ action: "seek", position: 4200 });
-    expect(roomRequest({ type: "SYNC_PROGRESS", payload: { state: 2 } }, [current])).toEqual({ action: "pause" });
-    expect(roomRequest({ type: "CLEAR_QUEUE", payload: null }, [])).toEqual({ action: "queue_clear" });
-    expect(roomRequest({ type: "REMOVE_SONG", payload: { index: 1 } }, [current, next])).toEqual({
-      action: "queue_remove",
-      trackId: "b",
-    });
-    // Queue additions need metadata the event does not carry.
-    expect(roomRequest({ type: "ADD_SONGS", payload: { videoList: [{ videoId: "c", ownerId: "u" }] } }, [current])).toBeNull();
   });
 });

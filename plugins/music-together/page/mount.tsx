@@ -111,9 +111,22 @@ export function mountTogether(ctx: Ctx) {
   });
   ctx.listen(window, "resize", () => open && draw());
 
-  // YTM re-renders its nav bar on some navigations; put the button back at the
-  // right end. Appending is one stable spot whatever the start order.
-  ctx.mount(launcher.host, "nav_bar.right");
+  // YTM re-renders its nav bar on some navigations; put the button back between
+  // the navigation arrows and the account avatar. When the navigation plugin
+  // has not mounted yet, sit before the avatar and let it prepend itself.
+  const placeLauncher = () => {
+    const right = ctx.$("nav_bar.right");
+    if (!right) return;
+    const navigation = right.querySelector(".pear-navigation");
+    if (navigation) {
+      navigation.after(launcher.host);
+      return;
+    }
+    const last = right.lastElementChild;
+    if (last) last.before(launcher.host);
+    else right.append(launcher.host);
+  };
+  ctx.mount(launcher.host, placeLauncher);
   draw();
 
   void ctx.player
