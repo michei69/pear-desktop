@@ -16,7 +16,7 @@ export const launcherStyles = css`
     border: 0;
     border-radius: 50%;
     background: transparent;
-    color: #fff;
+    color: #e6e1e5;
     cursor: pointer;
   }
   .launcher:hover,
@@ -24,11 +24,11 @@ export const launcherStyles = css`
     background: rgb(255 255 255 / 0.1);
   }
   .launcher:focus-visible {
-    outline: 2px solid #c6e47a;
+    outline: 2px solid #d0bcff;
     outline-offset: 2px;
   }
   .launcher[data-active="true"] {
-    color: #c6e47a;
+    color: #d0bcff;
   }
   .count {
     position: absolute;
@@ -38,8 +38,8 @@ export const launcherStyles = css`
     height: 16px;
     padding: 0 4px;
     border-radius: 999px;
-    background: #c6e47a;
-    color: #172000;
+    background: #d0bcff;
+    color: #381e72;
     font:
       600 10px/16px Roboto,
       system-ui,
@@ -51,16 +51,22 @@ export const launcherStyles = css`
 export const panelStyles = css`
   :host {
     all: initial;
-    --bg: #181818;
-    --raised: #242424;
-    --hover: #2c2c2c;
-    --border: #2f2f2f;
-    --text: #f1f1f1;
-    --muted: #a8a8a8;
-    --faint: #737373;
-    --accent: #c6e47a;
-    --accent-ink: #172000;
-    --danger: #ff8a80;
+    /* The settings dialog's Material 3 dark palette, by role. */
+    --bg: #1d1b20; /* surface-low */
+    --raised: #211f26; /* surface */
+    --hover: #36343b; /* surface-highest */
+    --field: #2b2930; /* surface-high */
+    --border: #49454f; /* edge */
+    --outline: #938f99; /* outline */
+    --text: #e6e1e5; /* on-surface */
+    --muted: #cac4d0; /* on-surface-variant */
+    --faint: #938f99; /* outline */
+    --accent: #d0bcff; /* primary */
+    --accent-ink: #381e72; /* on-primary */
+    --danger: #f2b8b5; /* error */
+    --tag: #4a4458; /* secondary-container */
+    --tag-ink: #e8def8; /* on-secondary-container */
+    --warn: #ffd8e4; /* on-tertiary-container */
     font:
       14px/1.45 "\u0059\u006f\u0075\u0054\u0075\u0062\u0065 Sans",
       Roboto,
@@ -191,7 +197,7 @@ export const panelStyles = css`
     width: 40px;
     height: 40px;
     border-radius: 12px;
-    background: rgb(198 228 122 / 0.12);
+    background: var(--tag);
     color: var(--accent);
   }
 
@@ -206,8 +212,8 @@ export const panelStyles = css`
     width: 100%;
     min-width: 0;
     padding: 9px 12px;
-    background: #0f0f0f;
-    border: 1px solid var(--border);
+    background: var(--field);
+    border: 1px solid var(--outline);
     border-radius: 10px;
     outline: none;
     font-size: 14px;
@@ -232,9 +238,10 @@ export const panelStyles = css`
   .button {
     flex: none;
     padding: 8px 16px;
-    background: var(--raised);
-    border: 1px solid var(--border);
+    background: transparent;
+    border: 1px solid var(--outline);
     border-radius: 999px;
+    color: var(--accent);
     cursor: pointer;
     font-weight: 500;
     white-space: nowrap;
@@ -253,7 +260,7 @@ export const panelStyles = css`
     font-weight: 600;
   }
   .button.primary:hover {
-    background: #d4ee8f;
+    background: #e0d4ff;
   }
   .button.danger {
     color: var(--danger);
@@ -284,7 +291,7 @@ export const panelStyles = css`
   .message {
     padding: 8px 12px;
     border-radius: 10px;
-    background: rgb(255 138 128 / 0.1);
+    background: rgb(242 184 181 / 0.1);
     color: var(--danger);
     font-size: 13px;
   }
@@ -328,16 +335,16 @@ export const panelStyles = css`
     height: 8px;
     border-radius: 50%;
     background: var(--accent);
-    box-shadow: 0 0 0 4px rgb(198 228 122 / 0.18);
+    box-shadow: 0 0 0 4px rgb(208 188 255 / 0.18);
     animation: glow 2s ease-in-out infinite;
   }
   .live.guest i {
-    background: #8ab4f8;
-    box-shadow: 0 0 0 4px rgb(138 180 248 / 0.18);
+    background: var(--faint);
+    box-shadow: 0 0 0 4px rgb(147 143 153 / 0.18);
   }
   @keyframes glow {
     50% {
-      box-shadow: 0 0 0 7px rgb(198 228 122 / 0.05);
+      box-shadow: 0 0 0 7px rgb(208 188 255 / 0.05);
     }
   }
 
@@ -346,6 +353,7 @@ export const panelStyles = css`
     flex-direction: column;
     gap: 6px;
     padding: 14px;
+    border: 1px solid var(--border);
     border-radius: 12px;
     background: var(--raised);
   }
@@ -384,8 +392,8 @@ export const panelStyles = css`
     padding: 3px;
     gap: 3px;
     border-radius: 10px;
-    background: #0f0f0f;
-    border: 1px solid var(--border);
+    background: var(--field);
+    border: 1px solid var(--outline);
   }
   .segmented button {
     padding: 6px 4px;
@@ -401,8 +409,8 @@ export const panelStyles = css`
     color: var(--text);
   }
   .segmented button[aria-checked="true"] {
-    background: var(--raised);
-    color: var(--text);
+    background: var(--tag);
+    color: var(--tag-ink);
     box-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
   }
   .segmented + .hint {
@@ -428,7 +436,7 @@ export const panelStyles = css`
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    color: #fff;
+    color: var(--text);
     font-size: 11px;
     font-weight: 600;
   }
@@ -445,8 +453,8 @@ export const panelStyles = css`
     font-size: 11px;
   }
   .tag.host {
-    background: rgb(198 228 122 / 0.14);
-    color: var(--accent);
+    background: var(--tag);
+    color: var(--tag-ink);
   }
 
   .queue {
@@ -565,11 +573,11 @@ export const panelStyles = css`
     padding: 2px 8px;
     border-radius: 999px;
     font-size: 11px;
-    background: rgb(255 209 128 / 0.12);
-    color: #ffd180;
+    background: var(--tag);
+    color: var(--warn);
   }
   .sync[data-sync="true"] {
-    background: rgb(198 228 122 / 0.12);
+    background: rgb(208 188 255 / 0.14);
     color: var(--accent);
   }
 
@@ -587,9 +595,10 @@ export const panelStyles = css`
   }
   .toast {
     padding: 10px 16px;
+    border: 1px solid var(--border);
     border-radius: 10px;
-    background: #f1f1f1;
-    color: #0f0f0f;
+    background: var(--hover);
+    color: var(--text);
     font-size: 13px;
     font-weight: 500;
     box-shadow: 0 8px 30px rgb(0 0 0 / 0.45);
@@ -659,7 +668,7 @@ export const panelStyles = css`
     background: var(--accent);
   }
   .dot.warn {
-    background: #ffd180;
+    background: var(--warn);
   }
   .dot.fail {
     background: var(--danger);
