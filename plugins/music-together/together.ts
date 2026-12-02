@@ -511,7 +511,17 @@ export class Together {
       return true;
     } catch (error) {
       this.#env.log.warn("couldn't join the Listen Together room", error);
-      return failed();
+      const reason = error instanceof Error ? error.message.trim() : "";
+      const detail = reason.includes("timed out")
+        ? this.#env.t("plugins.music-together.toast.listen-together-join-timeout", "the host didn't approve in time")
+        : reason;
+      return this.#fail(
+        detail
+          ? this.#env.t("plugins.music-together.toast.listen-together-join-failed", "Couldn't join the Listen Together room: {{reason}}", {
+              reason: detail,
+            })
+          : this.#env.t("plugins.music-together.toast.join-failed", "Failed to join Music Together"),
+      );
     } finally {
       this.#end(attempt);
     }

@@ -406,6 +406,13 @@ export class ListenTogetherRoom {
       case MESSAGE.ERROR: {
         const error = payload as PayloadMap["error"];
         this.#emit("error", error);
+        // A room that does not exist (or a refused round trip) must fail the
+        // pending create/join now, not after the caller's timeout.
+        const failure = new Error(error.message || error.code);
+        this.#createWaiter?.reject(failure);
+        this.#createWaiter = undefined;
+        this.#joinWaiter?.reject(failure);
+        this.#joinWaiter = undefined;
         return;
       }
       case MESSAGE.RECONNECTED: {

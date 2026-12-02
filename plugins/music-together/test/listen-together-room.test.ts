@@ -214,6 +214,14 @@ describe("ListenTogetherRoom", () => {
     expect(room.state).toBe("disconnected");
   });
 
+  test("a server error fails a pending join at once", async () => {
+    const { room, socket } = await connected();
+    const joining = room.joinRoom("ABCDEFGH", "Guest");
+    await Promise.resolve();
+    socket.deliver(MESSAGE.ERROR, { code: "room_not_found", message: "Room not found" });
+    await expect(joining).rejects.toThrow("Room not found");
+  });
+
   test("a rejected join settles the promise with the reason", async () => {
     const { room, socket, seen } = await connected();
     const joining = room.joinRoom("ABCDEFGH", "Guest");
