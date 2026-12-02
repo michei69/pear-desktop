@@ -18,6 +18,11 @@ import {
 
 export type ConnectionState = "disconnected" | "connecting" | "connected" | "reconnecting" | "error";
 
+/** Metrolist's public room server. */
+export const DEFAULT_SERVER_URL = "wss://metroserverx.meowery.eu/ws";
+/** Advertised to the room server; guests only use it for display. */
+export const CLIENT_VERSION = "4.0.0";
+
 const CAPABILITY_TIMEOUT_MS = 10_000;
 const PING_INTERVAL_MS = 10_000;
 const RECONNECT_BASE_MS = 1_000;

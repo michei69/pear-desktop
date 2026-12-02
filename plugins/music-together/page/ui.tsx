@@ -14,7 +14,7 @@ function useTogether(together: Together) {
 
 export function LauncherButton({ together, open, onClick }: { together: Together; open: boolean; onClick(): void }) {
   useTogether(together);
-  const count = Object.keys(together.profiles).length;
+  const count = Math.max(Object.keys(together.profiles).length, together.roomMembers.length);
   const active = together.mode !== "disconnected";
   return (
     <button
@@ -39,7 +39,7 @@ export interface PanelProps {
   account: Account | null;
   name: string;
   setName(name: string): void;
-  copy(text: string): void;
+  copy(text: string, message?: string): void;
   copyDiagnostics(text: string): void;
   /** A YTM toast, for session and diagnostics feedback. */
   toast(message: string): void;
@@ -126,8 +126,8 @@ function Start({ together, t, account, name, setName, copy, toast }: PanelProps)
       >
         <input
           class="code-input"
-          placeholder={t("plugins.music-together.dialog.enter-host", "Enter Host ID")}
-          aria-label={t("plugins.music-together.dialog.enter-host", "Enter Host ID")}
+          placeholder={t("plugins.music-together.dialog.enter-host-or-code", "Enter Host ID or room code")}
+          aria-label={t("plugins.music-together.dialog.enter-host-or-code", "Enter Host ID or room code")}
           value={hostId}
           onInput={(e) => setHostId(e.currentTarget.value)}
         />
@@ -145,7 +145,7 @@ function Connected({ together, t, copy, toast }: PanelProps) {
   return (
     <>
       <div class="status">
-        <span class={`live${host ? "" : " guest"}`}>
+        <span class={host ? "live" : "live guest"}>
           <i />
           {host
             ? t("plugins.music-together.menu.status.host", "Connected as Host")
@@ -163,6 +163,74 @@ function Connected({ together, t, copy, toast }: PanelProps) {
           </div>
         </div>
       )}
+      {host && together.roomCode && (
+        <div class="code-card">
+          <span class="label">{t("plugins.music-together.menu.listen-together-code", "Listen Together room code")}</span>
+          <div class="code-row">
+            <code class="host-id">{together.roomCode}</code>
+            <button
+              type="button"
+              class="button small"
+              onClick={() => copy(together.roomCode, t("plugins.music-together.toast.room-code-copied", "Room code copied to clipboard"))}
+            >
+              {t("plugins.music-together.menu.copy-room-code", "Copy code")}
+            </button>
+          </div>
+          {together.roomInviteLink && (
+            <div class="code-row">
+              <button
+                type="button"
+                class="button small"
+                onClick={() =>
+                  copy(
+                    together.roomInviteLink as string,
+                    t("plugins.music-together.toast.invite-link-copied", "Invite link copied to clipboard"),
+                  )
+                }
+              >
+                {t("plugins.music-together.menu.copy-invite-link", "Copy invite link")}
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+      {host && together.joinRequests.length > 0 && (
+        <div class="field">
+          <span>{t("plugins.music-together.menu.join-requests", "Waiting to join Listen Together")}</span>
+          <ul class="people">
+            {together.joinRequests.map((request) => (
+              <li key={request.userId}>
+                <span class="name">{request.username}</span>
+                <button type="button" class="button small" onClick={() => together.approveJoin(request.userId)}>
+                  {t("plugins.music-together.ui.approve", "Approve")}
+                </button>
+                <button type="button" class="button small" onClick={() => together.rejectJoin(request.userId)}>
+                  {t("plugins.music-together.ui.reject", "Reject")}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {together.roomMembers.length > 0 && (
+        <div class="field">
+          <span>{t("plugins.music-together.menu.room-members", "Listen Together room")}</span>
+          <ul class="people">
+            {together.roomMembers.map((member) => (
+              <li key={member.userId}>
+                <span class="name">{member.username}</span>
+                {member.isHost && <span class="tag host">host</span>}
+                {!member.isConnected && <span class="tag">{t("plugins.music-together.ui.offline", "offline")}</span>}
+                {host && !member.isHost && (
+                  <button type="button" class="button small" onClick={() => together.kickUser(member.userId)}>
+                    {t("plugins.music-together.ui.kick", "Remove")}
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <div class="field">
         <span>{t("plugins.music-together.menu.set-permission", "Change Control Permission")}</span>
         {host ? (
@@ -175,25 +243,27 @@ function Connected({ together, t, copy, toast }: PanelProps) {
                 title={together.permissionLabel(permission)}
                 onClick={() => void together.setPermission(permission)}
               >
-                {t(`plugins.music-together.settings.defaultPermission.options.${permission}`, permission)}
+                {t("plugins.music-together.settings.defaultPermission.options." + permission, permission)}
               </button>
             ))}
           </div>
         ) : null}
         <p class="hint">{together.permissionLabel(together.permission)}</p>
       </div>
-      <div class="field">
-        <span>{t("plugins.music-together.menu.connected-users", "Connected Users")}</span>
-        {users.length === 0 ? (
-          <p class="hint">{t("plugins.music-together.menu.empty-user", "No connected users")}</p>
-        ) : (
-          <ul class="people">
-            {users.map((user) => (
-              <User user={user} host={user.id === (host ? together.id : undefined)} />
-            ))}
-          </ul>
-        )}
-      </div>
+      {(users.length > 0 || !together.room) && (
+        <div class="field">
+          <span>{t("plugins.music-together.menu.connected-users", "Connected Users")}</span>
+          {users.length === 0 ? (
+            <p class="hint">{t("plugins.music-together.menu.empty-user", "No connected users")}</p>
+          ) : (
+            <ul class="people">
+              {users.map((user) => (
+                <User user={user} host={user.id === (host ? together.id : undefined)} />
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
       <button
         type="button"
         class="button danger wide"
@@ -213,7 +283,6 @@ function Connected({ together, t, copy, toast }: PanelProps) {
     </>
   );
 }
-
 const CHECK_ORDER: readonly CheckId[] = ["signaling", "stun", "turn", "nat"];
 
 const CHECK_LABEL: Record<CheckId, string> = {

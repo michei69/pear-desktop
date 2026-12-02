@@ -13,6 +13,43 @@ interface VideoRenderer {
   selected?: boolean;
 }
 
+/** The optional metadata YTM's queue rows carry, for sharing the queue with Listen Together. */
+interface RendererText {
+  simpleText?: string;
+  runs?: { text?: string }[];
+}
+
+interface RendererThumbnail {
+  thumbnails?: { url?: string }[];
+}
+
+interface QueueRenderer extends VideoRenderer {
+  title?: RendererText;
+  longBylineText?: RendererText;
+  lengthText?: RendererText;
+  thumbnail?: RendererThumbnail;
+}
+
+/** A queue row with the metadata a Listen Together room shows. */
+export interface QueueTrack {
+  videoId: string;
+  title: string;
+  artist: string;
+  durationSeconds: number;
+  thumbnail?: string;
+}
+
+const rendererText = (value: RendererText | undefined) => value?.simpleText ?? value?.runs?.map((run) => run.text ?? "").join("") ?? "";
+
+/** "3:45" or "1:02:03" as seconds; unreadable lengths are 0 (unknown). */
+const rendererDuration = (value: RendererText | undefined) => {
+  const parts = rendererText(value)
+    .split(":")
+    .map((part) => Number(part.trim()));
+  if (!parts.length || parts.some((part) => !Number.isFinite(part))) return 0;
+  return parts.reduce((total, part) => total * 60 + part, 0);
+};
+
 /** An item of YTM's queue state: a video, or a wrapper with the video as its primary renderer. */
 export type QueueItem =
   | { playlistPanelVideoRenderer: VideoRenderer }
@@ -251,6 +288,22 @@ export class Queue {
   /** The rendered queue as owner data, for broadcasting a full queue sync. */
   videoDataFromQueue() {
     return this.currentVideoData();
+  }
+
+  /** The rendered queue with the metadata Listen Together guests show. */
+  trackInfos(): QueueTrack[] {
+    return mapQueueItem((item) => {
+      if (!item?.videoId) return undefined;
+      const renderer = item as QueueRenderer;
+      const thumbnail = renderer.thumbnail?.thumbnails?.at(-1)?.url;
+      return {
+        videoId: item.videoId,
+        title: rendererText(renderer.title) || item.videoId,
+        artist: rendererText(renderer.longBylineText),
+        durationSeconds: rendererDuration(renderer.lengthText),
+        ...(thumbnail ? { thumbnail } : {}),
+      } satisfies QueueTrack;
+    }, this.rawItems).filter((track): track is QueueTrack => !!track);
   }
 
   /** The owner mirror the rendered queue store implies, in store order. */

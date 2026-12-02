@@ -362,6 +362,21 @@ test("queue rows are flattened for owner matching and selection", () => {
   expect(indexOfQueueVideoId(items, "missing")).toBe(-1);
 });
 
+test("queue rows carry the metadata Listen Together shows", () => {
+  const rich = {
+    playlistPanelVideoRenderer: {
+      videoId: "a",
+      selected: true,
+      title: { runs: [{ text: "Song" }] },
+      longBylineText: { runs: [{ text: "Artist" }, { text: " • " }, { text: "Album" }] },
+      lengthText: { simpleText: "3:45" },
+      thumbnail: { thumbnails: [{ url: "small" }, { url: "big" }] },
+    },
+  } as unknown as QueueItem;
+  const shared = new Queue({ queue: fakeQueue([rich], 0).element, getProfile: () => undefined, t: (_k, f = "") => f });
+  expect(shared.trackInfos()).toEqual([{ videoId: "a", title: "Song", artist: "Artist • Album", durationSeconds: 225, thumbnail: "big" }]);
+});
+
 test("malformed rows never throw while the queue is read", () => {
   // The redux queue is runtime data: slots can be null and a wrapper can have no
   // primary renderer after \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063 switches player pages.

@@ -4,7 +4,9 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import type { ConnectionLike, ConnectionListener, ConnectionMode } from "../connection.ts";
 import { accountFromMenu } from "../account.ts";
 import { Queue } from "../queue.ts";
-import { Together, type TogetherEnvironment } from "../together.ts";
+import type { PlaybackActionPayload, RoomState, UserInfo } from "../listen-together/protocol.ts";
+import type { ConnectionState, RoomEvents } from "../listen-together/room.ts";
+import { Together, type RoomLike, type TogetherEnvironment } from "../together.ts";
 import type { ConnectionEventMap, ConnectionEventUnion, Permission } from "../types.ts";
 import { fakeQueue } from "./queue-fake.ts";
 
@@ -95,8 +97,121 @@ class FakePlayer {
   pauseVideo() {
     this.state = 2;
   }
+  volume = 50;
+  duration = 200;
+  video = { video_id: "a", title: "Track A", author: "Artist A" };
+  getVideoData() {
+    return this.video;
+  }
+  getPlayerResponse() {
+    return {
+      videoDetails: {
+        videoId: this.video.video_id,
+        title: this.video.title,
+        author: this.video.author,
+        lengthSeconds: String(this.duration),
+        thumbnail: { thumbnails: [{ url: "https://i.example/cover.jpg", width: 120, height: 120 }] },
+      },
+    } as never;
+  }
+  getDuration() {
+    return this.duration;
+  }
+  getVolume() {
+    return this.volume;
+  }
+  setVolume(volume: number) {
+    this.volume = volume;
+  }
   asApi() {
     return this as unknown as YTPlayerApi;
+  }
+}
+
+/** A metroserver room driven by the test instead of a socket. */
+class FakeRoom implements RoomLike {
+  state: ConnectionState = "disconnected";
+  roomCode: string | undefined;
+  userId: string | undefined;
+  isHost = false;
+  users: UserInfo[] = [];
+  events: Partial<RoomEvents> = {};
+  published: PlaybackActionPayload[] = [];
+  actions: PlaybackActionPayload[] = [];
+  approved: string[] = [];
+  rejected: string[] = [];
+  kicked: string[] = [];
+  left = false;
+  joinState: RoomState | undefined;
+
+  async connect() {
+    this.state = "connected";
+  }
+
+  async createRoom(username: string) {
+    this.isHost = true;
+    this.roomCode = "ROOM1234";
+    this.userId = "room-host";
+    this.users = [{ userId: this.userId, username, isHost: true, isConnected: true }];
+    this.events.members?.(this.users);
+    return { roomCode: this.roomCode, userId: this.userId, sessionToken: "token" };
+  }
+
+  async joinRoom(code: string, username: string) {
+    this.roomCode = code;
+    this.isHost = false;
+    this.userId = "room-guest";
+    this.users = [
+      { userId: "room-host", username: "Host", isHost: true, isConnected: true },
+      { userId: this.userId, username, isHost: false, isConnected: true },
+    ];
+    this.events.members?.(this.users);
+    return (
+      this.joinState ?? {
+        roomCode: code,
+        hostId: "room-host",
+        users: this.users,
+        isPlaying: false,
+        position: 0,
+        lastUpdate: 0,
+        volume: 1,
+        queue: [],
+        revision: 0,
+      }
+    );
+  }
+
+  approveJoin(userId: string) {
+    this.approved.push(userId);
+  }
+
+  rejectJoin(userId: string) {
+    this.rejected.push(userId);
+  }
+
+  kickUser(userId: string) {
+    this.kicked.push(userId);
+  }
+
+  hostPublish(action: PlaybackActionPayload) {
+    this.published.push(action);
+  }
+
+  guestAction(action: PlaybackActionPayload) {
+    this.actions.push(action);
+  }
+
+  leaveRoom() {
+    this.left = true;
+    this.state = "disconnected";
+  }
+
+  close() {
+    this.left = true;
+  }
+
+  emit<K extends keyof RoomEvents>(kind: K, ...args: Parameters<RoomEvents[K]>) {
+    (this.events[kind] as ((...values: Parameters<RoomEvents[K]>) => void) | undefined)?.(...args);
   }
 }
 
@@ -130,10 +245,18 @@ function environment(
   id: string,
   queue: ReturnType<typeof fakeQueue>,
   toasts: string[],
-  options: { player?: FakePlayer; permission?: Permission } = {},
+  options: { player?: FakePlayer; permission?: Permission; room?: FakeRoom } = {},
 ): TogetherEnvironment {
   return {
     createConnection: () => new FakeConnection(id, network),
+    ...(options.room
+      ? {
+          createRoom: (events) => {
+            options.room!.events = events;
+            return options.room!;
+          },
+        }
+      : {}),
     queueElement: () => queue.element,
     player: () => options.player?.asApi() ?? null,
     toast: (message) => toasts.push(message),
@@ -474,3 +597,168 @@ class PendingConnection extends FakeConnection {
     super.disconnect();
   }
 }
+
+describe("Listen Together rooms", () => {
+  test("hosting opens a room and publishes the current track and upcoming queue", async () => {
+    const hostQueue = fakeQueue(["a", "b"], 0);
+    const player = new FakePlayer();
+    const room = new FakeRoom();
+    const host = new Together(environment(new Network(), "host-id", hostQueue, [], { player, room }));
+    expect(await host.host()).toBe(true);
+    await settle();
+
+    expect(host.room).toBe(room);
+    expect(host.roomCode).toBe("ROOM1234");
+    expect(host.roomInviteLink).toBe("https://metrolist.cc/listen?code=ROOM1234");
+    expect(host.isRoomHost).toBe(true);
+    expect(host.roomMembers.map((member) => member.username)).toEqual(["host-id"]);
+
+    // The track carries the player's metadata; the queue is the rows after it.
+    const change = room.published.find((action) => action.action === "change_track");
+    expect(change).toMatchObject({
+      trackId: "a",
+      trackInfo: { id: "a", title: "Track A", artist: "Artist A", duration: 200000 },
+      queue: [{ id: "b" }],
+    });
+    expect(room.published.some((action) => action.action === "sync_queue")).toBe(true);
+
+    host.stop();
+    expect(room.left).toBe(true);
+    expect(host.roomCode).toBe("");
+  });
+
+  test("the host is prompted for room joins and decides them", async () => {
+    const room = new FakeRoom();
+    const host = new Together(environment(new Network(), "host-id", fakeQueue(["a"], 0), [], { room }));
+    await host.host();
+    await settle();
+
+    room.emit("joinRequest", { userId: "guest-1", username: "Guest One" });
+    expect(host.joinRequests).toEqual([{ userId: "guest-1", username: "Guest One" }]);
+
+    const before = room.published.length;
+    host.approveJoin("guest-1");
+    expect(host.joinRequests).toEqual([]);
+    expect(room.approved).toEqual(["guest-1"]);
+    // The approved guest gets the current state, not an empty room.
+    expect(room.published.length).toBeGreaterThan(before);
+
+    room.emit("joinRequest", { userId: "guest-2", username: "Guest Two" });
+    host.rejectJoin("guest-2");
+    expect(host.joinRequests).toEqual([]);
+    expect(room.rejected).toEqual(["guest-2"]);
+
+    host.kickUser("guest-1");
+    expect(room.kicked).toEqual(["guest-1"]);
+    host.stop();
+  });
+
+  test("a Metrolist guest's actions reach the host's queue and player", async () => {
+    const hostQueue = fakeQueue(["a", "b"], 0);
+    const player = new FakePlayer();
+    const room = new FakeRoom();
+    const host = new Together(environment(new Network(), "host-id", hostQueue, [], { player, room, permission: "all" }));
+    await host.host();
+    await settle();
+
+    room.emit("playback", { action: "change_track", trackId: "b" }, "guest");
+    await settle();
+    expect(hostQueue.selected()).toBe(1);
+
+    room.emit("playback", { action: "seek", position: 42000 }, "guest");
+    await settle();
+    expect(player.time).toBe(42);
+
+    room.emit("playback", { action: "pause", position: 42000 }, "guest");
+    await settle();
+    expect(player.state).toBe(2);
+    // Other room guests get the pause with the position, not a bare seek.
+    expect(room.published.at(-1)).toMatchObject({ action: "pause", position: 42000 });
+
+    host.stop();
+  });
+
+  test("with host-only, a room guest's change is refused and the host's state republished", async () => {
+    const hostQueue = fakeQueue(["a", "b"], 0);
+    const player = new FakePlayer();
+    const room = new FakeRoom();
+    const host = new Together(environment(new Network(), "host-id", hostQueue, [], { player, room, permission: "host-only" }));
+    await host.host();
+    await settle();
+    const before = room.published.length;
+
+    room.emit("playback", { action: "change_track", trackId: "b" }, "guest");
+    room.emit("playback", { action: "seek", position: 42000 }, "guest");
+    await settle();
+
+    expect(hostQueue.selected()).toBe(0);
+    expect(player.time).toBe(0);
+    expect(room.published.length).toBeGreaterThanOrEqual(before);
+    host.stop();
+  });
+
+  test("joining a code applies the room's track, queue and position", async () => {
+    const player = new FakePlayer();
+    const guestQueue = fakeQueue();
+    const room = new FakeRoom();
+    room.joinState = {
+      roomCode: "ROOM1234",
+      hostId: "room-host",
+      users: [],
+      currentTrack: { id: "a", title: "A", artist: "X", duration: 200000 },
+      isPlaying: true,
+      position: 42000,
+      lastUpdate: 0,
+      volume: 1,
+      queue: [{ id: "b", title: "B", artist: "Y", duration: 100000 }],
+      revision: 1,
+    };
+    const guest = new Together(environment(new Network(), "guest-id", guestQueue, [], { player, room }));
+
+    expect(await guest.join("ROOM1234")).toBe(true);
+    await settle();
+    expect(guest.mode).toBe("guest");
+    expect(guestQueue.ids()).toEqual(["a", "b"]);
+    expect(guestQueue.selected()).toBe(0);
+    expect(player.time).toBe(42);
+    expect(player.state).toBe(1);
+
+    guest.stop();
+    expect(room.left).toBe(true);
+  });
+
+  test("a room guest follows the host and sends its own controls", async () => {
+    const player = new FakePlayer();
+    const guestQueue = fakeQueue();
+    const room = new FakeRoom();
+    const guest = new Together(environment(new Network(), "guest-id", guestQueue, [], { player, room }));
+    await guest.join("https://metrolist.cc/listen?code=ROOM1234");
+    await settle();
+
+    room.emit(
+      "playback",
+      {
+        action: "change_track",
+        trackId: "c",
+        trackInfo: { id: "c", title: "C", artist: "Z", duration: 180000 },
+        position: 10000,
+        queue: [],
+      },
+      "host",
+    );
+    await settle();
+    expect(guestQueue.ids()).toEqual(["c"]);
+    expect(player.time).toBe(10);
+
+    // YTM's own row change becomes a change_track request to the room's host.
+    guestQueue.store.dispatch({ type: "SET_INDEX", payload: 0 });
+    await settle();
+    expect(room.actions.at(-1)).toMatchObject({ action: "change_track", trackId: "c" });
+
+    player.state = 2;
+    player.emit("onStateChange");
+    expect(room.actions.at(-1)).toMatchObject({ action: "pause" });
+
+    guest.stop();
+  });
+});

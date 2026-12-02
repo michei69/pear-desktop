@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { decodeMessage, encodeMessage, MESSAGE, type MessageType, type PayloadMap, type RoomState } from "../listen-together/protocol.ts";
+import { decodeMessage, encodeMessage, MESSAGE, type MessageType, type RoomState } from "../listen-together/protocol.ts";
 import { ListenTogetherRoom, type RoomEvents, type WebSocketLike } from "../listen-together/room.ts";
 
 const SERVER_CAPS = { supportsProtobuf: true, supportsCompression: false, serverVersion: "1", features: [], canHost: true };

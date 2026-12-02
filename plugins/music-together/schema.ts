@@ -1,5 +1,6 @@
 import { config } from "@pear/sdk";
 import { DEFAULT_ICE_ENTRIES } from "./ice.ts";
+import { DEFAULT_SERVER_URL } from "./listen-together/room.ts";
 
 export const schema = {
   displayName: config.string("", {
@@ -17,6 +18,10 @@ export const schema = {
     ],
     { label: "What guests can do", description: "Default for new sessions; change it any time while hosting." },
   ),
+  listenTogetherServer: config.string(DEFAULT_SERVER_URL, {
+    label: "Listen Together server",
+    description: "The metroserver that hosts Listen Together rooms for Metrolist and other Music Together clients.",
+  }),
   iceServers: config.list([...DEFAULT_ICE_ENTRIES], {
     label: "STUN and TURN servers",
     description:

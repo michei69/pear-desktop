@@ -7,6 +7,7 @@ import { render } from "preact";
 import { type AppElement, fetchAccount } from "../account.ts";
 import { Connection } from "../connection.ts";
 import { parseIceServers } from "../ice.ts";
+import { CLIENT_VERSION, DEFAULT_SERVER_URL, ListenTogetherRoom } from "../listen-together/room.ts";
 import type { QueueElement } from "../queue.ts";
 import type { schema } from "../schema.ts";
 import { Together } from "../together.ts";
@@ -30,6 +31,12 @@ export function mountTogether(ctx: Ctx) {
   const together = new Together({
     // Read at host/join time, so a changed server list applies to the next session.
     createConnection: () => new Connection(ctx.log, parseIceServers(ctx.config.iceServers)),
+    createRoom: (events) =>
+      new ListenTogetherRoom({
+        serverUrl: ctx.config.listenTogetherServer.trim() || DEFAULT_SERVER_URL,
+        clientVersion: CLIENT_VERSION,
+        events,
+      }),
     queueElement: () => ctx.$<QueueElement>("queue"),
     player: () => ctx.player.api as YTPlayerApi | null,
     toast: (message) => ctx.toast(message),
@@ -45,10 +52,10 @@ export function mountTogether(ctx: Ctx) {
 
   let open = false;
   let stopped = false;
-  const copy = (text: string) => {
+  const copy = (text: string, message?: string) => {
     void ctx.host.invoke("copy", text).then(
-      () => ctx.toast(t("plugins.music-together.toast.id-copied", "Host ID copied to clipboard")),
-      () => ctx.toast(t("plugins.music-together.toast.id-copy-failed", "Failed to copy Host ID to clipboard")),
+      () => ctx.toast(message ?? t("plugins.music-together.toast.id-copied", "Host ID copied to clipboard")),
+      () => ctx.toast(t("plugins.music-together.toast.id-copy-failed", "Failed to copy to clipboard")),
     );
   };
   const copyDiagnostics = (text: string) => {
