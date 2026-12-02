@@ -353,6 +353,7 @@ async function main() {
     core.apply("window");
     // Picks up the saved icon option (the Dock icon on macOS, the window icon).
     core.apply("appearance");
+    core.apply("performance");
     void api.apply();
     if (process.argv.includes(SETTINGS_FLAG)) openSettingsWindow(settings.core("appearance").useYtmIcons);
     scheduleLaterTasks({ settings });

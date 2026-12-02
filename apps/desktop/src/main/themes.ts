@@ -201,6 +201,11 @@ export class Themes {
 
     this.#reload();
     this.#pruneMissingThemes();
+    // performance.noLiveThemeWatch: read once, at launch or when a theme is selected.
+    if (this.#settings.core?.("performance").noLiveThemeWatch) {
+      void this.#consentSelected();
+      return;
+    }
     try {
       // Recursive because a theme is a folder, and editors often replace files
       // atomically (rename), which a per-file watcher would miss.
@@ -350,7 +355,6 @@ export class Themes {
 
   /** Asks for consent to the selected theme's script at startup (no window yet). */
   async #consentSelected() {
-    await this.#refresh();
     const selected = this.#themes.find((theme) => theme.id === this.selected);
     if (!selected?.js) return;
     if (isJsConsented(selected, this.#settings.themeConfig().themeConsent)) return;

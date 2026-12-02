@@ -23,7 +23,7 @@ Main process (`apps/desktop/src/main/index.ts`):
 3. `new PluginHost(...)` filters plugins by platform and creates the plugin registry.
 4. `loadSmtc()` in `smtc.ts` resolves the optional Windows native addon before the Chromium feature switches are applied. `beforeReady()` in `startup-tasks.ts` then applies `advanced.disableHardwareAcceleration`, registers the privileged `pear` scheme, runs every enabled plugin's `host.beforeReady`, turns Chromium's own media session off only when that addon loaded (a missing or unbuilt addon leaves Chromium's media keys in place instead of none), and appends the collected Chromium feature switches.
 5. `whenReady`: `hardenSession()` installs the permission handlers, load i18n with `loadI18n(resolveLanguage(...))` and give it to the plugin host, build the language sync callbacks, install the core `WebRequest` listeners through `setupNet()`, serve the settings window, start the feature-flag metadata download, create the settings surfaces' restart sessions (`RestartSessions`), register `ipcMain` handlers, start the theme engine (`CoreOptions.start()`), build the native menu, seed Google's consent cookie, apply the configured proxy, create the main window, start the SMTC mirror when the addon loaded, create the update manager and the API server, then `plugins.attach()` starts the host parts that are enabled.
-6. After attach: register the `youtubemusic://` protocol handler, apply the window and appearance options (the Windows shortcut icons follow `appearance.useYtmIcons`), apply the API server config, open the settings window when `--settings` is on the command line, and schedule the delayed cache clear and update check.
+6. After attach: register the `youtubemusic://` protocol handler, apply the window, appearance and performance options (the Windows shortcut icons follow `appearance.useYtmIcons`), apply the API server config, open the settings window when `--settings` is on the command line, and schedule the delayed cache clear and update check.
 7. `before-quit` stops SMTC, the update manager, the theme poller, the API server and all host plugin instances, then flushes the config file.
 
 Preload (`apps/desktop/src/preload/index.ts`), loaded in YTM:
@@ -77,7 +77,7 @@ Settings are stored in `<userData>/config.json` by `apps/desktop/src/main/config
 
 - `plugins.<id>` holds `{ enabled, ...config }`. The API server is stored as `plugins.api-server`, where pear-desktop kept it.
 - `options.*` holds the core sections `general`, `window`, `appearance`, `advanced` and `site`, plus the theme keys `theme`, `themePresets`, `themeOverrides`, `themeConsent` and `themesSeeded`, and the legacy `themes` CSS list until it is migrated.
-- `options.performanceMode` holds the performance switches (`flags`, `css`, `animations`, `plugins`); `plugins.settings-ui` holds the settings dialog's own options where pear-desktop's settings-ui plugin kept them (a core section, like the API server).
+- `options.performanceMode` holds the `performance` core section's switches (see [Performance](#performance)); `plugins.settings-ui` holds the settings dialog's own options where pear-desktop's settings-ui plugin kept them (a core section, like the API server).
 - `options.advanced.restartOnConfigChanges` relaunches the app after every core option write and after enabling or disabling a plugin when it is on (see [Settings UI](#settings-ui)).
 - `options.site.siteFlags` holds the feature-flag overrides as `name=value` entries; a value is a boolean, a number, text, or a `json:`-prefixed JSON literal (objects, arrays, `null`, and text that would otherwise read as a number or boolean). The Flags section edits the same list with typed controls.
 - `url`, `window-size`, `window-position` and `window-maximized` hold the last played track (pear-desktop's key, reopened by `general.resumeOnStart`) and the window state.
@@ -180,19 +180,28 @@ Translations are JSON files in `src/i18n/resources/<code>.json`. Each starts wit
 
 ## Performance
 
-The `performance` core section holds four restart-only switches (`options.performanceMode`), each read once at page start:
+The `performance` core section holds switches that trade some work for fidelity or responsiveness. Most are read at page start; the two that apply live say so.
 
 - `flags` forces cheaper YTM feature flags (artwork thumbnails, Lottie/Rive animations, watch cinematics, queue and icon rendering); the map is `performanceModeFeatureFlags` in `packages/sdk/src/core-config.ts`, merged under the user's own `site.siteFlags` by `performanceModeOverrides()`, so the page and the API server's feature-flag read report the same applied values.
 - `css` injects a stylesheet that collapses animations and transitions, removes backdrop filters and disables layer hints.
 - `animations` installs a Web Animations throttle that collapses animations touching non-composited layout properties.
 - `plugins` skips the page halves of `ambient-mode`, `blur-nav-bar` and `visualizer`; their config and host parts are untouched, so turning the switch off restores them.
+- `backgroundThrottle` turns Chromium's background throttling back on while the window is hidden or minimized. It applies live through `webContents.setBackgroundThrottling`; background integrations then update at the throttled rate.
+- `aggressiveMemoryRelease` also hands the renderer's caches back shortly after minimizing, not only after a long hide to the tray. It applies live.
+- `ecoPolling` lengthens the heavy plugin timers (skip-silences, crossfade alignment, playback recovery, page/queue scans, ad ticks, the clock).
+- `visualQuality` caps ambient mode at 15 fps / a smaller sample and the visualizer at 30 fps.
+- `lowMemory` stops crossfade from buffering whole tracks and streams its tail instead.
+- `lightAdblock` keeps Do Not Track's network blocking but skips its cosmetic element hiding, which is driven by a page-wide observer.
+- `disableHeavyObservers` turns off the always-on watchers used for share-link cleaning, the inactivity keep-alive, hidden context-menu entries, toast auto-close and the multi-device popup dismissal.
+- `noLiveThemeWatch` reads the theme folders only at startup (or when a theme is selected) instead of watching them.
 
 Other performance work:
 
 - `advanced.disableHardwareAcceleration`, `advanced.autoResetAppCache` (clears the session cache 20 seconds after startup) and `general.autoUpdates` are core options.
 - `plugins/performance-improvement` injects CY Fung's timer and element-reuse scripts at page start. It is `restartRequired`, because replacing page globals cannot be undone live.
-- A window hidden to the tray hands its renderer caches back after a minute: `main-window.ts` calls `window.pearPerf.clearCache()` once the window has been hidden that long, because decoded images and fonts are re-fetchable. Showing the window again cancels the release, and a merely minimized window keeps its caches.
-- Visual plugins pause their drawing with `ctx.isWindowVisible()`, because the window keeps rendering while minimized or hidden (`backgroundThrottling: false`).
+- A window hidden to the tray hands its renderer caches back after a minute: `main-window.ts` calls `window.pearPerf.clearCache()` once the window has been hidden that long, because decoded images and fonts are re-fetchable. Showing the window again cancels the release, and a merely minimized window keeps its caches unless `performance.aggressiveMemoryRelease` is on.
+- Visual plugins pause their drawing with `ctx.isWindowVisible()`, because the window keeps rendering while minimized or hidden unless `performance.backgroundThrottle` is on.
+- The settings window runs a bridge-only preload, so it never parses the page-runtime string. The page runtime imports the Preact settings app after DOM ready instead of during the page's own start; the page runtime is one IIFE, so that code stays inside the string either way (the saving is startup work, not bundle size). Heavy plugin dependencies (InnerTube, discord-rpc, the visualizer's raw libraries) are imported only when their plugin starts.
 
 On Windows, `window.forceSmtc` replaces Chromium's media session with `smtc.ts`, which drives the native System Media Transport Controls through the optional `@michei69/node-smtc` module. The addon is resolved before the Chromium switches are applied: when it is missing or fails to build, Chromium's own media session stays enabled instead of leaving Windows with no media keys. MPRIS on Linux and the Touch Bar plugin remain separate integrations.
 

@@ -112,3 +112,44 @@ describe("restart on config changes", () => {
     expect(settings.core("advanced").restartOnConfigChanges).toBe(false);
   });
 });
+
+describe("performance.backgroundThrottle", () => {
+  // The flag means "Chromium may throttle a hidden window" (Electron's default).
+  // The app's baseline is off, and the switch opts in: on => true, off => false.
+  function throttlingCore() {
+    const dir = mkdtempSync(join(tmpdir(), "pear-core-options-"));
+    const settings = new Settings(dir, [], "4.0.0");
+    profiles.push({ settings, dir });
+    const setBackgroundThrottling = vi.fn();
+    const core = new CoreOptions(
+      settings,
+      (_key, fallback) => fallback ?? "",
+      { send: vi.fn(), window: { webContents: { setBackgroundThrottling } } } as unknown as MainWindow,
+      () => {},
+      {},
+    );
+    return { settings, core, setBackgroundThrottling };
+  }
+
+  test("does not throttle by default, and only when the switch is on", () => {
+    const { settings, core, setBackgroundThrottling } = throttlingCore();
+
+    core.apply("performance");
+    expect(setBackgroundThrottling).toHaveBeenLastCalledWith(false);
+
+    settings.setCore("performance", { backgroundThrottle: true });
+    core.apply("performance");
+    expect(setBackgroundThrottling).toHaveBeenLastCalledWith(true);
+
+    settings.setCore("performance", { backgroundThrottle: false });
+    core.apply("performance");
+    expect(setBackgroundThrottling).toHaveBeenLastCalledWith(false);
+  });
+
+  test("the settings write applies it live", async () => {
+    const { core, setBackgroundThrottling } = throttlingCore();
+
+    await core.set("performance", { backgroundThrottle: true });
+    expect(setBackgroundThrottling).toHaveBeenLastCalledWith(true);
+  });
+});

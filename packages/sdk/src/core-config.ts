@@ -200,7 +200,9 @@ export const ADVANCED = {
 
 /**
  * The performance switches: independent parts that each trade some visual
- * fidelity for cheaper rendering. Read at page start, so each needs a restart.
+ * fidelity or responsiveness for cheaper work. Most are read at page start, so
+ * they need a restart; `backgroundThrottle` and `aggressiveMemoryRelease` say
+ * so by omitting the flag and apply live.
  */
 export const PERFORMANCE = {
   flags: config.bool(false, {
@@ -227,6 +229,54 @@ export const PERFORMANCE = {
     label: "Skip heavy visual plugins",
     description: "Does not start the renderer half of Ambient mode, Blur navigation bar and Visualizer. Their settings are kept.",
     group: "Rendering",
+    restart: true,
+  }),
+  visualQuality: config.bool(false, {
+    label: "Limit visual effects",
+    description: "Caps the ambient glow at 15 fps with a smaller sample, and the visualizer at 30 fps. Visuals stay, but with less detail.",
+    group: "Rendering",
+    restart: true,
+  }),
+  lightAdblock: config.bool(false, {
+    label: "Light ad blocking",
+    description: "Keeps Do Not Track's network blocking but skips its cosmetic element hiding, which watches the page DOM.",
+    group: "Rendering",
+    restart: true,
+  }),
+  disableHeavyObservers: config.bool(false, {
+    label: "Skip background DOM watchers",
+    description:
+      "Turns off the always-on watchers used by the share dialog's link cleaning, the inactivity prompt keep-alive, hidden context-menu entries, toast auto-close and the multi-device popup dismissal; those features stop working while this is on. Background playback keeps its protection either way.",
+    group: "Rendering",
+    restart: true,
+  }),
+  backgroundThrottle: config.bool(false, {
+    label: "Throttle when hidden",
+    description:
+      "Slows the page's timers and animation frames while the window is hidden or minimized. Background integrations update less often.",
+    group: "Background",
+  }),
+  ecoPolling: config.bool(false, {
+    label: "Relaxed polling",
+    description: "Checks silence, crossfade drift, playback health and page queues less often. Changes can take a little longer to react.",
+    group: "Background",
+    restart: true,
+  }),
+  noLiveThemeWatch: config.bool(false, {
+    label: "Only load themes at startup",
+    description: "Stops watching the themes folder for edits; theme changes apply on the next launch or after selecting a theme.",
+    group: "Background",
+    restart: true,
+  }),
+  aggressiveMemoryRelease: config.bool(false, {
+    label: "Release memory when minimized",
+    description: "Drops the page's decoded image and font caches when the window is minimized, not only when hidden to the tray.",
+    group: "Memory",
+  }),
+  lowMemory: config.bool(false, {
+    label: "Low-memory crossfade",
+    description: "Does not buffer the next track in memory; the crossfade streams its tail instead. Can stutter at the handover.",
+    group: "Memory",
     restart: true,
   }),
 };

@@ -198,7 +198,7 @@ describe("config.json from pear-desktop 3.x", () => {
       ...from312({ options: { performanceMode: true } }),
       __internal__: { migrations: { version: "3.12.4" } },
     });
-    expect(loaded.core("performance")).toEqual(allOn);
+    expect(loaded.core("performance")).toMatchObject(allOn);
   });
 
   test("performance switches are stored as the options.performanceMode object", () => {
@@ -206,13 +206,13 @@ describe("config.json from pear-desktop 3.x", () => {
     const settings = new Settings(dir, PLUGINS, "4.0.0");
     settings.setCore("performance", { css: true });
     settings.flush();
-    expect(saved(dir).options.performanceMode).toEqual({ flags: false, css: true, animations: false, plugins: false });
-    expect(settings.core("performance")).toEqual({ flags: false, css: true, animations: false, plugins: false });
+    expect(saved(dir).options.performanceMode).toMatchObject({ flags: false, css: true, animations: false, plugins: false });
+    expect(settings.core("performance")).toMatchObject({ flags: false, css: true, animations: false, plugins: false });
   });
 
   test("a profile from before the split still reads the boolean as all parts on", () => {
     const loaded = load({ options: { performanceMode: true }, __internal__: { migrations: { version: "4.0.0" } } });
-    expect(loaded.core("performance")).toEqual({ flags: true, css: true, animations: true, plugins: true });
+    expect(loaded.core("performance")).toMatchObject({ flags: true, css: true, animations: true, plugins: true });
   });
 
   test("the settings UI options are read where the settings-ui plugin kept them", () => {

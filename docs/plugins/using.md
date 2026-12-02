@@ -86,18 +86,33 @@ Plugins write their logs with a `[pear:<id>]` prefix; the core writes `[pear]` a
 
 ## Performance settings and plugins
 
-**Performance** has four independent switches, each trading some visual fidelity for cheaper rendering. They are read at page start, so each carries a restart pill:
+**Performance** holds independent switches that trade some visual fidelity or responsiveness for cheaper work. The restart-only ones carry a restart pill; **Throttle when hidden** and **Release memory when minimized** apply at once.
+
+Rendering:
 
 - **Lighter YouTube Music interface** turns off YTM's heavier artwork, motion and list-rendering features through feature-flag overrides. Your own flag overrides still win.
 - **Disable animations and backdrop blur** injects a stylesheet that collapses animations and transitions and removes backdrop blur across the interface.
 - **Reduce main-thread animation work** ends the layout animations YTM runs on the main thread as soon as they start.
 - **Skip heavy visual plugins** does not start the page halves of **Ambient mode**, **Blur navigation bar** and **Visualizer**. Their settings and main-process parts stay intact, and turning the switch off restores them.
+- **Limit visual effects** caps the ambient glow at 15 fps with a smaller sample and the visualizer at 30 fps.
+- **Light ad blocking** keeps Do Not Track's network blocking but skips its cosmetic element hiding, which watches the page DOM.
+- **Skip background DOM watchers** turns off the always-on watchers behind share-link cleaning, the inactivity prompt keep-alive, hidden context-menu entries, toast auto-close and the multi-device popup dismissal; those features stop working while it is on, but background playback keeps its protection.
+
+Background:
+
+- **Throttle when hidden** lets Chromium slow the page's timers and animation frames while the window is hidden or minimized, so background integrations update less often.
+- **Relaxed polling** checks silence, crossfade drift, playback health, page and queue scans, ad ticks and the clock less often.
+- **Only load themes at startup** stops watching the theme folders; edits apply on the next launch or after selecting a theme.
+
+Memory:
+
+- **Release memory when minimized** drops the page's decoded image and font caches when the window is minimized, not only after a long hide to the tray.
+- **Low-memory crossfade** does not buffer the next track; the crossfade streams its tail instead, which can stutter at the handover.
 
 The rest of the performance options live where they always did:
 
 - **Advanced ▸ Performance** has **Disable hardware acceleration** and **Clear the cache at startup**.
 - **Window & Tray ▸ System** has **Use Windows media controls**, which replaces Chromium's media session with the native System Media Transport Controls. If the optional native module cannot load, the app logs a warning and keeps running without native transport controls.
-- **Memory saver** checks Blink's resource usage every minute while the window is hidden and clears the renderer caches when they exceed its threshold (64 MB by default). A clear has a ten-minute cooldown. It never runs while the window is visible.
 - **Performance improvement** replaces page timers and element creation with CY Fung's batching scripts at page start. It cannot be undone live, so it is marked `restartRequired`: enable it and restart.
 - Visual plugins (ambient mode, visualizer, lyrics) stop drawing when the window is hidden or minimized, because the page keeps rendering off screen.
 

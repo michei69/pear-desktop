@@ -202,7 +202,12 @@ export class MainWindow {
     const enforced: BrowserWindowConstructorOptions = {
       ...windowBounds(settings.window),
       show: false,
-      webPreferences: { ...pluginOptions.webPreferences, ...secureWebPreferences(), backgroundThrottling: false },
+      webPreferences: {
+        ...pluginOptions.webPreferences,
+        ...secureWebPreferences(),
+        // performance.backgroundThrottle opts into Chromium's throttling while hidden.
+        backgroundThrottling: settings.core("performance").backgroundThrottle === true,
+      },
     };
     return { ...defaults, ...pluginOptions, ...enforced };
   }
@@ -231,15 +236,19 @@ export class MainWindow {
       clearTimeout(hiddenCacheTimer);
       hiddenCacheTimer = undefined;
     };
+    const releaseCaches = () => {
+      if (window.isDestroyed()) return;
+      void window.webContents.executeJavaScript("window.pearPerf?.clearCache()").catch(() => {
+        // The page may be mid-navigation; the next hide tries again.
+      });
+    };
     /** Hidden to tray: decoded images and fonts are re-fetchable, so hand the caches back after a while. */
     const scheduleHiddenCacheRelease = () => {
       cancelHiddenCacheRelease();
       hiddenCacheTimer = setTimeout(() => {
         hiddenCacheTimer = undefined;
         if (this.visible || window.isDestroyed()) return;
-        void window.webContents.executeJavaScript("window.pearPerf?.clearCache()").catch(() => {
-          // The page may be mid-navigation; the next hide tries again.
-        });
+        releaseCaches();
       }, HIDDEN_CACHE_RELEASE_MS);
     };
     const report = () => {
@@ -257,6 +266,11 @@ export class MainWindow {
     window.on("hide", scheduleHiddenCacheRelease);
     window.on("show", cancelHiddenCacheRelease);
     window.on("closed", cancelHiddenCacheRelease);
+    // performance.aggressiveMemoryRelease: also drop them shortly after minimizing.
+    window.on("minimize", () => {
+      if (this.#settings.core("performance").aggressiveMemoryRelease !== true) return;
+      setTimeout(releaseCaches, 1_000).unref?.();
+    });
   }
 
   /** A dead or killed renderer asks what to do, instead of leaving a blank window. */

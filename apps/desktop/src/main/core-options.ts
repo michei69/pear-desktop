@@ -87,6 +87,7 @@ export class CoreOptions {
   apply(section: CoreSection) {
     if (section === "window") this.#applyWindow();
     else if (section === "appearance") this.#applyAppearance();
+    else if (section === "performance") this.#applyPerformance();
   }
 
   /**
@@ -163,6 +164,14 @@ export class CoreOptions {
       message: this.#t("main.dialog.hide-menu-enabled.message", "Hide Menu is enabled"),
       detail: this.#t("main.dialog.hide-menu-enabled.detail", "Menu is hidden, use 'Alt' to show it (or 'Escape' if using In-App Menu)"),
     });
+  }
+
+  #applyPerformance() {
+    // Chromium can be told at runtime, so the switch applies without a restart.
+    // The flag means "may throttle when hidden" (Electron's default); the app's
+    // default is to not throttle, and the switch opts in.
+    const performance = this.#settings.core("performance");
+    this.#mainWindow.window?.webContents.setBackgroundThrottling(performance.backgroundThrottle === true);
   }
 
   #applyAppearance() {
