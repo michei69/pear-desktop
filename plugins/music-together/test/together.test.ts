@@ -102,6 +102,8 @@ class FakePlayer {
   loaded: string[] = [];
   nextCalls = 0;
   previousCalls = 0;
+  stopCalls = 0;
+  rate = 1;
   shuffled = false;
   video = { video_id: "a", title: "Track A", author: "Artist A" };
   loadVideoById(spec: string | { videoId?: string; video_id?: string }) {
@@ -120,6 +122,12 @@ class FakePlayer {
   }
   previousVideo() {
     this.previousCalls += 1;
+  }
+  stopVideo() {
+    this.stopCalls += 1;
+  }
+  setPlaybackRate(rate: number) {
+    this.rate = rate;
   }
   setShuffle() {
     this.shuffled = true;
@@ -818,6 +826,14 @@ describe("Listen Together rooms", () => {
     expect(player.time).toBe(0);
     player.nextVideo();
     expect(player.nextCalls).toBe(0);
+    // The media player's own load path stops the old video and resets the rate.
+    player.stopVideo();
+    expect(player.stopCalls).toBe(1);
+    player.rate = 0.75;
+    player.setPlaybackRate(1);
+    expect(player.rate).toBe(1);
+    player.setPlaybackRate(1.5);
+    expect(player.rate).toBe(1);
     player.loadVideoById({ videoId: "other" });
     expect(player.loaded).not.toContain("other");
     // Loading the host's current track is allowed.

@@ -99,7 +99,6 @@ const ROOM_POSITION_BUCKET_MS = 3_000;
 const LOCKED_PLAYER_METHODS = [
   "playVideo",
   "pauseVideo",
-  "stopVideo",
   "seekTo",
   "seekBy",
   "seekToLiveHead",
@@ -1052,6 +1051,8 @@ export class Together {
             if (this.#allowPlayer > 0) return original.apply(api, args);
             const wanted = this.#roomWanted;
             if (load && requestedVideoId(args) === wanted?.trackId) return original.apply(api, args);
+            // The media player resets the rate to 1 as part of loading a track.
+            if (name === "setPlaybackRate" && args[0] === 1) return original.apply(api, args);
             // Pressing play while the host plays (or pause while it pauses) asks
             // for the state already in force; letting it through keeps YTM's UI
             // and its buffering recovery honest without allowing a desync.
