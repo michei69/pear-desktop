@@ -17,7 +17,7 @@ import {
 } from "@pear/sdk/themes";
 import basicCss from "./basic-theme.css?inline";
 import type { Settings } from "./config.ts";
-import { isJsConsented, MANIFEST_FILE, readThemesFrom } from "./theme-load.ts";
+import { hashThemeJs, isJsConsented, MANIFEST_FILE, readThemesFrom } from "./theme-load.ts";
 
 /**
  * Palette for the theme seeded on first run, kept identical to the old built-in
@@ -253,9 +253,17 @@ export class Themes {
   /** Themes as the renderer should see them: a script is withheld until consented. */
   state(): ThemeState {
     const { themeConsent, themePresets } = this.#settings.themeConfig();
+    const selected = this.selected;
     return {
-      themes: this.#themes.map((theme) => (isJsConsented(theme, themeConsent) ? theme : withoutScript(theme))),
-      selected: this.selected,
+      themes: this.#themes.map((theme) => {
+        const visible = isJsConsented(theme, themeConsent) ? theme : withoutScript(theme);
+        if (theme.id === selected) return visible;
+        // Only the selected theme's source is applied; sending every theme's CSS
+        // and script over IPC on every change was the bulk of this payload.
+        const { css: _css, js: _js, ...meta } = visible;
+        return { ...meta, css: "" };
+      }),
+      selected,
       presets: themePresets,
       overrides: this.#paletteLayers(),
     };
@@ -364,7 +372,20 @@ export class Themes {
   /** Re-reads the folders; true when anything in them changed. */
   #reload(): boolean {
     const themes = readThemesFrom(getThemesDir());
-    const signature = JSON.stringify(themes);
+    // The CSS is hashed instead of retaining a second JSON copy of every theme's
+    // source; the manifest's metadata is compared as JSON, so editing only a
+    // description, an author or the palette still reaches the renderer.
+    const signature = themes
+      .map((theme) =>
+        [
+          theme.id,
+          theme.name,
+          JSON.stringify([theme.description ?? null, theme.author ?? null, theme.palette ?? null, theme.presets ?? null]),
+          hashThemeJs(theme.css),
+          theme.js?.hash ?? "",
+        ].join("\0"),
+      )
+      .join("\n");
     if (signature === this.#signature) return false;
 
     this.#themes = themes;

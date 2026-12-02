@@ -6,9 +6,6 @@ import { GOOGLE_AUTH_ORIGIN, YTM_ORIGIN } from "../shared/user-agent.ts";
 
 const STRIPPED_RESPONSE_HEADERS = new Set(["content-security-policy", "content-security-policy-report-only"]);
 
-/** The key `headers` holds for `name`, whatever its case. */
-const headerKey = (headers: Record<string, string[]>, name: string) => Object.keys(headers).find((key) => key.toLowerCase() === name);
-
 export interface NetOptions {
   /** Electron's unmodified UA, sent to Google sign-in. */
   electronUserAgent: string;
@@ -19,7 +16,11 @@ export function setupNet(webRequest: WebRequest, { electronUserAgent }: NetOptio
   // page runtime and plugin code; others would block what plugins load or embed),
   // and YTM may read it (plugins fetch from other sites in the page).
   webRequest.onHeadersReceived({ urls: ["https://*/*"] }, (details, callback) => {
-    callback({ responseHeaders: rewriteResponseHeaders(details.responseHeaders ?? {}, details.resourceType) });
+    const original = details.responseHeaders ?? {};
+    const headers = rewriteResponseHeaders(original, details.resourceType);
+    // Most responses need no change: leaving them untouched avoids rebuilding the
+    // header object (and the IPC payload) for every request, media segments included.
+    callback(headers === original ? {} : { responseHeaders: headers });
   });
 
   // Covers sign-in XHRs and subresources; the window switches the navigator UA.
@@ -32,18 +33,39 @@ export function setupNet(webRequest: WebRequest, { electronUserAgent }: NetOptio
  * A response's headers without CSP, and readable by YTM's page when no CORS header says otherwise.
  * Media is readable by everyone: crossfade, the equalizer and the compressor pull buffered audio
  * through Web Audio, which stays silent without a wildcard origin.
+ *
+ * Returns the original headers when they already are what they should be, so the
+ * caller can skip the response rewrite entirely.
  */
 export function rewriteResponseHeaders(headers: Record<string, string[]>, resourceType?: string): Record<string, string[]> {
+  let changed = false;
   const rewritten: Record<string, string[]> = {};
   for (const [name, value] of Object.entries(headers)) {
-    if (!STRIPPED_RESPONSE_HEADERS.has(name.toLowerCase())) rewritten[name] = value;
+    if (STRIPPED_RESPONSE_HEADERS.has(name.toLowerCase())) {
+      changed = true;
+      continue;
+    }
+    rewritten[name] = value;
   }
-  const originKey = Object.keys(rewritten).find((name) => name.toLowerCase() === "access-control-allow-origin");
+
+  let originKey: string | undefined;
+  let originValue: string | undefined;
+  for (const name of Object.keys(rewritten)) {
+    if (name.toLowerCase() === "access-control-allow-origin") {
+      originKey = name;
+      originValue = rewritten[name]?.[0];
+      break;
+    }
+  }
   if (resourceType === "media") {
-    if (originKey !== undefined) delete rewritten[originKey];
-    rewritten["access-control-allow-origin"] = ["*"];
+    if (originValue !== "*") {
+      if (originKey !== undefined) delete rewritten[originKey];
+      rewritten["access-control-allow-origin"] = ["*"];
+      changed = true;
+    }
   } else if (originKey === undefined) {
     rewritten["access-control-allow-origin"] = [YTM_ORIGIN];
+    changed = true;
   }
-  return rewritten;
+  return changed ? rewritten : headers;
 }

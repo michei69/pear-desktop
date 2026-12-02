@@ -12,6 +12,8 @@ const FLAG_METADATA_URL = "https://raw.githubusercontent.com/michei69/ytm-datami
 
 /** A slow GitHub must not hold the settings UI open any longer than this. */
 const DOWNLOAD_TIMEOUT_MS = 10_000;
+/** Use the cached copy for a day before asking GitHub again. */
+const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 
 let metadata: FlagMetadataMap = {};
 let loading: Promise<void> | undefined;
@@ -71,7 +73,21 @@ const download = async () => {
 };
 
 /** Started once at launch; the settings UI awaits the very same download. */
-export const loadFlagMetadata = (): Promise<void> => (loading ??= download());
+export const loadFlagMetadata = (): Promise<void> => (loading ??= loadOrRefresh());
+
+/** A fresh cache skips the network; an older one is fetched again (the cache is the offline fallback). */
+async function loadOrRefresh() {
+  try {
+    const info = fs.statSync(cachePath());
+    if (Date.now() - info.mtimeMs < CACHE_TTL_MS) {
+      metadata = readCache();
+      return;
+    }
+  } catch {
+    // No cache yet: download now.
+  }
+  await download();
+}
 
 export const flagMetadata = async (): Promise<FlagMetadataMap> => {
   // Also covers the section opening before startup got to it.

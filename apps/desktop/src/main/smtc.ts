@@ -46,6 +46,7 @@ export function startSmtc(Addon: SmtcConstructor, player: PlayerMirror, options:
   let generation = 0;
   let lastArtwork = "";
   let currentStatus = "";
+  const sent = { artist: "", albumArtist: "", albumTitle: "", title: "", duration: -1, shuffle: false, repeat: "" };
 
   const publish = () => {
     const state = player.state;
@@ -65,17 +66,24 @@ export function startSmtc(Addon: SmtcConstructor, player: PlayerMirror, options:
           // Artwork is cosmetic; metadata and controls must still update.
         });
     }
-    smtc.setArtist(track.artist);
-    smtc.setAlbumArtist(track.artist);
-    smtc.setAlbumTitle(track.album ?? "");
-    smtc.setTitle(track.title);
-    smtc.setStartTime(0);
-    smtc.setMinSeekTime(0);
-    smtc.setMaxSeekTime(track.durationSeconds * 1000);
-    smtc.setEndTime(track.durationSeconds * 1000);
+    // Native setters are cheap but not free; the 1 s position loop should not
+    // push the same strings and ranges again.
+    if (track.artist !== sent.artist) smtc.setArtist((sent.artist = track.artist));
+    if (track.artist !== sent.albumArtist) smtc.setAlbumArtist((sent.albumArtist = track.artist));
+    const album = track.album ?? "";
+    if (album !== sent.albumTitle) smtc.setAlbumTitle((sent.albumTitle = album));
+    if (track.title !== sent.title) smtc.setTitle((sent.title = track.title));
+    const duration = track.durationSeconds * 1000;
+    if (duration !== sent.duration) {
+      sent.duration = duration;
+      smtc.setStartTime(0);
+      smtc.setMinSeekTime(0);
+      smtc.setMaxSeekTime(duration);
+      smtc.setEndTime(duration);
+    }
     smtc.setPosition(livePosition(state) * 1000);
-    smtc.setShuffle(state.shuffle);
-    smtc.setAutoRepeat(REPEAT[state.repeat]);
+    if (state.shuffle !== sent.shuffle) smtc.setShuffle((sent.shuffle = state.shuffle));
+    if (state.repeat !== sent.repeat) smtc.setAutoRepeat((sent.repeat = REPEAT[state.repeat]));
     const status = isPlaying(state) ? "playing" : state.status === "paused" ? "paused" : "stopped";
     if (status !== currentStatus) {
       currentStatus = status;

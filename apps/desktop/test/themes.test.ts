@@ -113,6 +113,25 @@ describe("Themes", () => {
     expect(instance.all.map((theme) => theme.id)).toContain("forest");
   });
 
+  test("a manifest-only edit reaches the renderer without touching the CSS", async () => {
+    const dir = profile();
+    writeTheme(dir, "sunset", { name: "Sunset", css: "style.css" }, { "style.css": "sunset {}" });
+    const { settings } = fakeSettings();
+    const { instance, onChange } = engine(settings);
+    instance.start();
+
+    // The description, author, palette and presets are not in the CSS or the
+    // name, but the page and the settings UI show them.
+    writeTheme(
+      dir,
+      "sunset",
+      { name: "Sunset", description: "Warm colours", author: "someone", palette: { accent: "#f00" }, css: "style.css" },
+      { "style.css": "sunset {}" },
+    );
+    await vi.waitFor(() => expect(onChange).toHaveBeenCalled(), { timeout: 5000, interval: 50 });
+    expect(instance.all[0]).toMatchObject({ description: "Warm colours", author: "someone", palette: { accent: "#f00" } });
+  });
+
   test("seeds the Basic theme on a fresh profile", () => {
     const dir = profile();
     const { settings, config } = fakeSettings({ themesSeeded: false });

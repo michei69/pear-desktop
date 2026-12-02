@@ -63,6 +63,8 @@ export class Settings {
   #core: CoreConfigs;
   #coreListeners = new Set<(section: CoreSection) => void>();
   #writeTimer: ReturnType<typeof setTimeout> | undefined;
+  /** Bumped on every change; lets consumers cache derived state (plugin states). */
+  #version = 0;
 
   constructor(userData: string, plugins: readonly AnyPlugin[], appVersion: string, platform: string = process.platform) {
     this.path = join(userData, CONFIG_FILE);
@@ -112,6 +114,11 @@ export class Settings {
 
   core<K extends CoreSection>(section: K): CoreConfigs[K] {
     return this.#core[section];
+  }
+
+  /** Changes since the object was created; derived caches key on it. */
+  get version() {
+    return this.#version;
   }
 
   allCore(): CoreConfigs {
@@ -277,6 +284,7 @@ export class Settings {
   }
 
   #scheduleWrite() {
+    this.#version += 1;
     clearTimeout(this.#writeTimer);
     this.#writeTimer = setTimeout(() => this.#write(), WRITE_DELAY_MS);
   }
@@ -285,7 +293,8 @@ export class Settings {
     this.#writeTimer = undefined;
     mkdirSync(dirname(this.path), { recursive: true });
     const temp = `${this.path}.tmp`;
-    // Tabs, like electron-store writes it.
+    // Tabs, like electron-store writes it: the file is meant to stay readable
+    // and editable by hand, outside the app.
     writeFileSync(temp, `${JSON.stringify(this.#data, null, "\t")}\n`);
     renameSync(temp, this.path);
   }

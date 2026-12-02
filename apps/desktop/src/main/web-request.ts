@@ -98,7 +98,9 @@ export class WebRequestRouter {
   }
 
   #matching(event: EventName, details: { url: string; resourceType?: string }) {
-    return (this.#registrations.get(event) ?? []).filter((r) => matchesFilter(r.filter, details));
+    // Parse once per request instead of once per pattern-bearing registration.
+    const target = URL.parse(details.url);
+    return (this.#registrations.get(event) ?? []).filter((r) => matchesFilter(r.filter, details, target));
   }
 
   async #runBlocking(event: BlockingEvent, details: Details, callback: Callback) {
@@ -140,10 +142,13 @@ function safely(fn: () => void) {
   }
 }
 
-export function matchesFilter(filter: WebRequestFilter | undefined, details: { url: string; resourceType?: string }) {
+export function matchesFilter(
+  filter: WebRequestFilter | undefined,
+  details: { url: string; resourceType?: string },
+  target: URL | null = URL.parse(details.url),
+) {
   if (!filter) return true;
   if (filter.types && filter.types.length > 0 && !filter.types.includes(details.resourceType as never)) return false;
-  const target = URL.parse(details.url);
   const matches = (pattern: string) => !!target && compiledPattern(pattern)(target);
   if (filter.urls && filter.urls.length > 0 && !filter.urls.some(matches)) return false;
   if (filter.excludeUrls?.some(matches)) return false;

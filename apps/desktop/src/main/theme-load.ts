@@ -3,7 +3,7 @@
 // read files, so the host reads and hashes them here.
 
 import { createHash } from "node:crypto";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { parseManifest, type PearTheme, type ThemeJs } from "@pear/sdk/themes";
 
@@ -14,6 +14,17 @@ export const hashThemeJs = (source: string) => createHash("sha256").update(sourc
 
 // The folders are polled; a file missing on one pass is warned about once.
 const warned = new Set<string>();
+
+interface CachedFile {
+  mtimeMs: number;
+  size: number;
+  contents: string | null;
+}
+
+// A watcher event re-reads the whole theme tree; unchanged files are served from
+// here instead of hitting the disk again.
+const fileCache = new Map<string, CachedFile>();
+const hashCache = new Map<string, { key: string; hash: string }>();
 
 const readIfExists = (path: string, warn = true): string | null => {
   try {
@@ -29,6 +40,37 @@ const readIfExists = (path: string, warn = true): string | null => {
   }
 };
 
+const statOf = (path: string) => {
+  try {
+    return statSync(path);
+  } catch {
+    return undefined;
+  }
+};
+
+/** `readIfExists`, cached by mtime and size. */
+const readCached = (path: string, warn = true): string | null => {
+  const stat = statOf(path);
+  if (!stat) return readIfExists(path, warn);
+  const hit = fileCache.get(path);
+  if (hit && hit.mtimeMs === stat.mtimeMs && hit.size === stat.size) return hit.contents;
+  const contents = readIfExists(path, warn);
+  fileCache.set(path, { mtimeMs: stat.mtimeMs, size: stat.size, contents });
+  return contents;
+};
+
+/** The script hash, cached while the file's mtime and size are unchanged. */
+const hashCached = (path: string, source: string): string => {
+  const stat = statOf(path);
+  if (!stat) return hashThemeJs(source);
+  const key = `${stat.mtimeMs}:${stat.size}`;
+  const hit = hashCache.get(path);
+  if (hit?.key === key) return hit.hash;
+  const hash = hashThemeJs(source);
+  hashCache.set(path, { key, hash });
+  return hash;
+};
+
 /** True when the theme's script may run: no script, or its hash is the consented one. */
 export const isJsConsented = (theme: Pick<PearTheme, "id" | "js">, consent: Record<string, string>) =>
   !theme.js || consent[theme.id] === theme.js.hash;
@@ -36,7 +78,7 @@ export const isJsConsented = (theme: Pick<PearTheme, "id" | "js">, consent: Reco
 /** Reads one theme folder; `id` is the folder name. */
 export const readTheme = (id: string, folder: string): PearTheme | null => {
   // A folder without a manifest is just not a theme; only a declared file missing is worth a warning.
-  const raw = readIfExists(join(folder, MANIFEST_FILE), false);
+  const raw = readCached(join(folder, MANIFEST_FILE), false);
   if (raw === null) return null;
 
   const manifest = parseManifest(raw);
@@ -49,11 +91,12 @@ export const readTheme = (id: string, folder: string): PearTheme | null => {
 
   let js: ThemeJs | undefined;
   if (manifest.js) {
-    const source = readIfExists(join(folder, manifest.js));
+    const path = join(folder, manifest.js);
+    const source = readCached(path);
     if (source === null) {
       console.warn(`[themes] ${id}: js file "${manifest.js}" is missing, theme has no script`);
     } else {
-      js = { source, hash: hashThemeJs(source) };
+      js = { source, hash: hashCached(path, source) };
     }
   }
 
@@ -65,7 +108,7 @@ export const readTheme = (id: string, folder: string): PearTheme | null => {
     ...(manifest.palette !== undefined ? { palette: manifest.palette } : {}),
     ...(manifest.presets !== undefined ? { presets: manifest.presets } : {}),
     css: cssFiles
-      .map((file) => readIfExists(join(folder, file)))
+      .map((file) => readCached(join(folder, file)))
       .filter((css): css is string => css !== null)
       .join("\n"),
     ...(js ? { js } : {}),

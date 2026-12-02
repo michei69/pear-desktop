@@ -16,7 +16,7 @@ import type { PlayerMirror } from "../player.ts";
 import type { PluginHost } from "../plugins.ts";
 import { inputJsonSchema } from "./body-schema.ts";
 import { signToken } from "./jwt.ts";
-import { createMcpTools } from "./mcp-tools.ts";
+import { createMcpTools, type McpTool } from "./mcp-tools.ts";
 import { createOperations, type Operations } from "./operations.ts";
 import { PlayerState, playerInfoV1, playerInfoV2 } from "./player-state.ts";
 import { createRoutes } from "./routes.ts";
@@ -74,6 +74,8 @@ export class ApiServer {
   readonly #actions: WsCommandActions;
   #lastLyrics: (Record<string, unknown> & { videoId?: string }) | undefined;
   #lastTranslation: (Record<string, unknown> & { videoId?: string }) | undefined;
+  #rpcCache: { at: number; value: RpcInfo[] } | undefined;
+  #mcpTools: McpTool[] | undefined;
 
   constructor(env: ApiServerEnvironment) {
     this.#env = env;
@@ -170,6 +172,8 @@ export class ApiServer {
     this.#listeningOn = undefined;
     this.#status = undefined;
     this.#error = undefined;
+    this.#rpcCache = undefined;
+    this.#mcpTools = undefined;
     this.#dialogs.abort();
     this.#dialogs = new AbortController();
     if (!this.#server) return;
@@ -248,12 +252,17 @@ export class ApiServer {
   }
 
   #rpcMethods(): RpcInfo[] {
-    return this.#env.plugins.rpcMethods().map(({ plugin, name, method }) => ({
+    // Plugin RPC methods only change when a plugin starts or stops.
+    const now = Date.now();
+    if (this.#rpcCache && now - this.#rpcCache.at < 5_000) return this.#rpcCache.value;
+    const value = this.#env.plugins.rpcMethods().map(({ plugin, name, method }) => ({
       plugin,
       name,
       ...(method.summary ? { summary: method.summary } : {}),
       input: inputJsonSchema(method.input),
     }));
+    this.#rpcCache = { at: now, value };
+    return value;
   }
 
   #start(config: ApiServerConfig) {
@@ -282,7 +291,7 @@ export class ApiServer {
       rpcMethods: () => this.#rpcMethods(),
       mcp: {
         enabled: () => settings.core("apiServer").mcpEnabled === true,
-        tools: () => createMcpTools(this.#operations),
+        tools: () => (this.#mcpTools ??= createMcpTools(this.#operations)),
       },
       auth: () => {
         const current = settings.core("apiServer");

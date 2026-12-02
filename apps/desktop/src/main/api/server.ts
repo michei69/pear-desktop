@@ -122,12 +122,22 @@ function matchRoute(compiled: readonly CompiledRoute[], method: string, pathname
 }
 
 function requestListener(options: ServerOptions, compiled: readonly CompiledRoute[]) {
+  // The document and the RPC schemas are static between plugin changes; building
+  // and deep-cloning them per /doc request is pure waste.
+  let doc: unknown;
+  let docAt = 0;
+  const DOC_TTL_MS = 5_000;
   const handle = async (req: IncomingMessage, res: ServerResponse) => {
     const url = new URL(req.url ?? "/", "http://localhost");
     const method = req.method ?? "GET";
     if (method === "OPTIONS") return sendReply(res, { status: 204 });
     if (method === "GET" && url.pathname === "/doc") {
-      return sendReply(res, { status: 200, body: openApiDocument(options.routes, "Pear Desktop API Server", options.rpcMethods()) });
+      const now = Date.now();
+      if (!doc || now - docAt > DOC_TTL_MS) {
+        doc = openApiDocument(options.routes, "Pear Desktop API Server", options.rpcMethods());
+        docAt = now;
+      }
+      return sendReply(res, { status: 200, body: doc });
     }
     if (method === "GET" && url.pathname === "/swagger") return sendReply(res, { status: 200, body: SWAGGER_HTML });
 

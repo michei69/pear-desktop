@@ -320,17 +320,37 @@ export class MainWindow {
 
   #saveBounds(window: BrowserWindow) {
     const settings = this.#settings;
+    /** A drag makes dozens of resize/move events; one write after it settles is enough. */
+    const SAVE_DELAY_MS = 500;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let last = "";
     const save = () => {
       if (!alive(window) || window.isMinimized()) return;
       const maximized = window.isMaximized();
       // Maximized, keep the size to restore to.
       const bounds = maximized ? (settings.window ?? window.getNormalBounds()) : window.getBounds();
+      const key = `${bounds.x},${bounds.y},${bounds.width},${bounds.height},${maximized}`;
+      if (key === last) return;
+      last = key;
       settings.window = { ...bounds, maximized };
     };
-    window.on("resize", save);
-    window.on("move", save);
-    window.on("maximize", save);
-    window.on("unmaximize", save);
+    const schedule = () => {
+      clearTimeout(timer);
+      timer = setTimeout(save, SAVE_DELAY_MS);
+    };
+    window.on("resize", schedule);
+    window.on("move", schedule);
+    window.on("maximize", schedule);
+    window.on("unmaximize", schedule);
+    // A quit right after a drag would otherwise lose the last change: persist it
+    // while the window is still alive (saving needs getBounds()/isMaximized()).
+    window.on("close", () => {
+      clearTimeout(timer);
+      timer = undefined;
+      save();
+      settings.flush();
+    });
+    window.on("closed", () => clearTimeout(timer));
   }
 }
 

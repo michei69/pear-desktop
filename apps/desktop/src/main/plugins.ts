@@ -74,6 +74,8 @@ export class PluginHost {
   #statuses = new Map<string, string>();
   #env: HostEnvironment | undefined;
   #i18n: I18n | undefined;
+  /** `states()` is read on every IPC/bootstrap; recompute only after a settings change. */
+  #statesCache: { version: number; value: Record<string, PluginState> } | undefined;
 
   constructor(plugins: readonly AnyPlugin[], settings: Settings, platform: string) {
     // "core" addresses the core's own page handlers and webRequest listeners.
@@ -88,10 +90,12 @@ export class PluginHost {
   }
 
   states(): Record<string, PluginState> {
+    const version = this.#settings.version;
+    if (this.#statesCache?.version === version) return this.#statesCache.value;
     const stored = this.#settings.allPlugins();
     const enabled = new Set(this.plugins.filter((plugin) => stored[plugin.id]?.enabled).map((plugin) => plugin.id));
     const blocked = resolvePluginConflicts(this.plugins, enabled);
-    return Object.fromEntries(
+    const value = Object.fromEntries(
       this.plugins.map((plugin) => {
         const state = stored[plugin.id] ?? { enabled: false, config: {} };
         const blocker = blocked.get(plugin.id);
@@ -114,6 +118,8 @@ export class PluginHost {
         ];
       }),
     );
+    this.#statesCache = { version, value };
+    return value;
   }
 
   /** What the settings UI needs to know per plugin: whether changes take a restart. */
@@ -197,6 +203,8 @@ export class PluginHost {
   /** The active language; set once the app is ready, before plugins start. */
   setI18n(i18n: I18n) {
     this.#i18n = i18n;
+    // Blocked-plugin names are translated with the active language.
+    this.#statesCache = undefined;
   }
 
   get i18n() {

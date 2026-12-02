@@ -68,6 +68,22 @@ export type AppMeta = AppDebugInfo;
 
 /** Reads the debug info. Shared by the settings window and the API server. */
 export async function getAppMeta(): Promise<AppMeta> {
+  // getGPUInfo("complete") is expensive; several callers ask in a burst.
+  const now = Date.now();
+  if (cached && now - cached.at < CACHE_MS) return cached.value;
+  pending ??= buildAppMeta().finally(() => {
+    pending = undefined;
+  });
+  const value = await pending;
+  cached = { at: Date.now(), value };
+  return value;
+}
+
+const CACHE_MS = 5_000;
+let cached: { at: number; value: AppMeta } | undefined;
+let pending: Promise<AppMeta> | undefined;
+
+async function buildAppMeta(): Promise<AppMeta> {
   const metrics = app.getAppMetrics();
   const workingSet = (type: string) =>
     metrics.filter((metric) => metric.type === type).reduce((total, metric) => total + metric.memory.workingSetSize, 0);
