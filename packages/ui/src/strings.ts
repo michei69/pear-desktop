@@ -141,7 +141,7 @@ export function useText(): Text {
  * those instead of English twins. Missing keys fall back to the generated
  * plugin.<id>.settings.<field> keys.
  */
-const PLUGIN_FIELD_KEYS: Readonly<Record<string, Readonly<Record<string, FieldTextKeys>>>> = {
+export const PLUGIN_FIELD_KEYS: Readonly<Record<string, Readonly<Record<string, FieldTextKeys>>>> = {
   discord: {
     autoReconnect: { label: "plugins.discord.settings.auto-reconnect" },
     activityTimeoutEnabled: { label: "plugins.discord.settings.activity-timeout-enabled" },
