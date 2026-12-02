@@ -35,6 +35,12 @@ export default definePlugin({
           scrobble: (play) => void submit("scrobble", play),
         },
         submitted,
+        // Read per check, so a threshold change applies to the playing track.
+        {
+          percent: () => ctx.config.scrobbleThresholdPercent,
+          maxSeconds: () => ctx.config.scrobbleThresholdSeconds,
+          clock: () => ctx.config.internalClock,
+        },
       );
       // One timer, re-armed on every player change.
       let tick: ReturnType<typeof setTimeout> | undefined;

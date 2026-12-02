@@ -1,6 +1,8 @@
 // Decides when to send "now playing" and when a play counts as a scrobble:
-// once the playback position passes half the duration or 4 minutes, whichever
-// comes first, for tracks of any length.
+// once the playback position (or, with the internal clock, the time actually
+// spent playing) passes the configured share of the duration, capped at a
+// maximum number of seconds. Last.fm's own rule is half the track or four
+// minutes, whichever comes first.
 
 import { livePosition, type NowPlaying, type Track } from "@pear/sdk";
 
@@ -15,20 +17,38 @@ export interface TrackerEvents {
   scrobble(play: Play): void;
 }
 
-const MAX_THRESHOLD_S = 240;
+const DEFAULT_PERCENT = 50;
+const DEFAULT_MAX_SECONDS = 240;
 // A jump from the end back to the start of the same track is a replay (repeat one).
 const REPLAY_TAIL_S = 5;
 
-/** The position (seconds) past which a track is scrobbled, or null if it never is (unknown duration). */
-export function scrobbleThreshold(durationSeconds: number) {
+/**
+ * The position (seconds) past which a track is scrobbled, or null if it never is
+ * (unknown duration). `percent` is the share of the track; `maxSeconds` caps it.
+ */
+export function scrobbleThreshold(durationSeconds: number, percent = DEFAULT_PERCENT, maxSeconds = DEFAULT_MAX_SECONDS) {
   if (!(durationSeconds > 0)) return null;
-  return Math.min(Math.ceil(durationSeconds / 2), MAX_THRESHOLD_S);
+  return Math.min(Math.ceil((durationSeconds * percent) / 100), maxSeconds);
+}
+
+/** Read on every check, so a config change applies to the current play. */
+export interface TrackerOptions {
+  /** The share of the track that must play before it scrobbles. */
+  percent?: () => number;
+  /** The cap on that share, in seconds. */
+  maxSeconds?: () => number;
+  /** Count time spent playing instead of the position, so seeking does not count. */
+  clock?: () => boolean;
 }
 
 interface Current extends Play {
   scrobbled: boolean;
   started: boolean;
   lastPosition: number;
+  /** Time played so far, with the internal clock (ms). */
+  listenedMs: number;
+  /** When playback last started, while the internal clock runs. */
+  playingSince: number | undefined;
 }
 
 /**
@@ -43,6 +63,9 @@ export interface ScrobbleMemory {
 export class ScrobbleTracker {
   #events: TrackerEvents;
   #memory: ScrobbleMemory;
+  #percent: () => number;
+  #maxSeconds: () => number;
+  #clock: () => boolean;
   #current: Current | undefined;
   #playing = false;
   #ended = false;
@@ -50,9 +73,12 @@ export class ScrobbleTracker {
   /** Whether any state was seen; a restarted tracker's first state may still be the idle mirror. */
   #seen = false;
 
-  constructor(events: TrackerEvents, memory: ScrobbleMemory = { videoId: undefined }) {
+  constructor(events: TrackerEvents, memory: ScrobbleMemory = { videoId: undefined }, options: TrackerOptions = {}) {
     this.#events = events;
     this.#memory = memory;
+    this.#percent = options.percent ?? (() => DEFAULT_PERCENT);
+    this.#maxSeconds = options.maxSeconds ?? (() => DEFAULT_MAX_SECONDS);
+    this.#clock = options.clock ?? (() => false);
   }
 
   /** The current play's position (seconds), or 0 without one. */
@@ -61,13 +87,21 @@ export class ScrobbleTracker {
     return this.#last.ad ? this.#current.lastPosition : livePosition(this.#last, now);
   }
 
-  /** Milliseconds until the current play's position reaches the threshold, or null if not playing towards it. */
+  /** Time (seconds) the current play has actually spent playing, or 0 without one. */
+  listened(now = Date.now()) {
+    const current = this.#current;
+    if (!current) return 0;
+    const running = current.playingSince === undefined ? 0 : Math.max(0, now - current.playingSince);
+    return (current.listenedMs + running) / 1000;
+  }
+
+  /** Milliseconds until the current play reaches the threshold, or null if not playing towards it. */
   timeUntilScrobble(now = Date.now()) {
     const current = this.#current;
     if (!current || current.scrobbled || !this.#playing) return null;
-    const threshold = scrobbleThreshold(current.track.durationSeconds);
+    const threshold = this.#threshold(current.track);
     if (threshold === null) return null;
-    return Math.max(0, (threshold - this.position(now)) * 1000);
+    return Math.max(0, (threshold - this.#elapsed(now)) * 1000);
   }
 
   update(state: NowPlaying, now = Date.now()) {
@@ -95,7 +129,7 @@ export class ScrobbleTracker {
     const playing = state.status === "playing" && !state.ad;
     let play = current;
     if (!play || play.track.videoId !== track.videoId || replay) {
-      play = { track, startedAt: now, scrobbled: false, started: false, lastPosition: position };
+      play = { track, startedAt: now, scrobbled: false, started: false, lastPosition: position, listenedMs: 0, playingSince: undefined };
       this.#current = play;
     } else {
       play.track = track;
@@ -107,11 +141,19 @@ export class ScrobbleTracker {
     else if (playing) this.#ended = false;
 
     const wasPlaying = this.#playing && current === play;
+    // The internal clock runs only while the play does; a pause banks what it counted.
+    if (wasPlaying && !playing) {
+      play.listenedMs += now - (play.playingSince ?? now);
+      play.playingSince = undefined;
+    }
     this.#playing = playing;
     if (playing && !wasPlaying) {
+      play.playingSince = now;
       if (!play.started) {
         play.started = true;
-        play.startedAt = now - position * 1000;
+        // The clock's timestamp is when the track started playing here; the
+        // position-based one is where in the track it actually was.
+        play.startedAt = this.#clock() ? now : now - position * 1000;
       }
       this.#events.nowPlaying({ track: play.track, startedAt: play.startedAt });
     }
@@ -123,6 +165,19 @@ export class ScrobbleTracker {
     if (this.#last) this.update(this.#last, now);
   }
 
+  /** Seconds counted towards the threshold: the position, or the listening time. */
+  #elapsed(now: number) {
+    return this.#clock() ? this.listened(now) : this.position(now);
+  }
+
+  /** The threshold (seconds) for a track, or null when it can never scrobble. */
+  #threshold(track: Track) {
+    const max = this.#maxSeconds();
+    if (track.durationSeconds > 0) return scrobbleThreshold(track.durationSeconds, this.#percent(), max);
+    // Unknown length: only the clock can tell how long it has played.
+    return this.#clock() && max > 0 ? max : null;
+  }
+
   #check(now: number) {
     const current = this.#current;
     if (!current || current.scrobbled || !this.#playing) return;
@@ -131,8 +186,8 @@ export class ScrobbleTracker {
       current.scrobbled = true;
       return;
     }
-    const threshold = scrobbleThreshold(current.track.durationSeconds);
-    if (threshold === null || this.position(now) < threshold) return;
+    const threshold = this.#threshold(current.track);
+    if (threshold === null || this.#elapsed(now) < threshold) return;
     current.scrobbled = true;
     this.#memory.videoId = current.track.videoId;
     this.#events.scrobble({ track: current.track, startedAt: current.startedAt });

@@ -51,6 +51,30 @@ export const schema = {
     description: "Also scrobble podcasts and user uploads, not only songs and official music videos.",
     group: "Scrobbling",
   }),
+  scrobbleThresholdPercent: config.number(50, {
+    label: "Scrobble after",
+    description: "The share of the track that must play before it scrobbles. Last.fm's own rule is half.",
+    min: 1,
+    max: 100,
+    step: 1,
+    unit: "%",
+    group: "Scrobbling",
+  }),
+  scrobbleThresholdSeconds: config.number(240, {
+    label: "Scrobble after at most",
+    description: "A cap on the share, so long tracks do not wait for half their length. Whichever comes first scrobbles the track.",
+    min: 5,
+    max: 1800,
+    step: 5,
+    unit: "s",
+    group: "Scrobbling",
+  }),
+  internalClock: config.bool(false, {
+    label: "Count listening time",
+    description:
+      "Ignore the progress bar: the track scrobbles once it has actually played that long, so seeking does not count. The clock pauses with playback and starts over when the track is skipped, repeated or ends.",
+    group: "Scrobbling",
+  }),
   alternativeTitles: config.bool(true, {
     label: "Use alternative titles",
     description:

@@ -1,6 +1,6 @@
 import { IDLE, type NowPlaying, type Track } from "@pear/sdk";
 import { describe, expect, it } from "vitest";
-import { type Play, ScrobbleTracker, type ScrobbleMemory, scrobbleThreshold } from "../tracker.ts";
+import { type Play, ScrobbleTracker, type ScrobbleMemory, scrobbleThreshold, type TrackerOptions } from "../tracker.ts";
 
 const track = (videoId: string, durationSeconds: number): Track => ({
   videoId,
@@ -11,10 +11,10 @@ const track = (videoId: string, durationSeconds: number): Track => ({
   mediaType: "audio",
 });
 
-function setup(memory?: ScrobbleMemory) {
+function setup(memory?: ScrobbleMemory, options?: TrackerOptions) {
   const nowPlaying: Play[] = [];
   const scrobbles: Play[] = [];
-  const tracker = new ScrobbleTracker({ nowPlaying: (p) => nowPlaying.push(p), scrobble: (p) => scrobbles.push(p) }, memory);
+  const tracker = new ScrobbleTracker({ nowPlaying: (p) => nowPlaying.push(p), scrobble: (p) => scrobbles.push(p) }, memory, options);
   let now = 1_000_000;
   let state: NowPlaying = { ...IDLE };
   const set = (patch: Partial<NowPlaying>) => {
@@ -44,6 +44,12 @@ describe("scrobbleThreshold", () => {
   });
   it("never scrobbles when the duration is unknown", () => {
     expect(scrobbleThreshold(0)).toBeNull();
+  });
+  it("takes a custom share and cap", () => {
+    expect(scrobbleThreshold(200, 25)).toBe(50);
+    expect(scrobbleThreshold(200, 100)).toBe(200);
+    expect(scrobbleThreshold(3000, 50, 60)).toBe(60);
+    expect(scrobbleThreshold(3000, 10, 60)).toBe(60);
   });
 });
 
@@ -223,5 +229,62 @@ describe("ScrobbleTracker", () => {
     t.set({ track: null, status: "idle" });
     expect(t.tracker.position(t.now())).toBe(0);
     expect(t.tracker.timeUntilScrobble(t.now())).toBeNull();
+  });
+});
+
+describe("ScrobbleTracker with the internal clock", () => {
+  const clock = (): TrackerOptions => ({ clock: () => true });
+
+  it("counts listening time instead of the position, so a seek does not scrobble", () => {
+    const t = setup(undefined, clock());
+    t.set({ track: track("a", 200), status: "playing" });
+    t.advance(10);
+    t.set({ positionSeconds: 150 });
+    expect(t.scrobbles).toHaveLength(0);
+    t.advance(90);
+    expect(t.scrobbles).toEqual([{ track: track("a", 200), startedAt: t.now() - 100_000 }]);
+  });
+
+  it("pauses with playback and needs the remaining time after a resume", () => {
+    const t = setup(undefined, clock());
+    t.set({ track: track("a", 200), status: "playing" });
+    t.advance(80);
+    t.set({ status: "paused" });
+    t.advance(600);
+    expect(t.scrobbles).toHaveLength(0);
+    expect(t.tracker.listened(t.now())).toBe(80);
+    t.set({ status: "playing" });
+    t.advance(19);
+    expect(t.scrobbles).toHaveLength(0);
+    t.advance(1);
+    expect(t.scrobbles).toHaveLength(1);
+  });
+
+  it("starts over when the track is skipped", () => {
+    const t = setup(undefined, clock());
+    t.set({ track: track("a", 200), status: "playing" });
+    t.advance(90);
+    t.set({ track: track("b", 200), positionSeconds: 0 });
+    expect(t.tracker.listened(t.now())).toBe(0);
+    t.advance(20);
+    expect(t.scrobbles).toHaveLength(0);
+    t.advance(80);
+    expect(t.scrobbles.map((p) => p.track.videoId)).toEqual(["b"]);
+  });
+
+  it("uses the seconds cap when the duration is unknown", () => {
+    const t = setup(undefined, clock());
+    t.set({ track: track("live", 0), status: "playing" });
+    t.advance(239);
+    expect(t.scrobbles).toHaveLength(0);
+    t.advance(1);
+    expect(t.scrobbles).toHaveLength(1);
+  });
+
+  it("reports the time left until the threshold for timers", () => {
+    const t = setup(undefined, clock());
+    t.set({ track: track("a", 200), status: "playing" });
+    t.advance(30);
+    expect(t.tracker.timeUntilScrobble(t.now())).toBe(70_000);
   });
 });
