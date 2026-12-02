@@ -3,6 +3,7 @@
 
 import type { DataConnection } from "peerjs";
 import type { Logger, YTPlayerApi } from "@pear/sdk";
+import { patchMethod } from "@pear/sdk/util";
 import type { Translate } from "@pear/sdk/i18n";
 import type { ConnectionLike } from "./connection.ts";
 import { createIgnoreGate } from "./ignore-gate.ts";
@@ -92,6 +93,44 @@ const CONTROLS_PLAYER = 2;
 /** Metrolist publishes the playing position on a 3 s bucket, not every second. */
 const ROOM_POSITION_BUCKET_MS = 3_000;
 
+/** Player methods a room guest may not use: the host owns playback. */
+const LOCKED_PLAYER_METHODS = [
+  "playVideo",
+  "pauseVideo",
+  "stopVideo",
+  "seekTo",
+  "seekBy",
+  "seekToLiveHead",
+  "seekToStreamTime",
+  "requestSeekToWallTimeSeconds",
+  "nextVideo",
+  "previousVideo",
+  "playVideoAt",
+  "setPlaybackRate",
+  "setShuffle",
+  "setLoop",
+  "setLoopVideo",
+  "setLoopRange",
+  "setAutonav",
+  "setAutonavState",
+  "cuePlaylist",
+  "loadPlaylist",
+] as const;
+
+/** Loads a room guest may only use for the track the host says is current. */
+const LOCKED_LOAD_METHODS = [
+  "loadVideoById",
+  "cueVideoById",
+  "loadVideoByUrl",
+  "cueVideoByUrl",
+  "loadVideoByPlayerVars",
+  "cueVideoByPlayerVars",
+  "preloadVideoById",
+  "preloadVideoByPlayerVars",
+  "enqueueVideoByPlayerVars",
+  "queueNextVideo",
+] as const;
+
 export class Together {
   connection: ConnectionLike | undefined;
   /** The Listen Together (metroserver) room running beside the PeerJS session. */
@@ -107,6 +146,15 @@ export class Together {
   connecting = false;
   /** The room's displayed tracks (current first), for guest actions and rebasing queue updates. */
   #roomTracks: TrackInfo[] = [];
+  /** The room's current track and timeline, applied once that track has loaded. */
+  #roomWanted: { trackId: string; position: number; playing: boolean } | undefined;
+  /** Patches installed while this window is a room guest. */
+  #controlLock: (() => void)[] = [];
+  /** Bumped by unlock, so a late resolvePlayerApi() cannot re-lock an ended session. */
+  #lockGeneration = 0;
+  #roomWatch: (() => void) | undefined;
+  /** Set around the plugin's own player calls, which must pass the lock. */
+  #allowPlayer = 0;
   #roomRevision = 0;
   #lastRoomTrackKey = "";
   #lastRoomQueueKey = "";
@@ -518,6 +566,8 @@ export class Together {
       if (attempt !== this.#attempt) return this.#abandonRoom(room);
       queue.setOwner(this.#profile(room.userId ?? "guest"));
       queue.initQueue();
+      // The host owns the room's playback; lock local controls before applying it.
+      await this.#lockControls();
       this.#applyRoomSnapshot(state);
       return true;
     } catch (error) {
@@ -639,8 +689,11 @@ export class Together {
           );
         }
         if (room.isHost) {
+          this.#unlockControls();
           this.#publishRoomTrack(true);
           this.#publishRoomQueue(true);
+        } else {
+          void this.#lockControls();
         }
         this.#emit();
       },
@@ -683,6 +736,7 @@ export class Together {
   #stopRoom() {
     const room = this.room;
     this.room = undefined;
+    this.#unlockControls();
     this.joinRequests = [];
     this.pendingCode = "";
     this.#roomTracks = [];
@@ -810,6 +864,9 @@ export class Together {
     switch (action.action) {
       case "change_track": {
         if (!queue) return;
+        const wantedId = action.trackInfo?.id ?? action.trackId ?? this.#roomTracks[0]?.id;
+        // Remember the target before the queue dispatch: YTM may load it synchronously.
+        this.#rememberRoomPlayback(wantedId, action.position, true);
         if (action.queue) {
           const tracks = [...(action.trackInfo ? [action.trackInfo] : []), ...action.queue];
           this.#roomTracks = tracks;
@@ -827,17 +884,17 @@ export class Together {
           const index = this.#roomTracks.findIndex((track) => track.id === action.trackId);
           if (index >= 0) queue.setIndex(index);
         }
-        this.#applyRoomPosition(action.position);
+        this.#applyRoomWanted(true);
         return;
       }
       case "play":
-        this.#applyRoomPosition(action.position, true);
+        this.#wantRoomPlayback(action.trackId, action.position, true);
         return;
       case "pause":
-        this.#applyRoomPosition(action.position, false);
+        this.#wantRoomPlayback(action.trackId, action.position, false);
         return;
       case "seek":
-        this.#applyRoomPosition(action.position);
+        this.#wantRoomPlayback(action.trackId, action.position, undefined, true);
         return;
       case "sync_queue": {
         if (!queue || !action.queue) return;
@@ -858,30 +915,135 @@ export class Together {
   #applyRoomSnapshot(state: RoomState | SyncStatePayload) {
     const tracks = [...(state.currentTrack ? [state.currentTrack] : []), ...(state.queue ?? [])];
     this.#roomTracks = tracks;
+    if (state.currentTrack) this.#rememberRoomPlayback(state.currentTrack.id, state.position, state.isPlaying);
+    else this.#roomWanted = undefined;
     this.queue?.setVideoList(roomQueue(tracks));
-    if (state.currentTrack) this.queue?.setIndex(0);
-    this.#applyRoomPosition(state.position, state.isPlaying);
+    if (state.currentTrack) {
+      this.queue?.setIndex(0);
+      this.#applyRoomWanted(true);
+    } else {
+      this.#pauseRoomGuest();
+    }
   }
 
   #applyRoomSync(state: SyncStatePayload) {
     this.#applyRoomSnapshot(state);
   }
 
-  /** Seeks/plays a guest from the host's timeline; the gate swallows the echo. */
-  #applyRoomPosition(positionMs: number | undefined, playing?: boolean) {
+  /** Remembers the room's target timeline without touching the player. */
+  #rememberRoomPlayback(trackId: string | undefined, position: number | undefined, playing: boolean | undefined) {
+    const current = this.#roomWanted;
+    const id = trackId ?? current?.trackId;
+    if (!id) return;
+    this.#roomWanted = {
+      trackId: id,
+      position: typeof position === "number" && Number.isFinite(position) ? Math.max(0, position) : (current?.position ?? 0),
+      playing: playing ?? current?.playing ?? true,
+    };
+  }
+
+  #wantRoomPlayback(trackId: string | undefined, position: number | undefined, playing: boolean | undefined, force = false) {
+    this.#rememberRoomPlayback(trackId, position, playing);
+    this.#applyRoomWanted(force);
+  }
+
+  /** Applies the remembered timeline once the host's track is the one loaded. */
+  #applyRoomWanted(force = false) {
     const player = this.#env.player();
-    if (!player) return;
+    const wanted = this.#roomWanted;
+    if (!player || !wanted) return;
+    if ((player.getVideoData()?.video_id ?? "") !== wanted.trackId) return;
+    this.#allowPlayer += 1;
     this.#gate.hold();
     try {
-      if (typeof positionMs === "number" && Number.isFinite(positionMs)) {
-        const seconds = Math.max(0, positionMs) / 1000;
-        if (Math.abs(seconds - player.getCurrentTime()) > SEEK_TOLERANCE_S) player.seekTo(seconds);
+      const seconds = Math.max(0, wanted.position) / 1000;
+      if (Math.abs(seconds - player.getCurrentTime()) > (force ? 0.5 : SEEK_TOLERANCE_S)) player.seekTo(seconds);
+      if (wanted.playing) {
+        if (player.getPlayerState() !== PLAYING) player.playVideo();
+      } else if (player.getPlayerState() !== PAUSED) {
+        player.pauseVideo();
       }
-      if (playing === true && player.getPlayerState() !== PLAYING) player.playVideo();
-      if (playing === false && player.getPlayerState() === PLAYING) player.pauseVideo();
     } finally {
       this.#gate.release();
+      this.#allowPlayer -= 1;
     }
+  }
+
+  /** An empty room pauses the guest without discarding the loaded track. */
+  #pauseRoomGuest() {
+    const player = this.#env.player();
+    if (!player) return;
+    this.#allowPlayer += 1;
+    try {
+      player.pauseVideo();
+    } finally {
+      this.#allowPlayer -= 1;
+    }
+  }
+
+  /** Blocks every local playback/queue control; only the host's state may run. */
+  async #lockControls() {
+    if (this.#controlLock.length) return;
+    const player = this.#env.player();
+    if (!player) return;
+    const generation = ++this.#lockGeneration;
+    this.#guardPlayerApi(player, generation);
+    const onVideoData = () => this.#applyRoomWanted();
+    player.addEventListener("videodatachange", onVideoData);
+    this.#roomWatch = () => player.removeEventListener("videodatachange", onVideoData);
+    this.#applyRoomWanted();
+    // YTM's own UI calls the trusted API object, not the #movie_player proxy.
+    const host = document.querySelector<HTMLElement & { resolvePlayerApi?(): Promise<unknown> }>("ytmusic-player");
+    if (host?.resolvePlayerApi) {
+      try {
+        const api = await host.resolvePlayerApi();
+        if (generation === this.#lockGeneration) this.#guardPlayerApi(api, generation);
+      } catch {
+        // The page can replace its player while a room is joining; the element
+        // patches above still cover the proxy path.
+      }
+    }
+    this.#emit();
+  }
+
+  /** Patches the playback methods on one player API surface. */
+  #guardPlayerApi(api: unknown, generation: number) {
+    if (!api || (typeof api !== "object" && typeof api !== "function")) return;
+    const target = api as Record<string, (...args: unknown[]) => unknown>;
+    const guard = (name: string, load: boolean) => {
+      if (typeof target[name] !== "function") return;
+      try {
+        this.#controlLock.push(
+          patchMethod(target, name, (original) => (...args: unknown[]) => {
+            if (generation !== this.#lockGeneration) return original.apply(api, args);
+            if (this.#allowPlayer > 0) return original.apply(api, args);
+            const wanted = this.#roomWanted;
+            if (load && requestedVideoId(args) === wanted?.trackId) return original.apply(api, args);
+            // Pressing play while the host plays (or pause while it pauses) asks
+            // for the state already in force; letting it through keeps YTM's UI
+            // and its buffering recovery honest without allowing a desync.
+            const sameState = (name === "playVideo" && wanted?.playing) || (name === "pauseVideo" && wanted && !wanted.playing);
+            if (sameState && this.#env.player()?.getVideoData()?.video_id === wanted.trackId) {
+              return original.apply(api, args);
+            }
+            return undefined;
+          }),
+        );
+      } catch (error) {
+        this.#env.log.warn("couldn't lock player method", name, error);
+      }
+    };
+    for (const name of LOCKED_PLAYER_METHODS) guard(name, false);
+    for (const name of LOCKED_LOAD_METHODS) guard(name, true);
+  }
+
+  #unlockControls() {
+    this.#lockGeneration += 1;
+    for (const unlock of this.#controlLock.splice(0)) unlock();
+    this.#roomWatch?.();
+    this.#roomWatch = undefined;
+    this.#roomWanted = undefined;
+    this.#allowPlayer = 0;
   }
 
   /** Joins the PeerJS session hosted under `hostId`. */
@@ -1183,6 +1345,31 @@ export class Together {
     this.stop();
     return false;
   }
+}
+
+/** The video id a load/cue call asks for, from an id, a spec object or a URL. */
+function requestedVideoId(args: readonly unknown[]): string | undefined {
+  const first = args[0];
+  if (typeof first === "string") {
+    if (!first.includes("v=")) return first;
+    try {
+      return new URL(first, "https://example.com").searchParams.get("v") ?? undefined;
+    } catch {
+      return undefined;
+    }
+  }
+  if (!first || typeof first !== "object") return undefined;
+  const spec = first as { videoId?: unknown; video_id?: unknown; url?: unknown };
+  if (typeof spec.videoId === "string") return spec.videoId;
+  if (typeof spec.video_id === "string") return spec.video_id;
+  if (typeof spec.url === "string") {
+    try {
+      return new URL(spec.url, "https://example.com").searchParams.get("v") ?? undefined;
+    } catch {
+      return undefined;
+    }
+  }
+  return undefined;
 }
 
 /** A peer's song list with fallen-back owners; rows that are not tracks are dropped. */

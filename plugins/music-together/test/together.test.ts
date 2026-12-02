@@ -99,7 +99,31 @@ class FakePlayer {
   }
   volume = 50;
   duration = 200;
+  loaded: string[] = [];
+  nextCalls = 0;
+  previousCalls = 0;
+  shuffled = false;
   video = { video_id: "a", title: "Track A", author: "Artist A" };
+  loadVideoById(spec: string | { videoId?: string; video_id?: string }) {
+    const id = typeof spec === "string" ? spec : (spec.videoId ?? spec.video_id);
+    if (id) this.loaded.push(id);
+  }
+  cueVideoById(spec: string | { videoId?: string; video_id?: string }) {
+    this.loadVideoById(spec);
+  }
+  loadVideoByPlayerVars(vars: { video_id?: string; videoId?: string }) {
+    const id = vars.video_id ?? vars.videoId;
+    if (id) this.loaded.push(id);
+  }
+  nextVideo() {
+    this.nextCalls += 1;
+  }
+  previousVideo() {
+    this.previousCalls += 1;
+  }
+  setShuffle() {
+    this.shuffled = true;
+  }
   getVideoData() {
     return this.video;
   }
@@ -758,6 +782,122 @@ describe("Listen Together rooms", () => {
     guest.stop();
   });
 
+  test("a room guest cannot control playback, but the host's state still applies", async () => {
+    const player = new FakePlayer();
+    const guestQueue = fakeQueue();
+    const room = new FakeRoom();
+    room.joinState = {
+      roomCode: "ROOM1234",
+      hostId: "room-host",
+      users: [],
+      currentTrack: { id: "a", title: "A", artist: "X", duration: 200000 },
+      isPlaying: false,
+      position: 0,
+      lastUpdate: 0,
+      volume: 1,
+      queue: [],
+      revision: 1,
+    };
+    const guest = new Together(environment(new Network(), "guest-id", guestQueue, [], { player, room }));
+    await guest.join("ROOM1234");
+    await settle();
+
+    // Local play/pause, seek, skip and loads are blocked at the API.
+    player.state = 2;
+    player.playVideo();
+    expect(player.state).toBe(2);
+    player.time = 0;
+    player.seekTo(30);
+    expect(player.time).toBe(0);
+    player.nextVideo();
+    expect(player.nextCalls).toBe(0);
+    player.loadVideoById({ videoId: "other" });
+    expect(player.loaded).not.toContain("other");
+    // Loading the host's current track is allowed.
+    player.loadVideoById({ videoId: "a" });
+    expect(player.loaded).toContain("a");
+    // Queue edits are swallowed by the queue injection.
+    guestQueue.store.dispatch({ type: "CLEAR" });
+    expect(guestQueue.ids()).toEqual(["a"]);
+    // Volume stays local, as the protocol says.
+    player.setVolume(20);
+    expect(player.volume).toBe(20);
+
+    // The host's timeline passes the lock.
+    room.emit("playback", { action: "play", trackId: "a", position: 42000 }, "host");
+    await settle();
+    expect(player.time).toBe(42);
+    expect(player.state).toBe(1);
+
+    // Stopping the session releases local control.
+    guest.stop();
+    player.state = 2;
+    player.playVideo();
+    expect(player.state).toBe(1);
+  });
+
+  test("the trusted player API YTM's own UI uses is locked too", async () => {
+    const ui = { state: 0, time: 0, loaded: [] as string[] };
+    const api = {
+      playVideo() {
+        ui.state = 1;
+      },
+      pauseVideo() {
+        ui.state = 2;
+      },
+      seekTo(seconds: number) {
+        ui.time = seconds;
+      },
+      loadVideoById(spec: { videoId?: string }) {
+        if (spec.videoId) ui.loaded.push(spec.videoId);
+      },
+    };
+    const app = {
+      networkManager: {
+        fetch: async (_path: string, body: { videoIds: string[] }) => ({
+          queueDatas: body.videoIds.map((videoId) => ({ content: { playlistPanelVideoRenderer: { videoId } } })),
+        }),
+      },
+    };
+    const playerHost = { resolvePlayerApi: () => Promise.resolve(api) };
+    vi.stubGlobal("document", {
+      querySelector: (selector: string) => (selector === "ytmusic-player" ? playerHost : app),
+      querySelectorAll: () => [],
+    });
+
+    const player = new FakePlayer();
+    const room = new FakeRoom();
+    room.joinState = {
+      roomCode: "ROOM1234",
+      hostId: "room-host",
+      users: [],
+      currentTrack: { id: "a", title: "A", artist: "X", duration: 200000 },
+      isPlaying: false,
+      position: 0,
+      lastUpdate: 0,
+      volume: 1,
+      queue: [],
+      revision: 1,
+    };
+    const guest = new Together(environment(new Network(), "guest-id", fakeQueue(), [], { player, room }));
+    await guest.join("ROOM1234");
+    await settle();
+
+    ui.state = 2;
+    api.playVideo();
+    expect(ui.state).toBe(2);
+    api.seekTo(30);
+    expect(ui.time).toBe(0);
+    api.loadVideoById({ videoId: "other" });
+    expect(ui.loaded).not.toContain("other");
+    api.loadVideoById({ videoId: "a" });
+    expect(ui.loaded).toContain("a");
+
+    guest.stop();
+    api.playVideo();
+    expect(ui.state).toBe(1);
+  });
+
   test("joining a code applies the room's track, queue and position", async () => {
     const player = new FakePlayer();
     const guestQueue = fakeQueue();
@@ -807,6 +947,9 @@ describe("Listen Together rooms", () => {
       },
       "host",
     );
+    // YTM loads the host's track, then the room timeline lands on it.
+    player.video.video_id = "c";
+    player.emit("videodatachange", "dataloaded");
     await settle();
     expect(guestQueue.ids()).toEqual(["c"]);
     expect(player.time).toBe(10);
