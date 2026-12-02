@@ -5,7 +5,7 @@ import type { Field } from "@pear/sdk";
 import { CORE_FIELD_KEYS, type FieldTextKeys } from "@pear/sdk/core-config";
 import { fieldKey, groupKey, type Translate, type Vars } from "@pear/sdk/i18n";
 import { createContext } from "preact";
-import { useContext } from "preact/hooks";
+import { useContext, useMemo } from "preact/hooks";
 
 export const UI_STRINGS = {
   "settings-ui.title": "Settings",
@@ -133,7 +133,7 @@ export const TranslateContext = createContext<Translate>(fallbackT);
 /** The dialog's texts in the active language. */
 export function useText(): Text {
   const t = useContext(TranslateContext);
-  return (key, vars) => t(key, UI_STRINGS[key], vars);
+  return useMemo(() => (key: UiKey, vars?: Vars) => t(key, UI_STRINGS[key], vars), [t]);
 }
 
 /**

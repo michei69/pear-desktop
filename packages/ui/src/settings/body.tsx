@@ -2,6 +2,7 @@
 
 import { CORE_SECTIONS, type CoreSection } from "@pear/sdk/core-config";
 import type { ComponentChildren } from "preact";
+import { useMemo } from "preact/hooks";
 import { useText } from "../strings.ts";
 import { About } from "./about.tsx";
 import { BlockView, CoreCards, coreGroups, PluginCard } from "./cards.tsx";
@@ -13,11 +14,12 @@ import type { Dialog } from "./state.ts";
 export function SectionBody({ dialog, section, enabled }: { dialog: Dialog; section: Section; enabled: string[] }) {
   const text = useText();
   const blocks = section.blocks.map((block, index) => <BlockView key={index} dialog={dialog} block={block} />);
+  const grouped = useMemo(() => groupPluginsByCategory(dialog.plugins), [dialog.plugins]);
   switch (section.id) {
     case "plugins":
       return (
         <>
-          {groupPluginsByCategory(dialog.plugins).map((group) => (
+          {grouped.map((group) => (
             <div key={group.id} class="group">
               <div class="group-title">{text(pluginCategoryLabel(group.id))}</div>
               {group.plugins.map((plugin) => (

@@ -4,7 +4,7 @@
 // the page runtime (so a change shows without a restart).
 
 import type { NumberField, StringField } from "@pear/sdk";
-import { type FlagValue, type Flags, flagOverrides, withFlagOverride } from "@pear/sdk/core-config";
+import { type FlagValue, flagOverrides, withFlagOverride } from "@pear/sdk/core-config";
 import type { FlagMetadataMap } from "@pear/sdk/protocol";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { NumberControl, RestartPill, Switch, TextControl } from "../fields.tsx";
@@ -47,9 +47,9 @@ export function FlagsSection({ dialog, query }: { dialog: Dialog; query: string 
     };
   }, [model]);
 
-  const overrides = (): Flags => flagOverrides(storedFlagList(model));
-  const served = (): Flags => model.siteFlags?.()?.served ?? {};
-  const valueOf = (name: string): FlagValue | undefined => (Object.hasOwn(overrides(), name) ? overrides()[name] : served()[name]);
+  const overrides = flagOverrides(storedFlagList(model));
+  const served = model.siteFlags?.()?.served ?? {};
+  const valueOf = (name: string): FlagValue | undefined => (Object.hasOwn(overrides, name) ? overrides[name] : served[name]);
 
   const commit = (name: string, value: FlagValue | undefined) => {
     void model.setCoreConfig("site", { siteFlags: withFlagOverride(storedFlagList(model), name, value) });
@@ -61,7 +61,7 @@ export function FlagsSection({ dialog, query }: { dialog: Dialog; query: string 
   };
 
   const needle = query.trim().toLowerCase();
-  const allNames = flagNames(served(), overrides());
+  const allNames = flagNames(served, overrides);
   const names = needle ? allNames.filter((name) => name.toLowerCase().includes(needle)) : allNames;
   const canAdd = () => newName.trim().length > 0 && !allNames.includes(newName.trim());
 
@@ -122,7 +122,7 @@ export function FlagsSection({ dialog, query }: { dialog: Dialog; query: string 
               name={name}
               value={valueOf(name)}
               metadata={metadata[name]}
-              overridden={Object.hasOwn(overrides(), name)}
+              overridden={Object.hasOwn(overrides, name)}
               onCommit={(value) => commit(name, value)}
               onUndo={() => commit(name, undefined)}
             />
@@ -200,12 +200,38 @@ function JsonFlagInput(props: { name: string; value: FlagValue | undefined; onCo
   const shown = JSON.stringify(props.value) ?? "null";
   const [draft, setDraft] = useState(shown);
   const draftFor = useRef(shown);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const pending = useRef<string | undefined>(undefined);
+  /** The latest callback: the unmount flush runs after the last render. */
+  const onCommit = useRef(props.onCommit);
+  onCommit.current = props.onCommit;
   // Follow values from outside (the page's flag arriving, an undo).
   useEffect(() => {
     if (draftFor.current === shown) return;
     draftFor.current = shown;
     setDraft(shown);
   }, [shown]);
+  const flush = () => {
+    clearTimeout(timer.current);
+    timer.current = undefined;
+    const text = pending.current;
+    pending.current = undefined;
+    if (text === undefined) return;
+    try {
+      onCommit.current(JSON.parse(text) as FlagValue);
+    } catch {
+      // Not valid JSON (yet): the stored value stays until it is.
+    }
+  };
+  // Closing the dialog removes this input without a blur; the settled edit must
+  // still reach the config instead of being dropped with the timer.
+  useEffect(() => () => flush(), []);
+  const commit = (text: string) => {
+    clearTimeout(timer.current);
+    pending.current = text;
+    // Typing "123" is three valid values; only the settled one is written.
+    timer.current = setTimeout(flush, 300);
+  };
   return (
     <input
       class="text"
@@ -217,13 +243,12 @@ function JsonFlagInput(props: { name: string; value: FlagValue | undefined; onCo
         const next = e.currentTarget.value;
         draftFor.current = next;
         setDraft(next);
-        try {
-          props.onCommit(JSON.parse(next) as FlagValue);
-        } catch {
-          // Not valid JSON (yet): the stored value stays until it is.
-        }
+        commit(next);
       }}
-      onBlur={() => setDraft(shown)}
+      onBlur={() => {
+        flush();
+        setDraft(shown);
+      }}
     />
   );
 }

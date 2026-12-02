@@ -54,6 +54,9 @@ function SettingsDialog({ model, onClose, standalone = false, closing = false }:
   const debug = useCopyFeedback();
   const [active, setActive] = useState<SectionId>("general");
   const [query, setQuery] = useState("");
+  // The input stays instant; results wait for a short idle so typing does not
+  // localize every field and plugin on each keystroke.
+  const [searchQuery, setSearchQuery] = useState("");
   const [layout, setLayout] = useState<Layout>(rememberedLayout);
   const search = useRef<HTMLInputElement>(null);
   const modal = useRef<HTMLDivElement>(null);
@@ -61,6 +64,15 @@ function SettingsDialog({ model, onClose, standalone = false, closing = false }:
   const body = useRef<HTMLDivElement>(null);
 
   useEffect(() => search.current?.focus(), []);
+
+  useEffect(() => {
+    if (query === "") {
+      setSearchQuery("");
+      return;
+    }
+    const timer = setTimeout(() => setSearchQuery(query), 120);
+    return () => clearTimeout(timer);
+  }, [query]);
 
   // Escape closes, from anywhere in the dialog. Captured because the overlay's
   // host stops YTM's global shortcuts by stopping key events as they bubble.
@@ -72,7 +84,7 @@ function SettingsDialog({ model, onClose, standalone = false, closing = false }:
     return () => window.removeEventListener("keydown", onKey, true);
   }, [onClose]);
 
-  const trimmed = query.trim();
+  const trimmed = searchQuery.trim();
   const isFlags = active === "flags";
   const searching = trimmed !== "" && !isFlags;
   const view = searching ? "search" : active;
@@ -80,21 +92,42 @@ function SettingsDialog({ model, onClose, standalone = false, closing = false }:
   useEffect(() => body.current?.scrollTo(0, 0), [view]);
 
   const section = SECTIONS[active];
-  // A settings UI option, applied live while the in-app panel is open.
-  const noBlur = !standalone && model.core("settingsUi")?.config.removeBackdropBlur === true;
+  // A settings UI option, applied live while the in-app panel is open. The
+  // performance CSS switch already disables backdrop blur across the page.
+  const noBlur =
+    !standalone && (model.core("settingsUi")?.config.removeBackdropBlur === true || model.core("performance")?.config.css === true);
   const title = searching ? text("settings-ui.search-results") : sectionLabel(text, active);
   const sub = searching ? text("settings-ui.search-matching", { query: trimmed }) : undefined;
   const enabled = dialog.plugins.filter((plugin) => model.state(plugin.id)?.enabled).map((plugin) => plugin.name);
   const showSection = (id: SectionId) => {
     setActive(id);
     setQuery("");
+    setSearchQuery("");
     dialog.collapse();
   };
-  const patchLayout = (patch: Layout) =>
-    setLayout((current) => {
-      rememberedLayout = { ...current, ...patch };
-      return rememberedLayout;
+  const pendingLayout = useRef<Layout | null>(null);
+  const layoutFrame = useRef<number | undefined>(undefined);
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(layoutFrame.current ?? 0);
+      // A drag that ends as the dialog closes still resizes the next open.
+      if (pendingLayout.current) rememberedLayout = pendingLayout.current;
+    },
+    [],
+  );
+  const patchLayout = (patch: Layout) => {
+    // A drag can fire several pointer events per frame; render at most once.
+    pendingLayout.current = { ...(pendingLayout.current ?? rememberedLayout), ...patch };
+    if (layoutFrame.current !== undefined) return;
+    layoutFrame.current = requestAnimationFrame(() => {
+      layoutFrame.current = undefined;
+      const next = pendingLayout.current;
+      pendingLayout.current = null;
+      if (!next) return;
+      rememberedLayout = next;
+      setLayout(next);
     });
+  };
 
   // Apply the remembered sizes; the stylesheet's defaults stand in until there are any.
   useEffect(() => {
