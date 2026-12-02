@@ -21,6 +21,7 @@ import {
   splitTitle,
 } from "../providers/netease.ts";
 import { cleanTrackTitle } from "../providers/shared.ts";
+import { ttmlToResult } from "../providers/ttml-result.ts";
 import { decodeHtmlEntities, pickBestSimpMusicEntry, richSyncToLrc, simpmusic } from "../providers/simpmusic.ts";
 import { bylineDuration, queueTrackFromNext, ytmusic } from "../providers/ytmusic.ts";
 import type { SearchQuery } from "../types.ts";
@@ -575,6 +576,42 @@ describe("lrcred", () => {
 
   test("the JSON fallback ignores untimed lines", () => {
     expect(linesFromJson({ lyrics: { lines: [{ text: "no timing" }] } })).toStrictEqual([]);
+    // lrc.red marks untimed lines explicitly; their begin/end are both 0.
+    expect(linesFromJson({ lyrics: { lines: [{ begin: 0, end: 0, timed: false, text: "no timing" }] } })).toStrictEqual([]);
+  });
+
+  test("an unsynced lrc.red song is plain lyrics, not lines all at zero", async () => {
+    const fetch = mockFetch([
+      [/match\.json/, { hits: [song] }],
+      [
+        /\.song\.json/,
+        {
+          title: "Heterophobic (Live from My Bedroom)",
+          artist: "2Krispii",
+          source: `<?xml version="1.0"?><tt xmlns="http://www.w3.org/ns/ttml" xmlns:lrc="http://lrc.red/lyric-ttml-internal" lrc:timing="None"><body><div><p>Homophobia makes no sense to me</p><p>Heterophobic, heterophobic</p></div></body></tt>`,
+          lyrics: {
+            lines: [
+              { begin: 0, end: 0, timed: false, text: "Homophobia makes no sense to me" },
+              { begin: 0, end: 0, timed: false, text: "Heterophobic, heterophobic" },
+            ],
+          },
+        },
+      ],
+    ]);
+    const result = await lrcred({ ...query, durationSeconds: 178 }, fetch);
+    expect(result?.lines).toBeUndefined();
+    expect(result?.plain).toBe("Homophobia makes no sense to me\nHeterophobic, heterophobic");
+  });
+
+  test("the shared TTML converter returns plain lyrics for an untimed document", () => {
+    const result = ttmlToResult(
+      `<?xml version="1.0"?><tt xmlns="http://www.w3.org/ns/ttml"><body><div><p>One line</p><p>Another line</p></div></body></tt>`,
+      "T",
+      "A",
+      "BetterLyrics",
+    );
+    expect(result?.lines).toBeUndefined();
+    expect(result?.plain).toBe("One line\nAnother line");
   });
 });
 

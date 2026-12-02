@@ -30,6 +30,8 @@ export interface TTMLParseResult {
   /** `<ttm:translation>` entries by line key. */
   translations: Record<string, string>;
   translationLanguage?: string;
+  /** Whether any `<p>`/`<span>` carries a `begin`: an untimed document is plain lyrics. */
+  timed: boolean;
 }
 
 const RTL_LANGUAGES = new Set(["ar", "dv", "fa", "he", "ku", "ps", "ur", "yi"]);
@@ -213,6 +215,10 @@ export function parseTTML(ttml: string): TTMLParseResult | null {
     }
   }
 
+  // lrc.red serves unsynced documents with `lrc:timing="None"` and no `begin`
+  // anywhere; those lines would all collapse onto timestamp 0.
+  const timed = [...elementsWithName(doc, "p"), ...elementsWithName(doc, "span")].some((element) => element.hasAttribute("begin"));
+
   const lines: TTMLParsedLine[] = [];
   const lineAgents: (string | undefined)[] = [];
 
@@ -266,6 +272,7 @@ export function parseTTML(ttml: string): TTMLParseResult | null {
   return {
     lines: orderedLines,
     translations,
+    timed,
     ...(translationLanguage ? { translationLanguage } : {}),
   };
 }

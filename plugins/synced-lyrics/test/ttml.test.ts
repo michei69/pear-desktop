@@ -93,6 +93,14 @@ describe("parseTTML", () => {
     expect(parseTTMLTime("nonsense", 7)).toBe(7);
   });
 
+  test("an untimed document keeps its lines but reports them as plain", () => {
+    const result = parseTTML(`<?xml version="1.0"?>
+<tt xmlns="http://www.w3.org/ns/ttml" xmlns:lrc="http://lrc.red/lyric-ttml-internal" lrc:timing="None"><body><div><p>One line</p><p>Another line</p></div></body></tt>`)!;
+    expect(result.timed).toBe(false);
+    expect(result.lines.map((line) => line.text)).toStrictEqual(["One line", "Another line"]);
+    expect(parseTTML(TTML)!.timed).toBe(true);
+  });
+
   test("unusable payloads return null", () => {
     expect(parseTTML("")).toBeNull();
     expect(parseTTML("not xml at all")).toBeNull();

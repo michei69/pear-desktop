@@ -38,6 +38,8 @@ interface LrcRedJsonLine {
   begin?: unknown;
   end?: unknown;
   text?: unknown;
+  /** lrc.red marks lines it has no timing for; their begin/end are both 0. */
+  timed?: unknown;
   words?: LrcRedWord[][];
 }
 
@@ -95,6 +97,8 @@ export function linesFromJson(song: LrcRedSong): LyricResult["lines"] {
   if (!Array.isArray(entries)) return [];
 
   return entries.flatMap((entry) => {
+    // Untimed lines are not lyrics to sync; the caller shows the plain block.
+    if (entry.timed === false) return [];
     const startMs = toSeconds(entry.begin, Number.NaN);
     if (!Number.isFinite(startMs)) return [];
 
@@ -154,25 +158,32 @@ export async function lrcred(query: SearchQuery, fetch: Fetch): Promise<LyricRes
   let lines: NonNullable<LyricResult["lines"]>;
   let translation: LyricTranslation | undefined;
 
-  if (parsed?.lines.length) {
+  // An untimed document (lrc.red's `lrc:timing="None"`) is plain lyrics; only
+  // timed TTML or timed JSON lines may be shown as synced.
+  if (parsed?.timed && parsed.lines.length) {
     ({ lines, translation } = ttmlContent(parsed, "lrc.red"));
   } else {
     lines = linesFromJson(song) ?? [];
   }
 
-  if (lines.length === 0) return null;
-
-  const plain = song.lyrics?.lines
+  const jsonPlain = song.lyrics?.lines
     ?.map((entry) => textOf(entry.text).trim())
     .filter(Boolean)
     .join("\n");
+  const ttmlPlain = parsed?.lines
+    .map((line) => line.text.trim())
+    .filter(Boolean)
+    .join("\n");
+  const plain = jsonPlain?.trim() ? jsonPlain : ttmlPlain;
+
+  if (lines.length === 0 && !plain?.trim()) return null;
 
   const artists = splitArtists(textOf(song.artist) || hit.artist || query.artist);
 
   return {
     title: textOf(song.title) || hit.title || query.title,
     artists: artists.length > 0 ? artists : splitArtists(query.artist),
-    lines,
+    ...(lines.length > 0 ? { lines } : {}),
     ...(plain ? { plain } : {}),
     ...(translation ? { translation } : {}),
   };

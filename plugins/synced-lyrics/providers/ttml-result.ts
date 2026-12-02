@@ -35,6 +35,14 @@ export function ttmlContent(parsed: TTMLParseResult, provider: string) {
 export function ttmlToResult(ttml: string, title: string, artist: string, provider: string): LyricResult | null {
   const parsed = parseTTML(ttml);
   if (!parsed?.lines.length) return null;
+  // An untimed document is plain lyrics; as lines they would all share timestamp 0.
+  if (!parsed.timed) {
+    const plain = parsed.lines
+      .map((line) => line.text.trim())
+      .filter(Boolean)
+      .join("\n");
+    return plain ? { title, artists: artist ? [artist] : [], plain } : null;
+  }
   const { lines, translation } = ttmlContent(parsed, provider);
   if (!lines.some((line) => line.text.trim())) return null;
   return {
