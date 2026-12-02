@@ -7,7 +7,7 @@ import type { Bridge, UiAction } from "@pear/sdk/protocol";
 import { createShareUrlRewriter } from "@pear/sdk/share-url";
 import { adoptSheet, styleSheet } from "@pear/sdk/stylesheets";
 import { normalizeThemeState } from "@pear/sdk/themes";
-import { mountSettings, type SettingsController } from "@pear/ui";
+import type { SettingsController } from "@pear/ui";
 import plugins from "virtual:pear/page-plugins";
 import { registerApiHandlers } from "./api.ts";
 import { Appearance } from "./appearance.ts";
@@ -160,7 +160,11 @@ const themes = new ThemesRuntime();
 themes.apply(normalizeThemeState(bridge.bootstrap.themes));
 
 let settings: SettingsController | undefined;
-const settingsReady = domReady().then(() => {
+// The settings app (Preact and the dialog) is a large part of the page runtime;
+// defer its import to DOM ready so it does not compete with YTM's own start (the
+// single IIFE keeps it in the page-runtime string either way).
+const settingsReady = domReady().then(async () => {
+  const { mountSettings } = await import("@pear/ui");
   settings = mountSettings({ ...runner.settings, siteFlags: () => siteFlags });
   return settings;
 });

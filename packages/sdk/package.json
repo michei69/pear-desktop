@@ -15,6 +15,7 @@
     "./core-config": "./src/core-config.ts",
     "./context-menu": "./src/context-menu.ts",
     "./i18n": "./src/i18n.ts",
+    "./settings-model": "./src/settings-model.ts",
     "./accelerator": "./src/accelerator.ts",
     "./util": "./src/util.ts",
     "./jsx-runtime": "./src/jsx-runtime.ts",

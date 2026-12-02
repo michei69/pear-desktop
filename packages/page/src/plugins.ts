@@ -8,7 +8,7 @@ import type { Bridge, CoreState, PluginMeta, PluginState } from "@pear/sdk/proto
 import { adoptSheet, styleSheet } from "@pear/sdk/stylesheets";
 import type { ThemeState } from "@pear/sdk/themes";
 import { createLogger, errorMessage } from "@pear/sdk/util";
-import { HostState, type SettingsModel, setMessage, settingsModel } from "@pear/ui";
+import { HostState, type SettingsModel, setMessage, settingsModel } from "@pear/sdk/settings-model";
 import { captureAudioGraph, type AudioGraph } from "./audio.ts";
 import {
   type AnyCommands,
