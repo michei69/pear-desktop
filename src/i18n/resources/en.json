@@ -1324,6 +1324,10 @@
         "listenTogetherServer": {
           "label": "Listen Together server",
           "description": "The metroserver that hosts Listen Together rooms for Metrolist and other Music Together clients."
+        },
+        "syncHostVolume": {
+          "label": "Sync host volume",
+          "description": "Guests follow the host's volume level. Local mute still wins."
         }
       },
       "ui": {
