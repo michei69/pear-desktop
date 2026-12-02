@@ -207,6 +207,13 @@ export async function bundlePage(entry: string, options: PearPluginOptions) {
     write: false,
     platform: "browser",
     plugins: [pagePluginsPlugin(options), RolldownMacros(MACRO_OPTIONS)],
+    // Whether this build carries Lyprio's CI-injected credentials; the page and
+    // the main bundle must agree on the provider list (see types.ts).
+    transform: {
+      define: {
+        __LYPRIO_ENABLED__: String(Boolean(process.env.LYPRIO_BASE_URL?.trim() && process.env.LYPRIO_HMAC_KEY?.trim())),
+      },
+    },
     // JSX: tsconfig.base.json's Preact, or the DOM runtime in files whose pragma asks for @pear/sdk.
     // Minify everywhere except the dev server: an unset NODE_ENV must not ship an
     // unminified page runtime.

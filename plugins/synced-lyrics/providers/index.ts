@@ -3,6 +3,7 @@
 import type { LyricResult, ProviderId, SearchQuery } from "../types.ts";
 import { betterlyrics } from "./betterlyrics.ts";
 import type { Fetch } from "./http.ts";
+import { lyprio } from "./lyprio.ts";
 import { kugou } from "./kugou.ts";
 import { lrchub } from "./lrchub.ts";
 import { lrclib } from "./lrclib.ts";
@@ -21,6 +22,9 @@ export interface ProviderOptions {
 export type Provider = (query: SearchQuery, fetch: Fetch, options: ProviderOptions) => Promise<LyricResult | null>;
 
 export const providers: Record<ProviderId, Provider> = {
+  // Without the build-time credentials Lyprio answers null; the provider list
+  // leaves it out then, so it is never searched (see types.ts).
+  Lyprio: lyprio,
   LrcRed: lrcred,
   YTMusic: (query, fetch, options) => ytmusic(query, fetch, options.ytmusic),
   LRCLib: lrclib,

@@ -16,6 +16,11 @@ jobs:
     # Builds only produce artifacts, the publish job below owns the release.
     permissions:
       contents: read
+    # Baked into the main bundle at build time; without them the Lyprio lyrics
+    # provider is left out of the build (the values are never committed).
+    env:
+      LYPRIO_BASE_URL: ${{ secrets.LYPRIO_BASE_URL }}
+      LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: true

@@ -43,6 +43,15 @@ const buildInfo = {
   __PEAR_COMMIT__: JSON.stringify((process.env.PEAR_COMMIT?.trim() || gitCommit()).slice(0, 7)),
 };
 
+// Lyprio's credentials are CI secrets, never committed: the build bakes them in
+// from the environment, and a build without them leaves the provider disabled.
+// (Only the main bundle hosts providers; the page side gets just the flag.)
+const lyprioInfo = {
+  __LYPRIO_ENABLED__: JSON.stringify(Boolean(process.env.LYPRIO_BASE_URL?.trim() && process.env.LYPRIO_HMAC_KEY?.trim())),
+  __LYPRIO_BASE_URL__: JSON.stringify(process.env.LYPRIO_BASE_URL?.trim() ?? ""),
+  __LYPRIO_HMAC_KEY__: JSON.stringify(process.env.LYPRIO_HMAC_KEY?.trim() ?? ""),
+};
+
 const pearOptions = {
   pluginsDir: resolve(import.meta.dirname, "../../plugins"),
   ...(process.env.PEAR_ONLY_PLUGINS ? { only: process.env.PEAR_ONLY_PLUGINS.split(",") } : {}),
@@ -57,7 +66,7 @@ export default defineConfig(({ mode }) => {
   return {
     main: {
       plugins: [fflateRequireShim(), pear(pearOptions)],
-      define: buildInfo,
+      define: { ...buildInfo, ...lyprioInfo },
       // Translation files are dynamic imports; only the `default` export is used.
       json: { namedExports: false },
       build: {

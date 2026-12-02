@@ -1,10 +1,19 @@
 // Shared between the host (providers) and the page (renderer).
 
+// Lyprio ships only in builds that were given its base URL and HMAC key at
+// build time (CI secrets; the values never live in this repository). The flag
+// is defined by the main build and the page bundles alike, so the host, the
+// settings schema and the picker always agree on whether it exists.
+declare const __LYPRIO_ENABLED__: boolean;
+
+/** Whether this build carries the Lyprio credentials. */
+export const LYPRIO_ENABLED = typeof __LYPRIO_ENABLED__ === "boolean" && __LYPRIO_ENABLED__;
+
 // The ids are the provider names stored in `preferredProvider`. lrc.red comes
 // first: it is the only source with word-synced TTML for most tracks. The rest
 // keep the picker order (SimpMusic and the newer sources last), and providers
 // added after a stored order are appended.
-export const PROVIDERS = [
+const CORE_PROVIDERS = [
   "LrcRed",
   "YTMusic",
   "LRCLib",
@@ -16,10 +25,18 @@ export const PROVIDERS = [
   "BetterLyrics",
   "Paxsenix",
 ] as const;
-export type ProviderId = (typeof PROVIDERS)[number];
+export type ProviderId = "Lyprio" | (typeof CORE_PROVIDERS)[number];
+
+/**
+ * Every provider of this build. Lyprio sits after lrc.red when it is built in:
+ * lrc.red answers fast, and Lyprio's word-synced result takes over once its
+ * (slower, polling) search lands.
+ */
+export const PROVIDERS: readonly ProviderId[] = LYPRIO_ENABLED ? ["LrcRed", "Lyprio", ...CORE_PROVIDERS.slice(1)] : CORE_PROVIDERS;
 
 /** Display names for the picker. */
 export const PROVIDER_NAMES: Record<ProviderId, string> = {
+  Lyprio: "Lyprio",
   LrcRed: "lrc.red",
   YTMusic: "YTMusic",
   LRCLib: "LRCLib",

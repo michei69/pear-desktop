@@ -17,6 +17,11 @@ jobs:
       contents: read
     name: Build Pear Desktop
     if: github.repository == 'michei69/pear-desktop'
+    # Baked into the main bundle at build time; without them the Lyprio lyrics
+    # provider is left out of the build (the values are never committed).
+    env:
+      LYPRIO_BASE_URL: ${{ secrets.LYPRIO_BASE_URL }}
+      LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: true

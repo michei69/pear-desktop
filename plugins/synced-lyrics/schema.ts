@@ -1,6 +1,7 @@
 import { config, type ConfigOf } from "@pear/sdk";
 import {
   LYRICS_TYPES,
+  LYPRIO_ENABLED,
   PROVIDER_NAMES,
   PROVIDERS,
   TRANSLATION_PROVIDERS,
@@ -37,6 +38,7 @@ export const schema = {
     [
       // Keep the provider names so stored settings carry over.
       { value: "auto", label: "Best available" },
+      ...(LYPRIO_ENABLED ? ([{ value: "Lyprio", label: "Lyprio" }] as const) : []),
       { value: "LrcRed", label: "lrc.red" },
       { value: "LRCLib", label: "LRCLIB" },
       { value: "YTMusic", label: "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063" },
