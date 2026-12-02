@@ -340,6 +340,7 @@ async function main() {
       requests,
       send,
       openSettings,
+      openSettingsWindow: () => openSettingsWindow(settings.core("appearance").useYtmIcons),
       focusWindow: () => focusWindow(window),
       menuItems,
       broadcast: (plugin, event, data) => api?.broadcastPluginEvent(plugin, event, data),

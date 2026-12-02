@@ -264,7 +264,8 @@ function menu(ctx: Ctx, state: NowPlaying, toggleWindow: () => void): MenuItemCo
       .filter(({ label }) => label === ctx.t("plugins.downloader.downloads", "Downloads"))
       .map(({ label, click }): MenuItemConstructorOptions => ({ label, click: () => click() })),
     // The settings dialog's title is used for this entry, translated everywhere.
-    { label: ctx.t("settings-ui.title", "Settings"), click: () => ctx.openSettings() },
+    // Always the standalone window: from the tray there is no "in app" to open into.
+    { label: ctx.t("settings-ui.title", "Settings"), click: () => ctx.openSettingsWindow() },
     { type: "separator" },
     {
       label: ctx.t("main.tray.restart", "Restart App"),

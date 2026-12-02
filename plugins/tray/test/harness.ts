@@ -113,6 +113,7 @@ export function fakeContext(options: ContextOptions = {}) {
     core: (section: "appearance" | "window") => core[section],
     t: (key: string) => key,
     openSettings: vi.fn(),
+    openSettingsWindow: vi.fn(),
     focusWindow: vi.fn(() => {
       window.show();
       window.focus();

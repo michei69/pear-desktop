@@ -50,7 +50,7 @@ Standalone settings (`pear://settings`):
 - `packages/ui/src/standalone.tsx` renders the dialog over the bridge with `bridgeModel`, so plugins and core settings stay reachable when YTM does not load.
 - The settings preload exposes the bridge on `SETTINGS_ORIGIN`; no page runtime is injected there.
 - A failed load shows pear-desktop's error page with a **Retry** (`load-failure.ts`) instead of a blank window; the main window falls back to the home page when the error is the network being offline.
-- `--settings` opens it, also from a second instance. `openSettings()` from the menu, `Ctrl/Cmd+,` or the sidebar entry prefers the in-page overlay and falls back to this window when the runtime is not up.
+- `--settings` opens it, also from a second instance. `openSettings()` from the menu, `Ctrl/Cmd+,` or the sidebar entry prefers the in-page overlay and falls back to this window when the runtime is not up; the tray's **Settings** entry always opens this window.
 
 ## Build
 

@@ -11,6 +11,7 @@ export function fakeHostEnvironment(overrides: Partial<HostEnvironment> = {}): H
     requests: {} as never,
     send() {},
     openSettings() {},
+    openSettingsWindow() {},
     focusWindow() {},
     menuItems: new MenuItems(),
     broadcast() {},

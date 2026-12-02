@@ -42,6 +42,8 @@ export interface HostEnvironment {
   send(event: HostEvent): void;
   /** The in-page settings, or the standalone window when the page isn't up. */
   openSettings(): void;
+  /** The standalone settings window, whether or not the page is up. */
+  openSettingsWindow(): void;
   /** Shows the main window and brings it to the front. */
   focusWindow(): void;
   /** Plugins' items in the app and tray menus. */
@@ -376,6 +378,7 @@ export class PluginHost {
         (await this.callRpc(target, name, body)) as PluginCallResult<T>,
       player: scopedPlayer(env, cleanups),
       openSettings: () => env.openSettings(),
+      openSettingsWindow: () => env.openSettingsWindow(),
       focusWindow: () => env.focusWindow(),
       addMenuItem: (item) => {
         if (!instance.stopped) cleanups.add(env.menuItems.add(item));

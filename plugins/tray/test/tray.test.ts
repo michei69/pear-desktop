@@ -59,8 +59,12 @@ describe("the tray menu", () => {
   });
 
   test("uses the translated settings title and keeps the hide/show toggle", () => {
-    const { window, stop } = start();
+    const { window, ctx, stop } = start();
     expect(item("settings-ui.title")).toBeTruthy();
+    // From the tray, Settings always opens the standalone window.
+    item("settings-ui.title").click!();
+    expect(ctx.openSettingsWindow).toHaveBeenCalledTimes(1);
+    expect(ctx.openSettings).not.toHaveBeenCalled();
     expect(item("main.tray.hide")).toBeTruthy();
     window.visible = false;
     window.emit("hide");

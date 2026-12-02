@@ -150,7 +150,7 @@ Host context adds:
 | `player` | Host player mirror: `state`, `on("change" \| "trackChange")`, `control(action)`, `details()`. |
 | `request(event, payload?, { timeout? })` | Asks the page part's `ctx.host.handle` and awaits the answer. |
 | `emit(event, payload?)` | Sends an event to the page part. |
-| `openSettings()`, `focusWindow()` | Opens the settings overlay and focuses the main window. |
+| `openSettings()`, `openSettingsWindow()`, `focusWindow()` | Opens the settings overlay, the standalone settings window, or focuses the main window. |
 | `addMenuItem(item)`, `pluginMenuItems()`, `onMenuItemsChange(fn)` | App and tray menu entries that live with the plugin. |
 | `listen(emitter, event, fn)` | `emitter.on` that is removed on stop. |
 | `setStatus(text)` | A line on the plugin's settings card; an empty string clears it. |

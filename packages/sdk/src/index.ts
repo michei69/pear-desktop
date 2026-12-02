@@ -121,6 +121,8 @@ export interface HostContext<C> extends CommonContext<C> {
   callPlugin<T = unknown>(id: string, method: string, body?: unknown): Promise<PluginCallResult<T>>;
   /** Opens the in-page settings overlay (focusing the window). */
   openSettings(): void;
+  /** Opens the standalone settings window, never the in-page overlay. */
+  openSettingsWindow(): void;
   /** Shows the main window and brings it to the front (restoring it if minimized). */
   focusWindow(): void;
   /**
