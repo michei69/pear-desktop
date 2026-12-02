@@ -208,7 +208,9 @@ export async function bundlePage(entry: string, options: PearPluginOptions) {
     platform: "browser",
     plugins: [pagePluginsPlugin(options), RolldownMacros(MACRO_OPTIONS)],
     // JSX: tsconfig.base.json's Preact, or the DOM runtime in files whose pragma asks for @pear/sdk.
-    output: { format: "iife", minify: process.env.NODE_ENV === "production" },
+    // Minify everywhere except the dev server: an unset NODE_ENV must not ship an
+    // unminified page runtime.
+    output: { format: "iife", minify: process.env.NODE_ENV !== "development" },
   });
   const chunk = result.output.find((o) => o.type === "chunk" && o.isEntry);
   if (!chunk || chunk.type !== "chunk") {

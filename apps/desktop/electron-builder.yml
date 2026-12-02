@@ -27,12 +27,10 @@ extraResources:
   # loaded from its files at runtime, so it ships next to the bundle.
   - from: ../../plugins/downloader/node_modules/@ffmpeg.wasm/core-mt/dist
     to: ffmpeg-core
-# Chromium ships 55 locale packs; the app's i18n directory has no translations
-# for am/gu/mr/sw, so those four packs (~4.3 MiB) are the only ones dropped.
-# Regional variants are listed because electron-builder matches a locale by its
-# own name only (`en` does not match `en-US`). Windows/Linux packs use hyphens
-# (`en-GB.pak`) while macOS .lproj bundles use underscores (`en_GB.lproj`), so
-# both spellings are listed.
+# Chromium ships ~55 locale packs. Most of the translations inside of it arent even viewable
+# by the user (e.g. bookmark manager, account sync, etc.). These packs also contain strings regarding
+# 'cut', 'copy', 'paste' actions. Removing them would recover ~40mb of space, but i'd rather not do it for now.
+# Only trimming am/gu/mr/sw since we dont serve translations for those anyways.
 electronLanguages:
   - af
   - ar
@@ -165,6 +163,8 @@ nsisWeb:
 linux:
   icon: ../../assets/generated/icons/png
   category: AudioVideo
+  # Same as mac and win; Linux packages otherwise use the default normal level.
+  compression: maximum
   syncDesktopName: true
   desktop:
     entry:
