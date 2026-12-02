@@ -1300,7 +1300,8 @@
         "listen-together-host-changed": "{{name}} is now the Listen Together host",
         "listen-together-restarting": "The Listen Together server is restarting in {{seconds}} s",
         "listen-together-join-timeout": "the host didn't approve in time",
-        "listen-together-join-failed": "Couldn't join the Listen Together room: {{reason}}"
+        "listen-together-join-failed": "Couldn't join the Listen Together room: {{reason}}",
+        "host-peer-failed": "Couldn't start Music Together hosting; the Listen Together room still works"
       },
       "settings": {
         "displayName": {
