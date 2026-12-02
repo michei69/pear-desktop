@@ -1592,6 +1592,18 @@
           "label": "MusicBrainz contact email",
           "description": "MusicBrainz asks API users to identify themselves with a contact address.",
           "placeholder": "you@example.com"
+        },
+        "scrobbleThresholdPercent": {
+          "label": "Scrobble after",
+          "description": "The share of the track that must play before it scrobbles. Last.fm's own rule is half."
+        },
+        "scrobbleThresholdSeconds": {
+          "label": "Scrobble after at most",
+          "description": "A cap on the share, so long tracks do not wait for half their length. Whichever comes first scrobbles the track."
+        },
+        "internalClock": {
+          "label": "Count listening time",
+          "description": "Ignore the progress bar: the track scrobbles once it has actually played that long, so seeking does not count. The clock pauses with playback and starts over when the track is skipped, repeated or ends."
         }
       },
       "auth-window": {
