@@ -51,8 +51,8 @@ declare global {
 
 /** The part of the page config the feature flags live in. */
 interface Ytcfg {
-  data_?: { EXPERIMENT_FLAGS?: Flags; INNERTUBE_CLIENT_VERSION?: string };
-  d?: () => { EXPERIMENT_FLAGS?: Flags; INNERTUBE_CLIENT_VERSION?: string };
+  data_?: { EXPERIMENT_FLAGS?: Flags; INNERTUBE_CLIENT_VERSION?: string; PLAYER_CLIENT_VERSION?: string };
+  d?: () => { EXPERIMENT_FLAGS?: Flags; INNERTUBE_CLIENT_VERSION?: string; PLAYER_CLIENT_VERSION?: string };
   set?: (key: string, value?: unknown) => unknown;
   /** Set once the flag patch is in place, so a re-patch is a no-op. */
   __pearFlags?: boolean;
@@ -156,6 +156,7 @@ export function overrideSiteFlags(overrides: Flags, performanceMode: boolean): S
       sync();
     },
     clientVersion: () => configData(current).INNERTUBE_CLIENT_VERSION,
+    playerClientVersion: () => configData(current).PLAYER_CLIENT_VERSION,
   };
 
   // The page's `ytcfg = window.ytcfg || { ... }` lands here.

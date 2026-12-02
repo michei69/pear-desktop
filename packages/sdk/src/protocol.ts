@@ -85,6 +85,8 @@ export interface LiveFeatureFlags {
   remove(name: string): void;
   /** YTM's client version this session. */
   clientVersion(): string | undefined;
+  /** The player's client version this session (ytcfg's PLAYER_CLIENT_VERSION). */
+  playerClientVersion(): string | undefined;
 }
 
 /** A core settings section: its config and what the core is doing with it. */

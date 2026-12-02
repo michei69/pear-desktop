@@ -98,6 +98,7 @@ export const UI_STRINGS = {
   "settings-ui.about.version-chromium": "Chromium",
   "settings-ui.about.version-node": "Node.js",
   "settings-ui.about.version-platform": "Platform",
+  "settings-ui.about.version-client": "Client",
   "settings-ui.about.version-innertube": "Innertube client version",
   "settings-ui.about.link-repo": "GitHub repository",
   "settings-ui.about.link-issue": "Report an issue",

@@ -6,7 +6,7 @@ import { Icon, PearIcon, YtmIcon } from "../icons.tsx";
 import type { SettingsModel } from "../model.ts";
 import { useText } from "../strings.ts";
 import { copyDebugInfo, useCopyFeedback } from "./debug-info.ts";
-import { clientVersion } from "./live-flags.ts";
+import { clientVersion, liveFeatureFlags, playerClientVersion } from "./live-flags.ts";
 
 const REPO = "https://github.com/michei69/pear-desktop";
 
@@ -37,7 +37,14 @@ export function About({ model, enabled, children }: { model: SettingsModel; enab
     { label: text("settings-ui.about.version-chromium"), value: app.chrome },
     { label: text("settings-ui.about.version-node"), value: app.node },
     { label: text("settings-ui.about.version-platform"), value: `${app.platform} (${app.arch})` },
-    { label: text("settings-ui.about.version-innertube"), value: clientVersion() },
+    // These come from YTM's page config, which the standalone settings window
+    // does not load; it shows only the app's own versions.
+    ...(liveFeatureFlags()
+      ? [
+          { label: text("settings-ui.about.version-client"), value: playerClientVersion() },
+          { label: text("settings-ui.about.version-innertube"), value: clientVersion() },
+        ]
+      : []),
   ];
 
   const reportIssueUrl = () => {
