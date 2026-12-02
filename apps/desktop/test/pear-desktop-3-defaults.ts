@@ -99,6 +99,11 @@ export const PEAR_DESKTOP_3_PLUGIN_DEFAULTS: Record<string, Record<string, unkno
     "keyPath": "",
     "mcpEnabled": false,
   },
+  "audio-compressor": {
+    "enabled": false,
+    "autoTrackGain": false,
+    "maxTrackGainDb": 12,
+  },
   "audio-only": {
     "enabled": false,
   },
@@ -195,6 +200,10 @@ export const PEAR_DESKTOP_3_PLUGIN_DEFAULTS: Record<string, Record<string, unkno
   },
   "lumiastream": {
     "enabled": false,
+  },
+  "memory-saver": {
+    "enabled": false,
+    "thresholdMB": 64,
   },
   "music-together": {
     "enabled": false,

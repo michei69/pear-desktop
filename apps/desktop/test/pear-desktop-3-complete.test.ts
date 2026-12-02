@@ -173,7 +173,7 @@ const CONVERTED_IN_PLACE: Record<string, string[]> = {
 };
 
 /** Plugins with no current plugin (the settings UI is core now). */
-const NO_REWRITE_PLUGIN = ["settings-ui"];
+const NO_REWRITE_PLUGIN = ["settings-ui", "memory-saver"];
 
 /** Every leaf default: an empty object and every array are leaves too. */
 function flatten(value: unknown, prefix: string, out: Map<string, unknown>) {
@@ -311,6 +311,9 @@ describe("a complete pear-desktop 3.12.4 config.json, migrated to 4.0.0", () => 
     // The settings-ui plugin is core now; its entry is kept untouched.
     expect(pluginIds.has("settings-ui")).toBe(false);
     expect(plugins["settings-ui"]).toEqual(fixturePlugins["settings-ui"]);
+    // The retired memory saver has no host plugin; its entry is kept untouched.
+    expect(pluginIds.has("memory-saver")).toBe(false);
+    expect(plugins["memory-saver"]).toEqual(fixturePlugins["memory-saver"]);
   });
 
   test("every master plugin option is accounted for: same name, a migration, or a reported gap", () => {
@@ -524,7 +527,7 @@ describe("a complete pear-desktop 3.12.4 config.json, migrated to 4.0.0", () => 
 
   test("plugin states keep pear-desktop's choice", () => {
     for (const [id, entry] of Object.entries(fixturePlugins)) {
-      if (id === "api-server" || id === "settings-ui") continue;
+      if (id === "api-server" || NO_REWRITE_PLUGIN.includes(id)) continue;
       expect(settings.plugin(id)!.enabled, id).toBe(entry.enabled);
     }
   });
