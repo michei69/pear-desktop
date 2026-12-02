@@ -505,6 +505,9 @@ const EXPECTED: Record<string, { enabled: boolean; config: Json }> = {
       customRegexFilters: expect.arrayContaining(["\\s[([]Explicit[)\\]]"]),
       useMusicBrainz: false,
       musicBrainzEmail: "",
+      scrobbleThresholdPercent: 50,
+      scrobbleThresholdSeconds: 240,
+      internalClock: false,
     },
   },
   shortcuts: {
