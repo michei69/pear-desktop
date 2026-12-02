@@ -773,9 +773,10 @@ export function startSkipAiSlop(ctx: Ctx) {
   scanQueue();
   check();
 
-  ctx.setInterval(scanPage, PAGE_SCAN_MS);
-  ctx.setInterval(scanQueue, QUEUE_SCAN_MS);
-  ctx.setInterval(() => void feedbackTick(), FEEDBACK_POLL_MS);
+  const eco = ctx.core?.("performance").ecoPolling;
+  ctx.setInterval(scanPage, eco ? 10_000 : PAGE_SCAN_MS);
+  ctx.setInterval(scanQueue, eco ? 5_000 : QUEUE_SCAN_MS);
+  ctx.setInterval(() => void feedbackTick(), eco ? 2_000 : FEEDBACK_POLL_MS);
   ctx.setInterval(() => void refreshTick(), REFRESH_INTERVAL_MS);
 
   // The saved list is read synchronously; a missing or stale one downloads in

@@ -57,7 +57,7 @@ export function skipAds(ctx: Ctx) {
       rate: api.getPlaybackRate() || 1,
       muted: video.muted,
       fastForwarded: false,
-      timer: ctx.setInterval(tick, AD_TICK_MS),
+      timer: ctx.setInterval(tick, ctx.core?.("performance").ecoPolling ? AD_TICK_MS * 2 : AD_TICK_MS),
     };
     ctx.log.info("ad started, skipping it");
     tick();

@@ -12,6 +12,8 @@ export default definePlugin({
   enabledByDefault: true,
   page: {
     start(ctx) {
+      // performance.disableHeavyObservers: skip the app-wide class watcher.
+      if (ctx.core?.("performance").disableHeavyObservers === true) return;
       const root = ctx.$<HTMLElement>("app") ?? document.body;
       const timers = new Map<Toast, ReturnType<typeof setTimeout>>();
       /** Toasts already told to close, until they close or leave the page. */
@@ -85,8 +87,10 @@ export default definePlugin({
         const changes: ToastClassChange<Toast>[] = [];
         for (const mutation of mutations) {
           if (mutation.type !== "attributes" || mutation.attributeName !== "class") continue;
-          const toast = toastOf(mutation.target);
-          if (toast) changes.push({ toast, oldValue: mutation.oldValue });
+          // Only a toast's own class change can close it; scanning every class
+          // change in the app was the expensive part of this observer.
+          if (!(mutation.target instanceof HTMLElement) || mutation.target.localName !== "tp-yt-paper-toast") continue;
+          changes.push({ toast: mutation.target as Toast, oldValue: mutation.oldValue });
         }
         for (const toast of toastsClosedDuringBatch(changes, (toast) => toast.classList.contains(OPEN_CLASS))) forget(toast);
       };
@@ -101,7 +105,13 @@ export default definePlugin({
           let relevant = false;
           for (const mutation of mutations) {
             for (const node of mutation.removedNodes) if (node instanceof Element) forget(node);
-            if (!relevant && (isToastRelated(mutation.target) || [...mutation.addedNodes].some(isToastRelated))) relevant = true;
+            // A reused toast opens by changing its own class, with no childList mutation.
+            if (mutation.type === "attributes") {
+              if (mutation.target instanceof HTMLElement && mutation.target.localName === "tp-yt-paper-toast") relevant = true;
+              continue;
+            }
+            if (relevant) continue;
+            if (isToastRelated(mutation.target) || [...mutation.addedNodes].some(isToastRelated)) relevant = true;
           }
           if (relevant) schedule();
         },

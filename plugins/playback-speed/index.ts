@@ -165,7 +165,16 @@ export default definePlugin({
     // the retired element would report.
     ctx.player.on("trackChange", enforce);
     ctx.player.on("statusChange", enforce);
-    ctx.observe("player.api", { childList: true, subtree: true }, enforce);
+    let enforceFrame = 0;
+    const scheduleEnforce = () => {
+      if (enforceFrame) return;
+      enforceFrame = requestAnimationFrame(() => {
+        enforceFrame = 0;
+        enforce();
+      });
+    };
+    ctx.onCleanup(() => cancelAnimationFrame(enforceFrame));
+    ctx.observe("player.api", { childList: true, subtree: true }, scheduleEnforce);
     enforce();
   },
 });

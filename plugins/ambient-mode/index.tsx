@@ -376,32 +376,38 @@ const applyStyle = (ctx: Ctx, element: HTMLElement) => {
 };
 
 /** The ambilight renderer's view of the config. */
-const ambientConfig = (config: Ctx["config"]): AmbientLightConfig => ({
-  quality: config.quality,
-  fps: config.buffer,
-  interpolationTime: config.interpolationTime,
-  blur: config.blur,
-  // The settings card uses a percent; the renderer takes a fraction.
-  opacity: config.opacity / 100,
-  barDetection: config.barDetection,
-  brightness: config.brightness,
-  contrast: config.contrast,
-  saturation: config.saturation,
-  theme: config.theme,
-  dimming: config.dimming,
-  fadeStart: config.fadeStart,
-  fadeCurve: config.fadeCurve,
-  fadeIn: config.fadeIn,
-  sync: config.sync,
-  energySaver: config.energySaver,
-});
+const ambientConfig = (ctx: Ctx): AmbientLightConfig => {
+  const { config } = ctx;
+  // performance.visualQuality caps both renderers, not only the video glow; a
+  // smaller frame and fewer samples are what make the blur cheap.
+  const limited = ctx.core?.("performance").visualQuality === true;
+  return {
+    quality: limited ? Math.min(config.quality, 25) : config.quality,
+    fps: limited ? Math.min(config.buffer, 15) : config.buffer,
+    interpolationTime: config.interpolationTime,
+    blur: config.blur,
+    // The settings card uses a percent; the renderer takes a fraction.
+    opacity: config.opacity / 100,
+    barDetection: config.barDetection,
+    brightness: config.brightness,
+    contrast: config.contrast,
+    saturation: config.saturation,
+    theme: config.theme,
+    dimming: config.dimming,
+    fadeStart: config.fadeStart,
+    fadeCurve: config.fadeCurve,
+    fadeIn: config.fadeIn,
+    sync: config.sync,
+    energySaver: config.energySaver,
+  };
+};
 
 /** Ambilight: the frame's edge colours stretched over the whole page. */
 function mountAmbilight(ctx: Ctx, wanted: { kind: GlowKind; source: string }): Glow | null {
   const source = wanted.kind === "video" ? ctx.player.video() : ctx.$<HTMLImageElement>("player.song_image_img");
   if (!source) return null;
   const ambient = mountAmbientLight(source, {
-    getConfig: () => ambientConfig(ctx.config),
+    getConfig: () => ambientConfig(ctx),
     page: ctx.$("player.page"),
     isVisible: () => ctx.isWindowVisible(),
   });
@@ -447,7 +453,8 @@ function mountVideo(ctx: Ctx, wanted: { kind: GlowKind; source: string }): Glow 
   };
 
   const resize = () => {
-    const width = ctx.config.quality;
+    // performance.visualQuality: a smaller sample is cheaper to blur and blit.
+    const width = ctx.core?.("performance").visualQuality ? Math.min(ctx.config.quality, 25) : ctx.config.quality;
     const aspect = video.videoHeight && video.videoWidth ? video.videoHeight / video.videoWidth : DEFAULT_ASPECT;
     canvas.width = width;
     canvas.height = Math.max(1, Math.round(width * aspect));
@@ -459,7 +466,8 @@ function mountVideo(ctx: Ctx, wanted: { kind: GlowKind; source: string }): Glow 
   const run = () => {
     ctx.clearInterval(timer);
     const active = !video.paused && !video.ended && ctx.isWindowVisible();
-    timer = active ? ctx.setInterval(draw, Math.max(1, Math.ceil(1000 / ctx.config.buffer))) : undefined;
+    const buffer = ctx.core?.("performance").visualQuality ? Math.min(ctx.config.buffer, 15) : ctx.config.buffer;
+    timer = active ? ctx.setInterval(draw, Math.max(1, Math.ceil(1000 / buffer))) : undefined;
   };
 
   const update = () => {

@@ -238,7 +238,8 @@ export default definePlugin({
         if (dialogOpen && !dialog.wrapper.contains(document.activeElement)) dialog.input.focus();
       }, 50);
     };
-    ctx.observe("app", { childList: true, subtree: true }, schedule);
+    ctx.observe("guide.sidebar", { childList: true, subtree: true }, schedule);
+    ctx.observe("popup.container", { childList: true, subtree: true }, schedule);
 
     // The dialog also opens and closes through attributes, with no childList
     // change. The page mutates style constantly while the dialog is open, so
@@ -247,7 +248,7 @@ export default definePlugin({
     const isDialogRelated = (target: Node, renderer: Element) =>
       target instanceof Element && (target === renderer || renderer.contains(target) || target.contains(renderer));
     ctx.observe(
-      document.body,
+      "popup.container",
       { attributes: true, subtree: true, attributeFilter: ["style", "class", "open", "aria-hidden"] },
       (records) => {
         const renderer = ctx.$("dialog.add_to_playlist");

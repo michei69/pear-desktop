@@ -73,15 +73,26 @@ export const DEFAULT_FILTERS: readonly string[] = [
 /** Filtering stops once a name is longer than this. */
 const MAX_LENGTH = 256;
 
+// The filter list is static; compiling every expression on every submission was
+// ~130 RegExp constructions per track.
+const compiled = new Map<string, RegExp | null>();
+const regexFor = (filter: string) => {
+  if (compiled.has(filter)) return compiled.get(filter);
+  let regex: RegExp | null;
+  try {
+    regex = new RegExp(filter, "gi");
+  } catch {
+    regex = null;
+  }
+  compiled.set(filter, regex);
+  return regex;
+};
+
 /** Applies one filter, keeping the name unchanged when the expression is invalid. */
 export function applyFilter(name: string, filter: string) {
   if (name.length > MAX_LENGTH) return name;
-  try {
-    return name.replace(new RegExp(filter, "gi"), "").trim();
-  } catch {
-    // A user-supplied regex that doesn't compile is skipped, as before.
-    return name;
-  }
+  const regex = regexFor(filter);
+  return regex ? name.replace(regex, "").trim() : name;
 }
 
 /** The title and artist the scrobbler submits: every filter in turn, applied to both. */

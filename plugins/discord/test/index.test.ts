@@ -32,13 +32,15 @@ function start() {
 }
 
 describe("the Discord menu items", () => {
-  it("Connect rebuilds the connection, Clear activity clears it", () => {
+  it("Connect rebuilds the connection, Clear activity clears it", async () => {
     const run = start();
+    await vi.advanceTimersByTimeAsync(0);
     expect(run.items.map((item) => item.label)).toEqual(["Connect", "Clear activity"]);
     expect(run.clients).toHaveLength(1);
 
     // Connect: the first client is still not ready, so it is rebuilt and logs in again.
     run.items[0]!.click();
+    await vi.advanceTimersByTimeAsync(0);
     expect(run.clients).toHaveLength(2);
     expect(run.clients[0]!.destroyed).toBe(true);
 

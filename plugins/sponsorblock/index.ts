@@ -396,7 +396,9 @@ export default definePlugin({
       video = next;
       ctx.listen(next, "timeupdate", () => {
         applySegments();
-        syncMarkers();
+        // Only the painted bar needs the playhead; skip the DOM query when the
+        // segment bar is off.
+        if (ctx.config.showSegmentsOnProgressBar) syncMarkers();
       });
       // A deliberate seek into a segment (seek-shortcuts, click-to-seek) must not be
       // undone by the next timeupdate. Our own skips fire `seeked` too: the target

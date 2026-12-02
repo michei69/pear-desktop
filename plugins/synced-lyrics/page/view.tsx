@@ -384,6 +384,8 @@ function SyncedLyrics({ store, options, now, seek, scroller, t, onActiveLine }: 
   useEffect(() => {
     let frame = 0;
     let last = Number.NaN;
+    // The current line's word nodes, so a frame does not re-query them.
+    let cached: { element: Element; words: HTMLElement[]; background: HTMLElement[] } | undefined;
     const tick = () => {
       frame = requestAnimationFrame(tick);
       const position = now();
@@ -406,14 +408,21 @@ function SyncedLyrics({ store, options, now, seek, scroller, t, onActiveLine }: 
       const element = listRef.current?.children[index] as HTMLElement | undefined;
       const line = lines[index];
       if (!element || !line) return;
+      if (cached?.element !== element) {
+        cached = {
+          element,
+          words: [...element.querySelectorAll<HTMLElement>(".text .word")],
+          background: [...element.querySelectorAll<HTMLElement>(".background-vocals .word")],
+        };
+      }
       element.style.setProperty("--p", progress(ms, line.startMs, line.endMs).toFixed(3));
       if (line.words) {
-        const words = element.querySelectorAll<HTMLElement>(".text .word");
-        line.words.forEach((word, i) => words[i]?.style.setProperty("--p", progress(ms, word.startMs, word.endMs).toFixed(3)));
+        line.words.forEach((word, i) => cached!.words[i]?.style.setProperty("--p", progress(ms, word.startMs, word.endMs).toFixed(3)));
       }
       if (line.background) {
-        const background = element.querySelectorAll<HTMLElement>(".background-vocals .word");
-        line.background.forEach((word, i) => background[i]?.style.setProperty("--p", progress(ms, word.startMs, word.endMs).toFixed(3)));
+        line.background.forEach((word, i) =>
+          cached!.background[i]?.style.setProperty("--p", progress(ms, word.startMs, word.endMs).toFixed(3)),
+        );
       }
     };
     frame = requestAnimationFrame(tick);

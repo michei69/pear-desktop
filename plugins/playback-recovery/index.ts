@@ -220,48 +220,51 @@ export default definePlugin({
     });
 
     // The watchdog covers stalls no media event reports.
-    ctx.setInterval(() => {
-      if (recovering) return;
-      const { status, ad } = ctx.player.state;
-      if (status !== "playing") return;
-      // Never seek inside an ad: it is not the user's track and YTM owns its
-      // recovery. The media-event listeners still cover hard ad failures.
-      if (ad) return;
+    ctx.setInterval(
+      () => {
+        if (recovering) return;
+        const { status, ad } = ctx.player.state;
+        if (status !== "playing") return;
+        // Never seek inside an ad: it is not the user's track and YTM owns its
+        // recovery. The media-event listeners still cover hard ad failures.
+        if (ad) return;
 
-      const video = ctx.player.video();
-      if (!video) return;
-      if (video !== hooked) attach();
+        const video = ctx.player.video();
+        if (!video) return;
+        if (video !== hooked) attach();
 
-      const now = Date.now();
+        const now = Date.now();
 
-      if (video.readyState === 0 && !video.paused) {
-        const elapsed = now - lastGoodAt;
-        if (elapsed > ctx.config.stallTimeoutMs) {
-          log(`Dead playback: readyState=0, no progress for ${elapsed}ms`);
-          attemptRecovery("dead-playback");
-          return;
+        if (video.readyState === 0 && !video.paused) {
+          const elapsed = now - lastGoodAt;
+          if (elapsed > ctx.config.stallTimeoutMs) {
+            log(`Dead playback: readyState=0, no progress for ${elapsed}ms`);
+            attemptRecovery("dead-playback");
+            return;
+          }
         }
-      }
 
-      if (!video.paused && video.currentTime > 0) {
-        const idle = now - lastGoodAt;
-        if (idle > ctx.config.stallTimeoutMs) {
-          log(`Playback frozen: currentTime=${video.currentTime.toFixed(1)}, no progress for ${idle}ms`);
-          attemptRecovery("frozen-playback");
-          return;
+        if (!video.paused && video.currentTime > 0) {
+          const idle = now - lastGoodAt;
+          if (idle > ctx.config.stallTimeoutMs) {
+            log(`Playback frozen: currentTime=${video.currentTime.toFixed(1)}, no progress for ${idle}ms`);
+            attemptRecovery("frozen-playback");
+            return;
+          }
         }
-      }
 
-      if (!video.paused && video.buffered.length > 0) {
-        const bufferEnd = video.buffered.end(video.buffered.length - 1);
-        // Respect the configured stall timeout: a normal rebuffer must get its
-        // full window, like the frozen-playback branch above.
-        if (bufferEnd - video.currentTime <= 0 && video.readyState < 3 && now - lastGoodAt > ctx.config.stallTimeoutMs) {
-          log(`Buffer exhausted: readyState=${video.readyState}`);
-          attemptRecovery("buffer-exhausted");
+        if (!video.paused && video.buffered.length > 0) {
+          const bufferEnd = video.buffered.end(video.buffered.length - 1);
+          // Respect the configured stall timeout: a normal rebuffer must get its
+          // full window, like the frozen-playback branch above.
+          if (bufferEnd - video.currentTime <= 0 && video.readyState < 3 && now - lastGoodAt > ctx.config.stallTimeoutMs) {
+            log(`Buffer exhausted: readyState=${video.readyState}`);
+            attemptRecovery("buffer-exhausted");
+          }
         }
-      }
-    }, WATCHDOG_MS);
+      },
+      ctx.core?.("performance").ecoPolling ? WATCHDOG_MS * 2 : WATCHDOG_MS,
+    );
 
     ctx.onCleanup(() => {
       detach();

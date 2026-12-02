@@ -14,6 +14,7 @@ export default definePlugin({
     start(ctx) {
       /** Handled dialogs, so a re-render of the same prompt is not handled twice. */
       const handled = new WeakSet<Element>();
+      if (ctx.core?.("performance").disableHeavyObservers === true) return;
       // Only handle the prompt shortly after playback was active, and at most once per cooldown.
       let lastActivityAt = isPlaying(ctx.player.state) ? Date.now() : 0;
       /** When playback last paused: only the prompt's own pause may be resumed. */
@@ -49,16 +50,22 @@ export default definePlugin({
 
       dismiss();
 
-      ctx.observe(document.body, { childList: true, subtree: true }, (mutations) => {
-        for (const mutation of mutations) {
-          for (const node of mutation.addedNodes) {
-            if (node instanceof Element && (node.matches(MULTIDEVICE_RENDERER) || node.querySelector(MULTIDEVICE_RENDERER))) {
-              dismiss();
-              return;
+      // The prompt lives in YTM's popup container; watching all of <body> ran a
+      // query selector over every subtree the app rendered.
+      void ctx.waitFor("popup.container").then(
+        (container) =>
+          ctx.observe(container, { childList: true, subtree: true }, (mutations) => {
+            for (const mutation of mutations) {
+              for (const node of mutation.addedNodes) {
+                if (node instanceof Element && (node.matches(MULTIDEVICE_RENDERER) || node.querySelector(MULTIDEVICE_RENDERER))) {
+                  dismiss();
+                  return;
+                }
+              }
             }
-          }
-        }
-      });
+          }),
+        () => {},
+      );
     },
   },
 });

@@ -28,18 +28,37 @@ export async function startPage(ctx: Ctx) {
   ctx.host.on("state", (next) => controls?.showMaximized((next as WindowState).maximized));
 
   // YTM re-renders the nav bar on some navigations, and appends to it after us:
-  // keep the menu first and the window buttons last.
+  // keep the menu first and the window buttons last. Watch the two slots' direct
+  // children, not the whole nav bar subtree: the clock writes text every second
+  // and the search box mutates while typing. The slots themselves can be
+  // replaced too, so the observer moves to the new elements.
+  const watched = new Map<Element, MutationObserver>();
+  const watch = (slot: Element | null) => {
+    if (!slot || watched.has(slot)) return;
+    const observer = new MutationObserver(place);
+    observer.observe(slot, { childList: true });
+    watched.set(slot, observer);
+  };
   const place = () => {
     const left = ctx.$("nav_bar.left");
     const right = ctx.$("nav_bar.right");
+    watch(left);
+    watch(right);
+    for (const [slot, observer] of watched) {
+      if (slot === left || slot === right) continue;
+      observer.disconnect();
+      watched.delete(slot);
+    }
     if (left && left.firstElementChild !== menu.host) left.prepend(menu.host);
     if (controls && right && right.lastElementChild !== controls.host) right.append(controls.host);
   };
+  ctx.onCleanup(() => {
+    for (const observer of watched.values()) observer.disconnect();
+    watched.clear();
+  });
   await ctx.waitFor("nav_bar.right");
   place();
-  ctx.observe("nav_bar", { childList: true, subtree: true }, place);
-  // The observer above follows the first nav bar's children; if YTM replaces the
-  // nav bar itself, `mount` puts the menu and buttons back in the new one.
+  // `mount` re-runs `place` whenever YTM replaces the nav bar around the menu.
   ctx.mount(menu.host, place);
   if (controls) ctx.mount(controls.host, place);
 }

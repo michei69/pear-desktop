@@ -247,8 +247,12 @@ export default definePlugin({
     runAt: "start",
     start(ctx) {
       // The player-data layer is part of every profile: the bundled lists assume it and add to it.
-      ctx.onCleanup(installPruner());
-      if (needsBlocklists(ctx.config) && ctx.config.cosmeticFilters !== "off") applyCosmetics(ctx);
+      const playerData = installPruner();
+      ctx.onCleanup(playerData);
+      // performance.lightAdblock: keep network blocking, skip the page-wide cosmetic watcher.
+      if (needsBlocklists(ctx.config) && ctx.config.cosmeticFilters !== "off" && ctx.core?.("performance").lightAdblock !== true) {
+        applyCosmetics(ctx);
+      }
 
       // The Premium reminder YTM shows once ads are skipped.
       const promo = ctx.sel("promo.mealbar");

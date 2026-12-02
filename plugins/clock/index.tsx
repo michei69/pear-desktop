@@ -3,6 +3,7 @@ import { config, definePlugin } from "@pear/sdk";
 import { css } from "@pear/sdk/macros" with { type: "macro" };
 
 const SECOND = 1000;
+const MINUTE = 60_000;
 
 export default definePlugin({
   id: "clock",
@@ -61,23 +62,32 @@ export default definePlugin({
       clock.dateTime = now.toISOString();
     };
     tick();
-    // Tick on second boundaries so the display never lags behind the system clock.
+    // Tick on the displayed unit's boundary so the display never lags. Without
+    // seconds (or in relaxed polling) a minute is enough.
+    const period = () => (ctx.core?.("performance").ecoPolling || !ctx.config.displaySeconds ? MINUTE : SECOND);
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const schedule = () => {
-      ctx.setTimeout(
+      ctx.clearTimeout(timer);
+      const unit = period();
+      timer = ctx.setTimeout(
         () => {
           tick();
           schedule();
         },
-        SECOND - (Date.now() % SECOND),
+        unit - (Date.now() % unit),
       );
     };
     schedule();
 
-    // Config changes apply in place instead of restarting the page part.
+    // Config changes apply in place instead of restarting the page part. The
+    // pending tick was armed for the old unit, so it is re-armed too.
     ctx.onConfigChange((next) => {
       format = makeFormat(next.hour12, next.displaySeconds);
       tick();
+      schedule();
     });
+    // Relaxed polling changes the tick period as well.
+    ctx.onCoreChange("performance", schedule);
     // A language change formats with the new language immediately.
     ctx.onCoreChange("general", () => {
       format = makeFormat(ctx.config.hour12, ctx.config.displaySeconds);

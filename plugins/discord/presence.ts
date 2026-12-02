@@ -3,7 +3,7 @@
 import type { HostContextOf } from "@pear/sdk";
 import type { SongDetails } from "@pear/sdk/song-details";
 import { errorMessage, isPaused } from "@pear/sdk/util";
-import { Client, type SetActivity } from "@xhayper/discord-rpc";
+import type { Client, SetActivity } from "@xhayper/discord-rpc";
 import { buildActivity, needsUpdate } from "./activity.ts";
 import type { schema } from "./schema.ts";
 
@@ -23,14 +23,22 @@ const MIN_UPDATE_INTERVAL_MS = 4_000;
 
 type Ctx = HostContextOf<typeof schema>;
 
+/** Loads the RPC library on first connect instead of at plugin-module load. */
+async function defaultClientFactory(clientId: string): Promise<Client> {
+  const { Client } = await import("@xhayper/discord-rpc");
+  return new Client({ clientId });
+}
+
 /** Builds the client for one connection attempt (tests pass fakes). */
-export type ClientFactory = (clientId: string) => Client;
+export type ClientFactory = (clientId: string) => Client | Promise<Client>;
 
 // The timers are re-armed all the time (every position tick), so they're kept by hand.
 export class Presence {
   #ctx: Ctx;
   readonly #createClient: ClientFactory;
   #client: Client | undefined;
+  /** A lazily imported client is being created; a second Connect must not race it. */
+  #connecting: Promise<Client> | undefined;
   #ready = false;
   #stopped = false;
   #retryDelay = RETRY_MIN_MS;
@@ -47,7 +55,7 @@ export class Presence {
   // Cleared after a long pause: stays hidden until playback resumes.
   #idle = false;
 
-  constructor(ctx: Ctx, createClient: ClientFactory = (clientId) => new Client({ clientId })) {
+  constructor(ctx: Ctx, createClient: ClientFactory = defaultClientFactory) {
     this.#ctx = ctx;
     this.#createClient = createClient;
     ctx.player.on("change", (state, previous) => {
@@ -100,6 +108,7 @@ export class Presence {
 
   stop() {
     this.#stopped = true;
+    this.#connecting = undefined;
     this.#ctx.clearTimeout(this.#retryTimer);
     this.#retryTimer = undefined;
     this.#ctx.clearTimeout(this.#updateTimer);
@@ -135,8 +144,39 @@ export class Presence {
   }
 
   #connect() {
-    // The library leaves listeners behind after a failed login: use a fresh client per attempt.
-    const attempt = this.#createClient(CLIENT_ID);
+    // A retry or a Connect click while the lazy import is still in flight must
+    // not create a second client: the first one would be attached behind it and
+    // leak its connection.
+    if (this.#stopped || this.#connecting) return;
+    // The RPC library (and its transport stack) is only loaded when Discord
+    // presence is actually used; tests hand a synchronous factory.
+    const created = this.#createClient(CLIENT_ID);
+    if (created instanceof Promise) {
+      this.#connecting = created;
+      void created.then(
+        (attempt) => {
+          this.#connecting = undefined;
+          this.#attach(attempt);
+        },
+        (error: unknown) => {
+          this.#connecting = undefined;
+          if (this.#stopped) return;
+          this.#warnUnreachable(error);
+          this.#scheduleRetry();
+        },
+      );
+      return;
+    }
+    this.#attach(created);
+  }
+
+  #attach(attempt: Client) {
+    // Stopped or already replaced while the client was being created: drop it
+    // instead of attaching a second, orphaned connection.
+    if (this.#stopped || this.#client !== undefined) {
+      dispose(attempt);
+      return;
+    }
     this.#client = attempt;
     attempt.on("ready", () => {
       if (this.#client === attempt) this.#onReady();

@@ -257,6 +257,7 @@ export function AppleLyrics({ store, options, position, seek, picker, t, onActiv
 
   useEffect(() => {
     let frame = 0;
+    let lastTime = Number.NaN;
     const paint = (time: number) => {
       const model = modelRef.current;
       const scroll = scrollRef.current;
@@ -310,11 +311,18 @@ export function AppleLyrics({ store, options, position, seek, picker, t, onActiv
       frame = requestAnimationFrame(tick);
       const pending = pendingSeek.current;
       if (pending && performance.now() < pending.until) {
+        lastTime = pending.time;
         paint(pending.time);
         return;
       }
       const value = position();
-      if (value !== null) paint(Math.max(0, value + offsetRef.current));
+      if (value === null) return;
+      const ms = Math.max(0, value + offsetRef.current);
+      // Paused, or between frames: repainting the same timestamp re-queries
+      // every word node and rewrites its styles for no visible change.
+      if (ms === lastTime) return;
+      lastTime = ms;
+      paint(ms);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);

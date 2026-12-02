@@ -76,7 +76,8 @@ export default definePlugin({
         if (sample(latch, { loud, muted })) skip();
       };
       const startLoop = () => {
-        timer ??= ctx.setInterval(tick, INTERVAL_MS);
+        // performance.ecoPolling: 20 Hz is still well inside a quiet run.
+        timer ??= ctx.setInterval(tick, ctx.core?.("performance").ecoPolling ? 50 : INTERVAL_MS);
       };
 
       // Each seek (including our own skips) re-checks, so a long silence is crossed in steps.

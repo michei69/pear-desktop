@@ -139,6 +139,16 @@ export const reconcileVideoData = (previous: readonly VideoData[], items: QueueI
   // Tracks which *previous* rows have been matched; new rows are visited once
   // each, so they need no bookkeeping of their own.
   const matched = new Set<number>();
+  // videoId -> previous positions, so the fallback match below is not a scan of
+  // the whole queue for every row (O(n²) on long shared playlists).
+  const byVideo = new Map<string, number[]>();
+  previous.forEach((row, index) => {
+    // Rows without an id (placeholders, malformed entries) are keyed by the
+    // empty string, as the linear match this replaced matched them too.
+    const list = byVideo.get(row.videoId);
+    if (list) list.push(index);
+    else byVideo.set(row.videoId, [index]);
+  });
 
   return queueEntries(items).map((entry, index) => {
     const videoId = entry?.videoId ?? "";
@@ -148,8 +158,10 @@ export const reconcileVideoData = (previous: readonly VideoData[], items: QueueI
       return { videoId, ownerId: samePosition.ownerId };
     }
 
-    const match = previous.findIndex((candidate, candidateIndex) => !matched.has(candidateIndex) && candidate.videoId === videoId);
-    if (match >= 0) {
+    const candidates = byVideo.get(videoId);
+    while (candidates && candidates.length > 0 && matched.has(candidates[0]!)) candidates.shift();
+    if (candidates && candidates.length > 0) {
+      const match = candidates.shift()!;
       matched.add(match);
       return { videoId, ownerId: previous[match]!.ownerId };
     }

@@ -5,6 +5,8 @@ import type { Ctx } from "./schema.ts";
 const COSMETICS_RETRY_MS = 1000;
 /** Coalesce a batch of DOM changes into one host call. */
 const BATCH_MS = 200;
+/** Enough history for one page's classes/ids/links; keeps a long session bounded. */
+const MAX_SEEN = 5000;
 
 /**
  * Applies the lists' cosmetic filters to the page, as Ghostery's preload does:
@@ -117,6 +119,11 @@ export function applyCosmetics(ctx: Ctx) {
 function addFeature(value: string, seen: Set<string>, fresh: string[]) {
   if (!value || seen.has(value)) return false;
   seen.add(value);
+  // A virtualized page can invent names all session; forget the oldest ones.
+  if (seen.size > MAX_SEEN) {
+    const oldest = seen.values().next().value;
+    if (oldest !== undefined) seen.delete(oldest);
+  }
   fresh.push(value);
   return true;
 }

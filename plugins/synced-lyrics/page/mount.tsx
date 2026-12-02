@@ -55,8 +55,8 @@ export function mountLyrics(ctx: Ctx) {
   // The core performance switches are restart-only, so reading them once is
   // enough. The styles stay inside the shadow root: the core's own sheet is
   // adopted on the document and never crosses into it.
-  const performance = ctx.core("performance");
-  const performanceMode = performance.css ? "css" : performance.animations ? "animations" : "";
+  const performance = ctx.core?.("performance") as { css?: boolean; animations?: boolean } | undefined;
+  const performanceMode = performance?.css ? "css" : performance?.animations ? "animations" : "";
   if (performanceMode) element.setAttribute("data-performance", performanceMode);
   // Keep YTM's global shortcuts from reacting to keys in here.
   isolateKeys(element, ctx.signal);

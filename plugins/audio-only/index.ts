@@ -35,7 +35,14 @@ export default definePlugin({
       if (url === undefined) return;
       const saved = forcedThumbnails.get(image);
       if (saved) saved.forced = url;
-      else forcedThumbnails.set(image, { forced: url, original: image.getAttribute("src") });
+      else {
+        // Bounded: the player page is recreated on navigation, not on every track.
+        if (forcedThumbnails.size > 20) {
+          const oldest = forcedThumbnails.keys().next().value;
+          if (oldest !== undefined) forcedThumbnails.delete(oldest);
+        }
+        forcedThumbnails.set(image, { forced: url, original: image.getAttribute("src") });
+      }
       image.src = url;
     };
 
@@ -113,9 +120,13 @@ export default definePlugin({
 
     // The player page is re-created on navigation (not on every track), so this
     // only re-applies then; track loads are the player's own events below.
-    ctx.observe("app", { childList: true, subtree: true }, () => {
+    // Watching the layout's direct children catches a replaced player-page slot;
+    // a new <video> catches the player itself being rebuilt inside the same slot.
+    const reapply = () => {
       if (ctx.$("player.container") !== lockedPlayer) apply();
-    });
+    };
+    ctx.observe("app.layout", { childList: true }, reapply);
+    ctx.player.on("videoChange", reapply);
     void ctx.waitFor("player.container").then(apply, () => {});
     void ctx.player.ready().then(
       () => {

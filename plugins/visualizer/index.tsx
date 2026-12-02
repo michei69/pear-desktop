@@ -1,10 +1,6 @@
 /** @jsxImportSource @pear/sdk */
 import { definePlugin } from "@pear/sdk";
 import { css } from "@pear/sdk/macros" with { type: "macro" };
-import butterchurnSource from "butterchurn/dist/butterchurn.min.js?raw";
-import vudioSource from "vudio/umd/vudio.js?raw";
-import waveSource from "@foobar404/wave/dist/bundle.js?raw";
-import presetsSource from "butterchurn-presets/dist/base.min.js?raw";
 import { DEFAULT_PRESET, schema, type Renderer, type Stage } from "./config.ts";
 import { artworkPalette } from "./palette.ts";
 import { barsRenderer } from "./renderers/bars.ts";
@@ -59,18 +55,20 @@ export default definePlugin({
       });
     },
     commands: {
-      butterchurn() {
-        return butterchurnSource;
+      async butterchurn() {
+        // The visualizer's libraries are ~1 MB of raw JavaScript; keep them out
+        // of the startup bundle and load one when its renderer is picked.
+        return (await import("butterchurn/dist/butterchurn.min.js?raw")).default;
       },
-      preset(name: string) {
-        presets ??= evaluatePresets(presetsSource);
+      async preset(name: string) {
+        presets ??= evaluatePresets((await import("butterchurn-presets/dist/base.min.js?raw")).default);
         return presets[name] ?? presets[DEFAULT_PRESET];
       },
-      vudio() {
-        return vudioSource;
+      async vudio() {
+        return (await import("vudio/umd/vudio.js?raw")).default;
       },
-      wave() {
-        return waveSource;
+      async wave() {
+        return (await import("@foobar404/wave/dist/bundle.js?raw")).default;
       },
     },
   },
@@ -113,7 +111,7 @@ export default definePlugin({
     observer.observe(container);
     ctx.onCleanup(() => observer.disconnect());
     // If YTM replaces the player, watch its replacement (and resize to it).
-    ctx.observe("app", { childList: true, subtree: true }, () => {
+    ctx.observe("app.player_page_slot", { childList: true, subtree: true }, () => {
       const next = current();
       if (next === observed) return;
       observed = next;
@@ -130,12 +128,19 @@ export default definePlugin({
     // that animate themselves) instead of waking every frame to draw nothing.
     const shouldRun = () => shown && ctx.isWindowVisible();
     let running = false;
-    const tick = () => {
+    let lastFrame = 0;
+    const tick = (time = 0) => {
       if (!shouldRun()) {
         running = false;
         renderer.pause?.();
         return;
       }
+      // performance.visualQuality: cap the visualizer at 30 fps.
+      if (ctx.core?.("performance").visualQuality && time - lastFrame < 1000 / 30) {
+        frame = requestAnimationFrame(tick);
+        return;
+      }
+      lastFrame = time;
       renderer.render?.();
       frame = requestAnimationFrame(tick);
     };

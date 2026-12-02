@@ -4,7 +4,7 @@
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { type HostContextOf, livePosition, type NowPlaying, type Track } from "@pear/sdk";
-import { InnertubeSession, type PoTokenAnswer } from "@pear/sdk/innertube";
+import type { PoTokenAnswer } from "@pear/sdk/innertube";
 import type { PoTokenRequest } from "@pear/sdk/potoken";
 import { YTM_ORIGIN } from "@pear/sdk/util";
 import { Notification, nativeImage, net } from "electron";
@@ -14,7 +14,7 @@ import { chooseConverter, type Converter, type Cover, WasmConverter, type WasmFF
 import { isSiteCookie, toNetscape } from "./cookies.ts";
 import { DownloadQueue, type JobResult, type QueueState } from "./downloads.ts";
 import { DownloadHistory, HISTORY_LIMIT } from "./history.ts";
-import { type BuiltInJobOptions, InnertubeEngine } from "./engines/innertube.ts";
+import type { BuiltInJobOptions, InnertubeEngine } from "./engines/innertube.ts";
 import type { Engine } from "./engines/types.ts";
 import { YtDlpEngine } from "./engines/ytdlp.ts";
 import { resolveDownloadFolder } from "./folder.ts";
@@ -85,7 +85,7 @@ export async function startHost(ctx: Ctx) {
   const autoJobs = new Set<number>();
   const history = new DownloadHistory(join(ctx.app.getPath("userData"), "downloads.json"));
   const offline = new OfflineStore(join(ctx.app.getPath("userData"), "offline"));
-  const builtIn = createBuiltInEngine(ctx, tools, autoJobs, offline);
+  const builtIn = await createBuiltInEngine(ctx, tools, autoJobs, offline);
   const queue = createQueue(ctx, tools, autoJobs, history, builtIn, () => publisher.publish());
   downloaders.set(ctx, { queue, tools, offline, builtIn, builtInOptions: () => builtInJobOptions(ctx, false) });
   blockOfflineSync(ctx);
@@ -281,7 +281,10 @@ function createYtDlpEngine(ctx: Ctx, tools: Tools, autoJobs: Set<number>) {
   });
 }
 
-function createBuiltInEngine(ctx: Ctx, tools: Tools, autoJobs: Set<number>, offline: OfflineStore) {
+async function createBuiltInEngine(ctx: Ctx, tools: Tools, autoJobs: Set<number>, offline: OfflineStore) {
+  // The InnerTube client is a large module graph; load it only when the
+  // downloader is actually started, not when every plugin module is evaluated at launch.
+  const [{ InnertubeSession }, { InnertubeEngine }] = await Promise.all([import("@pear/sdk/innertube"), import("./engines/innertube.ts")]);
   const session = new InnertubeSession({
     fetch: (input, init) => ctx.session.fetch(input, init),
     cookie: () => accountCookie(ctx),

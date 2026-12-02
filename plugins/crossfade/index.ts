@@ -1,5 +1,5 @@
 import { type ConfigOf, definePlugin, type HostContext } from "@pear/sdk";
-import { InnertubeSession, type PoTokenAnswer } from "@pear/sdk/innertube";
+import type { PoTokenAnswer } from "@pear/sdk/innertube";
 import type { PoTokenRequest } from "@pear/sdk/potoken";
 import { startCrossfade } from "./page.ts";
 import { schema } from "./schema.ts";
@@ -102,17 +102,29 @@ export default definePlugin({
 });
 
 // Host: one InnerTube session per host instance, created on first use.
-const sessions = new WeakMap<Host, InnertubeSession>();
+const sessions = new WeakMap<Host, Promise<import("@pear/sdk/innertube").InnertubeSession>>();
 
-function sessionOf(ctx: Host) {
+async function sessionOf(ctx: Host) {
   let session = sessions.get(ctx);
   if (!session) {
-    session = new InnertubeSession({
-      fetch: (input, init) => ctx.session.fetch(input, init),
-      cookie: () => cookiesOf(ctx),
-      poToken: (request: PoTokenRequest) => ctx.request<PoTokenAnswer>("poToken", request, { timeout: PO_TOKEN_TIMEOUT_MS }),
-      log: ctx.log,
-    });
+    // The InnerTube client library is only parsed when a crossfade actually
+    // asks for a second stream.
+    // A failed chunk load must not be cached: every later crossfade would keep
+    // rejecting it until the plugin restarts.
+    session = import("@pear/sdk/innertube")
+      .then(
+        ({ InnertubeSession }) =>
+          new InnertubeSession({
+            fetch: (input, init) => ctx.session.fetch(input, init),
+            cookie: () => cookiesOf(ctx),
+            poToken: (request: PoTokenRequest) => ctx.request<PoTokenAnswer>("poToken", request, { timeout: PO_TOKEN_TIMEOUT_MS }),
+            log: ctx.log,
+          }),
+      )
+      .catch((error: unknown) => {
+        sessions.delete(ctx);
+        throw error;
+      });
     sessions.set(ctx, session);
   }
   return session;
@@ -124,7 +136,7 @@ function sessionOf(ctx: Host) {
  * on the stream URLs it deciphers.
  */
 async function streamSession(ctx: Host, videoId: string) {
-  const session = sessionOf(ctx);
+  const session = await sessionOf(ctx);
   const yt = await session.get();
   const poToken = await session.poToken(yt, videoId);
   if (poToken && yt.session.player) yt.session.player.po_token = poToken;

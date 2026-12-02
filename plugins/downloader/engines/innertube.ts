@@ -149,8 +149,16 @@ export class InnertubeEngine implements Engine {
     const { playlistId } = job.target;
     if (playlistId) return this.#playlist(yt, playlistId, job.target.items, options, progress, signal);
     const entry = { videoId: job.target.videoId, title: job.label, index: 1 };
-    const { file, kept } = await this.#song(yt, entry, undefined, options, songProgress(progress, entry, 0, 1), signal);
+    const archive = this.#archiveFor(options);
+    const { file, kept } = await this.#song(yt, entry, undefined, options, songProgress(progress, entry, 0, 1), signal, archive);
     return { files: file ? [file] : [], kept: kept ? [kept] : [] };
+  }
+
+  /** One archive reader per job: each `has` used to re-read and re-parse the file. */
+  #archiveFor(options: BuiltInJobOptions) {
+    return options.skipExisting && options.archive && (options.exportFiles || !this.#options.store)
+      ? new Archive(options.folder)
+      : undefined;
   }
 
   async #playlist(
@@ -176,6 +184,7 @@ export class InnertubeEngine implements Engine {
     const retry: number[] = [];
     const errors: (string | EngineFailure)[] = [];
     const songs = listProgress(progress, wanted);
+    const archive = this.#archiveFor(options);
     let next = 0;
     // A few songs at a time: most of a song's time is waiting for the site, not the disk.
     const worker = async () => {
@@ -185,7 +194,7 @@ export class InnertubeEngine implements Engine {
         const entry = wanted[position]!;
         progress.item(position + 1, wanted.length, entry.title);
         try {
-          saved[position] = await this.#song(yt, entry, list, options, songs.song(position), signal);
+          saved[position] = await this.#song(yt, entry, list, options, songs.song(position), signal, archive);
         } catch (error) {
           if (signal.aborted) throw error;
           this.#options.log.warn(`${entry.title} (${entry.videoId}):`, errorMessage(error));
@@ -268,10 +277,10 @@ export class InnertubeEngine implements Engine {
     options: BuiltInJobOptions,
     progress: SongProgress,
     signal: AbortSignal,
+    archive: Archive | undefined,
   ): Promise<SongOutcome> {
     const store = this.#options.store;
     const exporting = options.exportFiles || !store;
-    const archive = exporting && options.skipExisting && options.archive ? new Archive(options.folder) : undefined;
     if (await archive?.has(entry.videoId)) {
       progress.skipped();
       return {};

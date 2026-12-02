@@ -80,11 +80,24 @@ export default definePlugin({
       // YTM's own tooltips go away with the plugin; keep them to put back, and
       // capture the new elements whenever YTM replaces the bar.
       const titles = new VolumeTitles();
-      const setTooltips = (volume: number) => {
-        for (const name of TOOLTIP_TARGETS) {
-          for (const element of ctx.$$(name)) titles.set(element, volume);
-        }
+      let targets: HTMLElement[] = [];
+      const tooltipTargets = () => {
+        if (targets.length > 0 && targets.every((element) => element.isConnected)) return targets;
+        targets = TOOLTIP_TARGETS.flatMap((name) => ctx.$$<HTMLElement>(name));
+        return targets;
       };
+      const setTooltips = (volume: number) => {
+        for (const element of tooltipTargets()) titles.set(element, volume);
+      };
+      let tooltipFrame = 0;
+      const scheduleTooltips = (volume: number) => {
+        if (tooltipFrame) return;
+        tooltipFrame = requestAnimationFrame(() => {
+          tooltipFrame = 0;
+          setTooltips(volume);
+        });
+      };
+      ctx.onCleanup(() => cancelAnimationFrame(tooltipFrame));
       ctx.onCleanup(() => titles.restore());
 
       // The slider position is the volume users see; YTM may map it onto a
@@ -112,7 +125,7 @@ export default definePlugin({
       listenForArrows(ctx, change);
       ctx.host.on("step", (direction) => change(Number(direction)));
       ctx.player.on("volumeChange", () => {
-        setTooltips(position());
+        scheduleTooltips(position());
         saveVolume();
       });
       ctx.onCleanup(() => saveVolume.cancel());

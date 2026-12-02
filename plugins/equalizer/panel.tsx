@@ -700,6 +700,17 @@ export function createEqualizerPanel(ctx: Ctx) {
     }
     const move = (moveEvent: PointerEvent) => {
       if (moveEvent.pointerId !== pointerId) return;
+      pendingMove = moveEvent;
+      if (frame) return;
+      frame = requestAnimationFrame(applyMove);
+    };
+    let pendingMove: PointerEvent | null = null;
+    let frame = 0;
+    const applyMove = () => {
+      frame = 0;
+      const moveEvent = pendingMove;
+      pendingMove = null;
+      if (!moveEvent) return;
       const rect = svg.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) return;
       if (moveEvent.shiftKey) {
@@ -712,6 +723,11 @@ export function createEqualizerPanel(ctx: Ctx) {
     };
     const finish = (finishEvent?: PointerEvent) => {
       if (finishEvent && finishEvent.pointerId !== pointerId) return;
+      // A pointerup can arrive before the queued frame; keep the last position.
+      if (pendingMove) applyMove();
+      cancelAnimationFrame(frame);
+      frame = 0;
+      pendingMove = null;
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", finishPointer);
       window.removeEventListener("pointercancel", finishPointer);
