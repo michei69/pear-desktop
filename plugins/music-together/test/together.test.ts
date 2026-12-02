@@ -197,20 +197,20 @@ class FakeRoom implements RoomLike {
       { userId: "room-host", username: "Host", isHost: true, isConnected: true },
       { userId: this.userId, username, isHost: false, isConnected: true },
     ];
+    const state = this.joinState ?? {
+      roomCode: code,
+      hostId: "room-host",
+      users: this.users,
+      isPlaying: false,
+      position: 0,
+      lastUpdate: 0,
+      volume: 1,
+      queue: [],
+      revision: 0,
+    };
+    this.users = state.users;
     this.events.members?.(this.users);
-    return (
-      this.joinState ?? {
-        roomCode: code,
-        hostId: "room-host",
-        users: this.users,
-        isPlaying: false,
-        position: 0,
-        lastUpdate: 0,
-        volume: 1,
-        queue: [],
-        revision: 0,
-      }
-    );
+    return state;
   }
 
   approveJoin(userId: string) {
@@ -312,6 +312,7 @@ function environment(
     name: () => id,
     defaultPermission: () => options.permission ?? "playlist",
     syncHostVolume: () => options.syncHostVolume ?? true,
+    setVolume: (volume) => options.player?.setVolume(volume),
     log: { warn() {}, error() {} },
   };
 }
@@ -660,6 +661,8 @@ describe("Listen Together rooms", () => {
     expect(host.roomInviteLink).toBe("https://metrolist.cc/listen?code=ROOM1234");
     expect(host.isRoomHost).toBe(true);
     expect(host.roomMembers.map((member) => member.username)).toEqual(["host-id"]);
+    // The host's own room tracks show the host, not "Unknown User".
+    expect(host.profileFor("host")?.name).toBe("host-id");
 
     // The track carries the player's metadata; the queue is the rows after it.
     const change = room.published.find((action) => action.action === "change_track");
@@ -797,6 +800,122 @@ describe("Listen Together rooms", () => {
     guest.stop();
   });
 
+  test("a host reorder moves rows without reloading the current song", async () => {
+    const guestQueue = fakeQueue();
+    const player = new FakePlayer();
+    const room = new FakeRoom();
+    room.joinState = {
+      roomCode: "ROOM1234",
+      hostId: "room-host",
+      users: [],
+      currentTrack: { id: "a", title: "A", artist: "X", duration: 200000 },
+      isPlaying: true,
+      position: 1000,
+      lastUpdate: 0,
+      volume: 1,
+      queue: [
+        { id: "b", title: "B", artist: "Y", duration: 100000 },
+        { id: "c", title: "C", artist: "Z", duration: 100000 },
+      ],
+      revision: 1,
+    };
+    const guest = new Together(environment(new Network(), "guest-id", guestQueue, [], { player, room }));
+    await guest.join("ROOM1234");
+    await settle();
+    expect(guestQueue.ids()).toEqual(["a", "b", "c"]);
+    const before = guestQueue.applied.length;
+
+    room.emit(
+      "playback",
+      {
+        action: "sync_queue",
+        queue: [
+          { id: "c", title: "C", artist: "Z", duration: 100000 },
+          { id: "b", title: "B", artist: "Y", duration: 100000 },
+        ],
+      },
+      "host",
+    );
+    await settle();
+
+    expect(guestQueue.ids()).toEqual(["a", "c", "b"]);
+    expect(guestQueue.selected()).toBe(0);
+    // A move, not a full UPDATE_ITEMS replacement that would reload the song.
+    const applied = guestQueue.applied.slice(before).map((event) => event.type);
+    expect(applied).toContain("MOVE_ITEM");
+    expect(applied).not.toContain("UPDATE_ITEMS");
+    guest.stop();
+  });
+
+  test("queue owners from a room resolve to the member's name", async () => {
+    const room = new FakeRoom();
+    room.joinState = {
+      roomCode: "ROOM1234",
+      hostId: "room-host",
+      users: [
+        { userId: "room-host", username: "Metrolist Host", isHost: true, isConnected: true },
+        { userId: "room-guest", username: "Room Guest", isHost: false, isConnected: true },
+      ],
+      currentTrack: { id: "a", title: "A", artist: "X", duration: 200000 },
+      isPlaying: false,
+      position: 0,
+      lastUpdate: 0,
+      volume: 1,
+      queue: [],
+      revision: 1,
+    };
+    const guest = new Together(environment(new Network(), "guest-id", fakeQueue(), [], { room }));
+    await guest.join("ROOM1234");
+    await settle();
+
+    expect(guest.profileFor("host")?.name).toBe("Metrolist Host");
+    expect(guest.profileFor("room-guest")?.name).toBe("Room Guest");
+    expect(guest.profileFor("missing")).toBeUndefined();
+    guest.stop();
+  });
+
+  test("shuffle and repeat are dropped for a room guest", async () => {
+    const dispatch = vi.fn();
+    const storeDispatch = vi.fn();
+    const app = {
+      dispatch,
+      ytmusicReduxBehavior: { store: { store: { dispatch: storeDispatch } } },
+      networkManager: {
+        fetch: async (_path: string, body: { videoIds: string[] }) => ({
+          queueDatas: body.videoIds.map((videoId) => ({ content: { playlistPanelVideoRenderer: { videoId } } })),
+        }),
+      },
+    };
+    vi.stubGlobal("document", {
+      querySelector: (selector: string) => (selector === "ytmusic-app" ? app : selector === "ytmusic-player" ? null : app),
+      querySelectorAll: () => [],
+    });
+
+    const room = new FakeRoom();
+    room.joinState = {
+      roomCode: "ROOM1234",
+      hostId: "room-host",
+      users: [],
+      currentTrack: { id: "a", title: "A", artist: "X", duration: 200000 },
+      isPlaying: false,
+      position: 0,
+      lastUpdate: 0,
+      volume: 1,
+      queue: [],
+      revision: 1,
+    };
+    const guest = new Together(environment(new Network(), "guest-id", fakeQueue(), [], { room, player: new FakePlayer() }));
+    await guest.join("ROOM1234");
+    await settle();
+
+    app.dispatch({ type: "SET_SHUFFLE_ENABLED", payload: true });
+    app.dispatch({ type: "SET_REPEAT", payload: "ALL" });
+    expect(dispatch).not.toHaveBeenCalled();
+    app.dispatch({ type: "SOMETHING_ELSE" });
+    expect(dispatch).toHaveBeenCalledTimes(1);
+    guest.stop();
+  });
+
   test("a room guest cannot control playback, but the host's state still applies", async () => {
     const player = new FakePlayer();
     const guestQueue = fakeQueue();
@@ -813,7 +932,7 @@ describe("Listen Together rooms", () => {
       queue: [],
       revision: 1,
     };
-    const guest = new Together(environment(new Network(), "guest-id", guestQueue, [], { player, room }));
+    const guest = new Together(environment(new Network(), "guest-id", guestQueue, [], { player, room, syncHostVolume: false }));
     await guest.join("ROOM1234");
     await settle();
 
@@ -880,6 +999,10 @@ describe("Listen Together rooms", () => {
     await settle();
     expect(player.volume).toBe(40);
 
+    // The host volume is in force: local changes are blocked.
+    player.setVolume(70);
+    expect(player.volume).toBe(40);
+
     room.emit("playback", { action: "set_volume", volume: 0.2 }, "host");
     expect(player.volume).toBe(20);
 
@@ -900,6 +1023,8 @@ describe("Listen Together rooms", () => {
     await quiet.join("ROOM1234");
     await settle();
     expect(quietPlayer.volume).toBe(50);
+    quietPlayer.setVolume(70);
+    expect(quietPlayer.volume).toBe(70);
     quiet.stop();
   });
 

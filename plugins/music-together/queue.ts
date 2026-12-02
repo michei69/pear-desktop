@@ -258,6 +258,9 @@ export class Queue {
   private ownerFrame: number | undefined;
   /** Last owner data written per rendered row, to skip unchanged rows. */
   private ownerSignatures = new WeakMap<HTMLElement, string>();
+  /** The queue's drag-and-drop handlers while a guest may not reorder. */
+  private reorderPatches: (() => void)[] = [];
+  private reorderEventCleanup: (() => void) | undefined;
 
   constructor(options: QueueOptions) {
     this.queue = options.queue;
@@ -482,6 +485,78 @@ export class Queue {
 
     this.unpatchDispatch?.();
     this.unpatchDispatch = undefined;
+    this.setReorderLocked(false);
+  }
+
+  /** Blocks the queue's drag-and-drop reorder (a room guest may not reorder). */
+  setReorderLocked(locked: boolean) {
+    if (locked) {
+      if (this.reorderPatches.length) return;
+      // #queue can be a wrapper around ytmusic-player-queue; lock both.
+      const targets = [this.queue, document.querySelector<HTMLElement>("ytmusic-player-queue")].filter(
+        (element): element is HTMLElement => !!element,
+      );
+      for (const element of new Set(targets)) {
+        const handler = element as HTMLElement & { onDrop?: (...args: unknown[]) => void };
+        if (typeof handler.onDrop === "function") this.reorderPatches.push(patchMethod(handler, "onDrop", () => () => {}));
+      }
+      // The drop handler may be bound before this patch; stop the event before
+      // it reaches the queue element. Capture runs ahead of the target listener.
+      const blockDrop = (event: Event) => {
+        const target = event.target;
+        if (target instanceof Node && targets.some((element) => element === target || element.contains(target))) {
+          event.stopImmediatePropagation();
+          event.preventDefault();
+        }
+      };
+      if (typeof document.addEventListener === "function") {
+        document.addEventListener("ytmusic-reorderable-list-drop", blockDrop, true);
+        this.reorderEventCleanup = () => document.removeEventListener("ytmusic-reorderable-list-drop", blockDrop, true);
+      }
+    } else {
+      for (const unpatch of this.reorderPatches.splice(0)) unpatch();
+      this.reorderEventCleanup?.();
+      this.reorderEventCleanup = undefined;
+    }
+  }
+
+  /**
+   * Applies a room queue that is a pure reorder of the rendered rows with
+   * MOVE_ITEMs, so the current track is not reloaded. Returns false when rows
+   * were added or removed (the caller then does a full sync).
+   */
+  reorderVideoList(videoList: VideoData[]): boolean {
+    const videos = videoList.filter((video): video is VideoData => !!video && typeof video.videoId === "string");
+    const currentIds = queueVideoIds(this.rawItems).map((id) => id ?? "");
+    if (videos.length !== currentIds.length) return false;
+
+    const counts = new Map<string, number>();
+    for (const id of currentIds) counts.set(id, (counts.get(id) ?? 0) + 1);
+    for (const video of videos) {
+      const count = counts.get(video.videoId) ?? 0;
+      if (count === 0) return false;
+      counts.set(video.videoId, count - 1);
+    }
+    if ([...counts.values()].some((count) => count !== 0)) return false;
+
+    const target = videos.map((video) => video.videoId);
+    if (target.some((id, index) => id !== currentIds[index])) {
+      const order = [...currentIds];
+      for (let to = 0; to < target.length; to++) {
+        const wanted = target[to];
+        if (wanted === undefined) return false;
+        if (order[to] === wanted) continue;
+        const from = order.indexOf(wanted, to + 1);
+        if (from < 0) return false;
+        this.moveItem(from, to);
+        const [moved] = order.splice(from, 1);
+        if (moved === undefined) return false;
+        order.splice(to, 0, moved);
+      }
+    }
+    this._videoList = videos;
+    this.syncQueueOwner();
+    return true;
   }
 
   /** Routes YTM's own queue changes to the session (see the file comment). */

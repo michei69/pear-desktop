@@ -46,6 +46,10 @@ export interface RoomLike {
 /** A peer on either transport: only its id is used, for queue ownership. */
 type RemotePeer = { peer: string };
 
+type Dispatch = (action: { type?: string }) => unknown;
+type DispatchHost = { dispatch?: Dispatch };
+type StoreApp = HTMLElement & DispatchHost & { ytmusicReduxBehavior?: { store?: { store?: DispatchHost } } };
+
 /** One person in the session, whichever transport they came in on. */
 export interface Participant {
   id: string;
@@ -73,6 +77,8 @@ export interface TogetherEnvironment {
   defaultPermission(): Permission;
   /** Whether a room guest follows the host's volume level. */
   syncHostVolume(): boolean;
+  /** Sets the volume through YTM's UI path, so the slider follows. */
+  setVolume(volume: number): void;
   log: Pick<Logger, "warn" | "error">;
 }
 
@@ -285,7 +291,25 @@ export class Together {
   #makeQueue() {
     const element = this.#env.queueElement();
     if (!element) return undefined;
-    return new Queue({ queue: element, getProfile: (id) => this.profiles[id], t: this.#env.t });
+    return new Queue({ queue: element, getProfile: (id) => this.profileFor(id), t: this.#env.t });
+  }
+
+  /** The profile the queue shows for an owner: a PeerJS id, a room user id, or "host". */
+  profileFor(id: string): Profile | undefined {
+    const known = this.profiles[id];
+    if (known) return known;
+    if (id === "host" && this.room?.isHost) {
+      const me = this.connection?.id ? this.profiles[this.connection.id] : undefined;
+      if (me) return { ...me, id };
+    }
+    const member = id === "host" ? this.roomMembers.find((entry) => entry.isHost) : this.roomMembers.find((entry) => entry.userId === id);
+    if (!member) return undefined;
+    return {
+      id,
+      handleId: `#listen-together:${member.userId}`,
+      name: member.username,
+      thumbnail: `https://ui-avatars.com/api/?name=${encodeURIComponent(member.username)}&background=random`,
+    };
   }
 
   /** Hosts a session; the id to share is `id`. */
@@ -554,6 +578,7 @@ export class Together {
       }
       this.queue = queue;
       queue.injection();
+      queue.setReorderLocked(true);
       // The host owns the room's playback; a guest only follows it. Local YTM
       // edits stay swallowed by injection instead of being sent as actions
       // the server rejects.
@@ -694,10 +719,12 @@ export class Together {
         }
         if (room.isHost) {
           this.#unlockControls();
+          this.queue?.setReorderLocked(false);
           this.#publishRoomTrack(true);
           this.#publishRoomQueue(true);
         } else {
           void this.#lockControls();
+          this.queue?.setReorderLocked(true);
         }
         this.#emit();
       },
@@ -741,6 +768,7 @@ export class Together {
   #stopRoom() {
     const room = this.room;
     this.room = undefined;
+    this.queue?.setReorderLocked(false);
     this.#unlockControls();
     this.joinRequests = [];
     this.pendingCode = "";
@@ -917,7 +945,11 @@ export class Together {
         if (!queue || !action.queue) return;
         const current = this.#roomTracks[0] ? [this.#roomTracks[0]!] : [];
         this.#roomTracks = [...current, ...action.queue];
-        queue.setVideoList(roomQueue(this.#roomTracks));
+        const videos = roomQueue(this.#roomTracks);
+        // A host reorder is a permutation: apply it with MOVE_ITEM so the
+        // current song is not replaced (and buffered) by a full queue sync.
+        if (queue.reorderVideoList(videos)) return;
+        queue.setVideoList(videos);
         if (current.length) queue.setIndex(0);
         return;
       }
@@ -998,7 +1030,12 @@ export class Together {
     if (!player || player.getVolume() <= 1) return;
     const level = Math.max(0, Math.min(100, volume * 100));
     if (Math.abs(player.getVolume() - level) < 1) return;
-    player.setVolume(level);
+    this.#allowPlayer += 1;
+    try {
+      this.#env.setVolume(level);
+    } finally {
+      this.#allowPlayer -= 1;
+    }
   }
 
   /** An empty room pauses the guest without discarding the loaded track. */
@@ -1023,7 +1060,50 @@ export class Together {
     const onVideoData = () => this.#applyRoomWanted();
     player.addEventListener("videodatachange", onVideoData);
     this.#roomWatch = () => player.removeEventListener("videodatachange", onVideoData);
+    // The slider's own update path sets the value and the audio; block it too.
+    const bar = document.querySelector<HTMLElement & { updateVolume: (volume: number) => void }>("ytmusic-player-bar");
+    if (bar?.updateVolume) {
+      try {
+        this.#controlLock.push(
+          patchMethod(bar, "updateVolume", (original) => (volume: number) => {
+            if (!this.#env.syncHostVolume() || this.#allowPlayer > 0) return original.call(bar, volume);
+            // Put the slider back where the host left it.
+            const current = this.#env.player()?.getVolume() ?? 0;
+            this.#allowPlayer += 1;
+            try {
+              original.call(bar, current);
+            } finally {
+              this.#allowPlayer -= 1;
+            }
+            return undefined;
+          }),
+        );
+      } catch (error) {
+        this.#env.log.warn("couldn't lock the volume slider", error);
+      }
+    }
     this.#applyRoomWanted();
+    // Shuffle and repeat live on the app's store, not the queue store; drop
+    // their actions so the host's order is the only one.
+    const app = document.querySelector<StoreApp>("ytmusic-app");
+    const freezeOrder = (value: DispatchHost | undefined) => {
+      if (!value || typeof value.dispatch !== "function") return;
+      const target = value as DispatchHost & { dispatch: Dispatch };
+      try {
+        this.#controlLock.push(
+          patchMethod(target, "dispatch", (original) => (action: { type?: string }) => {
+            if (!this.room?.isHost && typeof action?.type === "string" && /SHUFFLE|REPEAT|LOOP|AUTONAV/.test(action.type)) {
+              return undefined;
+            }
+            return original.call(target, action);
+          }),
+        );
+      } catch (error) {
+        this.#env.log.warn("couldn't lock the queue order", error);
+      }
+    };
+    freezeOrder(app ?? undefined);
+    freezeOrder(app?.ytmusicReduxBehavior?.store?.store);
     // YTM's own UI calls the trusted API object, not the #movie_player proxy.
     const host = document.querySelector<HTMLElement & { resolvePlayerApi?(): Promise<unknown> }>("ytmusic-player");
     if (host?.resolvePlayerApi) {
@@ -1048,6 +1128,19 @@ export class Together {
         this.#controlLock.push(
           patchMethod(target, name, (original) => (...args: unknown[]) => {
             if (generation !== this.#lockGeneration) return original.apply(api, args);
+            if (name === "setVolume" || name === "syncVolume") {
+              if (!this.#env.syncHostVolume()) return original.apply(api, args);
+              if (this.#allowPlayer > 0) return original.apply(api, args);
+              // A local attempt was refused; restore the slider to the host level.
+              const current = this.#env.player()?.getVolume() ?? 0;
+              this.#allowPlayer += 1;
+              try {
+                this.#env.setVolume(current);
+              } finally {
+                this.#allowPlayer -= 1;
+              }
+              return undefined;
+            }
             if (this.#allowPlayer > 0) return original.apply(api, args);
             const wanted = this.#roomWanted;
             if (load && requestedVideoId(args) === wanted?.trackId) return original.apply(api, args);
@@ -1069,6 +1162,8 @@ export class Together {
     };
     for (const name of LOCKED_PLAYER_METHODS) guard(name, false);
     for (const name of LOCKED_LOAD_METHODS) guard(name, true);
+    // Volume is local unless the guest opted into following the host.
+    for (const name of ["setVolume", "syncVolume"] as const) guard(name, false);
   }
 
   #unlockControls() {

@@ -45,6 +45,7 @@ export function mountTogether(ctx: Ctx) {
     t,
     account: () => account,
     syncHostVolume: () => ctx.config.syncHostVolume,
+    setVolume: (volume) => ctx.player.control({ type: "volume", value: volume }),
     name: () => ctx.config.displayName,
     defaultPermission: () => ctx.config.defaultPermission,
     log: ctx.log,

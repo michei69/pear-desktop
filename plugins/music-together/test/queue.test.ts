@@ -362,6 +362,34 @@ test("queue rows are flattened for owner matching and selection", () => {
   expect(indexOfQueueVideoId(items, "missing")).toBe(-1);
 });
 
+test("a pure reorder moves rows without replacing the queue", () => {
+  const queue = fakeQueue(["a", "b", "c"], 0);
+  const shared = new Queue({ queue: queue.element, getProfile: () => undefined, t: (_k, f = "") => f });
+  const before = queue.applied.length;
+
+  expect(shared.reorderVideoList([owner("a"), owner("c"), owner("b")])).toBe(true);
+
+  expect(queue.ids()).toEqual(["a", "c", "b"]);
+  expect(queue.selected()).toBe(0);
+  expect(queue.applied.slice(before).map((event) => event.type)).toEqual(["MOVE_ITEM"]);
+  expect(shared.reorderVideoList([owner("a"), owner("b")])).toBe(false);
+});
+
+test("the queue's reorder handler can be locked", () => {
+  const queue = fakeQueue(["a"]);
+  const onDrop = vi.fn();
+  const element = Object.assign(queue.element, { onDrop });
+  const shared = new Queue({ queue: element, getProfile: () => undefined, t: (_k, f = "") => f });
+
+  shared.setReorderLocked(true);
+  element.onDrop();
+  expect(onDrop).not.toHaveBeenCalled();
+
+  shared.setReorderLocked(false);
+  element.onDrop();
+  expect(onDrop).toHaveBeenCalledTimes(1);
+});
+
 test("queue rows carry the metadata Listen Together shows", () => {
   const rich = {
     playlistPanelVideoRenderer: {
