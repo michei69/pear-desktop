@@ -14,7 +14,7 @@ import { Appearance } from "./appearance.ts";
 import { captureAudioGraph, rebindAudioGraph } from "./audio.ts";
 import { ContextMenuCustomizer } from "./context-menu.ts";
 import { domReady } from "./dom.ts";
-import { installInactivityKeepAlive } from "./inactivity.ts";
+import { installActivityStamp, installInactivityKeepAlive } from "./inactivity.ts";
 import { ensureCORSMedia } from "./media.ts";
 import { installAnimationThrottle, installTrustedTypesPolicy, performanceModeCss } from "./performance.ts";
 import { Player, type StatePublisher } from "./player.ts";
@@ -88,6 +88,8 @@ const applyShareUrlOptions = (config: Record<string, unknown> = bridge.bootstrap
   if (!shareUrlReady) return;
   shareUrlRewriter?.stop();
   shareUrlRewriter = undefined;
+  // performance.disableHeavyObservers: skip the page-wide watcher behind this.
+  if (performanceSwitches.disableHeavyObservers === true) return;
   if (!shareUrlOptionsValue.stripMusic && !shareUrlOptionsValue.stripSI) return;
   const rewriter = createShareUrlRewriter(document, shareUrlOptionsValue);
   shareUrlRewriter = rewriter;
@@ -150,12 +152,17 @@ void player.videoReady().then((video) => {
   if (warmsAudioGraph) captureAudioGraph(video, bridge.bootstrap.platform);
 });
 player.on("videoChange", (video) => rebindAudioGraph(video));
-installInactivityKeepAlive(player);
+// The activity stamp is a getter, not a watcher: it always stays, or YTM pauses
+// background playback itself. The prompt-keep-alive is the part that watches.
+installActivityStamp();
+if (performanceSwitches.disableHeavyObservers !== true) installInactivityKeepAlive(player);
 
 const appearance = new Appearance();
 appearance.apply(runner.core("appearance"));
-const contextMenu = new ContextMenuCustomizer();
-contextMenu.apply(runner.core("appearance").config);
+const contextMenu = performanceSwitches.disableHeavyObservers === true ? undefined : new ContextMenuCustomizer();
+// The popup container exists once the page has parsed; watching it (instead of
+// the whole document) only helps if the observer starts after that.
+void domReady().then(() => contextMenu?.apply(runner.core("appearance").config));
 const themes = new ThemesRuntime();
 themes.apply(normalizeThemeState(bridge.bootstrap.themes));
 
@@ -191,7 +198,7 @@ bridge.onEvent((event) => {
       if (event.section === "general") return applyShareUrlOptions(event.state.config);
       if (event.section !== "appearance") return;
       appearance.apply(event.state);
-      contextMenu.apply(event.state.config);
+      contextMenu?.apply(event.state.config);
       return player.setOptions(event.state.config);
     case "themes": {
       const state = normalizeThemeState(event.state);

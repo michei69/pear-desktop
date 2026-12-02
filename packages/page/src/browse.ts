@@ -1,6 +1,6 @@
 // Flattens YTM's raw browse response into the API's curated page shape.
 
-import { continuationToken, thumbnailSizes, thumbnailUrl, type Thumbnail } from "./queue.ts";
+import { continuationTokenOf, thumbnailSizes, thumbnailUrl, type Thumbnail } from "./queue.ts";
 import {
   cardResult,
   rowResult,
@@ -112,7 +112,7 @@ export function browseContent(response: unknown, browseId: string | null): Brows
     if (twoRow) results.push(twoRowResult(twoRow));
 
     header ??= browseHeader(node);
-    continuation ??= continuationToken([node]);
+    continuation ??= continuationTokenOf(node);
   });
 
   return {

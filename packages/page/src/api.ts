@@ -194,7 +194,7 @@ function registerQueue(handle: Handle) {
       ...(data?.shuffleEnabled !== undefined ? { shuffleEnabled: data.shuffleEnabled } : {}),
       ...(continuation ? { continuation } : {}),
     };
-    return plain(reply);
+    return raw ? plain(reply) : reply;
   });
 
   handle("queue:next", () => {
@@ -204,13 +204,13 @@ function registerQueue(handle: Handle) {
     // first entry is not the "next" one.
     const renderer = currentIndex < 0 ? undefined : (queueRenderer(items[currentIndex + 1]) as QueueRenderer | undefined);
     if (!renderer) return null;
-    return plain({
+    return {
       title: renderer.title?.runs?.[0]?.text,
       videoId: renderer.videoId,
       thumbnail: renderer.thumbnail,
       lengthText: renderer.lengthText,
       shortBylineText: renderer.shortBylineText,
-    });
+    };
   });
 
   handle("queue:autoplay", (payload) => getAutoplay(payload as { raw?: boolean; continuation?: string } | undefined));
@@ -241,10 +241,11 @@ async function getAutoplay({ raw = false, continuation }: { raw?: boolean; conti
       }>("/next?prettyPrint=false", { continuation });
       const panel = data?.continuationContents?.playlistPanelContinuation;
       const token = continuationToken(panel?.continuations);
-      return plain({
+      const reply = {
         items: queueItems(panel?.contents, raw) ?? [],
         ...(token ? { continuation: token } : {}),
-      });
+      };
+      return raw ? plain(reply) : reply;
     } catch (error) {
       console.error("[pear:api] autoplay continuation failed", error);
       return null;
@@ -252,10 +253,11 @@ async function getAutoplay({ raw = false, continuation }: { raw?: boolean; conti
   }
 
   const nextContinuation = app.queue?.continuation;
-  return plain({
+  const reply = {
     items: queueItems(reduxQueue()?.automixItems, raw) ?? [],
     ...(nextContinuation ? { continuation: nextContinuation } : {}),
-  });
+  };
+  return raw ? plain(reply) : reply;
 }
 
 /** Right after the playing item; the end when none is playing. */
@@ -337,7 +339,7 @@ async function searchParsed(payload: unknown) {
   const { query, raw = false } = payload as { query: string; raw?: boolean };
   const result = await searchRequest(payload);
   const parsed: { query: string; results: SearchResult[] } | unknown = raw ? result : { query, results: searchResults(result) };
-  return plain(parsed);
+  return raw ? plain(parsed) : parsed;
 }
 
 async function searchRequest(payload: unknown) {
@@ -363,7 +365,7 @@ async function browse(payload: unknown): Promise<BrowseReply | unknown | null> {
   if (!app?.networkManager) return null;
   try {
     const data = await app.networkManager.fetch<unknown>("/browse?prettyPrint=false", continuation ? { continuation } : { browseId });
-    return plain(raw ? data : browseContent(data, browseId ?? null));
+    return raw ? plain(data) : browseContent(data, browseId ?? null);
   } catch (error) {
     console.error("[pear:api] browse failed", error);
     return null;

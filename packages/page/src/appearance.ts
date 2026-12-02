@@ -93,7 +93,9 @@ export class Appearance {
     for (const name of ["guide.full", "guide.mini"] as const) {
       waitForSelector(selectors[name], { signal: wait.signal }).then(
         (guide) => {
-          observer.observe(guide, { childList: true, subtree: true, characterData: true });
+          // Character text changes in the guide woke a full entry scan; child
+          // changes are enough to re-mark entries after a re-render.
+          observer.observe(guide, { childList: true, subtree: true });
           mark();
         },
         () => {},

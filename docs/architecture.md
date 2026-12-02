@@ -124,7 +124,7 @@ YTM's `<video>` is the app's only media element, and the page runtime owns how i
 
 ## Background playback
 
-`packages/page/src/inactivity.ts` keeps YTM from deciding the user left. YTM compares `Date.now()` with `window._lact` and pauses when that stamp looks stale; the runtime defines `_lact` as a configurable getter returning `Date.now()` with an inert setter, so every read is current without a timer (a timer would be throttled in a minimized window). A `MutationObserver` on the body dismisses YTM's "Are you still there?" dialog by clicking its confirm button (or closing it) when playback was active within the last minute, at most once every ten seconds, and resumes a player that the prompt paused.
+`packages/page/src/inactivity.ts` keeps YTM from deciding the user left. YTM compares `Date.now()` with `window._lact` and pauses when that stamp looks stale; the runtime always installs `_lact` as a configurable getter returning `Date.now()` with an inert setter, so every read is current without a timer (a timer would be throttled in a minimized window). Unless `performance.disableHeavyObservers` is on, a `MutationObserver` on YTM's popup container dismisses its "Are you still there?" dialog by clicking its confirm button (or closing it) when playback was active within the last minute, at most once every ten seconds, and resumes a player that the prompt paused. The activity stamp stays either way, so the option cannot cause background playback to pause.
 
 ## Settings UI
 

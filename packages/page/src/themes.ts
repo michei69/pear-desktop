@@ -28,8 +28,12 @@ const evaluate = (source: string, id: string): ThemeHooks | null => {
 export class ThemesRuntime {
   #themeSheet: CSSStyleSheet | undefined;
   #paletteSheet: CSSStyleSheet | undefined;
+  /** The CSS each sheet was built from, so a palette-only change reuses the theme sheet. */
+  #themeCss = "";
+  #paletteCss = "";
   /** What the mounted script's `applyPalette` emitted, after the palette. */
   #scriptSheets: CSSStyleSheet[] = [];
+  #scriptCss: string[] = [];
   /** The mounted theme, kept whole so teardown uses that theme's own hooks. */
   #mounted: { id: string; hash: string; hooks: ThemeHooks } | null = null;
   #cleanup: (() => void) | null = null;
@@ -44,8 +48,18 @@ export class ThemesRuntime {
     if (this.#mounted && !unchanged) this.#teardown();
 
     const palette: ThemePalette = theme ? resolvePalette(theme.palette, state.overrides[theme.id] ?? {}) : {};
-    this.#themeSheet = theme?.css ? styleSheet(theme.css) : undefined;
-    this.#paletteSheet = theme ? styleSheet(paletteToCss(palette)) : undefined;
+    // Rebuilding constructed sheets on a palette-only change re-parses the whole
+    // theme stylesheet and forces a document-wide style recalculation.
+    const themeCss = theme?.css ?? "";
+    if (themeCss !== this.#themeCss) {
+      this.#themeCss = themeCss;
+      this.#themeSheet = themeCss ? styleSheet(themeCss) : undefined;
+    }
+    const paletteCss = theme ? paletteToCss(palette) : "";
+    if (paletteCss !== this.#paletteCss) {
+      this.#paletteCss = paletteCss;
+      this.#paletteSheet = paletteCss ? styleSheet(paletteCss) : undefined;
+    }
     this.#publish();
 
     if (theme?.js && !unchanged) this.#mount(theme.id, theme.js.source, theme.js.hash, palette);
@@ -69,7 +83,17 @@ export class ThemesRuntime {
           id,
           palette,
           applyPalette: (next) => {
-            this.#scriptSheets.push(styleSheet(paletteToCss(resolvePalette(palette, next))));
+            // Palettes layer (a theme may add a second one), but a script that
+            // recolours every track must not leak a stylesheet per call.
+            const css = paletteToCss(resolvePalette(palette, next));
+            if (!this.#scriptCss.includes(css)) {
+              this.#scriptCss.push(css);
+              this.#scriptSheets.push(styleSheet(css));
+              if (this.#scriptSheets.length > 16) {
+                this.#scriptSheets.shift();
+                this.#scriptCss.shift();
+              }
+            }
             this.#publish();
           },
         });
@@ -99,5 +123,10 @@ export class ThemesRuntime {
     this.#cleanup = null;
     this.#mounted = null;
     this.#scriptSheets = [];
+    this.#scriptCss = [];
+    this.#themeCss = "";
+    this.#paletteCss = "";
+    this.#themeSheet = undefined;
+    this.#paletteSheet = undefined;
   }
 }

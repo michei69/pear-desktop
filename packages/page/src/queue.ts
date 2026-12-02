@@ -133,7 +133,7 @@ export function queueItems(items: (QueueItem | null)[] | undefined, raw: boolean
   });
 }
 
-/** The next page token a continuations array carries, if any. */
+/** The next page token a continuation object carries, if any. */
 export function continuationToken(continuations?: unknown) {
   const list = continuations as
     | { nextRadioContinuationData?: { continuation?: string }; nextContinuationData?: { continuation?: string } }[]
@@ -143,4 +143,13 @@ export function continuationToken(continuations?: unknown) {
     if (token) return token;
   }
   return undefined;
+}
+
+/** The same, for a node that is itself a continuation object (a JSON walk finds them one by one). */
+export function continuationTokenOf(node: unknown) {
+  const entry = node as
+    | { nextRadioContinuationData?: { continuation?: string }; nextContinuationData?: { continuation?: string } }
+    | null
+    | undefined;
+  return entry?.nextRadioContinuationData?.continuation ?? entry?.nextContinuationData?.continuation;
 }

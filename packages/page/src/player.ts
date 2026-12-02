@@ -39,7 +39,7 @@ export type PlayerEvents = {
 // YTM sometimes never fires "dataupdated" after "dataloaded".
 const DATAUPDATED_FALLBACK_MS = 1500;
 // The player element exists before YTM upgrades it with the API methods.
-const API_POLL_MS = 50;
+const API_POLL_MS = 100;
 
 const MEDIA_TYPES: Record<string, MediaType> = {
   MUSIC_VIDEO_TYPE_ATV: "audio",
@@ -78,6 +78,8 @@ export class Player implements PagePlayer {
   #publisher: StatePublisher;
   /** Removes the media listeners attached to the current <video>. */
   #videoCleanup: (() => void) | undefined;
+  /** Coalesces the stream of volumechange events a slider drag produces. */
+  #volumeTimer: ReturnType<typeof setTimeout> | undefined;
   /** The core's appearance section (usePodcastParticipantAsArtist). */
   #options: Record<string, unknown>;
 
@@ -258,10 +260,15 @@ export class Player implements PagePlayer {
         this.#emitter.emit("timeUpdate", video.currentTime);
       },
       volumechange: () => {
-        const volume = this.#readVolume();
-        const muted = this.#api?.isMuted() ?? video.muted;
-        this.#publishNow({ volume, muted });
-        this.#emitter.emit("volumeChange", volume, muted);
+        // A drag fires many of these; the host only needs the settled value.
+        if (this.#volumeTimer !== undefined) return;
+        this.#volumeTimer = setTimeout(() => {
+          this.#volumeTimer = undefined;
+          const volume = this.#readVolume();
+          const muted = this.#api?.isMuted() ?? video.muted;
+          this.#publishNow({ volume, muted });
+          this.#emitter.emit("volumeChange", volume, muted);
+        }, 50);
       },
     });
     if (!video.paused) status("playing")();
@@ -271,6 +278,8 @@ export class Player implements PagePlayer {
   #observeVideoSwaps(api: YTPlayerApi) {
     let current = this.video();
     new MutationObserver(() => {
+      // The player chrome mutates constantly; only a detached element can be a swap.
+      if (current?.isConnected) return;
       const video = this.video();
       if (!video || video === current) return;
       const replaced = current !== null;

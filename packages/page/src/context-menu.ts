@@ -34,30 +34,44 @@ export class ContextMenuCustomizer {
   #observer: MutationObserver | undefined;
   #popups = new Map<MenuPopupElement, MutationObserver>();
 
-  constructor() {
-    this.#watchForPopups();
-  }
-
   /** The entry keys `config` hides: one `contextMenu<Entry>` switch per entry. */
   apply(config: Record<string, unknown>) {
     this.#hidden = CONTEXT_MENU_ENTRIES.filter((entry) => config[entry.configKey] === true).map((entry) => entry.key);
+    // With nothing hidden there is no reason to watch the page: the observer ran
+    // for the whole session even when every switch was off.
+    if (this.#hidden.length > 0) this.#watchForPopups();
+    else this.#stopWatching();
   }
 
   /** Popup elements are created once, so they are watched as they appear. */
   #watchForPopups() {
-    for (const popup of document.querySelectorAll<MenuPopupElement>("ytmusic-menu-popup-renderer")) this.#watchPopup(popup);
+    if (this.#observer) return;
+    const container = document.querySelector("ytmusic-popup-container");
+    for (const popup of (container ?? document).querySelectorAll<MenuPopupElement>("ytmusic-menu-popup-renderer")) {
+      this.#watchPopup(popup);
+    }
     this.#observer = new MutationObserver((mutations) => {
       for (const mutation of mutations) {
         for (const node of mutation.addedNodes) {
           if (node.nodeType !== Node.ELEMENT_NODE) continue;
           const element = node as Element;
-          if (element.matches("ytmusic-menu-popup-renderer")) this.#watchPopup(element as MenuPopupElement);
-          for (const popup of element.querySelectorAll<MenuPopupElement>("ytmusic-menu-popup-renderer")) this.#watchPopup(popup);
+          if (element.localName === "ytmusic-menu-popup-renderer") this.#watchPopup(element as MenuPopupElement);
+          else if (element.childElementCount > 0) {
+            for (const popup of element.querySelectorAll<MenuPopupElement>("ytmusic-menu-popup-renderer")) this.#watchPopup(popup);
+          }
         }
       }
     });
-    // The Document node: the runtime may run before its documentElement exists.
-    this.#observer.observe(document, { childList: true, subtree: true });
+    // The popup container holds every menu; watching the document was a page-wide
+    // observer for a single element type.
+    this.#observer.observe(container ?? document, { childList: true, subtree: true });
+  }
+
+  #stopWatching() {
+    this.#observer?.disconnect();
+    this.#observer = undefined;
+    for (const observer of this.#popups.values()) observer.disconnect();
+    this.#popups.clear();
   }
 
   #watchPopup(popup: MenuPopupElement) {
