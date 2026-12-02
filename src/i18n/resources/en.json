@@ -1298,7 +1298,9 @@
         "listen-together-kicked": "Removed from the Listen Together room: {{reason}}",
         "listen-together-kicked-default": "kicked by the host",
         "listen-together-host-changed": "{{name}} is now the Listen Together host",
-        "listen-together-restarting": "The Listen Together server is restarting in {{seconds}} s"
+        "listen-together-restarting": "The Listen Together server is restarting in {{seconds}} s",
+        "listen-together-join-timeout": "the host didn't approve in time",
+        "listen-together-join-failed": "Couldn't join the Listen Together room: {{reason}}"
       },
       "settings": {
         "displayName": {
