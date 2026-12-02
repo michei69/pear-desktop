@@ -56,7 +56,20 @@ export function Panel(props: PanelProps) {
   const mode = together.mode;
   return (
     <div class={closing ? "panel panel--closing" : "panel"} role="dialog" aria-label="Music Together">
-      {together.connecting ? (
+      {together.pendingApproval ? (
+        <div class="busy" role="status">
+          <span class="spinner" aria-hidden="true" />
+          {/* No timeout: the room keeps the request until the host decides. */}
+          <span>
+            {t("plugins.music-together.ui.pending-approval", "Waiting for the host of {{code}} to approve you…", {
+              code: together.pendingCode,
+            })}
+          </span>
+          <button type="button" class="button small" onClick={() => together.stop()}>
+            {t("plugins.music-together.ui.cancel", "Cancel")}
+          </button>
+        </div>
+      ) : together.connecting ? (
         <div class="busy" role="status">
           <span class="spinner" aria-hidden="true" />
           {/* PeerJS may take a while (or never answer); stopping drops the attempt. */}

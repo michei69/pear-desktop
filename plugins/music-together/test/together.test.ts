@@ -240,6 +240,21 @@ afterEach(async () => {
   vi.unstubAllGlobals();
 });
 
+/** A room whose join stays pending until the test approves it. */
+class PendingRoom extends FakeRoom {
+  #approve: (() => void) | undefined;
+
+  override joinRoom(code: string, username: string) {
+    return new Promise<RoomState>((resolve) => {
+      this.#approve = () => void super.joinRoom(code, username).then(resolve);
+    });
+  }
+
+  approve() {
+    this.#approve?.();
+  }
+}
+
 function environment(
   network: Network,
   id: string,
@@ -722,6 +737,25 @@ describe("Listen Together rooms", () => {
     expect(player.time).toBe(0);
     expect(room.published.length).toBeGreaterThanOrEqual(before);
     host.stop();
+  });
+
+  test("a room join stays pending until the host approves, with no timeout", async () => {
+    const room = new PendingRoom();
+    const guest = new Together(environment(new Network(), "guest-id", fakeQueue(), [], { room }));
+    const joining = guest.join("ROOM1234");
+    await settle();
+
+    expect(guest.pendingApproval).toBe(true);
+    expect(guest.pendingCode).toBe("ROOM1234");
+    // Still waiting, not failed; the UI shows the pending state.
+    expect(guest.mode).toBe("disconnected");
+
+    room.approve();
+    await expect(joining).resolves.toBe(true);
+    expect(guest.pendingApproval).toBe(false);
+    expect(guest.pendingCode).toBe("");
+    expect(guest.mode).toBe("guest");
+    guest.stop();
   });
 
   test("joining a code applies the room's track, queue and position", async () => {

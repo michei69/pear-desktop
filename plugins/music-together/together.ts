@@ -98,6 +98,8 @@ export class Together {
   room: RoomLike | undefined;
   /** Guests waiting for the host's decision in the room. */
   joinRequests: { userId: string; username: string }[] = [];
+  /** The room code a join is waiting on for the host's approval, empty otherwise. */
+  pendingCode = "";
   queue: Queue | undefined;
   permission: Permission;
   profiles: Record<string, Profile> = {};
@@ -152,6 +154,11 @@ export class Together {
 
   get isRoomHost() {
     return this.room?.isHost ?? false;
+  }
+
+  /** A room join is waiting for the host's decision (no timeout). */
+  get pendingApproval() {
+    return this.pendingCode !== "";
   }
 
   /**
@@ -503,13 +510,19 @@ export class Together {
 
       await withTimeout(room.connect(), CONNECT_TIMEOUT_MS);
       if (attempt !== this.#attempt) return this.#abandonRoom(room);
-      const state = await withTimeout(room.joinRoom(code, this.#displayName()), CONNECT_TIMEOUT_MS);
+      // Joining waits for the host's decision: Metrolist keeps the request
+      // pending, so there is no timeout here. Cancel with stop().
+      this.pendingCode = code;
+      this.#emit();
+      const state = await room.joinRoom(code, this.#displayName());
       if (attempt !== this.#attempt) return this.#abandonRoom(room);
       queue.setOwner(this.#profile(room.userId ?? "guest"));
       queue.initQueue();
       this.#applyRoomSnapshot(state);
       return true;
     } catch (error) {
+      // Cancel (or another attempt) stopped the room; that is not a failure.
+      if (attempt !== this.#attempt) return false;
       this.#env.log.warn("couldn't join the Listen Together room", error);
       const reason = error instanceof Error ? error.message.trim() : "";
       const detail = reason.includes("timed out")
@@ -523,6 +536,7 @@ export class Together {
           : this.#env.t("plugins.music-together.toast.join-failed", "Failed to join Music Together"),
       );
     } finally {
+      this.pendingCode = "";
       this.#end(attempt);
     }
   }
@@ -670,6 +684,7 @@ export class Together {
     const room = this.room;
     this.room = undefined;
     this.joinRequests = [];
+    this.pendingCode = "";
     this.#roomTracks = [];
     this.#roomRevision = 0;
     this.#lastRoomTrackKey = "";
