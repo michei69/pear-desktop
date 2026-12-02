@@ -214,6 +214,24 @@ describe("ListenTogetherRoom", () => {
     expect(room.state).toBe("disconnected");
   });
 
+  test("a host change moves the role and the member flags", async () => {
+    const { room, socket } = await connected();
+    const state = roomState();
+    state.users = [
+      { userId: "host-1", username: "Host", isHost: true, isConnected: true },
+      { userId: "guest-1", username: "Guest", isHost: false, isConnected: true },
+    ];
+    const joining = room.joinRoom("ABCDEFGH", "Guest");
+    await Promise.resolve();
+    socket.deliver(MESSAGE.JOIN_APPROVED, { roomCode: "ABCDEFGH", userId: "guest-1", sessionToken: "t2", state });
+    await joining;
+
+    socket.deliver(MESSAGE.HOST_CHANGED, { newHostId: "guest-1", newHostName: "Guest" });
+    expect(room.isHost).toBe(true);
+    expect(room.users.find((user) => user.userId === "guest-1")?.isHost).toBe(true);
+    expect(room.users.find((user) => user.userId === "host-1")?.isHost).toBe(false);
+  });
+
   test("a server error fails a pending join at once", async () => {
     const { room, socket } = await connected();
     const joining = room.joinRoom("ABCDEFGH", "Guest");

@@ -395,6 +395,16 @@ export class ListenTogetherRoom {
       case MESSAGE.HOST_CHANGED: {
         const changed = payload as PayloadMap["host_changed"];
         this.#host = changed.newHostId === this.#userId;
+        this.#users = this.#users.map((user) => ({ ...user, isHost: user.userId === changed.newHostId }));
+        if (!this.#users.some((user) => user.userId === changed.newHostId)) {
+          this.#users.push({
+            userId: changed.newHostId,
+            username: changed.newHostName,
+            isHost: true,
+            isConnected: true,
+          });
+        }
+        this.#emit("members", this.#users);
         this.#emit("hostChanged", changed.newHostId, changed.newHostName);
         return;
       }

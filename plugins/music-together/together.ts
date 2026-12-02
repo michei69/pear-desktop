@@ -159,6 +159,12 @@ export class Together {
   #roomWanted: { trackId: string; position: number; playing: boolean } | undefined;
   /** Patches installed while this window is a room guest. */
   #controlLock: (() => void)[] = [];
+  /** The host's queue listener, kept so a promotion/demotion can detach it. */
+  #hostListener: ((event: ConnectionEventUnion, conn?: DataConnection | null) => Promise<void>) | undefined;
+  #hostAttached: ConnectionLike | undefined;
+  /** A promotion's PeerJS start, cancellable by stop() or a newer promotion. */
+  #promotionToken = 0;
+  #promotionRunning = false;
   /** Bumped by unlock, so a late resolvePlayerApi() cannot re-lock an ended session. */
   #lockGeneration = 0;
   #roomWatch: (() => void) | undefined;
@@ -338,43 +344,7 @@ export class Together {
       queue.initQueue();
       queue.injection();
 
-      connection.onConnections((conn) => {
-        // Closing it ourselves (stop) reports once more; that's not news.
-        if (this.connection !== connection) return;
-        // No connection: PeerJS itself went away, so the session is over.
-        if (!conn) {
-          this.#env.toast(this.#env.t("plugins.music-together.toast.disconnected", "Music Together disconnected"));
-          return this.stop();
-        }
-        // One guest going away: the session stays, only that peer leaves.
-        if (!conn.open) {
-          this.#env.toast(
-            this.#env.t("plugins.music-together.toast.user-disconnected", "{{name}} left Music Together", {
-              name: this.profiles[conn.peer]?.name,
-            }),
-          );
-          this.#putProfile(conn.peer, undefined);
-        }
-      });
-
-      const listener = async (event: ConnectionEventUnion, conn?: DataConnection | null) => {
-        this.#gate.hold();
-        try {
-          await this.#onHostEvent(event, conn ?? null, listener);
-          if (event.after) {
-            const now = event.after.shift();
-            if (now) {
-              now.after = event.after;
-              await listener(now, conn);
-            }
-          }
-        } finally {
-          this.#gate.release();
-        }
-      };
-      connection.on(listener);
-      queue.on(listener);
-      this.#startSync();
+      this.#attachHost(connection, queue);
       // Best effort: the PeerJS session must not wait for (or fail with) metroserver.
       void this.#hostRoom();
       return true;
@@ -383,6 +353,137 @@ export class Together {
     }
   }
 
+  /** Wires a claimed host connection to the queue, player and peers. */
+  #attachHost(connection: ConnectionLike, queue: Queue) {
+    if (this.#hostAttached === connection) return;
+    this.#hostAttached = connection;
+    connection.onConnections((conn) => this.#watchPeer(connection, conn));
+    const listener = this.#makeHostListener();
+    this.#hostListener = listener;
+    connection.on(listener);
+    queue.on(listener);
+    this.#startSync();
+  }
+
+  /** The host's event loop: queue edits and peer events, serialized through the gate. */
+  #makeHostListener() {
+    const listener = async (event: ConnectionEventUnion, conn?: DataConnection | null) => {
+      this.#gate.hold();
+      try {
+        await this.#onHostEvent(event, conn ?? null, listener);
+        if (event.after) {
+          const now = event.after.shift();
+          if (now) {
+            now.after = event.after;
+            await listener(now, conn);
+          }
+        }
+      } finally {
+        this.#gate.release();
+      }
+    };
+    return listener;
+  }
+
+  /** Drops the PeerJS host when the room promotes someone else. The room stays. */
+  #stopPeerHost() {
+    this.#promotionToken += 1;
+    this.#promotionRunning = false;
+    const connection = this.connection;
+    this.connection = undefined;
+    this.#hostAttached = undefined;
+    if (this.#hostListener) this.queue?.off(this.#hostListener);
+    this.#hostListener = undefined;
+    connection?.disconnect();
+    for (const rollback of this.#rollback.splice(0)) rollback();
+    if (this.queue) {
+      const me = this.profileFor(this.room?.userId ?? "guest") ?? this.#profile(this.room?.userId ?? "guest");
+      this.queue.setOwner(me);
+      this.queue.syncQueueOwner();
+    }
+    this.profiles = {};
+    this.#emit();
+  }
+
+  #watchPeer(connection: ConnectionLike, conn?: DataConnection | null) {
+    // Closing it ourselves (stop) reports once more; that's not news.
+    if (this.connection !== connection) return;
+    // No connection: PeerJS itself went away, so the session is over.
+    if (!conn) {
+      this.#env.toast(this.#env.t("plugins.music-together.toast.disconnected", "Music Together disconnected"));
+      return this.stop();
+    }
+    // One guest going away: the session stays, only that peer leaves.
+    if (!conn.open) {
+      this.#env.toast(
+        this.#env.t("plugins.music-together.toast.user-disconnected", "{{name}} left Music Together", {
+          name: this.profiles[conn.peer]?.name,
+        }),
+      );
+      this.#putProfile(conn.peer, undefined);
+    }
+  }
+
+  /**
+   * Starts a PeerJS host beside the room when the metroserver promotes this
+   * window. A room-only guest has no PeerJS id, so become a real host too.
+   */
+  async #hostPeerAfterPromotion(room: RoomLike) {
+    if (this.#promotionRunning || this.connection?.mode === "host") return;
+    this.#promotionRunning = true;
+    const token = ++this.#promotionToken;
+    try {
+      // A stale guest connection (if any) must not coexist with hosting.
+      this.connection?.disconnect();
+      this.connection = undefined;
+      const connection = this.#env.createConnection();
+      this.connection = connection;
+      const ready = await withTimeout(connection.waitForReady(), CONNECT_TIMEOUT_MS).catch(() => null);
+      if (token !== this.#promotionToken || this.room !== room || !room.isHost) {
+        this.#abandon(connection);
+        return;
+      }
+      if (!ready) {
+        connection.disconnect();
+        if (this.connection === connection) this.connection = undefined;
+        this.#env.toast(
+          this.#env.t(
+            "plugins.music-together.toast.host-peer-failed",
+            "Couldn't start Music Together hosting; the Listen Together room still works",
+          ),
+        );
+        this.#emit();
+        return;
+      }
+      const queue = this.queue ?? this.#makeQueue();
+      if (!queue) {
+        connection.disconnect();
+        if (this.connection === connection) this.connection = undefined;
+        this.#emit();
+        return;
+      }
+      this.queue = queue;
+      connection.markHost();
+      this.profiles = {};
+      const me = this.#profile(connection.id);
+      this.#putProfile(connection.id, me);
+      queue.setOwner(me);
+      queue.setVideoList(queue.videoDataFromQueue(), false);
+      queue.syncQueueOwner();
+      queue.initQueue();
+      queue.injection();
+      this.#attachHost(connection, queue);
+      this.#publishRoomTrack(true);
+      this.#publishRoomQueue(true);
+      this.#publishRoomVolume(undefined, true);
+      this.#emit();
+    } catch (error) {
+      this.#env.log.warn("couldn't start hosting after becoming the room host", error);
+      this.#stopPeerHost();
+    } finally {
+      if (token === this.#promotionToken) this.#promotionRunning = false;
+    }
+  }
   /** Starts a host or join attempt, ending whatever session or attempt came before. */
   #begin() {
     if (this.connection || this.room) this.stop();
@@ -724,7 +825,11 @@ export class Together {
           this.queue?.setReorderLocked(false);
           this.#publishRoomTrack(true);
           this.#publishRoomQueue(true);
+          this.#publishRoomVolume(undefined, true);
+          // A room-only guest has no PeerJS session; become a real host too.
+          void this.#hostPeerAfterPromotion(room);
         } else {
+          this.#stopPeerHost();
           void this.#lockControls();
           this.queue?.setReorderLocked(true);
         }
@@ -1469,6 +1574,10 @@ export class Together {
   stop() {
     this.#attempt++;
     this.connecting = false;
+    this.#promotionToken += 1;
+    this.#promotionRunning = false;
+    this.#hostAttached = undefined;
+    this.#hostListener = undefined;
     this.#stopRoom();
     const connection = this.connection;
     this.connection = undefined;

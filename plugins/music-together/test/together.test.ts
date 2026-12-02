@@ -891,6 +891,33 @@ describe("Listen Together rooms", () => {
     guest.stop();
   });
 
+  test("becoming the room host also starts a PeerJS session", async () => {
+    const network = new Network();
+    const room = new FakeRoom();
+    const guest = new Together(environment(network, "guest-id", fakeQueue(), [], { room }));
+    await guest.join("ROOM1234");
+    await settle();
+    expect(guest.id).toBe("");
+
+    room.isHost = true;
+    room.emit("hostChanged", "room-guest", "Room Guest");
+    await settle();
+
+    expect(guest.room).toBe(room);
+    expect(guest.roomCode).toBe("ROOM1234");
+    expect(guest.id).toBe("guest-id");
+    expect(guest.connection?.mode).toBe("host");
+
+    // Losing the room host again drops the PeerJS host but keeps the room.
+    room.isHost = false;
+    room.emit("hostChanged", "other-host", "Other Host");
+    await settle();
+    expect(guest.connection).toBeUndefined();
+    expect(guest.id).toBe("");
+    expect(guest.roomCode).toBe("ROOM1234");
+    guest.stop();
+  });
+
   test("queue owners from a room resolve to the member's name", async () => {
     const room = new FakeRoom();
     room.joinState = {
