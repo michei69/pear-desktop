@@ -29,7 +29,9 @@ export interface ShareUrlOptions {
 
 /** Rewrites the share dialog's URL input, if it is open. Returns whether it changed. */
 export function rewriteShareUrlInput(root: Document, options: ShareUrlOptions) {
-  const input = root.querySelector<HTMLInputElement>("#share-url");
+  // getElementById is a hash lookup; the old querySelector ran a selector match on
+  // every mutation batch in the page.
+  const input = root.getElementById("share-url") as HTMLInputElement | null;
   if (!input) return false;
 
   let canonicalUrl = input.value;

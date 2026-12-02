@@ -13,28 +13,36 @@ const TRAY_ICONS = {
 };
 const YTM_TRAY_ICONS = { playing: embed("tray-ytm.png"), paused: embed("tray-paused-ytm.png") };
 
-function bitmap(base64: string, size: number): Buffer {
+// Decoding and resizing a PNG is not free, and the tray rebuilds its artwork on
+// every play/pause; one bitmap per source and size is enough.
+const bitmaps = new Map<string, Buffer>();
+
+function bitmap(base64: string, size: number, key: string): Buffer {
+  const cached = bitmaps.get(`${key}:${size}`);
+  if (cached) return cached;
   const image = nativeImage.createFromBuffer(Buffer.from(base64, "base64"));
-  return image.resize({ width: size, height: size, quality: "best" }).toBitmap();
+  const pixels = image.resize({ width: size, height: size, quality: "best" }).toBitmap();
+  bitmaps.set(`${key}:${size}`, pixels);
+  return pixels;
 }
 
 /** The app icon as a bitmap: `nativeImage.createFromBitmap(pearIconBitmap(32), { width: 32, height: 32 })`. */
 export function pearIconBitmap(size: number): Buffer {
-  return bitmap(APP_ICON, size);
+  return bitmap(APP_ICON, size, "pear");
 }
 
 /** Music's app icon, for `appearance.useYtmIcons`. */
 export function ytmIconBitmap(size: number): Buffer {
-  return bitmap(YTM_APP_ICON, size);
+  return bitmap(YTM_APP_ICON, size, "ytm");
 }
 
 /** The tray icon, in its own colors or white for dark or tinted menu bars (the macOS default). */
 export function trayIconBitmap(size: number, paused = false, white = process.platform === "darwin"): Buffer {
   const icons = paused ? TRAY_ICONS.paused : TRAY_ICONS.playing;
-  return bitmap(white ? icons.white : icons.colored, size);
+  return bitmap(white ? icons.white : icons.colored, size, `tray:${paused ? "paused" : "playing"}:${white ? "white" : "color"}`);
 }
 
 /** Music's tray icon, for `appearance.useYtmIcons`. */
 export function ytmTrayIconBitmap(size: number, paused = false): Buffer {
-  return bitmap(paused ? YTM_TRAY_ICONS.paused : YTM_TRAY_ICONS.playing, size);
+  return bitmap(paused ? YTM_TRAY_ICONS.paused : YTM_TRAY_ICONS.playing, size, `ytm-tray:${paused ? "paused" : "playing"}`);
 }

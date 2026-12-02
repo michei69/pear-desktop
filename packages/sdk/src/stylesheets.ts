@@ -14,7 +14,8 @@ let themeSheets: readonly CSSStyleSheet[] = [];
 
 /** Adopts `sheet` into the document, before the theme sheets. */
 export function adoptSheet(sheet: CSSStyleSheet) {
-  const others = document.adoptedStyleSheets.filter((s) => !themeSheets.includes(s));
+  const themes = new Set(themeSheets);
+  const others = document.adoptedStyleSheets.filter((s) => !themes.has(s));
   document.adoptedStyleSheets = [...others, sheet, ...themeSheets];
 }
 
@@ -26,7 +27,8 @@ export function dropSheets(sheets: Iterable<CSSStyleSheet>) {
 
 /** Replaces the trailing theme sheets, in cascade order. */
 export function setThemeSheets(sheets: readonly CSSStyleSheet[]) {
-  const others = document.adoptedStyleSheets.filter((s) => !themeSheets.includes(s));
+  const previous = new Set(themeSheets);
+  const others = document.adoptedStyleSheets.filter((s) => !previous.has(s));
   themeSheets = sheets;
   document.adoptedStyleSheets = [...others, ...sheets];
 }

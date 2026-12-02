@@ -21,7 +21,12 @@ export function interpolate(text: string, vars: Vars | undefined): string {
 const COMMON_VARS: Vars = { applicationName: YTM_NAME };
 
 export function translator(strings: Strings): Translate {
-  return (key, fallback, vars) => interpolate(strings[key] || fallback || key, { ...COMMON_VARS, ...vars });
+  return (key, fallback, vars) => {
+    const text = strings[key] || fallback || key;
+    // Most strings carry no placeholder; skip the spread and the regex then.
+    if (vars) return interpolate(text, { ...COMMON_VARS, ...vars });
+    return text.includes("{{") ? interpolate(text, COMMON_VARS) : text;
+  };
 }
 
 /** `{ a: { b: "x" } }` → `{ "a.b": "x" }`. */

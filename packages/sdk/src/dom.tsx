@@ -38,6 +38,7 @@ export function isolateKeys(element: EventTarget, signal: AbortSignal) {
 /** Elements kept in the page, with where each one goes; one document observer serves them all. */
 const mounted = new Map<Element, (element: Element) => void>();
 let stopWatching: (() => void) | undefined;
+let placeQueued = false;
 
 function placeDetached() {
   for (const [element, place] of mounted) {
@@ -51,12 +52,24 @@ function placeDetached() {
   }
 }
 
+/** One placement pass per animation frame, however many mutations the page produced. */
+function schedulePlace() {
+  if (placeQueued) return;
+  placeQueued = true;
+  const run = () => {
+    placeQueued = false;
+    placeDetached();
+  };
+  if (typeof requestAnimationFrame === "function") requestAnimationFrame(run);
+  else setTimeout(run, 0);
+}
+
 /** Calls `place` whenever `element` is detached (now, and on any later DOM change). Returns a stop function. */
 export function keepMounted(element: Element, place: (element: Element) => void): () => void {
   mounted.set(element, place);
   if (!element.isConnected) place(element);
   // YTM may re-render or replace whole parts of the page, so watch the document.
-  stopWatching ??= observe(document, { childList: true, subtree: true }, placeDetached);
+  stopWatching ??= observe(document, { childList: true, subtree: true }, schedulePlace);
   return () => {
     if (mounted.get(element) === place) mounted.delete(element);
     if (mounted.size === 0) {
@@ -352,11 +365,15 @@ function scrollsInside(event: WheelEvent, boundary: Element) {
   const delta = vertical ? event.deltaY : event.deltaX;
   for (const target of event.composedPath()) {
     if (!(target instanceof HTMLElement)) break;
-    const style = getComputedStyle(target);
-    if (/auto|scroll/.test(vertical ? style.overflowY : style.overflowX)) {
+    // Cheap check first: resolving styles for every ancestor of every wheel
+    // event is the expensive part, and most elements do not scroll.
+    const room = vertical ? target.scrollHeight - target.clientHeight : target.scrollWidth - target.clientWidth;
+    if (room > 1) {
       const position = vertical ? target.scrollTop : target.scrollLeft;
-      const room = vertical ? target.scrollHeight - target.clientHeight : target.scrollWidth - target.clientWidth;
-      if (delta < 0 ? position > 0 : position < room - 1) return true;
+      if (delta < 0 ? position > 0 : position < room - 1) {
+        const overflow = vertical ? getComputedStyle(target).overflowY : getComputedStyle(target).overflowX;
+        if (/auto|scroll/.test(overflow)) return true;
+      }
     }
     if (target === boundary) break;
   }
