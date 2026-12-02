@@ -117,16 +117,29 @@ export function mountTogether(ctx: Ctx) {
   const placeLauncher = () => {
     const right = ctx.$("nav_bar.right");
     if (!right) return;
+    // The navigation plugin mounts asynchronously; once it is there, sit right
+    // after it. Waiting only for the first placement left the button after the
+    // avatar when the arrows arrived later.
     const navigation = right.querySelector(".pear-navigation");
     if (navigation) {
-      navigation.after(launcher.host);
+      if (navigation.nextElementSibling !== launcher.host) navigation.after(launcher.host);
       return;
     }
-    const last = right.lastElementChild;
-    if (last) last.before(launcher.host);
-    else right.append(launcher.host);
+    // No navigation: sit before the last visible control (the avatar or the
+    // sign-in link). trailing dom-if placeholders are hidden, so lastElementChild
+    // would put the button after the avatar.
+    const last = Array.from(right.children)
+      .filter((child) => child !== launcher.host && (child as HTMLElement).getClientRects().length > 0)
+      .at(-1);
+    if (last) {
+      if (last.previousElementSibling !== launcher.host) last.before(launcher.host);
+    } else {
+      right.append(launcher.host);
+    }
   };
   ctx.mount(launcher.host, placeLauncher);
+  // Re-place when YTM or the navigation plugin adds or replaces right-content's children.
+  ctx.observe("nav_bar.right", { childList: true, subtree: true }, placeLauncher);
   draw();
 
   void ctx.player
