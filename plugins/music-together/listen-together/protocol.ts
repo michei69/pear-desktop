@@ -515,29 +515,29 @@ function encodePlaybackAction(payload: PlaybackActionPayload) {
 }
 
 function decodePlaybackAction(fields: Fields): PlaybackActionPayload {
+  // position, queue and volume are meaningful at zero/empty: a paused seek to
+  // 0, an empty queue replacement and muting all travel as protobuf defaults.
+  // Keeping them absent here would make the guest keep its previous state.
   const action: PlaybackActionPayload = {
     action: fields.string(1),
+    position: fields.long(3),
+    queue: fields.repeated(6).map(decodeTrack),
+    volume: fields.float(8),
     revision: fields.long(10),
     replaceQueue: fields.bool(12),
     hostSequence: fields.long(14),
   };
   const trackId = fields.optionalString(2);
-  const position = fields.long(3);
   const info = fields.nested(4);
   const insertNext = fields.bool(5);
-  const queue = fields.repeated(6).map(decodeTrack);
   const queueTitle = fields.optionalString(7);
-  const volume = fields.float(8);
   const serverTime = fields.long(9);
   const capturedAtServerTime = fields.long(11);
   const originUserId = fields.optionalString(13);
   if (trackId !== undefined) action.trackId = trackId;
-  if (position) action.position = position;
   if (info) action.trackInfo = decodeTrack(info);
   if (insertNext) action.insertNext = true;
-  if (queue.length) action.queue = queue;
   if (queueTitle !== undefined) action.queueTitle = queueTitle;
-  if (volume) action.volume = volume;
   if (serverTime) action.serverTime = serverTime;
   if (capturedAtServerTime) action.capturedAtServerTime = capturedAtServerTime;
   if (originUserId !== undefined) action.originUserId = originUserId;

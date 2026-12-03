@@ -77,7 +77,28 @@ describe("Listen Together protocol", () => {
 
   test("zero and absent fields decode to the server-side defaults", () => {
     const minimal: PlaybackActionPayload = { action: "play" };
-    expect(roundTrip(MESSAGE.PLAYBACK_ACTION, minimal)).toMatchObject({ action: "play", revision: 0, replaceQueue: false });
+    expect(roundTrip(MESSAGE.PLAYBACK_ACTION, minimal)).toMatchObject({
+      action: "play",
+      revision: 0,
+      replaceQueue: false,
+      position: 0,
+      queue: [],
+      volume: 1,
+    });
+    // Zero and empty are real values, not "absent": muted volume, position 0
+    // and an empty queue replacement all have to survive the codec.
+    expect(roundTrip(MESSAGE.PLAYBACK_ACTION, { action: "set_volume", volume: 0 })).toMatchObject({
+      action: "set_volume",
+      volume: 0,
+    });
+    expect(roundTrip(MESSAGE.PLAYBACK_ACTION, { action: "sync_queue", queue: [] })).toMatchObject({
+      action: "sync_queue",
+      queue: [],
+    });
+    expect(roundTrip(MESSAGE.PLAYBACK_ACTION, { action: "change_track", trackInfo: track("a") })).toMatchObject({
+      position: 0,
+      queue: [],
+    });
     const state: SyncStatePayload = { isPlaying: false, position: 0, lastUpdate: 0 };
     expect(roundTrip(MESSAGE.SYNC_STATE, state)).toMatchObject({ currentTrack: null, isPlaying: false, position: 0 });
   });

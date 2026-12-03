@@ -1,6 +1,12 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { decodeMessage, encodeMessage, MESSAGE, type MessageType, type RoomState } from "../listen-together/protocol.ts";
-import { ListenTogetherRoom, type RoomEvents, type WebSocketLike } from "../listen-together/room.ts";
+import {
+  isAllowedListenTogetherServerUrl,
+  ListenTogetherRoom,
+  type GuestPlaybackSnapshot,
+  type RoomEvents,
+  type WebSocketLike,
+} from "../listen-together/room.ts";
 
 const SERVER_CAPS = { supportsProtobuf: true, supportsCompression: false, serverVersion: "1", features: [], canHost: true };
 
@@ -58,22 +64,33 @@ class FakeSocket implements WebSocketLike {
   }
 }
 
-function harness() {
+function harness(options: { pingIntervalMs?: number; guestPlayback?: () => GuestPlaybackSnapshot | undefined } = {}) {
   const sockets: FakeSocket[] = [];
-  const seen: { joinRequests: unknown[]; playback: unknown[]; sync: unknown[]; states: string[]; members: unknown[]; rejected: string[] } =
-    {
-      joinRequests: [],
-      playback: [],
-      sync: [],
-      states: [],
-      members: [],
-      rejected: [],
-    };
+  const seen: {
+    joinRequests: unknown[];
+    playback: unknown[];
+    sync: unknown[];
+    states: string[];
+    members: unknown[];
+    rejected: string[];
+    closed: string[];
+    drift: unknown[];
+  } = {
+    joinRequests: [],
+    playback: [],
+    sync: [],
+    states: [],
+    members: [],
+    rejected: [],
+    closed: [],
+    drift: [],
+  };
   const room = new ListenTogetherRoom({
     serverUrl: "wss://test.invalid/ws",
     clientVersion: "4.0.0",
-    pingIntervalMs: 0,
+    pingIntervalMs: options.pingIntervalMs ?? 0,
     reconnectBaseMs: 1,
+    ...(options.guestPlayback ? { guestPlayback: options.guestPlayback } : {}),
     createSocket: () => {
       const socket = new FakeSocket();
       sockets.push(socket);
@@ -86,6 +103,8 @@ function harness() {
       sync: (state) => seen.sync.push(state),
       members: (users) => seen.members.push(users),
       joinRejected: (reason) => seen.rejected.push(reason),
+      closed: (reason) => seen.closed.push(reason),
+      drift: (sample) => seen.drift.push(sample),
     } satisfies Partial<RoomEvents>,
   });
   return { room, sockets, seen };
@@ -247,5 +266,102 @@ describe("ListenTogetherRoom", () => {
     socket.deliver(MESSAGE.JOIN_REJECTED, { reason: "blocked_by_host" });
     await expect(joining).rejects.toThrow("blocked_by_host");
     expect(seen.rejected).toEqual(["blocked_by_host"]);
+  });
+
+  test("a terminal server error closes the room and clears its session", async () => {
+    const { room, socket, seen } = await connected();
+    const state = roomState();
+    const joining = room.joinRoom("ABCDEFGH", "Guest");
+    await Promise.resolve();
+    socket.deliver(MESSAGE.JOIN_APPROVED, { roomCode: "ABCDEFGH", userId: "u2", sessionToken: "t2", state });
+    await joining;
+
+    socket.deliver(MESSAGE.ERROR, { code: "session_not_found", message: "Session not found" });
+    expect(seen.closed).toEqual(["Session not found"]);
+    expect(room.state).toBe("disconnected");
+    expect(room.roomCode).toBeUndefined();
+  });
+
+  test("a rate-limited sync is retried after a second", async () => {
+    vi.useFakeTimers();
+    const { room, socket } = await connected();
+    const joining = room.joinRoom("ABCDEFGH", "Guest");
+    await Promise.resolve();
+    socket.deliver(MESSAGE.JOIN_APPROVED, { roomCode: "ABCDEFGH", userId: "u2", sessionToken: "t2", state: roomState() });
+    await joining;
+
+    room.requestSync();
+    expect(socket.last()).toMatchObject({ type: MESSAGE.REQUEST_SYNC });
+    socket.deliver(MESSAGE.ERROR, { code: "sync_rate_limited", message: "Retry after 1000 ms" });
+    await vi.advanceTimersByTimeAsync(1_100);
+    expect(socket.last()).toMatchObject({ type: MESSAGE.REQUEST_SYNC });
+  });
+
+  test("guest pings carry the desync canary and drift report", async () => {
+    vi.useFakeTimers();
+    const guestPlayback = (): GuestPlaybackSnapshot => ({
+      trackId: "a",
+      queue: [{ id: "b", title: "B", artist: "Y", duration: 1 }],
+      isPlaying: true,
+      positionMs: 1_000,
+      settled: true,
+    });
+    const { room, sockets, seen } = harness({ pingIntervalMs: 1_000, guestPlayback });
+    const opening = room.connect();
+    const socket = sockets[0]!;
+    socket.open();
+    socket.deliver(MESSAGE.SERVER_CAPABILITIES, {
+      ...SERVER_CAPS,
+      features: ["request_id", "drift_report", "desync_canary"],
+    });
+    await opening;
+
+    // Before joining there is no room to hash or report a position for.
+    const firstPing = socket.last() as { type: string; payload: any };
+    expect(firstPing).toMatchObject({ type: MESSAGE.PING, payload: { hasStateHash: false } });
+    socket.deliver(MESSAGE.PONG, {
+      clientTime: firstPing.payload.clientTime,
+      serverReceiveTime: firstPing.payload.clientTime + 1,
+      serverSendTime: firstPing.payload.clientTime + 2,
+      sequence: firstPing.payload.sequence,
+      driftValid: false,
+      driftMs: 0,
+      stateMismatch: false,
+    });
+
+    const state = roomState();
+    state.currentTrack = { id: "a", title: "A", artist: "X", duration: 1 };
+    state.queue = [{ id: "b", title: "B", artist: "Y", duration: 1 }];
+    const joining = room.joinRoom("ABCDEFGH", "Guest");
+    await Promise.resolve();
+    socket.deliver(MESSAGE.JOIN_APPROVED, { roomCode: "ABCDEFGH", userId: "u2", sessionToken: "t2", state });
+    await joining;
+
+    await vi.advanceTimersByTimeAsync(1_000);
+    const ping = socket.last() as { type: string; payload: any };
+    expect(ping).toMatchObject({
+      type: MESSAGE.PING,
+      payload: { hasStateHash: true, hasPosition: true, trackId: "a", position: 1_000 },
+    });
+
+    socket.deliver(MESSAGE.PONG, {
+      clientTime: ping.payload.clientTime,
+      serverReceiveTime: ping.payload.clientTime + 1,
+      serverSendTime: ping.payload.clientTime + 2,
+      sequence: ping.payload.sequence,
+      driftValid: true,
+      driftMs: -50,
+      stateMismatch: false,
+    });
+    expect(seen.drift).toEqual([{ positionMs: 1_000, capturedAtServerTime: ping.payload.positionCapturedAtServerTime, driftMs: -50 }]);
+  });
+
+  test("only secure server URLs are accepted", () => {
+    expect(isAllowedListenTogetherServerUrl("wss://metroserverx.meowery.eu/ws")).toBe(true);
+    expect(isAllowedListenTogetherServerUrl("wss://host:443/ws")).toBe(true);
+    expect(isAllowedListenTogetherServerUrl("ws://host/ws")).toBe(false);
+    expect(isAllowedListenTogetherServerUrl("https://host/ws")).toBe(false);
+    expect(isAllowedListenTogetherServerUrl("wss://host:99999/ws")).toBe(false);
+    expect(isAllowedListenTogetherServerUrl("not a url")).toBe(false);
   });
 });

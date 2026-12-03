@@ -3,6 +3,7 @@ import {
   guestEvent,
   hostAction,
   playbackAction,
+  publishableQueue,
   queueAction,
   queueTracks,
   roomQueue,
@@ -35,7 +36,7 @@ describe("listen together mapping", () => {
   });
 
   test("host publications replace the queue and carry the timeline", () => {
-    expect(queueAction([trackInfo(current)], "Q")).toMatchObject({ action: "sync_queue", replaceQueue: true, queueTitle: "Q" });
+    expect(queueAction([trackInfo(current)], "Q")).toMatchObject({ action: "sync_queue", queueTitle: "Q" });
     expect(playbackAction(trackInfo(current), 42000, 3, [trackInfo(next)])).toMatchObject({
       action: "change_track",
       trackId: "a",
@@ -45,6 +46,14 @@ describe("listen together mapping", () => {
       queue: [trackInfo(next)],
       replaceQueue: true,
     });
+  });
+
+  test("the published queue stays inside metroserver's limits", () => {
+    const many = Array.from({ length: 1_001 }, (_, index) => trackInfo({ ...current, videoId: `id${index}` }));
+    expect(publishableQueue(many)).toHaveLength(1_000);
+    const heavy = Array.from({ length: 3 }, (_, index) => trackInfo({ ...current, videoId: `big${index}`, title: "t".repeat(100_000) }));
+    // 200 KiB is the server's byte limit; tracks past it are not published.
+    expect(publishableQueue(heavy)).toHaveLength(2);
   });
 
   test("guest actions become the host's own events", () => {

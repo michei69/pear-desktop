@@ -49,13 +49,44 @@ export function upcomingTracks(tracks: readonly CurrentTrack[], currentVideoId: 
   return tracks.slice(index + 1).map(trackInfo);
 }
 
+/** metroserver's queue limits; the same estimate Metrolist uses before publishing. */
+const MAX_PUBLISHED_QUEUE_TRACKS = 1_000;
+const MAX_PUBLISHED_QUEUE_BYTES = 200 * 1024;
+const encoder = new TextEncoder();
+
+/**
+ * Keeps a published queue inside the server's limits. Tracks past the limit
+ * stay in the host's local queue; the server rejects (or truncates) them.
+ */
+export function publishableQueue(tracks: readonly TrackInfo[]): TrackInfo[] {
+  let bytes = 0;
+  const kept: TrackInfo[] = [];
+  for (const track of tracks.slice(0, MAX_PUBLISHED_QUEUE_TRACKS)) {
+    bytes +=
+      32 +
+      [track.id, track.title, track.artist, track.album, track.thumbnail, track.suggestedBy].reduce(
+        (sum, value) => sum + (value ? encoder.encode(value).length : 0),
+        0,
+      );
+    if (bytes > MAX_PUBLISHED_QUEUE_BYTES) break;
+    kept.push(track);
+  }
+  return kept;
+}
+
 /** Host -> room: a full queue replacement, including an empty one. */
 export function queueAction(tracks: readonly TrackInfo[], queueTitle?: string) {
-  return { action: "sync_queue", queue: [...tracks], replaceQueue: true, ...(queueTitle ? { queueTitle } : {}) };
+  return { action: "sync_queue", queue: [...tracks], ...(queueTitle ? { queueTitle } : {}) };
 }
 
 /** Host -> room: the current track, timeline and upcoming queue. */
-export function playbackAction(track: TrackInfo, positionMs: number, revision: number, queue?: readonly TrackInfo[]) {
+export function playbackAction(
+  track: TrackInfo,
+  positionMs: number,
+  revision: number,
+  queue?: readonly TrackInfo[],
+  capturedAtServerTime?: number,
+) {
   return {
     action: "change_track",
     trackId: track.id,
@@ -63,6 +94,7 @@ export function playbackAction(track: TrackInfo, positionMs: number, revision: n
     position: Math.max(0, Math.round(positionMs)),
     revision,
     ...(queue ? { queue: [...queue], replaceQueue: true } : {}),
+    ...(capturedAtServerTime !== undefined ? { capturedAtServerTime } : {}),
   };
 }
 

@@ -7,7 +7,7 @@ import { render } from "preact";
 import { type AppElement, fetchAccount } from "../account.ts";
 import { Connection } from "../connection.ts";
 import { parseIceServers } from "../ice.ts";
-import { CLIENT_VERSION, DEFAULT_SERVER_URL, ListenTogetherRoom } from "../listen-together/room.ts";
+import { CLIENT_VERSION, DEFAULT_SERVER_URL, isAllowedListenTogetherServerUrl, ListenTogetherRoom } from "../listen-together/room.ts";
 import type { QueueElement } from "../queue.ts";
 import type { schema } from "../schema.ts";
 import { Together } from "../together.ts";
@@ -33,12 +33,15 @@ export function mountTogether(ctx: Ctx) {
   const together = new Together({
     // Read at host/join time, so a changed server list applies to the next session.
     createConnection: () => new Connection(ctx.log, parseIceServers(ctx.config.iceServers)),
-    createRoom: (events) =>
-      new ListenTogetherRoom({
-        serverUrl: ctx.config.listenTogetherServer.trim() || DEFAULT_SERVER_URL,
+    createRoom: (events, guestPlayback) => {
+      const configured = ctx.config.listenTogetherServer.trim();
+      return new ListenTogetherRoom({
+        serverUrl: isAllowedListenTogetherServerUrl(configured) ? configured : DEFAULT_SERVER_URL,
         clientVersion: CLIENT_VERSION,
         events,
-      }),
+        ...(guestPlayback ? { guestPlayback } : {}),
+      });
+    },
     queueElement: () => ctx.$<QueueElement>("queue"),
     player: () => ctx.player.api as YTPlayerApi | null,
     toast: (message) => ctx.toast(message),
