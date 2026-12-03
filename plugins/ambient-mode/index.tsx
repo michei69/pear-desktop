@@ -103,6 +103,7 @@ const schema = {
       label: "Theme",
       description: "Tone mixed over the ambilight to keep the page readable.",
       group: "Ambilight",
+      visibleWhen: { style: "ambilight" },
     },
   ),
   dimming: config.number(0, {
@@ -155,6 +156,7 @@ const schema = {
       label: "Synchronization",
       description: "Decoded: one timer. Display: the screen refresh. Video: the video's own frame callbacks.",
       group: "Ambilight",
+      visibleWhen: { style: "ambilight" },
     },
   ),
   energySaver: config.bool(false, {
@@ -380,7 +382,7 @@ const ambientConfig = (ctx: Ctx): AmbientLightConfig => {
   const { config } = ctx;
   // performance.visualQuality caps both renderers, not only the video glow; a
   // smaller frame and fewer samples are what make the blur cheap.
-  const limited = ctx.core?.("performance").visualQuality === true;
+  const limited = ctx.core("performance").visualQuality === true;
   return {
     quality: limited ? Math.min(config.quality, 25) : config.quality,
     fps: limited ? Math.min(config.buffer, 15) : config.buffer,
@@ -454,7 +456,7 @@ function mountVideo(ctx: Ctx, wanted: { kind: GlowKind; source: string }): Glow 
 
   const resize = () => {
     // performance.visualQuality: a smaller sample is cheaper to blur and blit.
-    const width = ctx.core?.("performance").visualQuality ? Math.min(ctx.config.quality, 25) : ctx.config.quality;
+    const width = ctx.core("performance").visualQuality ? Math.min(ctx.config.quality, 25) : ctx.config.quality;
     const aspect = video.videoHeight && video.videoWidth ? video.videoHeight / video.videoWidth : DEFAULT_ASPECT;
     canvas.width = width;
     canvas.height = Math.max(1, Math.round(width * aspect));
@@ -466,7 +468,7 @@ function mountVideo(ctx: Ctx, wanted: { kind: GlowKind; source: string }): Glow 
   const run = () => {
     ctx.clearInterval(timer);
     const active = !video.paused && !video.ended && ctx.isWindowVisible();
-    const buffer = ctx.core?.("performance").visualQuality ? Math.min(ctx.config.buffer, 15) : ctx.config.buffer;
+    const buffer = ctx.core("performance").visualQuality ? Math.min(ctx.config.buffer, 15) : ctx.config.buffer;
     timer = active ? ctx.setInterval(draw, Math.max(1, Math.ceil(1000 / buffer))) : undefined;
   };
 

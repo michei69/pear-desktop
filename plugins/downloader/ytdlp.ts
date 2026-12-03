@@ -288,7 +288,7 @@ function rowVideoId(hrefs: readonly string[]) {
 
 /** A track's id from its link: `watch?v=<id>`, or an episode's `podcast/<id>`. */
 function videoIdOf(url: URL) {
-  return url.searchParams.get("v") ?? /^\/podcast\/([\w-]{11})$/.exec(url.pathname)?.[1] ?? undefined;
+  return url.searchParams.get("v") ?? /^\/podcast\/([\w-]{11})$/.exec(url.pathname)?.[1];
 }
 
 function parseHref(href: string) {

@@ -114,7 +114,7 @@ async function createMinter(): Promise<Minter> {
   ];
   const integrityTokenData = { integrityToken, estimatedTtlSecs, mintRefreshThreshold, websafeFallbackToken };
   const minter = await BG.WebPoMinter.create(integrityTokenData, webPoSignalOutput);
-  const ttl = (estimatedTtlSecs ?? 0) * 1000;
+  const ttl = estimatedTtlSecs * 1000;
   return {
     mint: (identifier) => minter.mintAsWebsafeString(identifier),
     expires: Date.now() + Math.max(0, ttl - EXPIRY_MARGIN_MS),

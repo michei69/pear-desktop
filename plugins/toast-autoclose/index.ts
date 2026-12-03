@@ -13,7 +13,7 @@ export default definePlugin({
   page: {
     start(ctx) {
       // performance.disableHeavyObservers: skip the app-wide class watcher.
-      if (ctx.core?.("performance").disableHeavyObservers === true) return;
+      if (ctx.core("performance").disableHeavyObservers === true) return;
       const root = ctx.$<HTMLElement>("app") ?? document.body;
       const timers = new Map<Toast, ReturnType<typeof setTimeout>>();
       /** Toasts already told to close, until they close or leave the page. */

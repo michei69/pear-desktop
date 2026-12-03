@@ -775,7 +775,7 @@ export function startSkipAiSlop(ctx: Ctx) {
   scanQueue();
   check();
 
-  const eco = ctx.core?.("performance").ecoPolling;
+  const eco = ctx.core("performance").ecoPolling;
   ctx.setInterval(scanPage, eco ? 10_000 : PAGE_SCAN_MS);
   ctx.setInterval(scanQueue, eco ? 5_000 : QUEUE_SCAN_MS);
   ctx.setInterval(() => void feedbackTick(), eco ? 2_000 : FEEDBACK_POLL_MS);

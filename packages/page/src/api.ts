@@ -299,15 +299,7 @@ async function addToQueue({ videoId, insertPosition }: { videoId: string; insert
 }
 
 /** v2's batch add: videos and/or playlists, in the same dispatch shape the app uses. */
-async function addItems({
-  videoIds = [],
-  playlistIds = [],
-  insertPosition,
-}: {
-  videoIds: string[];
-  playlistIds: string[];
-  insertPosition: string;
-}) {
+async function addItems({ videoIds, playlistIds, insertPosition }: { videoIds: string[]; playlistIds: string[]; insertPosition: string }) {
   const element = playerQueue();
   const state = element?.queue?.store.store.getState();
   const app = appElement();
@@ -395,5 +387,5 @@ function playPlaylist(playlistId?: string) {
 
 /** The movie player, with the optional calls this module needs. */
 function playerApi() {
-  return (document.querySelector(selectors["player.api"]) ?? null) as (HTMLElement & { stopVideo?(): void }) | null;
+  return document.querySelector(selectors["player.api"]) as (HTMLElement & { stopVideo?(): void }) | null;
 }

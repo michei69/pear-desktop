@@ -163,7 +163,7 @@ export class HostState {
   constructor(bootstrap: Bootstrap) {
     this.plugins = new Map(Object.entries(bootstrap.plugins));
     this.errors = new Map(Object.entries(bootstrap.errors));
-    this.statuses = new Map(Object.entries(bootstrap.statuses ?? {}));
+    this.statuses = new Map(Object.entries(bootstrap.statuses));
     this.core = { ...bootstrap.core };
     this.themeState = bootstrap.themes;
   }

@@ -300,6 +300,8 @@ const NAT_LABEL: Record<NatType, string> = {
   unknown: "Undetermined",
 };
 
+const isNatType = (value: string | undefined): value is NatType => value !== undefined && Object.hasOwn(NAT_LABEL, value);
+
 const VERDICT_TEXT: Record<DiagnosticResult["verdict"], string> = {
   good: "Direct connections should work on this network.",
   relay: "Direct connections may fail here; a relay will be used (works, but adds latency).",
@@ -438,8 +440,10 @@ function diagnosticsDetail(check: DiagnosticCheck, t: Translate) {
       return check.status === "pass"
         ? t("plugins.music-together.menu.diagnostics.detail.turn-ok", "Relay reachable")
         : (failure ?? t("plugins.music-together.menu.diagnostics.detail.turn-fail", "Relay unreachable"));
-    case "nat":
-      return t(`plugins.music-together.menu.diagnostics.nat.${check.detail}`, NAT_LABEL[(check.detail as NatType) ?? "unknown"]);
+    case "nat": {
+      const nat = isNatType(check.detail) ? check.detail : "unknown";
+      return t(`plugins.music-together.menu.diagnostics.nat.${nat}`, NAT_LABEL[nat]);
+    }
   }
 }
 

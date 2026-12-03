@@ -76,7 +76,7 @@ const yToGain = (y: number) =>
 function svgNode<K extends keyof SVGElementTagNameMap>(tag: K, attributes: Record<string, string>): SVGElementTagNameMap[K] {
   const element = document.createElementNS(SVG_NS, tag);
   for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
-  // Reason: createElementNS's overload types every SVG tag as plain SVGElement.
+  // createElementNS's overload types every SVG tag as plain SVGElement.
   return element as SVGElementTagNameMap[K];
 }
 

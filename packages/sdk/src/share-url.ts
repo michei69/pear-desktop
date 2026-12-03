@@ -49,7 +49,6 @@ export function createShareUrlRewriter(root: Document, options: ShareUrlOptions,
   let pendingRewrite: ReturnType<typeof setTimeout> | undefined;
 
   const rewrite = () => rewriteShareUrlInput(root, options);
-  const rewriteBeforeClick = () => rewrite();
   const rewriteAfterChange = () => {
     clearTimeout(pendingRewrite);
     pendingRewrite = setTimeout(() => {
@@ -64,14 +63,14 @@ export function createShareUrlRewriter(root: Document, options: ShareUrlOptions,
 
       observer = new Observer(rewrite);
       observer.observe(root.documentElement, { childList: true, subtree: true });
-      root.addEventListener("click", rewriteBeforeClick, true);
+      root.addEventListener("click", rewrite, true);
       root.addEventListener("change", rewriteAfterChange, true);
       rewrite();
     },
     stop() {
       observer?.disconnect();
       observer = undefined;
-      root.removeEventListener("click", rewriteBeforeClick, true);
+      root.removeEventListener("click", rewrite, true);
       root.removeEventListener("change", rewriteAfterChange, true);
 
       if (pendingRewrite) {

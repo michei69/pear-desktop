@@ -69,6 +69,7 @@ function makeApp(options: { config?: Partial<Config>; video?: FakeVideo; state?:
 
   const ctx = {
     config,
+    core: () => ({ ecoPolling: false }),
     log: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
     player: {
       state,

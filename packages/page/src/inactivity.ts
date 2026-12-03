@@ -28,7 +28,6 @@ interface PaperDialog extends HTMLElement {
 
 let started = false;
 
-/* overwrite YTM's 'are u there' timeout */
 export function installActivityStamp() {
   const existing = Object.getOwnPropertyDescriptor(window, "_lact");
   if (existing?.get || (existing && !existing.configurable)) return;

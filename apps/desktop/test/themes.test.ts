@@ -30,6 +30,7 @@ function fakeSettings(initial: Partial<ThemeSettings> = {}, legacy: string[] = [
   };
   let legacyCss = legacy;
   const settings = {
+    core: () => ({ noLiveThemeWatch: false }),
     themeConfig: () => config,
     setThemeConfig: (patch: Partial<ThemeSettings>) => {
       config = { ...config, ...patch };

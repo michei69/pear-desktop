@@ -419,8 +419,3 @@ export async function netease(query: SearchQuery, fetch: Fetch): Promise<LyricRe
 
   return null;
 }
-
-/** Exported for the tests: the provider's rank of a candidate list. */
-export function rankCandidates(songs: readonly NeteaseSong[], queries: readonly MatchQuery[]) {
-  return rankSongs(songs, queries);
-}

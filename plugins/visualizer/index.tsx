@@ -136,7 +136,7 @@ export default definePlugin({
         return;
       }
       // performance.visualQuality: cap the visualizer at 30 fps.
-      if (ctx.core?.("performance").visualQuality && time - lastFrame < 1000 / 30) {
+      if (ctx.core("performance").visualQuality && time - lastFrame < 1000 / 30) {
         frame = requestAnimationFrame(tick);
         return;
       }

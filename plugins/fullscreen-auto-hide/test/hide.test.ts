@@ -11,6 +11,14 @@ type Listener = (event: unknown) => void;
 class FakeStyle {
   readonly values = new Map<string, string>();
 
+  getPropertyValue(name: string) {
+    return this.values.get(name) ?? "";
+  }
+
+  getPropertyPriority() {
+    return "";
+  }
+
   setProperty(name: string, value: string) {
     this.values.set(name, value);
   }

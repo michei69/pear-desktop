@@ -128,6 +128,7 @@ describe("the second stream", () => {
     const log = { info: vi.fn(), warn: vi.fn(), error: vi.fn() } as unknown as Logger;
     const ctx = {
       config,
+      core: () => ({ lowMemory: false, ecoPolling: false }),
       player: { state, api: api ?? null, on: () => () => {} },
       host: { invoke: vi.fn(invoke) },
       listen(target: EventTarget, type: string, listener: (event: Event) => void) {

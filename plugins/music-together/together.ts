@@ -966,7 +966,7 @@ export class Together {
       // exactly; the rendered YTM queue can lag a debounced sync by a frame.
       queue: this.#roomTracks.slice(1),
       isPlaying: state === PLAYING,
-      positionMs: Math.max(0, Math.round((player.getCurrentTime() ?? 0) * 1000)),
+      positionMs: Math.max(0, Math.round(player.getCurrentTime() * 1000)),
       settled: wanted?.trackId === trackId && state !== 3,
     };
   }
@@ -1296,7 +1296,7 @@ export class Together {
     // time that passed while the action travelled, as Metrolist's positionAt does.
     const now = this.room?.serverTimeNow();
     const elapsed = wanted.playing && wanted.effectiveAt !== undefined && now !== undefined ? Math.max(0, now - wanted.effectiveAt) : 0;
-    const duration = player.getDuration?.() ?? 0;
+    const duration = player.getDuration();
     const target = wanted.position + elapsed;
     const seconds = Math.max(0, duration > 0 ? Math.min(target, duration * 1000) : target) / 1000;
     this.#allowPlayer += 1;

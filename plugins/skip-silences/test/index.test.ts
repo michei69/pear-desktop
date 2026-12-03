@@ -58,6 +58,7 @@ function harness({ onlySkipBeginning = false, playing = false } = {}) {
       return { onlySkipBeginning: state.onlySkipBeginning };
     },
     audio: async () => graph,
+    core: () => ({ ecoPolling: false }),
     player: {
       state: {
         get ad() {

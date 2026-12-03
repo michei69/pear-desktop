@@ -250,7 +250,7 @@ export default definePlugin({
       const playerData = installPruner();
       ctx.onCleanup(playerData);
       // performance.lightAdblock: keep network blocking, skip the page-wide cosmetic watcher.
-      if (needsBlocklists(ctx.config) && ctx.config.cosmeticFilters !== "off" && ctx.core?.("performance").lightAdblock !== true) {
+      if (needsBlocklists(ctx.config) && ctx.config.cosmeticFilters !== "off" && ctx.core("performance").lightAdblock !== true) {
         applyCosmetics(ctx);
       }
 

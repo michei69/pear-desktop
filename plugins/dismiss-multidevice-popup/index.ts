@@ -14,7 +14,7 @@ export default definePlugin({
     start(ctx) {
       /** Handled dialogs, so a re-render of the same prompt is not handled twice. */
       const handled = new WeakSet<Element>();
-      if (ctx.core?.("performance").disableHeavyObservers === true) return;
+      if (ctx.core("performance").disableHeavyObservers === true) return;
       // Only handle the prompt shortly after playback was active, and at most once per cooldown.
       let lastActivityAt = isPlaying(ctx.player.state) ? Date.now() : 0;
       /** When playback last paused: only the prompt's own pause may be resumed. */

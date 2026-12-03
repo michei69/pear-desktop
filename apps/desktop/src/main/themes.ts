@@ -202,7 +202,7 @@ export class Themes {
     this.#reload();
     this.#pruneMissingThemes();
     // performance.noLiveThemeWatch: read once, at launch or when a theme is selected.
-    if (this.#settings.core?.("performance").noLiveThemeWatch) {
+    if (this.#settings.core("performance").noLiveThemeWatch) {
       void this.#consentSelected();
       return;
     }

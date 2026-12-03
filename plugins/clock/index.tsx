@@ -64,7 +64,7 @@ export default definePlugin({
     tick();
     // Tick on the displayed unit's boundary so the display never lags. Without
     // seconds (or in relaxed polling) a minute is enough.
-    const period = () => (ctx.core?.("performance").ecoPolling || !ctx.config.displaySeconds ? MINUTE : SECOND);
+    const period = () => (ctx.core("performance").ecoPolling || !ctx.config.displaySeconds ? MINUTE : SECOND);
     let timer: ReturnType<typeof setTimeout> | undefined;
     const schedule = () => {
       ctx.clearTimeout(timer);

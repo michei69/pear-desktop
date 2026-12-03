@@ -21,6 +21,9 @@ interface AdBreak {
   timer: ReturnType<typeof setInterval>;
 }
 
+/** A room guest only follows the host's timeline; leave ads alone. */
+const roomGuest = () => document.documentElement?.dataset?.pearMusicTogether === "guest";
+
 export function skipAds(ctx: Ctx) {
   let content = { videoId: "", seconds: 0 };
   let adBreak: AdBreak | undefined;
@@ -31,9 +34,6 @@ export function skipAds(ctx: Ctx) {
     const videoId = ctx.player.api?.getVideoData().video_id;
     if (videoId) content = { videoId, seconds };
   });
-
-  /** A room guest only follows the host's timeline; leave ads alone. */
-  const roomGuest = () => document.documentElement?.dataset?.pearMusicTogether === "guest";
 
   const tick = () => {
     if (roomGuest()) return;
@@ -62,7 +62,7 @@ export function skipAds(ctx: Ctx) {
       rate: api.getPlaybackRate() || 1,
       muted: video.muted,
       fastForwarded: false,
-      timer: ctx.setInterval(tick, ctx.core?.("performance").ecoPolling ? AD_TICK_MS * 2 : AD_TICK_MS),
+      timer: ctx.setInterval(tick, ctx.core("performance").ecoPolling ? AD_TICK_MS * 2 : AD_TICK_MS),
     };
     ctx.log.info("ad started, skipping it");
     tick();
@@ -94,8 +94,7 @@ function rewind(ctx: Ctx, api: YTPlayerApi, ended: AdBreak) {
   if (ctx.signal.aborted || ctx.player.state.ad || api.getVideoData().video_id !== ended.videoId) return;
   const target = rewindTarget(ended.anchor, api.getCurrentTime());
   if (target === undefined) return;
-  // A room guest only follows the host's timeline.
-  if (document.documentElement?.dataset?.pearMusicTogether === "guest") return;
+  if (roomGuest()) return;
   ctx.log.info(`rewinding ${(api.getCurrentTime() - target).toFixed(1)}s of track played at ad speed`);
   api.seekTo(target, true);
 }

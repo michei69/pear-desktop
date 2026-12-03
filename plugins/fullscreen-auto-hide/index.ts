@@ -74,8 +74,8 @@ export default definePlugin({
         if (!bar) return;
         saved ??= {
           element: bar,
-          opacity: [bar.style.getPropertyValue?.("opacity") ?? "", bar.style.getPropertyPriority?.("opacity") ?? ""],
-          pointer: [bar.style.getPropertyValue?.("pointer-events") ?? "", bar.style.getPropertyPriority?.("pointer-events") ?? ""],
+          opacity: [bar.style.getPropertyValue("opacity"), bar.style.getPropertyPriority("opacity")],
+          pointer: [bar.style.getPropertyValue("pointer-events"), bar.style.getPropertyPriority("pointer-events")],
         };
         bar.style.setProperty("opacity", "0", "important");
         bar.style.setProperty("pointer-events", "none", "important");

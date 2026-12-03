@@ -104,7 +104,6 @@ export function startAudioTrack(ctx: Ctx) {
   // Settings changes apply to the track that is playing.
   ctx.onConfigChange(() => reapply.resetNow());
 
-  // The player's own audio-change event is the second chance the cap exists for.
   void ctx.player
     .ready()
     .then((api) => {

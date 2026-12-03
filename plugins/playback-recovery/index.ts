@@ -263,7 +263,7 @@ export default definePlugin({
           }
         }
       },
-      ctx.core?.("performance").ecoPolling ? WATCHDOG_MS * 2 : WATCHDOG_MS,
+      ctx.core("performance").ecoPolling ? WATCHDOG_MS * 2 : WATCHDOG_MS,
     );
 
     ctx.onCleanup(() => {

@@ -186,8 +186,7 @@ const lowered = (value?: string) => value?.trim().toLowerCase() ?? "";
 
 /** The reason a track is flagged, or null when it plays. Allow wins over everything. */
 export const decide = (rules: Rules, card: CardIdentity): string | null => {
-  const channelIds = card.channelIds ?? [];
-  const ids = [card.videoId, ...channelIds].filter((id): id is string => !!id);
+  const ids = [card.videoId, ...card.channelIds].filter((id): id is string => !!id);
 
   if (ids.some((id) => rules.allowIds.has(id)) || rules.allowNames.has(lowered(card.title)) || rules.allowNames.has(lowered(card.author))) {
     return null;
@@ -202,7 +201,7 @@ export const decide = (rules: Rules, card: CardIdentity): string | null => {
   if (title && rules.keywords.some((keyword) => keyword.test(title))) return "keyword:title";
   if (author && rules.keywords.some((keyword) => keyword.test(author))) return "keyword:author";
 
-  if (channelIds.some((id) => rules.channels.has(id))) return "channel";
+  if (card.channelIds.some((id) => rules.channels.has(id))) return "channel";
   // AiSList lists handles, which YTM rarely exposes as ids. Match the handle
   // against the name the card shows; Allow still wins above.
   if (rules.handleNames.has(lowered(title)) || rules.handleNames.has(lowered(author))) return "channel";

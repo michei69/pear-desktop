@@ -277,7 +277,7 @@ export class Queue {
   }
 
   private get rawItems() {
-    return this.store.getState().queue.items ?? [];
+    return this.store.getState().queue.items;
   }
 
   get selectedIndex() {

@@ -331,7 +331,7 @@ export function secondStream(ctx: Ctx, graph: AudioGraph) {
     const stream = create(videoId, source);
     current = stream;
     // performance.ecoPolling: drift correction can be less eager.
-    const interval = ctx.core?.("performance").ecoPolling ? 150 : ALIGN_INTERVAL_MS;
+    const interval = ctx.core("performance").ecoPolling ? 150 : ALIGN_INTERVAL_MS;
     stream.alignment = ctx.setInterval(() => align(stream), interval);
     follow();
     if (source.kind === "url") ctx.log.info(`the tail of ${videoId} is streaming ${video.currentTime.toFixed(1)}s in`);
@@ -340,7 +340,7 @@ export function secondStream(ctx: Ctx, graph: AudioGraph) {
   /** The track's bytes, or none when they can't be buffered (too long, refused, URL-only mode). */
   const fetchBytes = async (videoId: string, stale: () => boolean): Promise<Source | undefined> => {
     // performance.lowMemory: never hold a whole track in memory for the handover.
-    if (ctx.config.streamUrlOnly || ctx.core?.("performance").lowMemory) return undefined;
+    if (ctx.config.streamUrlOnly || ctx.core("performance").lowMemory) return undefined;
     for (let attempt = 1; attempt <= AUDIO_FETCH_ATTEMPTS; attempt += 1) {
       if (stale() || ctx.signal.aborted) return undefined;
       try {

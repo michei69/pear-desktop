@@ -88,10 +88,7 @@ export function createV2Routes(operations: Operations): Route[] {
     video,
     action("POST", `${API_V2}/video/next`, "Play the next song in the queue", operations.nextVideo),
     action("POST", `${API_V2}/video/prev`, "Play the previous song in the queue", operations.previousVideo),
-    {
-      ...action("POST", `${API_V2}/video/previous`, "Play the previous song in the queue (alias of /video/prev)", operations.previousVideo),
-      summary: "Play the previous song in the queue (alias of `/video/prev`)",
-    },
+    action("POST", `${API_V2}/video/previous`, "Play the previous song in the queue (alias of `/video/prev`)", operations.previousVideo),
     {
       method: "POST",
       path: `${API_V2}/video/play`,

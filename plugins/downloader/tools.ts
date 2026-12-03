@@ -245,11 +245,10 @@ export class Tools {
         tool: missing[0],
       });
     }
-    const source = (which: ToolSource) => this.#source(which);
     return t("plugins.downloader.setup.ready", "Using yt-dlp {{version}} ({{ytDlpSource}}) and ffmpeg ({{ffmpegSource}}).", {
       version: this.capabilities?.version ?? "",
-      ytDlpSource: source(this.ytDlp!.source),
-      ffmpegSource: source(this.ffmpeg!.source),
+      ytDlpSource: this.#source(this.ytDlp!.source),
+      ffmpegSource: this.#source(this.ffmpeg!.source),
     });
   }
 
