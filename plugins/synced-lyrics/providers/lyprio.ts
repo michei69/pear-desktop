@@ -20,13 +20,12 @@ const SYNC_RANK: Record<string, number> = { word: 2, line: 1, plain: 0 };
 declare const __LYPRIO_BASE_URL__: string;
 declare const __LYPRIO_HMAC_KEY__: string;
 
-/** What CI bakes into the main bundle; both empty in a build without the credentials. */
 export interface LyprioConfig {
   baseUrl: string;
   hmacKey: string;
 }
 
-/** The credentials of this build (empty unless the main build was given them). */
+/** This build's credentials; empty in a build without them. */
 export const lyprioConfig: LyprioConfig = {
   baseUrl: typeof __LYPRIO_BASE_URL__ === "string" ? __LYPRIO_BASE_URL__ : "",
   hmacKey: typeof __LYPRIO_HMAC_KEY__ === "string" ? __LYPRIO_HMAC_KEY__ : "",
@@ -81,8 +80,7 @@ const ms = (value: unknown, fallback = 0) =>
 
 const sleep = (msToWait: number) => new Promise<void>((resolve) => setTimeout(resolve, msToWait));
 
-/** X-Lyprio-Signature = hex(hmac_sha256(base64-decoded key, timestamp + "
-" + body)). */
+/** X-Lyprio-Signature = hex(hmac_sha256(base64-decoded key, timestamp + "\n" + body)). */
 function sign(hmacKey: string, body: string) {
   const timestamp = String(Math.floor(Date.now() / 1000));
   const signature = createHmac("sha256", Buffer.from(hmacKey, "base64")).update(`${timestamp}\n${body}`).digest("hex");
@@ -296,5 +294,5 @@ export async function searchLyrics(
   return best?.result ?? null;
 }
 
-/** The provider the registry runs: this build's credentials, empty ones answer null. */
+/** The provider the registry runs. */
 export const lyprio = (query: SearchQuery, fetch: Fetch) => searchLyrics(query, fetch, lyprioConfig);

@@ -92,7 +92,7 @@ function jsonLineWords(line: LrcRedJsonLine, begin: number, end: number): LyricW
 }
 
 /** Fallback for payloads without TTML: the word/line-synced JSON lyrics. */
-export function linesFromJson(song: LrcRedSong): LyricResult["lines"] {
+export function linesFromJson(song: LrcRedSong): NonNullable<LyricResult["lines"]> {
   const entries = song.lyrics?.lines;
   if (!Array.isArray(entries)) return [];
 
@@ -163,7 +163,7 @@ export async function lrcred(query: SearchQuery, fetch: Fetch): Promise<LyricRes
   if (parsed?.timed && parsed.lines.length) {
     ({ lines, translation } = ttmlContent(parsed, "lrc.red"));
   } else {
-    lines = linesFromJson(song) ?? [];
+    lines = linesFromJson(song);
   }
 
   const jsonPlain = song.lyrics?.lines
