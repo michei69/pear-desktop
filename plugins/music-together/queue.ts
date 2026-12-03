@@ -509,10 +509,8 @@ export class Queue {
           event.preventDefault();
         }
       };
-      if (typeof document.addEventListener === "function") {
-        document.addEventListener("ytmusic-reorderable-list-drop", blockDrop, true);
-        this.reorderEventCleanup = () => document.removeEventListener("ytmusic-reorderable-list-drop", blockDrop, true);
-      }
+      document.addEventListener("ytmusic-reorderable-list-drop", blockDrop, true);
+      this.reorderEventCleanup = () => document.removeEventListener("ytmusic-reorderable-list-drop", blockDrop, true);
     } else {
       for (const unpatch of this.reorderPatches.splice(0)) unpatch();
       this.reorderEventCleanup?.();

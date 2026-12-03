@@ -79,7 +79,6 @@ export const PLAYBACK_ACTION = {
 } as const;
 
 const KNOWN = new Set<string>(Object.values(MESSAGE));
-const PAYLOADLESS = new Set<string>([MESSAGE.LEAVE_ROOM, MESSAGE.REQUEST_SYNC, MESSAGE.ACK]);
 
 export interface TrackInfo {
   id: string;
@@ -546,46 +545,45 @@ function decodePlaybackAction(fields: Fields): PlaybackActionPayload {
 
 function encodePayload(type: MessageType, payload: unknown): Uint8Array {
   const writer = new Writer();
-  const value = payload as never;
   switch (type) {
     case MESSAGE.CREATE_ROOM:
-      writer.string(1, (value as PayloadMap["create_room"]).username);
+      writer.string(1, (payload as PayloadMap["create_room"]).username);
       break;
     case MESSAGE.JOIN_ROOM: {
-      const join = value as PayloadMap["join_room"];
+      const join = payload as PayloadMap["join_room"];
       writer.string(1, join.roomCode);
       writer.string(2, join.username);
       break;
     }
     case MESSAGE.APPROVE_JOIN:
-      writer.string(1, (value as PayloadMap["approve_join"]).userId);
+      writer.string(1, (payload as PayloadMap["approve_join"]).userId);
       break;
     case MESSAGE.REJECT_JOIN: {
-      const reject = value as PayloadMap["reject_join"];
+      const reject = payload as PayloadMap["reject_join"];
       writer.string(1, reject.userId);
       writer.string(2, reject.reason);
       break;
     }
     case MESSAGE.PLAYBACK_ACTION:
     case MESSAGE.SYNC_PLAYBACK:
-      return encodePlaybackAction(value as PlaybackActionPayload);
+      return encodePlaybackAction(payload as PlaybackActionPayload);
     case MESSAGE.BUFFER_READY: {
-      const ready = value as PayloadMap["buffer_ready"];
+      const ready = payload as PayloadMap["buffer_ready"];
       writer.string(1, ready.trackId);
       writer.long(2, ready.trackRevision ?? 0);
       break;
     }
     case MESSAGE.KICK_USER: {
-      const kick = value as PayloadMap["kick_user"];
+      const kick = payload as PayloadMap["kick_user"];
       writer.string(1, kick.userId);
       writer.string(2, kick.reason);
       break;
     }
     case MESSAGE.TRANSFER_HOST:
-      writer.string(1, (value as PayloadMap["transfer_host"]).newHostId);
+      writer.string(1, (payload as PayloadMap["transfer_host"]).newHostId);
       break;
     case MESSAGE.PING: {
-      const ping = value as PingPayload;
+      const ping = payload as PingPayload;
       writer.long(1, ping.clientTime);
       writer.long(2, ping.sequence);
       writer.bool(3, ping.hasPosition ?? false);
@@ -597,22 +595,22 @@ function encodePayload(type: MessageType, payload: unknown): Uint8Array {
       break;
     }
     case MESSAGE.RECONNECT:
-      writer.string(1, (value as PayloadMap["reconnect"]).sessionToken);
+      writer.string(1, (payload as PayloadMap["reconnect"]).sessionToken);
       break;
     case MESSAGE.SUGGEST_TRACK:
-      writer.nested(1, encodeTrack((value as PayloadMap["suggest_track"]).trackInfo));
+      writer.nested(1, encodeTrack((payload as PayloadMap["suggest_track"]).trackInfo));
       break;
     case MESSAGE.APPROVE_SUGGESTION:
-      writer.string(1, (value as PayloadMap["approve_suggestion"]).suggestionId);
+      writer.string(1, (payload as PayloadMap["approve_suggestion"]).suggestionId);
       break;
     case MESSAGE.REJECT_SUGGESTION: {
-      const reject = value as PayloadMap["reject_suggestion"];
+      const reject = payload as PayloadMap["reject_suggestion"];
       writer.string(1, reject.suggestionId);
       writer.string(2, reject.reason);
       break;
     }
     case MESSAGE.CLIENT_CAPABILITIES: {
-      const caps = value as ClientCapabilities;
+      const caps = payload as ClientCapabilities;
       writer.bool(1, caps.supportsProtobuf);
       writer.bool(2, caps.supportsCompression);
       writer.string(3, caps.clientVersion);
@@ -620,7 +618,7 @@ function encodePayload(type: MessageType, payload: unknown): Uint8Array {
       break;
     }
     case MESSAGE.SERVER_CAPABILITIES: {
-      const caps = value as ServerCapabilities;
+      const caps = payload as ServerCapabilities;
       writer.bool(1, caps.supportsProtobuf);
       writer.bool(2, caps.supportsCompression);
       writer.string(3, caps.serverVersion);
@@ -629,26 +627,26 @@ function encodePayload(type: MessageType, payload: unknown): Uint8Array {
       break;
     }
     case MESSAGE.SERVER_RESTARTING: {
-      const restart = value as PayloadMap["server_restarting"];
+      const restart = payload as PayloadMap["server_restarting"];
       writer.long(1, restart.etaMs);
       writer.string(2, restart.reason);
       break;
     }
     case MESSAGE.SUGGESTION_SUBMITTED: {
-      const submitted = value as PayloadMap["suggestion_submitted"];
+      const submitted = payload as PayloadMap["suggestion_submitted"];
       writer.string(1, submitted.suggestionId);
       writer.nested(2, encodeTrack(submitted.trackInfo));
       break;
     }
     case MESSAGE.ROOM_CREATED: {
-      const created = value as PayloadMap["room_created"];
+      const created = payload as PayloadMap["room_created"];
       writer.string(1, created.roomCode);
       writer.string(2, created.userId);
       writer.string(3, created.sessionToken);
       break;
     }
     case MESSAGE.JOIN_APPROVED: {
-      const approved = value as PayloadMap["join_approved"];
+      const approved = payload as PayloadMap["join_approved"];
       writer.string(1, approved.roomCode);
       writer.string(2, approved.userId);
       writer.string(3, approved.sessionToken);
@@ -656,35 +654,35 @@ function encodePayload(type: MessageType, payload: unknown): Uint8Array {
       break;
     }
     case MESSAGE.JOIN_REJECTED:
-      writer.string(1, (value as PayloadMap["join_rejected"]).reason);
+      writer.string(1, (payload as PayloadMap["join_rejected"]).reason);
       break;
     case MESSAGE.JOIN_REQUEST:
     case MESSAGE.USER_JOINED:
     case MESSAGE.USER_LEFT:
     case MESSAGE.USER_RECONNECTED:
     case MESSAGE.USER_DISCONNECTED: {
-      const user = value as { userId: string; username: string };
+      const user = payload as { userId: string; username: string };
       writer.string(1, user.userId);
       writer.string(2, user.username);
       break;
     }
     case MESSAGE.BUFFER_WAIT: {
-      const wait = value as PayloadMap["buffer_wait"];
+      const wait = payload as PayloadMap["buffer_wait"];
       writer.string(1, wait.trackId);
       for (const id of wait.waitingFor) writer.nested(2, encoder.encode(id));
       break;
     }
     case MESSAGE.BUFFER_COMPLETE:
-      writer.string(1, (value as PayloadMap["buffer_complete"]).trackId);
+      writer.string(1, (payload as PayloadMap["buffer_complete"]).trackId);
       break;
     case MESSAGE.ERROR: {
-      const error = value as PayloadMap["error"];
+      const error = payload as PayloadMap["error"];
       writer.string(1, error.code);
       writer.string(2, error.message);
       break;
     }
     case MESSAGE.PONG: {
-      const pong = value as PongPayload;
+      const pong = payload as PongPayload;
       writer.long(1, pong.clientTime);
       writer.long(2, pong.serverReceiveTime);
       writer.long(3, pong.serverSendTime);
@@ -695,16 +693,16 @@ function encodePayload(type: MessageType, payload: unknown): Uint8Array {
       break;
     }
     case MESSAGE.HOST_CHANGED: {
-      const host = value as PayloadMap["host_changed"];
+      const host = payload as PayloadMap["host_changed"];
       writer.string(1, host.newHostId);
       writer.string(2, host.newHostName);
       break;
     }
     case MESSAGE.KICKED:
-      writer.string(1, (value as PayloadMap["kicked"]).reason);
+      writer.string(1, (payload as PayloadMap["kicked"]).reason);
       break;
     case MESSAGE.SYNC_STATE: {
-      const state = value as SyncStatePayload;
+      const state = payload as SyncStatePayload;
       if (state.currentTrack) writer.nested(1, encodeTrack(state.currentTrack));
       writer.bool(2, state.isPlaying);
       writer.long(3, state.position);
@@ -716,7 +714,7 @@ function encodePayload(type: MessageType, payload: unknown): Uint8Array {
       break;
     }
     case MESSAGE.RECONNECTED: {
-      const reconnected = value as PayloadMap["reconnected"];
+      const reconnected = payload as PayloadMap["reconnected"];
       writer.string(1, reconnected.roomCode);
       writer.string(2, reconnected.userId);
       writer.nested(3, encodeRoom(reconnected.state));
@@ -724,7 +722,7 @@ function encodePayload(type: MessageType, payload: unknown): Uint8Array {
       break;
     }
     case MESSAGE.SUGGESTION_RECEIVED: {
-      const received = value as PayloadMap["suggestion_received"];
+      const received = payload as PayloadMap["suggestion_received"];
       writer.string(1, received.suggestionId);
       writer.string(2, received.fromUserId);
       writer.string(3, received.fromUsername);
@@ -732,13 +730,13 @@ function encodePayload(type: MessageType, payload: unknown): Uint8Array {
       break;
     }
     case MESSAGE.SUGGESTION_APPROVED: {
-      const approved = value as PayloadMap["suggestion_approved"];
+      const approved = payload as PayloadMap["suggestion_approved"];
       writer.string(1, approved.suggestionId);
       writer.nested(2, encodeTrack(approved.trackInfo));
       break;
     }
     case MESSAGE.SUGGESTION_REJECTED: {
-      const rejected = value as PayloadMap["suggestion_rejected"];
+      const rejected = payload as PayloadMap["suggestion_rejected"];
       writer.string(1, rejected.suggestionId);
       writer.string(2, rejected.reason);
       break;
@@ -754,7 +752,6 @@ function encodePayload(type: MessageType, payload: unknown): Uint8Array {
 }
 
 function decodePayload(type: MessageType, payload: Uint8Array): unknown {
-  if (payload.length === 0 && PAYLOADLESS.has(type)) return null;
   const fields = new Fields(payload);
   switch (type) {
     case MESSAGE.CREATE_ROOM:
@@ -902,7 +899,6 @@ export function validateRoomResponse(roomCode: string, userId: string, state: Ro
 
 /** One outgoing envelope: the payloadless messages omit field 2. */
 export function encodeMessage<K extends MessageType>(type: K, payload: PayloadMap[K], requestId = 0): Uint8Array {
-  if (!KNOWN.has(type)) throw new Error(`unsupported Listen Together message type: ${type}`);
   const bytes = payload == null ? EMPTY : encodePayload(type, payload);
   if (bytes.length > MAX_PAYLOAD_BYTES) throw new Error("Listen Together payload exceeds the size limit");
   const writer = new Writer();

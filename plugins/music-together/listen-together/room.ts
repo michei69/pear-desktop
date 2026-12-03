@@ -121,7 +121,7 @@ export class ListenTogetherRoom {
   /** The user closed the session: no reconnect, no further events. */
   #closed = false;
   #negotiated = false;
-  #handshake: { resolve(): void; reject(error: Error): void; timer: ReturnType<typeof setTimeout> } | undefined;
+  #handshake: { resolve(): void; reject(error: Error): void } | undefined;
   #createWaiter: Waiter<{ roomCode: string; userId: string; sessionToken: string }> | undefined;
   #joinWaiter: Waiter<RoomState> | undefined;
   #reconnectTimer: ReturnType<typeof setTimeout> | undefined;
@@ -215,7 +215,6 @@ export class ListenTogetherRoom {
           this.#handshake = undefined;
           reject(error);
         },
-        timer,
       };
 
       socket.addEventListener("open", () => {
@@ -551,7 +550,7 @@ export class ListenTogetherRoom {
     if (!socket || socket.readyState !== 1) return false;
     const requestId = this.serverFeatures.includes("request_id") ? this.#trackRequest(type) : 0;
     try {
-      socket.send(encodeMessage(type, payload as never, requestId));
+      socket.send(encodeMessage(type, payload as PayloadMap[MessageType], requestId));
       return true;
     } catch {
       return false;
@@ -634,7 +633,6 @@ export class ListenTogetherRoom {
     const tick = () => {
       if (!this.#socket || this.#closed) return;
       this.#send(MESSAGE.PING, this.#pingPayload());
-      // Sample the clock quickly at first, then relax.
       const delay = fixed ?? (this.#clockSamples < INITIAL_CLOCK_SAMPLES ? INITIAL_PING_INTERVAL_MS : STEADY_PING_INTERVAL_MS);
       this.#pingTimer = setTimeout(tick, delay);
     };

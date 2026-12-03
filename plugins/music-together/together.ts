@@ -32,7 +32,6 @@ import {
   avatarUrl,
 } from "./types.ts";
 
-/** What the session needs from the page, so tests can fake it. */
 /** The parts of a metroserver room the session drives (a fake one in tests). */
 export interface RoomLike {
   readonly state: ConnectionState;
@@ -711,7 +710,7 @@ export class Together {
       if (attempt !== this.#attempt) return this.#abandonRoom(room);
       queue.setOwner(this.#profile(room.userId ?? "guest"));
       queue.initQueue();
-      // The host owns the room's playback; lock local controls before applying it.
+      // Lock local controls before applying the host's timeline.
       await this.#lockControls();
       this.#applyRoomSnapshot(state);
       return true;
@@ -795,10 +794,8 @@ export class Together {
           return;
         }
         // A reconnect can promote us back from guest; release the guest lock first.
-        if (this.#controlLock.length > 0) {
-          this.#unlockControls();
-          this.queue?.setReorderLocked(false);
-        }
+        this.#unlockControls();
+        this.queue?.setReorderLocked(false);
         this.#onRoomReconnected(state);
         // No-op when this window already hosts PeerJS.
         void this.#hostPeerAfterPromotion(room);

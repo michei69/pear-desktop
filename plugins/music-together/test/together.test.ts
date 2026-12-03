@@ -277,7 +277,12 @@ beforeEach(() => {
       }),
     },
   };
-  vi.stubGlobal("document", { querySelector: () => app, querySelectorAll: () => [] });
+  vi.stubGlobal("document", {
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    querySelector: () => app,
+    querySelectorAll: () => [],
+  });
   vi.stubGlobal("requestAnimationFrame", (callback: (time: number) => void) => setTimeout(() => callback(0), 0));
   vi.stubGlobal("cancelAnimationFrame", (timer: ReturnType<typeof setTimeout>) => clearTimeout(timer));
 });
@@ -526,6 +531,8 @@ describe("pear-desktop's Music Together", () => {
     const volume = progressBar("volume-slider");
     const seek = progressBar("progress-bar");
     vi.stubGlobal("document", {
+      addEventListener: () => {},
+      removeEventListener: () => {},
       querySelector: () => undefined,
       querySelectorAll: (selector: string) => (selector === "tp-yt-paper-progress" ? [volume, seek] : []),
     });
@@ -1145,6 +1152,8 @@ describe("Listen Together rooms", () => {
       },
     };
     vi.stubGlobal("document", {
+      addEventListener: () => {},
+      removeEventListener: () => {},
       querySelector: (selector: string) => (selector === "ytmusic-app" ? app : selector === "ytmusic-player" ? null : app),
       querySelectorAll: () => [],
     });
@@ -1311,6 +1320,8 @@ describe("Listen Together rooms", () => {
     };
     const playerHost = { resolvePlayerApi: () => Promise.resolve(api) };
     vi.stubGlobal("document", {
+      addEventListener: () => {},
+      removeEventListener: () => {},
       querySelector: (selector: string) => (selector === "ytmusic-player" ? playerHost : app),
       querySelectorAll: () => [],
     });

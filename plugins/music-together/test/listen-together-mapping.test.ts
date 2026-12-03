@@ -1,11 +1,9 @@
 import { describe, expect, test } from "vitest";
 import {
   guestEvent,
-  hostAction,
   playbackAction,
   publishableQueue,
   queueAction,
-  queueTracks,
   roomQueue,
   trackInfo,
   upcomingTracks,
@@ -18,15 +16,6 @@ describe("listen together mapping", () => {
   test("tracks convert both ways", () => {
     expect(trackInfo(current)).toEqual({ id: "a", title: "A", artist: "X", duration: 213000, album: "Al", thumbnail: "T" });
     expect(roomQueue([trackInfo(current)])).toEqual([{ videoId: "a", ownerId: "host" }]);
-    expect(
-      queueTracks(
-        [
-          { videoId: "a", ownerId: "u" },
-          { videoId: "missing", ownerId: "u" },
-        ],
-        [current],
-      ),
-    ).toEqual([trackInfo(current)]);
   });
 
   test("the room queue is the rows after the current one", () => {
@@ -76,13 +65,5 @@ describe("listen together mapping", () => {
       payload: { index: 1 },
     });
     expect(guestEvent({ action: "queue_clear" }, () => -1)).toEqual({ type: "CLEAR_QUEUE", payload: null });
-  });
-
-  test("host events become room actions", () => {
-    expect(hostAction({ type: "CLEAR_QUEUE", payload: null }, [])).toMatchObject({ action: "sync_queue", queue: [] });
-    expect(hostAction({ type: "SYNC_PROGRESS", payload: { progress: 4.2 } }, [trackInfo(current)])).toMatchObject({
-      action: "seek",
-      position: 4200,
-    });
   });
 });

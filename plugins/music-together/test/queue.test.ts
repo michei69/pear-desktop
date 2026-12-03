@@ -34,7 +34,12 @@ beforeEach(() => {
       },
     },
   };
-  vi.stubGlobal("document", { querySelector: () => app, querySelectorAll: () => [] });
+  vi.stubGlobal("document", {
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    querySelector: () => app,
+    querySelectorAll: () => [],
+  });
   vi.stubGlobal("requestAnimationFrame", (callback: (time: number) => void) => setTimeout(() => callback(0), 0));
   vi.stubGlobal("cancelAnimationFrame", (timer: ReturnType<typeof setTimeout>) => clearTimeout(timer));
 });

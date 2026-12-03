@@ -32,14 +32,6 @@ export function roomQueue(tracks: readonly TrackInfo[]): VideoData[] {
   return tracks.map((track) => ({ videoId: track.id, ownerId: track.suggestedBy ?? "host" }));
 }
 
-/** The queue as the plugin shows it, deduplicated by occurrence order (duplicates kept). */
-export function queueTracks(tracks: readonly VideoData[], current: readonly CurrentTrack[]): TrackInfo[] {
-  return tracks.flatMap((entry) => {
-    const match = current.find((track) => track.videoId === entry.videoId);
-    return match ? [trackInfo(match)] : [];
-  });
-}
-
 /**
  * The rows after the current one: the room's queue is the upcoming queue, not
  * the whole list (the current track travels in `change_track`).
@@ -141,20 +133,6 @@ export function guestEvent(
     }
     case "queue_clear":
       return { type: "CLEAR_QUEUE", payload: null };
-    default:
-      return null;
-  }
-}
-
-/** The host's plugin event as a room action, for guests on the metroserver. */
-export function hostAction(event: ConnectionEventUnion, queue: readonly TrackInfo[]): PlaybackActionPayload | null {
-  switch (event.type) {
-    case "SYNC_QUEUE":
-      return queueAction(queue);
-    case "SYNC_PROGRESS":
-      return { action: "seek", position: Math.round((event.payload?.progress ?? 0) * 1000) };
-    case "CLEAR_QUEUE":
-      return queueAction([]);
     default:
       return null;
   }
