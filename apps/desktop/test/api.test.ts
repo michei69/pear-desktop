@@ -34,7 +34,8 @@ describe("validateBody", () => {
     expect(validateBody({ index: "integer" }, { index: -1 })).toBe("index must be a non-negative integer");
     expect(validateBody({ query: "string", params: "string?" }, { query: "x" })).toBeNull();
     expect(validateBody({ at: ["A", "B"] }, { at: "C" })).toBe("at must be one of A, B");
-    expect(validateBody({ at: ["A", "B"] }, {})).toBeNull();
+    expect(validateBody({ at: ["A", "B"] }, {})).toBe("at must be one of A, B");
+    expect(validateBody({ at: { enum: ["A", "B"], optional: true } }, {})).toBeNull();
     expect(validateBody({}, [])).toBe("expected a JSON object");
   });
 });

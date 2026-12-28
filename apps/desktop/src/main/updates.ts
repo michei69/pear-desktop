@@ -4,12 +4,15 @@
 // installs, Linux AppImages) it downloads it in the background and offers a
 // restart; elsewhere "View Release" opens the page.
 
-import { type BrowserWindow, dialog, net, shell } from "electron";
+import { type BrowserWindow, net, shell } from "electron";
 import { autoUpdater } from "electron-updater";
-import type { Translate, Vars } from "@pear/sdk/i18n";
-import { errorMessage } from "@pear/sdk/util";
+import { interpolate, type Translate, type Vars } from "@pear/sdk/i18n";
+import { clamp, errorMessage, sleep } from "@pear/sdk/util";
+import type { UpdateChannel } from "./app-info.ts";
 import { comparePrerelease, compareVersions } from "./version.ts";
-import { alive } from "./windows.ts";
+import { alive, showMessageBox } from "./windows.ts";
+
+export type { UpdateChannel };
 
 export const REPO = "michei69/pear-desktop";
 export const RELEASES_URL = `https://github.com/${REPO}/releases`;
@@ -33,8 +36,6 @@ const DOWNLOAD_BUTTON = 1;
 const DISABLE_BUTTON = 2;
 /** The dev-check dialog offers to open master's commits instead of a release. */
 const VIEW_BUTTON = 1;
-
-export type UpdateChannel = "stable" | "beta";
 
 /** Release checks: packaged builds only, when the option is on. Dev builds check their commit instead. */
 export function shouldCheck({ packaged, enabled }: { packaged: boolean; enabled: boolean }) {
@@ -169,9 +170,7 @@ export async function withRetry<T>(fn: () => Promise<T>, attempts = RETRY_ATTEMP
       return await fn();
     } catch (error) {
       if (attempt >= attempts) throw error;
-      const { promise, resolve } = Promise.withResolvers<void>();
-      setTimeout(resolve, RETRY_DELAY_MS);
-      await promise;
+      await sleep(RETRY_DELAY_MS);
     }
   }
 }
@@ -186,6 +185,7 @@ let dialogs: UpdateDialogs | undefined;
 let dialogOpen = false;
 let downloading = false;
 let downloadReadyHandled = false;
+let downloadGeneration = 0;
 let downloadTimeout: ReturnType<typeof setTimeout> | undefined;
 let pendingDownloadedVersion: string | undefined;
 let updaterReady = false;
@@ -194,12 +194,9 @@ let updaterReady = false;
  * English fallbacks live here, as literal `t(...)` calls with a fallback string,
  * which the i18n generator copies into en.json (`nub run i18n`).
  */
-const t = (key: string, fallback: string, vars?: Vars) => dialogs?.t(key, fallback, vars) ?? fallback;
+const t = (key: string, fallback: string, vars?: Vars) => dialogs?.t(key, fallback, vars) ?? interpolate(fallback, vars);
 
-const ask = (options: Electron.MessageBoxOptions) => {
-  const parent = alive(dialogs?.window());
-  return parent ? dialog.showMessageBox(parent, options) : dialog.showMessageBox(options);
-};
+const ask = (options: Electron.MessageBoxOptions) => showMessageBox(dialogs?.window(), options);
 
 const setProgress = (progress: number, options?: Electron.ProgressBarOptions) => {
   const window = alive(dialogs?.window());
@@ -230,11 +227,11 @@ function setupUpdater() {
   autoUpdater.autoInstallOnAppQuit = false;
   autoUpdater.on("error", (error) => {
     if (downloading) resetDownloadState();
-    console.debug("[pear] updater error:", errorMessage(error));
+    console.warn("[pear] updater error:", errorMessage(error));
   });
   autoUpdater.on("download-progress", (progress) => {
     if (!downloading) return;
-    const percent = Number.isFinite(progress.percent) ? Math.min(100, Math.max(0, progress.percent)) : 0;
+    const percent = Number.isFinite(progress.percent) ? clamp(progress.percent, 0, 100) : 0;
     setProgress(percent / 100);
   });
   autoUpdater.on("update-downloaded", (update) => showDownloadedUpdate(update.version));
@@ -324,12 +321,14 @@ function startDownload(version: string, releaseUrl: string, channel: UpdateChann
 
   downloading = true;
   downloadReadyHandled = false;
+  const generation = ++downloadGeneration;
   // A new download supersedes a restart prompt still waiting for a dialog to close.
   pendingDownloadedVersion = undefined;
   setProgress(0, { mode: "indeterminate" });
 
   downloadTimeout = setTimeout(() => {
-    if (!downloading) return;
+    if (!downloading || generation !== downloadGeneration) return;
+    downloadGeneration++;
     resetDownloadState();
     showDownloadFailure(releaseUrl);
   }, DOWNLOAD_TIMEOUT_MS);
@@ -343,11 +342,16 @@ function startDownload(version: string, releaseUrl: string, channel: UpdateChann
   void autoUpdater
     .checkForUpdates()
     .then((result) => {
+      if (generation !== downloadGeneration) return;
       if (!result?.isUpdateAvailable) throw new Error("the update feed has no newer release");
       return autoUpdater.downloadUpdate();
     })
-    .then(() => showDownloadedUpdate(version))
+    .then(() => {
+      if (generation !== downloadGeneration) return;
+      showDownloadedUpdate(version);
+    })
     .catch((error) => {
+      if (generation !== downloadGeneration) return;
       resetDownloadState();
       console.warn("[pear] update download failed:", errorMessage(error));
       showDownloadFailure(releaseUrl);
@@ -446,8 +450,7 @@ export async function checkForDevCommit({ commit, window, t }: DevCheckOptions) 
     defaultId: VIEW_BUTTON,
     cancelId: OK_BUTTON,
   };
-  const parent = alive(window());
-  const { response } = parent ? await dialog.showMessageBox(parent, options) : await dialog.showMessageBox(options);
+  const { response } = await showMessageBox(window(), options);
   if (response === VIEW_BUTTON) void shell.openExternal(COMMITS_URL);
 }
 

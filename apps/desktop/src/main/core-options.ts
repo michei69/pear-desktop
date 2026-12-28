@@ -12,15 +12,13 @@ import { type MainWindow, windowTitle } from "./main-window.ts";
 import { applyHideMenu, syncMenu } from "./menu.ts";
 import { Themes } from "./themes.ts";
 import { isBetaVersion } from "./version.ts";
-import { alive, appIcon } from "./windows.ts";
+import { appIcon, showMessageBox } from "./windows.ts";
 
 export type AppSection = Exclude<CoreSection, "apiServer">;
 
 export interface CoreOptionsEnvironment {
   /** The update manager, for an immediate check after a channel or auto-updates change. */
   updates?: { channelChanged(): void };
-  /** Rebuilds the native menu, whose radios and checkboxes mirror these options. */
-  refreshMenu?(): void;
   /** Rebuilds artwork that plugins draw from core settings (the tray). */
   refreshTrayIcons?(): void;
   /** Restarts the app, for the "restart on config changes" option. */
@@ -36,25 +34,14 @@ export class CoreOptions {
   /** The last "Use Music's icons" value the shortcuts were synced to. */
   #shortcutIcons: boolean | undefined;
 
-  constructor(
-    settings: Settings,
-    t: Translate,
-    mainWindow: MainWindow,
-    onThemesImported: () => void,
-    environment: CoreOptionsEnvironment = {},
-  ) {
+  constructor(settings: Settings, t: Translate, mainWindow: MainWindow, environment: CoreOptionsEnvironment = {}) {
     this.#settings = settings;
     this.#mainWindow = mainWindow;
     this.#t = t;
     this.#env = environment;
-    this.themes = new Themes(
-      settings,
-      t,
-      () => {
-        mainWindow.send({ type: "themes", state: this.themes.state() });
-      },
-      onThemesImported,
-    );
+    this.themes = new Themes(settings, t, () => {
+      mainWindow.send({ type: "themes", state: this.themes.state() });
+    });
   }
 
   /** Reads, migrates and watches the theme folders. */
@@ -106,9 +93,7 @@ export class CoreOptions {
     if (previous) {
       const next = this.#settings.core("general");
       if (previous.updateChannel !== next.updateChannel || previous.autoUpdates !== next.autoUpdates) {
-        // The update manager checks on the new channel right away; the menu mirrors the new values.
         this.#env.updates?.channelChanged();
-        this.#env.refreshMenu?.();
       }
     }
     // options.restartOnConfigChanges: applied every change by relaunching. Read
@@ -134,8 +119,7 @@ export class CoreOptions {
       defaultId: 0,
       cancelId: 0,
     };
-    const window = alive(this.#mainWindow.window);
-    const { response } = window ? await dialog.showMessageBox(window, options) : await dialog.showMessageBox(options);
+    const { response } = await showMessageBox(this.#mainWindow.window, options);
     return response === 1;
   }
 

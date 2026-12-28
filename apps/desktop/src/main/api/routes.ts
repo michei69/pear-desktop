@@ -19,6 +19,12 @@ const playerUnavailable: Reply = { status: 502, body: { error: PLAYER_UNAVAILABL
 
 export const rpcPath = (plugin: string, method: string) => `${API}/plugins/${plugin}/${method}`;
 
+export function parseQueueIndex(raw: string | undefined): number | null {
+  if (!raw || !/^\d+$/.test(raw)) return null;
+  const value = Number(raw);
+  return Number.isSafeInteger(value) ? value : null;
+}
+
 /** A deprecated path that answers like `route`. */
 function alias(path: string, route: Route): Route {
   return { ...route, path, summary: `${route.summary} (deprecated alias of ${route.path.slice(API.length)})` };
@@ -65,8 +71,6 @@ export function createRoutes(backend: Backend): Route[] {
       return NO_CONTENT;
     },
   });
-  const queue = () => backend.page<QueueResponse | null>("queue");
-
   const song: Route = {
     method: "GET",
     path: `${API}/song`,
@@ -82,7 +86,7 @@ export function createRoutes(backend: Backend): Route[] {
     summary: "Get the queue",
     async handle() {
       try {
-        const current = await queue();
+        const current = await backend.page<QueueResponse | null>("queue");
         return current ? ok(current) : NO_CONTENT;
       } catch {
         return playerUnavailable;
@@ -203,22 +207,32 @@ export function createRoutes(backend: Backend): Route[] {
       method: "POST",
       path: `${API}/queue`,
       summary: "Add a song to the queue",
-      body: { videoId: "string", insertPosition: ["INSERT_AT_END", "INSERT_AFTER_CURRENT_VIDEO"] },
+      body: { videoId: "string", insertPosition: { enum: ["INSERT_AT_END", "INSERT_AFTER_CURRENT_VIDEO"], optional: true } },
       run: ({ body }) => backend.page("queue:add", { videoId: body.videoId, insertPosition: body.insertPosition ?? "INSERT_AT_END" }),
     }),
-    pageCommand({
+    {
       method: "PATCH",
       path: `${API}/queue/{index}`,
       summary: "Move a song in the queue",
       body: { toIndex: "integer" },
-      run: ({ params, body }) => backend.page("queue:move", { fromIndex: Number(params.index), toIndex: body.toIndex }),
-    }),
-    pageCommand({
+      async handle({ params, body }) {
+        const index = parseQueueIndex(params.index);
+        if (index === null) return { status: 400, body: { error: "index must be a non-negative integer" } };
+        await backend.page("queue:move", { fromIndex: index, toIndex: body.toIndex });
+        return NO_CONTENT;
+      },
+    },
+    {
       method: "DELETE",
       path: `${API}/queue/{index}`,
       summary: "Remove a song from the queue",
-      run: ({ params }) => backend.page("queue:remove", Number(params.index)),
-    }),
+      async handle({ params }) {
+        const index = parseQueueIndex(params.index);
+        if (index === null) return { status: 400, body: { error: "index must be a non-negative integer" } };
+        await backend.page("queue:remove", index);
+        return NO_CONTENT;
+      },
+    },
     pageCommand({
       method: "PATCH",
       path: `${API}/queue`,

@@ -49,7 +49,6 @@ const stringArray = v.array(v.string());
 const repeatMode = v.picklist(["NONE", "ALL", "ONE"]);
 const likeState = v.picklist(["LIKE", "DISLIKE", "INDIFFERENT"]);
 
-/** Flags arrive from the network: an unknown shape must not reach the page. */
 const rawResponse = optional(v.pipe(boolean, v.description("Return the raw response instead of parsed results")));
 const rawRenderer = optional(v.pipe(boolean, v.description("Include each item's raw renderer")));
 
@@ -72,6 +71,7 @@ const PLAY_VIDEO = v.object({ videoId: string });
 const DOWNLOAD = v.object({ videoId: optional(string) });
 const SET_LIKE = v.object({ state: likeState });
 const CONFIG = v.record(v.string(), v.unknown());
+/** Flags arrive from the network: an unknown shape must not reach the page. */
 const FLAGS = v.record(v.string(), v.unknown());
 const DELETE_FLAGS = v.object({ flags: stringArray });
 
@@ -110,6 +110,7 @@ const TOOLS: ToolDefinition[] = [
     name: "search",
     description: "Search YTM.",
     input: SEARCH,
+    readOnly: true,
     async run(o, args) {
       return fromOutcome(
         await o.search({

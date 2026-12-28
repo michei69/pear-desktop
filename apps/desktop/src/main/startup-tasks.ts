@@ -111,7 +111,11 @@ export async function clearStaleCodeCaches(app: App) {
     previous = readFileSync(marker, "utf8");
   } catch {
     // First launch after install: no caches from an older bundle.
-    writeFileSync(marker, version);
+    try {
+      writeFileSync(marker, version);
+    } catch (error) {
+      console.warn("[pear] could not write cache-version marker:", error);
+    }
     return;
   }
   if (previous === version) return;
@@ -120,7 +124,11 @@ export async function clearStaleCodeCaches(app: App) {
   } catch (error) {
     console.error("[pear] failed to clear stale code caches:", error);
   }
-  writeFileSync(marker, version);
+  try {
+    writeFileSync(marker, version);
+  } catch (error) {
+    console.warn("[pear] could not write cache-version marker:", error);
+  }
 }
 
 export interface LaterTasksEnvironment {

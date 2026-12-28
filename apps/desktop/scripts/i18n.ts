@@ -136,7 +136,7 @@ function wantedStrings({ plugins, CORE_FIELD_KEYS, CORE_SECTIONS, UI_STRINGS, PL
   for (const plugin of plugins) {
     wanted.set(`plugins.${plugin.id}.name`, plugin.name);
     if (plugin.description) wanted.set(`plugins.${plugin.id}.description`, plugin.description);
-    fieldStrings(plugin.id, plugin.config ?? {}, i18n, wanted);
+    fieldStrings(plugin.id, plugin.config ?? {}, i18n, wanted, PLUGIN_FIELD_KEYS[plugin.id]);
     for (const [name, action] of pluginActions(plugin)) {
       wanted.set(`plugins.${plugin.id}.actions.${name}.label`, action.label);
       if (action.description) wanted.set(`plugins.${plugin.id}.actions.${name}.description`, action.description);
@@ -144,18 +144,45 @@ function wantedStrings({ plugins, CORE_FIELD_KEYS, CORE_SECTIONS, UI_STRINGS, PL
   }
   for (const shape of Object.values(CORE_SECTIONS)) fieldStrings("core", shape, i18n, wanted, CORE_FIELD_KEYS);
   for (const [key, english] of Object.entries(UI_STRINGS)) wanted.set(key, english);
-  sourceStrings(wanted);
 
   // A key can be referenced without a literal `t("key", "English")` call: the
   // fallback may be a variable, the field-text tables map fields to existing
   // menu/UI keys, and some calls build the key from a template. Keep all of
   // those too, or pruning would delete live strings.
   const keep = new Set(wanted.keys());
-  referencedStrings(keep);
-  literalKeyStrings(keep);
+  const pluginIds = plugins.map((plugin) => plugin.id);
+  const patterns: RegExp[] = [];
+  const ids = pluginIds.map(escapeRegExp);
+  const anyPluginId = ids.length > 0 ? `(?:${ids.join("|")})` : undefined;
+  const sourceCall = /\bt\(\s*"([\w.-]+)"\s*,\s*"((?:[^"\\]|\\.)*)"/g;
+  const refCall = /\bt\(\s*"([\w.-]+)"/g;
+  const literal = /["'`]([\w.-]+\.[\w.-]+)["'`]/g;
+  const templateCall = /\bt\(\s*`([^`]*)`/g;
+
+  walkSources((text) => {
+    for (const [, key, english] of text.matchAll(sourceCall)) {
+      const value = JSON.parse(`"${english}"`) as string;
+      wanted.set(key!, value);
+      keep.add(key!);
+    }
+    for (const [, key] of text.matchAll(refCall)) keep.add(key!);
+    for (const [, key] of text.matchAll(literal)) keep.add(key!);
+    for (const [, raw] of text.matchAll(templateCall)) {
+      if (!raw || raw.startsWith("${") || !raw.includes("${")) continue;
+      const parts = raw.split(/\$\{[^}]*\}/).map(escapeRegExp);
+      if (parts.length < 2) continue;
+      const scoped = raw.startsWith("plugins.${");
+      if (scoped && !anyPluginId) continue;
+      let pattern = parts[0]!;
+      for (let index = 1; index < parts.length; index++) {
+        pattern += (scoped && index === 1 ? anyPluginId! : "[^.]+") + parts[index]!;
+      }
+      patterns.push(new RegExp(`^${pattern}$`));
+    }
+  });
   addFieldTextKeys(keep, CORE_FIELD_KEYS);
   addPluginFieldTextKeys(keep, PLUGIN_FIELD_KEYS);
-  return { wanted, keep, patterns: templatePatterns(plugins.map((plugin) => plugin.id)) };
+  return { wanted, keep, patterns };
 }
 
 function addFieldTextKeys(out: Set<string>, table: Readonly<Record<string, FieldTextKeys>>) {
@@ -197,64 +224,6 @@ function fieldStrings(
       for (const option of field.options) if (!keys?.options?.[option.value]) out.set(`${key}.options.${option.value}`, option.label);
     }
   }
-}
-
-/** Literal `t("key", "English"…)` calls (plugins use `ctx.t`). */
-function sourceStrings(out: Map<string, string>) {
-  const call = /\bt\(\s*"([\w.-]+)"\s*,\s*"((?:[^"\\]|\\.)*)"/g;
-  walkSources((text) => {
-    for (const [, key, english] of text.matchAll(call)) out.set(key!, JSON.parse(`"${english}"`));
-  });
-}
-
-/** Every literal first argument of a `t(...)` call, whatever its fallback is. */
-function referencedStrings(out: Set<string>) {
-  const call = /\bt\(\s*"([\w.-]+)"/g;
-  walkSources((text) => {
-    for (const [, key] of text.matchAll(call)) out.add(key!);
-  });
-}
-
-/** Any dotted string literal (keys chosen by a ternary, passed through a variable, etc.). */
-function literalKeyStrings(out: Set<string>) {
-  const literal = /["'`]([\w.-]+\.[\w.-]+)["'`]/g;
-  walkSources((text) => {
-    for (const [, key] of text.matchAll(literal)) out.add(key!);
-  });
-}
-
-/**
- * Keys built from a template (e.g. ``t(`plugins.x.${value}`, …)``), as patterns
- * to keep. Two shapes need care:
- *
- * - A template that interpolates the plugin id (`plugins.${id}.name`) is scoped
- *   to the plugins that actually load. A generic `[^.]+` there keeps every
- *   retired plugin's namespace alive for good, which is exactly what pruning
- *   exists to remove.
- * - A template whose first segment is the interpolation (`t(`${key}.label`)`,
- *   the key being composed elsewhere) cannot describe the dotted key it is
- *   aiming at; keeping `x.label`-shaped keys instead only over-keeps.
- */
-function templatePatterns(pluginIds: readonly string[]): RegExp[] {
-  const call = /\bt\(\s*`([^`]*)`/g;
-  const patterns: RegExp[] = [];
-  const ids = pluginIds.map(escapeRegExp);
-  const anyPluginId = ids.length > 0 ? `(?:${ids.join("|")})` : undefined;
-  walkSources((text) => {
-    for (const [, raw] of text.matchAll(call)) {
-      if (!raw || raw.startsWith("${") || !raw.includes("${")) continue;
-      const parts = raw.split(/\$\{[^}]*\}/).map(escapeRegExp);
-      if (parts.length < 2) continue;
-      const scoped = raw.startsWith("plugins.${");
-      if (scoped && !anyPluginId) continue;
-      let pattern = parts[0]!;
-      for (let index = 1; index < parts.length; index++) {
-        pattern += (scoped && index === 1 ? anyPluginId! : "[^.]+") + parts[index]!;
-      }
-      patterns.push(new RegExp(`^${pattern}$`));
-    }
-  });
-  return patterns;
 }
 
 function walkSources(visit: (text: string) => void) {

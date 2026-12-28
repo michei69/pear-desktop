@@ -85,7 +85,7 @@ export const PLUGIN_MIGRATIONS: Record<string, PluginMigration> = {
     // Listened on every address before, so an upgrading user keeps reachability
     // from other devices instead of silently dropping to loopback. The empty value
     // binds IPv4 and IPv6 (Node's `::`).
-    if (!("hostname" in entry)) setNew(entry, "hostname", "");
+    setNew(entry, "hostname", "");
   },
   "auth-proxy-adapter": (entry, config) => {
     // The adapter used to forward to the app's proxy option; the plugin has its own address now.

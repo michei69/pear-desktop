@@ -3,20 +3,9 @@
 
 import { app, type BrowserWindow, clipboard, Menu, type MenuItemConstructorOptions, shell } from "electron";
 import { type PluginMenuItem, stripMusicSubdomain, stripSIParam } from "@pear/sdk";
-import { type ApiServerConfig, type CoreSection } from "@pear/sdk/core-config";
+import type { CoreSection } from "@pear/sdk/core-config";
 import type { Translate } from "@pear/sdk/i18n";
-import type { Themes } from "./themes.ts";
-import type { UpdateChannel } from "./updates.ts";
 import { alive } from "./windows.ts";
-
-/** What the menu needs from the theme engine; tests pass a fake. */
-export type MenuThemes = Pick<Themes, "all" | "selected" | "presets" | "select" | "setPreset" | "import" | "openFolder">;
-
-/** The API server's options, and the write path that applies them (it rebinds itself). */
-export interface ApiServerMenu {
-  config: ApiServerConfig;
-  set(patch: Partial<ApiServerConfig>): void;
-}
 
 /** A plugin as the Plugins menu lists it. */
 export interface MenuPlugin {
@@ -31,15 +20,11 @@ export interface MenuEnvironment {
   /** The YTM window. */
   window(): BrowserWindow | undefined;
   openSettings(): void;
-  /** The theme folders, for the theme submenu. */
-  themes: MenuThemes;
   /** Plugins' items (`ctx.addMenuItem`), below Settings. */
   pluginItems(): readonly PluginMenuItem[];
   /** The plugins the Plugins menu toggles; without it (or an empty catalog) the menu is left out. */
   pluginCatalog?(): readonly MenuPlugin[];
   setPluginEnabled?(id: string, enabled: boolean): void;
-  /** The API server's menu (the plugin submenu); left out while the host doesn't expose it. */
-  apiServer?(): ApiServerMenu | undefined;
   /** A core option the Options menu mirrors (the settings window writes the same key). */
   coreOption?(section: CoreSection, key: string): unknown;
   setCoreOption?(section: CoreSection, patch: Record<string, unknown>): void;
@@ -51,20 +36,8 @@ export interface MenuEnvironment {
   /** Whether this instance holds the single-instance lock (another launch then focuses it). */
   singleInstanceLock(): boolean;
   setSingleInstanceLock(value: boolean): void;
-  /** The open YTM page's language, for Language › Sync; both or the submenu is left out. */
-  languageFromYtm?(): Promise<string | null>;
-  languageToYtm?(): Promise<void>;
-  /** Persists the app language (a restart applies it). */
-  setLanguage?(language: string): void;
   /** Whether copying the current URL should drop `music.` and `si`. */
   shareLinkOptions?(): { stripMusic: boolean; stripSI: boolean };
-  /** Only packaged builds have an update channel (and pass these). */
-  updatesSupported?(): boolean;
-  checkForUpdates?(): void;
-  autoUpdates?(): boolean;
-  setAutoUpdates?(value: boolean): void;
-  updateChannel?(): UpdateChannel;
-  setUpdateChannel?(value: UpdateChannel): void;
   /** config.json */
   settingsPath: string;
   restart(): void;

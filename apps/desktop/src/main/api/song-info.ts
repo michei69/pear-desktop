@@ -1,7 +1,7 @@
 // The player state mapped to the API's SongInfo shape and mode names.
 
 import { livePosition, type LikeStatus, type NowPlaying, type RepeatMode } from "@pear/sdk";
-import { isPlaying } from "@pear/sdk/util";
+import { isPaused } from "@pear/sdk/util";
 import type { SongDetails } from "@pear/sdk/song-details";
 import type { MediaTypeName, SongInfo } from "./types.ts";
 
@@ -19,10 +19,6 @@ export const RATING_NAMES: Record<LikeStatus, "LIKE" | "DISLIKE" | "INDIFFERENT"
   dislike: "DISLIKE",
   none: "INDIFFERENT",
 };
-
-export function isPaused(state: NowPlaying) {
-  return state.ad || !isPlaying(state);
-}
 
 export function songInfo(state: NowPlaying, details: SongDetails | undefined): SongInfo | null {
   const track = state.track;

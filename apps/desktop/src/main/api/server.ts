@@ -8,7 +8,7 @@ import type { Duplex } from "node:stream";
 import { errorMessage } from "@pear/sdk/util";
 import { type WebSocket, WebSocketServer } from "ws";
 import { verifyToken } from "./jwt.ts";
-import { readBody, validateBody } from "./body-schema.ts";
+import { BODY_TOO_LARGE, readBody, validateBody } from "./body-schema.ts";
 import { handleMcpRequest, MCP_PATH } from "./mcp.ts";
 import type { McpTool } from "./mcp-tools.ts";
 import { openApiDocument } from "./openapi.ts";
@@ -47,8 +47,7 @@ const CORS_HEADERS = {
   "Access-Control-Allow-Private-Network": "true",
 };
 
-// 5.3x understands the document's QUERY operations; older pinned versions
-// would refuse the version outright.
+// OpenAPI 3.1.0 documents QUERY routes as POST for Swagger UI compatibility.
 const SWAGGER_HTML = `<!doctype html>
 <html><head><meta charset="utf-8"><title>Pear Desktop API</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.34.1/swagger-ui.css"></head>
@@ -66,7 +65,7 @@ interface CompiledRoute {
   names: string[];
 }
 
-type Match = { route: Route; params: Record<string, string> } | { status: 404 | 405 };
+type Match = { route: Route; params: Record<string, string> } | { status: 400 | 404 | 405 };
 
 export function isAuthorized(auth: AuthConfig, header: string | undefined | null, bearerOnly = true) {
   if (auth.authStrategy === "NONE") return true;
@@ -116,7 +115,11 @@ function matchRoute(compiled: readonly CompiledRoute[], method: string, pathname
     if (!found) continue;
     pathExists = true;
     if (route.method !== method) continue;
-    return { route, params: Object.fromEntries(names.map((name, i) => [name, decodeURIComponent(found[i + 1]!)])) };
+    try {
+      return { route, params: Object.fromEntries(names.map((name, i) => [name, decodeURIComponent(found[i + 1]!)])) };
+    } catch {
+      return { status: 400 };
+    }
   }
   return { status: pathExists ? 405 : 404 };
 }
@@ -144,8 +147,7 @@ function requestListener(options: ServerOptions, compiled: readonly CompiledRout
     if (url.pathname === MCP_PATH) {
       const mcp = options.mcp;
       // 404 like an unmounted endpoint while the switch is off.
-      if (!mcp) return sendReply(res, { status: 404, body: { error: "Not found" } });
-      if (!mcp.enabled()) return sendReply(res, { status: 404, body: { error: "Not found" } });
+      if (!mcp?.enabled()) return sendReply(res, { status: 404, body: { error: "Not found" } });
       if (method !== "POST") return sendReply(res, { status: 405, body: { error: "Method not allowed" } });
       if (!isAuthorized(options.auth(), req.headers.authorization)) {
         res.writeHead(401, { ...CORS_HEADERS, "Content-Type": "text/plain" }).end("Unauthorized");
@@ -155,14 +157,17 @@ function requestListener(options: ServerOptions, compiled: readonly CompiledRout
     }
 
     const match = matchRoute(compiled, method, url.pathname);
-    if ("status" in match) return sendReply(res, { status: match.status, body: { error: "Not found" } });
+    if ("status" in match) {
+      const message = match.status === 405 ? "Method not allowed" : match.status === 400 ? "Bad request" : "Not found";
+      return sendReply(res, { status: match.status, body: { error: message } });
+    }
     const { route, params } = match;
     if (!route.public && !isAuthorized(options.auth(), req.headers.authorization)) {
       res.writeHead(401, { ...CORS_HEADERS, "Content-Type": "text/plain" }).end("Unauthorized");
       return;
     }
     const body = route.body ? await readJsonBody(req, route.body) : { body: {} };
-    if ("error" in body) return sendReply(res, { status: 400, body: { error: body.error } });
+    if ("error" in body) return sendReply(res, { status: body.status, body: { error: body.error } });
     sendReply(
       res,
       await route.handle({ params, body: body.body, query: url.searchParams, remoteAddress: req.socket.remoteAddress ?? "unknown" }),
@@ -182,18 +187,19 @@ function requestListener(options: ServerOptions, compiled: readonly CompiledRout
 async function readJsonBody(
   req: IncomingMessage,
   schema: BodySchema | "json",
-): Promise<{ body: Record<string, unknown> } | { error: string }> {
+): Promise<{ body: Record<string, unknown> } | { status: 400 | 413; error: string }> {
   let parsed: unknown;
   try {
     const text = await readBody(req);
     // RPC methods without input may be called with an empty body.
     parsed = schema === "json" && text.trim() === "" ? undefined : JSON.parse(text);
-  } catch {
-    return { error: "invalid JSON body" };
+  } catch (error) {
+    if (error instanceof Error && error.message === BODY_TOO_LARGE) return { status: 413, error: BODY_TOO_LARGE };
+    return { status: 400, error: "invalid JSON body" };
   }
   if (schema !== "json") {
     const error = validateBody(schema, parsed);
-    if (error) return { error };
+    if (error) return { status: 400, error };
   }
   // Checked above, or (RPC calls) by the method's own input schema; an empty
   // optional body reads as an empty object.

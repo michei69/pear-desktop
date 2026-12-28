@@ -3,6 +3,7 @@
 
 import { isJsonObject } from "./body-schema.ts";
 import type { Operations, Outcome } from "./operations.ts";
+import { parseQueueIndex } from "./routes.ts";
 import type { BodySchema, Method, Reply, Route, RouteRequest } from "./types.ts";
 
 export const API_V2 = "/api/v2";
@@ -65,7 +66,7 @@ export function createV2Routes(operations: Operations): Route[] {
     summary: "Get the current video as the unified song info object",
     async handle() {
       const result = await operations.video();
-      return answer(result, (value) => (value ? ok(value) : NO_CONTENT), fail);
+      return answer(result, (value) => (value ? ok(value) : NO_CONTENT));
     },
   };
 
@@ -106,12 +107,12 @@ export function createV2Routes(operations: Operations): Route[] {
       body: "json",
       async handle({ body }: RouteRequest) {
         const videoId = typeof body.videoId === "string" ? body.videoId : undefined;
-        return answer(await operations.downloadVideo(videoId), () => NO_CONTENT, fail);
+        return answer(await operations.downloadVideo(videoId), () => NO_CONTENT);
       },
     },
     readable(`${API_V2}/video/search`, "Search YTM and return its parsed results", async (query) => {
       if (!query.get("query")) return { status: 400, body: { error: "query must be a string" } };
-      return answer(await search(flag(query, "raw"), query), ok, fail);
+      return answer(await search(flag(query, "raw"), query), ok);
     }),
     ...bodyRead(
       `${API_V2}/video/search`,
@@ -124,14 +125,14 @@ export function createV2Routes(operations: Operations): Route[] {
           ...(typeof body.continuation === "string" ? { continuation: body.continuation } : {}),
           raw: body.raw === true,
         });
-        return answer(result, ok, fail);
+        return answer(result, ok);
       },
     ),
     readable(`${API_V2}/browse`, "Browse a YTM page by id or continuation", async (query) => {
       if (!query.get("browseId") && !query.get("continuation")) {
         return { status: 400, body: { error: "Provide browseId or continuation" } };
       }
-      return answer(await browse(flag(query, "raw"), query), ok, fail);
+      return answer(await browse(flag(query, "raw"), query), ok);
     }),
     ...bodyRead(`${API_V2}/browse`, "Browse a YTM page by id or continuation", "json", async ({ body }) => {
       if (typeof body.browseId !== "string" && typeof body.continuation !== "string") {
@@ -142,15 +143,15 @@ export function createV2Routes(operations: Operations): Route[] {
         ...(typeof body.continuation === "string" ? { continuation: body.continuation } : {}),
         raw: body.raw === true,
       });
-      return answer(result, ok, fail);
+      return answer(result, ok);
     }),
     readable(`${API_V2}/video/lyrics`, "Get lyrics from every provider that found some", async (query) => {
       const result = await operations.lyrics(query.get("videoId") ?? undefined);
-      return answer(result, (value) => (value ? ok(value) : NO_CONTENT), fail);
+      return answer(result, (value) => (value ? ok(value) : NO_CONTENT));
     }),
     readable(`${API_V2}/video/lyrics/translations`, "Get the cached translations of the current song's lyrics", async (query) => {
       const result = await operations.lyricsTranslations(query.get("videoId") ?? undefined);
-      return answer(result, ok, fail);
+      return answer(result, ok);
     }),
     {
       method: "POST",
@@ -161,7 +162,7 @@ export function createV2Routes(operations: Operations): Route[] {
         const lang = String(body.lang).trim();
         if (!lang) return { status: 400, body: { error: "lang must not be empty" } };
         const videoId = typeof body.videoId === "string" ? body.videoId : undefined;
-        return answer(await operations.translateLyrics(lang, videoId), ok, fail);
+        return answer(await operations.translateLyrics(lang, videoId), ok);
       },
     },
   ];
@@ -193,7 +194,7 @@ export function createV2Routes(operations: Operations): Route[] {
       summary: "Get the playback position: a 0..1 fraction with `percentage=true`, seconds otherwise",
       handle: async ({ query }) => {
         const result = await operations.playbackPosition(flag(query, "percentage"));
-        return answer(result, (value) => ok({ position: value }), fail);
+        return answer(result, (value) => ok({ position: value }));
       },
     },
     ...setters(`${API_V2}/playback/position`, "Seek to a specific time in the current song", { seconds: "number" }, (body) =>
@@ -216,9 +217,16 @@ export function createV2Routes(operations: Operations): Route[] {
       handle: () => ok({ state: operations.shuffleState() }),
     },
     action("POST", `${API_V2}/playback/shuffle`, "Shuffle the queue", operations.shuffleQueue),
-    ...setters(`${API_V2}/playback/shuffle`, "Enable or disable shuffle", { enabled: "boolean" }, (body) =>
-      operations.setShuffle(body.enabled === true),
-    ),
+    {
+      method: "PATCH",
+      path: `${API_V2}/playback/shuffle`,
+      summary: "Enable or disable shuffle",
+      body: { enabled: "boolean" },
+      handle({ body }: RouteRequest) {
+        operations.setShuffle(body.enabled === true);
+        return NO_CONTENT;
+      },
+    },
     {
       method: "GET",
       path: `${API_V2}/playback/repeat`,
@@ -272,7 +280,7 @@ export function createV2Routes(operations: Operations): Route[] {
       summary: "Get the current queue info; add `raw=true` to include each item's raw renderer",
       async handle({ query }) {
         const result = await operations.queue(flag(query, "raw"));
-        return answer(result, (value) => (value ? ok(value) : NO_CONTENT), fail);
+        return answer(result, (value) => (value ? ok(value) : NO_CONTENT));
       },
     },
     {
@@ -302,7 +310,9 @@ export function createV2Routes(operations: Operations): Route[] {
       summary: "Move the song at `index` to another position in the queue",
       body: { toIndex: "integer" },
       handle({ params, body }: RouteRequest) {
-        operations.moveInQueue(Number(params.index), Number(body.toIndex));
+        const index = parseQueueIndex(params.index);
+        if (index === null) return { status: 400, body: { error: "index must be a non-negative integer" } };
+        operations.moveInQueue(index, Number(body.toIndex));
         return NO_CONTENT;
       },
     },
@@ -311,7 +321,9 @@ export function createV2Routes(operations: Operations): Route[] {
       path: `${API_V2}/queue/{index}`,
       summary: "Remove the song at `index` from the queue",
       handle({ params }: RouteRequest) {
-        operations.removeFromQueue(Number(params.index));
+        const index = parseQueueIndex(params.index);
+        if (index === null) return { status: 400, body: { error: "index must be a non-negative integer" } };
+        operations.removeFromQueue(index);
         return NO_CONTENT;
       },
     },
@@ -331,7 +343,7 @@ export function createV2Routes(operations: Operations): Route[] {
       summary: "Get the autoplay entries; `raw=true` for raw renderers and `continuation` for the next page",
       async handle({ query }) {
         const continuation = query.get("continuation") ?? undefined;
-        return answer(await operations.autoplay(flag(query, "raw"), continuation), ok, fail);
+        return answer(await operations.autoplay(flag(query, "raw"), continuation), ok);
       },
     },
     action("DELETE", `${API_V2}/queue`, "Clear the queue", operations.clearQueue),
@@ -353,7 +365,7 @@ export function createV2Routes(operations: Operations): Route[] {
         body: "json",
         async handle({ body }: RouteRequest) {
           if (!isJsonObject(body)) return { status: 400, body: { error: "expected a JSON object" } };
-          await operations.patchConfig(body as Record<string, unknown>);
+          await operations.patchConfig(body);
           return NO_CONTENT;
         },
       },

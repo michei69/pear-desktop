@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { app, net } from "electron";
 import type { FlagMetadata, FlagMetadataMap } from "@pear/sdk/protocol";
+import { isRecord } from "@pear/sdk/util";
 
 /** The published metadata, maintained in a community datamining repo. */
 const FLAG_METADATA_URL = "https://raw.githubusercontent.com/michei69/ytm-datamining/refs/heads/main/flags.json";
@@ -26,12 +27,12 @@ const cachePath = () => path.join(app.getPath("userData"), "flags.json");
  * settings UI reads them are kept; a stray entry would render as a blank row.
  */
 export function sanitizeFlagMetadata(raw: unknown): FlagMetadataMap {
-  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return {};
+  if (!isRecord(raw)) return {};
 
   const out: FlagMetadataMap = {};
   for (const [name, entry] of Object.entries(raw)) {
-    if (typeof entry !== "object" || entry === null || Array.isArray(entry)) continue;
-    const fields = entry as Record<string, unknown>;
+    if (!isRecord(entry)) continue;
+    const fields = entry;
     const metadata: FlagMetadata = {
       requires_restart: fields.requires_restart === true,
       family: typeof fields.family === "string" ? fields.family : "",
@@ -51,7 +52,7 @@ const readCache = (): FlagMetadataMap => {
   }
 };
 
-const download = async () => {
+const download = async (): Promise<boolean> => {
   try {
     const response = await net.fetch(FLAG_METADATA_URL, { signal: AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS) });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -60,7 +61,7 @@ const download = async () => {
     // Offline, or GitHub is unreachable: the cached copy is as good as it gets.
     console.error("[pear] failed to download feature flag metadata", error);
     metadata = readCache();
-    return;
+    return false;
   }
 
   // Separate from the download: an unwritable cache must not discard the
@@ -70,23 +71,28 @@ const download = async () => {
   } catch (error) {
     console.error("[pear] failed to cache feature flag metadata", error);
   }
+  return true;
 };
 
 /** Started once at launch; the settings UI awaits the very same download. */
-export const loadFlagMetadata = (): Promise<void> => (loading ??= loadOrRefresh());
+export const loadFlagMetadata = (): Promise<void> =>
+  (loading ??= loadOrRefresh().then((ok) => {
+    // Clear on failure so a later Settings › Flags open retries once online.
+    if (!ok) loading = undefined;
+  }));
 
 /** A fresh cache skips the network; an older one is fetched again (the cache is the offline fallback). */
-async function loadOrRefresh() {
+async function loadOrRefresh(): Promise<boolean> {
   try {
     const info = fs.statSync(cachePath());
     if (Date.now() - info.mtimeMs < CACHE_TTL_MS) {
       metadata = readCache();
-      return;
+      return true;
     }
   } catch {
     // No cache yet: download now.
   }
-  await download();
+  return download();
 }
 
 export const flagMetadata = async (): Promise<FlagMetadataMap> => {

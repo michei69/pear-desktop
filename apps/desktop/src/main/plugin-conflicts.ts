@@ -85,10 +85,5 @@ function resolvePass(
     }
   }
 
-  // Keep only entries that matter: a stored-on plugin is blocked, or a
-  // stored-off plugin gets a tooltip because an active plugin owns the slot.
-  for (const id of blocked.keys()) {
-    if (!stored.has(id) && !active.size) blocked.delete(id);
-  }
   return blocked;
 }

@@ -1,4 +1,4 @@
-// An OpenAPI 3.2 document for the route table and the plugins' RPC methods.
+// An OpenAPI 3.1.0 document for the route table and the plugins' RPC methods.
 
 import { jsonSchema } from "./body-schema.ts";
 import { MCP_PATH } from "./mcp.ts";

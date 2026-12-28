@@ -3,14 +3,33 @@
 // read files, so the host reads and hashes them here.
 
 import { createHash } from "node:crypto";
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from "node:fs";
+import { isAbsolute, join, relative, resolve } from "node:path";
 import { parseManifest, type PearTheme, type ThemeJs } from "@pear/sdk/themes";
 
 export const MANIFEST_FILE = "theme.json";
 
 /** Consent is pinned to this, so it must cover the exact code that runs. */
-export const hashThemeJs = (source: string) => createHash("sha256").update(source, "utf8").digest("hex");
+export const hashText = (source: string) => createHash("sha256").update(source, "utf8").digest("hex");
+
+/** Resolves `entry` strictly inside `folder`, rejecting `..` traversal, absolute paths, and escaping symlinks. */
+function resolveThemeFile(folder: string, entry: string): string | null {
+  if (!entry || isAbsolute(entry)) return null;
+  const root = resolve(folder);
+  const target = resolve(root, entry);
+  const rel = relative(root, target);
+  if (!rel || rel.startsWith("..") || isAbsolute(rel)) return null;
+  if (!existsSync(target)) return target;
+  try {
+    const realRoot = realpathSync(root);
+    const realTarget = realpathSync(target);
+    const realRel = relative(realRoot, realTarget);
+    if (!realRel || realRel.startsWith("..") || isAbsolute(realRel)) return null;
+    return realTarget;
+  } catch {
+    return null;
+  }
+}
 
 // The folders are polled; a file missing on one pass is warned about once.
 const warned = new Set<string>();
@@ -62,11 +81,11 @@ const readCached = (path: string, warn = true): string | null => {
 /** The script hash, cached while the file's mtime and size are unchanged. */
 const hashCached = (path: string, source: string): string => {
   const stat = statOf(path);
-  if (!stat) return hashThemeJs(source);
+  if (!stat) return hashText(source);
   const key = `${stat.mtimeMs}:${stat.size}`;
   const hit = hashCache.get(path);
   if (hit?.key === key) return hit.hash;
-  const hash = hashThemeJs(source);
+  const hash = hashText(source);
   hashCache.set(path, { key, hash });
   return hash;
 };
@@ -91,12 +110,16 @@ export const readTheme = (id: string, folder: string): PearTheme | null => {
 
   let js: ThemeJs | undefined;
   if (manifest.js) {
-    const path = join(folder, manifest.js);
-    const source = readCached(path);
-    if (source === null) {
-      console.warn(`[themes] ${id}: js file "${manifest.js}" is missing, theme has no script`);
+    const path = resolveThemeFile(folder, manifest.js);
+    if (!path) {
+      console.warn(`[themes] ${id}: js file "${manifest.js}" escapes theme folder, ignoring`);
     } else {
-      js = { source, hash: hashCached(path, source) };
+      const source = readCached(path);
+      if (source === null) {
+        console.warn(`[themes] ${id}: js file "${manifest.js}" is missing, theme has no script`);
+      } else {
+        js = { source, hash: hashCached(path, source) };
+      }
     }
   }
 
@@ -108,7 +131,14 @@ export const readTheme = (id: string, folder: string): PearTheme | null => {
     ...(manifest.palette !== undefined ? { palette: manifest.palette } : {}),
     ...(manifest.presets !== undefined ? { presets: manifest.presets } : {}),
     css: cssFiles
-      .map((file) => readCached(join(folder, file)))
+      .map((file) => {
+        const path = resolveThemeFile(folder, file);
+        if (!path) {
+          console.warn(`[themes] ${id}: css file "${file}" escapes theme folder, skipping`);
+          return null;
+        }
+        return readCached(path);
+      })
       .filter((css): css is string => css !== null)
       .join("\n"),
     ...(js ? { js } : {}),

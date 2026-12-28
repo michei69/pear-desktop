@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { type BrowserWindow, nativeImage, type WebPreferences } from "electron";
+import { type BrowserWindow, dialog, nativeImage, type WebPreferences } from "electron";
 import { pearIconBitmap, ytmIconBitmap } from "@pear/sdk/icon";
 
 const ICON_SIZE = 256;
@@ -7,6 +7,12 @@ const ICON_SIZE = 256;
 /** The window, unless it is gone (closed windows throw on most calls). */
 export function alive(window: BrowserWindow | null | undefined) {
   return window && !window.isDestroyed() ? window : undefined;
+}
+
+/** Shows a message box attached to `window` when it is still open, or standalone otherwise. */
+export function showMessageBox(window: BrowserWindow | null | undefined, options: Electron.MessageBoxOptions) {
+  const parent = alive(window);
+  return parent ? dialog.showMessageBox(parent, options) : dialog.showMessageBox(options);
 }
 
 /** Shows the window and brings it to the front, restoring it if minimized. */

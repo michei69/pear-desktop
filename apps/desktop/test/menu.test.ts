@@ -1,10 +1,9 @@
 import type { PluginMenuItem } from "@pear/sdk";
-import type { ApiServerConfig, CoreSection } from "@pear/sdk/core-config";
+import type { CoreSection } from "@pear/sdk/core-config";
 import type { MenuItemConstructorOptions } from "electron";
 import { describe, expect, test, vi } from "vitest";
 import { MenuItems } from "../src/main/menu-items.ts";
-import { type ApiServerMenu, menuTemplate } from "../src/main/menu.ts";
-import { API_SERVER_CONFIG } from "./api-server-config.ts";
+import { menuTemplate } from "../src/main/menu.ts";
 
 vi.mock("electron", () => ({ app: { name: "App" }, dialog: { showOpenDialog: vi.fn() } }));
 
@@ -24,21 +23,14 @@ describe("menuTemplate", () => {
       core?: Record<string, unknown>;
       /** The restart-on-config-changes switch, as the host exposes it. */
       restartOnConfigChanges?: boolean;
-      /** The API server's menu, when the host exposes it. */
-      apiServer?: Partial<ApiServerConfig>;
     } = {},
   ) => {
     const core = options.core ?? {};
-    const api: ApiServerMenu = {
-      config: { ...API_SERVER_CONFIG, ...options.apiServer },
-      set: vi.fn(),
-    };
     return {
       platform,
       pluginItems: () => options.pluginItems ?? [],
       pluginCatalog: () => options.plugins ?? [],
       setPluginEnabled: vi.fn(),
-      apiServer: () => (options.apiServer ? api : undefined),
       coreOption: (section: CoreSection, key: string) => core[`${section}.${key}`],
       setCoreOption: vi.fn(),
       restartOnConfigChanges: () => options.restartOnConfigChanges === true,
@@ -50,15 +42,6 @@ describe("menuTemplate", () => {
       setAlwaysOnTop: vi.fn(),
       singleInstanceLock: () => true,
       setSingleInstanceLock: vi.fn(),
-      themes: {
-        all: [],
-        selected: "",
-        presets: {},
-        select: vi.fn(async () => true),
-        setPreset: vi.fn(),
-        import: vi.fn(async () => null),
-        openFolder: vi.fn(async () => ""),
-      },
       settingsPath: "/config.json",
       restart: vi.fn(),
     };

@@ -132,8 +132,7 @@ const MIGRATIONS: [version: string, migration: Migration][] = [
       if (!isRecord(discord)) return;
       // The 3.0 beta typo in the stored key.
       if (isNumber(discord.activityTimoutTime)) setNew(discord, "activityTimeoutTime", discord.activityTimoutTime);
-      if (isRecord(discord) && discord.activityTimoutEnabled !== undefined)
-        setNew(discord, "activityTimeoutEnabled", discord.activityTimoutEnabled);
+      if (discord.activityTimoutEnabled !== undefined) setNew(discord, "activityTimeoutEnabled", discord.activityTimoutEnabled);
       delete discord.activityTimoutEnabled;
       delete discord.activityTimoutTime;
     },
@@ -280,7 +279,8 @@ export function migrate(
 ): { config: StoredConfig; migrated: boolean; files: MigratedFiles } {
   const config: StoredConfig = structuredClone(stored ?? {});
   const files: MigratedFiles = {};
-  const previous = stored ? (config.__internal__?.migrations?.version ?? "0.0.0") : appVersion;
+  const storedVersion = config.__internal__?.migrations?.version;
+  const previous = stored ? (typeof storedVersion === "string" ? storedVersion : "0.0.0") : appVersion;
   // Oldest first, whatever order the entries were added in: a migration may rely
   // on an earlier one having run.
   for (const [version, migration] of [...MIGRATIONS].sort(([a], [b]) => compareVersions(a, b))) {

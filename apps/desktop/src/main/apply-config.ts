@@ -2,12 +2,13 @@
 // PATCH /pear/config and MCP patch_config tool). Settings.patch only writes the
 // file, so without this the patch is inert until a restart.
 
+import { isDeepStrictEqual } from "node:util";
 import { CORE_SECTIONS, type CoreSection } from "@pear/sdk/core-config";
 import type { Settings } from "./config.ts";
+import type { AppSection } from "./core-options.ts";
 import type { PluginHost } from "./plugins.ts";
 
-/** A core section the settings dialog edits; the API server's own section rebinds itself. */
-export type AppSection = Exclude<CoreSection, "apiServer">;
+export type { AppSection };
 const APP_SECTIONS = (Object.keys(CORE_SECTIONS) as CoreSection[]).filter((section): section is AppSection => section !== "apiServer");
 
 export interface ConfigApplyEnvironment {
@@ -35,9 +36,9 @@ export async function applyConfigPatch(env: ConfigApplyEnvironment, patch: Recor
   for (const section of APP_SECTIONS) {
     const previous = coreBefore[section];
     const next = env.settings.core(section);
-    if (!deepEqual(previous, next)) env.applyCore(section, previous, next);
+    if (!isDeepStrictEqual(previous, next)) env.applyCore(section, previous, next);
   }
-  if (!deepEqual(coreBefore.apiServer, env.settings.core("apiServer"))) await env.applyApiServer();
+  if (!isDeepStrictEqual(coreBefore.apiServer, env.settings.core("apiServer"))) await env.applyApiServer();
 
   for (const id of env.pluginIds) {
     const previous = pluginsBefore.get(id);
@@ -46,21 +47,6 @@ export async function applyConfigPatch(env: ConfigApplyEnvironment, patch: Recor
     if (next.enabled !== previous?.enabled) await env.plugins.setEnabled(id, next.enabled);
     // Only when the enabled flag did not change: setEnabled already starts the
     // part with the config the patch left in the file.
-    else if (!deepEqual(next.config, previous?.config)) await env.plugins.setConfig(id, next.config);
+    else if (!isDeepStrictEqual(next.config, previous?.config)) await env.plugins.setConfig(id, next.config);
   }
-}
-
-/** Structural equality for the JSON values config.json holds (no serialization pass). */
-function deepEqual(a: unknown, b: unknown): boolean {
-  if (Object.is(a, b)) return true;
-  if (typeof a !== "object" || typeof b !== "object" || a === null || b === null) return false;
-  if (Array.isArray(a) !== Array.isArray(b)) return false;
-  if (Array.isArray(a) && Array.isArray(b)) {
-    return a.length === b.length && a.every((value, index) => deepEqual(value, b[index]));
-  }
-  const left = a as Record<string, unknown>;
-  const right = b as Record<string, unknown>;
-  const keys = Object.keys(left);
-  if (keys.length !== Object.keys(right).length) return false;
-  return keys.every((key) => Object.hasOwn(right, key) && deepEqual(left[key], right[key]));
 }

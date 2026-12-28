@@ -1,14 +1,12 @@
 // User agents per destination. YTM gets Chromium's own UA by default (Electron's,
-// with its tokens), the fixed Chrome one while advanced.overrideUserAgent is on,
-// and a Chrome UA without the Electron/app tokens for the cases that only need
-// those gone. Google sign-in always gets Electron's own UA: claiming to be Chrome
-// (or Firefox) from Chromium is detectable and gets sign-in rejected as an insecure
-// browser, while the honest Electron UA is accepted.
+// with its tokens), or the fixed Chrome one while advanced.overrideUserAgent is on.
+// Google sign-in always gets Electron's own UA: claiming to be Chrome (or Firefox)
+// from Chromium is detectable and gets sign-in rejected as an insecure browser,
+// while the honest Electron UA is accepted.
 
-/** Electron's default UA advertises Electron and the app name; strip them. */
-export function chromeUserAgent(electronUserAgent: string) {
-  return electronUserAgent.replace(/ (?!(?:AppleWebKit|Chrome|Safari)\/)[^\s()]+\/[^\s()]+/g, "");
-}
+import { YTM_ORIGIN } from "@pear/sdk/util";
+
+export { YTM_ORIGIN };
 
 /**
  * Fixed Chrome 130 user agents, sent verbatim when `advanced.overrideUserAgent`
@@ -22,7 +20,6 @@ export function fixedChromeUserAgent(platform: string) {
 }
 
 export const GOOGLE_AUTH_ORIGIN = "https://accounts.google.com";
-export const YTM_ORIGIN = "https://music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com";
 
 export function isGoogleAuth(url: string) {
   return URL.parse(url)?.origin === GOOGLE_AUTH_ORIGIN;

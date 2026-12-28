@@ -135,6 +135,7 @@ export class Settings {
    * sections and plugin configs are normalized afterwards, unknown keys survive.
    */
   patch(values: Json): StoredConfig {
+    const coreBefore = structuredClone(this.#core);
     this.#data = mergeJson(this.#data, values) as StoredConfig;
     for (const [name, shape] of Object.entries(CORE_SECTIONS)) {
       this.#core[name as CoreSection] = normalizeConfig(shape, this.#coreSource(name as CoreSection)) as never;
@@ -147,6 +148,16 @@ export class Settings {
       });
     }
     this.#scheduleWrite();
+    for (const name of Object.keys(CORE_SECTIONS) as CoreSection[]) {
+      if (JSON.stringify(coreBefore[name]) === JSON.stringify(this.#core[name])) continue;
+      for (const listener of this.#coreListeners) {
+        try {
+          listener(name);
+        } catch (error) {
+          console.error(`[pear] a core-config listener for ${name} failed`, error);
+        }
+      }
+    }
     return this.#data;
   }
 
@@ -313,11 +324,16 @@ function paletteRecord(value: unknown): Record<string, Record<string, string>> {
   return Object.fromEntries(entries);
 }
 
+const UNSAFE_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
 /** Objects merge key by key; everything else (arrays included) replaces. */
 function mergeJson(base: unknown, patch: unknown): unknown {
   if (!isRecord(base) || !isRecord(patch)) return patch;
   const result: Json = { ...base };
-  for (const [key, value] of Object.entries(patch)) result[key] = mergeJson(base[key], value);
+  for (const [key, value] of Object.entries(patch)) {
+    if (UNSAFE_KEYS.has(key)) continue;
+    result[key] = mergeJson(base[key], value);
+  }
   return result;
 }
 

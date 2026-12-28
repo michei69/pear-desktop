@@ -168,7 +168,13 @@ export class ProtocolLinks {
   run({ command, args }: ProtocolCommand) {
     for (const action of protocolActions({ command, args })) this.#control(action);
     for (const task of protocolTasks({ command, args })) this.#perform(task);
-    for (const listener of this.#listeners) listener(command, args);
+    for (const listener of this.#listeners) {
+      try {
+        listener(command, args);
+      } catch (error) {
+        console.error("[pear] protocol listener failed:", error);
+      }
+    }
   }
 
   /** Subscribes to every link; returns the unsubscribe. */

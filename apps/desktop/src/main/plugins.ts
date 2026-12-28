@@ -246,8 +246,13 @@ export class PluginHost {
       const running = this.#instances.has(other.id);
       // A plugin whose dependency was just turned off stops with it (and comes
       // back through the start branch below when the dependency is on again).
-      if (running && other.needs?.some((need) => !states[need]?.enabled)) {
+      const missing = other.needs?.filter((need) => !states[need]?.enabled) ?? [];
+      if (running && missing.length > 0) {
         this.#stop(other.id);
+        if (states[other.id]?.enabled) {
+          const names = missing.map((need) => this.plugins.find((entry) => entry.id === need)?.name ?? need).join(", ");
+          this.#setStatus(other.id, this.t("main.plugins.needs", "Needs {{plugins}}", { plugins: names }));
+        }
         continue;
       }
       if (states[other.id]?.enabled && !running) await this.#start(other);

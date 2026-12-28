@@ -1,11 +1,12 @@
 // The main process: builds the app's parts and wires them together.
 
 import { app, dialog, session } from "electron";
+import { errorMessage } from "@pear/sdk/util";
 import { loadPlugins } from "virtual:pear/host-plugins";
 import { ApiServer } from "./api/index.ts";
 import { applyConfigPatch } from "./apply-config.ts";
 import { APP_ID, APP_NAME, registerStartMenuShortcut, relaunchOptions, setAppIdentity } from "./app-identity.ts";
-import { commit, updatesSupported } from "./app-info.ts";
+import { commit } from "./app-info.ts";
 import { hideOnClose, onActivate } from "./close.ts";
 import { Settings } from "./config.ts";
 import { seedConsent } from "./consent.ts";
@@ -76,12 +77,10 @@ async function main() {
     app.relaunch(relaunchOptions());
     app.quit();
   };
-  // Replaced once the menu exists; importing a theme adds it to the menu.
   let refreshMenu = () => {};
   let updates: UpdateManager | undefined;
-  const core = new CoreOptions(settings, plugins.t, mainWindow, () => refreshMenu(), {
+  const core = new CoreOptions(settings, plugins.t, mainWindow, {
     updates: { channelChanged: () => updates?.channelChanged() },
-    refreshMenu: () => refreshMenu(),
     // The tray plugin draws its own artwork; a no-op while it is disabled.
     refreshTrayIcons: () => void plugins.invoke("tray", "refreshIcons", []).catch(() => {}),
     restart,
@@ -170,7 +169,7 @@ async function main() {
       restarts,
       themes: core.themes,
       language: languageSync,
-      apiPageEvent: (name, payload) => api?.pageEvent?.(name, payload),
+      apiPageEvent: (name, payload) => api?.pageEvent(name, payload),
       checkUpdates: () => checkUpdatesNow(),
       core: {
         states: () => ({ ...core.states(), apiServer: api?.state() ?? { config: settings.core("apiServer") } }),
@@ -200,16 +199,7 @@ async function main() {
       t: plugins.t,
       window: () => mainWindow.window,
       openSettings,
-      themes: core.themes,
       pluginItems: () => menuItems.items,
-      // The API server's own menu (the plugin submenu).
-      apiServer: () => ({
-        config: settings.core("apiServer"),
-        set: (patch) => {
-          settings.setCore("apiServer", patch);
-          void api?.apply();
-        },
-      }),
       // The Plugins menu: the same effective state the settings cards show.
       pluginCatalog: () => {
         const states = plugins.states();
@@ -239,22 +229,10 @@ async function main() {
       setRestartOnConfigChanges: (value) => void core.set("advanced", { restartOnConfigChanges: value }),
       alwaysOnTop: () => settings.core("window").alwaysOnTop,
       setAlwaysOnTop: (alwaysOnTop) => void core.set("window", { alwaysOnTop }),
-      languageFromYtm: languageSync.fromYtm,
-      languageToYtm: languageSync.toYtm,
-      setLanguage: (value) => void core.set("general", { language: value }),
       shareLinkOptions: () => ({
         stripMusic: settings.core("general").stripMusicFromSharedLinks,
         stripSI: settings.core("general").stripSIFromSharedLinks,
       }),
-      updatesSupported: () => updatesSupported(),
-      checkForUpdates: checkUpdatesNow,
-      autoUpdates: () => settings.core("general").autoUpdates,
-      setAutoUpdates: (value) => void core.set("general", { autoUpdates: value }),
-      updateChannel: () => settings.core("general").updateChannel,
-      setUpdateChannel: (value) => {
-        // A declined downgrade leaves the setting alone; rebuild so the radio follows the store.
-        void core.set("general", { updateChannel: value }).then(() => refreshMenu());
-      },
       settingsPath: settings.path,
       singleInstanceLock: () => app.hasSingleInstanceLock(),
       setSingleInstanceLock: (locked) => {
@@ -322,11 +300,11 @@ async function main() {
               if (section !== "general" || (before.updateChannel === after.updateChannel && before.autoUpdates === after.autoUpdates)) {
                 return;
               }
-              // The update manager rereads the channel itself; the menu mirrors the new values.
               updates?.channelChanged();
-              refreshMenu();
             },
-            applyApiServer: async () => void (await api?.apply()),
+            applyApiServer: async () => {
+              await api?.apply();
+            },
           },
           patch,
         ),
@@ -363,7 +341,7 @@ async function main() {
     // The window is created late in startup; without this the app would sit in
     // the background with no UI and an unhandled rejection.
     console.error("[pear] startup failed", error);
-    dialog.showErrorBox(`${APP_NAME} could not start`, error instanceof Error ? error.message : String(error));
+    dialog.showErrorBox(`${APP_NAME} could not start`, errorMessage(error));
     app.quit();
   });
 

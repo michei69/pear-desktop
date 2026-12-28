@@ -46,25 +46,24 @@ export function ytmLanguage(language: string): string {
 
 /** Reads YTM's current `hl` from the PREF cookie; undefined with no session or an unsupported value. */
 export async function languageFromYtm(session: Session): Promise<string | undefined> {
-  const [cookie] = await session.cookies.get({ name: "PREF" });
+  const [cookie] = await session.cookies.get({ url: PREF_URL, name: "PREF" });
   if (!cookie) return undefined;
   const hl =
     cookie.value
       .split("&")
       .find((entry) => entry.startsWith("hl="))
-      ?.split("=")[1] || "en";
+      ?.slice(3) || "en";
   return appLanguage(hl);
 }
 
 /** Points YTM at one of our languages; the caller reloads to apply it. */
 export async function setYtmLanguage(session: Session, window: BrowserWindow | undefined, language: string) {
-  const [cookie] = await session.cookies.get({ name: "PREF" });
+  const [cookie] = await session.cookies.get({ url: PREF_URL, name: "PREF" });
   const prefs = cookie?.value ?? "";
-  const current = prefs.split("&").find((entry) => entry.startsWith("hl="));
   const hl = `hl=${ytmLanguage(language)}`;
-  // With no hl entry (or no cookie at all) the old value would be written back
-  // unchanged, so add one instead of replacing.
-  const value = current ? prefs.replace(current, hl) : [prefs, hl].filter(Boolean).join("&");
+  const entries = prefs ? prefs.split("&") : [];
+  const hasHl = entries.some((entry) => entry.startsWith("hl="));
+  const value = hasHl ? entries.map((entry) => (entry.startsWith("hl=") ? hl : entry)).join("&") : [...entries, hl].join("&");
 
   const details: Electron.CookiesSetDetails = { name: "PREF", url: PREF_URL, value };
   // Stay on the existing cookie rather than adding a host-only one.

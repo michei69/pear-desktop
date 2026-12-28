@@ -7,7 +7,8 @@
 
 import { livePosition, type NowPlaying } from "@pear/sdk";
 import type { SongDetails } from "@pear/sdk/song-details";
-import { isPaused, RATING_NAMES, REPEAT_NAMES, songInfo } from "./song-info.ts";
+import { isPaused } from "@pear/sdk/util";
+import { RATING_NAMES, REPEAT_NAMES, songInfo } from "./song-info.ts";
 import type { SongInfo } from "./types.ts";
 
 /** The song shape the WebSocket publishes (the v1 SongInfo, without scrobbler extras). */
@@ -138,7 +139,7 @@ export class PlayerState {
     }
   }
 
-  /** A track's details arrived: republish the song clients already heard about. */
+  /** Announces the current song (on track change, or again when its details arrive). */
   emitVideoChanged(song?: WireSongInfo, position = 0) {
     const current = song ?? this.#song;
     if (!current) return;

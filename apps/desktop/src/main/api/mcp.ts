@@ -5,14 +5,18 @@
 
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { v } from "@pear/sdk/rpc";
+import { errorMessage } from "@pear/sdk/util";
 import { validationMessage } from "../validation.ts";
-import { inputJsonSchema, isJsonObject, readBody } from "./body-schema.ts";
+import { BODY_TOO_LARGE, inputJsonSchema, isJsonObject, readBody } from "./body-schema.ts";
 import type { McpTool } from "./mcp-tools.ts";
 
 export const MCP_PATH = "/mcp";
-/** Shown by MCP clients in their server list. */
 const SERVER_INFO = { name: "pear-desktop", version: "2.1.0" };
 const FALLBACK_PROTOCOL = "2024-11-05";
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Private-Network": "true",
+};
 
 interface JsonRpcRequest {
   jsonrpc?: unknown;
@@ -45,7 +49,7 @@ async function handleCall(tools: readonly McpTool[], id: unknown, params: Record
     return {
       jsonrpc: "2.0",
       id,
-      result: { isError: true, content: [{ type: "text", text: cause instanceof Error ? cause.message : String(cause) }] },
+      result: { isError: true, content: [{ type: "text", text: errorMessage(cause) }] },
     };
   }
 }
@@ -101,10 +105,10 @@ async function handleMessage(tools: readonly McpTool[], message: JsonRpcRequest)
 
 function send(res: ServerResponse, status: number, body?: unknown) {
   if (body === undefined) {
-    res.writeHead(status).end();
+    res.writeHead(status, CORS_HEADERS).end();
     return;
   }
-  res.writeHead(status, { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }).end(JSON.stringify(body));
+  res.writeHead(status, { ...CORS_HEADERS, "Content-Type": "application/json" }).end(JSON.stringify(body));
 }
 
 /** Answers one MCP request; the caller has already checked auth and the switch. */
@@ -117,7 +121,11 @@ export async function handleMcpRequest(req: IncomingMessage, res: ServerResponse
   let parsed: unknown;
   try {
     parsed = JSON.parse(await readBody(req));
-  } catch {
+  } catch (cause) {
+    if (cause instanceof Error && cause.message === BODY_TOO_LARGE) {
+      send(res, 413, error(null, -32600, BODY_TOO_LARGE));
+      return;
+    }
     send(res, 400, error(null, -32700, "Parse error"));
     return;
   }
@@ -138,5 +146,3 @@ export async function handleMcpRequest(req: IncomingMessage, res: ServerResponse
   const response = await handleMessage(tools, parsed as JsonRpcRequest);
   send(res, response ? 200 : 202, response);
 }
-
-export { SERVER_INFO };

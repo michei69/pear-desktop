@@ -1,9 +1,9 @@
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import type { Settings, ThemeSettings } from "../src/main/config.ts";
-import { hashThemeJs, isJsConsented, readThemesFrom } from "../src/main/theme-load.ts";
+import { hashText, isJsConsented, readThemesFrom } from "../src/main/theme-load.ts";
 import { Themes } from "../src/main/themes.ts";
 
 // The engine reads the profile path and asks for consent; both stay in the test.
@@ -66,10 +66,9 @@ function writeTheme(dir: string, id: string, manifest: Record<string, unknown>, 
 
 function engine(settings: Settings, t = (key: string, fallback?: string) => fallback ?? key) {
   const onChange = vi.fn();
-  const onCatalogChange = vi.fn();
-  const instance = new Themes(settings, t, onChange, onCatalogChange);
+  const instance = new Themes(settings, t, onChange);
   engines.push(instance);
-  return { instance, onChange, onCatalogChange };
+  return { instance, onChange };
 }
 
 describe("theme folders", () => {
@@ -86,32 +85,49 @@ describe("theme folders", () => {
 
     const [theme] = readThemesFrom(join(dir, "themes"));
     expect(theme).toMatchObject({ id: "sunset", name: "Sunset", css: "a {}\nb {}", palette: { accent: "#f00" } });
-    expect(theme?.js?.hash).toBe(hashThemeJs("module.exports = {};"));
+    expect(theme?.js?.hash).toBe(hashText("module.exports = {};"));
     expect(readThemesFrom(join(dir, "themes"))).toHaveLength(1);
     // Consent is pinned to the exact source.
     expect(isJsConsented(theme!, {})).toBe(false);
     expect(isJsConsented(theme!, { sunset: theme!.js!.hash })).toBe(true);
     expect(isJsConsented({ id: "plain" }, {})).toBe(true);
   });
+
+  test("rejects CSS and JS paths that escape the theme folder via traversal or symlinks", () => {
+    const dir = profile();
+    writeFileSync(join(dir, "secret.css"), "body { color: red; }");
+    writeFileSync(join(dir, "secret.js"), "module.exports = {};");
+    const folder = writeTheme(
+      dir,
+      "escape",
+      { css: ["../secret.css", "../../secret.css", "link.css", "ok.css"], js: "../secret.js" },
+      { "ok.css": "body { color: green; }" },
+    );
+    try {
+      symlinkSync(join(dir, "secret.css"), join(folder, "link.css"));
+    } catch {
+      // Symlinks may require elevated privileges on Windows.
+    }
+
+    const [theme] = readThemesFrom(join(dir, "themes"));
+    expect(theme?.css).toBe("body { color: green; }");
+    expect(theme?.js).toBeUndefined();
+  });
 });
 
 describe("Themes", () => {
-  test("polling rebuilds the menu only when a theme is added or removed", async () => {
+  test("polling notices edited and added theme folders", async () => {
     const dir = profile();
     writeTheme(dir, "sunset", { name: "Sunset", css: "style.css" }, { "style.css": "sunset {}" });
     const { settings } = fakeSettings();
-    const { instance, onChange, onCatalogChange } = engine(settings);
+    const { instance, onChange } = engine(settings);
     instance.start();
 
-    // Editing an existing theme refreshes the page and the settings UI, not the menu.
     writeFileSync(join(dir, "themes", "sunset", "style.css"), "sunset { accent: red; }");
     await vi.waitFor(() => expect(onChange).toHaveBeenCalled(), { timeout: 5000, interval: 50 });
-    expect(onCatalogChange).not.toHaveBeenCalled();
 
-    // A folder added outside the app joins the menu.
     writeTheme(dir, "forest", { name: "Forest", css: "style.css" }, { "style.css": "forest {}" });
-    await vi.waitFor(() => expect(onCatalogChange).toHaveBeenCalled(), { timeout: 5000, interval: 50 });
-    expect(instance.all.map((theme) => theme.id)).toContain("forest");
+    await vi.waitFor(() => expect(instance.all.map((theme) => theme.id)).toContain("forest"), { timeout: 5000, interval: 50 });
   });
 
   test("a manifest-only edit reaches the renderer without touching the CSS", async () => {
@@ -238,7 +254,7 @@ describe("Themes", () => {
 
     electron.messageResponse = 0;
     expect(await instance.select("trusted")).toBe(true);
-    const hash = hashThemeJs("module.exports = {};");
+    const hash = hashText("module.exports = {};");
     expect(config().themeConsent.trusted).toBe(hash);
     expect(instance.state().themes.find((theme) => theme.id === "trusted")?.js?.hash).toBe(hash);
 
@@ -258,14 +274,14 @@ describe("Themes", () => {
     writeFileSync(css, "imported {}");
 
     const { settings, config } = fakeSettings();
-    const { instance, onCatalogChange } = engine(settings);
+    const { instance, onChange } = engine(settings);
     instance.start();
 
     const id = await instance.import([css]);
     expect(id).toBe("imported");
     expect(config().theme).toBe("imported");
     expect(instance.state().themes[0]?.css).toBe("imported {}");
-    expect(onCatalogChange).toHaveBeenCalled();
+    expect(onChange).toHaveBeenCalled();
     expect(existsSync(join(dir, "themes", "imported", "style.css"))).toBe(true);
   });
 });

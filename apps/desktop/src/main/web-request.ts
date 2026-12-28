@@ -185,7 +185,7 @@ function compilePattern(pattern: string): CompiledPattern {
   const pathRegex = new RegExp(`^${path.split("*").map(escapeRegExp).join(".*")}$`);
   return (target) => {
     const targetScheme = target.protocol.slice(0, -1);
-    const schemeMatches = scheme === "*" ? WILDCARD_SCHEMES.includes(targetScheme) : scheme === targetScheme;
+    const schemeMatches = scheme === "*" ? WILDCARD_SCHEMES.includes(targetScheme) : scheme?.toLowerCase() === targetScheme;
     return schemeMatches && hostMatches(host, target) && pathRegex.test(target.pathname + target.search);
   };
 }

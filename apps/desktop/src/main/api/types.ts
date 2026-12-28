@@ -3,15 +3,22 @@
 import type { NowPlaying, PlayerAction } from "@pear/sdk";
 import type { SongDetails } from "@pear/sdk/song-details";
 
-/** QUERY is the body-carrying safe method v2 uses for search/browse (OpenAPI 3.2). */
+/** QUERY is the body-carrying safe method v2 uses for search/browse (documented as POST in OpenAPI 3.1.0). */
 export type Method = "GET" | "POST" | "PATCH" | "DELETE" | "QUERY";
 export type FieldType = "number" | "integer" | "string" | "boolean";
 /**
- * Field name → type. A trailing "?" marks it optional; an array is an enum of
- * strings; `string[]`/`number[]` are typed arrays; `record` is any JSON object
- * (values not checked, e.g. a config patch).
+ * Field name → type. A trailing "?" marks it optional; an array is a required enum
+ * of strings; `{ enum, optional }` is an optional enum; `string[]`/`number[]` are
+ * typed arrays; `record` is any JSON object (values not checked, e.g. a config patch).
  */
-export type FieldSpec = FieldType | `${FieldType}?` | "string[]" | "number[]" | "record" | readonly string[];
+export type FieldSpec =
+  | FieldType
+  | `${FieldType}?`
+  | "string[]"
+  | "number[]"
+  | "record"
+  | readonly string[]
+  | { readonly enum: readonly string[]; readonly optional?: boolean };
 export type BodySchema = Record<string, FieldSpec>;
 
 export interface Reply {

@@ -5,9 +5,10 @@ import { readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { app, shell } from "electron";
 import { embed } from "@pear/sdk/macros" with { type: "macro" };
+import { YTM_NAME } from "@pear/sdk/util";
 import { buildLabel, copyright } from "./app-info.ts";
 export const APP_ID = "com.github.th-ch.\u0079\u006f\u0075\u0074\u0075\u0062\u0065\u002d\u006d\u0075\u0073\u0069\u0063";
-export const APP_NAME = "\u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0020\u004d\u0075\u0073\u0069\u0063";
+export const APP_NAME = YTM_NAME;
 
 /** Must run first, before anything reads userData. */
 export function setAppIdentity() {
@@ -74,7 +75,7 @@ const YTM_SHORTCUT_ICON = embed("generated/icons/win/icon-ytm.ico");
 /** Where the .ico is written for shortcuts to point at; a .lnk stores a file path. */
 let shortcutIcon: string | undefined;
 
-export function shortcutIconPath() {
+function shortcutIconPath() {
   if (shortcutIcon) return shortcutIcon;
   shortcutIcon = join(app.getPath("userData"), "icon-ytm.ico");
   writeFileSync(shortcutIcon, Buffer.from(YTM_SHORTCUT_ICON, "base64"));

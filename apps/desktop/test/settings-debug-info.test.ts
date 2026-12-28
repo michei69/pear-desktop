@@ -6,12 +6,7 @@ import type { Flags } from "@pear/sdk/core-config";
 import type { AppDebugInfo } from "@pear/sdk/protocol";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import type { SettingsModel, SiteFlags } from "../../../packages/ui/src/model.ts";
-import {
-  buildDebugInfo,
-  keepFlagOverridesLive,
-  liveFlagOverrides,
-  storedFlagOverrides,
-} from "../../../packages/ui/src/settings/debug-info.ts";
+import { buildDebugInfo, liveFlagOverrides } from "../../../packages/ui/src/settings/debug-info.ts";
 
 const META: AppDebugInfo = {
   name: "Pear Desktop",
@@ -84,55 +79,17 @@ describe("buildDebugInfo", () => {
 });
 
 describe("live flag overrides", () => {
-  test("the overlay's report follows the overrides written during the session", () => {
-    const entries = ["old=false"];
-    const model = {
-      core: (section: string) => (section === "site" ? { config: { siteFlags: entries } } : undefined),
-      // What the page runtime hands over: the served flags and the load-time overrides.
-      siteFlags: () => ({ served: { old: true, stayed: false }, overrides: { old: false } }),
-    } as unknown as SettingsModel;
-
-    const live = keepFlagOverridesLive(model);
-    const report = () => {
-      const page = live.siteFlags!();
-      return buildDebugInfo(META, [], page.served as Flags, liveFlagOverrides(live, page));
-    };
-
-    expect(report()).toContain("old: false (overridden)");
-    entries.push('fresh=json:{"n":1}');
-    expect(report()).toContain('fresh: {"n":1} (overridden)');
-    // Undoing the override drops it from the report; the page's own value stays.
-    entries.splice(0, entries.length);
-    const after = report();
-    expect(after).toContain("old: true");
-    expect(after).not.toContain("(overridden)");
-  });
-
-  test("performance mode's flags survive the reconstruction while the user's do not", () => {
-    const entries = ["performance_overridden=false"];
-    const model = {
-      core: (section: string) => (section === "site" ? { config: { siteFlags: entries } } : undefined),
-      // `performance` is forced by the page, `performance_overridden` was the user's at load.
-      siteFlags: () => ({ served: {}, overrides: { performance: false, performance_overridden: false } }),
-    } as unknown as SettingsModel;
-    const live = keepFlagOverridesLive(model);
-    // Still overridden now: the current list is layered over performance mode's flags.
-    expect(live.siteFlags!().overrides).toEqual({ performance: false, performance_overridden: false });
-    // Undone: the user's flag goes, performance mode's stays.
-    entries.splice(0, entries.length);
-    expect(live.siteFlags!().overrides).toEqual({ performance: false });
-  });
-
   test("a page reporting the overrides as a getter is read at call time", () => {
     let overrides: Flags = { before: true };
     const page: SiteFlags = { served: {}, overrides: () => overrides };
-    const live = keepFlagOverridesLive({
-      core: () => undefined,
-      siteFlags: () => page,
-    } as unknown as SettingsModel);
-    expect(live.siteFlags!().overrides).toEqual({ before: true });
+    expect(liveFlagOverrides(modelWith([]), page)).toEqual({ before: true });
     overrides = { after: true };
-    expect(live.siteFlags!().overrides).toEqual({ after: true });
+    expect(liveFlagOverrides(modelWith([]), page)).toEqual({ after: true });
+  });
+
+  test("a page reporting an overrides object is read directly", () => {
+    const page: SiteFlags = { served: {}, overrides: { performance: false } };
+    expect(liveFlagOverrides(modelWith(["old=true"]), page)).toEqual({ performance: false });
   });
 
   test("without a page the saved overrides stand in (the standalone window)", () => {

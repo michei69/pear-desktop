@@ -1,6 +1,7 @@
 import { app, BrowserWindow, ipcMain, type IpcMainEvent, type IpcMainInvokeEvent, shell } from "electron";
 import { pluginActions } from "@pear/sdk";
 import { isCoreSection, type CoreSection } from "@pear/sdk/core-config";
+import { isRecord } from "@pear/sdk/util";
 import {
   type Bootstrap,
   CHANNEL,
@@ -38,7 +39,7 @@ function isPageRuntime(event: IpcMainInvokeEvent | IpcMainEvent) {
 const PAGE_RUNTIME_COMMANDS = new Set<unknown>(["plugin:respond", "player:update"]);
 
 function assertPatch(patch: unknown): asserts patch is Record<string, unknown> {
-  if (typeof patch !== "object" || patch === null) throw new Error("[pear] config patch must be an object");
+  if (!isRecord(patch)) throw new Error("[pear] config patch must be an object");
 }
 
 /** Schemes the page may hand to the system; `file:` and custom handlers stay out of reach. */
@@ -117,7 +118,6 @@ export function setupIpc({
   const restartDestroyed = new Map<number, () => void>();
   const handlers: Handlers = {
     ping: (message) => `pong: ${message}`,
-    "app:version": () => app.getVersion(),
     "app:relaunch": () => {
       app.relaunch(relaunchOptions());
       // `app.exit()` skips `before-quit`, where the debounced settings write normally happens.
@@ -186,6 +186,8 @@ export function setupIpc({
       const session = event.sender.id;
       switch (name) {
         case "settings:restart-open": {
+          const previousDestroyed = restartDestroyed.get(session);
+          if (previousDestroyed) event.sender.off("destroyed", previousDestroyed);
           restarts.open(session);
           // A window can go away without closing its session (crash, app-quit path).
           const destroyed = () => {

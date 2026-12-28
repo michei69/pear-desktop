@@ -17,7 +17,8 @@ import {
 } from "@pear/sdk/themes";
 import basicCss from "./basic-theme.css?inline";
 import type { Settings } from "./config.ts";
-import { hashThemeJs, isJsConsented, MANIFEST_FILE, readThemesFrom } from "./theme-load.ts";
+import { hashText, isJsConsented, MANIFEST_FILE, readThemesFrom } from "./theme-load.ts";
+import { alive, showMessageBox } from "./windows.ts";
 
 /**
  * Palette for the theme seeded on first run, kept identical to the old built-in
@@ -76,8 +77,7 @@ async function ensureJsConsent(theme: PearTheme, t: Translate, win?: BrowserWind
     buttons: [t("main.themes.consent.allow", "Run this theme"), t("main.themes.consent.cancel", "Cancel")],
   };
 
-  // Attach the dialog to the window when we have one; at startup it stands alone.
-  const { response } = win ? await dialog.showMessageBox(win, options) : await dialog.showMessageBox(options);
+  const { response } = await showMessageBox(win, options);
   return response === 0;
 }
 
@@ -112,7 +112,6 @@ const writeBasicTheme = (folder: string, manifest: Omit<ThemeManifest, "css"> & 
 
 const seedBasicTheme = () => {
   const { folder } = uniqueThemeDir(BASIC_THEME_ID);
-  if (existsSync(join(folder, MANIFEST_FILE))) return;
 
   writeBasicTheme(folder, {
     name: "Basic",
@@ -147,30 +146,25 @@ async function pickCssFiles(win?: BrowserWindow): Promise<string[]> {
     filters: [{ name: "CSS Files", extensions: ["css"] }],
     properties: ["openFile", "multiSelections"],
   };
-  const { canceled, filePaths } = win ? await dialog.showOpenDialog(win, options) : await dialog.showOpenDialog(options);
+  const parent = alive(win);
+  const { canceled, filePaths } = parent ? await dialog.showOpenDialog(parent, options) : await dialog.showOpenDialog(options);
   return canceled ? [] : filePaths;
 }
 
-/** The theme engine: what the page applies, and the edits the UI and menu make. */
+/** The theme engine: what the page applies, and the edits the settings UI makes. */
 export class Themes {
   #settings: Settings;
   #t: Translate;
   #onChange: () => void;
-  #onCatalogChange: () => void;
   #themes: PearTheme[] = [];
   #signature = "";
   #watcher: FSWatcher | undefined;
   #pollTimer: ReturnType<typeof setTimeout> | undefined;
 
-  /**
-   * `onChange` runs when the folders or the selection change; `onCatalogChange`
-   * only when a theme folder was added, so the native menu can list it.
-   */
-  constructor(settings: Settings, t: Translate, onChange: () => void, onCatalogChange: () => void) {
+  constructor(settings: Settings, t: Translate, onChange: () => void) {
     this.#settings = settings;
     this.#t = t;
     this.#onChange = onChange;
-    this.#onCatalogChange = onCatalogChange;
   }
 
   /** The theme folders as last read, scripts included. */
@@ -181,11 +175,6 @@ export class Themes {
   /** Selected theme id, or '' for no theme. */
   get selected(): string {
     return this.#settings.themeConfig().theme;
-  }
-
-  /** Preset picks by theme id, for the menu's check marks. */
-  get presets(): Record<string, string> {
-    return this.#settings.themeConfig().themePresets;
   }
 
   /** Reads the folders, migrates and seeds once, then watches for edits. */
@@ -214,11 +203,11 @@ export class Themes {
         console.warn("[pear] theme watcher stopped; falling back to polling", error);
         this.#watcher?.close();
         this.#watcher = undefined;
-        this.#armPoll();
+        this.#schedulePoll(POLL_MS);
       });
     } catch (error) {
       console.warn("[pear] can't watch the themes folder; polling instead", error);
-      this.#armPoll();
+      this.#schedulePoll(POLL_MS);
     }
     void this.#consentSelected();
   }
@@ -230,24 +219,14 @@ export class Themes {
     this.#pollTimer = undefined;
   }
 
-  /** Debounced re-read after a filesystem event; polling keeps going if the watcher failed. */
-  #schedulePoll() {
+  /** Schedules a re-read after a filesystem burst or on the polling fallback interval. */
+  #schedulePoll(delay = WATCH_DEBOUNCE_MS) {
     if (this.#pollTimer !== undefined) clearTimeout(this.#pollTimer);
     this.#pollTimer = setTimeout(() => {
       this.#pollTimer = undefined;
-      this.#poll();
-      if (!this.#watcher) this.#armPoll();
-    }, WATCH_DEBOUNCE_MS);
-  }
-
-  /** The polling fallback loop (platforms without a recursive watcher). */
-  #armPoll() {
-    if (this.#pollTimer !== undefined) clearTimeout(this.#pollTimer);
-    this.#pollTimer = setTimeout(() => {
-      this.#pollTimer = undefined;
-      this.#poll();
-      if (!this.#watcher) this.#armPoll();
-    }, POLL_MS);
+      if (this.#refresh()) this.#onChange();
+      if (!this.#watcher) this.#schedulePoll(POLL_MS);
+    }, delay);
   }
 
   /** Themes as the renderer should see them: a script is withheld until consented. */
@@ -340,7 +319,6 @@ export class Themes {
     this.#settings.setThemeConfig({ theme: id });
     this.#refresh();
     this.#onChange();
-    this.#onCatalogChange();
     return id;
   }
 
@@ -381,7 +359,7 @@ export class Themes {
           theme.id,
           theme.name,
           JSON.stringify([theme.description ?? null, theme.author ?? null, theme.palette ?? null, theme.presets ?? null]),
-          hashThemeJs(theme.css),
+          hashText(theme.css),
           theme.js?.hash ?? "",
         ].join("\0"),
       )
@@ -398,15 +376,6 @@ export class Themes {
     if (!this.#reload()) return false;
     this.#pruneMissingThemes();
     return true;
-  }
-
-  #poll() {
-    const idsBefore = this.#themes.map((theme) => theme.id).join("\n");
-    if (!this.#refresh()) return;
-    this.#onChange();
-    // Adding or removing a folder changes the native menu's theme list; editing
-    // an existing theme's files does not, so the menu is only rebuilt for that.
-    if (this.#themes.map((theme) => theme.id).join("\n") !== idsBefore) this.#onCatalogChange();
   }
 
   /** Turns legacy `options.themes` CSS paths into a single theme folder. */

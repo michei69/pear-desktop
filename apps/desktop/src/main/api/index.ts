@@ -6,7 +6,7 @@ import { randomBytes } from "node:crypto";
 import { type NowPlaying } from "@pear/sdk";
 import type { ApiServerConfig } from "@pear/sdk/core-config";
 import type { CoreState } from "@pear/sdk/protocol";
-import { errorMessage } from "@pear/sdk/util";
+import { errorMessage, createLogger } from "@pear/sdk/util";
 import type { SongDetails } from "@pear/sdk/song-details";
 import { type BrowserWindow, dialog } from "electron";
 import type { WebSocket } from "ws";
@@ -53,10 +53,7 @@ const MAX_BUFFERED_BYTES = 1024 * 1024;
 const networkKey = (c: ApiServerConfig) =>
   JSON.stringify([c.enabled, c.hostname, c.port, c.useHttps && c.certPath, c.useHttps && c.keyPath]);
 
-const log = {
-  info: (...args: unknown[]) => console.info("[pear:api]", ...args),
-  error: (...args: unknown[]) => console.error("[pear:api]", ...args),
-};
+const log = createLogger("api");
 
 export class ApiServer {
   #env: ApiServerEnvironment;
@@ -157,7 +154,8 @@ export class ApiServer {
       const server = await this.#start(config);
       if (generation !== this.#generation) return server.close();
       this.#server = server;
-      this.#status = `${config.useHttps ? "https" : "http"}://${config.hostname}:${config.port}`;
+      const httpsEnabled = Boolean(config.useHttps && config.certPath && config.keyPath);
+      this.#status = `${httpsEnabled ? "https" : "http"}://${config.hostname}:${config.port}`;
       log.info(`listening on ${this.#status}`);
     } catch (error) {
       if (generation !== this.#generation) return;
@@ -236,14 +234,14 @@ export class ApiServer {
       // Announce the track first, with what the mirror already knows: the
       // page's extras can take seconds, and until then clients would get
       // POSITION events for a song they were never told about.
-      this.#playerState.emitVideoChanged(undefined, 0);
+      this.#playerState.emitVideoChanged();
       void this.#fetchDetails(videoId).then(() => {
         if (this.#env.player.state.track?.videoId !== videoId) return;
         const before = JSON.stringify(this.#playerState.song);
         this.#playerState.setDetails(this.#details);
         // Republish only when the details changed the payload: the first event
         // already carried the song, and a repeat would restart client UIs.
-        if (JSON.stringify(this.#playerState.song) !== before) this.#playerState.emitVideoChanged(undefined, 0);
+        if (JSON.stringify(this.#playerState.song) !== before) this.#playerState.emitVideoChanged();
       });
       // Ask synced-lyrics for the new track's lyrics only while a v2 client
       // listens: the plugin owns the fetch and its providers are network calls.

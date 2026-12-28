@@ -40,15 +40,11 @@ function environment() {
   const send = vi.fn();
   const restart = vi.fn();
   const updates = { channelChanged: vi.fn() };
-  const refreshMenu = vi.fn();
-  const core = new CoreOptions(
-    settings,
-    (_key, fallback) => fallback ?? "",
-    { send, window: undefined } as unknown as MainWindow,
-    () => {},
-    { updates, refreshMenu, restart },
-  );
-  return { settings, core, send, restart, updates, refreshMenu };
+  const core = new CoreOptions(settings, (_key, fallback) => fallback ?? "", { send, window: undefined } as unknown as MainWindow, {
+    updates,
+    restart,
+  });
+  return { settings, core, send, restart, updates };
 }
 
 beforeEach(() => {
@@ -125,7 +121,6 @@ describe("performance.backgroundThrottle", () => {
       settings,
       (_key, fallback) => fallback ?? "",
       { send: vi.fn(), window: { webContents: { setBackgroundThrottling } } } as unknown as MainWindow,
-      () => {},
       {},
     );
     return { settings, core, setBackgroundThrottling };

@@ -3,13 +3,13 @@
 // doesn't load (a broken plugin, no network…). Also the restart sessions the
 // settings surfaces report through, whose deferred restart prompt is shown here.
 
-import { BrowserWindow, dialog, protocol } from "electron";
+import { BrowserWindow, protocol } from "electron";
 import { interpolate, type Translate, type Vars } from "@pear/sdk/i18n";
 import { type RestartRequirement, SETTINGS_ORIGIN } from "@pear/sdk/protocol";
 import settingsApp from "virtual:pear/settings-app";
 import { isSettingsUrl } from "../shared/user-agent.ts";
 import { errorPage } from "./load-failure.ts";
-import { alive, appIcon, focusWindow, secureWebPreferences, showWhenReady } from "./windows.ts";
+import { alive, appIcon, focusWindow, secureWebPreferences, showMessageBox, showWhenReady } from "./windows.ts";
 
 const PAGE = `<!doctype html>
 <html lang="en">
@@ -96,7 +96,7 @@ export function openSettingsWindow(useYtmIcons: boolean) {
     minWidth: 640,
     minHeight: 480,
     backgroundColor: "#1d1b20",
-    title: "Pear Desktop settings",
+    title: text("settings-ui.open", "Pear Desktop settings"),
     icon: appIcon(useYtmIcons),
     autoHideMenuBar: true,
     show: false,
@@ -207,8 +207,7 @@ export class RestartSessions {
       cancelId: 1,
     };
     try {
-      const window = alive(this.#environment.window());
-      const { response } = window ? await dialog.showMessageBox(window, options) : await dialog.showMessageBox(options);
+      const { response } = await showMessageBox(this.#environment.window(), options);
       if (response === 0) this.#environment.restart();
     } catch (error) {
       console.error("[pear] the restart prompt failed:", error);
