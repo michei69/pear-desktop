@@ -4,7 +4,6 @@
 
 import { contextBridge, ipcRenderer, webFrame } from "electron";
 import { type Bootstrap, type Bridge, CHANNEL, type HostEvent } from "@pear/sdk/protocol";
-import pageRuntime from "virtual:pear/page-runtime";
 import { YTM_ORIGIN } from "../shared/user-agent.ts";
 
 if (location.origin === YTM_ORIGIN) {
@@ -28,13 +27,16 @@ if (location.origin === YTM_ORIGIN) {
     clearCache: () => webFrame.clearCache(),
   });
   if (bootstrap) {
-    // The page runtime is a self-contained IIFE string; CSP is stripped by the
-    // host, so indirect eval runs it in the main world's global scope.
-    contextBridge.executeInMainWorld({
-      func: (code: string) => {
-        (0, eval)(code);
-      },
-      args: [pageRuntime],
-    });
+    // The page runtime is delivered over IPC instead of embedded in the preload
+    // bundle, so the isolated world never retains a second UTF-16 copy of it.
+    const code = ipcRenderer.sendSync(CHANNEL.pageRuntime) as string | null;
+    if (code) {
+      contextBridge.executeInMainWorld({
+        func: (src: string) => {
+          (0, eval)(src);
+        },
+        args: [code],
+      });
+    }
   }
 }

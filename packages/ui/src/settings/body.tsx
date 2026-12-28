@@ -7,7 +7,7 @@ import type { PluginInfo } from "@pear/sdk/protocol";
 import { useText } from "../strings.ts";
 import { About } from "./about.tsx";
 import { BlockView, CoreCards, coreGroups, PluginCard } from "./cards.tsx";
-import { type Group, fieldMatches, groupFields, matches } from "./groups.ts";
+import { type Group, fieldMatches, groupFields } from "./groups.ts";
 import { groupPluginsByCategory, pluginCategoryLabel } from "./plugin-categories.ts";
 import { type Section, coreSectionLabel } from "./sections.ts";
 import type { Dialog } from "./state.ts";

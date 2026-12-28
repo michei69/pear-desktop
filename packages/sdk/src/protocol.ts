@@ -12,6 +12,7 @@ export const SETTINGS_ORIGIN = "pear://settings";
 export const CHANNEL = {
   invoke: "pear:invoke",
   bootstrap: "pear:bootstrap",
+  pageRuntime: "pear:page-runtime",
   event: "pear:event",
 } as const;
 

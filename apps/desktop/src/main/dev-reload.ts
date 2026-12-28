@@ -1,7 +1,6 @@
-// In dev, electron-vite rebuilds the preload bundle in watch mode, and that
-// bundle carries the page runtime (the settings UI and every plugin's page
-// part). Without a renderer dev server there is nothing for electron-vite to
-// reload, so watch the rebuilt file and reload the windows ourselves.
+// In dev, electron-vite rebuilds the preload bundles in watch mode. Without a
+// renderer dev server there is nothing for electron-vite to reload, so watch
+// the rebuilt files and reload the windows ourselves.
 
 import { watch } from "node:fs";
 import { join } from "node:path";

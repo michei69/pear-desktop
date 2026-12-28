@@ -91,6 +91,8 @@ export interface IpcEnvironment {
   /** The "restart on config changes" option: what a settings change from the surfaces restarts. */
   restartOnConfigChanges(): boolean;
   restart(): void;
+  /** The page runtime bundle served over IPC to top-level YTM frames. */
+  pageRuntime?: string;
   /** Writes pending (debounced) settings; `app.exit()` skips `before-quit`, which would otherwise flush them. */
   flushSettings(): void;
 }
@@ -112,6 +114,7 @@ export function setupIpc({
   core,
   restartOnConfigChanges,
   restart,
+  pageRuntime,
   flushSettings,
 }: IpcEnvironment) {
   /** The `destroyed` cleanup of each open restart session, removed when it closes normally. */
@@ -223,6 +226,14 @@ export function setupIpc({
     }
     if (isPageRuntime(event)) onRuntimeBootstrap(event.sender);
     event.returnValue = { ...bootstrapPayload(plugins, themes, core), windowVisible: windowVisible() };
+  });
+
+  ipcMain.on(CHANNEL.pageRuntime, (event) => {
+    if (!isTrustedSender(event) || !isPageRuntime(event)) {
+      event.returnValue = null;
+      return;
+    }
+    event.returnValue = pageRuntime ?? null;
   });
 }
 

@@ -44,7 +44,7 @@ function rewriteShareUrlInput(root: Document, options: ShareUrlOptions) {
 }
 
 /** Rewatches the share dialog as YTM re-renders it; `stop` removes everything. */
-export function createShareUrlRewriter(root: Document, options: ShareUrlOptions) {
+export function createShareUrlRewriter(root: Document, options: ShareUrlOptions, target?: Element | null) {
   let observer: MutationObserver | undefined;
   let pendingRewrite: ReturnType<typeof setTimeout> | undefined;
 
@@ -61,8 +61,9 @@ export function createShareUrlRewriter(root: Document, options: ShareUrlOptions)
     start() {
       if (observer) return;
 
+      const observeRoot = target ?? root.querySelector("ytmusic-popup-container") ?? root.documentElement;
       observer = new MutationObserver(rewrite);
-      observer.observe(root.documentElement, { childList: true, subtree: true });
+      observer.observe(observeRoot, { childList: true, subtree: true });
       root.addEventListener("click", rewrite, true);
       root.addEventListener("change", rewriteAfterChange, true);
       rewrite();

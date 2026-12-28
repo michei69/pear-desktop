@@ -5,6 +5,7 @@
 import type { NowPlaying } from "@pear/sdk";
 import type { Bridge, UiAction } from "@pear/sdk/protocol";
 import { createShareUrlRewriter } from "@pear/sdk/share-url";
+import { selectors } from "@pear/sdk/selectors";
 import { adoptSheet, styleSheet } from "@pear/sdk/stylesheets";
 import { normalizeThemeState } from "@pear/sdk/themes";
 import type { SettingsController } from "@pear/ui";
@@ -13,7 +14,7 @@ import { registerApiHandlers } from "./api.ts";
 import { Appearance } from "./appearance.ts";
 import { captureAudioGraph, rebindAudioGraph } from "./audio.ts";
 import { ContextMenuCustomizer } from "./context-menu.ts";
-import { domReady } from "./dom.ts";
+import { domReady, waitForSelector } from "./dom.ts";
 import { installActivityStamp, installInactivityKeepAlive } from "./inactivity.ts";
 import { installAnimationThrottle, installTrustedTypesPolicy, performanceModeCss } from "./performance.ts";
 import { Player, type StatePublisher } from "./player.ts";
@@ -72,20 +73,34 @@ function shareUrlOptions(config: Record<string, unknown>) {
 }
 
 let shareUrlRewriter: ReturnType<typeof createShareUrlRewriter> | undefined;
+let shareUrlWait: AbortController | undefined;
 let shareUrlReady = false;
 
 /** (Re)starts the share dialog rewriter with the current options. */
 const applyShareUrlOptions = (config: Record<string, unknown> = runner.core("general").config): void => {
   const options = shareUrlOptions(config);
   if (!shareUrlReady) return;
+  shareUrlWait?.abort();
+  shareUrlWait = undefined;
   shareUrlRewriter?.stop();
   shareUrlRewriter = undefined;
-  // performance.disableHeavyObservers: skip the page-wide watcher behind this.
+  // performance.disableHeavyObservers: skip the watcher behind this.
   if (performanceSwitches.disableHeavyObservers === true) return;
   if (!options.stripMusic && !options.stripSI) return;
-  const rewriter = createShareUrlRewriter(document, options);
-  shareUrlRewriter = rewriter;
-  rewriter.start();
+  // The share dialog lives inside YTM's popup container; wait for it so the
+  // observer watches only popups instead of the entire document.
+  const wait = new AbortController();
+  shareUrlWait = wait;
+  waitForSelector(selectors["popup.container"], { signal: wait.signal }).then(
+    (container) => {
+      if (wait.signal.aborted) return;
+      shareUrlWait = undefined;
+      const rewriter = createShareUrlRewriter(document, options, container);
+      shareUrlRewriter = rewriter;
+      rewriter.start();
+    },
+    () => {},
+  );
 };
 
 void domReady().then(() => {

@@ -3,6 +3,7 @@
 import { app, dialog, session } from "electron";
 import { errorMessage } from "@pear/sdk/util";
 import { loadPlugins } from "virtual:pear/host-plugins";
+import pageRuntime from "virtual:pear/page-runtime";
 import { ApiServer } from "./api/index.ts";
 import { applyConfigPatch } from "./apply-config.ts";
 import { APP_ID, APP_NAME, registerStartMenuShortcut, relaunchOptions, setAppIdentity } from "./app-identity.ts";
@@ -182,6 +183,7 @@ async function main() {
       },
       restartOnConfigChanges: () => settings.core("advanced").restartOnConfigChanges,
       restart,
+      pageRuntime,
       flushSettings: () => settings.flush(),
     });
     core.start();

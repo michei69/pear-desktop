@@ -29,7 +29,7 @@ Main process (`apps/desktop/src/main/index.ts`):
 Preload (`apps/desktop/src/preload/index.ts`), loaded in YTM:
 
 1. It requests a bootstrap synchronously with `ipcRenderer.sendSync(CHANNEL.bootstrap)` and exposes `window.__pear` with the bootstrap, `invoke(name, ...args)` and `onEvent(listener)`.
-2. It also exposes `window.pearPerf` (`clearCache`), which the main window uses to hand renderer caches back after a long hide, and executes the page runtime string in the main world with `contextBridge.executeInMainWorld`. Other origins, including Google sign-in, are left untouched.
+2. It also exposes `window.pearPerf` (`clearCache`), which the main window uses to hand renderer caches back after a long hide, requests the page runtime string over `CHANNEL.pageRuntime` (so the isolated world does not retain a duplicate copy of it), and executes it in the main world with `contextBridge.executeInMainWorld`. Other origins, including Google sign-in, are left untouched.
 
 Settings preload (`apps/desktop/src/preload/settings.ts`), loaded in the standalone window:
 
@@ -54,7 +54,7 @@ Standalone settings (`pear://settings`):
 
 ## Build
 
-`apps/desktop/electron.vite.config.ts` uses `electron-vite` and the `@pear/vite-plugin` plugin. It produces `out/main/index.js`, two preload bundles in CommonJS (sandboxed preloads require it) — `out/preload/index.cjs` (the YTM bridge plus the page runtime it injects) and `out/preload/settings.cjs` (the bridge-only settings window preload) — and the page bundles embedded as strings. `json.namedExports: false` keeps translation dynamic imports working, and `@michei69/node-smtc` stays external because it is a Windows-only optional native module. Packaged builds minify the main and preload bundles and emit no source maps; dev builds keep inline maps (the dev scripts also set `NODE_OPTIONS=--enable-source-maps`).
+`apps/desktop/electron.vite.config.ts` uses `electron-vite` and the `@pear/vite-plugin` plugin. It produces `out/main/index.js` (including the page bundles embedded as strings), and two lightweight CommonJS preload bundles (sandboxed preloads require it) — `out/preload/index.cjs` (the YTM bridge, fetching the page runtime over IPC) and `out/preload/settings.cjs` (the bridge-only settings window preload). `json.namedExports: false` keeps translation dynamic imports working, and `@michei69/node-smtc` stays external because it is a Windows-only optional native module. Packaged builds minify the main and preload bundles and emit no source maps; dev builds keep inline maps (the dev scripts also set `NODE_OPTIONS=--enable-source-maps`).
 
 The Vite plugin (`packages/vite-plugin-pear/src/index.ts`) generates four virtual modules:
 
