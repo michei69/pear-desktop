@@ -149,7 +149,7 @@ export default definePlugin({
       if (shouldRun() && !running) {
         running = true;
         renderer.resume?.();
-        frame = requestAnimationFrame(tick);
+        if (renderer.render) frame = requestAnimationFrame(tick);
       } else if (!shouldRun() && running) {
         running = false;
         cancelAnimationFrame(frame);
@@ -158,6 +158,7 @@ export default definePlugin({
       }
     };
     ctx.onWindowVisibility(syncLoop);
+    if (!shouldRun()) renderer.pause?.();
     syncLoop();
   },
 });

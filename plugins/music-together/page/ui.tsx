@@ -12,20 +12,13 @@ function useTogether(together: Together) {
   useEffect(() => together.subscribe(() => setTick((t) => t + 1)), [together]);
 }
 
-export function LauncherButton({ together, open, onClick }: { together: Together; open: boolean; onClick(): void }) {
+export function LauncherButton({ together, t, open, onClick }: { together: Together; t: Translate; open: boolean; onClick(): void }) {
   useTogether(together);
   const count = together.participants.length;
   const active = together.mode !== "disconnected";
+  const label = t("plugins.music-together.name", "Music Together");
   return (
-    <button
-      type="button"
-      class="launcher"
-      data-active={active}
-      aria-expanded={open}
-      aria-label="Music Together"
-      title="Music Together"
-      onClick={onClick}
-    >
+    <button type="button" class="launcher" data-active={active} aria-expanded={open} aria-label={label} title={label} onClick={onClick}>
       {together.connecting ? <span class="spinner" aria-hidden="true" /> : <PeopleIcon />}
       {active && count > 1 && <span class="count">{count}</span>}
     </button>
@@ -55,7 +48,7 @@ export function Panel(props: PanelProps) {
   useTogether(together);
   const mode = together.mode;
   return (
-    <div class={closing ? "panel panel--closing" : "panel"} role="dialog" aria-label="Music Together">
+    <div class={closing ? "panel panel--closing" : "panel"} role="dialog" aria-label={t("plugins.music-together.name", "Music Together")}>
       {together.pendingApproval ? (
         <div class="busy" role="status">
           <span class="spinner" aria-hidden="true" />
@@ -103,7 +96,7 @@ function Start({ together, t, account, name, setName, copy, toast }: PanelProps)
           <p>
             {t(
               "plugins.music-together.description",
-              "Share a playlist with others. When the host plays a song, everyone else will hear the same song",
+              "Share a playlist with others. When the host plays a song, everyone else will hear the same song.",
             )}
           </p>
         </div>
@@ -241,7 +234,7 @@ function Connected({ together, t, copy, toast }: PanelProps) {
                 title={together.permissionLabel(permission)}
                 onClick={() => void together.setPermission(permission)}
               >
-                {t("plugins.music-together.settings.defaultPermission.options." + permission, permission)}
+                {t("plugins.music-together.settings.defaultPermission.options." + permission, together.permissionLabel(permission))}
               </button>
             ))}
           </div>
@@ -425,7 +418,7 @@ function diagnosticsDetail(check: DiagnosticCheck, t: Translate) {
       return check.status === "pass"
         ? t("plugins.music-together.menu.diagnostics.detail.signaling-ok", "Reachable")
         : t("plugins.music-together.menu.diagnostics.detail.signaling-fail", "Unreachable ({{reason}})", {
-            reason: check.detail ?? "unknown",
+            reason: check.detail ?? t("plugins.music-together.menu.diagnostics.detail.unknown", "unknown"),
           });
     case "stun":
       if (check.status === "pass") {
@@ -467,7 +460,7 @@ function User({ user, t, onKick }: { user: Participant; t: Translate; onKick?: (
     <li>
       <img class="avatar" src={user.thumbnail} alt="" />
       <span class="name">{user.name}</span>
-      {user.host && <span class="tag host">host</span>}
+      {user.host && <span class="tag host">{t("plugins.music-together.ui.host", "host")}</span>}
       {!user.connected && <span class="tag">{t("plugins.music-together.ui.offline", "offline")}</span>}
       {onKick && (
         <button type="button" class="button small" onClick={onKick}>

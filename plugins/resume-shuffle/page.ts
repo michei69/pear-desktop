@@ -25,11 +25,11 @@ function onQueueSliceChange(listener: () => void): () => void {
  * player bar's markup or on the UI language. The bar's control is the fallback
  * for builds that do not expose the action.
  */
-export function shuffleQueue(): boolean {
+export function shuffleQueue(log?: (message: string, error: unknown) => void): boolean {
   const queue = playerQueue()?.queue;
   if (!queue?.shuffle) return clickShuffleButton();
   // The queue fills asynchronously, so the action may reject while it is empty.
-  void queue.shuffle().catch((error: unknown) => console.error("[resume-shuffle] shuffle failed", error));
+  void queue.shuffle().catch((error: unknown) => log?.("shuffle failed", error));
   return true;
 }
 
@@ -42,16 +42,16 @@ function clickShuffleButton(): boolean {
 }
 
 /** The queue, as the restore needs it: item count, shuffle flag and changes. */
-function shuffleAdapter(): ShuffleAdapter {
+function shuffleAdapter(ctx: Ctx): ShuffleAdapter {
   return {
     items: () => queueItems().length,
     shuffled: queueShuffleEnabled,
-    shuffle: shuffleQueue,
+    shuffle: () => shuffleQueue((message, error) => ctx.log.warn(message, error)),
     subscribe: onQueueSliceChange,
   };
 }
 
-export async function startResumeShuffle(ctx: Ctx, adapter: ShuffleAdapter = shuffleAdapter()) {
+export async function startResumeShuffle(ctx: Ctx, adapter: ShuffleAdapter = shuffleAdapter(ctx)) {
   // A restore is wanted when the app reopened on the track it closed with, the
   // queue was shuffled then, and resuming the last song is on.
   const shouldRestore = location.pathname === "/watch" && ctx.config.shuffled && ctx.core("general").resumeOnStart;
@@ -70,10 +70,11 @@ export async function startResumeShuffle(ctx: Ctx, adapter: ShuffleAdapter = shu
 
   if (!shouldRestore) return () => unsubscribeState();
 
+  const alreadyShuffled = isShuffled(adapter);
   const cancel = shuffleWhenReady(adapter, () => {
     save = true;
   });
-  ctx.log.info(`resume-shuffle: restoring a shuffled queue (${isShuffled(adapter) ? "already shuffled" : "shuffling"})`);
+  ctx.log.info(`restoring a shuffled queue (${alreadyShuffled ? "already shuffled" : "shuffling"})`);
 
   return () => {
     cancel();

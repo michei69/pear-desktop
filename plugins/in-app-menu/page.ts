@@ -18,6 +18,7 @@ const NATIVE_BUTTONS_CLASS: Partial<Record<string, string>> = {
 export async function startPage(ctx: Ctx) {
   ctx.addStyle(pageStyles);
   const state = await ctx.host.invoke("state");
+  if (ctx.signal.aborted) return;
   markTitleBar(ctx, state);
   markScrolling(ctx);
 
@@ -56,7 +57,12 @@ export async function startPage(ctx: Ctx) {
     for (const observer of watched.values()) observer.disconnect();
     watched.clear();
   });
-  await ctx.waitFor("nav_bar.right");
+  try {
+    await ctx.waitFor("nav_bar.right");
+  } catch {
+    return;
+  }
+  if (ctx.signal.aborted) return;
   place();
   // `mount` re-runs `place` whenever YTM replaces the nav bar around the menu.
   ctx.mount(menu.host, place);

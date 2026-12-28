@@ -7,10 +7,13 @@
 // artist and filtered by duration before any lyrics are fetched.
 
 import { createCipheriv, createHash } from "node:crypto";
+import { createLogger } from "@pear/sdk/util";
 import Kuroshiro from "kuroshiro";
 import { parseLrc } from "../lrc.ts";
 import type { LyricLine, LyricResult, SearchQuery } from "../types.ts";
 import type { Fetch } from "./http.ts";
+
+const log = createLogger("synced-lyrics");
 
 const EAPI_AES_KEY = "e82ckenh8dichen8";
 const EAPI_ENCODE_KEY = "3go8&$8*3*3h0k(2)2";
@@ -325,7 +328,7 @@ async function searchSongs(fetch: Fetch, keyword: string, limit = 10) {
     return parseSearchResponse(response);
   } catch (error) {
     // A malformed or empty page is no match; a dead session is retried next time.
-    console.warn("[pear:synced-lyrics] NetEase search failed", keyword, error);
+    log.warn("NetEase search failed", keyword, error);
     return [];
   }
 }
@@ -387,7 +390,7 @@ export async function netease(query: SearchQuery, fetch: Fetch): Promise<LyricRe
       lyric = await getLyric(fetch, song.id);
     } catch (error) {
       // One dead candidate must not hide the next one.
-      console.warn("[pear:synced-lyrics] NetEase lyrics failed", song.id, error);
+      log.warn("NetEase lyrics failed", song.id, error);
       continue;
     }
 

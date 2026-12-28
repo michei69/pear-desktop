@@ -69,6 +69,7 @@ export class AppMenu {
   readonly #trigger: HTMLButtonElement;
   /** Open panels, outermost first. */
   #panels: Panel[] = [];
+  #openSeq = 0;
 
   constructor(ctx: Ctx) {
     this.#ctx = ctx;
@@ -121,13 +122,16 @@ export class AppMenu {
   }
 
   async open(focusFirst: boolean) {
+    const seq = ++this.#openSeq;
     const nodes = await this.#ctx.host.invoke("menu");
+    if (seq !== this.#openSeq || this.#ctx.signal.aborted) return;
     const { items } = this.#openPanel(nodes, [], 0);
     this.#trigger.setAttribute("aria-expanded", "true");
     if (focusFirst) items.find((item) => !item.disabled)?.focus();
   }
 
   close() {
+    this.#openSeq++;
     this.#closeFrom(0);
   }
 
@@ -159,7 +163,13 @@ export class AppMenu {
     const anchor = () => (panel.owner ? besideItem(panel.owner) : belowTrigger(this.#trigger));
     panel.place = () => placePanel(panel.element, anchor(), panel.owner);
     // A panel scrolls now that long menus are capped to the window: submenus follow their item.
-    panel.element.addEventListener("scroll", () => this.#panels[level + 1]?.place(), { passive: true });
+    panel.element.addEventListener(
+      "scroll",
+      () => {
+        for (let i = level + 1; i < this.#panels.length; i++) this.#panels[i]?.place();
+      },
+      { passive: true },
+    );
     this.#root.append(panel.element);
     this.#panels[level] = panel;
     this.#fill(panel, nodes, level);

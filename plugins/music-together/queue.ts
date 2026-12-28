@@ -3,6 +3,7 @@
 // remove, reorder, play) go to the session instead, and the session's changes
 // are dispatched into it; each item shows who added it.
 
+import type { Logger } from "@pear/sdk";
 import type { Translate } from "@pear/sdk/i18n";
 import { patchMethod } from "@pear/sdk/util";
 import { decorateOwner } from "./owners.tsx";
@@ -224,6 +225,7 @@ export interface QueueOptions {
   queue: QueueElement;
   getProfile(id: string): Profile | undefined;
   t: Translate;
+  log?: Pick<Logger, "warn">;
 }
 
 export class Queue {
@@ -237,6 +239,7 @@ export class Queue {
   private owner: Profile | null = null;
   private readonly getProfile: (id: string) => Profile | undefined;
   private readonly t: Translate;
+  private readonly log: Pick<Logger, "warn"> | undefined;
   private _videoList: VideoData[] = [];
   /** A queued full sync; a newer one supersedes it. */
   private syncTimeout: ReturnType<typeof setTimeout> | undefined;
@@ -266,6 +269,7 @@ export class Queue {
     this.queue = options.queue;
     this.getProfile = options.getProfile;
     this.t = options.t;
+    this.log = options.log;
   }
 
   get videoList() {
@@ -371,7 +375,7 @@ export class Queue {
     try {
       return await this.serialize(() => this.insertVideos(videoData, index));
     } catch (error) {
-      console.warn("[music-together] queue insert failed", error);
+      this.log?.warn("queue insert failed", error);
       return false;
     }
   }
@@ -641,7 +645,7 @@ export class Queue {
 
   async syncVideo() {
     return this.serialize(() => this.replaceQueue()).catch((error: unknown) => {
-      console.warn("[music-together] queue sync failed", error);
+      this.log?.warn("queue sync failed", error);
       return false;
     });
   }

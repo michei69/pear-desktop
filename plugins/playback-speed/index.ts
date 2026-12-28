@@ -100,23 +100,30 @@ export default definePlugin({
     popover.append(...panel.body);
 
     // YTM re-creates the <video> on some seeks, ad reloads and player rebuilds,
-    // taking the old element's listeners with it; keep one listener set per
-    // element and hook the replacement as it arrives.
-    const videos = new Set<HTMLVideoElement>();
-    const enforce = () => {
-      // YTM leaves replaced elements detached; drop them so the set (and their
-      // listeners) can be collected during long sessions.
-      for (const old of videos) if (!old.isConnected) videos.delete(old);
-      const video = ctx.player.video();
-      if (!video) return;
-      if (!videos.has(video)) {
-        videos.add(video);
-        // YTM resets the rate when it loads a track.
-        ctx.listen(video, "ratechange", enforce);
-        ctx.listen(video, "loadeddata", enforce);
-      }
+    // taking the old element's listeners with it; bind only the current element.
+    let currentVideo: HTMLVideoElement | undefined;
+    let videoAbort: AbortController | undefined;
+    const applyTo = (video: HTMLVideoElement) => {
       // do-not-track owns the rate while an ad plays; adChange re-applies ours.
       applyRate(video, speed, ctx.config.preservePitch, ctx.player.state.ad);
+    };
+    const bindVideo = (video: HTMLVideoElement | null) => {
+      if (!video || video === currentVideo) return;
+      videoAbort?.abort();
+      currentVideo = video;
+      const controller = new AbortController();
+      videoAbort = controller;
+      const { signal } = controller;
+      // YTM resets the rate when it loads a track.
+      video.addEventListener("ratechange", () => applyTo(video), { signal });
+      video.addEventListener("loadeddata", () => applyTo(video), { signal });
+      applyTo(video);
+    };
+    const enforce = () => {
+      const video = ctx.player.video();
+      if (!video) return;
+      if (video !== currentVideo) bindVideo(video);
+      else applyTo(video);
     };
     const render = () => {
       button.textContent = format(speed);
@@ -149,32 +156,20 @@ export default definePlugin({
     });
     ctx.onCleanup(() => {
       save.cancel();
-      // The plugin was the only speed setter: hand every element it touched back at 1x.
-      for (const video of videos) {
-        video.playbackRate = 1;
-        video.preservesPitch = true;
+      videoAbort?.abort();
+      if (currentVideo) {
+        currentVideo.playbackRate = 1;
+        currentVideo.preservesPitch = true;
       }
+      currentVideo = undefined;
     });
 
     render();
     ctx.mount(button, "player_bar.right_controls_buttons", "prepend");
 
-    await ctx.player.videoReady();
-    // Re-apply on new tracks and player DOM changes; the observer catches a
-    // replacement <video> that appeared inside the player, which no event of
-    // the retired element would report.
+    bindVideo(await ctx.player.videoReady());
+    ctx.player.on("videoChange", bindVideo);
     ctx.player.on("trackChange", enforce);
     ctx.player.on("statusChange", enforce);
-    let enforceFrame = 0;
-    const scheduleEnforce = () => {
-      if (enforceFrame) return;
-      enforceFrame = requestAnimationFrame(() => {
-        enforceFrame = 0;
-        enforce();
-      });
-    };
-    ctx.onCleanup(() => cancelAnimationFrame(enforceFrame));
-    ctx.observe("player.api", { childList: true, subtree: true }, scheduleEnforce);
-    enforce();
   },
 });

@@ -2,9 +2,12 @@ import { spawn } from "node:child_process";
 import { existsSync, readdirSync } from "node:fs";
 import { homedir } from "node:os";
 import { delimiter, join } from "node:path";
+import { createLogger } from "@pear/sdk/util";
 import { buildSystemPrompt, buildUserPrompt, parseLinesFromJson } from "../prompt.ts";
 import type { LocalCliProviderEngine } from "../../types.ts";
 import type { ProviderEnv, TranslationProvider, TranslationProviderSettings } from "../types.ts";
+
+const log = createLogger("synced-lyrics");
 
 const ansiPattern =
   // eslint-disable-next-line no-control-regex
@@ -124,13 +127,13 @@ function runCli(command: string, args: string[], input: string, timeoutSeconds: 
 export const localCliProvider: TranslationProvider = {
   name: "local-cli",
   async translate(req, settings, env: ProviderEnv) {
-    const { engine, command, model, timeoutSeconds = 120 } = settings as TranslationProviderSettings["local-cli"];
+    const { engine, command, model, timeoutSeconds } = settings as TranslationProviderSettings["local-cli"];
 
     const normalizedEngine = normalizeEngine(engine);
     const executable = command?.trim() || normalizedEngine;
     const invocation = cliInvocation(normalizedEngine, model?.trim() || "", buildSystemPrompt(req), buildUserPrompt(req), env.userData);
 
-    console.info("[pear:synced-lyrics] Local CLI translation request", {
+    log.info("Local CLI translation request", {
       engine: normalizedEngine,
       command: executable,
       lines: req.lines.length,

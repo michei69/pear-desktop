@@ -124,8 +124,8 @@ export function mountLyrics(ctx: Ctx) {
       reportLine(null);
       return;
     }
-    // Keep the last line while minimized; no need to scan frames off screen.
-    const ms = ctx.isWindowVisible() ? position() : null;
+    if (!ctx.isWindowVisible()) return;
+    const ms = position();
     if (ms !== null) {
       const lines = store.shown.lines;
       const shifted = ms + options.offsetMs;
@@ -139,7 +139,7 @@ export function mountLyrics(ctx: Ctx) {
     follower = requestAnimationFrame(follow);
   };
   const startHeadless = () => {
-    if (follower || open || !wantsHeadless()) return;
+    if (follower || open || !wantsHeadless() || !ctx.isWindowVisible()) return;
     follower = requestAnimationFrame(follow);
   };
   const stopHeadless = () => {
@@ -148,6 +148,10 @@ export function mountLyrics(ctx: Ctx) {
     follower = 0;
     followerIndex = -1;
   };
+  ctx.onWindowVisibility(() => {
+    if (ctx.isWindowVisible()) startHeadless();
+    else stopHeadless();
+  });
 
   const setOpen = (next: boolean) => {
     if (next === open) return;

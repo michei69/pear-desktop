@@ -63,8 +63,7 @@ export default definePlugin({
       const id = await resolve(ctx.config.output);
       // An unplugged device: stay on the current output until it's back.
       if (id === undefined || id === (applied ?? "") || ctx.signal.aborted) return;
-      applied = id;
-      await setSink(id);
+      if (await setSink(id)) applied = id;
     };
     // Once any plugin creates the shared graph, the <video> plays through its
     // AudioContext and the element's own sink can no longer change (Chromium
@@ -75,7 +74,13 @@ export default definePlugin({
       const graph = await ctx.audio();
       const context = graph.context as AudioContext & Partial<SinkTarget>;
       const target = context.setSinkId ? (context as SinkTarget) : (graph.video as HTMLVideoElement & SinkTarget);
-      await target.setSinkId(id).catch((error) => ctx.log.warn("couldn't set the output device", error));
+      try {
+        await target.setSinkId(id);
+        return true;
+      } catch (error) {
+        ctx.log.warn("couldn't set the output device", error);
+        return false;
+      }
     };
 
     const choose = (output: string) => {
@@ -98,10 +103,8 @@ export default definePlugin({
     };
 
     ctx.listen(navigator.mediaDevices, "devicechange", () => void apply());
-    const showPicker = ctx.config.showPicker;
-    // Showing or hiding the picker restarts; a new device is just applied.
-    ctx.onConfigChange((config) => {
-      if (config.showPicker !== showPicker) return "restart";
+    ctx.onConfigChange(() => {
+      if (!popover.matches(":popover-open")) showButton();
       void apply();
     });
     ctx.onCleanup(() => {
@@ -122,7 +125,7 @@ export default definePlugin({
     // element has no box to anchor the popover to, so an external request shows
     // the button while the list is open.
     const showButton = () => {
-      button.hidden = !showPicker;
+      button.hidden = !ctx.config.showPicker;
     };
     showButton();
     ctx.mount(button, "player_bar.right_controls_buttons", "prepend");

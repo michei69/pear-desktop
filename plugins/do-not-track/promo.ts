@@ -9,6 +9,7 @@ interface PaperDialog extends HTMLElement {
 
 /** Watches `container` (YTM's popup container) and dismisses every promo that opens in it. */
 export function dismissPromos(container: Element, promo: string, dismiss: string, onDismiss: () => void) {
+  const timers = new Set<ReturnType<typeof setTimeout>>();
   const sweep = () => {
     for (const renderer of container.querySelectorAll(promo)) {
       const dialog = renderer.closest<PaperDialog>("tp-yt-paper-dialog");
@@ -16,10 +17,12 @@ export function dismissPromos(container: Element, promo: string, dismiss: string
       dialog.setAttribute("pear-dismissing", "");
       renderer.querySelector<HTMLElement>(dismiss)?.click();
       // The button can change with YTM's markup; closing the dialog still works then.
-      setTimeout(() => {
+      const timer = setTimeout(() => {
+        timers.delete(timer);
         if (dialog.opened) dialog.close?.();
         dialog.removeAttribute("pear-dismissing");
       }, 100);
+      timers.add(timer);
       onDismiss();
     }
   };
@@ -27,7 +30,11 @@ export function dismissPromos(container: Element, promo: string, dismiss: string
   // The dialog is reused: it is reopened by attribute changes, not re-added.
   observer.observe(container, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "aria-hidden"] });
   sweep();
-  return () => observer.disconnect();
+  return () => {
+    observer.disconnect();
+    for (const timer of timers) clearTimeout(timer);
+    timers.clear();
+  };
 }
 
 export const hidePromoCss = (promo: string) => `tp-yt-paper-dialog:has(> ${promo}) { display: none !important; }`;

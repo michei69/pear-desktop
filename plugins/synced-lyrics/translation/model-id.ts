@@ -6,7 +6,7 @@ import type { TranslationProviderSettings } from "./types.ts";
 export function getTranslationModelId(provider: TranslationProviderName, settings: TranslationProviderSettings[TranslationProviderName]) {
   if (provider === "local-cli") {
     const local = settings as TranslationProviderSettings["local-cli"];
-    return `${local.engine}:auto`;
+    return `${local.engine}:${local.model?.trim() || "auto"}`;
   }
   if (provider === "google-translate") {
     const google = settings as TranslationProviderSettings["google-translate"];

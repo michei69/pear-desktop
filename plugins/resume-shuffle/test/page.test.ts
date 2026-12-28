@@ -127,12 +127,12 @@ describe("shuffleQueue", () => {
 
   it("logs a rejected action instead of throwing", async () => {
     const error = new Error("empty queue");
-    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+    const log = vi.fn();
     stubPage({ [selectors.queue]: { queue: { shuffle: () => Promise.reject(error) } } });
 
-    expect(shuffleQueue()).toBe(true);
+    expect(shuffleQueue(log)).toBe(true);
     for (let index = 0; index < 5; index++) await Promise.resolve();
-    expect(consoleError).toHaveBeenCalledWith("[resume-shuffle] shuffle failed", error);
+    expect(log).toHaveBeenCalledWith("shuffle failed", error);
   });
 
   it("clicks the player bar's shuffle control when the action is missing", () => {

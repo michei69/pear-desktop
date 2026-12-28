@@ -26,7 +26,7 @@ export default definePlugin({
     }),
     maxRetries: config.number(5, {
       label: "Retries before skipping",
-      description: "After this many recovery attempts the track is skipped; a clean second of playback resets the count.",
+      description: "After this many recovery attempts the track is skipped; 10 seconds of healthy playback resets the count.",
       min: 1,
       max: 20,
       step: 1,

@@ -40,7 +40,7 @@ export default definePlugin({
             tooltip: ctx.t("plugins.taskbar-mediacontrol.dislike", "Dislike"),
             icon: dislikeIcon,
             // The page sets the rating (re-disliking clears it).
-            click: () => ctx.player.control({ type: "dislike" }),
+            click: () => ctx.player.control({ type: "undislike" }),
           },
           { tooltip: ctx.t("main.tray.previous", "Previous"), icon: icons.previous, click: () => ctx.player.control({ type: "previous" }) },
           {
@@ -52,7 +52,7 @@ export default definePlugin({
           {
             tooltip: ctx.t("plugins.taskbar-mediacontrol.like", "Like"),
             icon: likeIcon,
-            click: () => ctx.player.control({ type: "like" }),
+            click: () => ctx.player.control({ type: "unlike" }),
           },
         ];
         window.setThumbarButtons(buttons);

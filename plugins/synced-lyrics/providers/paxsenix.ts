@@ -374,9 +374,10 @@ export function parseLyricsPayload(jsonText: string, title: string, artist: stri
       if (result) return result;
     }
   }
+  const structured = contentToResult(payload.content, title, artist);
+  if (structured) return structured;
   const plain = asText(payload.plain);
-  if (plain.trim()) return plainToResult(plain, title, artist);
-  return contentToResult(payload.content, title, artist);
+  return plain.trim() ? plainToResult(plain, title, artist) : null;
 }
 
 const qualityOf = (result: LyricResult) =>

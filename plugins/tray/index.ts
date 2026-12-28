@@ -1,6 +1,6 @@
 import { config, definePlugin, type HostContextOf, type NowPlaying } from "@pear/sdk";
 import { trayIconBitmap, ytmTrayIconBitmap } from "@pear/sdk/icon";
-import { isPlaying, YTM_NAME } from "@pear/sdk/util";
+import { YTM_NAME } from "@pear/sdk/util";
 import { Menu, nativeImage, Tray, type MenuItemConstructorOptions } from "electron";
 
 /** The tray icon's size in px; drawn at twice that for high-DPI screens. */
@@ -237,10 +237,9 @@ function menu(ctx: Ctx, state: NowPlaying, toggleWindow: () => void): MenuItemCo
   const trackInfo: MenuItemConstructorOptions[] = track
     ? [{ label: track.title, enabled: false }, { label: track.artist, enabled: false }, { type: "separator" }]
     : [];
-  const playPause = isPlaying(state) ? "Pause" : "Play";
   return [
     ...trackInfo,
-    { label: ctx.t("main.tray.play-pause", playPause), click: () => ctx.player.control({ type: "toggle" }) },
+    { label: ctx.t("main.tray.play-pause", "Play/Pause"), click: () => ctx.player.control({ type: "toggle" }) },
     { label: ctx.t("main.tray.next", "Next"), click: () => ctx.player.control({ type: "next" }) },
     { label: ctx.t("main.tray.previous", "Previous"), click: () => ctx.player.control({ type: "previous" }) },
     // The labels follow the current rating; unlike/undislike clear it.

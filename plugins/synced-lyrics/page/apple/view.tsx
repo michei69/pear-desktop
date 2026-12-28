@@ -307,10 +307,12 @@ export function AppleLyrics({ store, options, position, seek, picker, t, onActiv
       }
     };
     paintRef.current = paint;
+    if (!hasLyrics) return;
     const tick = () => {
       frame = requestAnimationFrame(tick);
       const pending = pendingSeek.current;
       if (pending && performance.now() < pending.until) {
+        if (pending.time === lastTime) return;
         lastTime = pending.time;
         paint(pending.time);
         return;
@@ -326,13 +328,14 @@ export function AppleLyrics({ store, options, position, seek, picker, t, onActiv
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [position]);
+  }, [position, hasLyrics]);
 
   // A new lyric set starts a new follow session and scrolls to its current line.
   useLayoutEffect(() => {
     last.current = { activeRow: -2, preActive: false, scrollRow: -2, time: 0 };
     pendingSeek.current = null;
     followingRef.current = true;
+    clearTimeout(resumeTimer.current);
     resumeTimer.current = undefined;
     if (lyrics) {
       const time = position();

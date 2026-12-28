@@ -176,14 +176,19 @@ export class DownloadQueue {
   /** Queues a finished job's download again. */
   retry(id: number) {
     const job = this.#takeFinished(id);
-    if (job) this.#queue(newJob(id, job.target, job.label));
+    if (!job) return;
+    const next = newJob(id, job.target, job.label);
+    if (job.partials?.length) next.partials = job.partials;
+    this.#queue(next);
   }
 
   /** Takes a queued, paused or finished job off the list; a running one has to be stopped first. */
   remove(id: number) {
     const paused = this.#takePaused(id);
     if (paused) void removeFiles(paused.partials);
-    if (paused || this.#dropPending(id) || this.#takeFinished(id)) this.#emit();
+    const finished = paused ? undefined : this.#takeFinished(id);
+    if (finished) void removeFiles(finished.partials);
+    if (paused || this.#dropPending(id) || finished) this.#emit();
   }
 
   /** A kept song of a finished job was exported to `file`. */
@@ -200,6 +205,7 @@ export class DownloadQueue {
 
   clearFinished() {
     if (this.#finished.length === 0) return;
+    for (const job of this.#finished) void removeFiles(job.partials);
     this.#finished = [];
     this.#saved();
     this.#emit();
@@ -254,11 +260,17 @@ export class DownloadQueue {
     return job;
   }
 
-  /** Ends a job; what it kept to resume from goes. */
+  /** Ends a job; partials go unless it failed so a retry can resume. */
   #finish(job: Job, outcome: Outcome) {
-    void removeFiles(job.partials);
-    const { stage: _stage, partials: _partials, ...rest } = job;
-    const finished: Job = { ...rest, ...outcome, finishedAt: Date.now() };
+    const keepPartials = outcome.status === "failed";
+    if (!keepPartials) void removeFiles(job.partials);
+    const { stage: _stage, partials, ...rest } = job;
+    const finished: Job = {
+      ...rest,
+      ...outcome,
+      ...(keepPartials && partials?.length ? { partials } : {}),
+      finishedAt: Date.now(),
+    };
     for (const item of finished.items ?? []) stopItem(item);
     stopTransfer(finished);
     this.#finished.unshift(finished);
@@ -302,7 +314,10 @@ export class DownloadQueue {
   #ended({ job, stopping }: Running, result: JobResult, failed: boolean) {
     if (stopping === "pause" && failed) return this.#pausedRun(job);
     const cancelled = stopping === "cancel";
-    const final: JobResult = cancelled ? { ...result, cancelled, error: "Download cancelled" } : result;
+    const cancelledText = this.#options.t
+      ? this.#options.t("plugins.downloader.toast.cancelled", "Download cancelled")
+      : "Download cancelled";
+    const final: JobResult = cancelled ? { ...result, cancelled, error: cancelledText } : result;
     const outcome: Outcome = { status: "done", files: final.files };
     if (final.kept?.length) outcome.kept = final.kept;
     if (final.engine) outcome.engine = final.engine;

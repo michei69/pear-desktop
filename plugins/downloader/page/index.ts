@@ -25,9 +25,10 @@ export function startPage(ctx: Ctx) {
   let state: DownloaderState = { active: undefined, queued: 0 };
 
   const start = async (target: DownloadTarget, label: string) => {
+    const wasActive = Boolean(state.active);
     try {
       await ctx.host.invoke("download", target, label);
-      if (state.active) toast(t("plugins.downloader.toast.queued", "Queued “{{title}}”", { title: label }));
+      if (wasActive) toast(t("plugins.downloader.toast.queued", "Queued “{{title}}”", { title: label }));
     } catch (error) {
       toast(t("plugins.downloader.toast.cannot-download", "Can't download: {{error}}", { error: remoteErrorMessage(error) }));
     }

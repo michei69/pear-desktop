@@ -99,6 +99,7 @@ function fullScreenMode(ctx: Ctx) {
   // Double-clicking the video doesn't leave full screen (and so the small
   // window), and the expanding menu closes once the pointer leaves it.
   let restoreDoubleClick: (() => void) | undefined;
+  let menuAbort: AbortController | undefined;
   const closeMenu = () => ctx.$("player_bar.middle_controls")?.click();
 
   const enter = () => {
@@ -108,13 +109,19 @@ function fullScreenMode(ctx: Ctx) {
     if (!fullscreen) ctx.$("player.fullscreen_button")?.click();
     document.body.append(dragStrip);
     restoreDoubleClick ??= takeDoubleClick(ctx.$<PlayerElement>("player.container"));
-    ctx.$("player_bar.expanding_menu")?.addEventListener("mouseleave", closeMenu);
+    menuAbort?.abort();
+    const menu = ctx.$("player_bar.expanding_menu");
+    if (menu) {
+      menuAbort = new AbortController();
+      menu.addEventListener("mouseleave", closeMenu, { signal: menuAbort.signal });
+    }
   };
   const leave = () => {
     dragStrip.remove();
     restoreDoubleClick?.();
     restoreDoubleClick = undefined;
-    ctx.$("player_bar.expanding_menu")?.removeEventListener("mouseleave", closeMenu);
+    menuAbort?.abort();
+    menuAbort = undefined;
     if (document.fullscreenElement) void document.exitFullscreen();
     ctx.setTimeout(revealBars, SETTLE_MS);
   };
@@ -131,6 +138,7 @@ function fullScreenMode(ctx: Ctx) {
   const mode = {
     active: false,
     set(active: boolean) {
+      if (mode.active === active) return;
       mode.active = active;
       root.classList.toggle("pear-pip", active);
       if (active) enter();
@@ -147,7 +155,7 @@ function fullScreenMode(ctx: Ctx) {
 function handleKeys(ctx: Ctx, mode: { readonly active: boolean }, toggle: () => void) {
   const isMac = navigator.platform.startsWith("Mac");
   const onKeydown = (event: KeyboardEvent) => {
-    if (isTypingTarget(event.target)) return;
+    if (isTypingTarget(event)) return;
     if (mode.active && event.key === "Escape") {
       // Not YTM's own Escape too: it would leave its full screen while the window is still
       // small, which breaks the new player bar's layout. The host leaves it after resizing.

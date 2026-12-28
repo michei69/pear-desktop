@@ -37,6 +37,7 @@ interface Downloader {
   queue: DownloadQueue;
   tools: Tools;
   offline: OfflineStore;
+  signal: AbortSignal;
   /** For exporting kept songs. */
   builtIn: InnertubeEngine;
   /** The built-in engine's options now, as a job would get them. */
@@ -87,7 +88,8 @@ export async function startHost(ctx: Ctx) {
   const offline = new OfflineStore(join(ctx.app.getPath("userData"), "offline"));
   const builtIn = await createBuiltInEngine(ctx, tools, autoJobs, offline);
   const queue = createQueue(ctx, tools, autoJobs, history, builtIn, () => publisher.publish());
-  downloaders.set(ctx, { queue, tools, offline, builtIn, builtInOptions: () => builtInJobOptions(ctx, false) });
+  const stop = new AbortController();
+  downloaders.set(ctx, { queue, tools, offline, signal: stop.signal, builtIn, builtInOptions: () => builtInJobOptions(ctx, false) });
   blockOfflineSync(ctx);
   // Everything but the tool paths and offline playback is read per download.
   const toolsKey = toolsKeyOf(ctx.config);
@@ -99,6 +101,7 @@ export async function startHost(ctx: Ctx) {
   });
   ctx.setTimeout(() => void tools.update(), UPDATE_DELAY_MS);
   ctx.onCleanup(() => {
+    stop.abort();
     queue.dispose();
     history.flush();
     downloaders.delete(ctx);

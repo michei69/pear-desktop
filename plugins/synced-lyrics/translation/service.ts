@@ -1,6 +1,7 @@
 // Host-side translation: config → provider → disk cache. Every failure comes
 // back as data, so the lyrics view and the API never see a throw.
 
+import { createLogger } from "@pear/sdk/util";
 import type { LyricsConfig } from "../schema.ts";
 import type { Fetch } from "../providers/http.ts";
 import { TranslationCache, buildCacheKey, buildSourceHash, TRANSLATION_STRATEGY_VERSION } from "./cache.ts";
@@ -8,6 +9,8 @@ import { detectLyricsLanguage, resolveTargetLanguage, sourceLanguageMatchesTarge
 import { getTranslationModelId } from "./model-id.ts";
 import { runTranslation } from "./translate.ts";
 import type { CacheEntry, TranslationConfig, TranslationResult } from "./types.ts";
+
+const log = createLogger("synced-lyrics");
 
 /** The flat plugin config, regrouped the way providers take it. */
 export function translationConfigFrom(config: Readonly<LyricsConfig>): TranslationConfig {
@@ -90,7 +93,7 @@ export class TranslationService {
 
     const sameLanguage = sourceLanguageMatchesTarget(options.lines, language);
     if (sameLanguage) {
-      console.info("[pear:synced-lyrics] translation skipped: lyrics already in the target language", {
+      log.info("translation skipped: lyrics already in the target language", {
         videoId: options.videoId,
         language,
         detected: sameLanguage.language,
@@ -112,7 +115,7 @@ export class TranslationService {
     if (!options.force) {
       const cached = await this.#cache.read(key);
       if (cached && cached.strategyVersion === TRANSLATION_STRATEGY_VERSION && cached.lines.length === options.lines.length) {
-        console.info("[pear:synced-lyrics] translation cache hit", {
+        log.info("translation cache hit", {
           videoId: options.videoId,
           provider: providerName,
           model,
@@ -123,7 +126,7 @@ export class TranslationService {
       }
     }
 
-    console.info("[pear:synced-lyrics] translation request", {
+    log.info("translation request", {
       videoId: options.videoId,
       provider: providerName,
       model,
@@ -148,7 +151,7 @@ export class TranslationService {
       );
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
-      console.warn("[pear:synced-lyrics] translation failed", { videoId: options.videoId, provider: providerName, message });
+      log.warn("translation failed", { videoId: options.videoId, provider: providerName, message });
       return { provider: providerName, language, lines: [], error: message, reason: "provider-error" };
     }
 
@@ -178,7 +181,7 @@ export class TranslationService {
       });
     } catch (error) {
       // A cache write failure must not discard the translation we already have.
-      console.warn("[pear:synced-lyrics] failed to write translation cache", error);
+      log.warn("failed to write translation cache", error);
     }
 
     return { provider: providerName, language, lines };

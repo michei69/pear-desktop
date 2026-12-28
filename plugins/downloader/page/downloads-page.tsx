@@ -4,7 +4,7 @@
 
 import { openBrowsePage, type SidebarEntry } from "@pear/sdk/dom";
 import { render } from "preact";
-import { Queue } from "./downloads-list.tsx";
+import { Queue, type QueueState } from "./downloads-list.tsx";
 import type { Ctx } from "./types.ts";
 
 /** The site's Downloads page; its views (songs, albums…) are `FEmusic_offline_<view>`. */
@@ -20,7 +20,8 @@ export function downloadsPage(ctx: Ctx, entry: SidebarEntry | undefined) {
   let shown = false;
   // Changes when the popover's "View all" asks for the strip open.
   let reveal = 0;
-  const draw = () => render(<Queue ctx={ctx} reveal={reveal} />, section);
+  const queueState: QueueState = { dismissedAt: Date.now(), revealed: 0 };
+  const draw = () => render(<Queue ctx={ctx} reveal={reveal} state={queueState} />, section);
 
   const update = () => {
     const here = onDownloadsPage();

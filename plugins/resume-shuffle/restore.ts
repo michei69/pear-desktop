@@ -48,7 +48,7 @@ export function shuffleWhenReady(adapter: ShuffleAdapter, onDone: () => void, ti
 
   unsubscribe = adapter.subscribe(shuffle);
   shuffle();
-  timeout = setTimeout(finish, timeoutMs);
+  if (!finished) timeout = setTimeout(finish, timeoutMs);
 
   return () => {
     finished = true;

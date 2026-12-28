@@ -25,6 +25,7 @@ export function applyCosmetics(ctx: Ctx) {
   const runScriptlets = async (scripts: string[]) => {
     // The page's CSP is lifted: a blob module runs in the main world.
     for (const script of scripts) {
+      if (ctx.signal.aborted) break;
       const url = URL.createObjectURL(new Blob([script], { type: "text/javascript" }));
       await import(/* @vite-ignore */ url).catch((error: unknown) => ctx.log.warn("scriptlet failed", error));
       URL.revokeObjectURL(url);

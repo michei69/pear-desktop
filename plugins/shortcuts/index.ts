@@ -112,17 +112,15 @@ export default definePlugin({
 
       if (failed.length > 0) {
         const list = failed.join(", ");
-        const message = `couldn't register ${list} (invalid or used by another app)`;
+        const message = ctx.t("plugins.shortcuts.status.not-registered", "Could not register {{keys}} (invalid or used by another app)", {
+          keys: list,
+        });
         // Desktops commonly own the media keys: one busy accelerator must not
         // report the whole plugin as failed while the others work. The card's
         // status line says what did not register.
-        ctx.setStatus(
-          ctx.t("plugins.shortcuts.status.not-registered", "Could not register {{keys}} (invalid or used by another app)", {
-            keys: list,
-          }),
-        );
-        // Nothing registered at all: the plugin cannot do its global job.
-        if (registered === 0) throw new Error(message);
+        ctx.setStatus(message);
+        const hasLocal = (Object.keys(LOCAL) as (keyof typeof LOCAL)[]).some((key) => ctx.config[key]);
+        if (registered === 0 && !hasLocal) throw new Error(message);
       }
     },
   },

@@ -5,6 +5,7 @@ import { join } from "node:path";
 import type { Track } from "@pear/sdk";
 import type { SongDetails } from "@pear/sdk/song-details";
 import type { Translate } from "@pear/sdk/i18n";
+import { createLogger } from "@pear/sdk/util";
 import { net } from "electron";
 import { apiCachedTranslation, apiProviderLyrics, type ApiLyrics } from "./api.ts";
 import { CustomQueryStore } from "./custom-query.ts";
@@ -26,6 +27,8 @@ import {
   type RomanizationScript,
   type SearchQuery,
 } from "./types.ts";
+
+const log = createLogger("synced-lyrics");
 
 export interface LyricsRequest {
   track: Track | null;
@@ -276,7 +279,7 @@ export class LyricsHost {
           results[provider] = await this.search(provider, query, options);
         } catch (error) {
           // One dead provider must not empty the API's answer.
-          console.warn("[pear:synced-lyrics] provider failed", provider, error);
+          log.warn("provider failed", provider, error);
           results[provider] = null;
         }
       }),

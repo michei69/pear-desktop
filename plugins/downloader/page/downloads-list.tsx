@@ -75,9 +75,22 @@ function Ring({ size, thickness, value }: { size: number; thickness: number; val
 function useJobs(ctx: Ctx) {
   const [jobs, setJobs] = useState<Job[]>([]);
   useEffect(() => {
-    const off = ctx.host.on("jobs", (payload) => setJobs(payload as Job[]));
-    ctx.host.invoke("jobs").then(setJobs, () => {});
-    return off;
+    let cancelled = false;
+    let seenEvent = false;
+    const off = ctx.host.on("jobs", (payload) => {
+      seenEvent = true;
+      if (!cancelled) setJobs(payload as Job[]);
+    });
+    ctx.host.invoke("jobs").then(
+      (initial) => {
+        if (!cancelled && !seenEvent) setJobs(initial);
+      },
+      () => {},
+    );
+    return () => {
+      cancelled = true;
+      off();
+    };
   }, []);
   return jobs;
 }
@@ -162,32 +175,33 @@ export function DownloadsSummary({ ctx, onViewAll }: { ctx: Ctx; onViewAll(): vo
   );
 }
 
-/** Until when the page's strip stays away once everything is done: it was dismissed, or nothing finished since the app started. */
-let dismissedAt = Date.now();
-/** The last "View all" the strip followed, so that it follows each once. */
-let revealed = 0;
+/** Per-page-instance queue strip state so a restart starts fresh. */
+export interface QueueState {
+  dismissedAt: number;
+  revealed: number;
+}
 
 /**
  * The Downloads page's queue: a strip that sums up the downloads and opens to
  * their rows. `reveal` changes when the popover's "View all" asks to see it open.
  */
-export function Queue({ ctx, reveal }: { ctx: Ctx; reveal: number }) {
+export function Queue({ ctx, reveal, state }: { ctx: Ctx; reveal: number; state: QueueState }) {
   const { t } = ctx;
   const jobs = useJobs(ctx);
-  const [open, setOpen] = useState(reveal !== revealed);
-  const [, setDismissed] = useState(dismissedAt);
+  const [open, setOpen] = useState(reveal !== state.revealed);
+  const [, setDismissed] = useState(state.dismissedAt);
   useEffect(() => {
-    if (reveal === revealed) return;
-    revealed = reveal;
-    dismissedAt = 0;
+    if (reveal === state.revealed) return;
+    state.revealed = reveal;
+    state.dismissedAt = 0;
     setDismissed(0);
     setOpen(true);
-  }, [reveal]);
+  }, [reveal, state]);
 
   const summary = summarize(jobs);
   const { phase, current } = summary;
   const lastFinished = Math.max(0, ...summary.finished.map((job) => job.finishedAt ?? 0));
-  if (phase === "empty" || (phase === "done" && lastFinished <= dismissedAt)) return null;
+  if (phase === "empty" || (phase === "done" && lastFinished <= state.dismissedAt)) return null;
 
   const allDone = phase === "done";
   const pausedAll = phase === "paused";
@@ -197,8 +211,8 @@ export function Queue({ ctx, reveal }: { ctx: Ctx; reveal: number }) {
   };
   const dismiss = (event: Event) => {
     event.stopPropagation();
-    dismissedAt = Date.now();
-    setDismissed(dismissedAt);
+    state.dismissedAt = Date.now();
+    setDismissed(state.dismissedAt);
     setOpen(false);
   };
   const { failed, waiting } = extras(ctx, summary);
@@ -277,7 +291,19 @@ export function Queue({ ctx, reveal }: { ctx: Ctx; reveal: number }) {
             {summary.finished.length > 0 && <Finished ctx={ctx} finished={summary.finished} />}
           </ul>
           <footer class="strip-footer">
-            <button type="button" class="text-button" onClick={() => void ctx.host.invoke("openFolder")}>
+            <button
+              type="button"
+              class="text-button"
+              onClick={() =>
+                void ctx.host.invoke("openFolder").catch((error: unknown) =>
+                  ctx.toast(
+                    t("plugins.downloader.toast.cannot-open-folder", "Can't open the download folder: {{error}}", {
+                      error: remoteErrorMessage(error),
+                    }),
+                  ),
+                )
+              }
+            >
               {t("plugins.downloader.queue.open-folder", "Open folder")}
             </button>
             <span class="legend" hidden={!summary.rows.some((row) => row.status === "downloading" || row.status === "converting")}>

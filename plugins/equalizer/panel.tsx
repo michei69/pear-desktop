@@ -299,7 +299,7 @@ export function createEqualizerPanel(ctx: Ctx) {
     </button>
   ) as HTMLButtonElement;
   const fileInput = (
-    <input type="file" accept="application/json,.json" aria-label={t("plugins.equalizer.settings.import", "Import presets")} />
+    <input type="file" accept="application/json,.json" aria-label={t("plugins.equalizer.settings.import-presets", "Import presets")} />
   ) as HTMLInputElement;
   const importButton = (
     <label class="peq-button peq-import">
@@ -384,7 +384,6 @@ export function createEqualizerPanel(ctx: Ctx) {
   function showNotice(message: string) {
     notice.textContent = message;
     if (noticeTimer !== undefined) ctx.clearTimeout(noticeTimer);
-    if (closingTimer !== undefined) ctx.clearTimeout(closingTimer);
     noticeTimer = ctx.setTimeout(() => {
       noticeTimer = undefined;
       notice.textContent = "";
@@ -553,7 +552,7 @@ export function createEqualizerPanel(ctx: Ctx) {
     state.recentPresets = remember(id);
     renderAll();
     flushConfig();
-    showNotice(`${t("plugins.equalizer.settings.applied", "Applied")} ${presetLabel(id)}.`);
+    showNotice(t("plugins.equalizer.settings.applied", "Applied {{name}}.", { name: presetLabel(id) }));
   }
 
   function selectedUserPreset() {
@@ -600,7 +599,7 @@ export function createEqualizerPanel(ctx: Ctx) {
     presetsDirty = true;
     renderAll();
     flushConfig();
-    showNotice(`${t("plugins.equalizer.settings.saved", "Saved preset:")} ${name}`);
+    showNotice(t("plugins.equalizer.settings.saved", "Saved preset: {{name}}", { name }));
   }
 
   function renamePreset() {
@@ -616,7 +615,7 @@ export function createEqualizerPanel(ctx: Ctx) {
     presetsDirty = true;
     renderAll();
     flushConfig();
-    showNotice(`${t("plugins.equalizer.settings.renamed", "Renamed preset:")} ${name}`);
+    showNotice(t("plugins.equalizer.settings.renamed", "Renamed preset: {{name}}", { name }));
   }
 
   function deletePreset() {
@@ -629,7 +628,7 @@ export function createEqualizerPanel(ctx: Ctx) {
     presetsDirty = true;
     renderAll();
     flushConfig();
-    showNotice(`${t("plugins.equalizer.settings.deleted", "Deleted preset:")} ${selected.name}`);
+    showNotice(t("plugins.equalizer.settings.deleted", "Deleted preset: {{name}}", { name: selected.name }));
   }
 
   function exportPresets() {
@@ -677,7 +676,7 @@ export function createEqualizerPanel(ctx: Ctx) {
       flushConfig();
       showNotice(
         added > 0
-          ? `${t("plugins.equalizer.settings.imported", "Imported presets:")} ${added}`
+          ? t("plugins.equalizer.settings.imported", "Imported presets: {{count}}", { count: added })
           : t("plugins.equalizer.settings.import-full", "No room for more presets."),
       );
     } catch {
@@ -895,10 +894,10 @@ export function createEqualizerPanel(ctx: Ctx) {
         </label>
         <button
           type="button"
-          aria-label={`${t("plugins.equalizer.settings.reset-band", "Reset band")} ${index + 1}`}
+          aria-label={t("plugins.equalizer.settings.reset-band-number", "Reset band {{number}}", { number: index + 1 })}
           onClick={() => {
             resetBand(index);
-            showNotice(`${t("plugins.equalizer.settings.band-reset", "Band reset:")} ${index + 1}`);
+            showNotice(t("plugins.equalizer.settings.band-reset", "Band reset: {{number}}", { number: index + 1 }));
           }}
         >
           {t("plugins.equalizer.settings.reset-band", "Reset band")}

@@ -425,6 +425,7 @@ export const panelStyles = css`
     padding: 0;
     list-style: none;
   }
+  .me,
   .people li {
     display: flex;
     align-items: center;

@@ -1,9 +1,12 @@
 // YTM's own lyrics (mostly LyricFind), fetched straight from
 // InnerTube. The mobile client returns timed lines when YTM has them.
 
+import { createLogger } from "@pear/sdk/util";
 import { finishLines } from "../lrc.ts";
 import type { LyricLine, LyricResult, SearchQuery } from "../types.ts";
 import { getJson, type Fetch } from "./http.ts";
+
+const log = createLogger("synced-lyrics");
 
 const API = "https://music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com/\u0079\u006f\u0075\u0074\u0075\u0062\u0065i/v1";
 const WEB_CLIENT = { clientName: "WEB_REMIX", clientVersion: "1.20250101.01.00", hl: "en" };
@@ -164,7 +167,7 @@ async function fetchBrowseProxied(fetch: Fetch, browseId: string): Promise<Recor
       body: JSON.stringify({ browseId, context: { client: WEB_CLIENT } }),
     });
   } catch (error) {
-    console.warn("[pear:synced-lyrics] proxied YTM browse failed; retrying directly", error);
+    log.warn("proxied YTM browse failed; retrying directly", error);
     return null;
   }
 }

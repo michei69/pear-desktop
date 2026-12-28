@@ -1,6 +1,6 @@
 /** @jsxImportSource @pear/sdk */
 import { config, definePlugin, type PageContextOf } from "@pear/sdk";
-import { listenAll } from "@pear/sdk/dom";
+import { keepMounted, listenAll } from "@pear/sdk/dom";
 import { css } from "@pear/sdk/macros" with { type: "macro" };
 import { mountAmbientLight, type AmbientLightConfig } from "./ambient-light.ts";
 
@@ -430,8 +430,8 @@ function mountImage(ctx: Ctx, wanted: { kind: GlowKind; source: string }): Glow 
   const image = <img class="pear-ambient" alt="" src={source.src} />;
   const update = () => applyStyle(ctx, image);
   update();
-  ctx.mount(image, "player.song_image", "prepend");
-  return { kind: wanted.kind, source: wanted.source, update, remove: () => image.remove() };
+  const stop = keepMounted(image, (element) => ctx.$("player.song_image")?.prepend(element));
+  return { kind: wanted.kind, source: wanted.source, update, remove: stop };
 }
 
 /** A small canvas painted from the video; returns nothing if there is no video. */
@@ -489,7 +489,7 @@ function mountVideo(ctx: Ctx, wanted: { kind: GlowKind; source: string }): Glow 
   run();
   // This glow's listeners go with it; the plugin stopping removes it too.
   const stopListening = listenAll(video, { play: run, pause: run, ended: run, loadedmetadata: update, seeked: draw });
-  ctx.mount(canvas, "player.song_video_wrapper", "prepend");
+  const stop = keepMounted(canvas, (element) => ctx.$("player.song_video_wrapper")?.prepend(element));
   return {
     kind: wanted.kind,
     source: wanted.source,
@@ -501,7 +501,7 @@ function mountVideo(ctx: Ctx, wanted: { kind: GlowKind; source: string }): Glow 
     remove() {
       ctx.clearInterval(timer);
       stopListening();
-      canvas.remove();
+      stop();
     },
   };
 }

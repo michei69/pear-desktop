@@ -36,7 +36,10 @@ export default definePlugin({
         const resolved = target ? withPlaylist(target) : track ? { videoId: track.videoId } : undefined;
         if (!resolved?.videoId && !resolved?.playlistId)
           throw new Error(this.t("plugins.downloader.errors.nothing-playing", "nothing is playing"));
-        return queue.add(resolved, label ?? (track?.videoId === resolved.videoId ? track.title : resolved.videoId));
+        return queue.add(
+          resolved,
+          label ?? (track?.videoId === resolved.videoId ? track.title : (resolved.playlistId ?? resolved.videoId)),
+        );
       },
       /** Cancels that job, or all of them. */
       cancel(id?: number) {
@@ -102,12 +105,13 @@ export default definePlugin({
       },
       /** Saves the songs a finished download kept in the app into the download folder; resolves with their files. */
       async export(id: number): Promise<string[]> {
-        const { queue, builtIn, builtInOptions } = downloaderOf(this);
+        const { queue, signal, builtIn, builtInOptions } = downloaderOf(this);
         const kept = queue.jobs.find((job) => job.id === id)?.kept ?? [];
         const options = builtInOptions();
         const files: string[] = [];
         for (const videoId of kept) {
-          const file = await builtIn.export(videoId, options, new AbortController().signal);
+          if (signal.aborted) break;
+          const file = await builtIn.export(videoId, options, signal);
           queue.exported(id, videoId, file);
           files.push(file);
         }

@@ -52,23 +52,27 @@ export default definePlugin({
     // YTM shows the nav bar's background once the content is scrolled; without
     // this, the latch below would keep hiding it after a scroll even when
     // in-app-menu (which used to maintain the class) is off.
-    const layout = ctx.$("app.layout");
+    let layout: HTMLElement | null = null;
     let scrollFrame: number | undefined;
     const updateScrolled = () => {
       scrollFrame = undefined;
       root.classList.toggle(SCROLLED, (layout?.scrollTop ?? 0) > SCROLLED_AFTER_PX);
     };
-    updateScrolled();
-    if (layout) {
-      ctx.listen(
-        layout,
-        "scroll",
-        () => {
-          if (scrollFrame === undefined) scrollFrame = requestAnimationFrame(updateScrolled);
-        },
-        { passive: true },
-      );
-    }
+    void ctx.waitFor("app.layout").then(
+      (element) => {
+        layout = element;
+        updateScrolled();
+        ctx.listen(
+          element,
+          "scroll",
+          () => {
+            if (scrollFrame === undefined) scrollFrame = requestAnimationFrame(updateScrolled);
+          },
+          { passive: true },
+        );
+      },
+      () => {},
+    );
     ctx.onCleanup(() => {
       if (scrollFrame !== undefined) cancelAnimationFrame(scrollFrame);
     });

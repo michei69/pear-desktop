@@ -3,7 +3,10 @@
 
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
+import { createLogger } from "@pear/sdk/util";
 import type { CustomQuery } from "./types.ts";
+
+const log = createLogger("synced-lyrics");
 
 function isCustomQuery(value: unknown): value is CustomQuery {
   if (!value || typeof value !== "object") return false;
@@ -69,7 +72,7 @@ export class CustomQueryStore {
         await rename(temporary, this.#path);
       })
       .catch((error: unknown) => {
-        console.warn("[pear:synced-lyrics] could not save custom queries", error);
+        log.warn("could not save custom queries", error);
       });
     return this.#writes;
   }

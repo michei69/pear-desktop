@@ -65,6 +65,17 @@ export const lyricsStyles = css`
   .root.effect-offset {
     --active-offset: 5%;
   }
+  .root.effect-focus .line:not([data-state="active"]) {
+    filter: blur(2px);
+    transition:
+      filter 0.3s,
+      scale 0.166s,
+      translate 0.3s ease-in-out,
+      background 150ms ease;
+  }
+  .root.effect-focus .line:hover {
+    filter: none;
+  }
 
   /* User-selected lyrics size; overrides the effect's default. The px map is
      shared: every effect and plain lyrics use the same size, matching the panel. */
@@ -444,21 +455,21 @@ export const lyricsStyles = css`
 
   /* Word sync: each word fills from left to right as it is sung. */
   .line.has-words[data-state="active"] .word {
-    background: linear-gradient(90deg, var(--fg) calc(var(--p, 0) * 100% - 4%), var(--dim) calc(var(--p, 0) * 100% + 4%));
+    background-image: linear-gradient(90deg, var(--fg) calc(var(--p, 0) * 100% - 4%), var(--dim) calc(var(--p, 0) * 100% + 4%));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
   /* A line with only background vocals gets the same fill, right to left when RTL. */
   .line[data-state="active"] .background-vocals .word {
-    background: linear-gradient(90deg, var(--fg) calc(var(--p, 0) * 100% - 4%), var(--dim) calc(var(--p, 0) * 100% + 4%));
+    background-image: linear-gradient(90deg, var(--fg) calc(var(--p, 0) * 100% - 4%), var(--dim) calc(var(--p, 0) * 100% + 4%));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
   .line.has-words[data-state="active"].rtl .word,
   .line[data-state="active"].rtl .background-vocals .word {
-    background: linear-gradient(270deg, var(--fg) calc(var(--p, 0) * 100% - 4%), var(--dim) calc(var(--p, 0) * 100% + 4%));
+    background-image: linear-gradient(270deg, var(--fg) calc(var(--p, 0) * 100% - 4%), var(--dim) calc(var(--p, 0) * 100% + 4%));
   }
 
   .gap {

@@ -238,15 +238,25 @@ function isAudioOnly(ctx: Ctx) {
 // YTM shows the slider only while hovered; keep it out while scrolling. The
 // classic bar shows it with its own "on-hover" class, the new one shows a popup.
 function sliderReveal(ctx: Ctx) {
-  const hide = debounce((element: HTMLElement, name: string) => element.classList.remove(name), SLIDER_MS);
-  ctx.onCleanup(hide.cancel);
+  let shown: { element: HTMLElement; name: string } | undefined;
+  const clear = () => {
+    shown?.element.classList.remove(shown.name);
+    shown = undefined;
+  };
+  const hide = debounce(clear, SLIDER_MS);
+  ctx.onCleanup(() => {
+    hide.cancel();
+    clear();
+  });
   return () => {
     const popup = ctx.$("player_bar.volume_popup");
     const element = popup ?? ctx.$("player_bar.volume_slider");
     if (!element) return;
     const name = popup ? "pear-volume-reveal" : "on-hover";
+    if (shown && (shown.element !== element || shown.name !== name)) clear();
+    shown = { element, name };
     element.classList.add(name);
-    hide(element, name);
+    hide();
   };
 }
 

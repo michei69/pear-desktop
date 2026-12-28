@@ -203,7 +203,7 @@ function customSwitch(ctx: Ctx, restorer: ElementState) {
 
   const onTrack = () => {
     // Audio-only tracks have no video to switch to.
-    hasVideo = ctx.player.state.track?.mediaType !== "audio";
+    hasVideo = Boolean(ctx.player.state.track && ctx.player.state.track.mediaType !== "audio");
     apply();
   };
 

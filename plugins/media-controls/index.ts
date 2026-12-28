@@ -175,7 +175,9 @@ export default definePlugin<{}, Commands>({
       const key = JSON.stringify(nav);
       if (key === last) return;
       last = key;
-      void ctx.host.invoke("nav", nav);
+      void ctx.host.invoke("nav", nav).catch((error: unknown) => {
+        ctx.log.warn("could not report navigation state", error);
+      });
     };
     const schedule = debounce(report, NAV_REPORT_DELAY_MS);
     ctx.onCleanup(schedule.cancel);

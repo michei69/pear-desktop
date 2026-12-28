@@ -11,8 +11,6 @@ const TOKEN = "lsmedia_ytmsI7812";
 const HEADERS = {
   "Content-Type": "application/json",
   Accept: "application/json",
-  "Access-Control-Allow-Headers": "*",
-  "Access-Control-Allow-Origin": "*",
 };
 
 type EventType = "switchSong" | "playPause";

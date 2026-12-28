@@ -237,11 +237,6 @@ class ExperimentalRenderer extends ThemeSongRenderer {
     ctx.arc(0, 0, sphereRadius, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
-
-    ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
-    ctx.font = `${Math.max(10, shortSide * 0.022)}px sans-serif`;
-    ctx.textAlign = "center";
-    ctx.fillText("E14 · 2D FALLBACK", width / 2, height - 24);
   }
 
   private fillBackground(ctx: CanvasRenderingContext2D, width: number, height: number, style: string): void {

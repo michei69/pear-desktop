@@ -37,14 +37,14 @@ const MEDIA_DB_VERSION = 5;
 
 /** The Library page's id, and its Downloads tab, as the site adds it itself. */
 const LIBRARY_PAGE = "FEmusic_library_landing";
-const DOWNLOADS_TAB = {
+const downloadsTab = (title: string) => ({
   tabRenderer: {
-    title: "Downloads",
+    title,
     selected: false,
     endpoint: { browseEndpoint: { browseId: "FEmusic_offline" } },
     targetId: "music-downloads-tab",
   },
-};
+});
 /** How long the Library tab waits for the browse page's data after a navigation. */
 const PAGE_DATA_WAIT_MS = 5000;
 const PAGE_DATA_POLL_MS = 100;
@@ -98,25 +98,32 @@ export function startOffline(ctx: Ctx, startDownload: StartDownload) {
       ),
   );
   const add = async (videoId: string) => {
+    if (ctx.signal.aborted) return;
     const data = await ctx.host.invoke("offlineTrack", videoId);
-    if (!data) return;
-    await (await site).write(data);
+    if (!data || ctx.signal.aborted) return;
+    const stores = await site;
+    if (ctx.signal.aborted) return;
+    await stores.write(data);
     kept.add(videoId);
     showLibraryTab();
   };
   const remove = async (videoId: string) => {
     kept.delete(videoId);
     await ctx.host.invoke("offlineRemove", videoId);
+    if (ctx.signal.aborted) return;
     // The site deletes its own records; this is in case it didn't get to all of them.
     await (await site).remove(videoId);
+    if (ctx.signal.aborted) return;
     // It is off the lists it was on.
     await syncLists();
   };
   /** An album or playlist, with its songs no other list has. */
   const removeList = async (playlistId: string) => {
     const songs = await ctx.host.invoke("offlineRemoveList", playlistId);
+    if (ctx.signal.aborted) return;
     const stores = await site;
     for (const videoId of songs) {
+      if (ctx.signal.aborted) return;
       kept.delete(videoId);
       await stores.remove(videoId);
     }
@@ -124,7 +131,9 @@ export function startOffline(ctx: Ctx, startDownload: StartDownload) {
   };
   // The lists as the host has them; those it no longer has go.
   const syncLists = async () => {
+    if (ctx.signal.aborted) return;
     const lists = await ctx.host.invoke("offlineLists");
+    if (ctx.signal.aborted) return;
     const gone = [...keptLists].filter((playlistId) => !lists.some((list) => list.playlistId === playlistId));
     await (await site).writeLists(lists, gone);
     keptLists.clear();
@@ -135,8 +144,10 @@ export function startOffline(ctx: Ctx, startDownload: StartDownload) {
   // site removing them) are written again; the others get their policy renewed.
   const sync = async () => {
     const tracks = await ctx.host.invoke("offlineTracks");
+    if (ctx.signal.aborted) return;
     const stores = await site;
     for (const track of tracks) {
+      if (ctx.signal.aborted) return;
       try {
         if (await stores.has(track)) await stores.renew(track.videoId);
         else await add(track.videoId);
@@ -148,8 +159,12 @@ export function startOffline(ctx: Ctx, startDownload: StartDownload) {
   };
   void sync()
     .then(syncLists)
-    .then(async () => (await site).mirror())
-    .then(showLibraryTab, failed("sync"));
+    .then(async () => {
+      if (!ctx.signal.aborted) await (await site).mirror();
+    })
+    .then(() => {
+      if (!ctx.signal.aborted) showLibraryTab();
+    }, failed("sync"));
   ctx.host.on("offline-added", (videoId) => void add(String(videoId)).catch(failed(String(videoId))));
   ctx.host.on("offline-lists-changed", () => void syncLists().catch(failed("lists")));
 
@@ -178,7 +193,12 @@ export function startOffline(ctx: Ctx, startDownload: StartDownload) {
         const playlistId = command?.signalAction?.targetId;
         if (playlistId && keptLists.has(playlistId)) void removeList(playlistId).catch(failed(`deleting ${playlistId}`));
       } else if (actionName === "yt-signal-action-delete-all-downloads") {
-        for (const videoId of [...kept]) void remove(videoId).catch(failed(`deleting ${videoId}`));
+        void (async () => {
+          for (const videoId of [...kept]) {
+            if (ctx.signal.aborted) break;
+            await remove(videoId).catch(failed(`deleting ${videoId}`));
+          }
+        })();
       }
     },
     { capture: true },
@@ -203,7 +223,13 @@ function libraryTab(ctx: Ctx, hasDownloads: () => boolean) {
     if (tabs.length === 1 && hasDownloads()) {
       page.data = {
         ...data,
-        contents: { ...data.contents, singleColumnBrowseResultsRenderer: { ...results, tabs: [...tabs, DOWNLOADS_TAB] } },
+        contents: {
+          ...data.contents,
+          singleColumnBrowseResultsRenderer: {
+            ...results,
+            tabs: [...tabs, downloadsTab(ctx.t("plugins.downloader.downloads", "Downloads"))],
+          },
+        },
       };
     }
     return true;

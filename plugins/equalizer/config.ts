@@ -419,6 +419,7 @@ export function parsePresetImport(text: string): UserPreset[] {
   const imported: UserPreset[] = [];
   const seen = new Set<string>();
   for (const [index, candidate] of candidates.entries()) {
+    if (imported.length >= MAX_USER_PRESETS) break;
     if (typeof candidate !== "object" || candidate === null || Array.isArray(candidate)) continue;
     const isEarsPreset =
       "value" in candidate &&
@@ -435,7 +436,6 @@ export function parsePresetImport(text: string): UserPreset[] {
     }
     const preset = normalizeUserPreset(candidate, index, seen);
     if (preset) imported.push(preset);
-    if (imported.length >= MAX_USER_PRESETS) break;
   }
   return imported;
 }

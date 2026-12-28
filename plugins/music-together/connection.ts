@@ -11,7 +11,6 @@ import {
   PeerErrorType,
 } from "peerjs";
 import type { Logger } from "@pear/sdk";
-import { sleep } from "@pear/sdk/util";
 import { DEFAULT_ICE_ENTRIES, parseIceServers } from "./ice.ts";
 import type { ConnectionEventMap, ConnectionEventUnion } from "./types.ts";
 
@@ -63,6 +62,7 @@ export class Connection implements ConnectionLike {
   private connections: Record<string, DataConnection> = {};
   private isDestroyed = false;
   private isReconnecting = false;
+  private reconnectAbort: AbortController | undefined;
   private cleanedUp = false;
   private waitOpen: { promise: Promise<string>; resolve(id: string): void; reject(error: unknown): void };
   private listeners: ConnectionListener[] = [];
@@ -168,6 +168,7 @@ export class Connection implements ConnectionLike {
     if (this.isDestroyed) return;
     this.isDestroyed = true;
     this.isReconnecting = false;
+    this.reconnectAbort?.abort();
     this._mode = "disconnected";
     for (const conn of this.getConnections()) conn.close({ flush: true });
     if (!this.peer.destroyed) this.peer.destroy();
@@ -201,6 +202,8 @@ export class Connection implements ConnectionLike {
   private async reconnectLoop() {
     if (this.isDestroyed || this.isReconnecting || this.peer.destroyed) return;
     this.isReconnecting = true;
+    const abort = new AbortController();
+    this.reconnectAbort = abort;
     let attempt = 0;
     while (!this.isDestroyed && this.peer.disconnected && !this.peer.destroyed) {
       attempt += 1;
@@ -210,8 +213,20 @@ export class Connection implements ConnectionLike {
       } catch (error) {
         this.log.error("reconnect failed", error);
       }
-      await sleep(backoff);
+      await new Promise<void>((resolve) => {
+        if (abort.signal.aborted) return resolve();
+        const timer = setTimeout(resolve, backoff);
+        abort.signal.addEventListener(
+          "abort",
+          () => {
+            clearTimeout(timer);
+            resolve();
+          },
+          { once: true },
+        );
+      });
     }
+    if (this.reconnectAbort === abort) this.reconnectAbort = undefined;
     this.isReconnecting = false;
   }
 

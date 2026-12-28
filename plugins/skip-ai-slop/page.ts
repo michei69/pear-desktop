@@ -50,7 +50,7 @@ const QUEUE_PARSE_CACHE_MAX = 500;
 const SHELF_SELECTOR = "ytmusic-carousel-shelf-renderer, ytmusic-shelf-renderer, ytmusic-immersive-carousel-shelf-renderer";
 /** "Listen again" is built from listening history and never cleans up, so it is hidden locally but never reported. */
 const LISTEN_AGAIN_RE =
-  /yeniden dinle|listen again|nochmal anh|écouter à nouveau|escuchar de nuevo|ascolta di nuovo|ouvrir novamente|снова послушать/i;
+  /yeniden dinle|listen again|nochmal anh|écouter à nouveau|escuchar de nuevo|ascolta di nuovo|ouvir novamente|снова послушать/i;
 
 interface QueueItemInfo {
   videoId: string;
@@ -239,26 +239,28 @@ export function startSkipAiSlop(ctx: Ctx) {
 
   // The app's network manager, for the calls YTM itself makes ("Don't
   // recommend") and for sending our own feedback with the page's context.
+  let restoreFetch: (() => void) | undefined;
   function hookFetch() {
     if (hookedNetwork) return;
     const network = ctx.$<AppElement>("app")?.networkManager;
     if (!network || typeof network.fetch !== "function") return;
-
-    const original = network.fetch;
-    originalFetch = original;
     hookedNetwork = network;
-    network.fetch = function (this: unknown, url: string, data: unknown) {
-      try {
-        if (active && typeof url === "string" && url.includes("/feedback")) onUserFeedback(data);
-      } catch (error) {
-        ctx.log.warn("feedback hook failed", error);
-      }
-      return original.call(this, url, data);
-    };
+    restoreFetch = patchMethod(network, "fetch", (original) => {
+      originalFetch = original;
+      return function (this: unknown, url: string, data: unknown) {
+        try {
+          if (active && typeof url === "string" && url.includes("/feedback")) onUserFeedback(data);
+        } catch (error) {
+          ctx.log.warn("feedback hook failed", error);
+        }
+        return original.call(this, url, data);
+      };
+    });
   }
 
   function unhookFetch() {
-    if (hookedNetwork && originalFetch) hookedNetwork.fetch = originalFetch;
+    restoreFetch?.();
+    restoreFetch = undefined;
     hookedNetwork = null;
     originalFetch = null;
   }

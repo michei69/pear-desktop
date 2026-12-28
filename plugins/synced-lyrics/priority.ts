@@ -103,5 +103,5 @@ export function pickProvider(options: PickOptions): ProviderId {
 
   if (!usePriorityList && preferred && preferred !== "auto" && rank(preferred)) return preferred;
 
-  return ranked[0]!;
+  return ranked[0] ?? priority[0]!;
 }

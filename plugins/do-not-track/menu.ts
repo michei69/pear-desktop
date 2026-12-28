@@ -31,7 +31,7 @@ async function popup(ctx: Context, profiles: boolean) {
   if (profiles) {
     items.push(
       ...schema.blocker.options.map((profile): MenuItemConstructorOptions => ({
-        label: profile.label,
+        label: ctx.t(`plugins.do-not-track.settings.blocker.options.${profile.value}`, profile.label),
         type: "radio",
         checked: ctx.config.blocker === profile.value,
         click: () => ctx.setConfig({ blocker: profile.value }),

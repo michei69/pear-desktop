@@ -177,7 +177,21 @@ export default definePlugin({
       return `${(api.getCurrentTime() / duration) * 100}%`;
     };
 
+    let hoverFrame = 0;
+    let hoverTimer: ReturnType<typeof setTimeout> | undefined;
+    const cancelHoverTimers = () => {
+      if (hoverFrame) {
+        cancelAnimationFrame(hoverFrame);
+        hoverFrame = 0;
+      }
+      if (hoverTimer !== undefined) {
+        ctx.clearTimeout(hoverTimer);
+        hoverTimer = undefined;
+      }
+    };
+
     const hideHoverLabel = () => {
+      cancelHoverTimers();
       hovered = undefined;
       const label = document.querySelector<HTMLElement>(`#${HOVER_LABEL_ID}`);
       if (label) label.style.display = "none";
@@ -217,9 +231,16 @@ export default definePlugin({
 
       // YTM creates and moves its timestamp in a handler that runs after ours,
       // so the next frames re-anchor the label above it instead of guessing.
+      cancelHoverTimers();
       positionHoverLabel();
-      requestAnimationFrame(positionHoverLabel);
-      ctx.setTimeout(positionHoverLabel, 60);
+      hoverFrame = requestAnimationFrame(() => {
+        hoverFrame = 0;
+        positionHoverLabel();
+      });
+      hoverTimer = ctx.setTimeout(() => {
+        hoverTimer = undefined;
+        positionHoverLabel();
+      }, 60);
     };
 
     /** Follows the pointer along the seek bar to label the segment under it. */
@@ -272,6 +293,7 @@ export default definePlugin({
 
       const existing = document.querySelector<HTMLElement>(`#${SEGMENTS_BAR_ID}`);
       if (!gradient) {
+        stopHover?.();
         existing?.remove();
         return;
       }
@@ -327,6 +349,7 @@ export default definePlugin({
       // A new track may show a user's old position; never keep a suppression.
       userInsideSegment = false;
       ownSeekTarget = undefined;
+      stopHover?.();
       document.querySelector(`#${SEGMENTS_BAR_ID}`)?.remove();
       hideHoverLabel();
     };
@@ -392,38 +415,53 @@ export default definePlugin({
     // YTM replaces the <video> on some seeks and ad reloads; the replacement
     // reports no events for the track, so re-hook every element it hands us.
     let attached: HTMLVideoElement | undefined;
+    let videoAbort: AbortController | undefined;
     const attach = (next: HTMLVideoElement) => {
       if (next === attached) return;
+      videoAbort?.abort();
       attached = next;
       video = next;
-      ctx.listen(next, "timeupdate", () => {
-        applySegments();
-        // Only the painted bar needs the playhead; skip the DOM query when the
-        // segment bar is off.
-        if (ctx.config.showSegmentsOnProgressBar) syncMarkers();
-      });
+      const controller = new AbortController();
+      videoAbort = controller;
+      const { signal } = controller;
+      next.addEventListener(
+        "timeupdate",
+        () => {
+          applySegments();
+          // Only the painted bar needs the playhead; skip the DOM query when the
+          // segment bar is off.
+          if (ctx.config.showSegmentsOnProgressBar) syncMarkers();
+        },
+        { signal },
+      );
       // A deliberate seek into a segment (seek-shortcuts, click-to-seek) must not be
       // undone by the next timeupdate. Our own skips fire `seeked` too: the target
       // tells them apart from the user's.
-      ctx.listen(next, "seeked", () => {
-        // Seeks inside an ad belong to the ad, not to the track's segments.
-        if (ctx.player.state.ad) return;
-        const seekedTo = api.getCurrentTime();
-        const own = ownSeekTarget !== undefined && Math.abs(seekedTo - ownSeekTarget) < OWN_SEEK_TOLERANCE_S;
-        ownSeekTarget = undefined;
-        if (own) return;
-        userInsideSegment = segmentAt(segments, seekedTo) !== undefined;
-        if (userInsideSegment) ctx.log.info("not skipping: the user seeked into the segment");
-      });
+      next.addEventListener(
+        "seeked",
+        () => {
+          // Seeks inside an ad belong to the ad, not to the track's segments.
+          if (ctx.player.state.ad) return;
+          const seekedTo = api.getCurrentTime();
+          const own = ownSeekTarget !== undefined && Math.abs(seekedTo - ownSeekTarget) < OWN_SEEK_TOLERANCE_S;
+          ownSeekTarget = undefined;
+          if (own) return;
+          userInsideSegment = segmentAt(segments, seekedTo) !== undefined;
+          if (userInsideSegment) ctx.log.info("not skipping: the user seeked into the segment");
+        },
+        { signal },
+      );
       // Duration is unknown when the plugin starts; the bar waits for it, and the
       // stale-cut filter depends on it.
-      ctx.listen(next, "durationchange", renderMarkers);
+      next.addEventListener("durationchange", renderMarkers, { signal });
     };
     attach(await ctx.player.videoReady());
     ctx.player.on("videoChange", attach);
 
     return () => {
+      videoAbort?.abort();
       stopHover?.();
+      cancelHoverTimers();
       document.querySelector(`#${HOVER_LABEL_ID}`)?.remove();
       document.querySelector(`#${SEGMENTS_BAR_ID}`)?.remove();
     };

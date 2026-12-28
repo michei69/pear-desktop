@@ -7,7 +7,7 @@
 // starred provider is always shown for its track.
 
 import type { Track } from "@pear/sdk";
-import { remoteErrorMessage } from "@pear/sdk/util";
+import { createLogger, remoteErrorMessage } from "@pear/sdk/util";
 import { lineTextForTranslation } from "../line-text.ts";
 import { parseLrc } from "../lrc.ts";
 import { pickProvider, resolvePriority, resolveTypePriority } from "../priority.ts";
@@ -28,6 +28,8 @@ import {
   type RomanizationSettings,
   type SearchQuery,
 } from "../types.ts";
+
+const log = createLogger("synced-lyrics");
 
 export type ProviderState = { status: "loading" } | { status: "done"; result: LyricResult | null } | { status: "error"; message: string };
 
@@ -185,8 +187,10 @@ export class LyricsStore {
     this.#typePriority = resolveTypePriority(options.typePriority);
     // A changed order can enable or disable providers: restart the fan-out so
     // newly enabled ones are searched and the picker follows the new list.
-    if (priorityChanged) return void this.load(this.track, true);
-    if (previous.inexact !== options.inexact) return void this.load(this.track, true);
+    if (priorityChanged || previous.inexact !== options.inexact) {
+      this.load(this.track, true);
+      return;
+    }
     if (
       romanizationKey(previous) !== romanizationKey(options) ||
       previous.chinese !== options.chinese ||
@@ -236,7 +240,7 @@ export class LyricsStore {
       try {
         custom = (await this.#backend.customQuery?.(track.videoId)) ?? null;
       } catch (error) {
-        console.warn("[pear:synced-lyrics] could not read the custom query", error);
+        log.warn("could not read the custom query", error);
       }
       if (generation !== this.#generation) return;
       this.customQuery = custom;
@@ -251,7 +255,8 @@ export class LyricsStore {
    * seven searches held back keep providers off the rate limit.
    */
   async #fanOut(track: Track, generation: number) {
-    const lead = this.starred && this.#priority.includes(this.starred) ? this.starred : this.#priority[0]!;
+    const lead = this.starred && this.#priority.includes(this.starred) ? this.starred : this.#priority[0];
+    if (!lead) return;
     await this.#search(lead, track, generation);
     if (generation !== this.#generation) return;
     for (const id of this.#priority) {
@@ -302,7 +307,7 @@ export class LyricsStore {
     try {
       await this.#backend.setCustomQuery?.(track.videoId, value);
     } catch (error) {
-      console.warn("[pear:synced-lyrics] could not save the custom query", error);
+      log.warn("could not save the custom query", error);
     }
     this.customQuery = value;
     this.load(track, true);
@@ -315,7 +320,7 @@ export class LyricsStore {
     try {
       await this.#backend.removeCustomQuery?.(track.videoId);
     } catch (error) {
-      console.warn("[pear:synced-lyrics] could not remove the custom query", error);
+      log.warn("could not remove the custom query", error);
     }
     this.customQuery = null;
     this.load(track, true);
@@ -463,7 +468,7 @@ export class LyricsStore {
         this.#emit();
       }
     } catch (error) {
-      console.warn("[pear:synced-lyrics] romanization failed", error);
+      log.warn("romanization failed", error);
     }
   }
 
@@ -485,7 +490,7 @@ export class LyricsStore {
       this.#emit();
     } catch (error) {
       // Translation is decoration: a failure must leave the lyrics untouched.
-      console.warn("[pear:synced-lyrics] translation failed", error);
+      log.warn("translation failed", error);
     }
   }
 

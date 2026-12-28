@@ -49,6 +49,7 @@ export default definePlugin({
         if (state.track && state.track.videoId !== previous.track?.videoId) fetchDetails(state.track.videoId);
         sender.post();
       });
+      if (ctx.player.state.track) fetchDetails(ctx.player.state.track.videoId);
       sender.post();
     },
     // The port is read for every request.

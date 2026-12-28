@@ -10,8 +10,6 @@ export const LITE_RETRY_MS = 30_000;
 const HEADERS = {
   "Content-Type": "application/json",
   Accept: "application/json",
-  "Access-Control-Allow-Headers": "*",
-  "Access-Control-Allow-Origin": "*",
 };
 
 export type Timer = ReturnType<typeof setTimeout>;

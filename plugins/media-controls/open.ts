@@ -11,8 +11,11 @@ export function openableUrl(uri: string): string | null {
     return null;
   }
   if (url.protocol !== "https:") return null;
-  if (url.hostname === "youtu.be")
-    return `https://music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com/watch?v=${encodeURIComponent(url.pathname.slice(1))}`;
+  if (url.hostname === "youtu.be") {
+    const id = url.pathname.slice(1);
+    if (!id) return null;
+    return `https://music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com/watch?v=${encodeURIComponent(id)}`;
+  }
   if (!NAV_HOST.test(url.hostname)) return null;
   url.hostname = "music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com";
   return url.toString();

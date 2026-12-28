@@ -1,6 +1,9 @@
+import { createLogger } from "@pear/sdk/util";
 import { normalizeGoogleTranslateHost } from "./google-translate-host.ts";
 import { isSkippableLine } from "../prompt.ts";
 import type { ProviderEnv, TranslationProvider, TranslationProviderSettings } from "../types.ts";
+
+const log = createLogger("synced-lyrics");
 
 type IndexedLine = { index: number; text: string };
 
@@ -115,7 +118,7 @@ export const googleTranslateProvider: TranslationProvider = {
     if (indexed.length === 0) return mergeTranslatedLines(req.lines, [], []);
 
     const chunks = chunkIndexedLines(indexed);
-    console.info("[pear:synced-lyrics] Google Translate request", {
+    log.info("Google Translate request", {
       host,
       target,
       chunks: chunks.length,
@@ -129,7 +132,7 @@ export const googleTranslateProvider: TranslationProvider = {
       } catch (error) {
         // One chunk's boundaries failed: fall back to a request per line, so a
         // partial answer still shows instead of losing the whole song.
-        console.warn("[pear:synced-lyrics] Google Translate chunk failed; retrying per line", error);
+        log.warn("Google Translate chunk failed; retrying per line", error);
         for (const line of chunk) translated.push(await translateText(env.fetch, line.text, target, host));
       }
     }

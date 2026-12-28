@@ -318,7 +318,7 @@ export class Together {
   #makeQueue() {
     const element = this.#env.queueElement();
     if (!element) return undefined;
-    return new Queue({ queue: element, getProfile: (id) => this.profileFor(id), t: this.#env.t });
+    return new Queue({ queue: element, getProfile: (id) => this.profileFor(id), t: this.#env.t, log: this.#env.log });
   }
 
   /** The profile the queue shows for an owner: a PeerJS id, a room user id, or "host". */
@@ -436,7 +436,7 @@ export class Together {
     if (!conn.open) {
       this.#env.toast(
         this.#env.t("plugins.music-together.toast.user-disconnected", "{{name}} left Music Together", {
-          name: this.profiles[conn.peer]?.name,
+          name: this.profiles[conn.peer]?.name || this.#env.t("plugins.music-together.ui.unknown-user", "Someone"),
         }),
       );
       this.#putProfile(conn.peer, undefined);

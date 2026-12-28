@@ -54,7 +54,7 @@ export function submitter(ctx: Ctx, warn: Warn) {
         netFetch,
         isCancelled,
       );
-      const corrected = await within(correction, MUSICBRAINZ_WAIT_MS);
+      const corrected = await within(ctx, correction, MUSICBRAINZ_WAIT_MS);
       // The scrobble itself still goes out; only the correction is skipped.
       if (corrected && !isCancelled()) {
         title = corrected.title;
@@ -108,16 +108,16 @@ function isSong(track: Track, details: SongDetails | undefined) {
 }
 
 /** Resolves with the value, or null once `ms` has passed; the pending work keeps running harmlessly. */
-function within<T>(promise: Promise<T>, ms: number): Promise<T | null> {
+function within<T>(ctx: Pick<Ctx, "setTimeout" | "clearTimeout">, promise: Promise<T>, ms: number): Promise<T | null> {
   const { promise: result, resolve } = Promise.withResolvers<T | null>();
-  const timer = setTimeout(() => resolve(null), ms);
+  const timer = ctx.setTimeout(() => resolve(null), ms);
   promise.then(
     (value) => {
-      clearTimeout(timer);
+      ctx.clearTimeout(timer);
       resolve(value);
     },
     () => {
-      clearTimeout(timer);
+      ctx.clearTimeout(timer);
       resolve(null);
     },
   );

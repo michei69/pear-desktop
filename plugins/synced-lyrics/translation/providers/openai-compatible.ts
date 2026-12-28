@@ -1,5 +1,8 @@
+import { createLogger } from "@pear/sdk/util";
 import { buildSystemPrompt, buildUserPrompt, parseLinesFromJson } from "../prompt.ts";
 import type { ProviderEnv, TranslationProvider, TranslationProviderSettings } from "../types.ts";
+
+const log = createLogger("synced-lyrics");
 
 const REQUEST_TIMEOUT_MS = 90_000;
 
@@ -92,7 +95,7 @@ export const openAICompatibleProvider: TranslationProvider = {
 
     const translateWithResponses = async () => {
       const url = responsesUrl(baseUrl);
-      console.info("[pear:synced-lyrics] OpenAI-compatible Responses API request", { url, model, lines: req.lines.length });
+      log.info("OpenAI-compatible Responses API request", { url, model, lines: req.lines.length });
       const response = await call(url, (jsonMode, temperature) => ({
         model,
         instructions: buildSystemPrompt(req),
@@ -107,7 +110,7 @@ export const openAICompatibleProvider: TranslationProvider = {
 
     const translateWithChatCompletions = async () => {
       const url = chatCompletionsUrl(baseUrl);
-      console.info("[pear:synced-lyrics] OpenAI-compatible API request", { url, model, lines: req.lines.length });
+      log.info("OpenAI-compatible API request", { url, model, lines: req.lines.length });
       const response = await call(url, (jsonMode, temperature) => ({
         model,
         messages: [
@@ -130,7 +133,7 @@ export const openAICompatibleProvider: TranslationProvider = {
       return await translateWithResponses();
     } catch (error) {
       if (apiMode === "auto" && error instanceof ProviderHttpError && responsesUnavailable(error)) {
-        console.warn("[pear:synced-lyrics] Responses endpoint unavailable; falling back to chat/completions");
+        log.warn("Responses endpoint unavailable; falling back to chat/completions");
         return translateWithChatCompletions();
       }
       throw error;

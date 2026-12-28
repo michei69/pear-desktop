@@ -16,17 +16,25 @@ export default definePlugin({
   host: {
     start(ctx) {
       const { TouchBarButton, TouchBarLabel, TouchBarSpacer, TouchBarSegmentedControl, TouchBarScrubber } = TouchBar;
-      const fallbackIcon = nativeImage
-        .createFromBitmap(ctx.core("appearance").useYtmIcons ? ytmIconBitmap(FALLBACK_SIZE) : pearIconBitmap(FALLBACK_SIZE), {
-          width: FALLBACK_SIZE,
-          height: FALLBACK_SIZE,
-        })
-        .resize({ height: ARTWORK_HEIGHT });
+      const makeFallback = () =>
+        nativeImage
+          .createFromBitmap(ctx.core("appearance").useYtmIcons ? ytmIconBitmap(FALLBACK_SIZE) : pearIconBitmap(FALLBACK_SIZE), {
+            width: FALLBACK_SIZE,
+            height: FALLBACK_SIZE,
+          })
+          .resize({ height: ARTWORK_HEIGHT });
+      let fallbackIcon = makeFallback();
 
       const title = new TouchBarLabel({ label: "" });
       const artwork: { icon?: NativeImage } = { icon: fallbackIcon };
       const playPause = new TouchBarButton({ label: "▶️" });
-      const actions: PlayerAction[] = [{ type: "previous" }, { type: "toggle" }, { type: "next" }, { type: "dislike" }, { type: "like" }];
+      const actions: PlayerAction[] = [
+        { type: "previous" },
+        { type: "toggle" },
+        { type: "next" },
+        { type: "undislike" },
+        { type: "unlike" },
+      ];
       const controls = new TouchBarSegmentedControl({
         mode: "buttons",
         segments: [
@@ -76,6 +84,15 @@ export default definePlugin({
       };
       update(ctx.player.state);
       ctx.player.on("change", update);
+      ctx.onCoreChange("appearance", () => {
+        fallbackIcon = makeFallback();
+        if (!artworkUrl) {
+          artwork.icon = fallbackIcon;
+          if (!ctx.window.isDestroyed()) ctx.window.setTouchBar(touchBar);
+        } else {
+          void loadArtwork(artworkUrl);
+        }
+      });
       ctx.window.setTouchBar(touchBar);
       ctx.onCleanup(() => {
         stopped = true;

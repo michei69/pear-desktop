@@ -84,7 +84,7 @@ export function mountTogether(ctx: Ctx) {
   const draw = () => {
     if (stopped) return;
     syncRoomMode();
-    render(<LauncherButton together={together} open={open && !closing} onClick={togglePanel} />, launcher.root);
+    render(<LauncherButton together={together} t={t} open={open && !closing} onClick={togglePanel} />, launcher.root);
     const anchor = launcher.host.getBoundingClientRect();
     render(
       open ? (
@@ -114,7 +114,7 @@ export function mountTogether(ctx: Ctx) {
   /** Opens; a click while closing cancels the exit and plays the entry again. */
   const openPanel = () => {
     if (closeTimer !== undefined) {
-      clearTimeout(closeTimer);
+      ctx.clearTimeout(closeTimer);
       closeTimer = undefined;
       closing = false;
       open = true;
@@ -131,7 +131,7 @@ export function mountTogether(ctx: Ctx) {
     if (!open || closing) return;
     closing = true;
     draw();
-    closeTimer = setTimeout(() => {
+    closeTimer = ctx.setTimeout(() => {
       closeTimer = undefined;
       closing = false;
       open = false;
@@ -199,7 +199,7 @@ export function mountTogether(ctx: Ctx) {
 
   ctx.onCleanup(() => {
     stopped = true;
-    if (closeTimer !== undefined) clearTimeout(closeTimer);
+    if (closeTimer !== undefined) ctx.clearTimeout(closeTimer);
     delete document.documentElement.dataset.pearMusicTogether;
     together.stop();
     render(null, launcher.root);

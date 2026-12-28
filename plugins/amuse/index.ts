@@ -35,17 +35,21 @@ export default definePlugin({
           videoTypes.delete(oldest.value);
         }
       };
-      ctx.player.on("trackChange", (track) => {
-        if (!track || videoTypes.has(track.videoId)) return;
+      const fetchDetails = (videoId: string) => {
+        if (videoTypes.has(videoId)) return;
         void ctx.player
           .details()
           .then((details) => {
             // The request reads the *current* player response: a track switch in
             // flight would otherwise label the old id with the new track's type.
-            if (details?.musicVideoType && details.videoId === track.videoId) remember(track.videoId, details.musicVideoType);
+            if (details?.musicVideoType && details.videoId === videoId) remember(videoId, details.musicVideoType);
           })
           .catch(() => {});
+      };
+      ctx.player.on("trackChange", (track) => {
+        if (track) fetchDetails(track.videoId);
       });
+      if (ctx.player.state.track) fetchDetails(ctx.player.state.track.videoId);
       const current = (state: Parameters<typeof songInfo>[0]) =>
         songInfo(state, state.track ? videoTypes.get(state.track.videoId) : undefined);
       const server = createServer((req, res) => {

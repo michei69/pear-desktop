@@ -47,6 +47,8 @@ export interface ToastContent {
   icons: Record<Button, string>;
   /** Show only the icons, without the text labels (the default shows both). */
   hideButtonText?: boolean;
+  /** Translated button labels (falls back to English). */
+  labels?: Partial<Record<Button, string>>;
   /** The app protocol's scheme. */
   protocol: string;
 }
@@ -71,10 +73,11 @@ export function toastXml(content: ToastContent): string {
   const image = escape(content.image);
 
   const button = (kind: Button) => {
+    const label = content.labels?.[kind] ?? LABELS[kind];
     const display =
       style === "legacy"
         ? `content="${GLYPHS[kind]}"`
-        : `content="${content.hideButtonText ? "" : LABELS[kind]}" imageUri="${fileUri(content.icons[kind])}"`;
+        : `content="${content.hideButtonText ? "" : escape(label)}" imageUri="${fileUri(content.icons[kind])}"`;
     return `<action ${display} activationType="protocol" arguments="${content.protocol}://${kind}"/>`;
   };
   const actions = `<actions>${button("previous")}${button(paused ? "play" : "pause")}${button("next")}</actions>`;

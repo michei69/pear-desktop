@@ -79,7 +79,7 @@ async function fetchWithRetry(url: string, userAgent: string, email: string, fet
     // A 4xx means we asked wrong and will again; only server failures are retried.
     const isSuccess = response !== null && response.status < 500;
     if (isSuccess) break;
-    await sleep(response?.status === 503 ? SERVICE_UNAVAILABLE_DELAY_MS : RETRY_DELAY_MS);
+    if (attempt < MAX_ATTEMPTS - 1) await sleep(response?.status === 503 ? SERVICE_UNAVAILABLE_DELAY_MS : RETRY_DELAY_MS);
   }
   return response;
 }
@@ -197,8 +197,7 @@ export async function fetchMusicBrainzCorrection(
   let correction: Correction | null;
   try {
     correction = await lookup(title, artist, `pear-desktop/${version} ( ${email} )`, email, fetch, isCancelled);
-  } catch (error) {
-    console.error("Failed to fetch from MusicBrainz:", error);
+  } catch {
     correction = parseArtistTitle(title);
   }
 

@@ -148,6 +148,12 @@ function createNotifier(ctx: Ctx, suppressed: () => boolean): Notifier {
         paused,
         image: imagePath,
         icons: files.buttonIcons(),
+        labels: {
+          previous: ctx.t("plugins.notifications.buttons.previous", "Previous"),
+          play: ctx.t("plugins.notifications.buttons.play", "Play"),
+          pause: ctx.t("plugins.notifications.buttons.pause", "Pause"),
+          next: ctx.t("plugins.notifications.buttons.next", "Next"),
+        },
         protocol: APP_PROTOCOL,
         hideButtonText: ctx.config.hideButtonText,
       }),
