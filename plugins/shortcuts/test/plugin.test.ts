@@ -100,7 +100,7 @@ describe("global shortcuts", () => {
   test("when no accelerator can be registered at all, the failure is still reported", () => {
     electron.register.mockImplementation(() => false);
     const { ctx, setStatus } = makeContext({ next: "Ctrl+N" });
-    expect(() => start(ctx)).toThrow(/couldn't register Ctrl\+N/);
+    expect(() => start(ctx)).toThrow(/Could not register Ctrl\+N/);
     expect(setStatus).toHaveBeenCalledOnce();
   });
 });

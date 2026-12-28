@@ -205,7 +205,7 @@ for (const layout of ["classic", "new"] as const) {
     tempDir,
   }) => {
     test.setTimeout(150_000);
-    const { app, page } = await launchDownloader({ launch, tempDir }, { format: "opus" }, { core: { site: { playerBar: layout } } });
+    const { page } = await launchDownloader({ launch, tempDir }, { format: "opus" }, { core: { site: { playerBar: layout } } });
     const { button, toast } = await downloadButton(page);
     expect(await barLayout(page)).toBe(layout);
 
@@ -412,7 +412,7 @@ test("downloader saves an album from its page's Download button, with the album'
     .map((file) => ffprobe<{ streams: { codec_type: string; tags?: Record<string, string> }[] }>(join(album, file), "-show_streams"));
   // Ogg keeps the tags on the audio stream; ffprobe shows the cover's picture block as a picture stream.
   const tags = tracks.map(({ streams }) => streams.find((s) => s.codec_type === "audio")!.tags!);
-  expect(tags.map((t) => t.track).sort()).toEqual(["1/2", "2/2"]);
+  expect(tags.map((t) => t.track).sort((a, b) => (a ?? "").localeCompare(b ?? ""))).toEqual(["1/2", "2/2"]);
   for (const t of tags) {
     expect(t).toMatchObject({ album: "Whenever You Need Somebody", album_artist: "Rick Astley", date: "1987" });
     expect(t.R128_TRACK_GAIN).toMatch(/^-?\d+$/);
@@ -458,11 +458,13 @@ test("downloader cancels and retries from the Downloads page's queue, leaving no
   test.setTimeout(120_000);
   const { app, page, folder } = await launchDownloader({ launch, tempDir }, { format: "opus", playlistFolders: false });
   await expect.poll(() => invoke(page, "downloader", "state").catch(() => null)).toBeTruthy();
-  // Downloads is in the app menu too, under Options, with Ctrl+J.
-  const options = await app.evaluate(({ Menu }) =>
-    Menu.getApplicationMenu()!.items[0]!.submenu!.items.map((item) => `${item.label} ${item.accelerator ?? ""}`),
+  // Downloads is in the Plugins menu too, with Ctrl+J.
+  const pluginsMenu = await app.evaluate(({ Menu }) =>
+    Menu.getApplicationMenu()!
+      .items.find((item) => item.label === "Plugins")!
+      .submenu!.items.map((item) => `${item.label} ${item.accelerator ?? ""}`),
   );
-  expect(options).toContain("Downloads CmdOrCtrl+J");
+  expect(pluginsMenu).toContain("Downloads CmdOrCtrl+J");
   await preview(page);
   await expect(popover(page).locator(".summary-phase")).toHaveText("Nothing downloaded yet");
 
@@ -506,10 +508,7 @@ test("downloader pauses a playlist, keeping its parts, and resumes it without do
   tempDir,
 }) => {
   test.setTimeout(180_000);
-  const { app, page, folder } = await launchDownloader(
-    { launch, tempDir },
-    { format: "opus", playlistFolders: false, playlistMaxItems: 4 },
-  );
+  const { page, folder } = await launchDownloader({ launch, tempDir }, { format: "opus", playlistFolders: false, playlistMaxItems: 4 });
   await expect.poll(() => invoke(page, "downloader", "state").catch(() => null)).toBeTruthy();
   // The Downloads page's queue shows it while it isn't done.
   await sidebarEntry(page).click();
@@ -574,7 +573,8 @@ test("downloader's Downloads page: opened by its sidebar entry, Ctrl+J and the m
   await expect(sidebarEntry(page)).not.toHaveAttribute("aria-current", "page");
   await app.evaluate(({ Menu }) =>
     Menu.getApplicationMenu()!
-      .items[0]!.submenu!.items.find((item) => item.label === "Downloads")!
+      .items.find((item) => item.label === "Plugins")!
+      .submenu!.items.find((item) => item.label === "Downloads")!
       .click(),
   );
   await expectDownloadsPage(page);

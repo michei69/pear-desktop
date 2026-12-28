@@ -40,8 +40,9 @@ test("an existing pear-desktop 3.x config.json is migrated in place", async ({ a
 });
 
 test("pear-desktop's defaults apply where the rewrite's differ", async ({ app, page }) => {
-  // performance-improvement on, the API server on every interface; and PiP's saved position in its own file.
-  expect(await pluginEnabled(page, "performance-improvement")).toBe(true);
+  // performance-improvement off, do-not-track on, API server on every interface; PiP's position in its own file.
+  expect(await pluginEnabled(page, "performance-improvement")).toBe(false);
+  expect(await pluginEnabled(page, "do-not-track")).toBe(true);
   expect(savedSettings(app.userData).plugins["api-server"].hostname).toBe("0.0.0.0");
   expect(JSON.parse(readFileSync(join(app.userData, "picture-in-picture.json"), "utf8"))).toEqual({ x: 30, y: 40 });
 });

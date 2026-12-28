@@ -3,7 +3,7 @@
 
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { ytmUrl } from "@pear/sdk/util";
+import { YTM_ORIGIN, ytmUrl } from "@pear/sdk/util";
 import { expect, test } from "./fixtures.ts";
 import { startConnectProxy, YTM_HOST } from "./helpers/network.ts";
 import { waitForTrackPlaying } from "./helpers/playback.ts";
@@ -306,6 +306,29 @@ test("podcast episodes show their host as the artist, or the listed participant"
   await expect.poll(async () => (await artists()).artist).toBe(before.show);
   await setCore(page, "appearance", { usePodcastParticipantAsArtist: false });
   await expect.poll(async () => (await artists()).artist).toBe(before.host);
+});
+
+test("runtime is injected before page scripts and the bridge works", async ({ app }) => {
+  const page = await mainWindow(app);
+
+  const marker = await page.waitForFunction(() => window.__pearRuntime?.marker).then((h) => h.jsonValue());
+  expect(marker).toMatchObject({ readyState: "loading", scriptsBefore: 0 });
+
+  expect(await page.evaluate(() => window.__pear!.invoke("ping", "hello from page"))).toBe("pong: hello from page");
+
+  const meta = await page.evaluate(() => document.querySelector('meta[http-equiv="Content-Security-Policy" i]')?.getAttribute("content"));
+  expect(meta ?? null).toBeNull();
+
+  // Electron's own UA, unless advanced.overrideUserAgent.
+  const ua = await page.evaluate(() => navigator.userAgent);
+  expect(ua).toMatch(/Electron\/\d+/);
+});
+
+test("fresh profile skips the cookie-consent screen with essential-only consent", async ({ app }) => {
+  const page = await mainWindow(app);
+  expect(new URL(page.url()).origin).toBe(YTM_ORIGIN);
+  const socs = await page.context().cookies(ytmUrl("/"));
+  expect(socs.find((c) => c.name === "SOCS")?.value).toBe("CAI");
 });
 
 test("advanced.proxy sends traffic through the proxy from the first request", async ({ launch, defer }) => {

@@ -13,6 +13,7 @@ import {
   SOURCES_URL,
   type ListOptions,
 } from "../lists.ts";
+import { needsBlocklists } from "../schema.ts";
 
 const dir = mkdtempSync(join(tmpdir(), "pear-dnt-"));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
@@ -98,5 +99,12 @@ describe("blocklists", () => {
     expect(await fetchSources(async () => new Response("down", { status: 503 }), dir)).toBeUndefined();
     expect(await fetchSources(async () => Promise.reject(new Error("offline")), dir)).toBeUndefined();
     expect(await cachedSources(dir)).toEqual(["https://c.example/new.txt"]);
+  });
+
+  test("Lite only prunes the player until custom lists are on; Balanced and Strict filter requests", () => {
+    expect(needsBlocklists({ blocker: "Lite", customEnabled: false })).toBe(false);
+    expect(needsBlocklists({ blocker: "Lite", customEnabled: true })).toBe(true);
+    expect(needsBlocklists({ blocker: "Balanced", customEnabled: false })).toBe(true);
+    expect(needsBlocklists({ blocker: "Strict", customEnabled: false })).toBe(true);
   });
 });

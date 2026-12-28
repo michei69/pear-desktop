@@ -3,8 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "typecheck": "tsc -p .",
-    "test": "vitest run"
+    "typecheck": "tsc -p ."
   },
   "dependencies": {
     "@pear/sdk": "workspace:*"

@@ -83,33 +83,18 @@ test.describe("in-app menu", () => {
     await expect(appMenus(page).first()).toBeHidden();
   });
 
-  test("works with the keyboard", async ({ page }) => {
-    const menus = appMenus(page);
-    const top = menus.first();
-    await menuTrigger(page);
-    // F10 opens with focus on the first entry, arrows move and open submenus, Escape closes.
-    await page.keyboard.press("F10");
-    await expect(top).toBeVisible();
-    await expect(menuItem(top, "Options")).toBeFocused();
-    await page.keyboard.press("ArrowDown");
-    await expect(menuItem(top, "View")).toBeFocused();
-    await page.keyboard.press("ArrowRight");
-    await expect(menuItem(menus.nth(1), "Reload")).toBeFocused();
-    await page.keyboard.press("ArrowLeft");
-    await expect(menuItem(top, "View")).toBeFocused();
-    await page.keyboard.press("Escape");
-    await expect(top).toBeHidden();
-  });
-
   test.describe("with seek shortcuts", () => {
     test.use({ appOptions: { plugins: { "in-app-menu": { enabled: true }, "seek-shortcuts": { enabled: true } } } });
 
-    test("keeps the arrow keys for the menu", async ({ page }) => {
+    test("works with the keyboard and keeps the arrow keys for the menu", async ({ page }) => {
       const menus = appMenus(page);
       const top = menus.first();
       await menuTrigger(page);
+      // F10 opens with focus on the first entry, arrows move and open submenus, Escape closes.
       await page.keyboard.press("F10");
       await expect(top).toBeVisible();
+      await expect(menuItem(top, "Plugins")).toBeFocused();
+      await page.keyboard.press("ArrowDown");
       await page.keyboard.press("ArrowDown");
       await expect(menuItem(top, "View")).toBeFocused();
       // seek-shortcuts is on: ArrowRight must still open the submenu, not seek.

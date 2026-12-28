@@ -55,7 +55,7 @@ class FakeConnection implements ConnectionLike {
     const targets = this.mode === "host" ? this.network.guests : this.network.host ? [this.network.host] : [];
     for (const target of targets) {
       const conn = this.mode === "host" ? null : ({ peer: this.id, open: true } as never);
-      for (const listener of target.listeners) void listener(structuredClone(event) as ConnectionEventUnion, conn);
+      for (const listener of target.listeners) listener(structuredClone(event) as ConnectionEventUnion, conn);
     }
   }
   /** What PeerJS reports when one guest's data connection closes. */

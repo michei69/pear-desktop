@@ -415,14 +415,21 @@ describe("lrchub", () => {
   });
 
   test("treats the overloaded SERVER_BUSY answer as no lyrics after retrying", async () => {
-    let calls = 0;
-    const fetch = async () => {
-      calls += 1;
-      return new Response(JSON.stringify({ code: "SERVER_BUSY", found: false, ok: false }), { status: 503 });
-    };
+    vi.useFakeTimers();
+    try {
+      let calls = 0;
+      const fetch = async () => {
+        calls += 1;
+        return new Response(JSON.stringify({ code: "SERVER_BUSY", found: false, ok: false }), { status: 503 });
+      };
 
-    expect(await lrchub(query, fetch)).toBeNull();
-    expect(calls).toBe(3);
+      const pending = lrchub(query, fetch);
+      await vi.runAllTimersAsync();
+      expect(await pending).toBeNull();
+      expect(calls).toBe(3);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   test("returns null when the server has no record", async () => {

@@ -124,10 +124,23 @@ describe("Paxsenix", () => {
     expect(lrc).toBe("[00:01.00]<00:01.00>hello <00:01.20>world");
   });
 
-  test("falls back from TTML to plain lyrics in a payload", () => {
+  test("uses plain lyrics when type is None", () => {
     const result = parseLyricsPayload(JSON.stringify({ type: "None", plain: "one\ntwo" }), "Song", "Artist");
     expect(result?.plain).toBe("one\ntwo");
     expect(result?.artists).toEqual(["Artist"]);
+  });
+
+  test("prefers structured content over plain lyrics", () => {
+    const result = parseLyricsPayload(
+      JSON.stringify({
+        plain: "fallback",
+        content: [{ timestamp: 1000, endtime: 2500, text: [{ text: "hello" }, { text: "world" }] }],
+      }),
+      "Song",
+      "Artist",
+    );
+    expect(result?.lines?.[0]?.text).toBe("hello world");
+    expect(result?.plain).toBeUndefined();
   });
 
   test("scrapes a token, searches Apple and fetches the matched lyrics", async () => {

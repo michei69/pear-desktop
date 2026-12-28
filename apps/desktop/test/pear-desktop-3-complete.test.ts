@@ -154,7 +154,6 @@ const CONVERTED: Record<string, Record<string, string[]>> = {
 const GAPS: Record<string, string[]> = {
   "custom-output-device": ["devices"], // a cache of the devices, re-read from the system
   "picture-in-picture": ["isInPiP"], // runtime state, not a setting
-  "precise-volume": ["savedVolume"], // a value only a volume-restore setting would hold
 };
 
 /** Plugin keys whose same-named current field holds a converted value. */

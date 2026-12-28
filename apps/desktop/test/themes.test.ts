@@ -185,7 +185,7 @@ describe("Themes", () => {
   });
 
   test("selects a migrated theme when nothing was selected", () => {
-    const dir = profile();
+    profile();
     const legacyDir = mkdtempSync(join(tmpdir(), "pear-legacy-theme-"));
     dirs.push(legacyDir);
     const css = join(legacyDir, "my-theme.css");

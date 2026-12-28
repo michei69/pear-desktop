@@ -353,9 +353,16 @@ test("an edit is kept when the dialog closes right after it", async ({ page }) =
 
 test("keys typed in the overlay don't reach YTM", async ({ page }) => {
   await openSettings(page);
-  // Space would toggle playback.
+  await page.evaluate(() => {
+    (globalThis as { __leakedSpace?: number }).__leakedSpace = 0;
+    document.addEventListener("keydown", (event) => {
+      if (event.code === "Space") (globalThis as { __leakedSpace?: number }).__leakedSpace!++;
+    });
+  });
+  // Space would toggle playback if it leaked out of the overlay.
   await searchbox(page).press("Space");
   await expect(searchbox(page)).toHaveValue(" ");
+  expect(await page.evaluate(() => (globalThis as { __leakedSpace?: number }).__leakedSpace)).toBe(0);
 });
 
 test.describe(() => {
@@ -414,7 +421,7 @@ test("restart-only core options offer a restart, kept while the dialog is closed
     }) as typeof dialog.showMessageBox;
   });
   await openSettings(page);
-  await openSection(page, "Advanced");
+  await openSection(page, "Performance");
   const banner = restartBanner(page);
   await expect(banner).not.toBeVisible();
   await overlay(page).getByRole("switch", { name: "Hardware acceleration" }).click();
