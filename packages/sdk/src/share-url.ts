@@ -28,7 +28,7 @@ export interface ShareUrlOptions {
 }
 
 /** Rewrites the share dialog's URL input, if it is open. Returns whether it changed. */
-export function rewriteShareUrlInput(root: Document, options: ShareUrlOptions) {
+function rewriteShareUrlInput(root: Document, options: ShareUrlOptions) {
   // getElementById is a hash lookup; the old querySelector ran a selector match on
   // every mutation batch in the page.
   const input = root.getElementById("share-url") as HTMLInputElement | null;
@@ -44,7 +44,7 @@ export function rewriteShareUrlInput(root: Document, options: ShareUrlOptions) {
 }
 
 /** Rewatches the share dialog as YTM re-renders it; `stop` removes everything. */
-export function createShareUrlRewriter(root: Document, options: ShareUrlOptions, Observer: typeof MutationObserver = MutationObserver) {
+export function createShareUrlRewriter(root: Document, options: ShareUrlOptions) {
   let observer: MutationObserver | undefined;
   let pendingRewrite: ReturnType<typeof setTimeout> | undefined;
 
@@ -61,7 +61,7 @@ export function createShareUrlRewriter(root: Document, options: ShareUrlOptions,
     start() {
       if (observer) return;
 
-      observer = new Observer(rewrite);
+      observer = new MutationObserver(rewrite);
       observer.observe(root.documentElement, { childList: true, subtree: true });
       root.addEventListener("click", rewrite, true);
       root.addEventListener("change", rewriteAfterChange, true);

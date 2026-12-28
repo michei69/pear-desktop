@@ -626,7 +626,7 @@ export function sidebarEntry(owner: Pick<PageContext<unknown, {}>, "onCleanup">,
     },
     remove() {
       for (const stop of stops.splice(0)) stop();
-      for (const element of elements.splice(0)) element.remove();
+      elements.length = 0;
     },
   };
 }
@@ -700,8 +700,10 @@ export function elementRestorer(): ElementState {
       const properties = styles.get(element);
       const previous = properties?.get(property);
       if (!properties || !previous) return;
-      element.style.setProperty(property, previous[0], previous[1]);
+      if (previous[0]) element.style.setProperty(property, previous[0], previous[1]);
+      else element.style.removeProperty(property);
       properties.delete(property);
+      if (properties.size === 0) styles.delete(element);
     },
     restore,
   };

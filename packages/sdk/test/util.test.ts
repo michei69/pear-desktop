@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { isTypingTarget, patchMethod } from "../src/util.ts";
+import { dbToLinear, isTypingTarget, patchMethod } from "../src/util.ts";
 
 describe("patchMethod", () => {
   test("stacks wrappers: the newest runs first and the original runs once", () => {
@@ -98,4 +98,10 @@ describe("isTypingTarget", () => {
     // Without the field in the path, the host itself decides.
     expect(isTypingTarget(keyEvent(host, [host]))).toBe(false);
   });
+});
+
+test("dbToLinear converts dB to linear gain", () => {
+  expect(dbToLinear(0)).toBeCloseTo(1);
+  expect(dbToLinear(-6)).toBeCloseTo(0.5012, 3);
+  expect(dbToLinear(6)).toBeCloseTo(1.9953, 3);
 });

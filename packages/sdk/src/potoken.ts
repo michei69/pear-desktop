@@ -56,14 +56,20 @@ export function poTokens() {
   let minter: Promise<Minter> | undefined;
 
   const current = async (refresh: boolean) => {
-    const existing = await minter?.catch(() => undefined);
-    if (existing && !refresh && Date.now() < existing.expires) return existing;
-    const created = createMinter();
-    minter = created;
-    created.catch(() => {
-      if (minter === created) minter = undefined;
-    });
-    return created;
+    while (true) {
+      if (!refresh && minter) {
+        const pending = minter;
+        const existing = await pending.catch(() => undefined);
+        if (existing && Date.now() < existing.expires) return existing;
+        if (minter !== pending) continue;
+      }
+      const created = createMinter();
+      minter = created;
+      created.catch(() => {
+        if (minter === created) minter = undefined;
+      });
+      return created;
+    }
   };
 
   return {

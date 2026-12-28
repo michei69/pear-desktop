@@ -114,8 +114,6 @@ function removeListItem(s: MagicString, code: string, node: Span) {
   s.remove(node.start, end);
 }
 
-// ---------------------------------------------------------------- pruning
-
 /** Pure whatever they contain: a function's body only runs when it is called. */
 const ALWAYS_PURE = new Set(["Literal", "Identifier", "ArrowFunctionExpression", "FunctionExpression", "ThisExpression"]);
 

@@ -147,3 +147,28 @@ export interface YTPlayerResponse {
   /** Present on videos with more than one audio track. */
   audioTracks?: unknown;
 }
+
+type RawAudioTrack = YTPlayerAudioTrack & {
+  Pb?: { id?: string; name?: string; isDefault?: boolean; isAutoDubbed?: boolean };
+};
+
+export function audioTrackId(track: YTPlayerAudioTrack): string {
+  return track.getLanguageInfo?.()?.getId?.() || (track as RawAudioTrack).Pb?.id || track.id || "";
+}
+
+export function audioTrackName(track: YTPlayerAudioTrack): string {
+  return track.getLanguageInfo?.()?.getName?.() || (track as RawAudioTrack).Pb?.name || track.id || "";
+}
+
+export function isAutoDubbedAudioTrack(track: YTPlayerAudioTrack): boolean {
+  return track.getLanguageInfo?.()?.getIsAutoDubbed?.() ?? (track as RawAudioTrack).Pb?.isAutoDubbed ?? track.isAutoDubbed?.() ?? false;
+}
+
+export function isDefaultAudioTrack(track: YTPlayerAudioTrack): boolean {
+  return track.getLanguageInfo?.()?.getIsDefault?.() ?? (track as RawAudioTrack).Pb?.isDefault ?? false;
+}
+
+/** True when the track is the uploaded default and not machine-dubbed. */
+export function isOriginalAudioTrack(track: YTPlayerAudioTrack): boolean {
+  return !isAutoDubbedAudioTrack(track) && isDefaultAudioTrack(track);
+}

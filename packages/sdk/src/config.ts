@@ -180,7 +180,7 @@ export function normalizeConfig<S extends ConfigShape>(shape: S, stored: unknown
     const value = input[key];
     result[key] =
       field.kind === "orderable"
-        ? normalizeOrder(value, field.options, field.removable !== true)
+        ? normalizeOrder(Array.isArray(value) ? value : field.default, field.options, field.removable !== true)
         : isValid(field, value)
           ? value
           : field.default;
@@ -188,7 +188,7 @@ export function normalizeConfig<S extends ConfigShape>(shape: S, stored: unknown
   return result as ConfigOf<S>;
 }
 
-function isValid(field: Field, value: unknown): boolean {
+function isValid(field: Exclude<Field, OrderableField>, value: unknown): boolean {
   switch (field.kind) {
     case "bool":
       return typeof value === "boolean";
@@ -208,7 +208,5 @@ function isValid(field: Field, value: unknown): boolean {
       return Array.isArray(value) && value.every((item) => typeof item === "string");
     case "multi":
       return Array.isArray(value) && value.every((item) => field.options.some((option) => option.value === item));
-    case "orderable":
-      return Array.isArray(value) && value.every((item) => typeof item === "string");
   }
 }

@@ -7,8 +7,6 @@ import { type NativeImage, nativeImage, net } from "electron";
 
 /** How many decoded covers the image cache keeps. */
 const IMAGE_CACHE_LIMIT = 10;
-/** Bound on the hidden-webp retry. */
-const MAX_RETRIES = 3;
 
 const cache = new Map<string, Promise<NativeImage>>();
 
@@ -23,13 +21,12 @@ function withoutQuery(url: string): string {
  * retry with the URL truncated at the last `.jpg`. Resolves empty when the
  * retry is empty too; rejects only when the fetch does.
  */
-async function fetchImage(url: string, depth = 0): Promise<NativeImage> {
-  if (depth > MAX_RETRIES) return nativeImage.createEmpty();
+async function fetchImage(url: string): Promise<NativeImage> {
   const response = await net.fetch(url);
   const image = nativeImage.createFromBuffer(Buffer.from(await response.arrayBuffer()));
   if (image.isEmpty() && !url.endsWith(".jpg") && url.includes(".jpg")) {
-    const next = url.slice(0, url.lastIndexOf(".jpg") + 4);
-    if (next !== url) return fetchImage(next, depth + 1);
+    const retryResponse = await net.fetch(url.slice(0, url.lastIndexOf(".jpg") + 4));
+    return nativeImage.createFromBuffer(Buffer.from(await retryResponse.arrayBuffer()));
   }
   return image;
 }

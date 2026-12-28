@@ -67,13 +67,13 @@ export type ThemeHooks = {
   unmount?: () => void;
 };
 
-export const isPalette = (value: unknown): value is ThemePalette =>
+const isPalette = (value: unknown): value is ThemePalette =>
   typeof value === "object" && value !== null && !Array.isArray(value) && Object.values(value).every((entry) => typeof entry === "string");
 
-export const isCssList = (value: unknown): value is string | string[] =>
+const isCssList = (value: unknown): value is string | string[] =>
   typeof value === "string" || (Array.isArray(value) && value.every((entry) => typeof entry === "string"));
 
-export const isPresets = (value: unknown): value is ThemePresets =>
+const isPresets = (value: unknown): value is ThemePresets =>
   typeof value === "object" && value !== null && !Array.isArray(value) && Object.values(value).every(isPalette);
 
 export const parseManifest = (raw: string): ThemeManifest | null => {

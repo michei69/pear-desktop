@@ -9,7 +9,7 @@ export function largestThumbnailUrl(thumbnails: readonly ThumbnailSource[] | und
   return best?.url.split("?")[0];
 }
 
-export async function sampleImagePixels(url: string, size = 32): Promise<Uint8ClampedArray> {
+async function sampleImagePixels(url: string, size = 32): Promise<Uint8ClampedArray> {
   const image = new Image();
   image.crossOrigin = "anonymous";
   image.src = url;

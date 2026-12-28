@@ -40,7 +40,8 @@ export function readSongDetails(api: YTPlayerApi): SongDetails | null {
   const tags = Array.isArray(microformat?.tags) ? microformat.tags.filter((tag) => typeof tag === "string") : [];
   const details: SongDetails = { videoId, tags };
 
-  const views = Number(video?.viewCount);
+  const rawViews = video?.viewCount?.trim();
+  const views = rawViews ? Number(rawViews) : Number.NaN;
   if (Number.isFinite(views)) details.views = views;
   if (microformat?.uploadDate) details.uploadDate = microformat.uploadDate;
   const alternativeTitle = microformat?.linkAlternates?.find((link) => link.title)?.title;

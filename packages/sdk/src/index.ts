@@ -4,16 +4,14 @@
 
 import type { App, BrowserWindow, BrowserWindowConstructorOptions, Session, WebRequest } from "electron";
 import { type ConfigOf, type ConfigShape, onPlatform } from "./config.ts";
-import type { CORE_SECTIONS, CoreConfigOf, CoreSection, PluginCoreSection } from "./core-config.ts";
+import type { CoreConfigOf, PluginCoreSection } from "./core-config.ts";
 import type { NowPlaying, PlayerAction, Track, PlaybackStatus, Unsubscribe, YTPlayerApi } from "./player.ts";
 import type { RpcMethods, RpcSchemas } from "./rpc.ts";
 import type { SelectorName } from "./selectors.ts";
 import type { SongDetails } from "./song-details.ts";
 
 export * from "./config.ts";
-export * from "./perf.ts";
 export * from "./player.ts";
-export * from "./themes.ts";
 export * from "./queue.ts";
 export * from "./skip.ts";
 export * from "./share-url.ts";
@@ -78,8 +76,6 @@ export interface Emitter {
   removeListener(event: string, listener: (...args: any[]) => void): unknown;
 }
 
-// ---------------------------------------------------------------- host side
-
 export interface HostPlayer {
   readonly state: NowPlaying;
   on(event: "change", listener: (state: NowPlaying, previous: NowPlaying) => void): Unsubscribe;
@@ -98,11 +94,6 @@ export type PluginCallResult<T = unknown> = { ok: true; value: T } | { ok: false
 export interface HostContext<C> extends CommonContext<C> {
   readonly app: App;
   readonly window: BrowserWindow;
-  /**
-   * The app's own settings section, live (e.g. `core("appearance").useYtmIcons`).
-   * `config` is this plugin's settings; this is the core's.
-   */
-  core<K extends CoreSection>(section: K): ConfigOf<(typeof CORE_SECTIONS)[K]>;
   /** The default session, except `webRequest` is this plugin's (see `webRequest`). */
   readonly session: Session;
   /**
@@ -187,8 +178,6 @@ export interface HostPart<C, Cmds extends AnyCommands, Rpc extends RpcSchemas = 
    */
   rpc?: RpcMethods<Rpc, HostContext<C>>;
 }
-
-// ---------------------------------------------------------------- page side
 
 export interface PagePlayer {
   /** YTM's player API once available. */
@@ -319,8 +308,6 @@ export interface PagePartObject<C, Cmds extends AnyCommands> {
 }
 
 export type PagePart<C, Cmds extends AnyCommands> = ((ctx: PageContext<C, Cmds>) => StartResult) | PagePartObject<C, Cmds>;
-
-// ---------------------------------------------------------------- plugin
 
 /** A button in the plugin's settings, run by the host command of the same name. */
 export interface PluginAction {

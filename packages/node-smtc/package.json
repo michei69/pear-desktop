@@ -12,7 +12,6 @@
   "main": "index.js",
   "gypfile": true,
   "scripts": {
-    "dev": "node index.js",
     "install": "node install.cjs",
     "configure": "node-gyp configure",
     "build": "node-gyp build",

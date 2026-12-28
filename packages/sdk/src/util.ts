@@ -10,6 +10,9 @@ export const YTM_ORIGIN = "https://music.\u0079\u006f\u0075\u0074\u0075\u0062\u0
 /** An absolute URL on YTM, e.g. `ytmUrl("/watch?v=…")`. */
 export const ytmUrl = (path: string) => `${YTM_ORIGIN}${path}`;
 
+export const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
 export function errorMessage(error: unknown) {
   return error instanceof Error ? error.message : String(error);
 }

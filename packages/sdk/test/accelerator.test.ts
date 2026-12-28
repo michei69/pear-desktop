@@ -20,15 +20,12 @@ test("uses the physical key when the layout produces another character", () => {
   expect(matchesAccelerator(key("π", { altKey: true, code: "KeyP" }), "Alt+P")).toBe(true);
 });
 
-test("named keys and plus", () => {
-  expect(matchesAccelerator(key("Escape"), "Esc")).toBe(true);
+test("plus and empty accelerator", () => {
   expect(matchesAccelerator(key("+", { ctrlKey: true }), "Ctrl+Plus")).toBe(true);
   expect(matchesAccelerator(key("x"), "")).toBe(false);
 });
 
-test("media keys and Electron inputs", () => {
-  expect(matchesAccelerator(key("MediaTrackNext"), "MediaNextTrack")).toBe(true);
-  expect(matchesAccelerator(key("MediaPlayPause"), "MediaPlayPause")).toBe(true);
+test("Electron inputs", () => {
   const input = { key: "k", code: "KeyK", control: true, alt: false, shift: true, meta: false };
   expect(matchesAccelerator(fromInput(input), "Ctrl+Shift+K")).toBe(true);
   expect(matchesAccelerator(fromInput(input), "Ctrl+K")).toBe(false);

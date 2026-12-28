@@ -20,15 +20,11 @@ type MenuEndpoint = {
   likeEndpoint?: unknown;
   modalEndpoint?: unknown;
   nerdStatsEndpoint?: unknown;
-  offlinePlaylistEndpoint?: unknown;
-  offlineVideoEndpoint?: unknown;
   playlistEditEndpoint?: { actions?: { action?: string }[] };
   queueAddEndpoint?: { queueInsertPosition?: string };
   removeFromQueueEndpoint?: unknown;
   shareEndpoint?: unknown;
   shareEntityEndpoint?: unknown;
-  watchEndpoint?: unknown;
-  watchPlaylistEndpoint?: unknown;
 };
 type MenuItemRenderer = {
   text?: FormattedText;
@@ -55,12 +51,12 @@ export type MenuItemData = Partial<Record<MenuItemKind, MenuItemRenderer>>;
 
 const ENDPOINT_KEYS = ["navigationEndpoint", "serviceEndpoint", "defaultServiceEndpoint", "toggledServiceEndpoint"] as const;
 
+const kindOf = (item: MenuItemData) => Object.keys(item)[0] as MenuItemKind | undefined;
+
 const rendererOf = (item: MenuItemData) => {
-  const kind = Object.keys(item)[0] as MenuItemKind | undefined;
+  const kind = kindOf(item);
   return kind ? item[kind] : undefined;
 };
-
-const kindOf = (item: MenuItemData) => Object.keys(item)[0] as MenuItemKind | undefined;
 
 const endpointsOf = (renderer: MenuItemRenderer | undefined) =>
   renderer
@@ -232,8 +228,6 @@ export const CONTEXT_MENU_ENTRIES: readonly ContextMenuEntry[] = MENU_ENTRIES.ma
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join("")}`,
 }));
-
-export type ContextMenuEntryKey = (typeof MENU_ENTRIES)[number]["key"];
 
 /** The key of the entry `item` is, or null when it is none of the known ones. */
 export const menuEntryKeyOf = (item: MenuItemData): string | null => CONTEXT_MENU_ENTRIES.find((entry) => entry.matches(item))?.key ?? null;

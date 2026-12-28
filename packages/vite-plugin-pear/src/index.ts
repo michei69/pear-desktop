@@ -20,8 +20,6 @@ import RolldownMacros from "unplugin-macros/rolldown";
 import type { Plugin } from "vite";
 import { splitPlugin, type SplitTarget } from "./split.ts";
 
-export { splitPlugin, type SplitTarget } from "./split.ts";
-
 const HOST_PLUGINS_ID = "virtual:pear/host-plugins";
 const I18N_ID = "virtual:pear/i18n";
 const PAGE_PLUGINS_ID = "virtual:pear/page-plugins";
@@ -48,7 +46,7 @@ export interface PearPluginOptions {
   only?: readonly string[];
 }
 
-export function discoverPlugins({ pluginsDir, only }: PearPluginOptions): string[] {
+function discoverPlugins({ pluginsDir, only }: PearPluginOptions): string[] {
   if (!existsSync(pluginsDir)) return [];
   return readdirSync(pluginsDir, { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && (!only || only.includes(entry.name)))
@@ -59,8 +57,8 @@ export function discoverPlugins({ pluginsDir, only }: PearPluginOptions): string
 
 const extensionOf = (file: string) => (file.endsWith(".tsx") ? "tsx" : "ts");
 
-function registryModule(files: readonly string[], target: SplitTarget) {
-  const splitId = (file: string) => `${file}?pear=${target}&lang.${extensionOf(file)}`;
+function registryModule(files: readonly string[]) {
+  const splitId = (file: string) => `${file}?pear=page&lang.${extensionOf(file)}`;
   const imports = files.map((file, i) => `import p${i} from ${JSON.stringify(splitId(file))};`);
   return `${imports.join("\n")}\nexport default [${files.map((_, i) => `p${i}`).join(", ")}];\n`;
 }
@@ -152,10 +150,15 @@ export function i18nModule(watch: (file: string) => void) {
 }
 
 export default function pear(options: PearPluginOptions): Plugin[] {
-  // The virtual modules that are a bundle of their own, and its entry.
-  const bundleEntries: Record<string, string> = {
-    [`\0${PAGE_RUNTIME_ID}`]: options.pageEntry ?? fileURLToPath(import.meta.resolve("@pear/page")),
-    [`\0${SETTINGS_APP_ID}`]: options.settingsEntry ?? fileURLToPath(import.meta.resolve("@pear/ui/standalone")),
+  const bundleEntries: Record<string, { entry: string; withPlugins: boolean }> = {
+    [`\0${PAGE_RUNTIME_ID}`]: {
+      entry: options.pageEntry ?? fileURLToPath(import.meta.resolve("@pear/page")),
+      withPlugins: true,
+    },
+    [`\0${SETTINGS_APP_ID}`]: {
+      entry: options.settingsEntry ?? fileURLToPath(import.meta.resolve("@pear/ui/standalone")),
+      withPlugins: false,
+    },
   };
 
   const plugin: Plugin = {
@@ -171,9 +174,9 @@ export default function pear(options: PearPluginOptions): Plugin[] {
         return hostRegistryModule(files);
       }
       if (id === `\0${I18N_ID}`) return i18nModule((file) => this.addWatchFile(file));
-      const entry = bundleEntries[id];
-      if (entry) {
-        return bundlePage(entry, options).then(({ code, watchFiles }) => {
+      const bundle = bundleEntries[id];
+      if (bundle) {
+        return bundlePage(bundle.entry, options, bundle.withPlugins).then(({ code, watchFiles }) => {
           for (const file of watchFiles) this.addWatchFile(file);
           return `export default ${JSON.stringify(code)};`;
         });
@@ -192,7 +195,7 @@ function pagePluginsPlugin(options: PearPluginOptions): RolldownPlugin {
       if (id === PAGE_PLUGINS_ID) return `\0${id}`;
     },
     load(id) {
-      if (id === `\0${PAGE_PLUGINS_ID}`) return registryModule(discoverPlugins(options), "page");
+      if (id === `\0${PAGE_PLUGINS_ID}`) return registryModule(discoverPlugins(options));
       const split = splitFile(id);
       if (split) return { code: readFileSync(split.file, "utf8"), moduleType: extensionOf(split.file) };
     },
@@ -200,15 +203,17 @@ function pagePluginsPlugin(options: PearPluginOptions): RolldownPlugin {
   };
 }
 
-/** Bundles the page runtime with every plugin's page part (exported for tests). */
-export async function bundlePage(entry: string, options: PearPluginOptions) {
+/** Bundles the page runtime (with plugin page parts when `withPlugins` is true) or the standalone settings app. */
+export async function bundlePage(entry: string, options: PearPluginOptions, withPlugins = true) {
+  const plugins: RolldownPlugin[] = [RolldownMacros(MACRO_OPTIONS)];
+  if (withPlugins) plugins.unshift(pagePluginsPlugin(options));
   const result = await build({
     input: entry,
     write: false,
     platform: "browser",
-    plugins: [pagePluginsPlugin(options), RolldownMacros(MACRO_OPTIONS)],
+    plugins,
     // Whether this build carries Lyprio's CI-injected credentials; the page and
-    // the main bundle must agree on the provider list (see types.ts).
+    // the main bundle must agree on the provider list (see plugins/synced-lyrics/types.ts).
     transform: {
       define: {
         __LYPRIO_ENABLED__: String(Boolean(process.env.LYPRIO_BASE_URL?.trim() && process.env.LYPRIO_HMAC_KEY?.trim())),
@@ -221,10 +226,11 @@ export async function bundlePage(entry: string, options: PearPluginOptions) {
   });
   const chunk = result.output.find((o) => o.type === "chunk" && o.isEntry);
   if (!chunk || chunk.type !== "chunk") {
-    throw new Error(`[pear] page runtime bundle produced no entry chunk (${entry})`);
+    const label = withPlugins ? "page runtime" : "settings app";
+    throw new Error(`[pear] ${label} bundle produced no entry chunk (${entry})`);
   }
   const watchFiles = Object.keys(chunk.modules)
     .filter((id) => !id.startsWith("\0"))
     .map((id) => splitFile(id)?.file ?? id);
-  return { code: chunk.code, watchFiles: [...watchFiles, options.pluginsDir] };
+  return { code: chunk.code, watchFiles: withPlugins ? [...watchFiles, options.pluginsDir] : watchFiles };
 }

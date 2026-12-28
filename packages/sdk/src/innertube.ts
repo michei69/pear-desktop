@@ -55,14 +55,20 @@ export class InnertubeSession {
 
   async get(): Promise<Innertube> {
     const cookie = await this.#options.cookie();
-    const current = await this.#current?.catch(() => undefined);
-    if (current && current.cookie === cookie) return current.yt;
-    const created = this.#create(cookie);
-    this.#current = created;
-    created.catch(() => {
-      if (this.#current === created) this.#current = undefined;
-    });
-    return (await created).yt;
+    while (true) {
+      const pending = this.#current;
+      if (pending) {
+        const current = await pending.catch(() => undefined);
+        if (current && current.cookie === cookie) return current.yt;
+        if (this.#current !== pending) continue;
+      }
+      const created = this.#create(cookie);
+      this.#current = created;
+      created.catch(() => {
+        if (this.#current === created) this.#current = undefined;
+      });
+      return (await created).yt;
+    }
   }
 
   /**

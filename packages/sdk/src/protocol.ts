@@ -177,7 +177,6 @@ export type HostEvent =
 /** Commands the page runtime may invoke on the host. */
 export interface CoreCommands {
   ping(message: string): string;
-  "app:version"(): string;
   "app:relaunch"(): void;
   /** Opens (or focuses) the standalone settings window. */
   "app:open-settings-window"(): void;
@@ -197,7 +196,7 @@ export interface CoreCommands {
   /** Creates a theme folder from CSS files (the user picks them when `paths` is omitted). */
   "theme:import"(paths?: string[]): Promise<string | null>;
   "theme:open-folder"(): void;
-  /** The app language YTM is set to, or undefined when it isn't one we ship. */
+  /** The app language YTM is set to, or null when it isn't one we ship. */
   "language:from-\u0079outube"(): Promise<string | null>;
   /** Points YTM at the app language; takes a reload. */
   "language:to-\u0079outube"(): Promise<void>;
