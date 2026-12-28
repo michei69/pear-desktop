@@ -27,7 +27,7 @@ export default definePlugin({
       ],
       {
         label: "Placement",
-        description: "Where the back and forward buttons sit. pear-desktop put them on the right of the top bar.",
+        description: "Where the back and forward buttons sit in the top bar.",
       },
     ),
   },

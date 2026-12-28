@@ -23,7 +23,7 @@ export async function waveRenderer({ ctx, graph, canvas }: Stage): Promise<Rende
   const source = await ctx.host.invoke("wave");
   const patched = patchLoop(source);
   if (patched === source) ctx.log.warn("the Wave bundle changed; its frame loop may keep running while paused");
-  const { Wave } = await loadUmd<WaveModule>(Promise.resolve(patched));
+  const { Wave } = await loadUmd<WaveModule>(patched);
   if (ctx.signal.aborted) return;
   const wave = new Wave({ context, source: tap }, canvas) as WaveInstance & { _pearStopped?: boolean; _play?(): void };
   const animations = parseAnimations(ctx.config.waveAnimations, ctx.log);

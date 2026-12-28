@@ -109,15 +109,7 @@ function createSearch(ctx: Ctx, options: SearchOptions): Search {
   const wrapper = (
     <div class="pear-pls-wrapper" id={`pear-pls-${options.id}-wrapper`}>
       <span class="pear-pls-search-icon" aria-hidden="true">
-        <svg
-          viewBox="0 0 24 24"
-          ref={(svg) => {
-            svg.setAttribute("width", "24");
-            svg.setAttribute("height", "24");
-          }}
-          fill="currentColor"
-          aria-hidden="true"
-        >
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d={MAGNIFIER} clip-rule="evenodd" fill-rule="evenodd" stroke="currentColor" stroke-width="0.5" />
         </svg>
       </span>
@@ -260,7 +252,6 @@ export default definePlugin({
 
     ctx.onCleanup(() => {
       ctx.clearTimeout(pending);
-      pending = undefined;
       for (const [container, rowSelector] of [
         [ctx.$("guide.playlist_items"), SIDEBAR_ROW],
         [ctx.$("dialog.add_to_playlist_items"), DIALOG_ROW],

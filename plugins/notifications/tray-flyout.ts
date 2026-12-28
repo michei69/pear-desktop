@@ -61,7 +61,7 @@ while ($true) {
 `;
 
 /** Parses "left,top,right,bottom" in physical pixels, or null for anything else. */
-export function parseFlyoutLine(line: string): FlyoutRect | null {
+function parseFlyoutLine(line: string): FlyoutRect | null {
   const parts = line.split(",");
   if (parts.length !== 4) return null;
   const numbers = parts.map(Number);

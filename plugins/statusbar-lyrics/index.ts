@@ -49,9 +49,6 @@ function isActiveLine(value: unknown): value is ActiveLyricLine {
 
 // One tray per running plugin, created with the first line: with nothing
 // playing, no empty status item is reserved for the whole session.
-let tray: Tray | undefined;
-
-const getTray = () => (tray ??= new Tray(nativeImage.createEmpty()));
 
 export default definePlugin({
   id: "statusbar-lyrics",
@@ -74,6 +71,8 @@ export default definePlugin({
         click: () => ctx.setConfig({ includePronunciation: !ctx.config.includePronunciation }),
       });
 
+      let tray: Tray | undefined;
+      const getTray = () => (tray ??= new Tray(nativeImage.createEmpty()));
       let line: ActiveLyricLine | null = null;
 
       /** The menu-bar title for the current line, with the options applied here. */

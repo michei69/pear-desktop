@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { type ToastContent, toastStyleFromNumber, toastXml } from "../toast.ts";
+import { type ToastContent, toastXml } from "../toast.ts";
 
 const content: ToastContent = {
   style: "logo",
@@ -41,10 +41,7 @@ describe("Windows toast XML", () => {
     expect(legacy).not.toContain("imageUri");
   });
 
-  test("pear-desktop's numbered styles", () => {
-    expect(toastStyleFromNumber(1)).toBe("logo");
-    expect(toastStyleFromNumber(4)).toBe("banner_top_custom");
-    expect(toastStyleFromNumber(9)).toBeUndefined();
+  test("formats elapsed seconds under one minute", () => {
     expect(toastXml({ ...content, style: "banner_top_custom", elapsedSeconds: 59 })).toContain("0:59 / 3:20");
   });
 });

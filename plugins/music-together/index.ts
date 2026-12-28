@@ -41,7 +41,5 @@ export default definePlugin({
     start(ctx) {
       mountTogether(ctx);
     },
-    // Name and default permission are read when needed; no restart (it would drop the session).
-    onConfigChange() {},
   },
 });

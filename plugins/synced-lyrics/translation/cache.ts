@@ -91,18 +91,6 @@ export class TranslationCache {
     }
   }
 
-  /** Every readable entry, without order. */
-  async list(): Promise<CacheEntry[]> {
-    let names: string[];
-    try {
-      names = await fs.readdir(this.#dir);
-    } catch {
-      return [];
-    }
-    const entries = await Promise.all(names.filter((name) => name.endsWith(".json")).map((name) => this.#readEntryFile(name)));
-    return entries.filter((entry): entry is CacheEntry => entry !== null);
-  }
-
   /** The cached translations of one video under the current strategy version. */
   async forVideo(videoId: string): Promise<CacheEntry[]> {
     let names: string[];

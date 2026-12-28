@@ -14,7 +14,7 @@ export const downloaderConfig = {
   downloadFolder: config.string("", {
     label: "Download folder",
     placeholder: "Downloads",
-    description: "Leave empty for your Downloads folder, like pear-desktop.",
+    description: "Leave empty for your Downloads folder.",
   }),
   exportFiles: config.bool(false, {
     label: "Save songs to the download folder",
@@ -49,7 +49,7 @@ export const downloaderConfig = {
   }),
   useSession: config.bool(true, {
     label: "Download with my account",
-    description: "Lets downloads reach private playlists, liked songs and age-restricted songs, as pear-desktop did.",
+    description: "Lets downloads reach private playlists, liked songs and age-restricted songs.",
   }),
   template: config.string(DEFAULT_TEMPLATE, {
     label: "File name",

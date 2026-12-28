@@ -1,7 +1,7 @@
 import { appQueueStore, onQueueChange, type PageContextOf, playerQueue, queueItems, queueShuffleEnabled } from "@pear/sdk";
 import { selectors } from "@pear/sdk/selectors";
 import type { resumeShuffleConfig } from "./config.ts";
-import { isShuffled, type ShuffleAdapter, shuffleWhenReady } from "./restore.ts";
+import { type ShuffleAdapter, shuffleWhenReady } from "./restore.ts";
 
 type Ctx = PageContextOf<typeof resumeShuffleConfig>;
 
@@ -70,7 +70,7 @@ export async function startResumeShuffle(ctx: Ctx, adapter: ShuffleAdapter = shu
 
   if (!shouldRestore) return () => unsubscribeState();
 
-  const alreadyShuffled = isShuffled(adapter);
+  const alreadyShuffled = adapter.shuffled();
   const cancel = shuffleWhenReady(adapter, () => {
     save = true;
   });

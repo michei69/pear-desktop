@@ -2,7 +2,7 @@ import { definePlugin, type NowPlaying, type PlayerAction } from "@pear/sdk";
 import { pearIconBitmap, ytmIconBitmap } from "@pear/sdk/icon";
 import { isPlaying } from "@pear/sdk/util";
 import { nativeImage, type NativeImage, TouchBar } from "electron";
-import { artworkImage } from "./artwork.ts";
+import { artworkImage } from "@pear/sdk/artwork";
 
 const ARTWORK_HEIGHT = 23;
 /** The app icon's bitmap size, shown while there is no artwork. */

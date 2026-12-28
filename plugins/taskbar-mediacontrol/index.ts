@@ -15,23 +15,20 @@ export default definePlugin({
       // What the thumbar currently shows; Win32 wants the whole list rewritten,
       // so anything unchanged must not reach setThumbarButtons or it flickers.
       let shown: { playing: boolean; like: LikeStatus; icons: Icons } | undefined;
-      let hasButtons = false;
 
-      const update = (state: NowPlaying = ctx.player.state, force = false) => {
+      const update = (state: NowPlaying = ctx.player.state) => {
         if (window.isDestroyed()) return;
         // Nothing to control until a track is loaded.
         if (!state.track) {
+          if (!shown) return;
           shown = undefined;
-          if (!hasButtons) return;
-          hasButtons = false;
           window.setThumbarButtons([]);
           return;
         }
         const playing = isPlaying(state);
         const like = state.like;
-        if (!force && shown && shown.icons === icons && shown.playing === playing && shown.like === like) return;
+        if (shown && shown.icons === icons && shown.playing === playing && shown.like === like) return;
         shown = { playing, like, icons };
-        hasButtons = true;
 
         const likeIcon = like === "like" ? icons.like : icons.likeHollow;
         const dislikeIcon = like === "dislike" ? icons.dislike : icons.dislikeHollow;
@@ -63,11 +60,15 @@ export default definePlugin({
       ctx.player.on("change", (state) => update(state));
       const onTheme = () => {
         icons = renderIcons();
-        update(undefined, true);
+        shown = undefined;
+        update();
       };
       ctx.listen(nativeTheme, "updated", onTheme);
       // Windows forgets the buttons when the window is hidden.
-      ctx.listen(window, "show", () => update(undefined, true));
+      ctx.listen(window, "show", () => {
+        shown = undefined;
+        update();
+      });
       update();
       ctx.onCleanup(() => {
         if (!window.isDestroyed()) window.setThumbarButtons([]);

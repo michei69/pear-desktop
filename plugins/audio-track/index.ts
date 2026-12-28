@@ -46,7 +46,6 @@ export default definePlugin({
     start(ctx) {
       return startAudioTrack(ctx);
     },
-    onConfigChange() {},
   },
 });
 

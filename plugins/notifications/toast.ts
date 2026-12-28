@@ -15,9 +15,6 @@ export const TOAST_STYLES = [
 ] as const;
 export type ToastStyle = (typeof TOAST_STYLES)[number];
 
-/** The style is stored as a number (1-based, in this order). */
-export const toastStyleFromNumber = (value: number): ToastStyle | undefined => TOAST_STYLES[value - 1];
-
 /** Styles that show the artwork as a small square logo (the rest show it as a banner). */
 export const usesLogo = (style: ToastStyle) => style === "logo" || style === "legacy";
 

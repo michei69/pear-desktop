@@ -177,8 +177,6 @@ export default definePlugin({
         tray.destroy();
       };
     },
-    // The options are read when used; no restart needed.
-    onConfigChange() {},
     commands: {
       /** Rebuilds the tray artwork from the current core and plugin settings. */
       refreshIcons() {

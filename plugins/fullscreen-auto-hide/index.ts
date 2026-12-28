@@ -2,22 +2,19 @@ import { definePlugin } from "@pear/sdk";
 import { css } from "@pear/sdk/macros" with { type: "macro" };
 
 const IDLE_MS = 2_500;
-const ACTIVE_CLASS = "pear-fullscreen-active";
 const IDLE_CLASS = "pear-fullscreen-idle";
 const ACTIVITY_EVENTS = ["mousemove", "mousedown", "keydown"] as const;
 
 /** Every signal YTM fires when its player enters or leaves full screen. */
-const FULLSCREEN_EVENTS = ["fullscreenchange", "webkitfullscreenchange", "mozfullscreenchange", "MSFullscreenChange"] as const;
+const FULLSCREEN_EVENTS = ["fullscreenchange", "webkitfullscreenchange"] as const;
 /** YTM's own fullscreen event can fire before its DOM state settles. */
 const RECHECK_MS = 100;
 /** mousemove arrives far faster than the bar needs to react. */
 const WAKE_THROTTLE_MS = 100;
 
-/** The native fullscreen API as the older prefixes expose it. */
+/** The native fullscreen API as the webkit prefix exposes it. */
 type FullscreenDocument = Document & {
   webkitFullscreenElement?: Element | null;
-  mozFullScreenElement?: Element | null;
-  msFullscreenElement?: Element | null;
 };
 
 export default definePlugin({
@@ -107,20 +104,13 @@ export default definePlugin({
         if (ctx.$("integrations.fullscreen")) return true;
         if (ctx.$("player_bar")?.hasAttribute("player-fullscreened")) return true;
         const doc = document as FullscreenDocument;
-        return (
-          document.fullscreenElement != null ||
-          doc.webkitFullscreenElement != null ||
-          doc.mozFullScreenElement != null ||
-          doc.msFullscreenElement != null
-        );
+        return document.fullscreenElement != null || doc.webkitFullscreenElement != null;
       };
 
       const apply = () => {
         if (isFullscreen()) {
-          document.body.classList.add(ACTIVE_CLASS);
           schedule();
         } else {
-          document.body.classList.remove(ACTIVE_CLASS);
           clearTimer();
           show();
         }
@@ -148,7 +138,7 @@ export default definePlugin({
       ctx.onCleanup(() => {
         clearTimer();
         if (recheck !== undefined) ctx.clearTimeout(recheck);
-        document.body.classList.remove(ACTIVE_CLASS, IDLE_CLASS);
+        document.body.classList.remove(IDLE_CLASS);
         show();
       });
     },

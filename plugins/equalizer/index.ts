@@ -15,7 +15,7 @@ import { createEqualizerPanel } from "./panel.tsx";
 export default definePlugin({
   id: "equalizer",
   name: "Equalizer",
-  description: "An 11-band equalizer with an interactive curve, presets and pear-desktop's extra filters.",
+  description: "An 11-band equalizer with an interactive curve, presets and extra filters.",
   config: schema,
   actions: {
     open: {

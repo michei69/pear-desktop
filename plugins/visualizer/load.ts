@@ -12,7 +12,7 @@ export async function importSource<T>(source: string): Promise<T> {
 }
 
 /** Runs a UMD bundle (sent by the host) in the page and returns its exports. */
-export async function loadUmd<T>(source: Promise<string>): Promise<T> {
+export async function loadUmd<T>(source: string | Promise<string>): Promise<T> {
   const wrapped = `const module = { exports: {} }; const exports = module.exports;\n${await source}\nexport default module.exports;`;
   return (await importSource<{ default: T }>(wrapped)).default;
 }

@@ -108,9 +108,6 @@ export const shadowStyles = css`
     animation: open 110ms cubic-bezier(0.2, 0.8, 0.2, 1);
     transform-origin: top left;
   }
-  .panel[hidden] {
-    display: none;
-  }
   @keyframes open {
     from {
       opacity: 0;

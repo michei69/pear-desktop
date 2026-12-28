@@ -102,7 +102,6 @@ export default definePlugin({
   page: {
     runAt: "start",
     start(ctx) {
-      // Shared with album-color-theme, which mixes its colors at this opacity.
       const style = ctx.addStyle(opacityCss(ctx.config.opacity));
       // The slider only changes a CSS variable: update the sheet instead of
       // restarting the page part.

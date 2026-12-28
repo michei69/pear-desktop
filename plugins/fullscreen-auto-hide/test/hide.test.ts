@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import plugin from "../index.ts";
 
-const ACTIVE_CLASS = "pear-fullscreen-active";
 const IDLE_CLASS = "pear-fullscreen-idle";
 const IDLE_MS = 2_500;
 const RECHECK_MS = 100;
@@ -9,18 +8,18 @@ const RECHECK_MS = 100;
 type Listener = (event: unknown) => void;
 
 class FakeStyle {
-  readonly values = new Map<string, string>();
+  readonly values = new Map<string, { value: string; priority: string }>();
 
   getPropertyValue(name: string) {
-    return this.values.get(name) ?? "";
+    return this.values.get(name)?.value ?? "";
   }
 
-  getPropertyPriority() {
-    return "";
+  getPropertyPriority(name: string) {
+    return this.values.get(name)?.priority ?? "";
   }
 
-  setProperty(name: string, value: string) {
-    this.values.set(name, value);
+  setProperty(name: string, value: string, priority = "") {
+    this.values.set(name, { value, priority });
   }
 
   removeProperty(name: string) {
@@ -70,8 +69,6 @@ interface PageState {
     body: { classList: ReturnType<typeof fakeBody>["classList"] };
     fullscreenElement: Element | null;
     webkitFullscreenElement?: Element | null;
-    mozFullScreenElement?: Element | null;
-    msFullscreenElement?: Element | null;
   };
   listeners: Map<string, Set<Listener>>;
   cleanups: (() => void)[];
@@ -144,30 +141,26 @@ describe("detecting full screen", () => {
   it("follows the layout's fullscreen attribute", async () => {
     const app = harness({ layoutFullscreen: true });
     await flush();
-    expect(app.body.names.has(ACTIVE_CLASS)).toBe(true);
-
     await vi.advanceTimersByTimeAsync(IDLE_MS);
     expect(app.body.names.has(IDLE_CLASS)).toBe(true);
-    expect(app.bar.style.values.get("opacity")).toBe("0");
-    expect(app.bar.style.values.get("pointer-events")).toBe("none");
+    expect(app.bar.style.getPropertyValue("opacity")).toBe("0");
+    expect(app.bar.style.getPropertyPriority("opacity")).toBe("important");
+    expect(app.bar.style.getPropertyValue("pointer-events")).toBe("none");
   });
 
   it("follows the player bar's own fullscreen attribute", async () => {
     const app = harness({ barFullscreen: true });
-    await flush();
-    expect(app.body.names.has(ACTIVE_CLASS)).toBe(true);
+    await vi.advanceTimersByTimeAsync(IDLE_MS);
+    expect(app.body.names.has(IDLE_CLASS)).toBe(true);
   });
 
-  it.each(["fullscreenElement", "webkitFullscreenElement", "mozFullScreenElement", "msFullscreenElement"] as const)(
-    "follows the native API's %s",
-    async (property) => {
-      const app = harness();
-      app.state.document[property] = new FakeElement() as unknown as Element;
-      app.emit("fullscreenchange");
-      await flush();
-      expect(app.body.names.has(ACTIVE_CLASS)).toBe(true);
-    },
-  );
+  it.each(["fullscreenElement", "webkitFullscreenElement"] as const)("follows the native API's %s", async (property) => {
+    const app = harness();
+    app.state.document[property] = new FakeElement() as unknown as Element;
+    app.emit("fullscreenchange");
+    await vi.advanceTimersByTimeAsync(IDLE_MS);
+    expect(app.body.names.has(IDLE_CLASS)).toBe(true);
+  });
 
   it("wakes from the idle hide on activity", async () => {
     const app = harness({ layoutFullscreen: true });
@@ -186,7 +179,6 @@ describe("detecting full screen", () => {
     app.state.layoutFullscreen = false;
     app.emit("fullscreenchange");
 
-    expect(app.body.names.has(ACTIVE_CLASS)).toBe(false);
     expect(app.body.names.has(IDLE_CLASS)).toBe(false);
     expect(app.bar.style.values.size).toBe(0);
 
@@ -207,14 +199,14 @@ describe("fullscreen signals", () => {
     app.emit("ytm-player-fullscreen");
     app.emit("ytm-player-fullscreen");
     await flush();
-    expect(app.body.names.has(ACTIVE_CLASS)).toBe(false);
+    expect(app.body.names.has(IDLE_CLASS)).toBe(false);
 
     await vi.advanceTimersByTimeAsync(RECHECK_MS - 1);
-    expect(app.body.names.has(ACTIVE_CLASS)).toBe(false);
-    await vi.advanceTimersByTimeAsync(1);
-    expect(app.body.names.has(ACTIVE_CLASS)).toBe(true);
+    expect(app.body.names.has(IDLE_CLASS)).toBe(false);
+    await vi.advanceTimersByTimeAsync(IDLE_MS + 1);
+    expect(app.body.names.has(IDLE_CLASS)).toBe(true);
     // One apply ran, not one per event.
-    expect(app.body.add.mock.calls.filter(([name]) => name === ACTIVE_CLASS)).toHaveLength(1);
+    expect(app.body.add.mock.calls.filter(([name]) => name === IDLE_CLASS)).toHaveLength(1);
   });
 
   it("restores the bar and classes when the plugin stops", async () => {

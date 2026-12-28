@@ -36,7 +36,6 @@ const STATE_CLASSES = [
   "prev-3",
   "prev-4",
   "progressive-unblur",
-  "scroll-exiting",
   "gap-collapsing",
   "gap-exiting",
 ];

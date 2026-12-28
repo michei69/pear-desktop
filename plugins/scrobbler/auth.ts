@@ -105,33 +105,29 @@ export function lastFmAuthorizer(ctx: Ctx, warn: Warn) {
     current.timer = ctx.setTimeout(() => void check(), AUTH_FALLBACK_MS);
   };
 
-  ctx.onCleanup(() => {
-    stopped = true;
+  const cancelAuth = () => {
     pendingToken?.abort();
     pendingToken = undefined;
     const current = auth;
     auth = undefined;
     if (!current) return;
+    current.cancelled = true;
     ctx.clearTimeout(current.timer);
     current.controller.abort();
     if (!current.window.isDestroyed()) current.window.close();
+  };
+
+  ctx.onCleanup(() => {
+    stopped = true;
+    cancelAuth();
   });
 
   let wasEnabled = ctx.config.lastfmEnabled;
   let hadSession = !!ctx.config.lastfmSessionKey;
   const reconfigure = () => {
     const { lastfmEnabled, lastfmSessionKey } = ctx.config;
-    if (!lastfmEnabled) {
-      // Disabling abandons the token request and the window: neither is a decline.
-      pendingToken?.abort();
-      pendingToken = undefined;
-      if (auth) {
-        auth.cancelled = true;
-        ctx.clearTimeout(auth.timer);
-        auth.controller.abort();
-        if (!auth.window.isDestroyed()) auth.window.close();
-      }
-    }
+    // Disabling abandons the token request and the window: neither is a decline.
+    if (!lastfmEnabled) cancelAuth();
     const askAgain = (lastfmEnabled && !wasEnabled) || (hadSession && !lastfmSessionKey);
     if (askAgain) authDeclined = false;
     wasEnabled = lastfmEnabled;

@@ -106,7 +106,7 @@ export const schema = {
   filters: config.string("", {
     label: "Extra filters (advanced)",
     description:
-      'A JSON list of biquad filters added in parallel to the bands, as pear-desktop did, e.g. [{"type":"lowshelf","frequency":80,"Q":100,"gain":12}].',
+      'A JSON list of biquad filters added in parallel to the bands, e.g. [{"type":"lowshelf","frequency":80,"Q":100,"gain":12}].',
     placeholder: "[]",
     group: "Advanced",
     hidden: true,

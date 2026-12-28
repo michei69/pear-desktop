@@ -1,6 +1,7 @@
 import { type ConfigOf, definePlugin, type HostContext } from "@pear/sdk";
 import type { PoTokenAnswer } from "@pear/sdk/innertube";
 import type { PoTokenRequest } from "@pear/sdk/potoken";
+import { YTM_ORIGIN } from "@pear/sdk/util";
 import { startCrossfade } from "./page.ts";
 import { schema } from "./schema.ts";
 import {
@@ -15,7 +16,6 @@ import {
   type TrackInfo,
 } from "./source.ts";
 
-const YTM_ORIGIN = "https://music.\u0079\u006f\u0075\u0074\u0075\u0062\u0065.com";
 /** An account rarely changes premium status mid-session. */
 const PREMIUM_CACHE_TTL_MS = 5 * 60 * 1000;
 /** BotGuard runs in the page; a page that hangs must not hold the track's second stream. */

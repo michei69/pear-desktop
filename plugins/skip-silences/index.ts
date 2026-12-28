@@ -79,6 +79,10 @@ export default definePlugin({
         // performance.ecoPolling: 20 Hz is still well inside a quiet run.
         timer ??= ctx.setInterval(tick, ctx.core("performance").ecoPolling ? 50 : INTERVAL_MS);
       };
+      const syncLoop = () => {
+        if (video.paused) stopLoop();
+        else startLoop();
+      };
 
       // Each seek (including our own skips) re-checks, so a long silence is crossed in steps.
       const onPlayOrSeek = () => {
@@ -89,8 +93,7 @@ export default definePlugin({
         afterSeek(latch);
         skip();
         // Seeking a paused player must not start the loop.
-        if (video.paused) stopLoop();
-        else startLoop();
+        syncLoop();
       };
       const onPauseOrEnded = () => stopLoop();
       let unbindVideo: (() => void) | undefined;
@@ -102,8 +105,7 @@ export default definePlugin({
           pause: onPauseOrEnded,
           ended: onPauseOrEnded,
         });
-        if (video.paused) stopLoop();
-        else startLoop();
+        syncLoop();
       };
       bindVideo();
       ctx.player.on("videoChange", (next) => {
@@ -119,12 +121,11 @@ export default definePlugin({
       ctx.player.on("trackLoading", () => {
         resetLatch(latch);
         // Gapless autoplay may never fire `play` again; keep sampling if it plays.
-        if (video.paused) stopLoop();
-        else startLoop();
+        syncLoop();
       });
 
       // Do not sample while the media is already paused (plugin enabled mid-session).
-      if (!video.paused) startLoop();
+      syncLoop();
 
       return () => input.disconnect();
     },

@@ -43,8 +43,6 @@ export function startSearchCommands(ctx: Ctx) {
   let containingBlock: HTMLElement | undefined;
   const lifted = elementRestorer();
 
-  const log = (...args: unknown[]) => ctx.log.info(...args);
-
   const unregister = [
     registerCommand({
       name: "settings",
@@ -70,7 +68,7 @@ export function startSearchCommands(ctx: Ctx) {
         });
         if (played) return;
 
-        const app = document.querySelector<HTMLElement>(ctx.sel("app"));
+        const app = ctx.$<HTMLElement>("app");
         if (!app) {
           location.assign(`/watch?v=${encodeURIComponent(videoId)}`);
           return;
@@ -305,7 +303,7 @@ export function startSearchCommands(ctx: Ctx) {
   function findSearchBox(): SearchBox | undefined {
     return (
       document.querySelector<SearchBox>(`${ctx.sel("nav_bar")} ${ctx.sel("nav_bar.search_box")}`) ??
-      document.querySelector<SearchBox>(ctx.sel("nav_bar.search_box")) ??
+      ctx.$<SearchBox>("nav_bar.search_box") ??
       undefined
     );
   }
@@ -395,7 +393,6 @@ export function startSearchCommands(ctx: Ctx) {
 
     // Dismissing the overlay discards the command line with it.
     clearBox(el);
-    log("spotlight: off");
   }
 
   function dismissSpotlight() {
@@ -420,7 +417,6 @@ export function startSearchCommands(ctx: Ctx) {
     scrim.setAttribute("data-open", "");
     spotlightEl = el;
     window.addEventListener("resize", onSpotlightResize);
-    log("spotlight: on");
   }
 
   /**
@@ -429,10 +425,7 @@ export function startSearchCommands(ctx: Ctx) {
    */
   function openSearchBox() {
     const el = findSearchBox();
-    if (!el) {
-      log("shortcut: no search box on the page");
-      return;
-    }
+    if (!el) return;
 
     track(el);
     if (el.opened && isCommandLine(el.searchBoxInput.value)) {
@@ -449,7 +442,6 @@ export function startSearchCommands(ctx: Ctx) {
     el.searchBoxInput.setSelectionRange(1, 1);
     markCommandLine(el);
     render();
-    log("shortcut: opened the command box");
   }
 
   function onOpenShortcut(event: Event) {
@@ -465,7 +457,7 @@ export function startSearchCommands(ctx: Ctx) {
 
   function applyConfig(next: ConfigOf<typeof schema>) {
     openBind = next.openShortcut ? parseKeybind(next.openKeybind) : undefined;
-    if (next.openShortcut && !openBind) log("cannot parse the open keybind:", next.openKeybind);
+    if (next.openShortcut && !openBind) ctx.log.warn("cannot parse the open keybind:", next.openKeybind);
   }
 
   function onDocumentKey(event: Event) {
@@ -556,7 +548,6 @@ export function startSearchCommands(ctx: Ctx) {
       if (box) box.opened = false;
       exitSpotlight();
     }
-    window.removeEventListener("resize", onSpotlightResize);
     unwatch();
     scrim?.remove();
     scrim = undefined;

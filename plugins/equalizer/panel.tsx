@@ -102,8 +102,6 @@ export function createEqualizerPanel(ctx: Ctx) {
   let closingTimer: ReturnType<typeof setTimeout> | undefined;
   /** Set when the user preset library changes, so drags don't rewrite it. */
   let presetsDirty = false;
-  /** What the name field shows; unrelated curve/gain edits must not overwrite it. */
-  let nameDraft = "";
   let stopped = false;
 
   const writeConfig = () => {
@@ -487,8 +485,7 @@ export function createEqualizerPanel(ctx: Ctx) {
       chip.addEventListener("click", () => applyPreset(id));
       recentChips.append(chip);
     }
-    nameDraft = state.userPresets.find((preset) => preset.id === state.activePreset)?.name ?? "";
-    nameInput.value = nameDraft;
+    nameInput.value = state.userPresets.find((preset) => preset.id === state.activePreset)?.name ?? "";
     syncPresetControls();
   }
 
@@ -968,9 +965,6 @@ export function createEqualizerPanel(ctx: Ctx) {
     const file = fileInput.files?.[0];
     fileInput.value = "";
     void importPresets(file);
-  });
-  nameInput.addEventListener("input", () => {
-    nameDraft = nameInput.value;
   });
   nameInput.addEventListener("keydown", (event) => {
     if (event.key !== "Enter") return;

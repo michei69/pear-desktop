@@ -1,10 +1,10 @@
 /** @jsxImportSource @pear/sdk */
 import { definePlugin, type PageContextOf } from "@pear/sdk";
 import { css } from "@pear/sdk/macros" with { type: "macro" };
+import { elementRestorer } from "@pear/sdk/dom";
 import { clamp, debounce, isTypingTarget } from "@pear/sdk/util";
 import { isVolume, schema } from "./config.ts";
 import { startHost } from "./host.ts";
-import { VolumeTitles } from "./tooltips.ts";
 
 const HUD_MS = 1500;
 const SLIDER_MS = 2500;
@@ -79,7 +79,7 @@ export default definePlugin({
 
       // YTM's own tooltips go away with the plugin; keep them to put back, and
       // capture the new elements whenever YTM replaces the bar.
-      const titles = new VolumeTitles();
+      const titles = elementRestorer();
       let targets: HTMLElement[] = [];
       const tooltipTargets = () => {
         if (targets.length > 0 && targets.every((element) => element.isConnected)) return targets;
@@ -87,7 +87,7 @@ export default definePlugin({
         return targets;
       };
       const setTooltips = (volume: number) => {
-        for (const element of tooltipTargets()) titles.set(element, volume);
+        for (const element of tooltipTargets()) titles.attribute(element, "title", `${volume}%`);
       };
       let tooltipFrame = 0;
       const scheduleTooltips = (volume: number) => {

@@ -61,15 +61,12 @@ export function start(ctx: Ctx) {
     const controller = new AbortController();
     pending.add(controller);
     const timeout = setTimeout(() => controller.abort(), LOOKUP_TIMEOUT_MS);
-    const abort = () => controller.abort();
-    ctx.signal.addEventListener("abort", abort, { once: true });
     try {
-      const response = await callOriginal(url, { ...init, signal: controller.signal });
+      const response = await callOriginal(url, { ...init, signal: AbortSignal.any([controller.signal, ctx.signal]) });
       if (!response.ok) throw new Error(`request failed with ${response.status}`);
       return response;
     } finally {
       clearTimeout(timeout);
-      ctx.signal.removeEventListener("abort", abort);
       pending.delete(controller);
     }
   };

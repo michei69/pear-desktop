@@ -15,11 +15,6 @@ export interface ShuffleAdapter {
   subscribe(listener: () => void): () => void;
 }
 
-/** Whether the queue is shuffled right now, through the adapter. */
-export function isShuffled(adapter: Pick<ShuffleAdapter, "shuffled">): boolean {
-  return adapter.shuffled();
-}
-
 /**
  * Shuffles once the queue has items, since the resumed queue fills
  * asynchronously. Returns the canceller, so a pending shuffle cannot outlive the

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { isShuffled, shuffleWhenReady } from "../restore.ts";
+import { shuffleWhenReady } from "../restore.ts";
 import { fakeQueue } from "./fake-queue.ts";
 
 describe("shuffleWhenReady", () => {
@@ -70,10 +70,5 @@ describe("shuffleWhenReady", () => {
     } finally {
       warn.mockRestore();
     }
-  });
-
-  it("reads the shuffle flag through the adapter", () => {
-    expect(isShuffled({ shuffled: () => true })).toBe(true);
-    expect(isShuffled({ shuffled: () => false })).toBe(false);
   });
 });

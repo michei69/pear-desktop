@@ -4,10 +4,10 @@
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { definePlugin, livePosition, type NowPlaying, type Track } from "@pear/sdk";
+import { definePlugin, livePosition, type Track } from "@pear/sdk";
 import { pearIconBitmap } from "@pear/sdk/icon";
 import { embed } from "@pear/sdk/macros" with { type: "macro" };
-import { isPlaying } from "@pear/sdk/util";
+import { isPaused } from "@pear/sdk/util";
 import { type NativeImage, nativeImage, Notification } from "electron";
 import { artwork, ICON_SIZE } from "./artwork.ts";
 import { showMenu } from "./menu.ts";
@@ -28,7 +28,6 @@ const BUTTON_ICONS = {
   next: embed("media-icons-black/next.png"),
 };
 
-const isPaused = (state: NowPlaying) => !isPlaying(state);
 const WINDOWS = process.platform === "win32";
 const SUPPORTS_ACTIONS = WINDOWS || process.platform === "darwin";
 // The native notification's buttons, by action index.
@@ -97,8 +96,6 @@ export default definePlugin({
         notifier.dispose();
       };
     },
-    // Options are read when a notification is shown.
-    onConfigChange() {},
   },
 });
 

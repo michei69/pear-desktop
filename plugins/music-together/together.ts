@@ -294,8 +294,8 @@ export class Together {
     if (account) return { id, ...account };
     if (!this.#me) {
       const name = this.#env.name().trim();
-      const { id: _, ...me } = getDefaultProfile(id, Date.now().toString(), name || undefined);
-      this.#me = me;
+      const profile = getDefaultProfile(id, Date.now().toString(), name || undefined);
+      this.#me = { handleId: profile.handleId, name: profile.name, thumbnail: profile.thumbnail };
     }
     return { id, ...this.#me };
   }
