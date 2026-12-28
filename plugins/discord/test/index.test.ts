@@ -10,7 +10,7 @@ const { schema } = await import("../schema.ts");
 type Ctx = HostContextOf<typeof schema>;
 
 /** Starts the host part with fake Discord clients and no real timers. */
-function start() {
+async function start() {
   vi.useFakeTimers();
   FakeClient.instances.length = 0;
   const items: { label: string; click(): void }[] = [];
@@ -27,13 +27,13 @@ function start() {
     onConfigChange: () => {},
     onCleanup: (fn: () => void) => cleanups.push(fn),
   } as unknown as Ctx;
-  discord.host!.start!(ctx);
+  await discord.host!.start!(ctx);
   return { ctx, items, clients: FakeClient.instances, stop: () => cleanups.forEach((fn) => fn()) };
 }
 
 describe("the Discord menu items", () => {
   it("Connect rebuilds the connection, Clear activity clears it", async () => {
-    const run = start();
+    const run = await start();
     await vi.advanceTimersByTimeAsync(0);
     expect(run.items.map((item) => item.label)).toEqual(["Connect", "Clear activity"]);
     expect(run.clients).toHaveLength(1);

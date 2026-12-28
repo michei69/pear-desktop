@@ -2,7 +2,7 @@
 // quietly keeps retrying (with backoff) while Discord isn't running.
 
 import { definePlugin } from "@pear/sdk";
-import { Presence } from "./presence.ts";
+import type { Presence } from "./presence.ts";
 import { schema } from "./schema.ts";
 
 /** The running instance, for the settings actions. */
@@ -19,24 +19,29 @@ export default definePlugin({
     clearActivity: { label: "Clear activity", description: "Remove the activity until the next track or until playback resumes." },
   },
   host: {
-    start(ctx) {
-      const presence = new Presence(ctx);
+    async start(ctx) {
+      let stopped = false;
+      let presence: Presence | undefined;
+      ctx.onCleanup(() => {
+        stopped = true;
+        presences.delete(ctx);
+        presence?.stop();
+      });
+      const { Presence: PresenceClass } = await import("./presence.ts");
+      if (stopped) return;
+      presence = new PresenceClass(ctx);
       presences.set(ctx, presence);
       // Flat items for the two actions; the switches stay in the settings card.
       ctx.addMenuItem({
         label: ctx.t("plugins.discord.actions.connect.label", "Connect"),
-        click: () => presence.connectNow(),
+        click: () => presence?.connectNow(),
       });
       ctx.addMenuItem({
         label: ctx.t("plugins.discord.menu.clear-activity", "Clear activity"),
-        click: () => presence.clear(),
+        click: () => presence?.clear(),
       });
       // Options are read when the activity is built; no need to reconnect.
-      ctx.onConfigChange(() => presence.refresh());
-      return () => {
-        presences.delete(ctx);
-        presence.stop();
-      };
+      ctx.onConfigChange(() => presence?.refresh());
     },
     commands: {
       connect() {

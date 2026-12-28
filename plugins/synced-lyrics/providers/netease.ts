@@ -8,7 +8,6 @@
 
 import { createCipheriv, createHash } from "node:crypto";
 import { createLogger } from "@pear/sdk/util";
-import Kuroshiro from "kuroshiro";
 import { parseLrc } from "../lrc.ts";
 import type { LyricLine, LyricResult, SearchQuery } from "../types.ts";
 import type { Fetch } from "./http.ts";
@@ -53,12 +52,174 @@ interface LyricsPayload {
 export type MatchQuery = { title: string; artist: string; parts: string[] };
 export type MatchCandidate = { title: string; artists: string[] };
 
-/** `kuroshiro` is CommonJS, so the default import is the class (or a wrapper) with a static `Util`. */
-const kuroshiroModule = Kuroshiro as unknown as {
-  Util?: { kanaToRomaji(text: string, mode?: string): string };
-  default?: { Util?: { kanaToRomaji(text: string, mode?: string): string } };
+const KANA_DIGRAPHS: Record<string, string> = {
+  きゃ: "kya",
+  きゅ: "kyu",
+  きょ: "kyo",
+  しゃ: "sha",
+  しゅ: "shu",
+  しょ: "sho",
+  ちゃ: "cha",
+  ちゅ: "chu",
+  ちょ: "cho",
+  にゃ: "nya",
+  にゅ: "nyu",
+  にょ: "nyo",
+  ひゃ: "hya",
+  ひゅ: "hyu",
+  ひょ: "hyo",
+  みゃ: "mya",
+  みゅ: "myu",
+  みょ: "myo",
+  りゃ: "rya",
+  りゅ: "ryu",
+  りょ: "ryo",
+  ぎゃ: "gya",
+  ぎゅ: "gyu",
+  ぎょ: "gyo",
+  じゃ: "ja",
+  じゅ: "ju",
+  じょ: "jo",
+  びゃ: "bya",
+  びゅ: "byu",
+  びょ: "byo",
+  ぴゃ: "pya",
+  ぴゅ: "pyu",
+  ぴょ: "pyo",
+  ふぁ: "fa",
+  ふぃ: "fi",
+  ふぇ: "fe",
+  ふぉ: "fo",
+  てぃ: "ti",
+  でぃ: "di",
+  ゔぁ: "va",
+  ゔぃ: "vi",
+  ゔぇ: "ve",
+  ゔぉ: "vo",
 };
-const kanaToRomaji = kuroshiroModule.Util?.kanaToRomaji ?? kuroshiroModule.default?.Util?.kanaToRomaji;
+
+const KANA_CHARS: Record<string, string> = {
+  あ: "a",
+  い: "i",
+  う: "u",
+  え: "e",
+  お: "o",
+  か: "ka",
+  き: "ki",
+  く: "ku",
+  け: "ke",
+  こ: "ko",
+  さ: "sa",
+  し: "shi",
+  す: "su",
+  せ: "se",
+  そ: "so",
+  た: "ta",
+  ち: "chi",
+  つ: "tsu",
+  て: "te",
+  と: "to",
+  な: "na",
+  に: "ni",
+  ぬ: "nu",
+  ね: "ne",
+  の: "no",
+  は: "ha",
+  ひ: "hi",
+  ふ: "fu",
+  へ: "he",
+  ほ: "ho",
+  ま: "ma",
+  み: "mi",
+  む: "mu",
+  め: "me",
+  も: "mo",
+  や: "ya",
+  ゆ: "yu",
+  よ: "yo",
+  ら: "ra",
+  り: "ri",
+  る: "ru",
+  れ: "re",
+  ろ: "ro",
+  わ: "wa",
+  ゐ: "wi",
+  ゑ: "we",
+  を: "o",
+  ん: "n",
+  が: "ga",
+  ぎ: "gi",
+  ぐ: "gu",
+  げ: "ge",
+  ご: "go",
+  ざ: "za",
+  じ: "ji",
+  ず: "zu",
+  ぜ: "ze",
+  ぞ: "zo",
+  だ: "da",
+  ぢ: "ji",
+  づ: "zu",
+  で: "de",
+  ど: "do",
+  ば: "ba",
+  び: "bi",
+  ぶ: "bu",
+  べ: "be",
+  ぼ: "bo",
+  ぱ: "pa",
+  ぴ: "pi",
+  ぷ: "pu",
+  ぺ: "pe",
+  ぽ: "po",
+  ゔ: "vu",
+  ぁ: "a",
+  ぃ: "i",
+  ぅ: "u",
+  ぇ: "e",
+  ぉ: "o",
+  ゃ: "ya",
+  ゅ: "yu",
+  ょ: "yo",
+  ゎ: "wa",
+};
+
+/** Converts katakana code points (U+30A1–U+30F6) to their hiragana counterparts. */
+const toHiragana = (text: string) => text.replace(/[\u30a1-\u30f6]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+
+/** Synchronous Hepburn kana-to-romaji conversion, keeping kuroshiro out of startup. */
+function kanaToRomaji(input: string): string {
+  const hira = toHiragana(input);
+  let out = "";
+  let sokuon = false;
+  for (let i = 0; i < hira.length; i += 1) {
+    const ch = hira[i]!;
+    if (ch === "っ") {
+      sokuon = true;
+      continue;
+    }
+    if (ch === "ー") {
+      const last = out.at(-1);
+      if (last && "aeiou".includes(last)) out += last;
+      continue;
+    }
+    const pair = i + 1 < hira.length ? hira.slice(i, i + 2) : "";
+    let roma = KANA_DIGRAPHS[pair];
+    if (roma) i += 1;
+    else roma = KANA_CHARS[ch];
+    if (roma) {
+      if (sokuon) {
+        out += roma.startsWith("ch") ? "t" : roma[0]!;
+        sokuon = false;
+      }
+      out += roma;
+    } else {
+      sokuon = false;
+      out += ch;
+    }
+  }
+  return out;
+}
 
 /** Characters that can be romanized; NFKC folds half-width kana into them. */
 const KANA_PATTERN = /[\u3040-\u30ff\u31f0-\u31ff]/;
@@ -69,7 +230,7 @@ const normalizeText = (value: string) => value.normalize("NFKC");
 /** Folds a title or artist into a form comparable across scripts. */
 export function comparableText(value: string) {
   const normalized = normalizeText(value);
-  const romanized = KANA_PATTERN.test(normalized) && kanaToRomaji ? kanaToRomaji(normalized, "hepburn") : normalized;
+  const romanized = KANA_PATTERN.test(normalized) ? kanaToRomaji(normalized) : normalized;
   return romanized
     .normalize("NFD")
     .replace(/\p{M}+/gu, "")

@@ -1,7 +1,7 @@
 import { definePlugin, type LikeStatus, type NowPlaying } from "@pear/sdk";
 import { isPlaying } from "@pear/sdk/util";
 import { nativeTheme, type ThumbarButton } from "electron";
-import { renderIcons, type Icons } from "./images.ts";
+import type { Icons } from "./images.ts";
 
 export default definePlugin({
   id: "taskbar-mediacontrol",
@@ -9,7 +9,13 @@ export default definePlugin({
   description: "Like, dislike and playback buttons in the window's taskbar thumbnail.",
   platforms: ["win32"],
   host: {
-    start(ctx) {
+    async start(ctx) {
+      let stopped = false;
+      ctx.onCleanup(() => {
+        stopped = true;
+      });
+      const { renderIcons } = await import("./images.ts");
+      if (stopped) return;
       const { window } = ctx;
       let icons = renderIcons();
       // What the thumbar currently shows; Win32 wants the whole list rewritten,

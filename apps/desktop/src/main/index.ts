@@ -12,7 +12,6 @@ import { hideOnClose, onActivate } from "./close.ts";
 import { Settings } from "./config.ts";
 import { seedConsent } from "./consent.ts";
 import { CoreOptions } from "./core-options.ts";
-import { loadFlagMetadata } from "./flag-metadata.ts";
 import { loadI18n, resolveLanguage } from "./i18n.ts";
 import { setupIpc } from "./ipc.ts";
 import { languageFromYtm, setYtmLanguage } from "./language-sync.ts";
@@ -150,8 +149,6 @@ async function main() {
     const electronUserAgent = mainWindow.useYtmUserAgent(settings.core("advanced").overrideUserAgent);
     setupNet(router.scoped("core"), { electronUserAgent });
     serveSettings();
-    // Started here, not when the Flags section opens: the download takes a while.
-    void loadFlagMetadata();
     // The settings surfaces' restart-pending changes, batched until the last one closes.
     const restarts = new RestartSessions({
       t: plugins.t,
