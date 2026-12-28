@@ -13,8 +13,6 @@ import { SECTIONS, type SectionId, sectionLabel } from "./settings/sections.ts";
 import { useDialog } from "./settings/state.ts";
 import { TranslateContext, useText } from "./strings.ts";
 
-export type { SettingsModel } from "./model.ts";
-
 interface SettingsProps {
   model: SettingsModel;
   onClose(): void;
@@ -74,11 +72,13 @@ function SettingsDialog({ model, onClose, standalone = false, closing = false }:
     return () => clearTimeout(timer);
   }, [query]);
 
-  // Escape closes, from anywhere in the dialog. Captured because the overlay's
-  // host stops YTM's global shortcuts by stopping key events as they bubble.
+  // Escape closes, from anywhere in the dialog (unless a shortcut recorder is capturing it).
+  // Captured because the overlay's host stops YTM's global shortcuts as events bubble.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key !== "Escape") return;
+      if (event.composedPath().some((node) => node instanceof Element && node.getAttribute("data-recording") === "true")) return;
+      onClose();
     };
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);

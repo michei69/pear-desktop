@@ -57,13 +57,13 @@ export interface MusicCardShelfRenderer {
   contents?: SectionContent[];
 }
 
-export interface SectionContent {
+interface SectionContent {
   musicResponsiveListItemRenderer?: MusicResponsiveListItemRenderer;
   musicCardShelfRenderer?: MusicCardShelfRenderer;
   musicTwoRowItemRenderer?: unknown;
 }
 
-export interface SectionListRendererContent {
+interface SectionListRendererContent {
   musicCardShelfRenderer?: MusicCardShelfRenderer;
   musicShelfRenderer?: { contents?: SectionContent[] };
   itemSectionRenderer?: { contents?: SectionContent[] };
@@ -104,11 +104,11 @@ const CREDITED_PAGE_TYPES: readonly string[] = [
 const EPISODE_BROWSE_PREFIX = "MPED";
 
 /** Every browse result id opens either a playlist page or a browse page. */
-export function searchResultUrl(browseId: string) {
+function searchResultUrl(browseId: string) {
   return browseId.startsWith("VL") ? `${YTM_ORIGIN}/playlist?list=${browseId.slice(2)}` : `${YTM_ORIGIN}/browse/${browseId}`;
 }
 
-export function searchResultIds(videoId?: string, browseId?: string) {
+function searchResultIds(videoId?: string, browseId?: string) {
   if (videoId) return { videoId, url: `${YTM_ORIGIN}/watch?v=${videoId}` };
   if (browseId) return { browseId, url: searchResultUrl(browseId) };
   return {};
@@ -120,7 +120,7 @@ export function searchResultIds(videoId?: string, browseId?: string) {
  * album, so the page type decides. An unlinked run is a name unless it reads as
  * metadata.
  */
-export function bylineArtists(runs: BylineRun[]) {
+function bylineArtists(runs: BylineRun[]) {
   return (
     runs
       .filter((run) => {
@@ -203,7 +203,7 @@ const sectionRows = (section: SectionListRendererContent): SectionContent[] =>
   section.musicCardShelfRenderer?.contents ?? section.musicShelfRenderer?.contents ?? section.itemSectionRenderer?.contents ?? [];
 
 /** A section's results: the top card itself, then the rows it holds. */
-export function sectionResults(section: SectionListRendererContent): SearchResult[] {
+function sectionResults(section: SectionListRendererContent): SearchResult[] {
   const card = section.musicCardShelfRenderer;
   const rows = sectionRows(section).flatMap((content) =>
     content.musicResponsiveListItemRenderer ? [rowResult(content.musicResponsiveListItemRenderer)] : [],

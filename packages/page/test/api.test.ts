@@ -3,7 +3,7 @@
 // fallback to the media element.
 
 import { selectors } from "@pear/sdk/selectors";
-import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
 import { registerApiHandlers } from "../src/api.ts";
 import type { Player } from "../src/player.ts";
 import type { PluginRunner } from "../src/plugins.ts";
@@ -74,22 +74,25 @@ describe("queue:next", () => {
 });
 
 describe("queue:parsed", () => {
-  test("maps a queue version once and re-maps when the queue changes", () => {
+  test("maps a queue version once and re-maps when the selection or queue changes", () => {
     const queue = stubQueue();
     const h = handlers(fakePlayer());
 
     const first = h("queue:parsed", { raw: false }) as { items: { title?: string }[] };
     expect(first.items[1]?.title).toBe("B");
 
-    // A selection flip does not wait for a re-map; the same array is cached.
+    // Same array and same selected index: cache hit keeps the mapped result.
     queue.getItems()[1]!.playlistPanelVideoRenderer.title.runs[0]!.text = "changed";
-    queue.setSelectedIndex(0);
     expect((h("queue:parsed", { raw: false }) as { items: { title?: string }[] }).items[1]?.title).toBe("B");
 
-    // A new items array is a new queue version.
-    queue.setItems([...queue.getItems()]);
+    // Selection index change alone invalidates the cache.
     queue.setSelectedIndex(1);
     expect((h("queue:parsed", { raw: false }) as { items: { title?: string }[] }).items[1]?.title).toBe("changed");
+
+    // A new items array also invalidates the cache.
+    queue.getItems()[1]!.playlistPanelVideoRenderer.title.runs[0]!.text = "replaced";
+    queue.setItems([...queue.getItems()]);
+    expect((h("queue:parsed", { raw: false }) as { items: { title?: string }[] }).items[1]?.title).toBe("replaced");
   });
 
   test("keeps the raw and parsed mappings apart", () => {
@@ -101,10 +104,6 @@ describe("queue:parsed", () => {
 });
 
 describe("playback speed", () => {
-  beforeEach(() => {
-    vi.stubGlobal("document", { querySelector: () => null });
-  });
-
   test("falls back to the media element when the player API is not attached", () => {
     const video = { playbackRate: 1, preservesPitch: false };
     const api = {

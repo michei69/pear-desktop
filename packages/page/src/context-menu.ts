@@ -9,6 +9,7 @@
 // Re-filtering on mutation handles the popup being reused for the next menu.
 
 import { CONTEXT_MENU_ENTRIES, hideMenuEntries, type MenuItemData } from "@pear/sdk/context-menu";
+import { selectors } from "@pear/sdk/selectors";
 
 type MenuPopupElement = HTMLElement & {
   data?: { items?: MenuItemData[] };
@@ -46,8 +47,9 @@ export class ContextMenuCustomizer {
   /** Popup elements are created once, so they are watched as they appear. */
   #watchForPopups() {
     if (this.#observer) return;
-    const container = document.querySelector("ytmusic-popup-container");
-    for (const popup of (container ?? document).querySelectorAll<MenuPopupElement>("ytmusic-menu-popup-renderer")) {
+    const container = document.querySelector(selectors["popup.container"]);
+    const menuSelector = selectors["popup.menu"];
+    for (const popup of (container ?? document).querySelectorAll<MenuPopupElement>(menuSelector)) {
       this.#watchPopup(popup);
     }
     this.#observer = new MutationObserver((mutations) => {
@@ -55,9 +57,9 @@ export class ContextMenuCustomizer {
         for (const node of mutation.addedNodes) {
           if (node.nodeType !== Node.ELEMENT_NODE) continue;
           const element = node as Element;
-          if (element.localName === "ytmusic-menu-popup-renderer") this.#watchPopup(element as MenuPopupElement);
+          if (element.matches(menuSelector)) this.#watchPopup(element as MenuPopupElement);
           else if (element.childElementCount > 0) {
-            for (const popup of element.querySelectorAll<MenuPopupElement>("ytmusic-menu-popup-renderer")) this.#watchPopup(popup);
+            for (const popup of element.querySelectorAll<MenuPopupElement>(menuSelector)) this.#watchPopup(popup);
           }
         }
       }

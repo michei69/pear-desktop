@@ -66,9 +66,10 @@ export function installInactivityKeepAlive(player: Player) {
     const api = player.api;
     if (!api) return;
     for (const element of document.querySelectorAll(YOU_THERE)) {
+      if (handled.has(element)) continue;
       const dialog = element.closest<PaperDialog>(PAPER_DIALOG);
-      if (!dialog || handled.has(dialog)) continue;
-      handled.add(dialog);
+      if (!dialog) continue;
+      handled.add(element);
       lastHandledAt = now;
       const confirm = dialog.querySelector<HTMLElement>(CONFIRM);
       if (confirm) confirm.click();

@@ -4,6 +4,7 @@
 // the server is off.
 
 import {
+  appQueueStore,
   hydrateQueue,
   nextQueueItems,
   playerQueue,
@@ -28,16 +29,12 @@ import type { PluginRunner } from "./plugins.ts";
 import { continuationToken, queueItems, type AutoplayReply, type QueueItemResult, type QueueReply, type QueueRenderer } from "./queue.ts";
 import { searchResults, type SearchResult } from "./search.ts";
 
-interface NetworkManagerApp extends HTMLElement {
-  networkManager: {
-    fetch<T = unknown>(path: string, body?: unknown): Promise<T>;
-  };
-}
 interface AppElement extends HTMLElement {
   queue?: { continuation?: string };
   dispatch(action: QueueAction): void;
-  ytmusicReduxBehavior?: { store: { store: { getState(): { queue?: AppQueueState } } } };
-  networkManager?: NetworkManagerApp["networkManager"];
+  networkManager?: {
+    fetch<T = unknown>(path: string, body?: unknown): Promise<T>;
+  };
 }
 interface SearchBox extends HTMLElement {
   getSearchboxStats?(): unknown;
@@ -109,7 +106,7 @@ function experimentFlags(): Record<string, unknown> | undefined {
 }
 
 function setFlag({ name, value }: { name: string; value: unknown }) {
-  if (value !== null && typeof value === "object") return;
+  if (value === undefined) return;
 
   // Through the runtime's override map, so a later EXPERIMENT_FLAGS payload keeps it.
   const live = window.__pearFeatureFlags;
@@ -147,7 +144,7 @@ function registerFullscreen(handle: Handle) {
 
 /** The queue's redux state, where autoplay entries and the modes live. */
 function reduxQueue(): AppQueueState | undefined {
-  return appElement()?.ytmusicReduxBehavior?.store.store.getState().queue;
+  return appQueueStore()?.getState().queue;
 }
 
 function registerQueue(handle: Handle) {
@@ -199,7 +196,7 @@ function registerQueue(handle: Handle) {
 
   handle("queue:next", () => {
     const items = sdkQueueItems();
-    const currentIndex = items.findIndex((item) => queueRenderer(item)?.selected === true);
+    const currentIndex = queueSelectedIndex(items);
     // Nothing selected yet (before playback starts, or a limbo queue): the
     // first entry is not the "next" one.
     const renderer = currentIndex < 0 ? undefined : (queueRenderer(items[currentIndex + 1]) as QueueRenderer | undefined);
@@ -284,39 +281,33 @@ function addQueueContents(element: QueueElement, contents: unknown[], insertPosi
   });
 }
 
-async function addToQueue({ videoId, insertPosition }: { videoId: string; insertPosition: string }) {
-  const element = playerQueue();
-  const store = element?.queue?.store.store;
-  const app = $<NetworkManagerApp>("app");
-  if (!element || !store || !app) throw new Error("queue unavailable");
-  const result = await app.networkManager.fetch<{ queueDatas?: { content?: unknown }[] }>("/music/get_queue", {
-    queueContextParams: store.getState().queue.queueContextParams,
-    queueInsertPosition: insertPosition,
-    videoIds: [videoId],
-  });
-  if (!Array.isArray(result?.queueDatas)) throw new Error(`${YTM_NAME} returned no queue items`);
-  addQueueContents(element, result.queueDatas.map((data) => data?.content).filter(Boolean), insertPosition, false);
-}
-
-/** v2's batch add: videos and/or playlists, in the same dispatch shape the app uses. */
-async function addItems({ videoIds, playlistIds, insertPosition }: { videoIds: string[]; playlistIds: string[]; insertPosition: string }) {
+async function fetchAndAddQueue(insertPosition: string, ids: { videoIds?: string[]; playlistIds?: string[] }, shuffleEnabled: boolean) {
   const element = playerQueue();
   const state = element?.queue?.store.store.getState();
   const app = appElement();
   if (!element || !state || !app?.networkManager) throw new Error("queue unavailable");
-  if (!videoIds.length && !playlistIds.length) return;
-
   const result = await app.networkManager.fetch<{ queueDatas?: { content?: unknown }[] }>("/music/get_queue", {
     queueContextParams: state.queue.queueContextParams,
     queueInsertPosition: insertPosition,
-    ...(videoIds.length ? { videoIds } : {}),
-    ...(playlistIds.length ? { playlistIds } : {}),
+    ...ids,
   });
   if (!Array.isArray(result?.queueDatas)) throw new Error(`${YTM_NAME} returned no queue items`);
-  addQueueContents(
-    element,
-    result.queueDatas.map((data) => data?.content).filter(Boolean),
+  addQueueContents(element, result.queueDatas.map((data) => data?.content).filter(Boolean), insertPosition, shuffleEnabled);
+}
+
+function addToQueue({ videoId, insertPosition }: { videoId: string; insertPosition: string }) {
+  return fetchAndAddQueue(insertPosition, { videoIds: [videoId] }, false);
+}
+
+/** v2's batch add: videos and/or playlists, in the same dispatch shape the app uses. */
+async function addItems({ videoIds, playlistIds, insertPosition }: { videoIds: string[]; playlistIds: string[]; insertPosition: string }) {
+  if (!videoIds.length && !playlistIds.length) return;
+  await fetchAndAddQueue(
     insertPosition,
+    {
+      ...(videoIds.length ? { videoIds } : {}),
+      ...(playlistIds.length ? { playlistIds } : {}),
+    },
     reduxQueue()?.shuffleEnabled === true,
   );
 }
@@ -336,9 +327,9 @@ async function searchParsed(payload: unknown) {
 
 async function searchRequest(payload: unknown) {
   const { query, params, continuation } = payload as { query: string; params?: string; continuation?: string };
-  const app = $<NetworkManagerApp>("app");
+  const app = appElement();
   const searchBox = $<SearchBox>("nav_bar.search_box");
-  if (!app) throw new Error(`${YTM_NAME} isn't ready`);
+  if (!app?.networkManager) throw new Error(`${YTM_NAME} isn't ready`);
   return app.networkManager.fetch("/search", { query, params, continuation, suggestStats: searchBox?.getSearchboxStats?.() });
 }
 

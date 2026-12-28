@@ -1,6 +1,6 @@
 import type { WaitForOptions } from "@pear/sdk";
 
-export interface WaitOptions extends WaitForOptions {
+interface WaitOptions extends WaitForOptions {
   signal?: AbortSignal;
 }
 
@@ -28,7 +28,6 @@ function waitersFor(root: ParentNode): RootWaiters {
       const element = root.querySelector(waiter.selector);
       if (element) waiter.resolve(element);
     }
-    if (waiters.size === 0) observer.disconnect();
   });
   observer.observe(root as Node, { childList: true, subtree: true });
   state = { observer, waiters };
@@ -84,9 +83,6 @@ export function waitForSelector<E extends Element>(selector: string, options: Wa
     }
     options.signal?.addEventListener("abort", onAbort, { once: true });
     state.waiters.add(waiter);
-    // The element may have appeared between the first check and the observer.
-    const late = root.querySelector<E>(selector);
-    if (late) waiter.resolve(late);
   });
 }
 

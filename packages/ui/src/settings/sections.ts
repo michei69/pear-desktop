@@ -34,7 +34,6 @@ const CONTEXT_MENU_KEYS = CONTEXT_MENU_ENTRIES.map((entry) => entry.configKey);
 const WINDOW_KEYS = ["alwaysOnTop", "hideMenu", "customWindowTitle"];
 const SYSTEM_KEYS = ["startAtLogin", "forceSmtc", "appVisible"];
 
-/** In the sidebar's order. */
 export const SECTIONS: Record<SectionId, Section> = {
   general: {
     id: "general",

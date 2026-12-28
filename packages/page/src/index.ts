@@ -15,7 +15,6 @@ import { captureAudioGraph, rebindAudioGraph } from "./audio.ts";
 import { ContextMenuCustomizer } from "./context-menu.ts";
 import { domReady } from "./dom.ts";
 import { installActivityStamp, installInactivityKeepAlive } from "./inactivity.ts";
-import { ensureCORSMedia } from "./media.ts";
 import { installAnimationThrottle, installTrustedTypesPolicy, performanceModeCss } from "./performance.ts";
 import { Player, type StatePublisher } from "./player.ts";
 import { PluginRunner } from "./plugins.ts";
@@ -72,26 +71,19 @@ function shareUrlOptions(config: Record<string, unknown>) {
   return { stripMusic: config.stripMusicFromSharedLinks === true, stripSI: config.stripSIFromSharedLinks === true };
 }
 
-/** The share dialog rewriter's lifecycle, as `@pear/sdk/share-url` returns it. */
-interface ShareUrlRewriter {
-  start(): void;
-  stop(): void;
-}
-
-let shareUrlOptionsValue = shareUrlOptions(bridge.bootstrap.core.general.config);
-let shareUrlRewriter: ShareUrlRewriter | undefined;
+let shareUrlRewriter: ReturnType<typeof createShareUrlRewriter> | undefined;
 let shareUrlReady = false;
 
 /** (Re)starts the share dialog rewriter with the current options. */
-const applyShareUrlOptions = (config: Record<string, unknown> = bridge.bootstrap.core.general.config): void => {
-  shareUrlOptionsValue = shareUrlOptions(config);
+const applyShareUrlOptions = (config: Record<string, unknown> = runner.core("general").config): void => {
+  const options = shareUrlOptions(config);
   if (!shareUrlReady) return;
   shareUrlRewriter?.stop();
   shareUrlRewriter = undefined;
   // performance.disableHeavyObservers: skip the page-wide watcher behind this.
   if (performanceSwitches.disableHeavyObservers === true) return;
-  if (!shareUrlOptionsValue.stripMusic && !shareUrlOptionsValue.stripSI) return;
-  const rewriter = createShareUrlRewriter(document, shareUrlOptionsValue);
+  if (!options.stripMusic && !options.stripSI) return;
+  const rewriter = createShareUrlRewriter(document, options);
   shareUrlRewriter = rewriter;
   rewriter.start();
 };
@@ -138,19 +130,10 @@ const runner = new PluginRunner(plugins, bridge, player);
 /** The plugins that route YTM's media through the shared Web Audio graph. */
 const AUDIO_GRAPH_PLUGINS = ["audio-compressor", "crossfade", "custom-output-device", "equalizer", "skip-silences", "visualizer"];
 
-// Web Audio silences cross-origin media that was not fetched in CORS mode
-// (podcast/RSS audio), so the element is put in CORS mode as soon as it exists,
-// before any plugin can sample it.
-// The graph is captured at boot only when an enabled plugin will use it: a
-// createMediaElementSource on an element whose MSE pipeline is already running
-// can freeze playback, while plugins enabled later still create it on their
-// first ctx.audio(). Either way the owner re-cuts the graph when YTM swaps the
-// <video> (some seeks do), so plugins never capture the element themselves.
+// Capture the shared audio graph at boot only when a sampling plugin is enabled
+// (see audio.ts); plugins enabled later capture it on their first ctx.audio().
 const warmsAudioGraph = AUDIO_GRAPH_PLUGINS.some((id) => runner.state(id)?.enabled === true);
-void player.videoReady().then((video) => {
-  ensureCORSMedia(video);
-  if (warmsAudioGraph) captureAudioGraph(video, bridge.bootstrap.platform);
-});
+if (warmsAudioGraph) void player.videoReady().then((video) => captureAudioGraph(video, bridge.bootstrap.platform));
 player.on("videoChange", (video) => rebindAudioGraph(video));
 // The activity stamp is a getter, not a watcher: it always stays, or YTM pauses
 // background playback itself. The prompt-keep-alive is the part that watches.

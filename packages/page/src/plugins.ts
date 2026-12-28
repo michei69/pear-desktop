@@ -141,11 +141,9 @@ export class PluginRunner {
 
   startEnabled() {
     for (const [id, state] of this.#host.plugins) {
-      // A restart-required plugin starts for good at app launch; live enabling
-      // it must not start only the page half on a reload.
+      // Restart-required page parts follow the host halves running at launch,
+      // not the live switch: enabling one must not start only the page half on reload.
       const meta = this.#meta[id];
-      // Restart-required page parts follow the host halves that were running at
-      // launch, not the live switch: they start/stop with the app either way.
       if (meta?.restartRequired ? !meta.runningAtLaunch : !state.enabled) continue;
       void this.#start(id);
     }
@@ -257,6 +255,7 @@ export class PluginRunner {
   /** The plugin's `style`, for its current config. */
   #renderStyle(plugin: AnyPlugin, scope: Scope) {
     if (!plugin.style) return;
+    if (scope.pluginSheet && typeof plugin.style !== "function") return;
     const config = this.#host.plugins.get(plugin.id)?.config ?? {};
     const css = typeof plugin.style === "function" ? plugin.style(config) : plugin.style;
     if (scope.pluginSheet) return scope.pluginSheet.replaceSync(css);

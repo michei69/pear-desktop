@@ -26,7 +26,7 @@ export function groupFields(shape: ConfigShape, platform: string, localized: Loc
 }
 
 /** Whether this field's `visibleWhen` conditions match the current config. */
-export function fieldVisible(field: Field, config: Record<string, unknown>) {
+function fieldVisible(field: Field, config: Record<string, unknown>) {
   return !field.visibleWhen || Object.entries(field.visibleWhen).every(([key, value]) => config[key] === value);
 }
 

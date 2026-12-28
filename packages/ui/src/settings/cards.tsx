@@ -15,7 +15,7 @@ import { type Block, joinTitles } from "./sections.ts";
 import type { Dialog } from "./state.ts";
 import { ThemeCard } from "./themes.tsx";
 
-export function CardGroup(props: { title: string | undefined; children: ComponentChildren; "data-core"?: string }) {
+function CardGroup(props: { title: string | undefined; children: ComponentChildren; "data-core"?: string }) {
   return (
     <div class="group" data-core={props["data-core"]}>
       {props.title && <div class="group-title">{props.title}</div>}
@@ -32,7 +32,7 @@ export function coreGroups(dialog: Dialog, section: CoreSection, filter?: FieldF
 }
 
 /** Some of a core section's fields, keeping their declared groups. */
-export function coreKeyGroups(dialog: Dialog, section: CoreSection, keys: readonly string[]): Group[] {
+function coreKeyGroups(dialog: Dialog, section: CoreSection, keys: readonly string[]): Group[] {
   const shape = CORE_SECTIONS[section] as ConfigShape;
   const subset = Object.fromEntries(keys.flatMap((key) => (shape[key] ? [[key, shape[key]]] : [])));
   return groupFields(subset, dialog.platform, dialog.localizer("core"));
@@ -167,13 +167,13 @@ export function PluginCard(props: {
   const blockedBy = state?.blockedBy;
   // Native tooltip on the whole row: the switch itself is disabled, and
   // Chromium still shows the row's title while hovering it.
-  const blockedTitle = blockedBy ? `Disabled by ${blockedBy.name}: ${blockedBy.reason}` : undefined;
+  const blockedTitle = blockedBy ? text("settings-ui.plugin-blocked", { name: blockedBy.name, reason: blockedBy.reason }) : undefined;
   const error = model.error(plugin.id);
   const status = model.status(plugin.id);
-  // A collapsed card shows nothing, so it has nothing to translate or group either.
+  // A collapsed card (or a search hit supplying its own groups) skips localizing the full schema.
   const computedGroups = useMemo(
-    () => (open ? groupFields(plugin.config, dialog.platform, dialog.localizer(plugin.id)) : []),
-    [open, plugin.config, dialog.platform, dialog.localizer, plugin.id],
+    () => (open && !props.groups ? groupFields(plugin.config, dialog.platform, dialog.localizer(plugin.id)) : []),
+    [open, props.groups, plugin.config, dialog.platform, dialog.localizer, plugin.id],
   );
   const groups = visibleGroups(props.groups ?? computedGroups, state?.config ?? {});
   const actions = plugin.actions ?? [];

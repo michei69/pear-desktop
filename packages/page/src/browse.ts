@@ -46,7 +46,7 @@ export interface BrowseReply {
   continuation?: string;
 }
 
-const browseText = (node?: BrowseText) => node?.simpleText ?? node?.runs?.map((run) => run.text ?? "").join("") ?? undefined;
+const browseText = (node?: BrowseText) => node?.simpleText ?? node?.runs?.map((run) => run.text ?? "").join("");
 
 /** A browse header, flattened to the fields a client needs. */
 function browseHeader(node: JsonObject): Pick<BrowseReply, "title" | "subtitle" | "description" | "thumbnail" | "thumbnails"> | undefined {

@@ -92,7 +92,6 @@ export const about = css`
   }
   .about > .group > .card {
     padding: 16px 18px;
-    border-radius: 18px;
   }
   .about > .group > .card > .field {
     padding: 12px 0;

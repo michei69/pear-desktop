@@ -106,26 +106,3 @@ export function useCopyFeedback() {
 
   return { copied, copy };
 }
-
-/**
- * The page hands its flags over as they were at load; the debug report must show
- * the overrides in effect now, including the ones the Flags section changed during
- * the session. Performance mode's flags cannot change without a restart, so they
- * are the load-time overrides minus the user's load-time ones.
- */
-export function keepFlagOverridesLive(model: SettingsModel): SettingsModel {
-  const pageFlags = model.siteFlags;
-  if (!pageFlags) return model;
-  const initial = storedFlagOverrides(model);
-  return {
-    ...model,
-    siteFlags: () => {
-      const page = pageFlags();
-      // A page that reports live overrides itself needs no reconstruction.
-      if (typeof page.overrides === "function") return { served: page.served, overrides: page.overrides() };
-      const overrides: Flags = { ...page.overrides };
-      for (const name of Object.keys(initial)) delete overrides[name];
-      return { served: page.served, overrides: { ...overrides, ...storedFlagOverrides(model) } };
-    },
-  };
-}

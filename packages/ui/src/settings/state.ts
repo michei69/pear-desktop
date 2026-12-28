@@ -75,13 +75,11 @@ export function useDialog(model: SettingsModel): Dialog {
 
 const increment = (n: number) => n + 1;
 
-/** A function that re-renders the component. */
 function useRerender() {
   const [, setTick] = useState(0);
   return () => setTick(increment);
 }
 
-/** Re-renders whenever the model changes. */
 function useModel(model: SettingsModel) {
   const rerender = useRerender();
   useEffect(() => model.subscribe(rerender), [model]);

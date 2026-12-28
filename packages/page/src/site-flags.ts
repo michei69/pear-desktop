@@ -11,9 +11,8 @@
 // Only flags YTM's own code reads change anything; the server decides the rest.
 
 import { type ConfigOf, normalizeConfig } from "@pear/sdk";
-import { flagOverrides, SITE, type FlagValue, type Flags } from "@pear/sdk/core-config";
+import { flagOverrides, performanceModeFeatureFlags, SITE, type FlagValue, type Flags } from "@pear/sdk/core-config";
 import type { LiveFeatureFlags } from "@pear/sdk/protocol";
-import { performanceModeFeatureFlags } from "./performance.ts";
 
 type SiteConfig = ConfigOf<typeof SITE>;
 
@@ -139,7 +138,6 @@ export function overrideSiteFlags(overrides: Flags, performanceMode: boolean): S
   };
 
   window.__pearFeatureFlags = {
-    served: () => ({ ...served }),
     set: (name, value) => {
       user[name] = value;
       sync();
@@ -175,5 +173,10 @@ export function overrideSiteFlags(overrides: Flags, performanceMode: boolean): S
   // A config built before this ran (a reload, the dev server) is adopted as is.
   if (existing) window.ytcfg = existing;
 
-  return { served, overrides: merged() };
+  return {
+    served,
+    get overrides() {
+      return merged();
+    },
+  };
 }

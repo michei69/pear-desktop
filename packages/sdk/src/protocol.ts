@@ -2,7 +2,7 @@
 // runtime. Plugins never use this directly.
 
 import type { ConfigShape } from "./config.ts";
-import type { CoreSection, FlagValue, Flags } from "./core-config.ts";
+import type { CoreSection, FlagValue } from "./core-config.ts";
 import type { NowPlaying, PlayerAction } from "./player.ts";
 import type { ThemeState } from "./themes.ts";
 
@@ -77,8 +77,6 @@ export type FlagMetadataMap = Record<string, FlagMetadata>;
 
 /** YTM's live feature flags, as the page runtime exposes them to the settings UI. */
 export interface LiveFeatureFlags {
-  /** The flags YTM served this session, before any override. */
-  served(): Flags;
   /** Add or replace one override and apply it live. */
   set(name: string, value: FlagValue): void;
   /** Drop one override, putting the page's own value back. */

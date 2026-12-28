@@ -2,7 +2,6 @@ import { css } from "@pear/sdk/macros" with { type: "macro" };
 
 /** The Flags section: the warning, the add row and the flag rows. */
 export const flags = css`
-  /* Standing warning, shown every time the section is opened. */
   .flags-warning {
     display: flex;
     align-items: flex-start;
@@ -40,7 +39,7 @@ export const flags = css`
     font-size: 12px;
   }
   /* Add and Undo share it: neither does anything while it is off. */
-  .flags .field-button:disabled {
+  .flags .outlined:disabled {
     cursor: default;
     opacity: 0.38;
     background: transparent;

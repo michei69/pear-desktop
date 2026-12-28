@@ -2,12 +2,6 @@
 // blur, and the page halves of the visual plugins left unstarted. Each part is
 // restart-only (performance.*), so the page decides once at boot.
 
-import { performanceModeFeatureFlags, performanceModeOverrides } from "@pear/sdk/core-config";
-
-// The flags live in the shared config module: the main process reports what the
-// app sets through the API server, with the same merge the page applies.
-export { performanceModeFeatureFlags, performanceModeOverrides };
-
 /** Plugins whose whole purpose is expensive visuals; their page half is not started while the plugins switch is on. */
 const SKIPPED_PLUGINS: Record<string, true> = {
   "ambient-mode": true,
@@ -56,40 +50,40 @@ const LAYOUT_PROPERTIES: Record<string, true> = {
   bottom: true,
   width: true,
   height: true,
-  "min-width": true,
-  "max-width": true,
-  "min-height": true,
-  "max-height": true,
+  minWidth: true,
+  maxWidth: true,
+  minHeight: true,
+  maxHeight: true,
   margin: true,
-  "margin-left": true,
-  "margin-right": true,
-  "margin-top": true,
-  "margin-bottom": true,
+  marginLeft: true,
+  marginRight: true,
+  marginTop: true,
+  marginBottom: true,
   padding: true,
-  "padding-left": true,
-  "padding-right": true,
-  "padding-top": true,
-  "padding-bottom": true,
+  paddingLeft: true,
+  paddingRight: true,
+  paddingTop: true,
+  paddingBottom: true,
   visibility: true,
-  "scrollbar-color": true,
-  "scrollbar-width": true,
-  "background-color": true,
+  scrollbarColor: true,
+  scrollbarWidth: true,
+  backgroundColor: true,
   color: true,
-  "border-color": true,
-  "box-shadow": true,
-  "text-shadow": true,
-  "border-radius": true,
+  borderColor: true,
+  boxShadow: true,
+  textShadow: true,
+  borderRadius: true,
   outline: true,
-  "outline-offset": true,
-  "clip-path": true,
-  "transform-origin": true,
-  "font-size": true,
-  "line-height": true,
-  "letter-spacing": true,
-  "flex-basis": true,
+  outlineOffset: true,
+  clipPath: true,
+  transformOrigin: true,
+  fontSize: true,
+  lineHeight: true,
+  letterSpacing: true,
+  flexBasis: true,
   gap: true,
-  "row-gap": true,
-  "column-gap": true,
+  rowGap: true,
+  columnGap: true,
 };
 
 /**

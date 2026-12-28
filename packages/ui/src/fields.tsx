@@ -142,7 +142,7 @@ export function Switch(props: {
 }
 
 /** `onChange`, called once calls stop coming for `delay`, or on unmount if still pending. */
-function useDebounced<V>(onChange: (value: V) => void, delay: number) {
+export function useDebounced<V>(onChange: (value: V) => void, delay: number) {
   const timer = useRef<ReturnType<typeof setTimeout>>();
   const pending = useRef<() => void>();
   const flush = () => {
@@ -153,11 +153,12 @@ function useDebounced<V>(onChange: (value: V) => void, delay: number) {
   };
   // Closing the dialog or collapsing the card right after an edit still saves it.
   useEffect(() => flush, []);
-  return (value: V) => {
+  const schedule = (value: V) => {
     clearTimeout(timer.current);
     pending.current = () => onChange(value);
     timer.current = setTimeout(flush, delay);
   };
+  return Object.assign(schedule, { flush });
 }
 
 /** Local state that follows `value` when it changes from outside. */
@@ -225,7 +226,9 @@ function Stepper({ id, field, draft, update }: NumberViewProps) {
   const step = field.step ?? 1;
   const unit = field.unit ?? "";
   const holdTimer = useRef<ReturnType<typeof setTimeout>>();
-  const stopHold = () => {
+  const stopHoldRef = useRef<() => void>(() => {});
+  const stopHold = () => stopHoldRef.current();
+  stopHoldRef.current = () => {
     clearTimeout(holdTimer.current);
     holdTimer.current = undefined;
     window.removeEventListener("pointerup", stopHold);
@@ -233,7 +236,7 @@ function Stepper({ id, field, draft, update }: NumberViewProps) {
     window.removeEventListener("blur", stopHold);
   };
   // A release anywhere, or focus loss, has to end the repeat; so does closing the card.
-  useEffect(() => stopHold, []);
+  useEffect(() => () => stopHoldRef.current(), []);
   /** Steps once on press, then keeps stepping while the button is held, like the native spinners. */
   const holdToRepeat = (delta: number) => {
     stopHold();
@@ -494,7 +497,6 @@ function ListControl({ id, field, value, onChange }: ControlProps<ListField, str
   );
 }
 
-/** A text field's control alone, for surfaces that build fields on the fly (the flag editors). */
 function AudioDeviceControl({ id, value, onChange }: { id: string; value: string; onChange(value: unknown): void | Promise<unknown> }) {
   const text = useText();
   const [devices, setDevices] = useState<MediaDeviceInfo[]>([]);
@@ -540,6 +542,7 @@ function AudioDeviceControl({ id, value, onChange }: { id: string; value: string
   );
 }
 
+/** A text field's control alone, for surfaces that build fields on the fly (the flag editors). */
 export function TextControl({ id, field, value, onChange }: ControlProps<StringField, string>) {
   const [draft, setDraft] = useDraft(value);
   const commit = useDebounced(onChange, TEXT_DEBOUNCE_MS);
@@ -581,7 +584,7 @@ function ShortcutRecorder({ id, value, onChange }: ControlProps<ShortcutField, s
       id={id}
       type="button"
       class="outlined shortcut"
-      data-recording={recording}
+      data-recording={recording ? "true" : undefined}
       title={text("settings-ui.shortcut-hint")}
       onClick={() => setRecording(true)}
       onBlur={() => setRecording(false)}

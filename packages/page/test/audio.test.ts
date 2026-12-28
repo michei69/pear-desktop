@@ -50,8 +50,8 @@ const next = (node: FakeNode) => {
 const stageOf = (graph: AudioGraph, order: number) => {
   const input = new FakeGain();
   const output = new FakeGain();
-  const remove = graph.insert(input as unknown as AudioNode, output as unknown as AudioNode, order);
-  return { input, output, remove };
+  graph.insert(input as unknown as AudioNode, output as unknown as AudioNode, order);
+  return { input, output };
 };
 
 describe("the shared graph's external streams", () => {

@@ -71,11 +71,12 @@ export function ThemeCard({ dialog }: { dialog: Dialog }) {
               <button
                 type="button"
                 class="outlined"
-                onClick={() =>
+                onClick={() => {
+                  setFailed("");
                   void model.allowThemeScript(selected.id).then((allowed) => {
                     if (!allowed) setFailed(text("settings-ui.themes.declined"));
-                  })
-                }
+                  });
+                }}
               >
                 {text("settings-ui.themes.allow")}
               </button>
@@ -89,7 +90,12 @@ export function ThemeCard({ dialog }: { dialog: Dialog }) {
               <div class="field-label">{text("settings-ui.fields.theme-preset")}</div>
             </div>
             <div class="field-control">
-              <select class="dropdown" value={pick} onChange={(e) => void model.setThemePreset(selected.id, e.currentTarget.value)}>
+              <select
+                class="dropdown"
+                aria-label={text("settings-ui.fields.theme-preset")}
+                value={pick}
+                onChange={(e) => void model.setThemePreset(selected.id, e.currentTarget.value)}
+              >
                 {selected.palette !== undefined && (
                   <option value="">{text("main.menu.options.submenu.visual-tweaks.submenu.theme.submenu.presets.default")}</option>
                 )}
@@ -153,7 +159,11 @@ function PaletteEditor(props: { model: SettingsModel; themeId: string; palette: 
         entries.map(([key, value]) => (
           <div class="theme-palette-row" key={key}>
             <span class="theme-palette-key">{keyLabel(key)}</span>
-            <PaletteValue value={value} onCommit={(next) => void props.model.setThemePaletteValue(props.themeId, key, next)} />
+            <PaletteValue
+              label={keyLabel(key)}
+              value={value}
+              onCommit={(next) => void props.model.setThemePaletteValue(props.themeId, key, next)}
+            />
             <span class="theme-palette-swatch" style={{ background: value }} />
           </div>
         ))
@@ -163,6 +173,7 @@ function PaletteEditor(props: { model: SettingsModel; themeId: string; palette: 
           class="text theme-palette-name"
           type="text"
           spellcheck={false}
+          aria-label={text("settings-ui.fields.theme-variable-name")}
           placeholder={text("settings-ui.fields.theme-variable-name")}
           value={newKey}
           onInput={(e) => setNewKey(e.currentTarget.value)}
@@ -171,6 +182,7 @@ function PaletteEditor(props: { model: SettingsModel; themeId: string; palette: 
           class="text"
           type="text"
           spellcheck={false}
+          aria-label={text("settings-ui.fields.theme-variable-value")}
           placeholder={text("settings-ui.fields.theme-variable-value")}
           value={newValue}
           onInput={(e) => setNewValue(e.currentTarget.value)}
@@ -189,7 +201,7 @@ function PaletteEditor(props: { model: SettingsModel; themeId: string; palette: 
   );
 }
 
-function PaletteValue(props: { value: string; onCommit(value: string): void }) {
+function PaletteValue(props: { label: string; value: string; onCommit(value: string): void }) {
   const [draft, setDraft] = useDraft(props.value);
   const commit = () => {
     if (draft !== props.value) props.onCommit(draft);
@@ -199,6 +211,7 @@ function PaletteValue(props: { value: string; onCommit(value: string): void }) {
       class="text"
       type="text"
       spellcheck={false}
+      aria-label={props.label}
       value={draft}
       onInput={(e) => setDraft(e.currentTarget.value)}
       onBlur={commit}

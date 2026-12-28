@@ -4,15 +4,17 @@
 // the page runtime (so a change shows without a restart).
 
 import type { NumberField, StringField } from "@pear/sdk";
-import { type FlagValue, flagOverrides, withFlagOverride } from "@pear/sdk/core-config";
+import { type FlagValue, withFlagOverride } from "@pear/sdk/core-config";
 import type { FlagMetadataMap } from "@pear/sdk/protocol";
 import { useEffect, useRef, useState } from "preact/hooks";
-import { NumberControl, RestartPill, Switch, TextControl } from "../fields.tsx";
+import { NumberControl, RestartPill, Switch, TextControl, useDebounced } from "../fields.tsx";
 import { Icon } from "../icons.tsx";
 import { useText } from "../strings.ts";
-import { flagNames, storedFlagList } from "./debug-info.ts";
+import { flagNames, storedFlagList, storedFlagOverrides } from "./debug-info.ts";
 import { liveFeatureFlags } from "./live-flags.ts";
 import type { Dialog } from "./state.ts";
+
+const FLAG_NAME = /^[\w.-]+$/;
 
 /** A typed value when the text is JSON, the text itself when it is not. */
 const parseValue = (text: string): FlagValue => {
@@ -47,7 +49,7 @@ export function FlagsSection({ dialog, query }: { dialog: Dialog; query: string 
     };
   }, [model]);
 
-  const overrides = flagOverrides(storedFlagList(model));
+  const overrides = storedFlagOverrides(model);
   const served = model.siteFlags?.()?.served ?? {};
   const valueOf = (name: string): FlagValue | undefined => (Object.hasOwn(overrides, name) ? overrides[name] : served[name]);
 
@@ -63,7 +65,8 @@ export function FlagsSection({ dialog, query }: { dialog: Dialog; query: string 
   const needle = query.trim().toLowerCase();
   const allNames = flagNames(served, overrides);
   const names = needle ? allNames.filter((name) => name.toLowerCase().includes(needle)) : allNames;
-  const canAdd = () => newName.trim().length > 0 && !allNames.includes(newName.trim());
+  const trimmedName = newName.trim();
+  const canAdd = () => FLAG_NAME.test(trimmedName) && !allNames.includes(trimmedName);
 
   const add = () => {
     if (!canAdd()) return;
@@ -107,7 +110,7 @@ export function FlagsSection({ dialog, query }: { dialog: Dialog; query: string 
             if (e.key === "Enter") add();
           }}
         />
-        <button type="button" class="field-button" disabled={!canAdd()} onClick={add}>
+        <button type="button" class="outlined" disabled={!canAdd()} onClick={add}>
           {text("settings-ui.flags.add")}
         </button>
       </div>
@@ -160,7 +163,7 @@ function FlagRow(props: {
         {boolean && <Switch checked={props.value === true} label={props.name} onChange={(on) => props.onCommit(on)} />}
         <button
           type="button"
-          class="field-button flags-undo"
+          class="outlined flags-undo"
           disabled={!props.overridden}
           title={text("settings-ui.flags.undo-hint")}
           onClick={props.onUndo}
@@ -200,9 +203,6 @@ function JsonFlagInput(props: { name: string; value: FlagValue | undefined; onCo
   const shown = JSON.stringify(props.value) ?? "null";
   const [draft, setDraft] = useState(shown);
   const draftFor = useRef(shown);
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const pending = useRef<string | undefined>(undefined);
-  /** The latest callback: the unmount flush runs after the last render. */
   const onCommit = useRef(props.onCommit);
   onCommit.current = props.onCommit;
   // Follow values from outside (the page's flag arriving, an undo).
@@ -211,27 +211,13 @@ function JsonFlagInput(props: { name: string; value: FlagValue | undefined; onCo
     draftFor.current = shown;
     setDraft(shown);
   }, [shown]);
-  const flush = () => {
-    clearTimeout(timer.current);
-    timer.current = undefined;
-    const text = pending.current;
-    pending.current = undefined;
-    if (text === undefined) return;
+  const commit = useDebounced((text: string) => {
     try {
       onCommit.current(JSON.parse(text) as FlagValue);
     } catch {
       // Not valid JSON (yet): the stored value stays until it is.
     }
-  };
-  // Closing the dialog removes this input without a blur; the settled edit must
-  // still reach the config instead of being dropped with the timer.
-  useEffect(() => () => flush(), []);
-  const commit = (text: string) => {
-    clearTimeout(timer.current);
-    pending.current = text;
-    // Typing "123" is three valid values; only the settled one is written.
-    timer.current = setTimeout(flush, 300);
-  };
+  }, 300);
   return (
     <input
       class="text"
@@ -246,8 +232,13 @@ function JsonFlagInput(props: { name: string; value: FlagValue | undefined; onCo
         commit(next);
       }}
       onBlur={() => {
-        flush();
-        setDraft(shown);
+        commit.flush();
+        try {
+          JSON.parse(draft);
+        } catch {
+          draftFor.current = shown;
+          setDraft(shown);
+        }
       }}
     />
   );

@@ -6,7 +6,7 @@ import type { UiKey } from "../strings.ts";
 
 const CATEGORY_IDS = ["playback", "audio", "interface", "lyrics", "integrations", "system", "other"] as const;
 
-export type PluginCategoryId = (typeof CATEGORY_IDS)[number];
+type PluginCategoryId = (typeof CATEGORY_IDS)[number];
 
 const CATEGORY_BY_PLUGIN: Record<string, PluginCategoryId> = {
   "playback-speed": "playback",

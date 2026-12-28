@@ -24,7 +24,7 @@ import type { Player } from "./player.ts";
 export type AnyConfig = Record<string, unknown>;
 export type AnyCommands = Record<string, (...args: unknown[]) => unknown>;
 export type AnyContext = PageContext<AnyConfig, AnyCommands>;
-export type ConfigListener = (config: Readonly<AnyConfig>) => void | "restart";
+type ConfigListener = (config: Readonly<AnyConfig>) => void | "restart";
 export type EventListener = (payload: unknown) => void;
 export type RequestHandler = (payload: unknown) => unknown;
 
@@ -128,9 +128,9 @@ export function hostClient(
 
 /** `ctx.addStyle`: a sheet before the themes, for the plugin's lifetime. */
 export function styleHandle(scope: Scope, css: string): StyleHandle {
-  const sheet = styleSheet(css);
   // Added by a stopped plugin (after an await in `start`): nothing would drop it.
-  if (scope.signal.aborted) return { update: (next) => sheet.replaceSync(next), remove: () => {} };
+  if (scope.signal.aborted) return { update: () => {}, remove: () => {} };
+  const sheet = styleSheet(css);
   adoptSheet(sheet);
   scope.sheets.push(sheet);
   return {
@@ -174,7 +174,6 @@ export function timers(track: Track): Pick<AnyContext, "setTimeout" | "setInterv
   return timers;
 }
 
-/** `map.get(key)`, creating the entry first if needed. */
 export function getOrCreate<K, V>(map: Map<K, V>, key: K, create: () => V): V {
   let value = map.get(key);
   if (value === undefined) {

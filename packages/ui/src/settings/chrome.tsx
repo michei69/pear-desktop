@@ -18,12 +18,12 @@ export function Sidebar(props: {
   sidebarRef: Ref<HTMLElement>;
   /** Drag the divider to resize the sidebar. */
   onResizeStart(event: PointerEvent): void;
-  /** Copies the debug info. */
   onVersionClick(): void;
   copied: boolean;
 }) {
   const { dialog } = props;
   const text = useText();
+  const searchLabel = props.current === "flags" ? text("settings-ui.flags.search-placeholder") : text("settings-ui.search-placeholder");
   return (
     <aside class="sidebar" ref={props.sidebarRef}>
       <div class="sidebar-resizer" onPointerDown={props.onResizeStart} />
@@ -37,8 +37,8 @@ export function Sidebar(props: {
         <input
           ref={props.searchRef}
           type="search"
-          placeholder={props.current === "flags" ? text("settings-ui.flags.search-placeholder") : text("settings-ui.search-placeholder")}
-          aria-label={text("settings-ui.search-placeholder")}
+          placeholder={searchLabel}
+          aria-label={searchLabel}
           value={props.query}
           onInput={(e) => props.onQuery(e.currentTarget.value)}
         />

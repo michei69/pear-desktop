@@ -24,7 +24,7 @@ import { Emitter } from "./emitter.ts";
 import { ensureCORSMedia } from "./media.ts";
 import { setLikeStatus } from "./like.ts";
 
-export type PlayerEvents = {
+type PlayerEvents = {
   trackLoading: (videoId: string) => void;
   trackChange: (track: Track) => void;
   statusChange: (status: PlaybackStatus) => void;
@@ -284,9 +284,7 @@ export class Player implements PagePlayer {
       if (!video || video === current) return;
       const replaced = current !== null;
       current = video;
-      ensureCORSMedia(video);
-      // Re-attach the player's media listeners to the live element before
-      // telling plugins, which rebind their own streams from this point.
+      // Re-attach the player's media listeners (and CORS mode) before notifying plugins.
       this.#attachVideo(video);
       if (replaced) this.#emitter.emit("videoChange", video);
     }).observe(api, { childList: true, subtree: true });
@@ -322,7 +320,7 @@ export class Player implements PagePlayer {
 
   #observeControls() {
     const read = () => {
-      const queue = document.querySelector<AppElement>(selectors.app)?.getState?.().queue;
+      const queue = document.querySelector<AppElement>(selectors.app)?.getState?.()?.queue;
       const repeat = REPEAT_MODES[queue?.repeatMode ?? ""] ?? this.#state.repeat;
       const shuffle = queue?.shuffleEnabled ?? document.querySelector(selectors.player_bar)?.hasAttribute("shuffle-on") ?? false;
       const like = readLikeStatus();

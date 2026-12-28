@@ -86,7 +86,14 @@ export class ThemesRuntime {
             // Palettes layer (a theme may add a second one), but a script that
             // recolours every track must not leak a stylesheet per call.
             const css = paletteToCss(resolvePalette(palette, next));
-            if (!this.#scriptCss.includes(css)) {
+            const existing = this.#scriptCss.indexOf(css);
+            if (existing !== -1) {
+              // Move the reused sheet to the end so re-applying a previous palette wins the cascade.
+              const [reusedCss] = this.#scriptCss.splice(existing, 1);
+              const [reusedSheet] = this.#scriptSheets.splice(existing, 1);
+              this.#scriptCss.push(reusedCss!);
+              this.#scriptSheets.push(reusedSheet!);
+            } else {
               this.#scriptCss.push(css);
               this.#scriptSheets.push(styleSheet(css));
               if (this.#scriptSheets.length > 16) {

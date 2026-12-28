@@ -96,7 +96,7 @@ export const thumbnailSizes = (details?: ThumbnailDetails): Thumbnail[] | undefi
 export const thumbnailUrl = (thumbnails?: Thumbnail[]) => thumbnails?.at(-1)?.url;
 
 /** A queue entry from its raw renderer; items with no video id cannot be played. */
-export function queueItem(renderer: QueueRenderer, index: number, raw: boolean): QueueItemResult | undefined {
+function queueItem(renderer: QueueRenderer, index: number, raw: boolean): QueueItemResult | undefined {
   const { videoId } = renderer;
   if (!videoId) return undefined;
 
@@ -135,11 +135,9 @@ export function queueItems(items: (QueueItem | null)[] | undefined, raw: boolean
 
 /** The next page token a continuation object carries, if any. */
 export function continuationToken(continuations?: unknown) {
-  const list = continuations as
-    | { nextRadioContinuationData?: { continuation?: string }; nextContinuationData?: { continuation?: string } }[]
-    | undefined;
-  for (const entry of list ?? []) {
-    const token = entry.nextRadioContinuationData?.continuation ?? entry.nextContinuationData?.continuation;
+  if (!Array.isArray(continuations)) return undefined;
+  for (const entry of continuations) {
+    const token = continuationTokenOf(entry);
     if (token) return token;
   }
   return undefined;
