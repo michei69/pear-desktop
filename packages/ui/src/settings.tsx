@@ -98,7 +98,10 @@ function SettingsDialog({ model, onClose, standalone = false, closing = false }:
     !standalone && (model.core("settingsUi")?.config.removeBackdropBlur === true || model.core("performance")?.config.css === true);
   const title = searching ? text("settings-ui.search-results") : sectionLabel(text, active);
   const sub = searching ? text("settings-ui.search-matching", { query: trimmed }) : undefined;
-  const enabled = dialog.plugins.filter((plugin) => model.state(plugin.id)?.enabled).map((plugin) => plugin.name);
+  let enabledCount = 0;
+  for (const plugin of dialog.plugins) if (model.state(plugin.id)?.enabled) enabledCount++;
+  const enabledNames = () => dialog.plugins.filter((plugin) => model.state(plugin.id)?.enabled).map((plugin) => plugin.name);
+  const enabled = active === "about" ? enabledNames() : [];
   const showSection = (id: SectionId) => {
     setActive(id);
     setQuery("");
@@ -200,11 +203,11 @@ function SettingsDialog({ model, onClose, standalone = false, closing = false }:
           onQuery={setQuery}
           current={searching ? undefined : active}
           onSection={showSection}
-          enabledCount={enabled.length}
+          enabledCount={enabledCount}
           searchRef={search}
           sidebarRef={sidebar}
           onResizeStart={startSidebarDrag}
-          onVersionClick={() => void copyDebugInfo(model, enabled, debug.copy)}
+          onVersionClick={() => void copyDebugInfo(model, enabledNames(), debug.copy)}
           copied={debug.copied}
         />
         <section class="main">

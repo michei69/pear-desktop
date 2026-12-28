@@ -36,6 +36,8 @@ export const layout = css`
     box-shadow:
       0 24px 64px rgb(0 0 0 / 0.55),
       0 4px 12px rgb(0 0 0 / 0.4);
+    contain: layout style;
+    isolation: isolate;
     animation: pop-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 

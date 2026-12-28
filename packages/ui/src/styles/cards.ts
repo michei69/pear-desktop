@@ -23,6 +23,7 @@ export const cards = css`
     border: 1px solid var(--edge);
     border-radius: 18px;
     overflow: hidden;
+    contain: layout style;
   }
   .card + .card {
     margin-top: 12px;
@@ -44,6 +45,9 @@ export const cards = css`
 export const pluginCards = css`
   .plugin {
     margin-bottom: 12px;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 76px;
+    contain: layout style;
   }
   .plugin-head {
     display: flex;

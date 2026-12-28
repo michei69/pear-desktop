@@ -33,13 +33,17 @@ export function useDialog(model: SettingsModel): Dialog {
   const restarts = usePendingRestarts(model);
   const plugins = useMemo(() => [...model.plugins].sort((a, b) => a.name.localeCompare(b.name)), [model.plugins]);
   // The language only changes with a restart, so a localizer per owner stays valid for the dialog's life.
-  const localizer = useMemo(
-    () =>
-      (owner: string): Localizer =>
-      (key, field) =>
-        localize(model.t, owner, key, field),
-    [model],
-  );
+  const localizer = useMemo(() => {
+    const cache = new Map<string, Localizer>();
+    return (owner: string): Localizer => {
+      let cached = cache.get(owner);
+      if (!cached) {
+        cached = (key, field) => localize(model.t, owner, key, field);
+        cache.set(owner, cached);
+      }
+      return cached;
+    };
+  }, [model]);
   return {
     model,
     platform: model.app.platform,
