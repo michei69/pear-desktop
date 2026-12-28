@@ -1,0 +1,29 @@
+{
+  "unit": "ms",
+  "build": {
+    "command": "nub run build",
+    "output": "apps/desktop/out/main/index.js",
+    "env": {
+      "STROBE_SOURCEMAP": "hidden"
+    }
+  },
+  "apps": {
+    "pear-desktop": {
+      "kind": "electron",
+      "exe": "./apps/desktop/node_modules/electron/dist/electron",
+      "args": ["apps/desktop", "--ozone-platform=x11"],
+      "unset": ["WAYLAND_DISPLAY"],
+      "env": {
+        "PEAR_USER_DATA": "{home}/user-data"
+      },
+      "files": {
+        "user-data/config.json": {
+          "plugins": {},
+          "options": {},
+          "window-size": { "width": 1280, "height": 800 },
+          "__internal__": { "migrations": { "version": "4.0.0" } }
+        }
+      }
+    }
+  }
+}

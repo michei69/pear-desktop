@@ -62,6 +62,7 @@ export default defineConfig(({ mode }) => {
   // inline maps so main-process stack traces point at the sources (the dev
   // scripts also pass NODE_OPTIONS=--enable-source-maps).
   const isDev = mode === "development";
+  const sourcemap = isDev ? "inline" : process.env.STROBE_SOURCEMAP === "hidden" ? "hidden" : false;
 
   return {
     main: {
@@ -71,7 +72,7 @@ export default defineConfig(({ mode }) => {
       json: { namedExports: false },
       build: {
         minify: isDev ? false : "oxc",
-        sourcemap: isDev ? "inline" : false,
+        sourcemap,
         rolldownOptions: {
           // Windows-only optional native module; imported dynamically at runtime.
           external: ["@michei69/node-smtc"],
@@ -87,7 +88,7 @@ export default defineConfig(({ mode }) => {
       plugins: [pear(pearOptions)],
       build: {
         minify: !isDev,
-        sourcemap: isDev ? "inline" : false,
+        sourcemap,
         rollupOptions: {
           // The settings window gets a bridge-only preload: it does not need the
           // page runtime's large embedded string.
