@@ -22,4 +22,17 @@ img { -webkit-user-select: none; user-select: none; }
   max-height: calc(100% - (var(--ytmusic-player-page-vertical-padding) * 2));
   max-width: calc(100% - (var(--ytmusic-player-page-vertical-padding) * 2));
 }
+
+/* Stop idle/hidden spinners (especially YTM's active spinner inside the closed
+   visibility:hidden player page) from triggering continuous style recalcs. */
+tp-yt-paper-spinner-lite:not([active]),
+tp-yt-paper-spinner-lite:not([active]) *,
+tp-yt-paper-spinner-lite[hidden],
+tp-yt-paper-spinner-lite[hidden] *,
+tp-yt-paper-spinner-lite[aria-hidden="true"],
+tp-yt-paper-spinner-lite[aria-hidden="true"] *,
+ytmusic-app-layout:not([player-page-open]) ytmusic-player-page tp-yt-paper-spinner-lite,
+ytmusic-app-layout:not([player-page-open]) ytmusic-player-page tp-yt-paper-spinner-lite * {
+  animation: none !important;
+}
 `;
