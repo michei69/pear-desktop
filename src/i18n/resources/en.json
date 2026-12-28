@@ -227,6 +227,9 @@
     "error-page": {
       "message": "Cannot load {{applicationName}}… Internet disconnected?",
       "retry": "Retry"
+    },
+    "plugins": {
+      "needs": "Needs {{plugins}}"
     }
   },
   "plugins": {
@@ -957,7 +960,8 @@
         "saved": "Saved “{{title}}”",
         "show": "Show",
         "downloads": "Downloads",
-        "cannot-export": "Can't save it to the folder: {{error}}"
+        "cannot-export": "Can't save it to the folder: {{error}}",
+        "cannot-open-folder": "Can't open the download folder: {{error}}"
       },
       "labels": {
         "album": "album",
@@ -1167,7 +1171,9 @@
         "band-pass": "Band pass",
         "notch": "Notch",
         "all-pass": "All pass",
-        "type": "Type"
+        "type": "Type",
+        "import-presets": "Import presets",
+        "reset-band-number": "Reset band {{number}}"
       },
       "actions": {
         "open": {
@@ -1249,7 +1255,8 @@
             "stun-fail": "No public address (UDP/STUN blocked)",
             "stun-ok": "Public address found",
             "turn-fail": "Relay unreachable",
-            "turn-ok": "Relay reachable"
+            "turn-ok": "Relay reachable",
+            "unknown": "unknown"
           },
           "nat": {
             "blocked": "UDP or STUN blocked",
@@ -1301,7 +1308,8 @@
         "listen-together-restarting": "The Listen Together server is restarting in {{seconds}} s",
         "listen-together-join-timeout": "the host didn't approve in time",
         "listen-together-join-failed": "Couldn't join the Listen Together room: {{reason}}",
-        "host-peer-failed": "Couldn't start Music Together hosting; the Listen Together room still works"
+        "host-peer-failed": "Couldn't start Music Together hosting; the Listen Together room still works",
+        "listen-together-closed": "Listen Together room closed: {{reason}}"
       },
       "settings": {
         "displayName": {
@@ -1339,7 +1347,9 @@
         "reject": "Reject",
         "offline": "offline",
         "kick": "Remove",
-        "pending-approval": "Waiting for the host of {{code}} to approve you…"
+        "pending-approval": "Waiting for the host of {{code}} to approve you…",
+        "host": "host",
+        "unknown-user": "Someone"
       }
     },
     "navigation": {
@@ -3163,6 +3173,7 @@
       "system-default": "System default",
       "unnamed": "Output {{number}}",
       "refresh": "Refresh devices"
-    }
+    },
+    "plugin-blocked": "Disabled by {{name}}: {{reason}}"
   }
 }
