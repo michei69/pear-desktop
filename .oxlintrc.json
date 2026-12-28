@@ -5,7 +5,6 @@
   },
   "plugins": ["typescript", "import"],
   "jsPlugins": [
-    "eslint-plugin-perfectionist",
     "@stylistic/eslint-plugin",
     {
       "name": "eslint-core-plugin",
@@ -153,15 +152,6 @@
         "children": true
       }
     ],
-    "@stylistic/lines-around-comment": [
-      "error",
-      {
-        "beforeBlockComment": false,
-        "afterBlockComment": false,
-        "beforeLineComment": false,
-        "afterLineComment": false
-      }
-    ],
     "@stylistic/comma-dangle": "off",
     "@stylistic/max-len": "off",
     // oxfmt strips redundant parentheses in arithmetic expressions, so this
@@ -178,9 +168,6 @@
     "@stylistic/quotes": "off",
     "@stylistic/quote-props": "off",
     "@stylistic/semi": ["error", "always"],
-
-    "perfectionist/sort-jsx-props": "off",
-    "perfectionist/sort-imports": "off",
 
     "import/first": "error",
     "import/newline-after-import": "off",

@@ -4,33 +4,25 @@ This page covers selecting, importing and customising themes. To create or modif
 
 ## Where themes live
 
-The themes directory is `<userData>/themes` (`getThemesDir()` in `apps/desktop/src/main/themes.ts`). Open it from **Options ▸ Theme ▸ Open themes folder**, or from the same button in **Settings ▸ Appearance ▸ Theme & colors**.
+The themes directory is `<userData>/themes` (`getThemesDir()` in `apps/desktop/src/main/themes.ts`). Open it from **Settings ▸ Appearance ▸ Theme & colors**.
 
 - Only immediate subdirectories are considered. A theme folder's own subdirectories are not searched for manifests.
 - Theme folders are listed in folder-name order.
 - The folder name is the id used for every stored setting: the selection, preset pick, colour edits and script consent. Renaming a folder makes it a different theme and prunes the old id's state.
-- CSS and JS paths are joined to the folder. Relative paths are the convention, but the reader does not confine them. See [Path resolution](./manifest.md#path-resolution).
+- CSS and JS paths must stay inside the theme folder; paths escaping via `..`, absolute paths, or escaping symlinks are rejected. See [Path resolution](./manifest.md#path-resolution).
 - The host polls the folder every second. New, edited and deleted themes are noticed without restarting the app.
 
 ## Selecting a theme
 
-There are two ways to switch:
-
-- **Settings ▸ Appearance ▸ Theme & colors** shows a dropdown with **No theme** and every valid theme. When the selected theme supports them, the preset picker and colour editor also appear.
-- **Options ▸ Theme** shows a radio list of **No theme** and the same themes, plus a Presets submenu for themes that define presets, the import action and the folder button.
+Open **Settings ▸ Appearance ▸ Theme & colors** to choose **No theme** or any valid theme from the dropdown. When the selected theme supports them, the preset picker and colour editor also appear.
 
 The selection is stored in `options.theme` and applies immediately: the previous theme's sheets are removed and its script is unmounted, then the new theme's CSS and palette are applied and its script is mounted when consented. Choosing **No theme** stores an empty id and removes everything the previous theme added.
 
 Selecting a theme whose script is not allowed for its current hash first shows the consent dialog. Declining leaves the previous selection in place.
 
-The native menu is built from the theme list when the app builds the menu. A hand-made folder found by the poll appears in Settings and in the page right away; in the native menu it appears after the next menu rebuild or restart.
-
 ## Importing CSS files
 
-If you already have a stylesheet, the app can wrap it in a theme folder:
-
-- **Options ▸ Theme ▸ Import custom CSS file** opens a multi-select dialog.
-- The same action exists as a button in **Settings ▸ Appearance ▸ Theme & colors**, which opens the same picker.
+If you already have a stylesheet, the app can wrap it in a theme folder from the import button in **Settings ▸ Appearance ▸ Theme & colors**, which opens a multi-select file picker.
 
 Importing writes a new folder under the themes directory and selects it. The theme id is a slug of the first file's name: lowercased, characters outside ASCII `a-z` and `0-9` collapsed to `-`, leading and trailing hyphens removed, with `-2`, `-3` and so on if the id is taken. A name that produces an empty slug falls back to `theme`. Files are copied as follows:
 
@@ -43,7 +35,7 @@ The generated `theme.json` has a `name` from the first file, the copied `css` li
 
 ## Presets
 
-A theme can ship named alternates of its palette. When the selected theme declares at least one preset, a **Preset** picker appears in the Theme card, and the native menu gains **Options ▸ Theme ▸ Presets ▸ *theme name***.
+A theme can ship named alternates of its palette. When the selected theme declares at least one preset, a **Preset** picker appears in the Theme card.
 
 The picker offers:
 
@@ -111,7 +103,7 @@ Two upgrade paths run at startup:
 
 ## Adding, updating and removing themes
 
-**Adding:** create a folder with a valid `theme.json`. The poll notices it within a second; it appears in Settings and applies when selected. The native menu updates on its next rebuild or at the next start.
+**Adding:** create a folder with a valid `theme.json`. The poll notices it within a second; it appears in Settings and applies when selected.
 
 **Updating:** the poll re-reads the files every second. Edits to the selected theme's CSS, palette, manifest or script apply on the next check. A changed script needs new consent first.
 

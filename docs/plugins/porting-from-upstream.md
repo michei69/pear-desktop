@@ -72,10 +72,10 @@ Upstream's `settings` array had types such as `switch`, `select`, `slider`, `tex
 | `text` | `config.string(default, { placeholder, secret })` |
 | `select` | `config.select(default, options, { label })` |
 | `multiselect` | `config.multi(default, options, { label })` |
-| `orderable` | `config.orderable(default, options, { label })`; users reorder the fixed entries and cannot add or remove them |
+| `orderable` | `config.orderable(default, options, { label, removable })`; users reorder entries, and with `removable: true` can also add or remove them |
 | `action` buttons | `actions` plus `host.commands` |
 | Custom components | Preact in the plugin's own UI, not in the settings card |
-| `visible` conditions | Only `parent`: a sub-setting is indented and disabled while its boolean parent is off, never hidden by another value |
+| `visible` conditions | `parent` indents and disables a sub-setting while its boolean parent is off; `visibleWhen` shows or hides a field based on another field's value |
 | Per-entry switches inside a list (skip-ai-slop's keywords) | A plain `config.list` of strings, which cannot store a per-entry switch; the `4.0.0` migration drops entries that were switched off instead of filtering them |
 | `languageSync` | `config.select(..., { languageSync: true })`; the control gets pear-desktop's **From YouTube** and **To YouTube** buttons |
 | Stored UI state (last volume, shuffled flag, chosen audio track) | A field with `hidden: true`: stored and normalized like any other, not rendered in the settings card |

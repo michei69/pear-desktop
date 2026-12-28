@@ -97,7 +97,7 @@ Please install manually via the provided Web Setup. Alternatively, you can use t
 
 ## Themes
 
-Do you have a CSS theme file already? You can load it from **Options ▸ Visual Tweaks ▸ Theme ▸ Import custom CSS file**.
+Do you have a CSS theme file already? You can import it from **Settings ▸ Appearance ▸ Theme & colors**.
 
 Are you looking for community-made themes for our app? Check out https://github.com/michei69/pear-desktop-themes
 
@@ -122,123 +122,57 @@ Note that this has its own limitations (for example, GUI doesn't work on, at lea
 
 ## Build your own plugins
 
-Using plugins, you can:
+Plugins live as workspace packages under `plugins/<id>/` and are built with `@pear/sdk`. A single file defines both the main-process (`host`) and page-side (`page`) halves, plus optional `style` CSS; the build splits them automatically so Node and Electron imports never reach the page.
 
-- manipulate the app - the `BrowserWindow` from electron is passed to the plugin handler
-- change the front by manipulating the HTML/CSS
-
-You can learn more about plugins by reading [the documentation](docs/plugins/index.md).
+See [the plugin documentation](docs/plugins/index.md) for the full guide.
 
 ### Creating a plugin
 
-Create a folder in `src/plugins/YOUR-PLUGIN-NAME`:
+Scaffold a new plugin workspace:
 
-- `index.ts`: the main file of the plugin
+```bash
+nub scripts/new-plugin.ts my-plugin
+```
+
+This creates `plugins/my-plugin/` with `package.json`, `tsconfig.json`, and `index.ts`:
+
 ```typescript
-import style from './style.css?inline'; // import style as inline
+import { config, definePlugin } from "@pear/sdk";
+import { css } from "@pear/sdk/macros" with { type: "macro" };
 
-import { createPlugin } from '@/utils';
-
-export default createPlugin({
-  name: 'Plugin Label',
-  restartNeeded: true, // if value is true, ytmusic show restart dialog
+export default definePlugin({
+  id: "my-plugin",
+  name: "My plugin",
+  description: "Does something useful.",
   config: {
-    enabled: false,
-  }, // your custom config
-  stylesheets: [style], // your custom style,
-  menu: async ({ getConfig, setConfig }) => {
-    // All *Config methods are wrapped Promise<T>
-    const config = await getConfig();
-    return [
-      {
-        label: 'menu',
-        submenu: [1, 2, 3].map((value) => ({
-          label: `value ${value}`,
-          type: 'radio',
-          checked: config.value === value,
-          click() {
-            setConfig({ value });
-          },
-        })),
-      },
-    ];
+    enabledFlag: config.bool(true, { label: "Enable feature" }),
   },
-  backend: {
-    start({ window, ipc }) {
-      window.maximize();
-
-      // you can communicate with renderer plugin
-      ipc.handle('some-event', () => {
-        return 'hello';
+  style: css`
+    .my-plugin-badge {
+      color: var(--ytmusic-text-primary, #fff);
+    }
+  `,
+  host: {
+    start(ctx) {
+      ctx.addMenuItem({
+        label: ctx.t("plugins.my-plugin.menu.hello", "Say hello"),
+        click: () => ctx.log.info("hello from host"),
       });
     },
-    // it fired when config changed
-    onConfigChange(newConfig) { /* ... */ },
-    // it fired when plugin disabled
-    stop(context) { /* ... */ },
+    commands: {
+      greet() {
+        return "hello";
+      },
+    },
   },
-  renderer: {
-    async start(context) {
-      console.log(await context.ipc.invoke('some-event'));
-    },
-    // Only renderer available hook
-    onPlayerApiReady(api, context) {
-      // set plugin config easily
-      context.setConfig({ myConfig: api.getVolume() });
-    },
-    onConfigChange(newConfig) { /* ... */ },
-    stop(_context) { /* ... */ },
-  },
-  preload: {
-    async start({ getConfig }) {
-      const config = await getConfig();
-    },
-    onConfigChange(newConfig) {},
-    stop(_context) {},
+  page: async (ctx) => {
+    const greeting = await ctx.host.invoke("greet");
+    ctx.log.info(greeting);
   },
 });
 ```
 
-### Common use cases
-
-- injecting custom CSS: create a `style.css` file in the same folder then:
-
-```typescript
-// index.ts
-import style from './style.css?inline'; // import style as inline
-
-import { createPlugin } from '@/utils';
-
-export default createPlugin({
-  name: 'Plugin Label',
-  restartNeeded: true, // if value is true, pear-desktop will show a restart dialog
-  config: {
-    enabled: false,
-  }, // your custom config
-  stylesheets: [style], // your custom style
-  renderer() {} // define renderer hook
-});
-```
-
-- If you want to change the HTML:
-
-```typescript
-import { createPlugin } from '@/utils';
-
-export default createPlugin({
-  name: 'Plugin Label',
-  restartNeeded: true, // if value is true, ytmusic will show the restart dialog
-  config: {
-    enabled: false,
-  }, // your custom config
-  renderer() {
-    console.log('hello from renderer');
-  } // define renderer hook
-});
-```
-
-- communicating between the front and back: can be done using the ipcMain module from electron. See `index.ts` file and
-  example in `sponsorblock` plugin.
+After adding or changing user-facing strings or config labels, run `nub run i18n` to update `src/i18n/resources/en.json`.
 
 ## Build
 

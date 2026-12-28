@@ -73,9 +73,9 @@ A folder with a valid manifest appears in the theme lists. A removed or renamed 
 
 ## Path resolution
 
-CSS and JS paths are joined to the theme folder. They are relative by convention, but the reader does not confine them to the folder, so a manifest can name a path outside it with `..`. The app reads the named paths directly with the filesystem.
+CSS and JS paths are resolved relative to the theme folder and strictly confined inside it. Relative paths using `..`, absolute paths, and symlinks that resolve outside the theme folder are rejected with a warning and skipped.
 
-For normal themes, keep declared CSS and JS files inside the theme folder and use names such as `style.css`, `theme.js` or `css/extra.css`.
+Keep declared CSS and JS files inside the theme folder and use relative names such as `style.css`, `theme.js` or `css/extra.css`.
 
 ## Loading result
 
