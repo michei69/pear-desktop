@@ -215,6 +215,7 @@ export class Together {
   #pendingQueueKeys: string[] = [];
   /** The room's current track and timeline, applied once that track has loaded. */
   #roomWanted: { trackId: string; position: number; playing: boolean; effectiveAt: number | undefined } | undefined;
+  #endedTrack: { id: string; durationMs: number } | undefined;
   /** A change_track load waiting for buffer_complete; play/pause/seek update it meanwhile. */
   #roomBarrier: { trackId: string; revision: number; ready: boolean } | undefined;
   #roomBarrierTimer: ReturnType<typeof setTimeout> | undefined;
@@ -1685,11 +1686,7 @@ export class Together {
       const start = this.#roomIndex + 1;
       const upcoming = upcomingAfter(this.#roomTracks.slice(start), action);
       this.#roomTracks = [...this.#roomTracks.slice(0, start), ...upcoming];
-      const videos = roomQueue(this.#roomTracks);
-      if (!queue.reorderVideoList(videos)) {
-        queue.setVideoList(videos);
-        if (this.#roomIndex >= 0) queue.setIndex(this.#roomIndex);
-      }
+      queue.setRoomQueue(roomQueue(this.#roomTracks), this.#roomIndex);
       return;
     }
     const canonical = upcomingAfter(this.#publishedQueue, action);
@@ -1735,8 +1732,6 @@ export class Together {
         // The server resets every change_track to position 0 and paused, and
         // sends the upcoming queue (which may be empty) when it replaces it.
         const canonical = action.replaceQueue === true || (action.revision ?? 0) > 0;
-        const player = this.#env.player();
-        const already = player?.getVideoData()?.video_id === track.id && this.#roomWanted?.trackId === track.id;
         if (canonical) this.#roomTracks = [track, ...(action.queue ?? [])];
         else if (this.#roomTracks.some((entry) => entry.id === track.id)) {
           this.#roomTracks = this.#roomTracks.map((entry) => (entry.id === track.id ? track : entry));
@@ -1745,10 +1740,8 @@ export class Together {
         }
         this.#rememberRoomPlayback(track.id, action.position ?? 0, false, action.serverTime);
         this.#startRoomBarrier(track.id, action.revision ?? 0);
-        const videos = roomQueue(this.#roomTracks);
-        if (!queue.reorderVideoList(videos)) queue.setVideoList(videos);
         this.#roomIndex = this.#roomTracks.findIndex((entry) => entry.id === track.id);
-        if (!already || queue.selectedIndex !== this.#roomIndex) queue.setIndex(this.#roomIndex);
+        queue.setRoomQueue(roomQueue(this.#roomTracks), this.#roomIndex);
         this.#applyRoomWanted();
         this.#bufferReadyIfLoaded();
         return;
@@ -1808,9 +1801,8 @@ export class Together {
     if (!state.currentTrack || (barrier && barrier.trackId !== state.currentTrack.id)) this.#clearRoomBarrier();
     if (state.currentTrack) this.#rememberRoomPlayback(state.currentTrack.id, state.position, state.isPlaying, state.lastUpdate);
     else this.#roomWanted = undefined;
-    this.queue?.setVideoList(roomQueue(tracks));
+    this.queue?.setRoomQueue(roomQueue(tracks), this.#roomIndex);
     if (state.currentTrack) {
-      this.queue?.setIndex(0);
       if (!this.#roomBarrier) this.#applyRoomWanted();
     } else {
       this.#cancelDrift();
@@ -1832,6 +1824,7 @@ export class Together {
 
   /** Starts a change_track barrier: hold the paused target until buffer_complete. */
   #startRoomBarrier(trackId: string, revision: number) {
+    this.#endedTrack = undefined;
     this.#clearRoomBarrier();
     this.#cancelDrift();
     this.#roomBarrier = { trackId, revision, ready: false };
@@ -1988,6 +1981,13 @@ export class Together {
       return;
     }
     if (wanted.playing) {
+      // The end-of-track sync can still describe the exhausted timeline.
+      // Playing it again immediately fires another ended event.
+      const ended = this.#endedTrack;
+      if (ended?.id === wanted.trackId && ended.durationMs > 0) {
+        if (this.#roomTargetMs(wanted.position, wanted.effectiveAt, true) >= ended.durationMs - DRIFT_SEEK_MS) return;
+      }
+      this.#endedTrack = undefined;
       this.#syncRoomPosition(wanted.position, wanted.effectiveAt, true);
       return;
     }
@@ -2034,13 +2034,13 @@ export class Together {
     const generation = ++this.#lockGeneration;
     this.#guardPlayerApi(player, generation);
     const onVideoData = () => {
+      if (this.#endedTrack && this.#endedTrack.id === this.#roomWanted?.trackId) return;
       this.#applyRoomWanted();
       this.#bufferReadyIfLoaded();
     };
     player.addEventListener("videodatachange", onVideoData);
     // At the end of a track the guest must not replay it locally while the host
     // moves on. Ask for the room state once, then let the host's change_track load.
-    let ended = false;
     const onState = () => {
       if (this.room?.isHost) return;
       if (this.#roomBarrier && !this.#allowPlayer) {
@@ -2048,13 +2048,13 @@ export class Together {
         this.#bufferReadyIfLoaded();
         return;
       }
-      if (player.getPlayerState() === 0) {
-        if (!ended) {
-          ended = true;
-          this.room?.requestSync();
-        }
-      } else {
-        ended = false;
+      const state = player.getPlayerState();
+      const id = this.#roomWanted?.trackId;
+      if (state === 0 && id && id !== this.#endedTrack?.id && player.getVideoData()?.video_id === id) {
+        this.#endedTrack = { id, durationMs: player.getDuration() * 1000 };
+        this.room?.requestSync();
+      } else if (state === PLAYING) {
+        this.#endedTrack = undefined;
       }
     };
     player.addEventListener("onStateChange", onState);
@@ -2164,6 +2164,7 @@ export class Together {
     for (const unlock of this.#controlLock.splice(0)) unlock();
     this.#roomWatch?.();
     this.#roomWatch = undefined;
+    this.#endedTrack = undefined;
     this.#roomWanted = undefined;
     this.#clearRoomBarrier();
     this.#cancelDrift();

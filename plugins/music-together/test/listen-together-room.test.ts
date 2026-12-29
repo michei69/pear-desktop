@@ -272,7 +272,7 @@ describe("ListenTogetherRoom", () => {
     expect(room.roomCode).toBeUndefined();
   });
 
-  test("a rate-limited sync is retried after a second", async () => {
+  test("sync bursts coalesce and a rate limit is retried only once", async () => {
     vi.useFakeTimers();
     const { room, socket } = await connected();
     const joining = room.joinRoom("ABCDEFGH", "Guest");
@@ -280,11 +280,19 @@ describe("ListenTogetherRoom", () => {
     socket.deliver(MESSAGE.JOIN_APPROVED, { roomCode: "ABCDEFGH", userId: "u2", sessionToken: "t2", state: roomState() });
     await joining;
 
-    room.requestSync();
+    const before = socket.sent.length;
+    for (let i = 0; i < 10; i++) room.requestSync();
+    expect(socket.sent).toHaveLength(before + 1);
     expect(socket.last()).toMatchObject({ type: MESSAGE.REQUEST_SYNC });
     socket.deliver(MESSAGE.ERROR, { code: "sync_rate_limited", message: "Retry after 1000 ms" });
     await vi.advanceTimersByTimeAsync(1_100);
     expect(socket.last()).toMatchObject({ type: MESSAGE.REQUEST_SYNC });
+    expect(socket.sent).toHaveLength(before + 2);
+    socket.deliver(MESSAGE.ERROR, { code: "sync_rate_limited", message: "Retry after 1000 ms" });
+    await vi.advanceTimersByTimeAsync(5_000);
+    expect(socket.sent).toHaveLength(before + 2);
+    room.requestSync();
+    expect(socket.sent).toHaveLength(before + 3);
   });
 
   test("guest pings carry the desync canary and drift report", async () => {
@@ -355,7 +363,8 @@ describe("ListenTogetherRoom", () => {
       driftMs: 500,
       stateMismatch: true,
     });
-    expect(socket.last().type).toBe(MESSAGE.REQUEST_SYNC);
+    // The server provides the corrective snapshot with this pong.
+    expect(socket.last().type).toBe(MESSAGE.PING);
     expect(seen.drift).toHaveLength(1);
   });
 

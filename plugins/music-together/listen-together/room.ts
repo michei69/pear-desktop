@@ -171,6 +171,8 @@ export class ListenTogetherRoom {
   #lastPongSequence = 0;
   #outstandingPings = new Map<number, OutstandingPing>();
   #syncRetryTimer: ReturnType<typeof setTimeout> | undefined;
+  #nextSyncAt = 0;
+  #retriedSync = false;
   #clockOffset: number | undefined;
   #clockSamples = 0;
   #bestRoundTrip = Number.POSITIVE_INFINITY;
@@ -230,6 +232,8 @@ export class ListenTogetherRoom {
     this.#capabilities = undefined;
     this.#clockOffset = undefined;
     this.#clockSamples = 0;
+    this.#nextSyncAt = 0;
+    this.#retriedSync = false;
     this.#bestRoundTrip = Number.POSITIVE_INFINITY;
     this.#pingSequence = 0;
     this.#lastPongSequence = 0;
@@ -357,6 +361,13 @@ export class ListenTogetherRoom {
   }
 
   requestSync() {
+    if (this.#syncRetryTimer !== undefined || monotonicNow() < this.#nextSyncAt) return;
+    this.#sendSync(false);
+  }
+
+  #sendSync(retry: boolean) {
+    this.#nextSyncAt = monotonicNow() + SYNC_RETRY_DELAY_MS;
+    this.#retriedSync = retry;
     this.#send(MESSAGE.REQUEST_SYNC, null);
   }
 
@@ -612,6 +623,8 @@ export class ListenTogetherRoom {
         return;
       }
       case MESSAGE.SYNC_STATE: {
+        clearTimeout(this.#syncRetryTimer);
+        this.#syncRetryTimer = undefined;
         this.#emit("sync", payload as SyncStatePayload);
         return;
       }
@@ -634,9 +647,10 @@ export class ListenTogetherRoom {
         for (const sequence of this.#outstandingPings.keys()) {
           if (sequence <= pong.sequence) this.#outstandingPings.delete(sequence);
         }
-        // The first sample calibrates the timeline; ask the host for a fresh snapshot.
-        if ((firstSample || pong.stateMismatch) && !this.#host && this.#room) this.requestSync();
+        // Metroserver pushes SYNC_STATE alongside a mismatch. A second
+        // request here consumes the same rate limit as that correction.
         if (pong.stateMismatch) return;
+        if (firstSample && !this.#host && this.#room) this.requestSync();
         if (pong.driftValid && ping.position) {
           this.#emit("drift", {
             positionMs: ping.position.positionMs,
@@ -690,13 +704,18 @@ export class ListenTogetherRoom {
         const error = payload as PayloadMap["error"];
         const suggestion = this.#takeSuggestionRequest(requestId);
         if (suggestion) this.#emit("suggestionError", { ...suggestion, code: error.code, message: error.message });
-        this.#emit("error", error);
-        // request_sync is throttled to one reply a second; retry instead of failing.
+        // Coalesce rate-limit replies and retry once. A second refusal waits
+        // for the next independent sync trigger instead of polling forever.
         if (error.code === "sync_rate_limited") {
-          clearTimeout(this.#syncRetryTimer);
-          this.#syncRetryTimer = setTimeout(() => this.requestSync(), SYNC_RETRY_DELAY_MS);
+          if (!this.#retriedSync && this.#syncRetryTimer === undefined) {
+            this.#syncRetryTimer = setTimeout(() => {
+              this.#syncRetryTimer = undefined;
+              this.#sendSync(true);
+            }, SYNC_RETRY_DELAY_MS);
+          }
           return;
         }
+        this.#emit("error", error);
         // A rejected ping/playback/buffer_ready is a stale or throttled observation.
         if (requestType && BACKGROUND_REQUEST_TYPES.has(requestType) && error.code !== "queue_too_large") return;
         // A restored/reconnecting session may race the old socket for a moment; retry

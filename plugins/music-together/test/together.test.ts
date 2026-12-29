@@ -1363,8 +1363,9 @@ describe("Listen Together rooms", () => {
     };
     const guest = new Together(environment(new Network(), "guest-id", queue, [], { player, room }));
     await guest.join("ROOM1234");
-    expect(queue.applied.filter((event) => event.type === "SET_INDEX")).toHaveLength(1);
+    expect(queue.applied.some((event) => event.type === "SET_INDEX")).toBe(false);
     await settle();
+    expect(queue.applied.filter((event) => event.type === "SET_INDEX")).toHaveLength(1);
     room.emit("playback", { action: "queue_add", revision: 2, queue: [b, a] }, "host");
     expect(room.guestPlayback?.()?.queue.map((track) => track.id)).toEqual(["a"]);
     await settle();
@@ -1611,6 +1612,15 @@ describe("Listen Together rooms", () => {
 
     player.state = 0;
     player.emit("onStateChange");
+    expect(room.requests).toBe(1);
+    player.state = -1;
+    player.emit("onStateChange");
+    player.emit("videodatachange", "dataloaded");
+    expect(player.state).toBe(-1);
+    player.state = 0;
+    player.emit("onStateChange");
+    room.emit("sync", { ...room.joinState, position: 200_000 });
+    expect(player.state).toBe(0);
     expect(room.requests).toBe(1);
     // YTM's ended-state play attempt is blocked; the host's change decides.
     player.playVideo();

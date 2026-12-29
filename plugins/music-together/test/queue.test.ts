@@ -76,11 +76,38 @@ const createPeer = (initial: string[], ownerId: string, initialOwnerId = ownerId
 
 const mirrorIds = (shared: Queue) => shared.videoList.map((it) => it.videoId);
 
+test("a guest reopens a dismissed player and only selects the replacement queue once", async () => {
+  const { queue, shared } = createPeer([], "guest");
+  const getState = queue.store.getState;
+  queue.store.getState = () => ({ ...getState(), navigation: { playerUiState: "INACTIVE" } });
+  fetchDelay = 100;
+  const tracks = [owner("a"), owner("b")];
+  shared.setRoomQueue(tracks, 0);
+  expect(queue.applied).toContainEqual({ type: "SET_PLAYER_UI_STATE", payload: "MINIPLAYER" });
+  await waitForSync();
+  shared.setRoomQueue(tracks, 0);
+  await waitForSync();
+  expect(requested).toEqual([["a", "b"]]);
+  expect(queue.ids()).toEqual(["a", "b"]);
+  expect(queue.selected()).toBe(0);
+  expect(queue.applied.filter((event) => event.type === "SET_INDEX")).toHaveLength(1);
+});
+
 const collectBroadcasts = (shared: Queue) => {
   const events: { type: string; payload?: { index?: number }; after?: unknown[] }[] = [];
   shared.on((event) => events.push(event as never));
   return events;
 };
+
+test("a guest advances to the next rendered song without fetching the queue again", async () => {
+  const { queue, shared } = createPeer(["a", "b", "c"], "guest");
+  shared.setIndex(0);
+  shared.setRoomQueue([owner("b"), owner("c")], 0);
+  expect(queue.ids()).toEqual(["b", "c"]);
+  expect(queue.selected()).toBe(0);
+  await waitForSync();
+  expect(requested).toEqual([]);
+});
 
 test("a play-next insert keeps the owner mirror on the rendered queue", async () => {
   const host = createPeer(["a", "b", "c"], "host");

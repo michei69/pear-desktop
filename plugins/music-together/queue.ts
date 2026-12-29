@@ -67,6 +67,7 @@ type QueueHeader = { title?: RendererText; subtitle?: RendererText };
 const sourceTitle = (header?: QueueHeader) => rendererText(header?.subtitle) || rendererText(header?.title) || undefined;
 
 interface QueueState {
+  navigation?: { playerUiState?: string };
   queue: { items: QueueItem[]; queueContextParams: string; nextQueueItemId: number; header?: QueueHeader };
 }
 
@@ -298,6 +299,30 @@ export class Queue {
     this.owner = owner;
   }
 
+  /** Select the room's current track in the new list, never in the previous one. */
+  setRoomQueue(videos: VideoData[], index: number) {
+    if (index >= 0 && this.store.getState().navigation?.playerUiState === "INACTIVE") {
+      this.dispatchSession({ type: "SET_PLAYER_UI_STATE", payload: "MINIPLAYER" });
+    }
+    // The usual track transition consumes the first row. The next song is
+    // already rendered; don't wait for another get_queue before loading it.
+    if (index === 0 && videos.length + 1 === this.rawItems.length && hasSameVideoIds(videos, this.currentVideoData().slice(1))) {
+      this.removeVideo(0);
+      this.setIndex(0);
+    }
+    if (this.reorderVideoList(videos)) {
+      if (index >= 0 && this.selectedIndex !== index) this.setIndex(index);
+      return;
+    }
+    // A corrective snapshot can arrive while these same rows are loading.
+    // Restarting the fetch on each snapshot can starve a slow connection.
+    const loading = this.syncTimeout !== undefined || this.syncing;
+    if (!loading || !hasSameVideoIds(videos, this._videoList)) {
+      this.setVideoList(videos);
+    }
+    this.pendingSyncIndex = index >= 0 ? index : undefined;
+  }
+
   /** The rendered queue as owner data, for broadcasting a full queue sync. */
   videoDataFromQueue() {
     return this.currentVideoData();
@@ -351,7 +376,7 @@ export class Queue {
     // An empty host queue means the rendered queue is gone; the store has to
     // follow instead of keeping rows nobody can play.
     if (!videos.length) {
-      if (this.rawItems.length) this.clear();
+      if (this.rawItems.length || this.syncing || this.syncTimeout !== undefined) this.clear();
       return;
     }
 
