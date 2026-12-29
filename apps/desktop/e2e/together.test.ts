@@ -59,6 +59,17 @@ const queueIds = (page: Page) =>
       );
   });
 
+test("hosting shows the PeerJS ID and the public Listen Together room code", async ({ launch }) => {
+  test.setTimeout(90_000);
+  const app = await launch({ plugins: { "music-together": { enabled: true, config: { displayName: "Hosty" } } } });
+  const page = await mainWindow(app);
+  await openPanel(page);
+  await panel(page).getByRole("button", { name: "Music Together Host" }).click();
+  await expect(panel(page).locator("code")).toHaveText([/^[0-9a-f-]{36}$/, /^[A-Z0-9]{8}$/], { timeout: 45_000 });
+  await expect(panel(page).getByRole("button", { name: "Copy invite link" })).toBeVisible();
+  await panel(page).getByRole("button", { name: "Close Music Together" }).click();
+});
+
 test("pear-desktop's Music Together: a guest joins by host id and shares YTM's queue", async ({ launch }) => {
   test.setTimeout(240_000);
   const plugins = (name: string) => ({ "music-together": { enabled: true, config: { displayName: name } } });
@@ -71,7 +82,9 @@ test("pear-desktop's Music Together: a guest joins by host id and shares YTM's q
   // Hosting gives the host id (the raw PeerJS id).
   await openPanel(host);
   await panel(host).getByRole("button", { name: "Music Together Host" }).click();
-  const hostId = panel(host).locator("code.host-id");
+  const hostId = panel(host)
+    .locator("code.host-id")
+    .filter({ hasText: /^[0-9a-f-]{36}$/ });
   await expect(hostId).toBeVisible({ timeout: 30_000 });
   const id = (await hostId.textContent())!;
   expect(id).toMatch(/^[0-9a-f-]{36}$/);

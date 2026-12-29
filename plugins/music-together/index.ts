@@ -1,7 +1,8 @@
 import { definePlugin } from "@pear/sdk";
+import { YTM_ORIGIN } from "@pear/sdk/util";
 import { css } from "@pear/sdk/macros" with { type: "macro" };
 import { clipboard, safeStorage } from "electron";
-import { isAllowedListenTogetherServerUrl, listenTogetherServerUrl } from "./listen-together/server.ts";
+import { DEFAULT_SERVER_URL, isAllowedListenTogetherServerUrl, listenTogetherServerUrl } from "./listen-together/server.ts";
 import { EncryptedRoomSessionStore, type PersistedRoomSession, type SessionCipher } from "./listen-together/session-store.ts";
 import { mountTogether } from "./page/mount.tsx";
 import { schema } from "./schema.ts";
@@ -76,6 +77,17 @@ export default definePlugin({
   host: {
     start(ctx) {
       hostServerUrl = listenTogetherServerUrl(ctx.config.listenTogetherServer);
+      // The public room endpoint accepts native clients but rejects the
+      // embedded player's browser origin. Room authentication uses tokens.
+      ctx.webRequest.onBeforeSendHeaders({ urls: [DEFAULT_SERVER_URL] }, (details, callback) => {
+        const headers = { ...details.requestHeaders };
+        if (details.url !== DEFAULT_SERVER_URL || details.webContentsId !== ctx.window.webContents.id || headers.Origin !== YTM_ORIGIN) {
+          return callback({});
+        }
+        delete headers.Origin;
+        delete headers.Cookie;
+        callback({ requestHeaders: headers });
+      });
     },
     // Turning the opt-in off or changing the server forgets any stored room session at once.
     onConfigChange(config, ctx) {
