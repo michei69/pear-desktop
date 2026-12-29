@@ -1,8 +1,10 @@
-import { crc32 } from "node:zlib";
+import { crc32, gzipSync } from "node:zlib";
 import { describe, expect, test } from "vitest";
 import {
   decodeEnvelope,
+  decodeFrame,
   decodeMessage,
+  encodeFrame,
   encodeMessage,
   MESSAGE,
   PROTOCOL_FEATURES,
@@ -161,4 +163,100 @@ describe("Listen Together protocol", () => {
     expect(() => encodeMessage(MESSAGE.JOIN_APPROVED, bad)).not.toThrow();
     expect(() => decodeMessage(encodeMessage(MESSAGE.JOIN_APPROVED, bad))).toThrow(/does not match/);
   });
+
+  test("malformed protobuf tags and lengths are rejected", () => {
+    const cases = [
+      "00", // field number zero
+      "0a80", // truncated length varint
+      "0880808080808080808002", // overflowing varint
+      "0affffffffffffffffff01", // negative field length
+      "808080801000", // tag above 32 bits
+      "8080808080808080800100", // signed negative tag
+      "0d01", // truncated fixed32
+      "0b", // unsupported wire type
+    ];
+    for (const hex of cases) {
+      const bytes = Uint8Array.from(Buffer.from(hex, "hex"));
+      expect(() => decodeEnvelope(bytes), hex).toThrow();
+      expect(() => decodeFrame(bytes), hex).toThrow();
+    }
+  });
+
+  test("decodeFrame decodes plain frames synchronously and gzip frames asynchronously", async () => {
+    const plain = encodeMessage(MESSAGE.JOIN_ROOM, { roomCode: "ROOM1234", username: "me" }, 7);
+    const decodedPlain = decodeFrame(plain);
+    expect(decodedPlain).not.toBeInstanceOf(Promise);
+    expect(decodedPlain).toEqual({ type: MESSAGE.JOIN_ROOM, payload: { roomCode: "ROOM1234", username: "me" }, requestId: 7 });
+
+    const payload = encodeMessage(MESSAGE.SYNC_STATE, {
+      currentTrack: track("a"),
+      isPlaying: true,
+      position: 10,
+      lastUpdate: 20,
+      queue: Array.from({ length: 200 }, (_, i) => track(`t${i}`)),
+      volume: 0.5,
+      revision: 3,
+      queueTitle: "Mix",
+    });
+    const envelope = decodeEnvelope(payload);
+    const compressed = gzipSync(envelope.payload);
+    expect(compressed.length).toBeLessThan(envelope.payload.length);
+    const frame = compressedFrame(envelope.type, compressed, 9);
+    const pending = decodeFrame(frame);
+    expect(pending).toBeInstanceOf(Promise);
+    const decoded = await pending;
+    expect(decoded.type).toBe(MESSAGE.SYNC_STATE);
+    expect(decoded.requestId).toBe(9);
+    expect(decoded.payload).toMatchObject({ revision: 3, queueTitle: "Mix", volume: 0.5 });
+    expect((decoded.payload as SyncStatePayload).queue).toHaveLength(200);
+    expect(() => decodeMessage(frame)).toThrow(/compressed/);
+  });
+
+  test("decodeFrame rejects corrupt gzip and oversized decompressed payloads", async () => {
+    const corrupt = compressedFrame(MESSAGE.PING, new Uint8Array([1, 2, 3, 4]), 0);
+    await expect(decodeFrame(corrupt)).rejects.toThrow(/Invalid compressed/);
+
+    const truncated = gzipSync(encodeMessage(MESSAGE.PING, { clientTime: 1, sequence: 2 }));
+    await expect(decodeFrame(compressedFrame(MESSAGE.PING, truncated.subarray(0, truncated.length - 4), 0))).rejects.toThrow(
+      /Invalid compressed/,
+    );
+
+    const bomb = gzipSync(new Uint8Array(2 * 1024 * 1024 + 1));
+    await expect(decodeFrame(compressedFrame(MESSAGE.PING, bomb, 0))).rejects.toThrow(/exceeds the size limit/);
+  });
+
+  test("negotiated compression fits a large payload inside the envelope cap and leaves small frames plain", async () => {
+    const action = { action: "sync_queue", queue: [track("x", { title: "x".repeat(270000) })] };
+    expect(() => encodeMessage(MESSAGE.PLAYBACK_ACTION, action)).toThrow(/envelope exceeds/);
+    const frame = await encodeFrame(MESSAGE.PLAYBACK_ACTION, action, 12, true);
+    expect(decodeEnvelope(frame).compressed).toBe(true);
+    expect(await decodeFrame(frame)).toMatchObject({ payload: action, requestId: 12 });
+    expect(encodeFrame(MESSAGE.PING, { sequence: 1, clientTime: 2 }, 13, true)).toBeInstanceOf(Uint8Array);
+  });
 });
+
+function varint(value: number): number[] {
+  const bytes: number[] = [];
+  let remaining = BigInt(value);
+  while (remaining >= 128n) {
+    bytes.push(Number(remaining & 127n) | 128);
+    remaining >>= 7n;
+  }
+  bytes.push(Number(remaining));
+  return bytes;
+}
+
+function bytesField(field: number, value: Uint8Array): number[] {
+  return [...varint(field * 8 + 2), ...varint(value.length), ...value];
+}
+
+function compressedFrame(type: string, payload: Uint8Array, requestId: number): Uint8Array {
+  return Uint8Array.from([
+    ...bytesField(1, new TextEncoder().encode(type)),
+    ...bytesField(2, payload),
+    ...varint(3 * 8),
+    1,
+    ...varint(4 * 8),
+    ...varint(requestId),
+  ]);
+}

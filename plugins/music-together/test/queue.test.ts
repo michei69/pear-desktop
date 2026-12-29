@@ -139,6 +139,17 @@ test("a full sync restores the row \u0059\u006f\u0075\u0054\u0075\u0062\u0065\u0
   expect(guest.queue.selected()).toBe(1);
 });
 
+test("a server reorder cancels an older replacement already fetching its rows", async () => {
+  const { queue, shared } = createPeer(["a", "b"], "host");
+  fetchDelay = 25;
+  shared.setVideoList([owner("a"), owner("b"), owner("c")], false);
+  const pending = shared.syncVideo();
+  await flush();
+  expect(shared.reorderVideoList([owner("a"), owner("b")])).toBe(true);
+  expect(await pending).toBe(false);
+  expect(queue.ids()).toEqual(["a", "b"]);
+});
+
 test("an index sent during a resync is applied once the queue is rebuilt", async () => {
   const guest = createPeer(["a", "b", "c"], "guest", "host");
   guest.shared.injection();

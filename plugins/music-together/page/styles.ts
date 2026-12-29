@@ -446,6 +446,19 @@ export const panelStyles = css`
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .suggestion-meta {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+  }
+  .suggestion-meta small {
+    overflow: hidden;
+    color: var(--faint);
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   .tag {
     padding: 0 7px;
     border-radius: 999px;

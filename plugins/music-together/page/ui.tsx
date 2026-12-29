@@ -150,6 +150,7 @@ function Start({ together, t, account, name, setName, copy, toast }: PanelProps)
 function Connected({ together, t, copy, toast }: PanelProps) {
   const host = together.mode === "host";
   const people = together.participants;
+  const room = together.room;
   return (
     <>
       <div class="status">
@@ -160,6 +161,27 @@ function Connected({ together, t, copy, toast }: PanelProps) {
             : t("plugins.music-together.menu.status.guest", "Connected as Guest")}
         </span>
       </div>
+      {room?.state === "reconnecting" && (
+        <p class="hint" role="status">
+          {t("plugins.music-together.ui.reconnecting", "Reconnecting to Listen Together…")}
+        </p>
+      )}
+      {room?.state === "error" && (
+        <div class="field" role="status">
+          <span>{t("plugins.music-together.ui.room-disconnected", "Listen Together connection lost")}</span>
+          <button
+            type="button"
+            class="button small"
+            onClick={() =>
+              void room.connect().catch(() => {
+                toast(t("plugins.music-together.ui.room-disconnected", "Listen Together connection lost"));
+              })
+            }
+          >
+            {t("plugins.music-together.ui.retry-room", "Reconnect to room")}
+          </button>
+        </div>
+      )}
       {host && (
         <div class="code-card">
           <div class="code-block">
@@ -222,25 +244,91 @@ function Connected({ together, t, copy, toast }: PanelProps) {
           </ul>
         </div>
       )}
-      <div class="field">
-        <span>{t("plugins.music-together.menu.set-permission", "Change Control Permission")}</span>
-        {host ? (
-          <div class="segmented" role="radiogroup">
-            {PERMISSIONS.map((permission) => (
-              <button
-                type="button"
-                role="radio"
-                aria-checked={together.permission === permission}
-                title={together.permissionLabel(permission)}
-                onClick={() => void together.setPermission(permission)}
-              >
-                {t("plugins.music-together.settings.defaultPermission.options." + permission, together.permissionLabel(permission))}
-              </button>
+      {host && together.pendingSuggestions.length > 0 && (
+        <div class="field">
+          <span>{t("plugins.music-together.menu.pending-suggestions", "Pending song suggestions")}</span>
+          <ul class="people">
+            {together.pendingSuggestions.map((suggestion) => {
+              const decision = together.suggestionDecisions[suggestion.id];
+              return (
+                <li key={suggestion.id}>
+                  <span class="suggestion-meta">
+                    <span class="name">{suggestion.trackInfo.title}</span>
+                    <small>
+                      {t("plugins.music-together.ui.suggested-by", "{{name}} · {{artist}}", {
+                        name: suggestion.fromUsername,
+                        artist: suggestion.trackInfo.artist,
+                      })}
+                    </small>
+                  </span>
+                  {decision ? (
+                    <span class="tag">
+                      {decision === "approve"
+                        ? t("plugins.music-together.ui.approving", "approving…")
+                        : t("plugins.music-together.ui.rejecting", "rejecting…")}
+                    </span>
+                  ) : (
+                    <>
+                      <button type="button" class="button small" onClick={() => together.approveSuggestion(suggestion.id)}>
+                        {t("plugins.music-together.ui.approve", "Approve")}
+                      </button>
+                      <button type="button" class="button small" onClick={() => together.rejectSuggestion(suggestion.id)}>
+                        {t("plugins.music-together.ui.reject", "Reject")}
+                      </button>
+                    </>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+      {!host && together.canSuggest && (
+        <p class="hint">{t("plugins.music-together.ui.suggest-hint", "Use a song's menu or the player menu to suggest it to the host.")}</p>
+      )}
+      {!host && together.submittedSuggestions.length > 0 && (
+        <div class="field">
+          <span>{t("plugins.music-together.menu.submitted-suggestions", "Waiting for host review")}</span>
+          <ul class="people">
+            {together.submittedSuggestions.map((suggestion) => (
+              <li key={suggestion.id}>
+                <span class="suggestion-meta">
+                  <span class="name">{suggestion.trackInfo.title}</span>
+                  <small>{suggestion.trackInfo.artist}</small>
+                </span>
+                <span class="tag">{t("plugins.music-together.ui.waiting", "waiting")}</span>
+              </li>
             ))}
-          </div>
-        ) : null}
-        <p class="hint">{together.permissionLabel(together.permission)}</p>
-      </div>
+          </ul>
+        </div>
+      )}
+      {together.connection && (
+        <div class="field">
+          <span>{t("plugins.music-together.menu.peerjs-permissions", "PeerJS guest permissions")}</span>
+          {host ? (
+            <div class="segmented" role="radiogroup">
+              {PERMISSIONS.map((permission) => (
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={together.permission === permission}
+                  title={together.permissionLabel(permission)}
+                  onClick={() => void together.setPermission(permission)}
+                >
+                  {t("plugins.music-together.settings.defaultPermission.options." + permission, together.permissionLabel(permission))}
+                </button>
+              ))}
+            </div>
+          ) : null}
+          {(host || together.connection?.mode === "guest") && <p class="hint">{together.permissionLabel(together.permission)}</p>}
+          <p class="hint">
+            {t(
+              "plugins.music-together.ui.peerjs-permissions-hint",
+              "Applies only to guests who joined with a Host ID (PeerJS). Listen Together room guests follow the host and can suggest songs.",
+            )}
+          </p>
+        </div>
+      )}
       <div class="field">
         <span>{t("plugins.music-together.menu.connected-users", "Connected Users")}</span>
         {people.length === 0 ? (

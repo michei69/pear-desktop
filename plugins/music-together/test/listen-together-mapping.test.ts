@@ -1,13 +1,6 @@
 import { describe, expect, test } from "vitest";
-import {
-  guestEvent,
-  playbackAction,
-  publishableQueue,
-  queueAction,
-  roomQueue,
-  trackInfo,
-  upcomingTracks,
-} from "../listen-together/mapping.ts";
+import { playbackAction, publishableQueue, queueAction, roomQueue, trackInfo, upcomingTracks } from "../listen-together/mapping.ts";
+import { reconcileHostQueue } from "../listen-together/queue.ts";
 
 const current = { videoId: "a", title: "A", artist: "X", durationSeconds: 213, album: "Al", thumbnail: "T" };
 const next = { videoId: "b", title: "B", artist: "Y", durationSeconds: 100 };
@@ -22,10 +15,22 @@ describe("listen together mapping", () => {
     expect(upcomingTracks([current, next], "a")).toEqual([trackInfo(next)]);
     expect(upcomingTracks([current, next], "missing")).toEqual([trackInfo(current), trackInfo(next)]);
     expect(upcomingTracks([], undefined)).toEqual([]);
+    // Duplicate occurrences use the selected row, not the first matching id.
+    const repeated = [current, { ...current }, next];
+    expect(upcomingTracks(repeated, "a", 1)).toEqual([trackInfo(next)]);
+    expect(upcomingTracks(repeated, "a", 0)).toEqual([trackInfo(current), trackInfo(next)]);
+    expect(upcomingTracks(repeated, "a", 2)).toEqual([trackInfo(current), trackInfo(next)]);
   });
 
   test("host publications replace the queue and carry the timeline", () => {
-    expect(queueAction([trackInfo(current)], "Q")).toMatchObject({ action: "sync_queue", queueTitle: "Q" });
+    expect(queueAction([trackInfo(current)], "a", "Q")).toMatchObject({
+      action: "sync_queue",
+      trackId: "a",
+      queueTitle: "Q",
+      queue: [trackInfo(current)],
+    });
+    expect(queueAction([trackInfo(current)])).not.toHaveProperty("trackId");
+    expect(queueAction([trackInfo(current)])).not.toHaveProperty("queueTitle");
     expect(playbackAction(trackInfo(current), 42000, 3, [trackInfo(next)])).toMatchObject({
       action: "change_track",
       trackId: "a",
@@ -45,25 +50,11 @@ describe("listen together mapping", () => {
     expect(publishableQueue(heavy)).toHaveLength(2);
   });
 
-  test("guest actions become the host's own events", () => {
-    expect(guestEvent({ action: "play" }, () => -1)).toEqual({ type: "SYNC_PROGRESS", payload: { state: 1 } });
-    expect(guestEvent({ action: "pause", position: 42000 }, () => -1)).toEqual({
-      type: "SYNC_PROGRESS",
-      payload: { state: 2, progress: 42 },
-    });
-    expect(guestEvent({ action: "seek", position: 42000 }, () => -1)).toEqual({ type: "SYNC_PROGRESS", payload: { progress: 42 } });
-    expect(guestEvent({ action: "change_track", trackId: "a" }, () => 2)).toEqual({ type: "SET_INDEX", payload: { index: 2 } });
-    expect(guestEvent({ action: "change_track", trackId: "x" }, () => -1)).toBeNull();
-    expect(guestEvent({ action: "skip_next" }, () => -1, 2)).toEqual({ type: "SET_INDEX", payload: { index: 3 } });
-    expect(guestEvent({ action: "skip_prev" }, () => -1, 0)).toEqual({ type: "SET_INDEX", payload: { index: 0 } });
-    expect(guestEvent({ action: "queue_add", queue: [trackInfo(next)], insertNext: true }, () => -1, 2)).toEqual({
-      type: "ADD_SONGS",
-      payload: { videoList: [{ videoId: "b", ownerId: "host" }], index: 3 },
-    });
-    expect(guestEvent({ action: "queue_remove", trackId: "b" }, (id) => (id === "b" ? 1 : -1))).toEqual({
-      type: "REMOVE_SONG",
-      payload: { index: 1 },
-    });
-    expect(guestEvent({ action: "queue_clear" }, () => -1)).toEqual({ type: "CLEAR_QUEUE", payload: null });
+  test("remote edits preserve duplicate occurrences, local moves and unpublished rows", () => {
+    const tracks = (ids: string) => ids.split("").map((id) => ({ ...trackInfo(current), id }));
+    const merged = (local: string) => reconcileHostQueue(tracks("aba"), roomQueue(tracks(local)), tracks("bca")).map((row) => row.videoId);
+    expect(merged("abax")).toEqual(["b", "c", "a", "x"]);
+    expect(merged("baax")).toEqual(["b", "c", "a", "x"]);
+    expect(merged("ax")).toEqual(["c", "a", "x"]);
   });
 });

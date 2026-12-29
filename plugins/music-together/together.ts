@@ -8,17 +8,11 @@ import type { Translate } from "@pear/sdk/i18n";
 import type { ConnectionLike } from "./connection.ts";
 import { createIgnoreGate } from "./ignore-gate.ts";
 import { roomCodeFromInput, roomInviteLink } from "./listen-together/invitation.ts";
-import {
-  guestEvent,
-  playbackAction,
-  publishableQueue,
-  queueAction,
-  roomQueue,
-  trackInfo,
-  upcomingTracks,
-} from "./listen-together/mapping.ts";
+import { playbackAction, publishableQueue, queueAction, roomQueue, trackInfo, upcomingTracks } from "./listen-together/mapping.ts";
+import { reconcileHostQueue, upcomingAfter } from "./listen-together/queue.ts";
 import type { PlaybackActionPayload, RoomState, SyncStatePayload, TrackInfo, UserInfo } from "./listen-together/protocol.ts";
-import type { ConnectionState, GuestPlaybackSnapshot, RoomEvents } from "./listen-together/room.ts";
+import type { ConnectionState, GuestPlaybackSnapshot, RoomEvents, SuggestionDecision } from "./listen-together/room.ts";
+import type { PersistedRoomSession, RoomSessionStore } from "./listen-together/session-store.ts";
 import { Queue, type QueueElement } from "./queue.ts";
 import {
   type ConnectionEventMap,
@@ -39,14 +33,18 @@ export interface RoomLike {
   readonly userId: string | undefined;
   readonly isHost: boolean;
   readonly users: UserInfo[];
+  readonly serverFeatures?: readonly string[];
   connect(): Promise<void>;
   createRoom(username: string): Promise<{ roomCode: string; userId: string; sessionToken: string }>;
   joinRoom(roomCode: string, username: string): Promise<RoomState>;
+  resume(sessionToken: string, roomCode?: string): Promise<RoomState>;
   approveJoin(userId: string): void;
   rejectJoin(userId: string, reason?: string): void;
   kickUser(userId: string, reason?: string): void;
   hostPublish(action: PlaybackActionPayload): void;
-  guestAction(action: PlaybackActionPayload): void;
+  suggestTrack(trackInfo: TrackInfo): boolean;
+  approveSuggestion(suggestionId: string): boolean;
+  rejectSuggestion(suggestionId: string, reason?: string): boolean;
   requestSync(): void;
   /** A guest tells the server it loaded the room's track (it then gets a seek/play resync). */
   bufferReady(trackId: string, trackRevision?: number): void;
@@ -62,6 +60,20 @@ type RemotePeer = { peer: string };
 type Dispatch = (action: { type?: string }) => unknown;
 type DispatchHost = { dispatch?: Dispatch };
 type StoreApp = HTMLElement & DispatchHost & { ytmusicReduxBehavior?: { store?: { store?: DispatchHost } } };
+
+/** A guest's song suggestion waiting for the host's decision. */
+export interface PendingSuggestion {
+  id: string;
+  fromUserId: string;
+  fromUsername: string;
+  trackInfo: TrackInfo;
+}
+
+/** A guest's song suggestion sent to the server, waiting for an outcome. */
+export interface SubmittedSuggestion {
+  id: string;
+  trackInfo: TrackInfo;
+}
 
 /** One person in the session, whichever transport they came in on. */
 export interface Participant {
@@ -90,6 +102,18 @@ export interface TogetherEnvironment {
   defaultPermission(): Permission;
   /** Whether a room guest follows the host's volume level. */
   syncHostVolume(): boolean;
+  /** Whether room join requests are approved automatically. Default off. */
+  autoApproveJoins?(): boolean;
+  /** Whether song suggestions are approved automatically. Default off. */
+  autoApproveSuggestions?(): boolean;
+  /** Usernames blocked from joining rooms (case-insensitive). */
+  blockedUsers?(): readonly string[];
+  /** Host-backed secure storage for an opted-in Listen Together room session. */
+  roomSession?: RoomSessionStore;
+  /** The server URL currently configured for new sessions. */
+  roomServerUrl?(): string;
+  /** Whether the user opted into remembering the Listen Together room across restarts. */
+  rememberRoomSession?(): boolean;
   /** Sets the volume through YTM's UI path, so the slider follows. */
   setVolume(volume: number): void;
   log: Pick<Logger, "warn" | "error">;
@@ -97,12 +121,18 @@ export interface TogetherEnvironment {
 
 export type Mode = "disconnected" | "host" | "guest";
 
+/** Metrolist's rejection reasons for the Listen Together protocol. */
+const BLOCKED_BY_HOST = "blocked_by_host";
+const USER_IS_BLOCKED = "user_is_blocked";
+
 /** Seeks closer than this are left alone. */
 const SEEK_TOLERANCE_S = 3;
 /** The player reports progress several times a second; a 1 s cadence is plenty to notice drift. */
 const PROGRESS_INTERVAL_MS = 1000;
 const PLAYING = 1;
 const PAUSED = 2;
+const CUED = 5;
+const readyForPlayback = (state: number) => state === PLAYING || state === PAUSED || state === CUED;
 /** How long hosting or joining waits for PeerJS (signalling server, then the host) before failing. */
 const CONNECT_TIMEOUT_MS = 20_000;
 
@@ -113,6 +143,14 @@ const CONTROLS_QUEUE = 1;
 const CONTROLS_PLAYER = 2;
 /** Metrolist publishes the playing position on a 3 s bucket, not every second. */
 const ROOM_POSITION_BUCKET_MS = 3_000;
+/** A guest that never receives buffer_complete asks for a fresh snapshot after this long. */
+const ROOM_BARRIER_TIMEOUT_MS = 25_000;
+/** Drift under 50 ms is left alone; above 750 ms, or while paused/unsynced, seek instead of nudging. */
+const DRIFT_NONE_MS = 50;
+const DRIFT_SEEK_MS = 750;
+const DRIFT_MAX_SPEED_DELTA = 0.015;
+const DRIFT_MAX_DURATION_MS = 60_000;
+const DRIFT_TICK_MS = 100;
 
 /** Player methods a room guest may not use: the host owns playback. */
 const LOCKED_PLAYER_METHODS = [
@@ -157,6 +195,12 @@ export class Together {
   room: RoomLike | undefined;
   /** Guests waiting for the host's decision in the room. */
   joinRequests: { userId: string; username: string }[] = [];
+  /** Host: song suggestions waiting for a decision. */
+  pendingSuggestions: PendingSuggestion[] = [];
+  /** Guest: song suggestions sent to the host, until the server confirms an outcome. */
+  submittedSuggestions: SubmittedSuggestion[] = [];
+  /** Host: suggestion decisions sent and awaiting the server's acknowledgement. */
+  suggestionDecisions: Record<string, SuggestionDecision> = {};
   /** The room code a join is waiting on for the host's approval, empty otherwise. */
   pendingCode = "";
   queue: Queue | undefined;
@@ -164,10 +208,19 @@ export class Together {
   profiles: Record<string, Profile> = {};
   /** Hosting or joining is under way. */
   connecting = false;
-  /** The room's displayed tracks (current first), for guest actions and rebasing queue updates. */
+  /** Guest queue and the last upcoming queue shared with the server as host. */
   #roomTracks: TrackInfo[] = [];
+  #roomIndex = -1;
+  #publishedQueue: TrackInfo[] = [];
+  #pendingQueueKeys: string[] = [];
   /** The room's current track and timeline, applied once that track has loaded. */
   #roomWanted: { trackId: string; position: number; playing: boolean; effectiveAt: number | undefined } | undefined;
+  /** A change_track load waiting for buffer_complete; play/pause/seek update it meanwhile. */
+  #roomBarrier: { trackId: string; revision: number; ready: boolean } | undefined;
+  #roomBarrierTimer: ReturnType<typeof setTimeout> | undefined;
+  /** A soft drift correction currently nudging playback speed, and its generation. */
+  #driftTimer: ReturnType<typeof setTimeout> | undefined;
+  #driftGeneration = 0;
   /** Patches installed while this window is a room guest. */
   #controlLock: (() => void)[] = [];
   /** The host's queue listener, kept so a promotion/demotion can detach it. */
@@ -179,17 +232,17 @@ export class Together {
   /** Bumped by unlock, so a late resolvePlayerApi() cannot re-lock an ended session. */
   #lockGeneration = 0;
   #roomWatch: (() => void) | undefined;
+  #seekWatch: (() => void) | undefined;
   /** Set around the plugin's own player calls, which must pass the lock. */
   #allowPlayer = 0;
   #lastRoomTrackId: string | undefined;
+  #lastRoomTrackIndex = -1;
   #lastRoomQueueKey = "";
   #lastRoomPositionBucket = -1;
+  #lastRoomPositionMs = -1;
   #lastRoomVolume: number | undefined;
   /** Monotonic host observation counter; the server drops older play/pause/seek actions. */
   #hostSequence = 0;
-  /** The revision of the last room change_track, acknowledged with buffer_ready. */
-  #latestRoomRevision = 0;
-  #bufferReadyKey = "";
   /** The server time of the last host action applied here, for drift correction. */
   #roomLastUpdate = 0;
   /** The newest room revision applied; older relayed actions are stale. */
@@ -204,12 +257,26 @@ export class Together {
   #shareFollowUp = false;
   #rollback: (() => void)[] = [];
   #listeners = new Set<() => void>();
+  /** Members already kicked for being blocked, so member updates do not repeat the kick. */
+  #kickedBlocked = new Set<string>();
+  /** Guest: suggestions not yet confirmed, retried after reconnect when the server supports it. */
+  #outgoingSuggestions = new Map<string, TrackInfo>();
+  /** Host: suggestions being auto-approved, for the confirmation notice after ACK. */
+  #autoApprovingSuggestions = new Map<string, PendingSuggestion>();
+  /** The room session's token is only held in memory while a room is active. */
+  #rememberedSession: PersistedRoomSession | undefined;
+  /** Serializes secure-store writes so a late save cannot overtake an explicit clear. */
+  #sessionWrites: Promise<void> = Promise.resolve();
+  /** Suppresses room events until resume() has installed the guest lock or host sync. */
+  #resuming = false;
+  #lastServerUrl: string | undefined;
   /** Bumped by every host, join and stop: an attempt that sees another number was stopped or superseded. */
   #attempt = 0;
 
   constructor(env: TogetherEnvironment) {
     this.#env = env;
     this.permission = env.defaultPermission();
+    this.#lastServerUrl = env.roomServerUrl?.();
   }
 
   get mode(): Mode {
@@ -237,6 +304,11 @@ export class Together {
 
   get isRoomHost() {
     return this.room?.isHost ?? false;
+  }
+
+  /** Whether this window can suggest tracks to the room's host. */
+  get canSuggest() {
+    return !!this.room?.roomCode && !this.room.isHost;
   }
 
   /** A room join is waiting for the host's decision (no timeout). */
@@ -539,7 +611,7 @@ export class Together {
         if (await this.#refuse(conn)) return;
         queue.clear();
         await connection.broadcast("CLEAR_QUEUE", null);
-        this.#publishRoomQueue();
+        this.#publishRoomQueue(this.#publishRoomStopped());
         break;
       case "SET_INDEX":
         if (await this.#refuse(conn)) return;
@@ -567,7 +639,7 @@ export class Together {
         }
         queue.removeVideo(event.payload.index);
         await connection.broadcast("REMOVE_SONG", event.payload);
-        this.#publishRoomQueue();
+        this.#publishRoomQueue(this.#publishRoomStopped());
         break;
       case "MOVE_SONG":
         if (await this.#refuse(conn)) return;
@@ -614,9 +686,8 @@ export class Together {
         const level = conn ? PERMISSION_LEVEL[this.permission] : HOST_LEVEL;
         if (level >= CONTROLS_PLAYER) {
           this.#applyProgress(event.payload);
-          // The room relays a guest's action to the host only, so the host has
-          // to publish the outcome for the other room guests. A seek uses the
-          // requested position: the player applies it asynchronously.
+          // Relay a permitted PeerJS edit to the room using the requested
+          // position: the player applies it asynchronously.
           if (event.payload?.state !== undefined) this.#publishRoomProgress(event.payload.state, event.payload.progress);
           else if (typeof event.payload?.progress === "number") this.#publishRoomSeek(event.payload.progress);
         }
@@ -679,6 +750,137 @@ export class Together {
     return this.#joinPeer(target);
   }
 
+  /** Restores an opted-in Listen Together room session saved securely on this device. */
+  async resume(): Promise<boolean> {
+    if (!this.#rememberRoomSession() || !this.#env.roomSession) return false;
+    if (this.connection || this.room || this.connecting) return false;
+    const serverUrl = this.#env.roomServerUrl?.();
+    if (!serverUrl) return false;
+    const attempt = this.#attempt;
+    let session: PersistedRoomSession | null;
+    try {
+      session = await this.#env.roomSession.load(serverUrl);
+    } catch (error) {
+      this.#env.log.warn("couldn't load the Listen Together room session", error);
+      return false;
+    }
+    if (attempt !== this.#attempt) return false;
+    if ((this.#env.roomServerUrl?.() ?? serverUrl) !== serverUrl) {
+      this.#clearRoomSession();
+      return false;
+    }
+    if (!session || session.serverUrl !== serverUrl || !this.#rememberRoomSession()) return false;
+    if (this.connection || this.room || this.connecting) return false;
+    return this.#resumeRoom(session);
+  }
+
+  /** Applies a change to the remember-session opt-in or server while connected. */
+  rememberRoomSessionChanged() {
+    const currentServer = this.#env.roomServerUrl?.();
+    const serverChanged = this.#lastServerUrl !== undefined && currentServer !== undefined && this.#lastServerUrl !== currentServer;
+    if (currentServer !== undefined) this.#lastServerUrl = currentServer;
+    if (
+      !this.#rememberRoomSession() ||
+      serverChanged ||
+      (this.#rememberedSession && currentServer !== undefined && this.#rememberedSession.serverUrl !== currentServer)
+    ) {
+      this.#clearRoomSession();
+      return;
+    }
+    if (this.#rememberedSession) this.#persistRememberedSession();
+  }
+
+  async #resumeRoom(session: PersistedRoomSession) {
+    const attempt = this.#begin();
+    let room: RoomLike | undefined;
+    try {
+      room = this.#createRoom();
+      if (!room) return false;
+      this.room = room;
+      this.#rememberedSession = { ...session };
+      this.#emit();
+      const queue = this.#makeQueue();
+      if (!queue) return this.#abandonRoom(room);
+      this.queue = queue;
+      queue.injection();
+      this.#resuming = true;
+      const state = await room.resume(session.sessionToken, session.roomCode);
+      this.#resuming = false;
+      if (attempt !== this.#attempt) return this.#abandonRoom(room);
+      queue.setOwner(this.#profile(room.userId ?? "guest"));
+      queue.initQueue();
+      this.#roomPlaybackRevision = state.revision;
+      this.#roomLastUpdate = Math.max(this.#roomLastUpdate, state.lastUpdate ?? 0);
+      this.#pendingQueueKeys = [];
+      if (room.isHost) {
+        queue.setReorderLocked(false);
+        this.#onRoomReconnected(state);
+        this.applyBlocklist();
+        void this.#hostPeerAfterPromotion(room);
+      } else {
+        queue.setReorderLocked(true);
+        const locked = this.#lockControls();
+        this.#applyRoomSnapshot(state);
+        await locked;
+      }
+      if (attempt !== this.#attempt) return false;
+      this.#emit();
+      return this.room === room;
+    } catch (error) {
+      this.#resuming = false;
+      if (attempt !== this.#attempt) return false;
+      // A terminal server error closed the room and emitted closed, which already
+      // forgot the stored session and toasted the reason.
+      if (!room || this.room !== room) {
+        this.#stop(false, false);
+        return false;
+      }
+      this.#env.log.warn("couldn't restore the Listen Together room", error);
+      return this.#fail(
+        this.#env.t("plugins.music-together.toast.listen-together-restore-failed", "Couldn't restore the Listen Together room"),
+        false,
+        false,
+      );
+    } finally {
+      this.#resuming = false;
+      this.#end(attempt);
+    }
+  }
+
+  #rememberRoomSession() {
+    return !!this.#env.roomSession && (this.#env.rememberRoomSession?.() ?? true);
+  }
+
+  #queueSessionWrite(operation: () => void | Promise<void>) {
+    const run = async () => {
+      try {
+        await operation();
+      } catch (error) {
+        this.#env.log.warn("couldn't update the Listen Together room session", error);
+      }
+    };
+    this.#sessionWrites = this.#sessionWrites.then(run, run);
+  }
+
+  #persistRememberedSession() {
+    const store = this.#env.roomSession;
+    const session = this.#rememberedSession;
+    if (!store || !session || !this.#rememberRoomSession()) return;
+    const currentServer = this.#env.roomServerUrl?.();
+    if (currentServer !== undefined && currentServer !== session.serverUrl) {
+      this.#clearRoomSession();
+      return;
+    }
+    this.#queueSessionWrite(() => store.save({ ...session }));
+  }
+
+  #clearRoomSession() {
+    this.#rememberedSession = undefined;
+    const store = this.#env.roomSession;
+    if (!store) return;
+    this.#queueSessionWrite(() => store.clear());
+  }
+
   /** Joins a Listen Together room by its eight-character code. */
   async #joinRoom(code: string) {
     const attempt = this.#begin();
@@ -711,9 +913,12 @@ export class Together {
       queue.setOwner(this.#profile(room.userId ?? "guest"));
       queue.initQueue();
       // Lock local controls before applying the host's timeline.
-      await this.#lockControls();
+      // The player proxy is guarded synchronously. Apply before awaiting the
+      // secondary API so a relay during that lookup can't overtake the snapshot.
+      const locked = this.#lockControls();
       this.#applyRoomSnapshot(state);
-      return true;
+      await locked;
+      return attempt === this.#attempt && this.room === room;
     } catch (error) {
       // Cancel (or another attempt) stopped the room; that is not a failure.
       if (attempt !== this.#attempt) return false;
@@ -730,7 +935,7 @@ export class Together {
           : this.#env.t("plugins.music-together.toast.join-failed", "Failed to join Music Together"),
       );
     } finally {
-      this.pendingCode = "";
+      if (attempt === this.#attempt) this.pendingCode = "";
       this.#end(attempt);
     }
   }
@@ -753,6 +958,7 @@ export class Together {
         this.#abandonRoom(room);
         return;
       }
+      this.#watchSeeks();
       // The first guest sees the current track and queue; join_approved also carries them.
       this.#publishRoomTrack();
       this.#publishRoomQueue();
@@ -781,27 +987,74 @@ export class Together {
 
   #roomEvents(current: () => RoomLike | undefined): Partial<RoomEvents> {
     return {
-      state: () => this.#emit(),
+      state: (state) => {
+        if (this.room !== current()) return;
+        if (state === "reconnecting") {
+          // Acknowledgements for the old socket cannot arrive. Allow retry.
+          this.suggestionDecisions = {};
+          this.#autoApprovingSuggestions.clear();
+        }
+        this.#emit();
+      },
+      session: (session) => {
+        if (this.room !== current()) return;
+        this.#rememberedSession = {
+          serverUrl: session.serverUrl,
+          roomCode: session.roomCode,
+          sessionToken: session.sessionToken,
+        };
+        this.#persistRememberedSession();
+      },
       // Joins, leaves and disconnects do not touch the room's state: the server
       // already sends the live snapshot in join_approved.
-      members: () => this.#emit(),
+      members: () => {
+        this.#kickBlockedMembers();
+        this.#emit();
+      },
       room: (state) => {
         const room = current();
         if (!room || this.room !== room) return;
+        if (this.#resuming) return;
+        // joinRoom applies the initial snapshot once controls are locked.
+        if (this.pendingCode) return;
+        // A reauthenticated session starts from the server's own baseline.
+        this.#roomPlaybackRevision = state.revision;
+        this.#roomLastUpdate = state.lastUpdate;
+        this.#pendingQueueKeys = [];
         if (!room.isHost) {
-          this.#latestRoomRevision = 0;
+          this.joinRequests = [];
+          this.pendingSuggestions = [];
+          if (this.connection) this.#stopPeerHost();
+          this.queue?.setReorderLocked(true);
+          void this.#lockControls();
+          this.#clearRoomBarrier();
           this.#applyRoomSnapshot(state);
+          this.#resendOutgoingSuggestions();
           return;
         }
         // A reconnect can promote us back from guest; release the guest lock first.
         this.#unlockControls();
         this.queue?.setReorderLocked(false);
         this.#onRoomReconnected(state);
+        this.applyBlocklist();
         // No-op when this window already hosts PeerJS.
         void this.#hostPeerAfterPromotion(room);
       },
       joinRequest: (request) => {
-        if (this.room !== current()) return;
+        const room = current();
+        if (!room?.isHost || this.room !== room) return;
+        if (this.#isBlocked(request.username)) {
+          this.joinRequests = this.joinRequests.filter((entry) => entry.userId !== request.userId);
+          room.rejectJoin(request.userId, USER_IS_BLOCKED);
+          this.#emit();
+          return;
+        }
+        if (this.#env.autoApproveJoins?.() ?? false) {
+          this.joinRequests = this.joinRequests.filter((entry) => entry.userId !== request.userId);
+          room.approveJoin(request.userId);
+          this.#emit();
+          return;
+        }
         this.joinRequests = [...this.joinRequests.filter((entry) => entry.userId !== request.userId), request];
         this.#env.toast(
           this.#env.t("plugins.music-together.toast.join-request", "{{name}} wants to join Listen Together", {
@@ -810,10 +1063,132 @@ export class Together {
         );
         this.#emit();
       },
+      suggestionSubmitted: (suggestion) => {
+        const room = current();
+        if (!room || this.room !== room || room.isHost) return;
+        this.#outgoingSuggestions.delete(suggestion.trackInfo.id);
+        this.submittedSuggestions = [
+          ...this.submittedSuggestions.filter(
+            (entry) => entry.id !== suggestion.suggestionId && entry.trackInfo.id !== suggestion.trackInfo.id,
+          ),
+          { id: suggestion.suggestionId, trackInfo: suggestion.trackInfo },
+        ];
+        this.#env.toast(this.#env.t("plugins.music-together.toast.suggestion-submitted", "Suggestion sent to the host"));
+        this.#emit();
+      },
+      suggestionReceived: (suggestion) => {
+        const room = current();
+        if (!room || this.room !== room || !room.isHost) return;
+        if (this.#isBlocked(suggestion.fromUsername)) {
+          room.rejectSuggestion(suggestion.suggestionId, USER_IS_BLOCKED);
+          return;
+        }
+        const pending: PendingSuggestion = {
+          id: suggestion.suggestionId,
+          fromUserId: suggestion.fromUserId,
+          fromUsername: suggestion.fromUsername,
+          trackInfo: suggestion.trackInfo,
+        };
+        this.pendingSuggestions = [...this.pendingSuggestions.filter((entry) => entry.id !== pending.id), pending];
+        if (this.#env.autoApproveSuggestions?.()) {
+          this.#autoApprovingSuggestions.set(pending.id, pending);
+          if (!this.approveSuggestion(pending.id)) {
+            this.#autoApprovingSuggestions.delete(pending.id);
+            this.#emit();
+          }
+          return;
+        }
+        this.#env.toast(
+          this.#env.t("plugins.music-together.toast.suggestion-received", "{{name}} suggested {{title}}", {
+            name: suggestion.fromUsername,
+            title: suggestion.trackInfo.title,
+          }),
+        );
+        this.#emit();
+      },
+      suggestionApproved: (suggestion) => {
+        const room = current();
+        if (!room || this.room !== room) return;
+        const submitted = this.submittedSuggestions.find((entry) => entry.id === suggestion.suggestionId);
+        if (submitted) {
+          this.#outgoingSuggestions.delete(submitted.trackInfo.id);
+          this.submittedSuggestions = this.submittedSuggestions.filter((entry) => entry.id !== suggestion.suggestionId);
+          this.#env.toast(this.#env.t("plugins.music-together.toast.suggestion-approved", "Your song suggestion was approved"));
+        }
+        this.#outgoingSuggestions.delete(suggestion.trackInfo.id);
+        const auto = this.#autoApprovingSuggestions.get(suggestion.suggestionId);
+        this.#autoApprovingSuggestions.delete(suggestion.suggestionId);
+        this.#finishSuggestion(suggestion.suggestionId);
+        if (auto && room.isHost) {
+          this.#env.toast(this.#env.t("plugins.music-together.toast.suggestion-auto-approved", "Song suggestion auto-approved"));
+        }
+        this.#emit();
+      },
+      suggestionRejected: (suggestion) => {
+        const room = current();
+        if (!room || this.room !== room) return;
+        this.#autoApprovingSuggestions.delete(suggestion.suggestionId);
+        const submitted = this.submittedSuggestions.find((entry) => entry.id === suggestion.suggestionId);
+        if (submitted) {
+          this.#outgoingSuggestions.delete(submitted.trackInfo.id);
+          this.submittedSuggestions = this.submittedSuggestions.filter((entry) => entry.id !== suggestion.suggestionId);
+          this.#env.toast(this.#env.t("plugins.music-together.toast.suggestion-rejected", "Your song suggestion was rejected"));
+        }
+        this.#finishSuggestion(suggestion.suggestionId);
+        this.#emit();
+      },
+      suggestionAck: (ack) => {
+        const room = current();
+        if (!room || this.room !== room) return;
+        const auto = ack.action === "approve" ? this.#autoApprovingSuggestions.get(ack.suggestionId) : undefined;
+        this.#autoApprovingSuggestions.delete(ack.suggestionId);
+        this.#finishSuggestion(ack.suggestionId);
+        if (auto && room.isHost) {
+          this.#env.toast(this.#env.t("plugins.music-together.toast.suggestion-auto-approved", "Song suggestion auto-approved"));
+        }
+        this.#emit();
+      },
+      suggestionError: (failure) => {
+        const room = current();
+        if (!room || this.room !== room) return;
+        if (failure.action === "suggest") {
+          this.#outgoingSuggestions.delete(failure.trackId);
+          if (failure.code === "duplicate_suggestion") {
+            this.#env.toast(this.#env.t("plugins.music-together.toast.suggestion-submitted", "Suggestion sent to the host"));
+          } else {
+            this.#env.toast(
+              this.#env.t("plugins.music-together.toast.suggestion-failed", "Couldn't send song suggestion: {{reason}}", {
+                reason: failure.message || failure.code,
+              }),
+            );
+          }
+          this.#emit();
+          return;
+        }
+        this.#autoApprovingSuggestions.delete(failure.suggestionId);
+        if (failure.code === "suggestion_not_found") {
+          this.#finishSuggestion(failure.suggestionId);
+        } else {
+          if (this.suggestionDecisions[failure.suggestionId]) {
+            const decisions = { ...this.suggestionDecisions };
+            delete decisions[failure.suggestionId];
+            this.suggestionDecisions = decisions;
+          }
+          this.#env.toast(
+            failure.action === "approve"
+              ? this.#env.t("plugins.music-together.toast.suggestion-approve-failed", "Couldn't approve song suggestion: {{reason}}", {
+                  reason: failure.message || failure.code,
+                })
+              : this.#env.t("plugins.music-together.toast.suggestion-reject-failed", "Couldn't reject song suggestion: {{reason}}", {
+                  reason: failure.message || failure.code,
+                }),
+          );
+        }
+        this.#emit();
+      },
       playback: (action, from) => {
         if (this.room !== current()) return;
-        if (from === "guest") void this.#onRoomGuestAction(action);
-        else this.#onRoomPlayback(action);
+        if (from === "host") this.#onRoomPlayback(action);
       },
       sync: (state) => {
         const room = current();
@@ -831,6 +1206,8 @@ export class Together {
       hostChanged: (newHostId, newHostName) => {
         const room = current();
         if (!room || this.room !== room) return;
+        this.joinRequests = [];
+        this.#clearSuggestions();
         if (newHostId !== room.userId) {
           this.#env.toast(
             this.#env.t("plugins.music-together.toast.listen-together-host-changed", "{{name}} is now the Listen Together host", {
@@ -863,6 +1240,13 @@ export class Together {
         );
       },
       error: (error) => this.#env.log.warn("Listen Together room error", error),
+      bufferWait: ({ trackId }) => {
+        if (this.room === current() && this.#roomBarrier?.trackId === trackId) this.#bufferReadyIfLoaded();
+      },
+      bufferComplete: (payload) => {
+        if (this.room !== current()) return;
+        this.#completeRoomBarrier(payload.trackId);
+      },
       drift: (sample) => this.#correctDrift(sample),
       closed: (reason) => {
         if (this.room !== current()) return;
@@ -871,10 +1255,48 @@ export class Together {
             reason,
           }),
         );
-        this.#stopRoom();
-        this.#emit();
+        this.#clearRoomSession();
+        if (this.connection?.mode === "host") {
+          this.#stopRoom();
+          this.#emit();
+        } else this.stop();
       },
     };
+  }
+
+  /** Whether a username is on the host's blocklist. */
+  #isBlocked(username: string): boolean {
+    const name = username.trim().toLowerCase();
+    return !!name && !!this.#env.blockedUsers?.().some((entry) => entry.trim().toLowerCase() === name);
+  }
+
+  /** Applies the blocklist to pending requests and current room members (Metrolist's blockUser). */
+  applyBlocklist() {
+    const room = this.room;
+    if (!room?.isHost) return;
+    for (const entry of this.joinRequests) {
+      if (this.#isBlocked(entry.username)) this.rejectJoin(entry.userId, USER_IS_BLOCKED);
+    }
+    for (const entry of this.pendingSuggestions) {
+      if (this.#isBlocked(entry.fromUsername)) this.rejectSuggestion(entry.id, USER_IS_BLOCKED);
+    }
+    this.#kickBlockedMembers();
+  }
+
+  #kickBlockedMembers() {
+    const room = this.room;
+    if (!room?.isHost) return;
+    const blocked = new Set<string>();
+    for (const member of room.users) {
+      if (member.isHost || member.userId === room.userId || !this.#isBlocked(member.username)) continue;
+      blocked.add(member.userId);
+      if (this.#kickedBlocked.has(member.userId)) continue;
+      this.#kickedBlocked.add(member.userId);
+      room.kickUser(member.userId, BLOCKED_BY_HOST);
+    }
+    for (const id of this.#kickedBlocked) {
+      if (!blocked.has(id)) this.#kickedBlocked.delete(id);
+    }
   }
 
   /** Approves a waiting guest; the server's join_approved carries the live room state. */
@@ -885,36 +1307,101 @@ export class Together {
   }
 
   /** Refuses a waiting guest; it stays out of the room. */
-  rejectJoin(userId: string) {
+  rejectJoin(userId: string, reason?: string) {
     this.joinRequests = this.joinRequests.filter((entry) => entry.userId !== userId);
-    this.room?.rejectJoin(userId);
+    this.room?.rejectJoin(userId, reason);
     this.#emit();
   }
 
   /** Removes a room member (the server also closes its session). */
-  kickUser(userId: string) {
-    this.room?.kickUser(userId);
+  kickUser(userId: string, reason?: string) {
+    this.room?.kickUser(userId, reason);
   }
 
-  #stopRoom() {
+  /** Guest: sends a track suggestion to the host. Repeated taps coalesce until it is confirmed. */
+  suggestTrack(track: TrackInfo): boolean {
+    const room = this.room;
+    if (!room?.roomCode || room.isHost || !track.id) return false;
+    if (this.#outgoingSuggestions.has(track.id)) return true;
+    this.#outgoingSuggestions.set(track.id, track);
+    const retries = room.serverFeatures?.includes("suggestion_ack") ?? false;
+    const sent = room.suggestTrack(track);
+    if (!retries) {
+      this.#outgoingSuggestions.delete(track.id);
+      if (sent) this.#env.toast(this.#env.t("plugins.music-together.toast.suggestion-submitted", "Suggestion sent to the host"));
+    }
+    return sent;
+  }
+
+  /** Host: approves a waiting suggestion. With request ids the row stays until the server ACKs. */
+  approveSuggestion(suggestionId: string): boolean {
+    return this.#decideSuggestion(suggestionId, "approve");
+  }
+
+  /** Host: rejects a waiting suggestion. With request ids the row stays until the server ACKs. */
+  rejectSuggestion(suggestionId: string, reason?: string): boolean {
+    return this.#decideSuggestion(suggestionId, "reject", reason);
+  }
+
+  #decideSuggestion(suggestionId: string, action: SuggestionDecision, reason?: string): boolean {
+    const room = this.room;
+    if (!room?.isHost || !this.pendingSuggestions.some((entry) => entry.id === suggestionId)) return false;
+    if (this.suggestionDecisions[suggestionId]) return false;
+    const waits = room.serverFeatures?.includes("request_id") ?? false;
+    const sent = action === "approve" ? room.approveSuggestion(suggestionId) : room.rejectSuggestion(suggestionId, reason);
+    if (!sent) return false;
+    if (waits) this.suggestionDecisions = { ...this.suggestionDecisions, [suggestionId]: action };
+    else this.#finishSuggestion(suggestionId);
+    this.#emit();
+    return true;
+  }
+
+  #finishSuggestion(suggestionId: string) {
+    this.pendingSuggestions = this.pendingSuggestions.filter((entry) => entry.id !== suggestionId);
+    if (!(suggestionId in this.suggestionDecisions)) return;
+    const decisions = { ...this.suggestionDecisions };
+    delete decisions[suggestionId];
+    this.suggestionDecisions = decisions;
+  }
+
+  #resendOutgoingSuggestions() {
+    const room = this.room;
+    if (!room?.roomCode || room.isHost || !room.serverFeatures?.includes("suggestion_ack")) return;
+    for (const track of this.#outgoingSuggestions.values()) room.suggestTrack(track);
+  }
+
+  #clearSuggestions() {
+    this.pendingSuggestions = [];
+    this.submittedSuggestions = [];
+    this.suggestionDecisions = {};
+    this.#outgoingSuggestions.clear();
+    this.#autoApprovingSuggestions.clear();
+  }
+
+  #stopRoom(leaveRoom = true) {
     const room = this.room;
     this.room = undefined;
     this.queue?.setReorderLocked(false);
     this.#unlockControls();
     this.joinRequests = [];
+    this.#clearSuggestions();
     this.pendingCode = "";
+    this.#kickedBlocked.clear();
     this.#roomTracks = [];
-    this.#roomWanted = undefined;
+    this.#roomIndex = -1;
+    this.#publishedQueue = [];
+    this.#pendingQueueKeys = [];
     this.#lastRoomTrackId = undefined;
+    this.#lastRoomTrackIndex = -1;
     this.#lastRoomQueueKey = "";
     this.#lastRoomPositionBucket = -1;
+    this.#lastRoomPositionMs = -1;
     this.#lastRoomVolume = undefined;
     this.#hostSequence = 0;
-    this.#latestRoomRevision = 0;
-    this.#bufferReadyKey = "";
     this.#roomLastUpdate = 0;
     this.#roomPlaybackRevision = 0;
-    room?.leaveRoom();
+    if (leaveRoom) room?.leaveRoom();
+    else room?.close();
     this.#emit();
   }
 
@@ -949,7 +1436,7 @@ export class Together {
 
   /** The rows after the current one, as Metrolist publishes them. */
   #roomQueueTracks() {
-    return upcomingTracks(this.queue?.trackInfos() ?? [], this.#env.player()?.getVideoData()?.video_id);
+    return upcomingTracks(this.queue?.trackInfos() ?? [], this.#env.player()?.getVideoData()?.video_id, this.queue?.selectedIndex ?? -1);
   }
 
   /** A guest's local timeline, for the drift report and desync canary pings. */
@@ -962,12 +1449,10 @@ export class Together {
     const state = player.getPlayerState();
     return {
       trackId,
-      // The server hashes the canonical upcoming queue, which #roomTracks mirrors
-      // exactly; the rendered YTM queue can lag a debounced sync by a frame.
-      queue: this.#roomTracks.slice(1),
+      queue: this.#roomQueueTracks(),
       isPlaying: state === PLAYING,
       positionMs: Math.max(0, Math.round(player.getCurrentTime() * 1000)),
-      settled: wanted?.trackId === trackId && state !== 3,
+      settled: !!wanted && wanted.trackId === trackId && !this.#roomBarrier && readyForPlayback(state),
     };
   }
 
@@ -976,18 +1461,25 @@ export class Together {
    * every change_track as a new timeline (position 0, paused), so this must not
    * be used to republish an unchanged track.
    */
-  #publishRoomTrack() {
+  #publishRoomTrack(force = false) {
     const room = this.room;
     if (!room?.isHost) return;
     const track = this.#currentTrack();
-    if (!track || track.id === this.#lastRoomTrackId) return;
+    if (!track) return;
+    const index = this.queue?.selectedIndex ?? -1;
+    if (!force && track.id === this.#lastRoomTrackId && index === this.#lastRoomTrackIndex) return;
+    this.#enforceRoomPlaybackRate();
     const position = Math.max(0, Math.round((this.#env.player()?.getCurrentTime() ?? 0) * 1000));
     const queue = publishableQueue(this.#roomQueueTracks());
     this.#lastRoomTrackId = track.id;
+    this.#lastRoomTrackIndex = index;
+    this.#publishedQueue = queue;
     this.#lastRoomQueueKey = queue.map((entry) => entry.id).join("\n");
     this.#lastRoomPositionBucket = Math.floor(position / ROOM_POSITION_BUCKET_MS);
+    this.#lastRoomPositionMs = position;
     // The server owns revisions; a client change_track sends the default 0.
-    room.hostPublish(playbackAction(track, position, 0, queue, room.serverTimeNow()));
+    const queueTitle = this.queue?.sourceTitle;
+    room.hostPublish({ ...playbackAction(track, position, 0, queue, room.serverTimeNow()), ...(queueTitle ? { queueTitle } : {}) });
     // change_track always resets the server to 0/paused; restore the real state
     // immediately instead of waiting for the next player event.
     this.#publishCurrentProgress();
@@ -996,11 +1488,39 @@ export class Together {
   #publishRoomQueue(force = false) {
     const room = this.room;
     if (!room?.isHost) return;
+    this.#enforceRoomPlaybackRate();
     const queue = publishableQueue(this.#roomQueueTracks());
     const key = queue.map((entry) => entry.id).join("\n");
     if (!force && key === this.#lastRoomQueueKey) return;
     this.#lastRoomQueueKey = key;
-    room.hostPublish(queueAction(queue));
+    this.#publishedQueue = queue;
+    this.#pendingQueueKeys.push(key);
+    if (this.#pendingQueueKeys.length > 32) this.#pendingQueueKeys.shift();
+    room.hostPublish(queueAction(queue, this.#lastRoomTrackId, this.queue?.sourceTitle));
+  }
+
+  /** A cleared queue ends the room's last track: pause guests before the empty sync. */
+  #publishRoomStopped(): boolean {
+    const queue = this.queue;
+    if (!queue || queue.videoList.length > 0 || !this.#lastRoomTrackId) return false;
+    const position = Math.max(0, Math.round((this.#env.player()?.getCurrentTime() ?? 0) * 1000));
+    this.#publishPauseAt(this.#lastRoomTrackId, position);
+    this.#lastRoomTrackId = undefined;
+    this.#lastRoomTrackIndex = -1;
+    return true;
+  }
+
+  /** Guests extrapolate at 1x, so the host plays at 1x too. */
+  #enforceRoomPlaybackRate() {
+    if (!this.room?.isHost) return;
+    const player = this.#env.player();
+    if (!player || typeof player.getPlaybackRate !== "function" || Math.abs(player.getPlaybackRate() - 1) <= 0.001) return;
+    this.#allowPlayer += 1;
+    try {
+      player.setPlaybackRate(1);
+    } finally {
+      this.#allowPlayer -= 1;
+    }
   }
 
   #nextHostSequence() {
@@ -1011,9 +1531,12 @@ export class Together {
   #becomeRoomHost() {
     if (!this.room?.isHost) return;
     this.#lastRoomTrackId = undefined;
+    this.#lastRoomTrackIndex = -1;
+    this.#watchSeeks();
     this.#publishRoomTrack();
     this.#publishRoomQueue();
     this.#publishRoomVolume(undefined, true);
+    this.applyBlocklist();
   }
 
   /** Host -> room: after a reconnect, resume without restarting the same track. */
@@ -1024,22 +1547,25 @@ export class Together {
     const track = this.#currentTrack();
     if (track && track.id === state.currentTrack?.id) {
       this.#lastRoomTrackId = track.id;
+      this.#lastRoomTrackIndex = this.queue?.selectedIndex ?? -1;
       // Compare the local queue with the server's snapshot, so a host edit made
       // while disconnected is republished and an identical queue is not.
-      this.#lastRoomQueueKey = publishableQueue(state.queue ?? [])
-        .map((entry) => entry.id)
-        .join("\n");
+      this.#publishedQueue = publishableQueue(state.queue ?? []);
+      this.#lastRoomQueueKey = this.#publishedQueue.map((entry) => entry.id).join("\n");
       this.#publishRoomQueue();
       this.#publishRoomVolume(undefined, true);
       this.#publishCurrentProgress();
       return;
     }
     if (!track && state.currentTrack) {
-      this.#lastRoomTrackId = state.currentTrack.id;
       this.#publishPauseAt(state.currentTrack.id, state.position);
+      this.#lastRoomTrackId = undefined;
+      this.#lastRoomTrackIndex = -1;
+      this.#publishRoomQueue(true);
       return;
     }
     this.#lastRoomTrackId = undefined;
+    this.#lastRoomTrackIndex = -1;
     this.#publishRoomTrack();
     this.#publishRoomQueue();
     this.#publishRoomVolume(undefined, true);
@@ -1056,11 +1582,13 @@ export class Together {
   #publishPauseAt(trackId: string, positionMs: number | undefined) {
     const room = this.room;
     if (!room?.isHost) return;
+    const position = Math.max(0, Math.round(positionMs ?? 0));
+    this.#lastRoomPositionMs = position;
     const capturedAt = room.serverTimeNow();
     room.hostPublish({
       action: "pause",
       trackId,
-      position: Math.max(0, Math.round(positionMs ?? 0)),
+      position,
       hostSequence: this.#nextHostSequence(),
       ...(capturedAt !== undefined ? { capturedAtServerTime: capturedAt } : {}),
     });
@@ -1071,14 +1599,18 @@ export class Together {
     const wanted = this.#roomWanted;
     const player = this.#env.player();
     if (!wanted || !player || player.getVideoData()?.video_id !== wanted.trackId) return;
-    if (this.room?.isHost || sample.capturedAtServerTime < this.#roomLastUpdate) return;
+    if (this.room?.isHost || this.#roomBarrier || !wanted.playing) return;
+    if (sample.capturedAtServerTime <= 0 || sample.capturedAtServerTime < this.#roomLastUpdate) return;
+    const position = Math.max(0, sample.positionMs - sample.driftMs);
     this.#roomWanted = {
       ...wanted,
-      position: Math.max(0, sample.positionMs - sample.driftMs),
+      position,
       playing: true,
       effectiveAt: sample.capturedAtServerTime,
     };
-    this.#applyRoomWanted(true);
+    // Metrolist anchors the corrected timeline at the ping's capture time, so
+    // local corrections made while the pong was in flight are not applied twice.
+    this.#syncRoomPosition(position, sample.capturedAtServerTime, true);
   }
 
   /** Host -> room: play/pause with the position, so late guests land in the right spot. */
@@ -1086,11 +1618,13 @@ export class Together {
     const room = this.room;
     if (!room?.isHost) return;
     const track = this.#currentTrack();
-    if (!track) return;
+    if (!track || track.id !== this.#lastRoomTrackId) return;
+    this.#enforceRoomPlaybackRate();
     const position =
       typeof positionSeconds === "number"
         ? Math.max(0, Math.round(positionSeconds * 1000))
         : Math.max(0, Math.round((this.#env.player()?.getCurrentTime() ?? 0) * 1000));
+    this.#lastRoomPositionMs = position;
     if (state === PLAYING) this.#lastRoomPositionBucket = Math.floor(position / ROOM_POSITION_BUCKET_MS);
     const capturedAt = room.serverTimeNow();
     room.hostPublish({
@@ -1113,62 +1647,90 @@ export class Together {
     room.hostPublish({ action: "set_volume", volume: level });
   }
 
-  /** Host -> room: a seek to the position a guest asked for. */
+  /** Host -> room: a seek to the position the host or a guest asked for. */
   #publishRoomSeek(seconds: number) {
     const room = this.room;
     if (!room?.isHost) return;
     const track = this.#currentTrack();
-    if (!track) return;
+    if (!track || track.id !== this.#lastRoomTrackId || !Number.isFinite(seconds)) return;
+    const position = Math.max(0, Math.round(seconds * 1000));
+    this.#lastRoomPositionMs = position;
     room.hostPublish({
       action: "seek",
       trackId: track.id,
-      position: Math.max(0, Math.round(seconds * 1000)),
+      position,
       hostSequence: this.#nextHostSequence(),
     });
   }
 
-  /** A guest's action from the room, applied by the host through the usual event path. */
-  async #onRoomGuestAction(action: PlaybackActionPayload) {
-    const room = this.room;
+  /** A paused seek moves the player without progress events, so publish only real moves. */
+  #publishRoomSeekIfMoved(seconds: number) {
+    const position = Math.max(0, Math.round(seconds * 1000));
+    if (this.#lastRoomPositionMs >= 0 && Math.abs(position - this.#lastRoomPositionMs) < 50) return;
+    this.#publishRoomSeek(seconds);
+  }
+
+  #olderRoomUpdate(revision = 0, timestamp?: number) {
+    return (
+      revision > 0 &&
+      (revision < this.#roomPlaybackRevision ||
+        (revision === this.#roomPlaybackRevision && timestamp !== undefined && timestamp < this.#roomLastUpdate))
+    );
+  }
+
+  #applyUpcoming(action: PlaybackActionPayload) {
     const queue = this.queue;
-    if (!room?.isHost || !queue) return;
-    if (this.permission === "host-only") {
-      // Nothing changes here; the guest gets the host's queue back instead.
-      this.#publishRoomQueue(true);
+    if (!queue) return;
+    if (!this.room?.isHost) {
+      const start = this.#roomIndex + 1;
+      const upcoming = upcomingAfter(this.#roomTracks.slice(start), action);
+      this.#roomTracks = [...this.#roomTracks.slice(0, start), ...upcoming];
+      const videos = roomQueue(this.#roomTracks);
+      if (!queue.reorderVideoList(videos)) {
+        queue.setVideoList(videos);
+        if (this.#roomIndex >= 0) queue.setIndex(this.#roomIndex);
+      }
       return;
     }
-    if (action.action === "set_volume") {
-      if (typeof action.volume === "number") this.#env.player()?.setVolume(action.volume * 100);
-      return;
+    const canonical = upcomingAfter(this.#publishedQueue, action);
+    const key = canonical.map((track) => track.id).join("\n");
+    if (action.action === "sync_queue" && !action.originUserId) {
+      const echo = this.#pendingQueueKeys.indexOf(key);
+      if (echo >= 0) {
+        this.#pendingQueueKeys.splice(0, echo + 1);
+        return;
+      }
     }
-    const indexOfTrack = (trackId: string | undefined) => queue.videoList.findIndex((video) => video.videoId === trackId);
-    const event = guestEvent(action, indexOfTrack, queue.selectedIndex);
-    if (!event) return;
-    const peer: RemotePeer = { peer: action.originUserId ?? room.userId ?? "room-guest" };
-    this.#gate.hold();
-    try {
-      await this.#onHostEvent(event, peer, () => {});
-    } finally {
-      this.#gate.release();
+    if (action.originUserId && action.originUserId === this.room.userId) return;
+    const local = queue.videoList;
+    const id = this.#env.player()?.getVideoData()?.video_id;
+    const index = id && local[queue.selectedIndex]?.videoId === id ? queue.selectedIndex : local.findIndex((video) => video.videoId === id);
+    const upcoming = reconcileHostQueue(this.#publishedQueue, local.slice(index + 1), canonical);
+    this.#publishedQueue = canonical;
+    this.#lastRoomQueueKey = key;
+    const videoList = [...local.slice(0, index + 1), ...upcoming];
+    if (!queue.reorderVideoList(videoList)) {
+      queue.setVideoList(videoList);
+      if (index >= 0) queue.setIndex(index);
     }
+    if (this.connection?.mode === "host") void this.connection.broadcast("SYNC_QUEUE", { videoList });
   }
 
   /** The host's publication, applied to this guest's queue and player. */
   #onRoomPlayback(action: PlaybackActionPayload) {
-    if (this.room?.isHost) return;
-    // The server increments the room revision per action; a late older relay
-    // must not overwrite a newer timeline.
-    if (action.revision !== undefined && action.revision > 0) {
-      if (action.revision < this.#roomPlaybackRevision) return;
-      this.#roomPlaybackRevision = action.revision;
+    if (this.#olderRoomUpdate(action.revision, action.serverTime)) return;
+    if (action.revision && action.revision > 0) this.#roomPlaybackRevision = action.revision;
+    if (["sync_queue", "queue_add", "queue_remove", "queue_clear"].includes(action.action)) {
+      this.#applyUpcoming(action);
+      return;
     }
+    if (this.room?.isHost) return;
     const queue = this.queue;
     switch (action.action) {
       case "change_track": {
         if (!queue) return;
         const track = action.trackInfo ?? (action.trackId ? this.#roomTracks.find((entry) => entry.id === action.trackId) : undefined);
         if (!track) return;
-        this.#latestRoomRevision = action.revision ?? 0;
         this.#roomLastUpdate = Math.max(this.#roomLastUpdate, action.serverTime ?? 0);
         // The server resets every change_track to position 0 and paused, and
         // sends the upcoming queue (which may be empty) when it replaces it.
@@ -1181,39 +1743,50 @@ export class Together {
         } else {
           this.#roomTracks = [...this.#roomTracks, track];
         }
+        this.#rememberRoomPlayback(track.id, action.position ?? 0, false, action.serverTime);
+        this.#startRoomBarrier(track.id, action.revision ?? 0);
         const videos = roomQueue(this.#roomTracks);
         if (!queue.reorderVideoList(videos)) queue.setVideoList(videos);
-        if (!already) {
-          const index = this.#roomTracks.findIndex((entry) => entry.id === track.id);
-          if (index >= 0) queue.setIndex(index);
-        }
-        this.#rememberRoomPlayback(track.id, action.position ?? 0, false, action.serverTime);
-        this.#applyRoomWanted(true);
+        this.#roomIndex = this.#roomTracks.findIndex((entry) => entry.id === track.id);
+        if (!already || queue.selectedIndex !== this.#roomIndex) queue.setIndex(this.#roomIndex);
+        this.#applyRoomWanted();
         this.#bufferReadyIfLoaded();
         return;
       }
       case "play":
-        this.#roomLastUpdate = Math.max(this.#roomLastUpdate, action.serverTime ?? 0);
-        this.#wantRoomPlayback(action.trackId, action.position, true, false, action.serverTime);
-        return;
       case "pause":
-        this.#roomLastUpdate = Math.max(this.#roomLastUpdate, action.serverTime ?? 0);
-        this.#wantRoomPlayback(action.trackId, action.position, false, false, action.serverTime);
-        return;
       case "seek":
+        if (action.trackId && this.#roomBarrier && action.trackId !== this.#roomBarrier.trackId) return;
         this.#roomLastUpdate = Math.max(this.#roomLastUpdate, action.serverTime ?? 0);
-        this.#wantRoomPlayback(action.trackId, action.position, undefined, true, action.serverTime);
+        this.#rememberRoomPlayback(
+          action.trackId,
+          action.position,
+          action.action === "seek" ? undefined : action.action === "play",
+          action.serverTime,
+        );
+        if (!this.#roomBarrier) this.#applyRoomWanted();
         return;
-      case "sync_queue": {
-        if (!queue) return;
-        const current = this.#roomTracks[0] ? [this.#roomTracks[0]!] : [];
-        this.#roomTracks = [...current, ...(action.queue ?? [])];
-        const videos = roomQueue(this.#roomTracks);
-        // A host reorder is a permutation: apply it with MOVE_ITEM so the
-        // current song is not replaced (and buffered) by a full queue sync.
-        if (queue.reorderVideoList(videos)) return;
-        queue.setVideoList(videos);
-        if (current.length) queue.setIndex(0);
+      case "skip_next":
+      case "skip_prev": {
+        const player = this.#env.player();
+        const wanted = this.#roomWanted;
+        if (!player || !wanted || player.getVideoData()?.video_id !== wanted.trackId) return;
+        this.#clearRoomBarrier();
+        this.#cancelDrift();
+        const next = action.action === "skip_next";
+        const index = this.#roomIndex + (next ? 1 : -1);
+        const track = this.#roomTracks[index];
+        if (track) {
+          this.#roomIndex = index;
+          this.#rememberRoomPlayback(track.id, 0, wanted.playing, action.serverTime);
+        } else this.room?.requestSync();
+        this.#allowPlayer++;
+        try {
+          if (next) player.nextVideo();
+          else player.previousVideo();
+        } finally {
+          this.#allowPlayer--;
+        }
         return;
       }
       case "set_volume":
@@ -1227,38 +1800,73 @@ export class Together {
   #applyRoomSnapshot(state: RoomState | SyncStatePayload) {
     this.#roomLastUpdate = Math.max(this.#roomLastUpdate, state.lastUpdate ?? 0);
     this.#roomPlaybackRevision = Math.max(this.#roomPlaybackRevision, state.revision ?? 0);
-    if (state.currentTrack?.id !== this.#roomWanted?.trackId) this.#latestRoomRevision = 0;
     this.#applyRoomVolume(state.volume);
     const tracks = [...(state.currentTrack ? [state.currentTrack] : []), ...(state.queue ?? [])];
     this.#roomTracks = tracks;
+    this.#roomIndex = state.currentTrack ? 0 : -1;
+    const barrier = this.#roomBarrier;
+    if (!state.currentTrack || (barrier && barrier.trackId !== state.currentTrack.id)) this.#clearRoomBarrier();
     if (state.currentTrack) this.#rememberRoomPlayback(state.currentTrack.id, state.position, state.isPlaying, state.lastUpdate);
     else this.#roomWanted = undefined;
     this.queue?.setVideoList(roomQueue(tracks));
     if (state.currentTrack) {
       this.queue?.setIndex(0);
-      this.#applyRoomWanted(true);
-      this.#bufferReadyIfLoaded();
+      if (!this.#roomBarrier) this.#applyRoomWanted();
     } else {
+      this.#cancelDrift();
       this.#pauseRoomGuest();
     }
   }
 
-  /** Tells the server we loaded the room's track; it answers with a seek/play resync. */
+  /** Only change_track opens a barrier. Metadata alone does not imply readiness. */
   #bufferReadyIfLoaded() {
     const room = this.room;
-    const wanted = this.#roomWanted;
+    const barrier = this.#roomBarrier;
     const player = this.#env.player();
-    if (!room || room.isHost || !wanted || player?.getVideoData()?.video_id !== wanted.trackId) return;
-    const key = `${wanted.trackId}:${this.#latestRoomRevision}`;
-    if (key === this.#bufferReadyKey) return;
-    this.#bufferReadyKey = key;
-    room.bufferReady(wanted.trackId, this.#latestRoomRevision);
+    if (!room || room.isHost || !barrier || barrier.ready || player?.getVideoData()?.video_id !== barrier.trackId) return;
+    if (!readyForPlayback(player.getPlayerState())) return;
+    barrier.ready = true;
+    room.bufferReady(barrier.trackId, barrier.revision);
+    this.#startRoomBarrierTimeout(barrier.trackId);
+  }
+
+  /** Starts a change_track barrier: hold the paused target until buffer_complete. */
+  #startRoomBarrier(trackId: string, revision: number) {
+    this.#clearRoomBarrier();
+    this.#cancelDrift();
+    this.#roomBarrier = { trackId, revision, ready: false };
+    this.#startRoomBarrierTimeout(trackId);
+  }
+
+  #clearRoomBarrier() {
+    if (this.#roomBarrierTimer !== undefined) clearTimeout(this.#roomBarrierTimer);
+    this.#roomBarrierTimer = undefined;
+    this.#roomBarrier = undefined;
+  }
+
+  #startRoomBarrierTimeout(trackId: string) {
+    if (this.#roomBarrierTimer !== undefined) clearTimeout(this.#roomBarrierTimer);
+    this.#roomBarrierTimer = setTimeout(() => {
+      this.#roomBarrierTimer = undefined;
+      const barrier = this.#roomBarrier;
+      if (!barrier || barrier.trackId !== trackId) return;
+      this.#roomBarrier = undefined;
+      this.room?.requestSync();
+    }, ROOM_BARRIER_TIMEOUT_MS);
+  }
+
+  /** buffer_complete: release the barrier and apply its latest timeline. */
+  #completeRoomBarrier(trackId: string) {
+    const barrier = this.#roomBarrier;
+    if (!barrier || barrier.trackId !== trackId || !barrier.ready) return;
+    this.#clearRoomBarrier();
+    this.#applyRoomWanted();
   }
 
   #applyRoomSync(state: SyncStatePayload) {
     // A snapshot older than an action already applied describes a stale timeline.
     const revision = state.revision ?? 0;
-    if (revision > 0 && revision < this.#roomPlaybackRevision) return;
+    if (this.#olderRoomUpdate(revision, state.lastUpdate)) return;
     this.#applyRoomSnapshot(state);
   }
 
@@ -1275,35 +1883,24 @@ export class Together {
     };
   }
 
-  #wantRoomPlayback(
-    trackId: string | undefined,
-    position: number | undefined,
-    playing: boolean | undefined,
-    force = false,
-    effectiveAt?: number,
-  ) {
-    this.#rememberRoomPlayback(trackId, position, playing, effectiveAt);
-    this.#applyRoomWanted(force);
+  /** Extrapolates a room position to now, as Metrolist's positionAt does. */
+  #roomTargetMs(position: number, effectiveAt: number | undefined, playing: boolean) {
+    const now = this.room?.serverTimeNow();
+    const elapsed = playing && effectiveAt !== undefined && now !== undefined ? Math.max(0, now - effectiveAt) : 0;
+    return Math.max(0, position + elapsed);
   }
 
-  /** Applies the remembered timeline once the host's track is the one loaded. */
-  #applyRoomWanted(force = false) {
+  /** Moves the player to a room position and play state through the lock. */
+  #applyPlayerTimeline(positionMs: number, playing: boolean, forceSeek: boolean) {
     const player = this.#env.player();
-    const wanted = this.#roomWanted;
-    if (!player || !wanted) return;
-    if ((player.getVideoData()?.video_id ?? "") !== wanted.trackId) return;
-    // The server's position is anchored at its server_time; extrapolate the
-    // time that passed while the action travelled, as Metrolist's positionAt does.
-    const now = this.room?.serverTimeNow();
-    const elapsed = wanted.playing && wanted.effectiveAt !== undefined && now !== undefined ? Math.max(0, now - wanted.effectiveAt) : 0;
+    if (!player) return;
     const duration = player.getDuration();
-    const target = wanted.position + elapsed;
-    const seconds = Math.max(0, duration > 0 ? Math.min(target, duration * 1000) : target) / 1000;
+    const seconds = Math.max(0, duration > 0 ? Math.min(positionMs, duration * 1000) : positionMs) / 1000;
     this.#allowPlayer += 1;
     this.#gate.hold();
     try {
-      if (Math.abs(seconds - player.getCurrentTime()) > (force ? 0.5 : SEEK_TOLERANCE_S)) player.seekTo(seconds);
-      if (wanted.playing) {
+      if (Math.abs(seconds - player.getCurrentTime()) >= (forceSeek ? DRIFT_NONE_MS / 1000 : SEEK_TOLERANCE_S)) player.seekTo(seconds);
+      if (playing) {
         if (player.getPlayerState() !== PLAYING) player.playVideo();
       } else if (player.getPlayerState() !== PAUSED) {
         player.pauseVideo();
@@ -1314,6 +1911,90 @@ export class Together {
     }
   }
 
+  /** Applies a room timeline using Metrolist's drift policy: seek, nudge speed, or leave alone. */
+  #syncRoomPosition(position: number, effectiveAt: number | undefined, playing: boolean) {
+    const player = this.#env.player();
+    const wanted = this.#roomWanted;
+    if (!player || !wanted) return;
+    if ((player.getVideoData()?.video_id ?? "") !== wanted.trackId) return;
+    const now = this.room?.serverTimeNow();
+    const target = this.#roomTargetMs(position, effectiveAt, playing);
+    const currentMs = Math.max(0, Math.round(player.getCurrentTime() * 1000));
+    const correction = driftCorrection(currentMs, target, playing, effectiveAt !== undefined && now !== undefined);
+    if (correction.kind === "seek") {
+      this.#cancelDrift();
+      this.#applyPlayerTimeline(correction.positionMs, playing, true);
+    } else if (correction.kind === "soft") {
+      this.#applyPlayerTimeline(target, playing, false);
+      this.#startDrift(position, effectiveAt!, correction.speed, correction.durationMs);
+    } else {
+      this.#cancelDrift();
+      this.#applyPlayerTimeline(target, playing, false);
+    }
+  }
+
+  #startDrift(anchor: number, effectiveAt: number, speed: number, durationMs: number) {
+    if (!this.#env.player()) return;
+    const generation = ++this.#driftGeneration;
+    if (this.#driftTimer !== undefined) clearTimeout(this.#driftTimer);
+    this.#setRoomPlaybackRate(speed);
+    const deadline = performance.now() + durationMs;
+    const tick = () => {
+      this.#driftTimer = undefined;
+      if (generation !== this.#driftGeneration) return;
+      const player = this.#env.player();
+      if (!player) return;
+      const drift = this.#roomTargetMs(anchor, effectiveAt, true) - player.getCurrentTime() * 1000;
+      if (Math.abs(drift) < DRIFT_NONE_MS || drift > 0 !== speed > 1 || performance.now() >= deadline) {
+        this.#setRoomPlaybackRate(1);
+        return;
+      }
+      this.#driftTimer = setTimeout(tick, DRIFT_TICK_MS);
+    };
+    this.#driftTimer = setTimeout(tick, DRIFT_TICK_MS);
+  }
+
+  #cancelDrift() {
+    if (this.#driftTimer === undefined) return;
+    clearTimeout(this.#driftTimer);
+    this.#driftTimer = undefined;
+    this.#driftGeneration += 1;
+    this.#setRoomPlaybackRate(1);
+  }
+
+  #setRoomPlaybackRate(rate: number) {
+    const player = this.#env.player();
+    if (!player) return;
+    this.#allowPlayer += 1;
+    try {
+      player.setPlaybackRate(rate);
+    } finally {
+      this.#allowPlayer -= 1;
+    }
+  }
+
+  /** Applies the remembered timeline once the host's track is the one loaded. */
+  #applyRoomWanted() {
+    const player = this.#env.player();
+    const wanted = this.#roomWanted;
+    if (!player || !wanted) return;
+    if ((player.getVideoData()?.video_id ?? "") !== wanted.trackId) return;
+    const barrier = this.#roomBarrier?.trackId === wanted.trackId ? this.#roomBarrier : undefined;
+    if (barrier) {
+      // Hold the barrier's paused target until the server sends buffer_complete.
+      if (!readyForPlayback(player.getPlayerState())) return;
+      if (!barrier.ready) this.#applyPlayerTimeline(this.#roomTargetMs(wanted.position, wanted.effectiveAt, wanted.playing), false, true);
+      else if (player.getPlayerState() === PLAYING) this.#pauseRoomGuest();
+      return;
+    }
+    if (wanted.playing) {
+      this.#syncRoomPosition(wanted.position, wanted.effectiveAt, true);
+      return;
+    }
+    this.#cancelDrift();
+    this.#applyPlayerTimeline(wanted.position, false, true);
+  }
+
   /**
    * Guest: follow the host's volume when the setting is on. A local mute/zero
    * volume wins, as Metrolist's applyHostVolume does.
@@ -1322,7 +2003,7 @@ export class Together {
     if (!this.#env.syncHostVolume() || this.room?.isHost) return;
     if (typeof volume !== "number" || !Number.isFinite(volume)) return;
     const player = this.#env.player();
-    if (!player || player.getVolume() <= 1) return;
+    if (!player || player.getVolume() <= 1 || player.isMuted?.() === true) return;
     const level = Math.max(0, Math.min(100, volume * 100));
     if (Math.abs(player.getVolume() - level) < 1) return;
     this.#allowPlayer += 1;
@@ -1362,6 +2043,11 @@ export class Together {
     let ended = false;
     const onState = () => {
       if (this.room?.isHost) return;
+      if (this.#roomBarrier && !this.#allowPlayer) {
+        this.#applyRoomWanted();
+        this.#bufferReadyIfLoaded();
+        return;
+      }
       if (player.getPlayerState() === 0) {
         if (!ended) {
           ended = true;
@@ -1454,7 +2140,8 @@ export class Together {
             // Pressing play while the host plays (or pause while it pauses) asks
             // for the state already in force; letting it through keeps YTM's UI
             // and its buffering recovery honest without allowing a desync.
-            const sameState = (name === "playVideo" && wanted?.playing) || (name === "pauseVideo" && wanted && !wanted.playing);
+            const sameState =
+              (name === "playVideo" && wanted?.playing && !this.#roomBarrier) || (name === "pauseVideo" && wanted && !wanted.playing);
             const player = this.#env.player();
             if (sameState && player?.getVideoData()?.video_id === wanted.trackId && player.getPlayerState() !== 0) {
               return original.apply(api, args);
@@ -1478,6 +2165,8 @@ export class Together {
     this.#roomWatch?.();
     this.#roomWatch = undefined;
     this.#roomWanted = undefined;
+    this.#clearRoomBarrier();
+    this.#cancelDrift();
     this.#allowPlayer = 0;
   }
 
@@ -1635,8 +2324,9 @@ export class Together {
     );
   }
 
-  /** A guest with full control seeking with YTM's progress bar tells the host. */
+  /** A guest with full control seeking with YTM's progress bar tells the host; a room host tells the room. */
   #watchSeeks() {
+    if (this.#seekWatch) return;
     const progresses = Array.from(
       document.querySelectorAll<HTMLElement & { _update?: (...args: unknown[]) => void }>("tp-yt-paper-progress"),
     ).filter((el) => {
@@ -1646,6 +2336,7 @@ export class Together {
       const slider = el.closest("tp-yt-paper-slider");
       return !slider || slider.id === "progress-bar";
     });
+    const restores: (() => void)[] = [];
     for (const progress of progresses) {
       const original = progress._update;
       if (!original) continue;
@@ -1653,13 +2344,22 @@ export class Together {
         const now = args[0];
         const player = this.#env.player();
         const seeked = typeof now === "number" && !!player && Math.abs(now - player.getCurrentTime()) > SEEK_TOLERANCE_S;
-        if (this.permission === "all" && seeked) {
-          void this.connection?.broadcast("SYNC_PROGRESS", { progress: now, state: player.getPlayerState() });
+        if (typeof now === "number" && seeked) {
+          if (this.room?.isHost) this.#publishRoomSeekIfMoved(now);
+          else if (this.connection?.mode === "guest" && this.permission === "all") {
+            void this.connection.broadcast("SYNC_PROGRESS", { progress: now, state: player?.getPlayerState() });
+          }
         }
         original.call(progress, ...args);
       };
-      this.#rollback.push(() => (progress._update = original));
+      restores.push(() => (progress._update = original));
     }
+    if (!restores.length) return;
+    this.#seekWatch = () => {
+      this.#seekWatch = undefined;
+      for (const restore of restores.splice(0)) restore();
+    };
+    this.#rollback.push(this.#seekWatch);
   }
 
   /**
@@ -1684,11 +2384,19 @@ export class Together {
         void this.connection.broadcast("SYNC_PROGRESS", { state });
       }
     };
-    // Paused playback reports progress too, but nothing needs syncing then.
+    // Paused playback reports progress too when the host seeks: publish a seek.
     const onProgress = (seconds: number) => {
       if (this.#gate.active) return;
       if (this.connection?.mode !== "host" && !this.room?.isHost) return;
-      if (player.getPlayerState() !== PLAYING) return;
+      const state = player.getPlayerState();
+      if (state !== PLAYING) {
+        if (state === PAUSED && this.room?.isHost) {
+          this.#enforceRoomPlaybackRate();
+          this.#publishRoomSeekIfMoved(seconds);
+        }
+        return;
+      }
+      this.#enforceRoomPlaybackRate();
       const now = Date.now();
       if (now - this.#lastProgressAt < PROGRESS_INTERVAL_MS) return;
       this.#lastProgressAt = now;
@@ -1720,7 +2428,7 @@ export class Together {
         if (index !== undefined) void connection.broadcast("SYNC_PROGRESS", { index });
       }
       if (this.room?.isHost) {
-        this.#publishRoomTrack();
+        this.#publishRoomTrack(name === "dataloaded");
         this.#publishRoomQueue();
       }
       this.#shareFollowUp = name === "dataloaded";
@@ -1735,11 +2443,15 @@ export class Together {
     player.addEventListener("onVideoProgress", onProgress);
     player.addEventListener("videodatachange", onVideoData);
     player.addEventListener("onVolumeChange", onVolume);
+    const onRate = () => this.#enforceRoomPlaybackRate();
+    player.addEventListener("onPlaybackRateChange", onRate);
+    if (this.room?.isHost) this.#watchSeeks();
     this.#rollback.push(() => {
       player.removeEventListener("onStateChange", onState);
       player.removeEventListener("onVideoProgress", onProgress);
       player.removeEventListener("videodatachange", onVideoData);
       player.removeEventListener("onVolumeChange", onVolume);
+      player.removeEventListener("onPlaybackRateChange", onRate);
     });
   }
 
@@ -1762,14 +2474,31 @@ export class Together {
     }
   }
 
+  /** Explicitly leaves the session and forgets any remembered room token. */
   stop() {
+    this.#stop(true, true);
+  }
+
+  /** Stops locally without leaving the room, so an opted-in session can resume after a restart. */
+  detach() {
+    const currentServer = this.#env.roomServerUrl?.();
+    const saved = this.#rememberedSession;
+    const clear = !this.#rememberRoomSession() || (!!saved && currentServer !== undefined && saved.serverUrl !== currentServer);
+    // A transient restore failure leaves no live session, but its saved
+    // token should survive shutdown for the next launch.
+    this.#stop(clear || !saved, clear);
+  }
+
+  #stop(leaveRoom: boolean, clearSession: boolean) {
     this.#attempt++;
     this.connecting = false;
     this.#promotionToken += 1;
     this.#promotionRunning = false;
     this.#hostAttached = undefined;
     this.#hostListener = undefined;
-    this.#stopRoom();
+    this.#stopRoom(leaveRoom);
+    if (clearSession) this.#clearRoomSession();
+    else this.#rememberedSession = undefined;
     const connection = this.connection;
     this.connection = undefined;
     // Even "disconnected": a host or join still waiting for PeerJS has a Peer that would keep reconnecting.
@@ -1787,11 +2516,26 @@ export class Together {
     this.#emit();
   }
 
-  #fail(message: string) {
+  #fail(message: string, leaveRoom = true, clearSession = true) {
     this.#env.toast(message);
-    this.stop();
+    this.#stop(leaveRoom, clearSession);
     return false;
   }
+}
+
+/** Metrolist's drift correction policy for a guest following a room timeline. */
+function driftCorrection(
+  currentPositionMs: number,
+  targetPositionMs: number,
+  playing: boolean,
+  clockSynchronized: boolean,
+): { kind: "none" } | { kind: "seek"; positionMs: number } | { kind: "soft"; speed: number; durationMs: number } {
+  const drift = targetPositionMs - currentPositionMs;
+  if (Math.abs(drift) < DRIFT_NONE_MS) return { kind: "none" };
+  if (!playing || !clockSynchronized || Math.abs(drift) > DRIFT_SEEK_MS) return { kind: "seek", positionMs: targetPositionMs };
+  const speedDelta = Math.max(-DRIFT_MAX_SPEED_DELTA, Math.min(DRIFT_MAX_SPEED_DELTA, drift / 20_000));
+  const durationMs = Math.min(DRIFT_MAX_DURATION_MS, Math.abs(drift) / Math.max(Math.abs(speedDelta), 0.001));
+  return { kind: "soft", speed: 1 + speedDelta, durationMs };
 }
 
 /** The video id a load/cue call asks for, from an id, a spec object or a URL. */

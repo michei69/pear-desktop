@@ -19,6 +19,7 @@ export const {
   net,
   Notification,
   protocol,
+  safeStorage,
   screen,
   session,
   shell,

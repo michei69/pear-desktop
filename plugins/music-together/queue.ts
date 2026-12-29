@@ -63,8 +63,11 @@ export interface StoreEvent {
 
 type QueuePayload = { items?: QueueItem[]; index?: number; fromIndex?: number; toIndex?: number } | undefined;
 
+type QueueHeader = { title?: RendererText; subtitle?: RendererText };
+const sourceTitle = (header?: QueueHeader) => rendererText(header?.subtitle) || rendererText(header?.title) || undefined;
+
 interface QueueState {
-  queue: { items: QueueItem[]; queueContextParams: string; nextQueueItemId: number };
+  queue: { items: QueueItem[]; queueContextParams: string; nextQueueItemId: number; header?: QueueHeader };
 }
 
 interface Store {
@@ -264,9 +267,12 @@ export class Queue {
   /** The queue's drag-and-drop handlers while a guest may not reorder. */
   private reorderPatches: (() => void)[] = [];
   private reorderEventCleanup: (() => void) | undefined;
+  /** Capture the source before the session replaces the visible queue header. */
+  sourceTitle: string | undefined;
 
   constructor(options: QueueOptions) {
     this.queue = options.queue;
+    this.sourceTitle = sourceTitle(this.store.getState().queue.header);
     this.getProfile = options.getProfile;
     this.t = options.t;
     this.log = options.log;
@@ -458,6 +464,7 @@ export class Queue {
   }
 
   clear() {
+    this.sourceTitle = undefined;
     // A queued or in-flight sync belongs to the queue being cleared: never let it
     // repopulate the new one.
     this.generation += 1;
@@ -556,8 +563,9 @@ export class Queue {
         order.splice(to, 0, moved);
       }
     }
-    this._videoList = videos;
-    this.syncQueueOwner();
+    // This order supersedes any queued or in-flight full replacement.
+    // setVideoList's same-rows path also invalidates its pending selection.
+    this.setVideoList(videos);
     return true;
   }
 
@@ -598,6 +606,7 @@ export class Queue {
         this.broadcast({ type: "SYNC_PROGRESS", payload: { index: event.payload as number } });
         return false;
       case "SET_HEADER":
+        this.sourceTitle = sourceTitle(event.payload as QueueHeader | undefined);
         event.payload = this.headerPayload();
         return true;
       case "ADD_STEERING_CHIPS":

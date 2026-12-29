@@ -35,6 +35,17 @@ The plugins are grouped by category — **Playback**, **Audio**, **Interface**, 
 
 Only plugins for the current platform are listed. A plugin enabled by default is on in a fresh profile; you can still turn it off. The native menu also has a top-level **Plugins** menu with an enable/disable checkbox per plugin.
 
+## Music Together
+
+Start a session from the Music Together button in YTM. The host can share two kinds of invitation:
+
+- **Host ID** connects another Pear user over PeerJS. The host chooses whether these guests can listen only, edit the queue or control playback.
+- **Listen Together room code or invite link** connects Pear and Metrolist users through the configured server. The host controls playback. Open a song's menu and choose **Suggest to host** to request a queue addition. The host reviews requests in the Music Together panel. Approved songs also reach guests connected by host ID.
+
+If the room server is unavailable, the host ID still works. Room hosts can enable automatic approval separately for joins and suggestions. Both options start off. The blocklist matches display names without regard to case; a name can be changed or shared by multiple people.
+
+**Remember Listen Together room** is optional. It lets Pear try to resume a room on the same server after restart, while the server session is still valid. This requires secure storage on the device. Disconnecting explicitly clears the saved session. PeerJS host IDs are temporary.
+
 ## Settings fields
 
 Fields come from the plugin's schema and can be:
@@ -65,6 +76,7 @@ Settings live in `<userData>/config.json`. Plugin state is under `plugins.<id>`,
 - Missing keys use the plugin's defaults. Removing a key restores its default; removing a whole plugin entry resets the plugin to its defaults.
 - Values are validated on load. An invalid value falls back to its default instead of crashing the app.
 - Credentials such as scrobbler tokens, API keys and the API server's secret and authorized clients are stored as plain text in this file. Treat it as sensitive and keep it out of bug reports. The About section's debug copy lists versions, platform and enabled plugin names, not tokens.
+- The optional **Remember Listen Together room** session in Music Together is stored separately under `<userData>/music-together/`, encrypted with Electron's `safeStorage` and bound to the configured server URL. It is never written to `config.json` or page storage, is cleared when you disconnect or are removed from the room, and is not saved where secure storage is unavailable.
 - Back up the file before editing it by hand. A broken file is kept as `config.json.damaged-<timestamp>` and the app starts from defaults, but recovering the old values by hand is easier with a backup.
 
 ## Restarting and reloading

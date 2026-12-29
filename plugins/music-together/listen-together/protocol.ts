@@ -3,7 +3,7 @@
 // (which its JVM protobuf generation is tested against). The server speaks
 // binary WebSocket frames; see room.ts for the session.
 
-const MAX_ENVELOPE_BYTES = 256 * 1024;
+export const MAX_ENVELOPE_BYTES = 256 * 1024;
 const MAX_PAYLOAD_BYTES = 2 * 1024 * 1024;
 const MAX_FIELDS = 16_384;
 
@@ -313,7 +313,7 @@ class Fields {
       const tag = varint();
       const wire = tag & 7;
       const field = Math.floor(tag / 8);
-      if (field === 0) throw new Error("invalid protobuf field tag");
+      if (tag < 1 || tag > 0xffffffff || field === 0) throw new Error("invalid protobuf field tag");
       let raw: RawField;
       if (wire === 0) raw = { wire, number: varint(), bytes: EMPTY };
       else if (wire === 1) {
@@ -322,7 +322,7 @@ class Fields {
         index += 8;
       } else if (wire === 2) {
         const length = varint();
-        if (length > data.length - index) throw new Error("invalid protobuf field length");
+        if (length < 0 || length > data.length - index) throw new Error("invalid protobuf field length");
         raw = { wire, number: 0, bytes: data.subarray(index, index + length) };
         index += length;
       } else if (wire === 5) {
@@ -899,11 +899,35 @@ export function validateRoomResponse(roomCode: string, userId: string, state: Ro
 
 /** One outgoing envelope: the payloadless messages omit field 2. */
 export function encodeMessage<K extends MessageType>(type: K, payload: PayloadMap[K], requestId = 0): Uint8Array {
+  return encodeEnvelope(type, payloadBytes(type, payload), requestId, false);
+}
+
+function payloadBytes(type: MessageType, payload: unknown) {
   const bytes = payload == null ? EMPTY : encodePayload(type, payload);
   if (bytes.length > MAX_PAYLOAD_BYTES) throw new Error("Listen Together payload exceeds the size limit");
+  return bytes;
+}
+
+export function encodeFrame<K extends MessageType>(type: K, payload: PayloadMap[K], requestId: number, gzip: boolean) {
+  const bytes = payloadBytes(type, payload);
+  if (gzip && bytes.length > 100 && typeof CompressionStream !== "undefined") {
+    const stream = new Blob([new Uint8Array(bytes)]).stream().pipeThrough(new CompressionStream("gzip"));
+    return new Response(stream)
+      .arrayBuffer()
+      .then((compressed) =>
+        compressed.byteLength < bytes.length
+          ? encodeEnvelope(type, new Uint8Array(compressed), requestId, true)
+          : encodeEnvelope(type, bytes, requestId, false),
+      );
+  }
+  return encodeEnvelope(type, bytes, requestId, false);
+}
+
+function encodeEnvelope(type: MessageType, bytes: Uint8Array, requestId: number, compressed: boolean) {
   const writer = new Writer();
   writer.string(1, type);
   if (bytes.length) writer.nested(2, bytes);
+  writer.bool(3, compressed);
   writer.long(4, requestId);
   const envelope = writer.finish();
   if (envelope.length > MAX_ENVELOPE_BYTES) throw new Error("Listen Together envelope exceeds the size limit");
@@ -921,10 +945,51 @@ export function decodeEnvelope(data: Uint8Array): Envelope {
   return { type, payload, compressed: fields.bool(3), requestId: fields.long(4) };
 }
 
-export function decodeMessage(data: Uint8Array): { type: MessageType; payload: unknown; requestId: number } {
-  const envelope = decodeEnvelope(data);
-  if (envelope.compressed) throw new Error("compressed Listen Together payloads are not enabled for this client");
+function decodedEnvelope(envelope: Envelope): { type: MessageType; payload: unknown; requestId: number } {
   return { type: envelope.type, payload: decodePayload(envelope.type, envelope.payload), requestId: envelope.requestId };
 }
 
-export const listenTogetherCodec = { encode: encodeMessage, decode: decodeMessage, decodeEnvelope };
+export function decodeMessage(data: Uint8Array): { type: MessageType; payload: unknown; requestId: number } {
+  const envelope = decodeEnvelope(data);
+  if (envelope.compressed) throw new Error("use decodeFrame for compressed Listen Together payloads");
+  return decodedEnvelope(envelope);
+}
+
+async function decompressPayload(data: Uint8Array, limit: number): Promise<Uint8Array> {
+  const source = new Blob([new Uint8Array(data)]).stream();
+  const reader = source.pipeThrough(new DecompressionStream("gzip")).getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read().catch((cause: unknown) => {
+      throw new Error("Invalid compressed Listen Together payload", { cause });
+    });
+    if (done) break;
+    total += value.byteLength;
+    if (total > limit) {
+      await reader.cancel();
+      throw new Error("Compressed Listen Together payload exceeds the size limit");
+    }
+    chunks.push(value);
+  }
+  if (chunks.length === 1) return chunks[0]!;
+  const output = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    output.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return output;
+}
+
+/**
+ * Decodes any incoming frame: plain envelopes synchronously, gzip payloads
+ * asynchronously through the browser's bounded DecompressionStream.
+ */
+export function decodeFrame(bytes: Uint8Array): ReturnType<typeof decodeMessage> | Promise<ReturnType<typeof decodeMessage>> {
+  const envelope = decodeEnvelope(bytes);
+  if (!envelope.compressed) return decodedEnvelope(envelope);
+  return decompressPayload(envelope.payload, MAX_PAYLOAD_BYTES).then((payload) => decodedEnvelope({ ...envelope, payload }));
+}
+
+export const listenTogetherCodec = { encode: encodeMessage, decode: decodeMessage, decodeFrame, decodeEnvelope };

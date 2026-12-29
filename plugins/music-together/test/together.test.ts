@@ -4,8 +4,9 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import type { ConnectionLike, ConnectionListener, ConnectionMode } from "../connection.ts";
 import { accountFromMenu } from "../account.ts";
 import { Queue } from "../queue.ts";
-import type { PlaybackActionPayload, RoomState, UserInfo } from "../listen-together/protocol.ts";
-import type { ConnectionState, RoomEvents } from "../listen-together/room.ts";
+import type { PlaybackActionPayload, RoomState, TrackInfo, UserInfo } from "../listen-together/protocol.ts";
+import type { ConnectionState, GuestPlaybackSnapshot, RoomEvents } from "../listen-together/room.ts";
+import type { PersistedRoomSession, RoomSessionStore } from "../listen-together/session-store.ts";
 import { Together, type RoomLike, type TogetherEnvironment } from "../together.ts";
 import type { ConnectionEventMap, ConnectionEventUnion, Permission } from "../types.ts";
 import { fakeQueue } from "./queue-fake.ts";
@@ -98,6 +99,7 @@ class FakePlayer {
     this.state = 2;
   }
   volume = 50;
+  muted = false;
   duration = 200;
   loaded: string[] = [];
   nextCalls = 0;
@@ -129,6 +131,9 @@ class FakePlayer {
   setPlaybackRate(rate: number) {
     this.rate = rate;
   }
+  getPlaybackRate() {
+    return this.rate;
+  }
   setShuffle() {
     this.shuffled = true;
   }
@@ -155,6 +160,15 @@ class FakePlayer {
   setVolume(volume: number) {
     this.volume = volume;
   }
+  isMuted() {
+    return this.muted;
+  }
+  mute() {
+    this.muted = true;
+  }
+  unMute() {
+    this.muted = false;
+  }
   asApi() {
     return this as unknown as YTPlayerApi;
   }
@@ -169,14 +183,27 @@ class FakeRoom implements RoomLike {
   users: UserInfo[] = [];
   events: Partial<RoomEvents> = {};
   published: PlaybackActionPayload[] = [];
-  actions: PlaybackActionPayload[] = [];
+  guestPlayback: (() => GuestPlaybackSnapshot | undefined) | undefined;
   approved: string[] = [];
   rejected: string[] = [];
+  rejectedReasons: (string | undefined)[] = [];
   kicked: string[] = [];
+  kickedReasons: (string | undefined)[] = [];
+  suggested: TrackInfo[] = [];
+  approvedSuggestions: string[] = [];
+  rejectedSuggestions: string[] = [];
+  rejectedSuggestionReasons: (string | undefined)[] = [];
+  serverFeatures: string[] = [];
   buffered: { trackId: string; trackRevision?: number }[] = [];
   requests = 0;
   left = false;
+  closed = false;
+  serverUrl = "wss://test.invalid/ws";
   joinState: RoomState | undefined;
+  resumeState: RoomState | undefined;
+  resumeIsHost: boolean | undefined;
+  resumeFailure: Error | undefined;
+  resumedWith: { sessionToken: string; roomCode: string | undefined } | undefined;
 
   async connect() {
     this.state = "connected";
@@ -188,6 +215,13 @@ class FakeRoom implements RoomLike {
     this.userId = "room-host";
     this.users = [{ userId: this.userId, username, isHost: true, isConnected: true }];
     this.events.members?.(this.users);
+    this.events.session?.({
+      serverUrl: this.serverUrl,
+      roomCode: this.roomCode,
+      userId: this.userId,
+      sessionToken: "token",
+      isHost: true,
+    });
     return { roomCode: this.roomCode, userId: this.userId, sessionToken: "token" };
   }
 
@@ -211,6 +245,43 @@ class FakeRoom implements RoomLike {
       revision: 0,
     };
     this.users = state.users;
+    this.events.session?.({
+      serverUrl: this.serverUrl,
+      roomCode: code,
+      userId: this.userId,
+      sessionToken: "token",
+      isHost: false,
+    });
+    this.events.room?.(state);
+    this.events.members?.(this.users);
+    return state;
+  }
+
+  async resume(sessionToken: string, roomCode?: string) {
+    this.resumedWith = { sessionToken, roomCode };
+    if (this.resumeFailure) throw this.resumeFailure;
+    this.roomCode = roomCode ?? "ROOM1234";
+    this.isHost = this.resumeIsHost ?? false;
+    this.userId = this.isHost ? "room-host" : "room-guest";
+    const state = this.resumeState ?? {
+      roomCode: this.roomCode,
+      hostId: this.isHost ? this.userId : "room-host",
+      users: this.isHost
+        ? [{ userId: this.userId, username: "host-id", isHost: true, isConnected: true }]
+        : [
+            { userId: "room-host", username: "Host", isHost: true, isConnected: true },
+            { userId: this.userId, username: "guest-id", isHost: false, isConnected: true },
+          ],
+      isPlaying: false,
+      position: 0,
+      lastUpdate: 0,
+      volume: 1,
+      queue: [],
+      revision: 1,
+    };
+    this.users = state.users;
+    this.state = "connected";
+    this.events.room?.(state);
     this.events.members?.(this.users);
     return state;
   }
@@ -219,20 +290,34 @@ class FakeRoom implements RoomLike {
     this.approved.push(userId);
   }
 
-  rejectJoin(userId: string) {
+  rejectJoin(userId: string, reason?: string) {
     this.rejected.push(userId);
+    this.rejectedReasons.push(reason);
   }
 
-  kickUser(userId: string) {
+  kickUser(userId: string, reason?: string) {
     this.kicked.push(userId);
+    this.kickedReasons.push(reason);
+  }
+
+  suggestTrack(trackInfo: TrackInfo) {
+    this.suggested.push(trackInfo);
+    return true;
+  }
+
+  approveSuggestion(suggestionId: string) {
+    this.approvedSuggestions.push(suggestionId);
+    return true;
+  }
+
+  rejectSuggestion(suggestionId: string, reason?: string) {
+    this.rejectedSuggestions.push(suggestionId);
+    this.rejectedSuggestionReasons.push(reason);
+    return true;
   }
 
   hostPublish(action: PlaybackActionPayload) {
     this.published.push(action);
-  }
-
-  guestAction(action: PlaybackActionPayload) {
-    this.actions.push(action);
   }
 
   requestSync() {
@@ -254,7 +339,8 @@ class FakeRoom implements RoomLike {
   }
 
   close() {
-    this.left = true;
+    this.closed = true;
+    this.state = "disconnected";
   }
 
   emit<K extends keyof RoomEvents>(kind: K, ...args: Parameters<RoomEvents[K]>) {
@@ -312,14 +398,26 @@ function environment(
   id: string,
   queue: ReturnType<typeof fakeQueue>,
   toasts: string[],
-  options: { player?: FakePlayer; permission?: Permission; room?: FakeRoom; syncHostVolume?: boolean } = {},
+  options: {
+    player?: FakePlayer;
+    permission?: Permission;
+    room?: FakeRoom;
+    syncHostVolume?: boolean;
+    autoApproveJoins?: boolean;
+    autoApproveSuggestions?: boolean;
+    blockedUsers?: string[];
+    roomSession?: RoomSessionStore;
+    roomServerUrl?: string;
+    rememberRoomSession?: boolean;
+  } = {},
 ): TogetherEnvironment {
   return {
     createConnection: () => new FakeConnection(id, network),
     ...(options.room
       ? {
-          createRoom: (events) => {
+          createRoom: (events, guestPlayback) => {
             options.room!.events = events;
+            options.room!.guestPlayback = guestPlayback;
             return options.room!;
           },
         }
@@ -332,6 +430,12 @@ function environment(
     name: () => id,
     defaultPermission: () => options.permission ?? "playlist",
     syncHostVolume: () => options.syncHostVolume ?? true,
+    autoApproveJoins: () => options.autoApproveJoins ?? false,
+    autoApproveSuggestions: () => options.autoApproveSuggestions ?? false,
+    blockedUsers: () => options.blockedUsers ?? [],
+    ...(options.roomSession ? { roomSession: options.roomSession } : {}),
+    roomServerUrl: () => options.roomServerUrl ?? "wss://test.invalid/ws",
+    ...(options.rememberRoomSession !== undefined ? { rememberRoomSession: () => options.rememberRoomSession! } : {}),
     setVolume: (volume) => options.player?.setVolume(volume),
     log: { warn() {}, error() {} },
   };
@@ -760,6 +864,102 @@ describe("Listen Together rooms", () => {
     host.stop();
   });
 
+  test("auto-approve joins approves guests, but blocked usernames are rejected", async () => {
+    const room = new FakeRoom();
+    const host = new Together(
+      environment(new Network(), "host-id", fakeQueue(["a"], 0), [], {
+        room,
+        autoApproveJoins: true,
+        blockedUsers: ["Blocked Guest"],
+      }),
+    );
+    await host.host();
+    await settle();
+
+    room.emit("joinRequest", { userId: "guest-1", username: "Guest One" });
+    expect(room.approved).toEqual(["guest-1"]);
+    expect(host.joinRequests).toEqual([]);
+
+    // Matching is case-insensitive and ignores surrounding spaces; blocking wins over auto-approve.
+    room.emit("joinRequest", { userId: "guest-2", username: "  blocked guest " });
+    expect(room.rejected).toEqual(["guest-2"]);
+    expect(room.rejectedReasons).toEqual(["user_is_blocked"]);
+    expect(room.approved).toEqual(["guest-1"]);
+    expect(host.joinRequests).toEqual([]);
+    host.stop();
+
+    // Off by default: a blocked request is still rejected, others wait for approval.
+    const pendingRoom = new FakeRoom();
+    const pending = new Together(
+      environment(new Network(), "host-id", fakeQueue(["a"], 0), [], { room: pendingRoom, blockedUsers: ["Bad"] }),
+    );
+    await pending.host();
+    await settle();
+    pendingRoom.emit("joinRequest", { userId: "guest-3", username: "BAD" });
+    pendingRoom.emit("joinRequest", { userId: "guest-4", username: "Okay" });
+    expect(pendingRoom.rejected).toEqual(["guest-3"]);
+    expect(pendingRoom.rejectedReasons).toEqual(["user_is_blocked"]);
+    expect(pendingRoom.approved).toEqual([]);
+    expect(pending.joinRequests).toEqual([{ userId: "guest-4", username: "Okay" }]);
+    pending.stop();
+  });
+
+  test("blocklist kicks matching members with blocked_by_host and drops pending requests", async () => {
+    const blocked = ["Guest One"];
+    const room = new FakeRoom();
+    const host = new Together(environment(new Network(), "host-id", fakeQueue(["a"], 0), [], { room, blockedUsers: blocked }));
+    await host.host();
+    await settle();
+
+    room.users = [
+      ...room.users,
+      { userId: "guest-1", username: "guest one", isHost: false, isConnected: true },
+      { userId: "guest-2", username: "Guest Two", isHost: false, isConnected: true },
+    ];
+    room.emit("members", room.users);
+    expect(room.kicked).toEqual(["guest-1"]);
+    expect(room.kickedReasons).toEqual(["blocked_by_host"]);
+
+    // A later member update does not kick the same user twice.
+    room.emit("members", room.users);
+    expect(room.kicked).toEqual(["guest-1"]);
+
+    room.emit("joinRequest", { userId: "guest-3", username: "Other" });
+    expect(host.joinRequests).toHaveLength(1);
+    blocked.push("Other");
+    room.users = [...room.users, { userId: "guest-4", username: "other", isHost: false, isConnected: true }];
+    host.applyBlocklist();
+    expect(host.joinRequests).toEqual([]);
+    expect(room.rejected).toEqual(["guest-3"]);
+    expect(room.rejectedReasons).toEqual(["user_is_blocked"]);
+    expect(room.kicked).toEqual(["guest-1", "guest-4"]);
+    expect(room.kickedReasons).toEqual(["blocked_by_host", "blocked_by_host"]);
+    host.stop();
+  });
+
+  test("blocked suggestions are rejected even with automatic approval on", async () => {
+    const room = new FakeRoom();
+    const host = new Together(
+      environment(new Network(), "host-id", fakeQueue(["a"], 0), [], {
+        room,
+        autoApproveSuggestions: true,
+        blockedUsers: ["Blocked Guest"],
+      }),
+    );
+    await host.host();
+    await settle();
+    room.emit("suggestionReceived", {
+      suggestionId: "blocked",
+      fromUserId: "guest-1",
+      fromUsername: " blocked guest ",
+      trackInfo: { id: "c", title: "C", artist: "Z", duration: 123 },
+    });
+    expect(room.approvedSuggestions).toEqual([]);
+    expect(room.rejectedSuggestions).toEqual(["blocked"]);
+    expect(host.pendingSuggestions).toEqual([]);
+    host.stop();
+  });
+
   test("a member joining or leaving does not reset the room's timeline", async () => {
     const room = new FakeRoom();
     const host = new Together(environment(new Network(), "host-id", fakeQueue(["a", "b"], 0), [], { room }));
@@ -828,6 +1028,211 @@ describe("Listen Together rooms", () => {
     await settle();
     // The server reported the guest 500 ms ahead of the room; apply the correction.
     expect(player.time).toBe(45.5);
+    guest.stop();
+  });
+
+  test("a change_track barrier waits for buffer_complete and keeps later host actions", async () => {
+    const player = new FakePlayer();
+    const room = new FakeRoom();
+    room.joinState = {
+      roomCode: "ROOM1234",
+      hostId: "room-host",
+      users: [],
+      currentTrack: { id: "a", title: "A", artist: "X", duration: 200000 },
+      isPlaying: true,
+      position: 1000,
+      lastUpdate: 0,
+      volume: 1,
+      queue: [],
+      revision: 1,
+    };
+    const guest = new Together(environment(new Network(), "guest-id", fakeQueue(), [], { player, room }));
+    await guest.join("ROOM1234");
+    await settle();
+    const buffered = room.buffered.length;
+
+    room.emit(
+      "playback",
+      {
+        action: "change_track",
+        trackId: "c",
+        trackInfo: { id: "c", title: "C", artist: "Z", duration: 180000 },
+        revision: 2,
+        replaceQueue: true,
+        queue: [],
+      },
+      "host",
+    );
+    // The server waits for buffer_ready before it sends buffer_complete.
+    expect(room.buffered).toHaveLength(buffered);
+    player.video.video_id = "c";
+    player.state = 3;
+    player.emit("videodatachange", "dataloaded");
+    room.emit("bufferWait", { trackId: "c", waitingFor: ["room-guest"] });
+    expect(room.buffered).toEqual([]);
+    player.state = 1;
+    player.emit("onStateChange");
+    player.emit("videodatachange", "dataloaded");
+    await settle();
+    expect(room.buffered).toEqual([{ trackId: "c", trackRevision: 2 }]);
+    expect(player.state).toBe(2);
+    expect(player.time).toBe(0);
+
+    // Host actions during the barrier update its target without touching the player.
+    room.emit("playback", { action: "play", trackId: "c", position: 5000, serverTime: 10 }, "host");
+    room.emit("playback", { action: "seek", trackId: "c", position: 12000, serverTime: 20 }, "host");
+    room.emit("playback", { action: "pause", trackId: "c", position: 12000, serverTime: 30 }, "host");
+    expect(player.state).toBe(2);
+    expect(player.time).toBe(0);
+
+    // Completion for another track is ignored; the matching one applies the latest timeline.
+    room.emit("bufferComplete", { trackId: "other" });
+    expect(player.state).toBe(2);
+    expect(player.time).toBe(0);
+    room.emit("bufferComplete", { trackId: "c" });
+    await settle();
+    expect(player.state).toBe(2);
+    expect(player.time).toBe(12);
+
+    // A same-track restart while already loaded re-acknowledges and waits again.
+    room.emit(
+      "playback",
+      {
+        action: "change_track",
+        trackId: "c",
+        trackInfo: { id: "c", title: "C", artist: "Z", duration: 180000 },
+        position: 1000,
+        revision: 3,
+        replaceQueue: true,
+        queue: [],
+      },
+      "host",
+    );
+    expect(room.buffered).toContainEqual({ trackId: "c", trackRevision: 3 });
+    expect(player.state).toBe(2);
+    expect(player.time).toBe(1);
+    room.emit("playback", { action: "play", trackId: "c", position: 1000, serverTime: 50 }, "host");
+    player.playVideo();
+    expect(player.state).toBe(2);
+    room.emit("bufferComplete", { trackId: "c" });
+    await settle();
+    expect(player.state).toBe(1);
+    expect(player.time).toBe(1);
+    guest.stop();
+  });
+
+  test("an unanswered barrier times out, asks for a snapshot and stops holding playback", async () => {
+    const player = new FakePlayer();
+    const room = new FakeRoom();
+    room.joinState = {
+      roomCode: "ROOM1234",
+      hostId: "room-host",
+      users: [],
+      currentTrack: { id: "a", title: "A", artist: "X", duration: 200000 },
+      isPlaying: false,
+      position: 0,
+      lastUpdate: 0,
+      volume: 1,
+      queue: [],
+      revision: 1,
+    };
+    const guest = new Together(environment(new Network(), "guest-id", fakeQueue(), [], { player, room }));
+    await guest.join("ROOM1234");
+    await settle();
+
+    vi.useFakeTimers();
+    try {
+      room.emit(
+        "playback",
+        {
+          action: "change_track",
+          trackId: "c",
+          trackInfo: { id: "c", title: "C", artist: "Z", duration: 180000 },
+          revision: 2,
+          replaceQueue: true,
+          queue: [],
+        },
+        "host",
+      );
+      player.video.video_id = "c";
+      player.emit("videodatachange", "dataloaded");
+      expect(room.buffered).toContainEqual({ trackId: "c", trackRevision: 2 });
+      expect(room.requests).toBe(0);
+
+      vi.advanceTimersByTime(25_000);
+      expect(room.requests).toBe(1);
+
+      room.emit("playback", { action: "play", trackId: "c", position: 7000, serverTime: 10 }, "host");
+      expect(player.state).toBe(1);
+      expect(player.time).toBe(7);
+    } finally {
+      vi.useRealTimers();
+      guest.stop();
+    }
+  });
+
+  test("a small drift report nudges playback speed instead of seeking", async () => {
+    const player = new FakePlayer();
+    const room = new FakeRoom();
+    room.now = 1000;
+    room.joinState = {
+      roomCode: "ROOM1234",
+      hostId: "room-host",
+      users: [],
+      currentTrack: { id: "a", title: "A", artist: "X", duration: 200000 },
+      isPlaying: true,
+      position: 10000,
+      lastUpdate: 1000,
+      volume: 1,
+      queue: [],
+      revision: 1,
+    };
+    const guest = new Together(environment(new Network(), "guest-id", fakeQueue(), [], { player, room }));
+    await guest.join("ROOM1234");
+    await settle();
+    expect(player.time).toBe(10);
+
+    // The guest is 200 ms behind: speed up slightly rather than jump.
+    room.emit("drift", { positionMs: 10000, capturedAtServerTime: 1000, driftMs: -200 });
+    expect(player.time).toBe(10);
+    expect(player.rate).toBeCloseTo(1.01, 4);
+
+    // Pausing cancels the soft correction and restores the normal rate.
+    room.emit("playback", { action: "pause", trackId: "a", position: 10000, serverTime: 1000 }, "host");
+    expect(player.rate).toBe(1);
+    guest.stop();
+  });
+
+  test("a muted guest stays muted when the host changes volume", async () => {
+    const player = new FakePlayer();
+    player.volume = 50;
+    player.muted = true;
+    const room = new FakeRoom();
+    room.joinState = {
+      roomCode: "ROOM1234",
+      hostId: "room-host",
+      users: [],
+      currentTrack: { id: "a", title: "A", artist: "X", duration: 200000 },
+      isPlaying: false,
+      position: 0,
+      lastUpdate: 0,
+      volume: 0.4,
+      queue: [],
+      revision: 1,
+    };
+    const guest = new Together(environment(new Network(), "guest-id", fakeQueue(), [], { player, room }));
+    await guest.join("ROOM1234");
+    await settle();
+    expect(player.volume).toBe(50);
+    expect(player.muted).toBe(true);
+
+    room.emit("playback", { action: "set_volume", volume: 0.8 }, "host");
+    expect(player.volume).toBe(50);
+    expect(player.muted).toBe(true);
+
+    player.unMute();
+    room.emit("playback", { action: "set_volume", volume: 0.8 }, "host");
+    expect(player.volume).toBe(80);
     guest.stop();
   });
 
@@ -910,51 +1315,75 @@ describe("Listen Together rooms", () => {
     guest.stop();
   });
 
-  test("a Metrolist guest's actions reach the host's queue and player", async () => {
-    const hostQueue = fakeQueue(["a", "b"], 0);
+  test("server suggestions update both transports without replaying the host's own queue", async () => {
+    const hostQueue = fakeQueue(["past", "a", "b"], 1);
     const player = new FakePlayer();
     const room = new FakeRoom();
-    const host = new Together(environment(new Network(), "host-id", hostQueue, [], { player, room, permission: "all" }));
+    const network = new Network();
+    const peerQueue = fakeQueue();
+    const host = new Together(environment(network, "host-id", hostQueue, [], { player, room }));
+    const peer = new Together(environment(network, "peer-id", peerQueue, []));
     await host.host();
+    await peer.join("host-id");
     await settle();
-
-    room.emit("playback", { action: "change_track", trackId: "b" }, "guest");
+    const before = room.published.length;
+    const trackInfo = { id: "c", title: "C", artist: "Z", duration: 123 };
+    room.emit("playback", { action: "queue_add", trackInfo, insertNext: true }, "host");
+    room.emit("playback", { action: "sync_queue", queue: [], originUserId: "room-host" }, "host");
     await settle();
+    expect(hostQueue.ids()).toEqual(["past", "a", "c", "b"]);
+    expect(peerQueue.ids()).toEqual(hostQueue.ids());
     expect(hostQueue.selected()).toBe(1);
-
-    room.emit("playback", { action: "seek", position: 42000 }, "guest");
+    expect(room.published).toHaveLength(before);
+    room.emit("playback", { action: "queue_remove", trackId: "b" }, "host");
+    room.emit("playback", { action: "queue_add", trackInfo }, "host");
     await settle();
-    expect(player.time).toBe(42);
-
-    room.emit("playback", { action: "pause", position: 42000 }, "guest");
-    await settle();
-    expect(player.state).toBe(2);
-    // Other room guests get the pause with the position, not a bare seek.
-    expect(room.published.at(-1)).toMatchObject({ action: "pause", position: 42000 });
-
+    expect(hostQueue.ids()).toEqual(["past", "a", "c", "c"]);
+    peer.stop();
     host.stop();
   });
 
-  test("with host-only, a room guest's change is refused and the host's state republished", async () => {
-    const hostQueue = fakeQueue(["a", "b"], 0);
+  test("guest applies canonical queue updates, skips, and rejects stale equal revisions", async () => {
+    const queue = fakeQueue();
     const player = new FakePlayer();
     const room = new FakeRoom();
-    const host = new Together(environment(new Network(), "host-id", hostQueue, [], { player, room, permission: "host-only" }));
-    await host.host();
+    const a = { id: "a", title: "A", artist: "X", duration: 200000 };
+    const b = { ...a, id: "b" };
+    room.joinState = {
+      roomCode: "ROOM1234",
+      hostId: "host",
+      users: [],
+      currentTrack: a,
+      queue: [a],
+      revision: 1,
+      isPlaying: true,
+      position: 0,
+      lastUpdate: 100,
+      volume: 1,
+    };
+    const guest = new Together(environment(new Network(), "guest-id", queue, [], { player, room }));
+    await guest.join("ROOM1234");
+    expect(queue.applied.filter((event) => event.type === "SET_INDEX")).toHaveLength(1);
     await settle();
-    const before = room.published.length;
-    const changes = room.published.filter((action) => action.action === "change_track").length;
-
-    room.emit("playback", { action: "change_track", trackId: "b" }, "guest");
-    room.emit("playback", { action: "seek", position: 42000 }, "guest");
+    room.emit("playback", { action: "queue_add", revision: 2, queue: [b, a] }, "host");
+    expect(room.guestPlayback?.()?.queue.map((track) => track.id)).toEqual(["a"]);
     await settle();
-
-    expect(hostQueue.selected()).toBe(0);
-    expect(player.time).toBe(0);
-    expect(room.published.length).toBeGreaterThanOrEqual(before);
-    // Refusing must not restart the room's timeline.
-    expect(room.published.filter((action) => action.action === "change_track")).toHaveLength(changes);
-    host.stop();
+    expect(queue.ids()).toEqual(["a", "b", "a"]);
+    expect(room.guestPlayback?.()?.queue.map((track) => track.id)).toEqual(["b", "a"]);
+    room.emit("playback", { action: "skip_next" }, "host");
+    player.video.video_id = "b";
+    room.emit("playback", { action: "skip_prev" }, "host");
+    player.video.video_id = "a";
+    expect([player.nextCalls, player.previousCalls]).toEqual([1, 1]);
+    room.emit("playback", { action: "queue_remove", revision: 3, queue: [b] }, "host");
+    room.emit("playback", { action: "queue_clear", revision: 3, serverTime: 90 }, "host");
+    room.emit("sync", { ...room.joinState, revision: 3, lastUpdate: 90 });
+    await settle();
+    expect(queue.ids()).toEqual(["a", "b"]);
+    room.emit("playback", { action: "queue_clear", revision: 4 }, "host");
+    await settle();
+    expect(queue.ids()).toEqual(["a"]);
+    guest.stop();
   });
 
   test("a real track change sends one change_track and restores the timeline", async () => {
@@ -977,6 +1406,120 @@ describe("Listen Together rooms", () => {
     expect(changes.at(-1)).toMatchObject({ trackId: "b" });
     // change_track resets the server to 0/paused; the host's play follows at once.
     expect(room.published.at(-1)).toMatchObject({ action: "play", trackId: "b", position: 5000 });
+    host.stop();
+  });
+
+  test("a host republishes duplicate occurrences and replays of the same track", async () => {
+    const hostQueue = fakeQueue(["a", "a"], 0);
+    const player = new FakePlayer();
+    const room = new FakeRoom();
+    const host = new Together(environment(new Network(), "host-id", hostQueue, [], { player, room }));
+    await host.host();
+    await settle();
+
+    // Replaying the same occurrence is a fresh room timeline.
+    player.emit("videodatachange", "dataloaded");
+    await settle();
+    // Moving to the second occurrence of the same id consumes the remaining row.
+    hostQueue.store.dispatch({ type: "SET_INDEX", payload: 1 });
+    await settle();
+    player.emit("videodatachange", "dataloaded");
+    await settle();
+
+    const changes = room.published.filter((action) => action.action === "change_track");
+    expect(changes.map((action) => action.trackId)).toEqual(["a", "a", "a"]);
+    expect(changes.map((action) => action.queue?.length)).toEqual([1, 1, 0]);
+    host.stop();
+  });
+
+  test("host queue publications carry the current track id and the original source title", async () => {
+    const hostQueue = fakeQueue(["a"], 0);
+    const room = new FakeRoom();
+    const host = new Together(environment(new Network(), "host-id", hostQueue, [], { room, player: new FakePlayer() }));
+    await host.host();
+    await settle();
+
+    hostQueue.store.dispatch({ type: "SET_HEADER", payload: { subtitle: { runs: [{ text: "Road trip" }] } } });
+    hostQueue.userAdds("c");
+    await settle();
+    expect(room.published.find((action) => action.action === "sync_queue")).toMatchObject({
+      action: "sync_queue",
+      trackId: "a",
+      queueTitle: "Road trip",
+      queue: [{ id: "c" }],
+    });
+    host.stop();
+  });
+
+  test("a paused host seek is published to the room", async () => {
+    const player = new FakePlayer();
+    const room = new FakeRoom();
+    const host = new Together(environment(new Network(), "host-id", fakeQueue(["a"], 0), [], { player, room }));
+    await host.host();
+    await settle();
+
+    player.state = 2;
+    player.emit("onStateChange");
+    await settle();
+    player.time = 42;
+    player.emit("onVideoProgress", 42);
+    await settle();
+
+    const seek = room.published.find((action) => action.action === "seek");
+    expect(seek).toMatchObject({ action: "seek", trackId: "a", position: 42000 });
+    expect(seek?.hostSequence).toBeGreaterThan(0);
+    host.stop();
+  });
+
+  test("clearing the host queue or removing its last track pauses the room", async () => {
+    const hostQueue = fakeQueue(["a", "b"], 0);
+    const player = new FakePlayer();
+    player.time = 12;
+    const room = new FakeRoom();
+    const host = new Together(environment(new Network(), "host-id", hostQueue, [], { player, room }));
+    await host.host();
+    await settle();
+
+    hostQueue.store.dispatch({ type: "CLEAR" });
+    await settle();
+    const afterClear = room.published.slice(-2);
+    expect(afterClear[0]).toMatchObject({ action: "pause", trackId: "a", position: 12000 });
+    expect(afterClear[1]).toMatchObject({ action: "sync_queue", queue: [] });
+    expect(afterClear[1]).not.toHaveProperty("trackId");
+    const count = room.published.length;
+    player.emit("onStateChange");
+    player.emit("onVideoProgress", 13);
+    expect(room.published).toHaveLength(count);
+    host.stop();
+
+    const lastQueue = fakeQueue(["a"], 0);
+    const lastRoom = new FakeRoom();
+    const lastHost = new Together(environment(new Network(), "host-id", lastQueue, [], { player, room: lastRoom }));
+    await lastHost.host();
+    await settle();
+    lastQueue.store.dispatch({ type: "REMOVE_ITEM", payload: 0 });
+    await settle();
+    expect(lastRoom.published.some((action) => action.action === "pause" && action.trackId === "a")).toBe(true);
+    expect(lastRoom.published.at(-1)).toMatchObject({ action: "sync_queue", queue: [] });
+    lastHost.stop();
+  });
+
+  test("a room host is forced to 1x playback speed", async () => {
+    const player = new FakePlayer();
+    player.rate = 1.5;
+    const room = new FakeRoom();
+    const host = new Together(environment(new Network(), "host-id", fakeQueue(["a"], 0), [], { player, room }));
+    await host.host();
+    await settle();
+    expect(player.rate).toBe(1);
+    player.rate = 1.75;
+    player.emit("onPlaybackRateChange");
+    expect(player.rate).toBe(1);
+
+    player.rate = 1.25;
+    player.emit("onVideoProgress", 5);
+    await settle();
+    expect(player.rate).toBe(1);
     host.stop();
   });
 
@@ -1083,6 +1626,47 @@ describe("Listen Together rooms", () => {
     room.emit("playback", { action: "play", trackId: "a", position: 0 }, "host");
     expect(player.state).toBe(1);
     guest.stop();
+  });
+
+  test("an expired guest session restores local queue editing", async () => {
+    const queue = fakeQueue();
+    const room = new FakeRoom();
+    const guest = new Together(environment(new Network(), "guest-id", queue, [], { room }));
+    await guest.join("ROOM1234");
+    queue.userAdds("locked");
+    expect(queue.ids()).toEqual([]);
+    room.emit("closed", "Session expired");
+    queue.userAdds("free");
+    expect(queue.ids()).toEqual(["free"]);
+    expect(guest.mode).toBe("disconnected");
+  });
+
+  test("reconnecting as a guest releases PeerJS hosting and resets the revision baseline", async () => {
+    const room = new FakeRoom();
+    const player = new FakePlayer();
+    const host = new Together(environment(new Network(), "host-id", fakeQueue(["a"], 0), [], { player, room }));
+    await host.host();
+    await settle();
+    room.emit("playback", { action: "play", revision: 45 }, "host");
+    room.isHost = false;
+    room.emit("room", {
+      roomCode: "ROOM1234",
+      hostId: "other",
+      users: [],
+      currentTrack: { id: "a", title: "A", artist: "X", duration: 123 },
+      isPlaying: false,
+      position: 0,
+      lastUpdate: 1,
+      queue: [],
+      volume: 1,
+      revision: 1,
+    });
+    expect(host.connection).toBeUndefined();
+    player.playVideo();
+    expect(player.state).toBe(2);
+    room.emit("playback", { action: "play", revision: 2, position: 0 }, "host");
+    expect(player.state).toBe(1);
+    host.stop();
   });
 
   test("becoming the room host also starts a PeerJS session", async () => {
@@ -1385,8 +1969,9 @@ describe("Listen Together rooms", () => {
     expect(player.time).toBe(42);
     expect(player.state).toBe(1);
     expect(player.volume).toBe(40);
-    // The guest acknowledges the loaded track so the server can resync it.
-    expect(room.buffered).toContainEqual({ trackId: "a", trackRevision: 0 });
+    room.emit("sync", room.joinState);
+    player.emit("videodatachange", "dataloaded");
+    expect(room.buffered).toEqual([]);
 
     guest.stop();
     expect(room.left).toBe(true);
@@ -1464,8 +2049,597 @@ describe("Listen Together rooms", () => {
     expect(guestQueue.ids()).toEqual(["c"]);
     expect(player.time).toBe(10);
     // The host owns playback: a room guest follows and sends no actions.
-    expect(room.actions).toEqual([]);
+    expect(room.published).toEqual([]);
 
     guest.stop();
+  });
+});
+
+describe("song suggestions", () => {
+  const track: TrackInfo = { id: "song-1", title: "Song One", artist: "Artist", duration: 180000 };
+  const nextTrack: TrackInfo = { id: "song-2", title: "Song Two", artist: "Artist", duration: 150000 };
+  const roomState = (room: FakeRoom): RoomState => ({
+    roomCode: room.roomCode ?? "ROOM1234",
+    hostId: "room-host",
+    users: room.users,
+    isPlaying: false,
+    position: 0,
+    lastUpdate: 0,
+    volume: 1,
+    queue: [],
+    revision: 1,
+  });
+
+  test("a guest suggests a song, sees it waiting, then gets the outcome", async () => {
+    const room = new FakeRoom();
+    room.serverFeatures = ["suggestion_ack"];
+    const toasts: string[] = [];
+    const guest = new Together(environment(new Network(), "guest-id", fakeQueue(), toasts, { room }));
+    await guest.join("ROOM1234");
+    await settle();
+    expect(guest.canSuggest).toBe(true);
+
+    expect(guest.suggestTrack(track)).toBe(true);
+    // Repeated taps coalesce until the server confirms the suggestion.
+    expect(guest.suggestTrack(track)).toBe(true);
+    expect(room.suggested).toEqual([track]);
+
+    room.emit("suggestionSubmitted", { suggestionId: "sug-1", trackInfo: track });
+    expect(guest.submittedSuggestions).toEqual([{ id: "sug-1", trackInfo: track }]);
+    expect(toasts).toContain("Suggestion sent to the host");
+
+    room.emit("suggestionApproved", { suggestionId: "sug-1", trackInfo: track });
+    expect(guest.submittedSuggestions).toEqual([]);
+    expect(toasts).toContain("Your song suggestion was approved");
+
+    guest.suggestTrack(nextTrack);
+    room.emit("suggestionSubmitted", { suggestionId: "sug-2", trackInfo: nextTrack });
+    room.emit("suggestionRejected", { suggestionId: "sug-2", reason: "not now" });
+    expect(guest.submittedSuggestions).toEqual([]);
+    expect(toasts).toContain("Your song suggestion was rejected");
+    guest.stop();
+  });
+
+  test("legacy rooms allow a track to be suggested again without an acknowledgement", async () => {
+    const room = new FakeRoom();
+    const guest = new Together(environment(new Network(), "guest-id", fakeQueue(), [], { room }));
+    await guest.join("ROOM1234");
+    guest.suggestTrack(track);
+    guest.suggestTrack(track);
+    expect(room.suggested).toEqual([track, track]);
+    guest.stop();
+  });
+
+  test("an unconfirmed suggestion retries after reconnect with suggestion_ack and clears on duplicate", async () => {
+    const room = new FakeRoom();
+    room.serverFeatures = ["suggestion_ack"];
+    const toasts: string[] = [];
+    const guest = new Together(environment(new Network(), "guest-id", fakeQueue(), toasts, { room }));
+    await guest.join("ROOM1234");
+    await settle();
+
+    guest.suggestTrack(track);
+    expect(room.suggested).toEqual([track]);
+    // A reconnect room snapshot resends the unconfirmed send.
+    room.emit("room", roomState(room));
+    expect(room.suggested).toEqual([track, track]);
+
+    room.emit("suggestionSubmitted", { suggestionId: "sug-1", trackInfo: track });
+    room.emit("room", roomState(room));
+    expect(room.suggested).toHaveLength(2);
+
+    guest.suggestTrack(nextTrack);
+    room.emit("suggestionError", {
+      action: "suggest",
+      trackId: nextTrack.id,
+      code: "duplicate_suggestion",
+      message: "Already pending",
+    });
+    expect(toasts).toContain("Suggestion sent to the host");
+    guest.stop();
+  });
+
+  test("the host keeps a suggestion until the server acknowledges the decision", async () => {
+    const room = new FakeRoom();
+    room.serverFeatures = ["request_id"];
+    const toasts: string[] = [];
+    const host = new Together(environment(new Network(), "host-id", fakeQueue(["a"], 0), toasts, { room }));
+    await host.host();
+    await settle();
+    expect(host.canSuggest).toBe(false);
+
+    room.emit("suggestionReceived", {
+      suggestionId: "sug-1",
+      fromUserId: "guest-1",
+      fromUsername: "Guest One",
+      trackInfo: track,
+    });
+    expect(host.pendingSuggestions).toEqual([{ id: "sug-1", fromUserId: "guest-1", fromUsername: "Guest One", trackInfo: track }]);
+    expect(toasts).toContain("Guest One suggested Song One");
+
+    expect(host.approveSuggestion("sug-1")).toBe(true);
+    expect(room.approvedSuggestions).toEqual(["sug-1"]);
+    expect(host.suggestionDecisions["sug-1"]).toBe("approve");
+    expect(host.pendingSuggestions).toHaveLength(1);
+
+    room.emit("state", "reconnecting");
+    expect(host.suggestionDecisions["sug-1"]).toBeUndefined();
+    expect(host.pendingSuggestions).toHaveLength(1);
+    room.emit("state", "connected");
+    expect(host.approveSuggestion("sug-1")).toBe(true);
+
+    // A failed decision clears the pending send but keeps the row for retry.
+    room.emit("suggestionError", {
+      action: "approve",
+      suggestionId: "sug-1",
+      code: "queue_full",
+      message: "Queue full",
+    });
+    expect(host.suggestionDecisions["sug-1"]).toBeUndefined();
+    expect(host.pendingSuggestions).toHaveLength(1);
+    expect(toasts).toContain("Couldn't approve song suggestion: Queue full");
+
+    expect(host.rejectSuggestion("sug-1", "no")).toBe(true);
+    expect(room.rejectedSuggestions).toEqual(["sug-1"]);
+    expect(room.rejectedSuggestionReasons).toEqual(["no"]);
+    expect(host.suggestionDecisions["sug-1"]).toBe("reject");
+    room.emit("suggestionAck", { suggestionId: "sug-1", action: "reject" });
+    expect(host.pendingSuggestions).toEqual([]);
+    expect(host.suggestionDecisions).toEqual({});
+    host.stop();
+  });
+
+  test("host auto-approval confirms only after the server ACKs", async () => {
+    const room = new FakeRoom();
+    room.serverFeatures = ["request_id"];
+    const toasts: string[] = [];
+    const host = new Together(environment(new Network(), "host-id", fakeQueue(["a"], 0), toasts, { room, autoApproveSuggestions: true }));
+    await host.host();
+    await settle();
+
+    room.emit("suggestionReceived", {
+      suggestionId: "sug-1",
+      fromUserId: "guest-1",
+      fromUsername: "Guest One",
+      trackInfo: track,
+    });
+    expect(room.approvedSuggestions).toEqual(["sug-1"]);
+    expect(host.pendingSuggestions).toHaveLength(1);
+    expect(toasts).not.toContain("Song suggestion auto-approved");
+
+    room.emit("suggestionAck", { suggestionId: "sug-1", action: "approve" });
+    expect(host.pendingSuggestions).toEqual([]);
+    expect(toasts).toContain("Song suggestion auto-approved");
+
+    // Without request ids the row clears as soon as the decision is sent.
+    const plainRoom = new FakeRoom();
+    const plain = new Together(environment(new Network(), "host-id", fakeQueue(["a"], 0), [], { room: plainRoom }));
+    await plain.host();
+    await settle();
+    plainRoom.emit("suggestionReceived", {
+      suggestionId: "sug-2",
+      fromUserId: "guest-1",
+      fromUsername: "Guest One",
+      trackInfo: track,
+    });
+    expect(plain.approveSuggestion("sug-2")).toBe(true);
+    expect(plain.pendingSuggestions).toEqual([]);
+    plain.stop();
+    host.stop();
+  });
+
+  test("a missing suggestion decision clears the row after the server error", async () => {
+    const room = new FakeRoom();
+    room.serverFeatures = ["request_id"];
+    const host = new Together(environment(new Network(), "host-id", fakeQueue(["a"], 0), [], { room }));
+    await host.host();
+    await settle();
+    room.emit("suggestionReceived", {
+      suggestionId: "sug-1",
+      fromUserId: "guest-1",
+      fromUsername: "Guest One",
+      trackInfo: track,
+    });
+    host.approveSuggestion("sug-1");
+    room.emit("suggestionError", {
+      action: "approve",
+      suggestionId: "sug-1",
+      code: "suggestion_not_found",
+      message: "Not found",
+    });
+    expect(host.pendingSuggestions).toEqual([]);
+    expect(host.suggestionDecisions).toEqual({});
+    host.stop();
+  });
+});
+
+class FakeSessionStore implements RoomSessionStore {
+  session: PersistedRoomSession | null;
+  loads = 0;
+  saves: PersistedRoomSession[] = [];
+  clears = 0;
+  holdLoad: Promise<void> | undefined;
+  holdSave: Promise<void> | undefined;
+
+  constructor(session: PersistedRoomSession | null = null) {
+    this.session = session;
+  }
+
+  async load(serverUrl: string) {
+    this.loads += 1;
+    const current = this.session;
+    if (this.holdLoad) await this.holdLoad;
+    return current && current.serverUrl === serverUrl ? { ...current } : null;
+  }
+
+  async save(session: PersistedRoomSession) {
+    this.saves.push({ ...session });
+    if (this.holdSave) await this.holdSave;
+    this.session = { ...session };
+  }
+
+  async clear() {
+    this.clears += 1;
+    this.session = null;
+  }
+}
+
+const savedSession = (roomCode = "ROOM1234", sessionToken = "saved-token", serverUrl = "wss://test.invalid/ws") => ({
+  serverUrl,
+  roomCode,
+  sessionToken,
+});
+
+describe("remembered Listen Together rooms", () => {
+  test("saving is opt-in and stores a joined room's session", async () => {
+    const disabled = new FakeSessionStore();
+    const host = new Together(
+      environment(new Network(), "host-id", fakeQueue(), [], {
+        room: new FakeRoom(),
+        roomSession: disabled,
+        rememberRoomSession: false,
+      }),
+    );
+    await host.host();
+    await settle();
+    expect(disabled.saves).toEqual([]);
+    expect(disabled.session).toBeNull();
+    host.stop();
+
+    const store = new FakeSessionStore();
+    const room = new FakeRoom();
+    const guest = new Together(
+      environment(new Network(), "guest-id", fakeQueue(), [], {
+        room,
+        roomSession: store,
+        rememberRoomSession: true,
+      }),
+    );
+    await guest.join("ROOM1234");
+    await settle();
+    expect(store.saves).toEqual([savedSession("ROOM1234", "token")]);
+    expect(store.session).toEqual(savedSession("ROOM1234", "token"));
+    guest.stop();
+  });
+
+  test("explicit leave, kick and expiry clear the stored session", async () => {
+    const store = new FakeSessionStore();
+    const room = new FakeRoom();
+    const host = new Together(
+      environment(new Network(), "host-id", fakeQueue(), [], {
+        room,
+        roomSession: store,
+        rememberRoomSession: true,
+      }),
+    );
+    await host.host();
+    await settle();
+    expect(store.session).not.toBeNull();
+    host.stop();
+    await flush();
+    expect(store.session).toBeNull();
+    expect(room.left).toBe(true);
+
+    const kickedStore = new FakeSessionStore();
+    const kickedRoom = new FakeRoom();
+    const guest = new Together(
+      environment(new Network(), "guest-id", fakeQueue(), [], {
+        room: kickedRoom,
+        roomSession: kickedStore,
+        rememberRoomSession: true,
+      }),
+    );
+    await guest.join("ROOM1234");
+    await settle();
+    expect(kickedStore.session).not.toBeNull();
+    kickedRoom.emit("kicked", "bye");
+    await flush();
+    expect(kickedStore.session).toBeNull();
+    expect(kickedStore.clears).toBeGreaterThan(0);
+    expect(guest.mode).toBe("disconnected");
+
+    const expiredStore = new FakeSessionStore();
+    const expiredRoom = new FakeRoom();
+    const expired = new Together(
+      environment(new Network(), "guest-id", fakeQueue(), [], {
+        room: expiredRoom,
+        roomSession: expiredStore,
+        rememberRoomSession: true,
+      }),
+    );
+    await expired.join("ROOM1234");
+    await settle();
+    expiredRoom.emit("closed", "Session expired");
+    await flush();
+    expect(expiredStore.session).toBeNull();
+    expect(expired.mode).toBe("disconnected");
+  });
+
+  test("detach keeps the stored session without sending leave_room", async () => {
+    const store = new FakeSessionStore();
+    const room = new FakeRoom();
+    const host = new Together(
+      environment(new Network(), "host-id", fakeQueue(), [], {
+        room,
+        roomSession: store,
+        rememberRoomSession: true,
+      }),
+    );
+    await host.host();
+    await settle();
+    const saved = store.session;
+    host.detach();
+    await flush();
+    expect(room.left).toBe(false);
+    expect(room.closed).toBe(true);
+    expect(store.session).toEqual(saved);
+    expect(store.clears).toBe(0);
+    expect(host.mode).toBe("disconnected");
+  });
+
+  test("resuming restores a guest room from the stored token", async () => {
+    const store = new FakeSessionStore(savedSession());
+    const room = new FakeRoom();
+    const player = new FakePlayer();
+    room.resumeState = {
+      roomCode: "ROOM1234",
+      hostId: "room-host",
+      users: [
+        { userId: "room-host", username: "Host", isHost: true, isConnected: true },
+        { userId: "room-guest", username: "Guest", isHost: false, isConnected: true },
+      ],
+      currentTrack: { id: "a", title: "A", artist: "X", duration: 200000 },
+      isPlaying: true,
+      position: 42000,
+      lastUpdate: 1,
+      volume: 1,
+      queue: [{ id: "b", title: "B", artist: "Y", duration: 100000 }],
+      revision: 3,
+    };
+    const queue = fakeQueue();
+    const guest = new Together(
+      environment(new Network(), "guest-id", queue, [], {
+        player,
+        room,
+        roomSession: store,
+        rememberRoomSession: true,
+      }),
+    );
+
+    await expect(guest.resume()).resolves.toBe(true);
+    await settle();
+    expect(room.resumedWith).toEqual({ sessionToken: "saved-token", roomCode: "ROOM1234" });
+    expect(guest.mode).toBe("guest");
+    expect(queue.ids()).toEqual(["a", "b"]);
+    expect(player.time).toBe(42);
+    expect(player.state).toBe(1);
+    expect(store.clears).toBe(0);
+    guest.stop();
+  });
+
+  test("resuming restores a host room and starts PeerJS hosting", async () => {
+    const network = new Network();
+    const store = new FakeSessionStore(savedSession());
+    const room = new FakeRoom();
+    room.resumeIsHost = true;
+    const host = new Together(
+      environment(network, "host-id", fakeQueue(["a"], 0), [], {
+        player: new FakePlayer(),
+        room,
+        roomSession: store,
+        rememberRoomSession: true,
+      }),
+    );
+
+    await expect(host.resume()).resolves.toBe(true);
+    await settle();
+    expect(room.resumedWith).toEqual({ sessionToken: "saved-token", roomCode: "ROOM1234" });
+    expect(host.mode).toBe("host");
+    expect(host.connection?.mode).toBe("host");
+    expect(host.id).toBe("host-id");
+    host.stop();
+  });
+
+  test("an expired resume clears the stored session", async () => {
+    const store = new FakeSessionStore(savedSession("ROOM1234", "stale-token"));
+    const room = new FakeRoom();
+    room.resume = async () => {
+      room.emit("closed", "Session expired");
+      throw new Error("Session expired");
+    };
+    const toasts: string[] = [];
+    const guest = new Together(
+      environment(new Network(), "guest-id", fakeQueue(), toasts, {
+        room,
+        roomSession: store,
+        rememberRoomSession: true,
+      }),
+    );
+
+    await expect(guest.resume()).resolves.toBe(false);
+    await flush();
+    expect(store.session).toBeNull();
+    expect(store.clears).toBeGreaterThan(0);
+    expect(guest.mode).toBe("disconnected");
+    expect(toasts).toContain("Listen Together room closed: Session expired");
+  });
+
+  test("a transient resume failure keeps the stored token for a later launch", async () => {
+    const store = new FakeSessionStore(savedSession());
+    const room = new FakeRoom();
+    room.resumeFailure = new Error("timed out after 20000 ms");
+    const toasts: string[] = [];
+    const guest = new Together(
+      environment(new Network(), "guest-id", fakeQueue(), toasts, {
+        room,
+        roomSession: store,
+        rememberRoomSession: true,
+      }),
+    );
+
+    await expect(guest.resume()).resolves.toBe(false);
+    guest.detach();
+    await flush();
+    expect(store.session).toEqual(savedSession());
+    expect(store.clears).toBe(0);
+    expect(room.closed).toBe(true);
+    expect(room.left).toBe(false);
+    expect(toasts).toContain("Couldn't restore the Listen Together room");
+    expect(guest.mode).toBe("disconnected");
+  });
+
+  test("resume is skipped when the opt-in is off or nothing is stored", async () => {
+    const store = new FakeSessionStore(savedSession());
+    const room = new FakeRoom();
+    const disabled = new Together(
+      environment(new Network(), "guest-id", fakeQueue(), [], {
+        room,
+        roomSession: store,
+        rememberRoomSession: false,
+      }),
+    );
+    await expect(disabled.resume()).resolves.toBe(false);
+    expect(store.loads).toBe(0);
+    expect(room.resumedWith).toBeUndefined();
+
+    const empty = new FakeSessionStore();
+    const emptyGuest = new Together(
+      environment(new Network(), "guest-id", fakeQueue(), [], {
+        room: new FakeRoom(),
+        roomSession: empty,
+        rememberRoomSession: true,
+      }),
+    );
+    await expect(emptyGuest.resume()).resolves.toBe(false);
+    expect(empty.loads).toBe(1);
+  });
+
+  test("a server change clears the stored token and never rebinds it", async () => {
+    const oldServer = "wss://old.example/ws";
+    const newServer = "wss://new.example/ws";
+    let server = oldServer;
+    const store = new FakeSessionStore();
+    const room = new FakeRoom();
+    room.serverUrl = oldServer;
+    const env = environment(new Network(), "guest-id", fakeQueue(), [], {
+      room,
+      roomSession: store,
+      rememberRoomSession: true,
+    });
+    const guest = new Together({ ...env, roomServerUrl: () => server });
+    await guest.join("ROOM1234");
+    await settle();
+    expect(store.saves).toEqual([savedSession("ROOM1234", "token", oldServer)]);
+
+    server = newServer;
+    guest.rememberRoomSessionChanged();
+    await flush();
+    expect(store.session).toBeNull();
+    expect(store.clears).toBeGreaterThan(0);
+    guest.rememberRoomSessionChanged();
+    await flush();
+    expect(store.saves).toEqual([savedSession("ROOM1234", "token", oldServer)]);
+    guest.stop();
+  });
+
+  test("a server change during a pending save clears it instead of rebinding", async () => {
+    const oldServer = "wss://old.example/ws";
+    const newServer = "wss://new.example/ws";
+    let server = oldServer;
+    const store = new FakeSessionStore();
+    let release!: () => void;
+    store.holdSave = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const room = new FakeRoom();
+    room.serverUrl = oldServer;
+    const env = environment(new Network(), "guest-id", fakeQueue(), [], {
+      room,
+      roomSession: store,
+      rememberRoomSession: true,
+    });
+    const guest = new Together({ ...env, roomServerUrl: () => server });
+    await guest.join("ROOM1234");
+    await flush(1);
+    server = newServer;
+    guest.rememberRoomSessionChanged();
+    release();
+    await flush();
+    expect(store.saves).toEqual([savedSession("ROOM1234", "token", oldServer)]);
+    expect(store.session).toBeNull();
+    expect(store.clears).toBeGreaterThan(0);
+    guest.stop();
+  });
+
+  test("a server change during a pending load does not resume the old session", async () => {
+    const oldServer = "wss://old.example/ws";
+    const newServer = "wss://new.example/ws";
+    let server = oldServer;
+    const store = new FakeSessionStore(savedSession("ROOM1234", "saved-token", oldServer));
+    let release!: () => void;
+    store.holdLoad = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const room = new FakeRoom();
+    const env = environment(new Network(), "guest-id", fakeQueue(), [], {
+      room,
+      roomSession: store,
+      rememberRoomSession: true,
+    });
+    const guest = new Together({ ...env, roomServerUrl: () => server });
+    const loading = guest.resume();
+    server = newServer;
+    guest.rememberRoomSessionChanged();
+    release();
+    await expect(loading).resolves.toBe(false);
+    await flush();
+    expect(room.resumedWith).toBeUndefined();
+    expect(store.session).toBeNull();
+    expect(store.clears).toBeGreaterThan(0);
+    expect(guest.mode).toBe("disconnected");
+  });
+
+  test("cancelling during a pending load cannot resurrect the session", async () => {
+    const store = new FakeSessionStore(savedSession());
+    let release!: () => void;
+    store.holdLoad = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const room = new FakeRoom();
+    const guest = new Together(
+      environment(new Network(), "guest-id", fakeQueue(), [], {
+        room,
+        roomSession: store,
+        rememberRoomSession: true,
+      }),
+    );
+    const loading = guest.resume();
+    guest.stop();
+    release();
+    await expect(loading).resolves.toBe(false);
+    await flush();
+    expect(room.resumedWith).toBeUndefined();
+    expect(guest.mode).toBe("disconnected");
+    expect(store.clears).toBeGreaterThan(0);
   });
 });

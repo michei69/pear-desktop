@@ -1,6 +1,6 @@
 import { config } from "@pear/sdk";
 import { DEFAULT_ICE_ENTRIES } from "./ice.ts";
-import { DEFAULT_SERVER_URL } from "./listen-together/room.ts";
+import { DEFAULT_SERVER_URL } from "./listen-together/server.ts";
 
 export const schema = {
   displayName: config.string("", {
@@ -16,11 +16,32 @@ export const schema = {
       { value: "playlist", label: "Change the queue" },
       { value: "all", label: "Full control" },
     ],
-    { label: "What guests can do", description: "Default for new sessions; change it any time while hosting." },
+    {
+      label: "What guests joining by host ID can do",
+      description: "Listen Together room guests can suggest songs. The host controls playback.",
+    },
   ),
   syncHostVolume: config.bool(true, {
     label: "Sync host volume",
     description: "Guests follow the host's volume level. Local mute still wins.",
+  }),
+  rememberListenTogetherSession: config.bool(false, {
+    label: "Remember Listen Together room",
+    description:
+      "Reconnect to your Listen Together room after restarting the app. The session is stored encrypted on this device and cleared when you disconnect or are removed.",
+  }),
+  autoApproveJoins: config.bool(false, {
+    label: "Auto-approve join requests",
+    description: "Approve guests who ask to join your Listen Together room without prompting you. Blocked users are still rejected.",
+  }),
+  autoApproveSuggestions: config.bool(false, {
+    label: "Auto-approve song suggestions",
+    description: "Automatically approve and queue song suggestions from guests.",
+  }),
+  blockedUsers: config.list([], {
+    label: "Blocked users",
+    description: "Usernames that cannot join your Listen Together rooms (case-insensitive). Blocking a connected user removes them.",
+    placeholder: "Username",
   }),
   listenTogetherServer: config.string(DEFAULT_SERVER_URL, {
     label: "Listen Together server",
